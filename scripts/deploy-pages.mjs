@@ -4,9 +4,12 @@ import path from 'node:path';
 
 const rootDir = process.cwd();
 const outDir = path.join(rootDir, 'out');
+const useShell = process.platform === 'win32';
+
 const remoteUrl = execFileSync('git', ['remote', 'get-url', 'origin'], {
   cwd: rootDir,
   encoding: 'utf8',
+  shell: useShell,
 }).trim();
 
 if (!fs.existsSync(outDir)) {
@@ -25,7 +28,7 @@ if (fs.existsSync(gitInOut)) {
 }
 
 function runGit(args) {
-  execFileSync('git', args, { cwd: outDir, stdio: 'inherit' });
+  execFileSync('git', args, { cwd: outDir, stdio: 'inherit', shell: useShell });
 }
 
 runGit(['init', '-b', 'gh-pages']);
