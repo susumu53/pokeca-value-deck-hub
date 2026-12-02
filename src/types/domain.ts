@@ -1,0 +1,124 @@
+export type CardCategory =
+  | 'pokemon'
+  | 'goods'
+  | 'tool'
+  | 'supporter'
+  | 'stadium'
+  | 'energy';
+
+export type PokemonType =
+  | 'grass'
+  | 'fire'
+  | 'water'
+  | 'lightning'
+  | 'psychic'
+  | 'fighting'
+  | 'darkness'
+  | 'metal'
+  | 'dragon'
+  | 'colorless';
+
+export type RegulationMark = 'H' | 'I' | 'J' | 'BASIC_ENERGY' | 'G';
+
+/**
+ * Active standard regulation marks (2026 season: H, I, J + basic energies).
+ * Kept as a master configuration constant instead of hardcoding inside business logic
+ * so future rotation changes can be applied cleanly.
+ */
+export const ACTIVE_STANDARD_MARKS: readonly RegulationMark[] = [
+  'H',
+  'I',
+  'J',
+  'BASIC_ENERGY',
+] as const;
+
+export type Rarity =
+  | 'C'
+  | 'U'
+  | 'R'
+  | 'RR'
+  | 'ACE'
+  | 'AR'
+  | 'SR'
+  | 'SAR'
+  | 'UR'
+  | 'MUR'
+  | 'MASTER_BALL'
+  | 'PROMO';
+
+export type GradeType = 'PSA10' | 'ARS10' | 'ARS10+' | 'BGS10';
+
+export type PriceDriver = 'competitive' | 'collector' | 'scarcity' | 'both';
+
+export interface LogicalCard {
+  id: string;
+  name: string;
+  category: CardCategory;
+  pokemonType?: PokemonType;
+  hp?: number;
+  regulationMark: RegulationMark;
+  isAceSpec: boolean;
+  isBasicEnergy: boolean;
+  roleSummary: string;
+  officialKeyword: string;
+}
+
+export interface ThreeAxisPrice {
+  shopMinPrice: number | null;
+  fleaMarketMedian: number | null;
+  buybackMaxPrice: number | null;
+  stockCount: number;
+  change7dPct: number;
+  change30dPct: number;
+}
+
+export interface GradedPriceEntry {
+  shopMinPrice: number | null;
+  fleaMarketMedian: number | null;
+  buybackMaxPrice: number | null;
+  change30dPct: number;
+}
+
+export interface PriceHistoryPoint {
+  date: string;
+  shopMin: number;
+  fleaMedian: number;
+  buybackMax: number;
+}
+
+export interface PhysicalCard {
+  id: string;
+  logicalCardId: string;
+  setCode: string;
+  setName: string;
+  cardNumber: string;
+  rarity: Rarity;
+  releaseDate: string;
+  updatedAt: string;
+  priceDriver: PriceDriver;
+  priceDriverNote: string;
+  ungraded: ThreeAxisPrice;
+  graded: Partial<Record<GradeType, GradedPriceEntry>>;
+  priceHistory30d: PriceHistoryPoint[];
+}
+
+export type DeckTier = 'Tier 1' | 'Tier 2' | 'Tier 3';
+
+export interface DeckCardEntry {
+  logicalCardId: string;
+  count: number;
+}
+
+export interface DeckArchetype {
+  slug: string;
+  name: string;
+  tier: DeckTier;
+  sharePct: number;
+  winRatePct: number;
+  eventSampleCount: number;
+  summary: string;
+  playstyleNotes: string;
+  strengths: string[];
+  weaknesses: string[];
+  cards: DeckCardEntry[];
+}
