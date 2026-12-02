@@ -179,27 +179,57 @@ export function RankingExplorer({
                         </span>
                       </td>
                       <td className="px-4 py-3">
-                        <Link
-                          href={`/cards/${row.physicalCard.id}`}
-                          className="inline-flex items-center gap-1 font-extrabold text-slate-900 hover:text-blue-700 hover:underline"
-                        >
-                          {row.logicalCard.name}
-                          <ArrowUpRight className="h-3.5 w-3.5 text-slate-400" />
-                        </Link>
-                        <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px]">
-                          <span
-                            className={`rounded border px-1.5 py-0.5 font-bold ${rarityStyle.className}`}
-                          >
-                            {rarityStyle.label}
-                          </span>
-                          <span className="font-mono text-slate-500">
-                            {row.physicalCard.setCode} {row.physicalCard.cardNumber}
-                          </span>
-                          <span
-                            className={`rounded-full border px-2 py-0.5 font-medium ${driverMeta.className}`}
-                          >
-                            {driverMeta.label}
-                          </span>
+                        <div className="flex items-start gap-2.5">
+                          {row.physicalCard.marketEvidence?.thumbnailUrl &&
+                            row.physicalCard.marketEvidence.evidenceUrl && (
+                              <a
+                                href={row.physicalCard.marketEvidence.evidenceUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="shrink-0 overflow-hidden rounded border border-slate-200 bg-slate-50"
+                              >
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img
+                                  src={row.physicalCard.marketEvidence.thumbnailUrl}
+                                  alt={row.logicalCard.name}
+                                  loading="lazy"
+                                  className="h-12 w-9 object-contain"
+                                />
+                              </a>
+                            )}
+                          <div>
+                            <Link
+                              href={`/cards/${row.physicalCard.id}`}
+                              className="inline-flex items-center gap-1 font-extrabold text-slate-900 hover:text-blue-700 hover:underline"
+                            >
+                              {row.logicalCard.name}
+                              <ArrowUpRight className="h-3.5 w-3.5 text-slate-400" />
+                            </Link>
+                            <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px]">
+                              <span
+                                className={`rounded border px-1.5 py-0.5 font-bold ${rarityStyle.className}`}
+                              >
+                                {rarityStyle.label}
+                              </span>
+                              <span className="font-mono text-slate-500">
+                                {row.physicalCard.setCode} {row.physicalCard.cardNumber}
+                              </span>
+                              <span
+                                className={`rounded-full border px-2 py-0.5 font-medium ${driverMeta.className}`}
+                              >
+                                {driverMeta.label}
+                              </span>
+                              <span
+                                className={`rounded-full border px-2 py-0.5 font-bold ${
+                                  row.physicalCard.marketEvidence?.isLive
+                                    ? 'border-emerald-300 bg-emerald-50 text-emerald-800'
+                                    : 'border-amber-200 bg-amber-50 text-amber-800'
+                                }`}
+                              >
+                                {row.physicalCard.marketEvidence?.isLive ? '実測' : 'デモ値'}
+                              </span>
+                            </div>
+                          </div>
                         </div>
                       </td>
                       <td className="px-4 py-3 text-right font-mono font-semibold text-slate-700">

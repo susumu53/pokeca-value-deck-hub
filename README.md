@@ -23,5 +23,18 @@ npm.cmd run deploy
 
 ※ GitHub Actions を使用する場合は、`gh auth refresh -s workflow` でワークフロー権限を付与したうえで `docs/github-actions-deploy.yml.example` を `.github/workflows/deploy.yml` に配置してください。
 
-## 本番データ連携への差し替え方法
-現在の `src/data/` 配下のデータには `// DUMMY DATA` を明記しています。本番運用時は `src/lib/repository.ts` の取得関数のみを CardBase API / 楽天市場・Yahoo!ショッピングAPI / 提携ショップCSV / Cloudflare D1 へ差し替えることで UI・計算ロジックをそのまま移行できます。
+## 本番価格・商品画像の自動取得（楽天市場API / CSV連携）
+初期状態では MVP 検証用のダミー価格（`// DUMMY DATA`）を表示しています。実在ショップの販売最安値・商品サムネイル画像・根拠URLを取得するには、以下の手順を実行してください。
+
+1. [楽天ウェブサービス](https://webservice.rakuten.co.jp/) で無料・審査不要の `Application ID` を発行します。
+2. `.env.example` を `.env.local` にコピーし、`RAKUTEN_APP_ID`（任意で `RAKUTEN_AFFILIATE_ID`、`NEXT_PUBLIC_AMAZON_ASSOCIATE_TAG`）を設定します。
+3. 実価格＆画像を同期し、ビルド・再デプロイします：
+```powershell
+npm.cmd run sync:rakuten
+$env:NEXT_PUBLIC_BASE_PATH="/pokeca-value-deck-hub"; $env:NEXT_PUBLIC_SITE_URL="https://susumu53.github.io/pokeca-value-deck-hub"; npm.cmd run build
+npm.cmd run deploy
+```
+※ 手動調査や買取表を反映したい場合は、`data/manual-price-overrides.csv` を編集して `npm.cmd run sync:csv` を実行してください。
+
+## 本番データ連携への差し替えアーキテクチャ
+`src/lib/repository.ts` が UI・計算ロジックとデータソースの唯一の境界になっています。CardBase API や Cloudflare D1 へ完全移行する場合は `repository.ts` の取得関数のみを差し替えてください。

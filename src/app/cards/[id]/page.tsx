@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, Layers, Store, Tag, TrendingUp } from 'lucide-react';
+import { ArrowLeft, ExternalLink, Layers, Store, Tag, TrendingUp } from 'lucide-react';
 import { CardVisualBadge } from '@/components/CardVisualBadge';
 import { HelpPopover } from '@/components/HelpPopover';
 import { PayoutSimulator } from '@/components/PayoutSimulator';
@@ -12,6 +12,7 @@ import {
   PRICE_DRIVER_LABELS,
   RARITY_STYLES,
 } from '@/lib/format';
+import { buildAmazonSearchUrl, buildRakutenSearchUrl } from '@/lib/marketSync';
 import {
   getDecks,
   getLogicalCardById,
@@ -176,6 +177,63 @@ export default async function CardDetailPage({ params }: CardPageProps) {
             </div>
             <div className="mt-1 text-[11px] text-slate-600">
               美品査定基準の公開上限目安
+            </div>
+          </div>
+        </div>
+
+        {/* 価格データの取得根拠パネル */}
+        <div
+          className={`rounded-xl border p-4 text-xs ${
+            physicalCard.marketEvidence?.isLive
+              ? 'border-emerald-200 bg-emerald-50/60 text-emerald-950'
+              : 'border-amber-200 bg-amber-50/60 text-amber-950'
+          }`}
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span className="font-extrabold">
+                価格データの根拠：
+                {physicalCard.marketEvidence?.isLive
+                  ? `実測データ取得済み（${physicalCard.marketEvidence.shopName ?? '提携/公開EC'}）`
+                  : 'MVPデモ試算値（楽天API・CSV未同期）'}
+              </span>
+              <p className="mt-1 text-[11px] leading-relaxed opacity-90">
+                {physicalCard.marketEvidence?.isLive
+                  ? `取得日時: ${physicalCard.marketEvidence.fetchedAt} ／ ${physicalCard.marketEvidence.note ?? ''}`
+                  : physicalCard.marketEvidence?.note}
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <a
+                href={
+                  physicalCard.marketEvidence?.evidenceUrl ||
+                  buildRakutenSearchUrl(
+                    logicalCard.name,
+                    physicalCard.setCode,
+                    physicalCard.cardNumber,
+                  )
+                }
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1 font-bold text-slate-800 hover:bg-slate-100"
+              >
+                楽天市場で確認 [PR]
+                <ExternalLink className="h-3 w-3" />
+              </a>
+              <a
+                href={buildAmazonSearchUrl(
+                  logicalCard.name,
+                  physicalCard.setCode,
+                  physicalCard.cardNumber,
+                  process.env.NEXT_PUBLIC_AMAZON_ASSOCIATE_TAG,
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1 font-bold text-slate-800 hover:bg-slate-100"
+              >
+                Amazonで確認 [PR]
+                <ExternalLink className="h-3 w-3" />
+              </a>
             </div>
           </div>
         </div>

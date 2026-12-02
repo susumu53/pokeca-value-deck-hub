@@ -50,6 +50,36 @@ export type GradeType = 'PSA10' | 'ARS10' | 'ARS10+' | 'BGS10';
 
 export type PriceDriver = 'competitive' | 'collector' | 'scarcity' | 'both';
 
+export type MarketSourceType = 'rakuten_api' | 'manual_csv' | 'demo_seed';
+
+export interface MarketEvidence {
+  isLive: boolean;
+  sourceType: MarketSourceType;
+  shopName: string | null;
+  evidenceUrl: string | null;
+  thumbnailUrl: string | null;
+  fetchedAt: string | null;
+  note?: string;
+}
+
+export interface LiveMarketSnapshotEntry {
+  sourceType: 'rakuten_api' | 'manual_csv';
+  shopMinPrice?: number | null;
+  fleaMarketMedian?: number | null;
+  buybackMaxPrice?: number | null;
+  stockCount?: number;
+  shopName: string | null;
+  evidenceUrl: string | null;
+  thumbnailUrl: string | null;
+  fetchedAt: string;
+  note?: string;
+}
+
+export interface LiveMarketSnapshot {
+  updatedAt: string | null;
+  cards: Record<string, LiveMarketSnapshotEntry>;
+}
+
 export interface LogicalCard {
   id: string;
   name: string;
@@ -100,6 +130,7 @@ export interface PhysicalCard {
   ungraded: ThreeAxisPrice;
   graded: Partial<Record<GradeType, GradedPriceEntry>>;
   priceHistory30d: PriceHistoryPoint[];
+  marketEvidence?: MarketEvidence;
 }
 
 export type DeckTier = 'Tier 1' | 'Tier 2' | 'Tier 3';

@@ -43,8 +43,18 @@ export function Footer() {
             </p>
           </div>
         </div>
-        <div className="mt-8 border-t border-slate-800 pt-6 text-center text-[11px] text-slate-500">
-          © 2026 Pokeca Value &amp; Deck Hub (Unofficial Fan Site / MVP Prototype with Demo Data)
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 pt-6 text-[11px] text-slate-500">
+          <span>
+            © 2026 Pokeca Value &amp; Deck Hub (Unofficial Fan Site / MVP Prototype with Demo Data)
+          </span>
+          <a
+            href="https://webservice.rakuten.co.jp/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-slate-400 hover:text-white hover:underline"
+          >
+            Supported by Rakuten Developers
+          </a>
         </div>
       </div>
     </footer>

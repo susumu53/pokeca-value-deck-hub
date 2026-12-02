@@ -9,7 +9,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "lint": "tsc --noEmit",
-    "deploy": "node scripts/deploy-pages.mjs"
+    "deploy": "node scripts/deploy-pages.mjs",
+    "sync:rakuten": "node scripts/sync-rakuten-prices.mjs",
+    "sync:csv": "node scripts/sync-csv-prices.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.475.0",
