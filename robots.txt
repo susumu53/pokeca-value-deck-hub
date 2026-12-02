@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://susumu53.github.io/pokeca-value-deck-hub/sitemap.xml
