@@ -27,8 +27,17 @@ if (fs.existsSync(gitInOut)) {
   fs.rmSync(gitInOut, { recursive: true, force: true });
 }
 
+function quoteIfNeeded(arg) {
+  if (!useShell) return arg;
+  return /[\s"&|<>^()]/.test(arg) ? `"${arg.replace(/"/g, '\\"')}"` : arg;
+}
+
 function runGit(args) {
-  execFileSync('git', args, { cwd: outDir, stdio: 'inherit', shell: useShell });
+  execFileSync('git', args.map(quoteIfNeeded), {
+    cwd: outDir,
+    stdio: 'inherit',
+    shell: useShell,
+  });
 }
 
 runGit(['init', '-b', 'gh-pages']);
