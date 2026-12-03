@@ -82,14 +82,20 @@ npm.cmd run blog:auto
 
 ---
 
-## GitHub Actions による毎日自動投稿（JST 08:00）
+## 方法A：Windows ローカル自動投稿（推奨・実績あり）
 
-`.github/workflows/seesaa-auto-publish.yml` を配置済みです。GitHub リポジトリの `Settings > Secrets and variables > Actions` に以下を登録してください：
+Seesaa 側のサーバーは海外クラウドIP（GitHub Actions 等）からの `/rpc` アクセスを `403 Forbidden` で遮断する場合があるため、日本国内の Windows PC から実行する運用を推奨します。
 
-- **必須**: `SEESAA_EMAIL`, `SEESAA_PASSWORD`
-- **任意**: `SEESAA_BLOG_ID`（未設定時は `4681940`）, `SEESAA_BLOG_SUBDOMAIN`（未設定時は `syoshinsya2525`）, `GEMINI_API_KEY`, `YAHOO_APP_ID`, `YAHOO_REFERER`, `VALUECOMMERCE_SID`, `VALUECOMMERCE_PID`, `NEXT_PUBLIC_AMAZON_ASSOCIATE_TAG`
+### ワンクリック実行（`.bat` ファイル）
+1. **`ポケカ接続テスト.bat`**: `.env.local` の認証確認・BlogID（`4681940`）およびカテゴリ一覧を確認します。
+2. **`ポケカブログ自動投稿.bat`**: 最新データ同期（`sync:all`）→ 記事生成 → `https://syoshinsya2525.seesaa.net/` へ即時公開し、`logs/autopost-YYYY-MM-DD.log` にログを残します。
+3. **`毎日自動投稿を登録.bat`**: Windows タスクスケジューラに **`PokecaSeesaaAutoPost`**（毎日 08:00 JST・スリープ復帰後キャッチアップ有効）を登録します。解除したい場合は `scripts/unregister-windows-task.ps1` を実行してください。
 
-Actions タブの `workflow_dispatch` から手動で記事種別や `dry-run` / `draft` / `publish` を指定してテスト実行も可能です。
+---
+
+## GitHub Actions ワークフロー（参考・停止推奨）
+
+`.github/workflows/seesaa-auto-publish.yml` はデータ同期・テストまでを自動実行できますが、Seesaa XML-RPC が海外IPを403ブロックする環境では最終ステップが失敗します。ローカル（方法A）で運用する場合は、毎日のエラー通知を防ぐため GitHub リポジトリの `Actions > Seesaa Auto Publish Pokeca Financial Blog > ... > Disable workflow` で定期実行を無効化してください。
 
 ---
 

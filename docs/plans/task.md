@@ -10,3 +10,4 @@
 | step-8 | Verify tests, TypeScript check, 4 article previews, and dry-run publish | done | 10 suites / 28 tests pass, tsc pass, 4 previews + dry-run pass |
 | step-9 | Update Seesaa XML-RPC client, CLI, workflow, and tests for BlogID 4681940 resolution | done | 10 suites / 28 tests pass, tsc pass, dry-run pass |
 | step-10 | Push refactored codebase to origin/main and register available GitHub Secrets | done | Registered 4 secrets; pushed main (workflow checked separately) |
+| step-11 | Implement Windows local auto-post scripts, one-click .bat launchers, and Task Scheduler registration | done | Registered PokecaSeesaaAutoPost (08:00 daily), verified dry-run log |
