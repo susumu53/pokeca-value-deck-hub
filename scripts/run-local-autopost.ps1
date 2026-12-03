@@ -1,4 +1,4 @@
-﻿param(
+param(
   [switch]$SkipSync,
   [switch]$Draft,
   [switch]$DryRun,

@@ -1,3 +1,15 @@
 {
-  "records": []
+  "records": [
+    {
+      "publishedAt": "2026-12-03T02:39:47.144Z",
+      "asOfDateJst": "2026-12-03",
+      "articleType": "daily-market",
+      "dedupeKey": "daily-market:2026-12-03",
+      "title": "【2026-12-03 ポケカ資産市況】平均換金率77.5%・高騰＆低スプレッド銘柄分析",
+      "categoryName": "市況レポート",
+      "postId": "18222503",
+      "postUrl": "https://pokmon.doorblog.jp/archives/18222503.html",
+      "publishMode": "publish"
+    }
+  ]
 }

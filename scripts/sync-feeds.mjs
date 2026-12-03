@@ -75,7 +75,7 @@ for (const feed of FEEDS) {
   try {
     const res = await fetch(feed.url, {
       headers: {
-        'User-Agent': 'PokecaValueDeckHub/1.0 (+https://susumu53.github.io/pokeca-value-deck-hub/)',
+        'User-Agent': 'PokecaAssetResearchBlog/1.0 (+https://pokmon.doorblog.jp/)',
       },
     });
     if (!res.ok) {

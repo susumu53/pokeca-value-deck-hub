@@ -8,11 +8,16 @@
   - ショップ売値（Ask）・フリマ中央値（Mid）・店舗最高買取額（Bid）の3軸から、**Bid/Askスプレッド率**・**実質換金率（Bid/Ask）**・**30日ボラティリティ**・**最大下落率（MDD）**を算出。
   - PSA10 / ARS10 / ARS10+ / BGS10 の鑑定プレミアム倍率と想定鑑定コスト控除後の理論裁定余地を評価。
   - Limitless TCG の大会メタ採用シェアとレギュレーション残存期間（`H / I / J`）による償還リスク分類。
-- **4種の金融記事ラインナップ（曜日自動ローテーション）**
-  - `daily-market`（月・木）→ カテゴリ `市況レポート`
-  - `card-valuation`（火・金・日）→ カテゴリ `個別銘柄分析`（`data/publish-history.json` により未投稿・最古銘柄を自動巡回）
-  - `grading-spread`（水）→ カテゴリ `鑑定・プレミアム分析`
-  - `exit-strategy`（土）→ カテゴリ `出口戦略・流動性`
+- **7種の金融記事ラインナップ（曜日自動ローテーション）**
+  - 月: `high-value-ranking`（`高額ランキング`）— 未鑑定・PSA10・ARS10+・欧州Cardmarket比較TOP10
+  - 火: `spread-exit`（`スプレッド・出口戦略`）— 売値と買値ギャップ・換金率＆フリマ6社手取り比較
+  - 水: `grading-spread`（`鑑定・プレミアム分析`）— PSA10 / ARS10+ 倍率＆鑑定コスト損益分岐点
+  - 木: `catalyst-watchlist`（`注目銘柄・高騰予兆`）— 大会シェア×在庫薄×欧州価格差×公式RSSの4重シグナル
+  - 金: `deck-cost-analysis`（`デッキ構築コスト`）— 環境上位デッキの最安通常版 vs フルレート予算比較
+  - 土: `card-valuation`（`個別銘柄分析`）— 単一カードの徹底バリュエーション（`data/publish-history.json` 自動巡回）
+  - 日: `asset-history`（`高額カード史・解説`）— 過去高額化した銘柄の5大要因と現行相場への教訓
+- **独自の日次価格ログ蓄積 (`data/daily-price-log.json`)**
+  - `npm.cmd run sync:log`（または `sync:all`）で Yahoo!実測価格・在庫数・TCGdex欧州相場を日次蓄積（最大90日）。
 - **ハイブリッド記事生成 (`src/blog/geminiEnhancer.ts`)**
   - 価格・表・チャート・PR表記・免責はTypeScriptで100%厳密生成。
   - `GEMINI_API_KEY` が設定されている場合のみ市況解説コラムを Gemini API で補強し、未設定またはAPI異常時は費用0円のルールベース解説へ自動フォールバックします。

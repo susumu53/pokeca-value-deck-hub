@@ -15,7 +15,7 @@ function sleep(ms) {
 async function fetchJson(url) {
   const res = await fetch(url, {
     headers: {
-      'User-Agent': 'PokecaValueDeckHub/1.0 (+https://susumu53.github.io/pokeca-value-deck-hub/)',
+      'User-Agent': 'PokecaAssetResearchBlog/1.0 (+https://pokmon.doorblog.jp/)',
     },
   });
   if (!res.ok) {

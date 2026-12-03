@@ -51,7 +51,15 @@ export function loadCardCatalog(rootDir) {
 }
 
 export function loadMarketSyncModule(rootDir) {
-  const filePath = path.join(rootDir, 'src', 'lib', 'marketSync.ts');
+  return loadTsModule(rootDir, path.join('src', 'lib', 'marketSync.ts'));
+}
+
+export function loadDailyPriceLogModule(rootDir) {
+  return loadTsModule(rootDir, path.join('src', 'lib', 'dailyPriceLog.ts'));
+}
+
+function loadTsModule(rootDir, relativePath) {
+  const filePath = path.join(rootDir, relativePath);
   const source = fs.readFileSync(filePath, 'utf8');
   const transpiled = ts.transpileModule(source, {
     compilerOptions: {

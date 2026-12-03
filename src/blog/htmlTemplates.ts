@@ -1,5 +1,6 @@
 import { escapeHtml } from '@/blog/compliance';
 import { GeneratedArticle } from '@/blog/types';
+import { CrossCheckLink } from '@/data/referenceEcosystem';
 import { CardFinancialProfile } from '@/lib/financialMetrics';
 import { formatYen, getOfficialCardSearchUrl, RARITY_LABELS } from '@/lib/format';
 import {
@@ -142,6 +143,21 @@ export function renderCardLinkRow(
       : '';
 
   return `<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:12px 14px;margin:10px 0;background:#ffffff;border:1px solid #cbd5e1;border-radius:8px;">${thumbHtml}<div style="flex:1 1 260px;"><div style="font-size:14px;font-weight:700;color:#0f172a;">${escapeHtml(logicalCard.name)} [${escapeHtml(physicalCard.setCode)} ${escapeHtml(physicalCard.cardNumber)} / ${escapeHtml(rarityLabel)}]</div><div style="font-size:12px;color:#475569;margin:4px 0 8px 0;">ショップ最安(Ask): <strong>${escapeHtml(formatYen(profile.askPrice))}</strong> ／ フリマ中央(Mid): <strong>${escapeHtml(formatYen(profile.midPrice))}</strong> ／ 最高買取(Bid): <strong>${escapeHtml(formatYen(profile.bidPrice))}</strong>（${escapeHtml(profile.quoteSourceLabel)}）</div><div style="display:flex;flex-wrap:wrap;gap:6px;">${evidenceLinkHtml}<a href="${escapeHtml(yahooUrl)}" target="_blank" rel="nofollow noopener noreferrer" style="display:inline-block;padding:5px 10px;background:#fef2f2;color:#b91c1c;border:1px solid #fca5a5;text-decoration:none;border-radius:5px;font-size:12px;font-weight:700;">Yahoo!検索</a><a href="${escapeHtml(rakutenUrl)}" target="_blank" rel="nofollow noopener noreferrer" style="display:inline-block;padding:5px 10px;background:#fff1f2;color:#be123c;border:1px solid #fda4af;text-decoration:none;border-radius:5px;font-size:12px;font-weight:700;">楽天検索</a><a href="${escapeHtml(amazonUrl)}" target="_blank" rel="nofollow noopener noreferrer" style="display:inline-block;padding:5px 10px;background:#fffbeb;color:#b45309;border:1px solid #fcd34d;text-decoration:none;border-radius:5px;font-size:12px;font-weight:700;">Amazon検索</a><a href="${escapeHtml(officialUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:5px 10px;background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;text-decoration:none;border-radius:5px;font-size:12px;">公式カード情報(テキスト検索)</a></div></div></div>`;
+}
+
+export function renderCrossCheckLinksBox(
+  title: string,
+  links: CrossCheckLink[],
+  subtitle: string = '各相場サイト・大会データベースで最新実勢を直接照合できる横断リンク（非公式連携・テキストリンク）',
+): string {
+  const chipsHtml = links
+    .map(
+      (link) =>
+        `<a href="${escapeHtml(link.url)}" target="_blank" rel="nofollow noopener noreferrer" style="display:inline-block;padding:6px 10px;background:#ffffff;border:1px solid #cbd5e1;border-radius:6px;text-decoration:none;color:#0f172a;font-size:12px;line-height:1.4;"><strong style="color:#1e293b;">${escapeHtml(link.name)}</strong> <span style="display:inline-block;padding:1px 5px;background:#e2e8f0;color:#475569;border-radius:4px;font-size:10px;font-weight:700;">${escapeHtml(link.badge)}</span><div style="font-size:10px;color:#64748b;margin-top:2px;">${escapeHtml(link.description)}</div></a>`,
+    )
+    .join('');
+
+  return `<div style="margin:18px 0;padding:14px 16px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;"><div style="font-size:14px;font-weight:700;color:#0f172a;">${escapeHtml(title)}</div><div style="font-size:12px;color:#64748b;margin:3px 0 10px 0;">${escapeHtml(subtitle)}</div><div style="display:flex;flex-wrap:wrap;gap:8px;">${chipsHtml}</div></div>`;
 }
 
 export function renderPreviewDocument(article: GeneratedArticle): string {

@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { BlogArticleType } from '@/blog/types';
+import { HistoricalAssetCaseStudy } from '@/data/historicalAssets';
 import { CardFinancialProfile } from '@/lib/financialMetrics';
 
 export interface PublishRecord {
@@ -14,6 +15,7 @@ export interface PublishRecord {
   postUrl: string;
   publishMode: 'publish' | 'draft';
   targetCardId?: string;
+  targetHistoryId?: string;
 }
 
 export interface PublishHistory {
@@ -100,4 +102,33 @@ export function selectNextCardForValuation(
   });
 
   return sortedByOldest[0];
+}
+
+export function selectNextHistoricalAsset(
+  cases: HistoricalAssetCaseStudy[],
+  history: PublishHistory,
+): HistoricalAssetCaseStudy {
+  if (cases.length === 0) {
+    throw new Error('歴史ケーススタディデータが存在しません。');
+  }
+
+  const lastPublishedById = new Map<string, string>();
+  for (const rec of history.records) {
+    if (rec.articleType !== 'asset-history' || !rec.targetHistoryId) continue;
+    const prev = lastPublishedById.get(rec.targetHistoryId);
+    if (!prev || rec.publishedAt > prev) {
+      lastPublishedById.set(rec.targetHistoryId, rec.publishedAt);
+    }
+  }
+
+  const unposted = cases.find((item) => !lastPublishedById.has(item.id));
+  if (unposted) {
+    return unposted;
+  }
+
+  return [...cases].sort((a, b) => {
+    const timeA = lastPublishedById.get(a.id) ?? '';
+    const timeB = lastPublishedById.get(b.id) ?? '';
+    return timeA.localeCompare(timeB);
+  })[0];
 }

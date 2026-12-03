@@ -134,6 +134,7 @@ async function main(): Promise<void> {
     postUrl: result.postUrl,
     publishMode: result.publishMode,
     targetCardId: article.targetCardId,
+    targetHistoryId: article.targetHistoryId,
   });
   writePublishHistory(nextHistory);
 

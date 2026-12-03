@@ -1,22 +1,37 @@
 import { describe, expect, it } from 'vitest';
 import { generateBlogArticle, resolveAutoArticleType } from '@/blog/articleGenerator';
-import { selectNextCardForValuation } from '@/blog/publishHistory';
+import {
+  selectNextCardForValuation,
+  selectNextHistoricalAsset,
+} from '@/blog/publishHistory';
+import { BlogArticleType } from '@/blog/types';
+import { HISTORICAL_ASSET_CASE_STUDIES } from '@/data/historicalAssets';
 import { buildAllFinancialProfiles } from '@/lib/financialMetrics';
 import { getDecks, getLogicalCards, getPhysicalCards } from '@/lib/repository';
 
 describe('articleGenerator and publishHistory', () => {
-  it('rotates article types predictably by JST day of week', () => {
-    expect(resolveAutoArticleType('2026-11-30')).toBe('daily-market'); // Mon
-    expect(resolveAutoArticleType('2026-12-01')).toBe('card-valuation'); // Tue
+  it('rotates all 7 weekly article types across Mon-Sun in JST', () => {
+    expect(resolveAutoArticleType('2026-11-30')).toBe('high-value-ranking'); // Mon
+    expect(resolveAutoArticleType('2026-12-01')).toBe('spread-exit'); // Tue
     expect(resolveAutoArticleType('2026-12-02')).toBe('grading-spread'); // Wed
-    expect(resolveAutoArticleType('2026-12-03')).toBe('daily-market'); // Thu
-    expect(resolveAutoArticleType('2026-12-04')).toBe('card-valuation'); // Fri
-    expect(resolveAutoArticleType('2026-12-05')).toBe('exit-strategy'); // Sat
-    expect(resolveAutoArticleType('2026-12-06')).toBe('card-valuation'); // Sun
+    expect(resolveAutoArticleType('2026-12-03')).toBe('catalyst-watchlist'); // Thu
+    expect(resolveAutoArticleType('2026-12-04')).toBe('deck-cost-analysis'); // Fri
+    expect(resolveAutoArticleType('2026-12-05')).toBe('card-valuation'); // Sat
+    expect(resolveAutoArticleType('2026-12-06')).toBe('asset-history'); // Sun
   });
 
-  it('generates all 4 article types with valid compliance checks in rule-based mode', async () => {
-    const types = ['daily-market', 'card-valuation', 'grading-spread', 'exit-strategy'] as const;
+  it('generates all 9 supported article types with valid compliance checks and cross-check links', async () => {
+    const types: BlogArticleType[] = [
+      'high-value-ranking',
+      'spread-exit',
+      'grading-spread',
+      'catalyst-watchlist',
+      'deck-cost-analysis',
+      'card-valuation',
+      'asset-history',
+      'daily-market',
+      'exit-strategy',
+    ];
 
     for (const articleType of types) {
       const article = await generateBlogArticle({
@@ -26,34 +41,64 @@ describe('articleGenerator and publishHistory', () => {
       });
 
       expect(article.articleType).toBe(articleType);
-      expect(article.compliance.valid, `${articleType} errors: ${article.compliance.errors.join('; ')}`).toBe(true);
+      expect(
+        article.compliance.valid,
+        `${articleType} errors: ${article.compliance.errors.join('; ')}`,
+      ).toBe(true);
       expect(article.htmlBody).toContain('data-compliance="pr-disclosure"');
       expect(article.htmlBody).toContain('data-compliance="financial-disclaimer"');
       expect(article.htmlBody).not.toContain('<script');
       expect(article.generatedBy).toBe('rule-based');
+
+      if (articleType === 'deck-cost-analysis') {
+        expect(article.htmlBody).toContain('ポケカ飯');
+        expect(article.htmlBody).toContain('ポケカ入賞デッキ');
+      }
+      if (articleType === 'high-value-ranking' || articleType === 'card-valuation') {
+        expect(article.htmlBody).toContain('トレチャート');
+        expect(article.htmlBody).toContain('PriceCharting');
+      }
     }
   });
 
-  it('selects unposted card first and falls back to oldest posted card', () => {
+  it('selects unposted card and unposted historical case first, then rotates oldest', () => {
     const profiles = buildAllFinancialProfiles(getLogicalCards(), getPhysicalCards(), getDecks());
-    const first = selectNextCardForValuation(profiles, { records: [] });
-    const second = selectNextCardForValuation(profiles, {
+    const firstCard = selectNextCardForValuation(profiles, { records: [] });
+    const secondCard = selectNextCardForValuation(profiles, {
       records: [
         {
           publishedAt: '2026-12-03T00:00:00Z',
           asOfDateJst: '2026-12-03',
           articleType: 'card-valuation',
-          dedupeKey: `card-valuation:${first.physicalCard.id}:2026-12-03`,
+          dedupeKey: `card-valuation:${firstCard.physicalCard.id}:2026-12-03`,
           title: 'test',
           categoryName: '個別銘柄分析',
           postId: '100',
           postUrl: 'https://pokmon.doorblog.jp/archives/100.html',
           publishMode: 'publish',
-          targetCardId: first.physicalCard.id,
+          targetCardId: firstCard.physicalCard.id,
         },
       ],
     });
+    expect(secondCard.physicalCard.id).not.toBe(firstCard.physicalCard.id);
 
-    expect(second.physicalCard.id).not.toBe(first.physicalCard.id);
+    const firstCase = selectNextHistoricalAsset(HISTORICAL_ASSET_CASE_STUDIES, { records: [] });
+    const secondCase = selectNextHistoricalAsset(HISTORICAL_ASSET_CASE_STUDIES, {
+      records: [
+        {
+          publishedAt: '2026-12-03T00:00:00Z',
+          asOfDateJst: '2026-12-03',
+          articleType: 'asset-history',
+          dedupeKey: `asset-history:${firstCase.id}:2026-12-03`,
+          title: 'test',
+          categoryName: '高額カード史・解説',
+          postId: '101',
+          postUrl: 'https://pokmon.doorblog.jp/archives/101.html',
+          publishMode: 'publish',
+          targetHistoryId: firstCase.id,
+        },
+      ],
+    });
+    expect(secondCase.id).not.toBe(firstCase.id);
   });
 });

@@ -1,7 +1,12 @@
 export type BlogArticleType =
-  | 'daily-market'
-  | 'card-valuation'
+  | 'high-value-ranking'
+  | 'spread-exit'
   | 'grading-spread'
+  | 'catalyst-watchlist'
+  | 'deck-cost-analysis'
+  | 'card-valuation'
+  | 'asset-history'
+  | 'daily-market'
   | 'exit-strategy';
 
 export interface ArticleComplianceResult {
@@ -20,6 +25,7 @@ export interface GeneratedArticle {
   generatedBy: 'gemini' | 'rule-based';
   model?: string;
   targetCardId?: string;
+  targetHistoryId?: string;
   compliance: ArticleComplianceResult;
 }
 
