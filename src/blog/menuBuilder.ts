@@ -1,0 +1,420 @@
+import { escapeHtml } from '@/blog/compliance';
+
+export interface NavMenuItem {
+  id: string;
+  label: string;
+  icon: string;
+  categoryName?: string;
+  url?: string;
+  badge?: string;
+  external?: boolean;
+}
+
+export const PRIMARY_MENU_ITEMS: readonly NavMenuItem[] = [
+  { id: 'home', label: 'ホーム', icon: '🏠' },
+  { id: 'ranking', label: '高額ランキング', icon: '👑', categoryName: '高額ランキング' },
+  { id: 'spread', label: 'スプレッド・出口', icon: '⚖️', categoryName: 'スプレッド・出口戦略' },
+  { id: 'grading', label: '鑑定プレミアム', icon: '💎', categoryName: '鑑定・プレミアム分析' },
+  { id: 'catalyst', label: '注目・高騰予兆', icon: '📈', categoryName: '注目銘柄・高騰予兆' },
+  { id: 'deck', label: 'デッキ構築費', icon: '🃏', categoryName: 'デッキ構築コスト' },
+  { id: 'valuation', label: '個別銘柄分析', icon: '🔍', categoryName: '個別銘柄分析' },
+] as const;
+
+export const FEATURED_MENU_ITEMS: readonly NavMenuItem[] = [
+  {
+    id: 'history',
+    label: '高額カード史',
+    icon: '📜',
+    categoryName: '高額カード史・解説',
+    badge: '特集',
+  },
+  {
+    id: 'daily',
+    label: '市況レポート',
+    icon: '📊',
+    categoryName: '市況レポート',
+    badge: 'DATA',
+  },
+  {
+    id: 'official',
+    label: '公式カード検索(テキスト)',
+    icon: '🔗',
+    url: 'https://www.pokemon-card.com/card-search/',
+    badge: '公式',
+    external: true,
+  },
+] as const;
+
+export function extractLivedoorCategoryMap(html: string): Record<string, string> {
+  const map: Record<string, string> = {};
+  const regex =
+    /<a\b[^>]*href=["'](https?:\/\/[^"']*\/archives\/cat_\d+\.html)["'][^>]*>([\s\S]*?)<\/a>/gi;
+
+  for (const match of html.matchAll(regex)) {
+    const url = match[1].trim();
+    const rawText = match[2].replace(/<[^>]+>/g, '').trim();
+    const cleanName = rawText.replace(/\s*\(\d+\)\s*$/, '').trim();
+    if (cleanName && !map[cleanName]) {
+      map[cleanName] = url;
+    }
+  }
+  return map;
+}
+
+export function resolveMenuItemHref(
+  item: NavMenuItem,
+  categoryMap: Record<string, string>,
+  blogUrl: string,
+): string {
+  const cleanBase = `${blogUrl.replace(/\/+$/, '')}/`;
+  if (item.url) {
+    return item.url;
+  }
+  if (!item.categoryName) {
+    return cleanBase;
+  }
+  if (categoryMap[item.categoryName]) {
+    return categoryMap[item.categoryName];
+  }
+  return `${cleanBase}search?q=${encodeURIComponent(item.categoryName)}`;
+}
+
+export function buildGlobalNavMenuHtml(
+  categoryMap: Record<string, string>,
+  blogUrl: string = 'https://pokmon.doorblog.jp/',
+): string {
+  const cleanBase = `${blogUrl.replace(/\/+$/, '')}/`;
+
+  const primaryLinks = PRIMARY_MENU_ITEMS.map((item) => {
+    const href = resolveMenuItemHref(item, categoryMap, cleanBase);
+    const dataCat = item.categoryName ? ` data-cat="${escapeHtml(item.categoryName)}"` : ' data-home="1"';
+    return `    <a href="${escapeHtml(href)}" class="pk-gnav-link"${dataCat}>
+      <span class="pk-gnav-icon">${item.icon}</span>
+      <span class="pk-gnav-text">${escapeHtml(item.label)}</span>
+    </a>`;
+  }).join('\n');
+
+  const featuredLinks = FEATURED_MENU_ITEMS.map((item) => {
+    const href = resolveMenuItemHref(item, categoryMap, cleanBase);
+    const dataCat = item.categoryName ? ` data-cat="${escapeHtml(item.categoryName)}"` : '';
+    const extAttrs = item.external ? ' target="_blank" rel="noopener noreferrer"' : '';
+    const badgeHtml = item.badge
+      ? `\n        <span class="pk-gnav-pill">${escapeHtml(item.badge)}</span>`
+      : '';
+    return `      <a href="${escapeHtml(href)}" class="pk-gnav-sublink"${dataCat}${extAttrs}>
+        <span class="pk-gnav-subicon">${item.icon}</span>
+        <span class="pk-gnav-subtext">${escapeHtml(item.label)}</span>${badgeHtml}
+      </a>`;
+  }).join('\n');
+
+  return `<!-- ========================================================
+     【Livedoor ブログヘッダー直下用】ホームページ風グローバルナビ (2段構成)
+     管理画面:「デザイン/PC」>「カスタマイズ」のトップページ・個別記事・カテゴリへ貼付
+     ======================================================== -->
+<nav id="pokeca-global-nav" class="pk-gnav-container" aria-label="メインメニュー">
+  <div class="pk-gnav-inner">
+${primaryLinks}
+  </div>
+  <div class="pk-gnav-subbar">
+    <div class="pk-gnav-subbar-inner">
+      <span class="pk-gnav-subbar-label">FEATURED</span>
+${featuredLinks}
+    </div>
+  </div>
+</nav>
+
+<style>
+.pk-gnav-container {
+  width: 100%;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  border-top: 2px solid #f59e0b;
+  border-bottom: 2px solid rgba(245, 158, 11, 0.35);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.22);
+  margin: 0 0 24px 0;
+  position: relative;
+  z-index: 99;
+}
+.pk-gnav-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.pk-gnav-inner::-webkit-scrollbar {
+  display: none;
+}
+.pk-gnav-link {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 12px;
+  color: #f8fafc !important;
+  text-decoration: none !important;
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+.pk-gnav-link:hover,
+.pk-gnav-link.is-active {
+  color: #fbbf24 !important;
+  background: rgba(255, 255, 255, 0.08);
+  border-bottom: 3px solid #f59e0b;
+}
+.pk-gnav-icon {
+  font-size: 15px;
+}
+.pk-gnav-subbar {
+  background: rgba(2, 6, 23, 0.65);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 8px 10px;
+}
+.pk-gnav-subbar-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.pk-gnav-subbar-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.pk-gnav-sublink {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e2e8f0 !important;
+  text-decoration: none !important;
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+.pk-gnav-sublink:hover {
+  background: rgba(245, 158, 11, 0.2);
+  border-color: #f59e0b;
+  color: #ffffff !important;
+}
+.pk-gnav-pill {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #f59e0b;
+  color: #0f172a;
+}
+@media (max-width: 768px) {
+  .pk-gnav-inner {
+    justify-content: flex-start;
+  }
+  .pk-gnav-link {
+    padding: 10px 11px;
+    font-size: 13px;
+  }
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var nav = document.getElementById("pokeca-global-nav");
+  if (!nav) return;
+
+  // サイドバーのカテゴリ一覧から最新の cat_XXXXXX.html URL を自動取得してリンクを昇格
+  var sidebarLinks = document.querySelectorAll('#sidebar a[href*="cat_"], [id^="plugin-categorize"] a[href*="cat_"]');
+  var catMap = {};
+  sidebarLinks.forEach(function (a) {
+    var name = (a.textContent || "").replace(/\\s*\\(\\d+\\)\\s*$/, "").trim();
+    if (name && a.href && !catMap[name]) {
+      catMap[name] = a.href;
+    }
+  });
+
+  var currentUrl = window.location.href.split("#")[0];
+  var navLinks = nav.querySelectorAll("a[data-cat], a[data-home]");
+  navLinks.forEach(function (link) {
+    var catName = link.getAttribute("data-cat");
+    if (catName && catMap[catName]) {
+      link.href = catMap[catName];
+    }
+    var cleanHref = link.href.split("#")[0];
+    if (cleanHref === currentUrl || (link.hasAttribute("data-home") && window.location.pathname === "/")) {
+      link.classList.add("is-active");
+    }
+  });
+});
+</script>`;
+}
+
+export function buildMobileHeaderMenuHtml(
+  categoryMap: Record<string, string>,
+  blogUrl: string = 'https://pokmon.doorblog.jp/',
+): string {
+  const cleanBase = `${blogUrl.replace(/\/+$/, '')}/`;
+  const allItems = [...PRIMARY_MENU_ITEMS, ...FEATURED_MENU_ITEMS.slice(0, 2)];
+
+  const linksHtml = allItems
+    .map((item) => {
+      const href = resolveMenuItemHref(item, categoryMap, cleanBase);
+      return `<a href="${escapeHtml(href)}" style="display:inline-block;padding:7px 11px;margin-right:6px;background:rgba(255,255,255,0.1);border:1px solid rgba(245,158,11,0.45);border-radius:999px;color:#f8fafc;text-decoration:none;font-size:12px;font-weight:700;white-space:nowrap;">${item.icon} ${escapeHtml(item.label)}</a>`;
+    })
+    .join('');
+
+  return `<!-- ========================================================
+     【Livedoor スマホ版用】フリーエリア貼り付けナビゲーション
+     管理画面:「デザイン/スマホ」>「レイアウト」>「フリーエリア」へ貼付
+     ======================================================== -->
+<nav aria-label="スマホメニュー" style="background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);border-top:2px solid #f59e0b;border-bottom:2px solid #f59e0b;padding:10px 8px;margin:0 0 12px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap;">${linksHtml}</nav>`;
+}
+
+export function buildBlogCustomCss(): string {
+  return `/* ========================================================
+   【ポケカ資産リサーチ】ホームページ風カスタムCSS
+   ライブドアブログ管理画面:
+   「デザイン/PC」>「カスタマイズ」>「スタイルシート(CSS)」
+   の最下部に追記してください。
+   ======================================================== */
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif !important;
+  color: #1e293b !important;
+  background-color: #f1f5f9 !important;
+}
+
+/* ヘッダーの金融リサーチメディア風モダン化 */
+#blog-header {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #334155 100%) !important;
+  padding: 32px 20px !important;
+  text-align: center !important;
+  margin-bottom: 0 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+#blog-title a {
+  font-size: 28px !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.06em !important;
+  color: #f8fafc !important;
+  text-decoration: none !important;
+  display: inline-block;
+  text-shadow: 0 2px 10px rgba(15, 23, 42, 0.5);
+}
+
+#blog-title a:hover {
+  color: #fbbf24 !important;
+}
+
+#blog-description {
+  color: #cbd5e1 !important;
+  font-size: 13.5px !important;
+  margin-top: 8px !important;
+  font-weight: 500;
+}
+
+/* 記事カードレイアウト */
+.article {
+  background: #ffffff !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05) !important;
+  border: 1px solid #e2e8f0 !important;
+  margin-bottom: 26px !important;
+  padding: 24px !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.article:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08) !important;
+  border-color: #f59e0b !important;
+}
+
+.article-title a {
+  font-size: 20px !important;
+  font-weight: 800 !important;
+  color: #0f172a !important;
+  text-decoration: none !important;
+  line-height: 1.5 !important;
+}
+
+.article-title a:hover {
+  color: #b45309 !important;
+}
+
+.article-date {
+  color: #64748b !important;
+  font-size: 12.5px !important;
+  margin-bottom: 12px !important;
+}
+
+.article-continue a {
+  display: inline-block !important;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%) !important;
+  color: #fbbf24 !important;
+  border: 1px solid #f59e0b !important;
+  padding: 8px 20px !important;
+  border-radius: 999px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  margin-top: 14px !important;
+}
+
+.article-continue a:hover {
+  background: #f59e0b !important;
+  color: #0f172a !important;
+}
+
+/* サイドバーの整理 */
+.sidewrapper {
+  background: #ffffff !important;
+  border-radius: 10px !important;
+  border: 1px solid #e2e8f0 !important;
+  padding: 16px !important;
+  margin-bottom: 18px !important;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.03) !important;
+}
+
+.sidetitle {
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  color: #0f172a !important;
+  border-left: 4px solid #f59e0b !important;
+  padding-left: 10px !important;
+  margin-bottom: 12px !important;
+}
+
+@media (max-width: 768px) {
+  #blog-header {
+    padding: 22px 14px !important;
+  }
+  #blog-title a {
+    font-size: 21px !important;
+  }
+  .article {
+    padding: 16px !important;
+    border-radius: 10px !important;
+  }
+  .article-title a {
+    font-size: 17px !important;
+  }
+}
+`;
+}

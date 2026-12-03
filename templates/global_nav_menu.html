@@ -1,0 +1,196 @@
+<!-- ========================================================
+     【Livedoor ブログヘッダー直下用】ホームページ風グローバルナビ (2段構成)
+     管理画面:「デザイン/PC」>「カスタマイズ」のトップページ・個別記事・カテゴリへ貼付
+     ======================================================== -->
+<nav id="pokeca-global-nav" class="pk-gnav-container" aria-label="メインメニュー">
+  <div class="pk-gnav-inner">
+    <a href="https://pokmon.doorblog.jp/" class="pk-gnav-link" data-home="1">
+      <span class="pk-gnav-icon">🏠</span>
+      <span class="pk-gnav-text">ホーム</span>
+    </a>
+    <a href="https://pokmon.doorblog.jp/search?q=%E9%AB%98%E9%A1%8D%E3%83%A9%E3%83%B3%E3%82%AD%E3%83%B3%E3%82%B0" class="pk-gnav-link" data-cat="高額ランキング">
+      <span class="pk-gnav-icon">👑</span>
+      <span class="pk-gnav-text">高額ランキング</span>
+    </a>
+    <a href="https://pokmon.doorblog.jp/search?q=%E3%82%B9%E3%83%97%E3%83%AC%E3%83%83%E3%83%89%E3%83%BB%E5%87%BA%E5%8F%A3%E6%88%A6%E7%95%A5" class="pk-gnav-link" data-cat="スプレッド・出口戦略">
+      <span class="pk-gnav-icon">⚖️</span>
+      <span class="pk-gnav-text">スプレッド・出口</span>
+    </a>
+    <a href="https://pokmon.doorblog.jp/search?q=%E9%91%91%E5%AE%9A%E3%83%BB%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E3%83%A0%E5%88%86%E6%9E%90" class="pk-gnav-link" data-cat="鑑定・プレミアム分析">
+      <span class="pk-gnav-icon">💎</span>
+      <span class="pk-gnav-text">鑑定プレミアム</span>
+    </a>
+    <a href="https://pokmon.doorblog.jp/search?q=%E6%B3%A8%E7%9B%AE%E9%8A%98%E6%9F%84%E3%83%BB%E9%AB%98%E9%A8%B0%E4%BA%88%E5%85%86" class="pk-gnav-link" data-cat="注目銘柄・高騰予兆">
+      <span class="pk-gnav-icon">📈</span>
+      <span class="pk-gnav-text">注目・高騰予兆</span>
+    </a>
+    <a href="https://pokmon.doorblog.jp/search?q=%E3%83%87%E3%83%83%E3%82%AD%E6%A7%8B%E7%AF%89%E3%82%B3%E3%82%B9%E3%83%88" class="pk-gnav-link" data-cat="デッキ構築コスト">
+      <span class="pk-gnav-icon">🃏</span>
+      <span class="pk-gnav-text">デッキ構築費</span>
+    </a>
+    <a href="https://pokmon.doorblog.jp/search?q=%E5%80%8B%E5%88%A5%E9%8A%98%E6%9F%84%E5%88%86%E6%9E%90" class="pk-gnav-link" data-cat="個別銘柄分析">
+      <span class="pk-gnav-icon">🔍</span>
+      <span class="pk-gnav-text">個別銘柄分析</span>
+    </a>
+  </div>
+  <div class="pk-gnav-subbar">
+    <div class="pk-gnav-subbar-inner">
+      <span class="pk-gnav-subbar-label">FEATURED</span>
+      <a href="https://pokmon.doorblog.jp/search?q=%E9%AB%98%E9%A1%8D%E3%82%AB%E3%83%BC%E3%83%89%E5%8F%B2%E3%83%BB%E8%A7%A3%E8%AA%AC" class="pk-gnav-sublink" data-cat="高額カード史・解説">
+        <span class="pk-gnav-subicon">📜</span>
+        <span class="pk-gnav-subtext">高額カード史</span>
+        <span class="pk-gnav-pill">特集</span>
+      </a>
+      <a href="https://pokmon.doorblog.jp/archives/cat_281281.html" class="pk-gnav-sublink" data-cat="市況レポート">
+        <span class="pk-gnav-subicon">📊</span>
+        <span class="pk-gnav-subtext">市況レポート</span>
+        <span class="pk-gnav-pill">DATA</span>
+      </a>
+      <a href="https://www.pokemon-card.com/card-search/" class="pk-gnav-sublink" target="_blank" rel="noopener noreferrer">
+        <span class="pk-gnav-subicon">🔗</span>
+        <span class="pk-gnav-subtext">公式カード検索(テキスト)</span>
+        <span class="pk-gnav-pill">公式</span>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<style>
+.pk-gnav-container {
+  width: 100%;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  border-top: 2px solid #f59e0b;
+  border-bottom: 2px solid rgba(245, 158, 11, 0.35);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.22);
+  margin: 0 0 24px 0;
+  position: relative;
+  z-index: 99;
+}
+.pk-gnav-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.pk-gnav-inner::-webkit-scrollbar {
+  display: none;
+}
+.pk-gnav-link {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 12px;
+  color: #f8fafc !important;
+  text-decoration: none !important;
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+.pk-gnav-link:hover,
+.pk-gnav-link.is-active {
+  color: #fbbf24 !important;
+  background: rgba(255, 255, 255, 0.08);
+  border-bottom: 3px solid #f59e0b;
+}
+.pk-gnav-icon {
+  font-size: 15px;
+}
+.pk-gnav-subbar {
+  background: rgba(2, 6, 23, 0.65);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 8px 10px;
+}
+.pk-gnav-subbar-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.pk-gnav-subbar-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.pk-gnav-sublink {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e2e8f0 !important;
+  text-decoration: none !important;
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+.pk-gnav-sublink:hover {
+  background: rgba(245, 158, 11, 0.2);
+  border-color: #f59e0b;
+  color: #ffffff !important;
+}
+.pk-gnav-pill {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #f59e0b;
+  color: #0f172a;
+}
+@media (max-width: 768px) {
+  .pk-gnav-inner {
+    justify-content: flex-start;
+  }
+  .pk-gnav-link {
+    padding: 10px 11px;
+    font-size: 13px;
+  }
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var nav = document.getElementById("pokeca-global-nav");
+  if (!nav) return;
+
+  // サイドバーのカテゴリ一覧から最新の cat_XXXXXX.html URL を自動取得してリンクを昇格
+  var sidebarLinks = document.querySelectorAll('#sidebar a[href*="cat_"], [id^="plugin-categorize"] a[href*="cat_"]');
+  var catMap = {};
+  sidebarLinks.forEach(function (a) {
+    var name = (a.textContent || "").replace(/\s*\(\d+\)\s*$/, "").trim();
+    if (name && a.href && !catMap[name]) {
+      catMap[name] = a.href;
+    }
+  });
+
+  var currentUrl = window.location.href.split("#")[0];
+  var navLinks = nav.querySelectorAll("a[data-cat], a[data-home]");
+  navLinks.forEach(function (link) {
+    var catName = link.getAttribute("data-cat");
+    if (catName && catMap[catName]) {
+      link.href = catMap[catName];
+    }
+    var cleanHref = link.href.split("#")[0];
+    if (cleanHref === currentUrl || (link.hasAttribute("data-home") && window.location.pathname === "/")) {
+      link.classList.add("is-active");
+    }
+  });
+});
+</script>

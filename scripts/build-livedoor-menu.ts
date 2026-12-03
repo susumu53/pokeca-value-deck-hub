@@ -1,0 +1,114 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { loadEnvLocal } from '@/blog/envLoader';
+import { DEFAULT_LIVEDOOR_BLOG_URL } from '@/blog/livedoorAtomPub';
+import {
+  buildBlogCustomCss,
+  buildGlobalNavMenuHtml,
+  buildMobileHeaderMenuHtml,
+  extractLivedoorCategoryMap,
+} from '@/blog/menuBuilder';
+
+loadEnvLocal(process.cwd());
+
+const args = process.argv.slice(2);
+const isOffline = args.includes('--offline');
+const blogUrl =
+  (process.env.LIVEDOOR_BLOG_URL ?? DEFAULT_LIVEDOOR_BLOG_URL).trim() ||
+  DEFAULT_LIVEDOOR_BLOG_URL;
+
+const FALLBACK_CATEGORY_MAP: Record<string, string> = {
+  市況レポート: `${blogUrl.replace(/\/+$/, '')}/archives/cat_281281.html`,
+};
+
+async function fetchCategoryMap(): Promise<Record<string, string>> {
+  if (isOffline) {
+    return { ...FALLBACK_CATEGORY_MAP };
+  }
+
+  try {
+    const res = await fetch(blogUrl, {
+      headers: {
+        'User-Agent': 'PokecaAssetResearchBlog/1.0',
+      },
+      signal: AbortSignal.timeout(10000),
+    });
+    if (!res.ok) {
+      console.warn(`⚠ ${blogUrl} 取得失敗 (HTTP ${res.status})。既知カテゴリマップを使用します。`);
+      return { ...FALLBACK_CATEGORY_MAP };
+    }
+    const html = await res.text();
+    const extracted = extractLivedoorCategoryMap(html);
+    return { ...FALLBACK_CATEGORY_MAP, ...extracted };
+  } catch (err) {
+    console.warn(
+      `⚠ カテゴリ自動取得をスキップします: ${err instanceof Error ? err.message : String(err)}`,
+    );
+    return { ...FALLBACK_CATEGORY_MAP };
+  }
+}
+
+async function main(): Promise<void> {
+  const categoryMap = await fetchCategoryMap();
+  const rootDir = process.cwd();
+  const templatesDir = path.join(rootDir, 'templates');
+  const previewDir = path.join(rootDir, 'preview');
+
+  fs.mkdirSync(templatesDir, { recursive: true });
+  fs.mkdirSync(previewDir, { recursive: true });
+
+  const globalNavHtml = buildGlobalNavMenuHtml(categoryMap, blogUrl);
+  const mobileNavHtml = buildMobileHeaderMenuHtml(categoryMap, blogUrl);
+  const customCss = buildBlogCustomCss();
+
+  const globalNavPath = path.join(templatesDir, 'global_nav_menu.html');
+  const mobileNavPath = path.join(templatesDir, 'mobile_header_menu.html');
+  const cssPath = path.join(templatesDir, 'blog_custom_style.css');
+  const previewPath = path.join(previewDir, 'menu-preview.html');
+
+  fs.writeFileSync(globalNavPath, `${globalNavHtml}\n`, 'utf8');
+  fs.writeFileSync(mobileNavPath, `${mobileNavHtml}\n`, 'utf8');
+  fs.writeFileSync(cssPath, `${customCss}\n`, 'utf8');
+
+  const previewDoc = `<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ポケモンカードで金儲け - メニュープレビュー</title>
+  <style>${customCss}</style>
+</head>
+<body style="margin:0;">
+  <div id="blog-header">
+    <h1 id="blog-title"><a href="${blogUrl}">ポケモンカードで金儲け</a></h1>
+    <p id="blog-description">ポケモンカードを現物オルタナティブ資産として定量分析するリサーチブログ</p>
+  </div>
+  ${globalNavHtml}
+  <main style="max-width:980px;margin:0 auto;padding:0 16px;">
+    <article class="article">
+      <div class="article-date">2026-12-03</div>
+      <h2 class="article-title"><a href="#">【サンプル】ホームページ風メニュー＆デザイン適用イメージ</a></h2>
+      <p>管理画面に <code>global_nav_menu.html</code> と <code>blog_custom_style.css</code> を貼り付けると、このように表示されます。</p>
+      <div class="article-continue"><a href="#">記事を読む →</a></div>
+    </article>
+    <h3>スマホ版フリーエリア用プレビュー</h3>
+    ${mobileNavHtml}
+  </main>
+</body>
+</html>
+`;
+  fs.writeFileSync(previewPath, previewDoc, 'utf8');
+
+  console.log('✅ Livedoor ホームページ風メニュー・CSSを生成しました');
+  console.log(`  対象ブログ       : ${blogUrl}`);
+  console.log(`  検出カテゴリ数   : ${Object.keys(categoryMap).length}件 (${Object.keys(categoryMap).join(', ') || 'なし'})`);
+  console.log(`  PC用メニューHTML : ${globalNavPath}`);
+  console.log(`  スマホ用メニュー : ${mobileNavPath}`);
+  console.log(`  カスタムCSS      : ${cssPath}`);
+  console.log(`  プレビューHTML   : ${previewPath}`);
+}
+
+main().catch((err) => {
+  console.error('❌ メニュー生成エラー:', err instanceof Error ? err.message : err);
+  process.exit(1);
+});

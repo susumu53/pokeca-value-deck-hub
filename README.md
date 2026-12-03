@@ -90,6 +90,20 @@ npm.cmd run blog:auto
 
 ---
 
+## ホームページ風メニュー・デザイン適用 (`templates/`)
+
+```powershell
+# 最新カテゴリURLを取得してメニュータグ・CSSを再生成
+npm.cmd run blog:menu
+```
+
+生成されたファイルをライブドアブログ管理画面へ貼り付けると、ホームページ風の2段グローバルメニューが有効になります：
+1. **PC用CSS**: `デザイン/PC` > `カスタマイズ` > `スタイルシート(CSS)` の最下部に `templates/blog_custom_style.css` を追記
+2. **PC用メニューHTML**: `デザイン/PC` > `カスタマイズ` の「トップページ」「個別記事ページ」「カテゴリアーカイブ」にあるブログタイトル直下へ `templates/global_nav_menu.html` を貼付
+3. **スマホ用メニューHTML**: `デザイン/スマホ` > `レイアウト` > 上部フリーエリアへ `templates/mobile_header_menu.html` を貼付
+
+---
+
 ## テスト・検証コマンド
 ```powershell
 npm.cmd test

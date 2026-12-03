@@ -18,6 +18,7 @@
     "livedoor:check": "tsx scripts/livedoor-check.ts",
     "blog:generate": "tsx scripts/blog-generate.ts",
     "blog:publish": "tsx scripts/blog-publish.ts",
+    "blog:menu": "tsx scripts/build-livedoor-menu.ts",
     "blog:auto": "tsx scripts/blog-publish.ts --sync"
   },
   "devDependencies": {

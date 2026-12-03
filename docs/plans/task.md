@@ -13,3 +13,4 @@
 | step-11 | Implement Windows local auto-post scripts, one-click .bat launchers, and Task Scheduler registration | done | Registered PokecaSeesaaAutoPost (08:00 daily), verified dry-run log |
 | step-12 | Migrate auto-publisher from Seesaa XML-RPC to Livedoor Blog AtomPub (pokmon.doorblog.jp) | done | 10 suites / 29 tests pass, tsc pass, dry-run pass |
 | step-13 | Implement 7-type financial article engine, API/RSS intelligence, cross-check links, and daily price log | done | 11 suites / 33 tests, tsc pass, all 7 weekly previews + dry-run pass |
+| step-14 | Build Livedoor homepage-style global navigation menu tags, custom CSS, and category URL sync CLI | done | 12 suites / 36 tests pass, tsc pass, templates generated |
