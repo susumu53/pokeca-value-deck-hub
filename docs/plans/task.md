@@ -17,3 +17,4 @@
 | step-15 | Add original category eyecatch thumbnails, Livedoor AtomPub image upload, and backfill 8 live articles | done | 12 suites / 38 tests pass, tsc pass, 8/8 uploaded & backfilled on pokmon.doorblog.jp |
 | step-16 | Enlarge card images (180-230px), improve readability (30s summary, TOC, glossary, badges), and add affiliate system | done | 13 suites / 41 tests pass, tsc pass, 8/8 backfilled & verified live |
 | step-17 | Switch article & top-page thumbnails to live EC API Pokemon card images across all 8 categories | done | 13 suites / 42 tests pass, tsc pass, 8/8 backfilled & verified live |
+| step-18 | Configure ValueCommerce MyLink (sid=3791170, pid=892765216) across config, secrets, beacon & 8 live articles | done | 13 suites / 42 tests pass, tsc pass, 8/8 backfilled & verified live |

@@ -1989,6 +1989,14 @@ export async function generateBlogArticle(
     }
   }
 
+  if (affiliateConfig.valueCommerceSid && affiliateConfig.valueCommercePid) {
+    const vcBeacon = `<img src="https://ad.jp.ap.valuecommerce.com/servlet/gifbanner?sid=${encodeURIComponent(affiliateConfig.valueCommerceSid)}&amp;pid=${encodeURIComponent(affiliateConfig.valueCommercePid)}" width="1" height="1" alt="" style="width:1px;height:1px;border:0;display:inline;" />`;
+    draftArticle = {
+      ...draftArticle,
+      htmlBody: `${draftArticle.htmlBody}${vcBeacon}`,
+    };
+  }
+
   const compliance = validateArticleCompliance(draftArticle);
   return {
     ...draftArticle,

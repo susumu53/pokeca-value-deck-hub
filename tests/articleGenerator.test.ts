@@ -86,6 +86,12 @@ describe('articleGenerator and publishHistory', () => {
     const firstImgMatch = withThumb.htmlBody.match(/<img\b[^>]*src="([^"]+)"/i);
     expect(firstImgMatch?.[1]).toContain('item-shopping.c.yimg.jp');
     expect(withThumb.htmlBody).toMatch(/width:(185px|180px|100%;max-width:210px|230px)/);
+    expect(withThumb.htmlBody).toContain(
+      'ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&amp;pid=892765216',
+    );
+    expect(withThumb.htmlBody).toContain(
+      'ad.jp.ap.valuecommerce.com/servlet/gifbanner?sid=3791170&amp;pid=892765216',
+    );
   });
 
   it('selects unposted card and unposted historical case first, then rotates oldest', () => {
