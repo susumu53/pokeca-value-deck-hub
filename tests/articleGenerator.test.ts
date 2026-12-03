@@ -92,6 +92,9 @@ describe('articleGenerator and publishHistory', () => {
     expect(withThumb.htmlBody).toContain(
       'ad.jp.ap.valuecommerce.com/servlet/gifbanner?sid=3791170&amp;pid=892765216',
     );
+    // Regression guard: never emit >100% fake liquidation ratios or mismatched 236 yen Gengar MB
+    expect(withThumb.htmlBody).not.toMatch(/高換金\s*(?:1\d\d|[2-9]\d\d)\.\d%/);
+    expect(withThumb.htmlBody).not.toContain('>236円<');
   });
 
   it('selects unposted card and unposted historical case first, then rotates oldest', () => {

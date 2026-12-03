@@ -1,16 +1,22 @@
 import {
+  GradedPriceEntry,
+  GradeType,
   LiveMarketSnapshotEntry,
   MarketEvidence,
   PhysicalCard,
+  ShopListingOffer,
 } from '@/types/domain';
 
 export interface SelectedMarketMatch {
   shopName: string;
   minPrice: number;
+  medianPrice?: number;
+  maxPrice?: number;
   evidenceUrl: string;
   thumbnailUrl: string | null;
   itemCount: number;
   matchedItemName: string;
+  listings?: ShopListingOffer[];
 }
 
 export type SelectedRakutenMatch = SelectedMarketMatch;
@@ -126,6 +132,43 @@ function matchesYahooCardNumber(
   return pattern.test(normalizedTitle);
 }
 
+function finalizeMatchedCandidates(candidates: SelectedMarketMatch[]): SelectedMarketMatch | null {
+  if (candidates.length === 0) {
+    return null;
+  }
+  candidates.sort((a, b) => a.minPrice - b.minPrice);
+  const prices = candidates.map((c) => c.minPrice);
+  const midIdx = Math.floor(prices.length / 2);
+  const medianPrice =
+    prices.length % 2 === 1
+      ? prices[midIdx]
+      : Math.round((prices[midIdx - 1] + prices[midIdx]) / 2);
+  const maxPrice = prices[prices.length - 1];
+
+  const seenShops = new Set<string>();
+  const listings: ShopListingOffer[] = [];
+  for (const c of candidates) {
+    const key = normalizeText(c.shopName);
+    if (seenShops.has(key)) continue;
+    seenShops.add(key);
+    listings.push({
+      shopName: c.shopName,
+      price: c.minPrice,
+      url: c.evidenceUrl,
+      matchedItemName: c.matchedItemName,
+    });
+    if (listings.length >= 5) break;
+  }
+
+  return {
+    ...candidates[0],
+    medianPrice,
+    maxPrice,
+    itemCount: candidates.length,
+    listings,
+  };
+}
+
 export function selectBestRakutenItem(
   rawItems: unknown[],
   expectedCardName: string,
@@ -181,15 +224,7 @@ export function selectBestRakutenItem(
     });
   }
 
-  if (candidates.length === 0) {
-    return null;
-  }
-
-  candidates.sort((a, b) => a.minPrice - b.minPrice);
-  return {
-    ...candidates[0],
-    itemCount: candidates.length,
-  };
+  return finalizeMatchedCandidates(candidates);
 }
 
 export function selectBestYahooItem(
@@ -250,15 +285,7 @@ export function selectBestYahooItem(
     });
   }
 
-  if (candidates.length === 0) {
-    return null;
-  }
-
-  candidates.sort((a, b) => a.minPrice - b.minPrice);
-  return {
-    ...candidates[0],
-    itemCount: candidates.length,
-  };
+  return finalizeMatchedCandidates(candidates);
 }
 
 export function mergePhysicalCardWithSnapshot(
@@ -282,18 +309,52 @@ export function mergePhysicalCardWithSnapshot(
     };
   }
 
+  const hasLiveShopMin =
+    snapshotEntry.shopMinPrice !== undefined &&
+    snapshotEntry.shopMinPrice !== null &&
+    snapshotEntry.shopMinPrice > 0;
+
   const nextShopMin =
     snapshotEntry.shopMinPrice !== undefined ? snapshotEntry.shopMinPrice : card.ungraded.shopMinPrice;
-  const nextFleaMedian =
+
+  let nextFleaMedian =
     snapshotEntry.fleaMarketMedian !== undefined
       ? snapshotEntry.fleaMarketMedian
       : card.ungraded.fleaMarketMedian;
-  const nextBuybackMax =
+
+  if (snapshotEntry.fleaMarketMedian === undefined && hasLiveShopMin && nextShopMin !== null) {
+    const seedFlea = card.ungraded.fleaMarketMedian;
+    if (seedFlea === null || seedFlea > nextShopMin * 1.3 || seedFlea < nextShopMin * 0.45) {
+      nextFleaMedian = snapshotEntry.shopMedianPrice ?? null;
+    }
+  }
+
+  let nextBuybackMax =
     snapshotEntry.buybackMaxPrice !== undefined
       ? snapshotEntry.buybackMaxPrice
       : card.ungraded.buybackMaxPrice;
+
+  if (snapshotEntry.buybackMaxPrice === undefined && hasLiveShopMin && nextShopMin !== null) {
+    const seedBid = card.ungraded.buybackMaxPrice;
+    if (seedBid !== null && (seedBid >= nextShopMin * 0.92 || seedBid < nextShopMin * 0.25)) {
+      nextBuybackMax = null;
+    }
+  }
+
   const nextStock =
     snapshotEntry.stockCount !== undefined ? snapshotEntry.stockCount : card.ungraded.stockCount;
+
+  let nextGraded: Partial<Record<GradeType, GradedPriceEntry>> = card.graded;
+  if (hasLiveShopMin && nextShopMin !== null) {
+    const filtered: Partial<Record<GradeType, GradedPriceEntry>> = {};
+    for (const [gradeKey, entry] of Object.entries(card.graded) as [GradeType, GradedPriceEntry][]) {
+      const refPrice = entry.fleaMarketMedian ?? entry.shopMinPrice;
+      if (refPrice !== null && refPrice > nextShopMin * 1.05) {
+        filtered[gradeKey] = entry;
+      }
+    }
+    nextGraded = filtered;
+  }
 
   const liveEvidence: MarketEvidence = {
     isLive: true,
@@ -303,6 +364,9 @@ export function mergePhysicalCardWithSnapshot(
     thumbnailUrl: snapshotEntry.thumbnailUrl,
     fetchedAt: snapshotEntry.fetchedAt,
     note: snapshotEntry.note,
+    shopMedianPrice: snapshotEntry.shopMedianPrice ?? null,
+    shopMaxPrice: snapshotEntry.shopMaxPrice ?? null,
+    shopListings: snapshotEntry.shopListings,
   };
 
   return {
@@ -315,6 +379,7 @@ export function mergePhysicalCardWithSnapshot(
       buybackMaxPrice: nextBuybackMax,
       stockCount: nextStock,
     },
+    graded: nextGraded,
     marketEvidence: liveEvidence,
   };
 }

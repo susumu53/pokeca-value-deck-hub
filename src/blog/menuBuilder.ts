@@ -122,11 +122,7 @@ export function buildGlobalNavMenuHtml(
       </a>`;
   }).join('\n');
 
-  return `<!-- ========================================================
-     【Livedoor ブログヘッダー直下用】ホームページ風グローバルナビ (2段構成)
-     管理画面:「デザイン/PC」>「カスタマイズ」のトップページ・個別記事・カテゴリへ貼付
-     ======================================================== -->
-<nav id="pokeca-global-nav" class="pk-gnav-container" aria-label="メインメニュー">
+  return `<nav id="pokeca-global-nav" class="pk-gnav-container" aria-label="メインメニュー">
   <div class="pk-gnav-inner">
 ${primaryLinks}
   </div>
@@ -370,11 +366,7 @@ export function buildMobileHeaderMenuHtml(
     })
     .join('');
 
-  return `<!-- ========================================================
-     【Livedoor スマホ版用】フリーエリア貼り付けナビゲーション
-     管理画面:「デザイン/スマホ」>「レイアウト」>「フリーエリア」へ貼付
-     ======================================================== -->
-<nav aria-label="スマホメニュー" style="background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);border-top:2px solid #f59e0b;border-bottom:2px solid #f59e0b;padding:10px 8px;margin:0 0 12px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap;">${linksHtml}</nav>`;
+  return `<nav aria-label="スマホメニュー" style="background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);border-top:2px solid #f59e0b;border-bottom:2px solid #f59e0b;padding:10px 8px;margin:0 0 12px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap;">${linksHtml}</nav>`;
 }
 
 export function buildBlogCustomCss(): string {
@@ -620,11 +612,7 @@ export function buildAffiliateSidebarWidgetHtml(
     )
     .join('\n  ');
 
-  return `<!-- ========================================================
-     【Livedoor サイドバー / 記事下フリーエリア用】アフィリエイト収益化ウィジェット (PR)
-     管理画面:「ブログ設定」>「ブログパーツ」>「フリーエリア」へ貼付
-     ======================================================== -->
-<div class="pk-affiliate-widget" style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:12px;font-family:sans-serif;">
+  return `<div class="pk-affiliate-widget" style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:12px;font-family:sans-serif;">
   <div style="font-size:10px;color:#64748b;margin-bottom:6px;">※PR（アフィリエイト広告を含みます）</div>
   <div style="font-size:13px;font-weight:800;color:#0f172a;border-left:4px solid #f59e0b;padding-left:8px;margin-bottom:8px;">💰 おすすめポケカ宅配買取</div>
   ${buybackItemsHtml}

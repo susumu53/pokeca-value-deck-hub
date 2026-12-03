@@ -180,6 +180,9 @@ describe('marketSync', () => {
     expect(selected).not.toBeNull();
     expect(selected!.shopName).toBe('フルアヘッド');
     expect(selected!.minPrice).toBe(90);
+    expect(selected!.medianPrice).toBe(105);
+    expect(selected!.maxPrice).toBe(120);
+    expect(selected!.listings).toHaveLength(2);
     expect(selected!.thumbnailUrl).toBe('https://item-shopping.c.yimg.jp/i/l/fullahead_pk-sv6-081');
     expect(selected!.itemCount).toBe(2);
 
@@ -236,5 +239,40 @@ describe('marketSync', () => {
     expect(withYahooLive.marketEvidence?.shopName).toBe('GAME38JAPAN');
     expect(withYahooLive.ungraded.shopMinPrice).toBe(41900);
     expect(withYahooLive.ungraded.stockCount).toBe(3);
+  });
+
+  it('nullifies contradictory seed buyback, stale flea median, and inverted graded prices when live shopMinPrice updates', () => {
+    const lillieCard = getPhysicalCardById('m1l-091-lillie-determination-sar')!;
+    const mergedLillie = mergePhysicalCardWithSnapshot(lillieCard, {
+      sourceType: 'yahoo_api',
+      shopMinPrice: 12001,
+      shopMedianPrice: 21010,
+      shopMaxPrice: 31000,
+      stockCount: 5,
+      shopName: 'リサイクルビッグバンヤフー店',
+      evidenceUrl: 'https://store.shopping.yahoo.co.jp/bigban/example.html',
+      thumbnailUrl: 'https://item-shopping.c.yimg.jp/i/l/bigban_example',
+      fetchedAt: '2026-12-03T05:18:00Z',
+    });
+    // Seed buyback (39000) > live ask (12001) -> must be nulled out
+    expect(mergedLillie.ungraded.buybackMaxPrice).toBeNull();
+    // Stale seed flea median > 1.3x ask -> replaced by live shopMedianPrice
+    expect(mergedLillie.ungraded.fleaMarketMedian).toBe(21010);
+
+    const zardCard = getPhysicalCardById('m2-116-mega-charizard-mur')!;
+    const mergedZard = mergePhysicalCardWithSnapshot(zardCard, {
+      sourceType: 'yahoo_api',
+      shopMinPrice: 235200,
+      shopMedianPrice: 245000,
+      shopMaxPrice: 260000,
+      stockCount: 2,
+      shopName: 'カードミュージアム',
+      evidenceUrl: 'https://store.shopping.yahoo.co.jp/card-museum/example.html',
+      thumbnailUrl: 'https://item-shopping.c.yimg.jp/i/l/card-museum_example',
+      fetchedAt: '2026-12-03T05:18:00Z',
+    });
+    // Seed PSA10 (148000) and ARS10+ (228000) are <= live ask * 1.05 -> excluded
+    expect(mergedZard.graded.PSA10).toBeUndefined();
+    expect(mergedZard.graded['ARS10+']).toBeUndefined();
   });
 });

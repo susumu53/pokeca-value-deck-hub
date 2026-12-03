@@ -107,5 +107,8 @@ describe('menuBuilder', () => {
     expect(html).toContain('18222772');
     expect(html).toContain('https://item-shopping.c.yimg.jp/i/l/test_card_thumb');
     expect(html).toContain('img.pk-lead-card-thumb');
+    expect(html.trimStart().startsWith('<nav')).toBe(true);
+    expect(buildMobileHeaderMenuHtml({}, 'https://pokmon.doorblog.jp/').trimStart().startsWith('<nav')).toBe(true);
+    expect(buildAffiliateSidebarWidgetHtml().trimStart().startsWith('<div')).toBe(true);
   });
 });

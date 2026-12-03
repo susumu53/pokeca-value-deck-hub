@@ -36,7 +36,11 @@ describe('getRankedCards', () => {
     );
 
     expect(arsPlus.length).toBeGreaterThanOrEqual(5);
-    expect(arsPlus[0].physicalCard.id).toBe('m2-116-mega-charizard-mur');
+    for (let i = 1; i < arsPlus.length; i++) {
+      expect(arsPlus[i - 1].activePrice.fleaMarketMedian ?? 0).toBeGreaterThanOrEqual(
+        arsPlus[i].activePrice.fleaMarketMedian ?? 0,
+      );
+    }
     expect(arsPlus.every((item) => (item.activePrice.fleaMarketMedian ?? 0) > 0)).toBe(true);
   });
 

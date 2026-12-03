@@ -4,6 +4,7 @@ import {
   buildCardFinancialProfile,
   buildMarketIndexSummary,
 } from '@/lib/financialMetrics';
+import { attachGlobalMarketMetrics } from '@/lib/marketIntelligence';
 import {
   getDecks,
   getFeedsSnapshot,
@@ -126,5 +127,13 @@ describe('financialMetrics', () => {
     expect(summary.topLiquidation.length).toBeGreaterThan(0);
     expect(summary.topGradingPremium.length).toBeGreaterThan(0);
     expect(summary.catalysts.topDecks.length).toBeGreaterThan(0);
+
+    const globalMetrics = attachGlobalMarketMetrics(profiles, getTcgdexSnapshot(), 165);
+    const masterBallGengar = globalMetrics.find(
+      (g) => g.profile.physicalCard.id === 'sv2a-094-gengar-masterball',
+    );
+    expect(masterBallGengar).toBeDefined();
+    expect(masterBallGengar?.cardmarketTrendJpy).toBeNull();
+    expect(masterBallGengar?.globalGapPct).toBeNull();
   });
 });

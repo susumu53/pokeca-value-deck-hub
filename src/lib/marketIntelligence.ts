@@ -90,12 +90,24 @@ export function attachGlobalMarketMetrics(
   return profiles.map((profile) => {
     const entry = tcgdexSnapshot.cards?.[profile.physicalCard.id] ?? null;
     const cm = entry?.cardmarket ?? null;
-    const trendEur = cm && typeof cm.trend === 'number' && cm.trend > 0 ? cm.trend : null;
-    const avg30Eur = cm && typeof cm.avg30 === 'number' && cm.avg30 > 0 ? cm.avg30 : null;
-    const cardmarketTrendJpy = trendEur !== null ? Math.round(trendEur * eurJpyRate) : null;
-    const cardmarketAvg30Jpy = avg30Eur !== null ? Math.round(avg30Eur * eurJpyRate) : null;
+    const rawTrendEur = cm && typeof cm.trend === 'number' && cm.trend > 0 ? cm.trend : null;
+    const rawAvg30Eur = cm && typeof cm.avg30 === 'number' && cm.avg30 > 0 ? cm.avg30 : null;
+    const rawTrendJpy = rawTrendEur !== null ? Math.round(rawTrendEur * eurJpyRate) : null;
+    const rawAvg30Jpy = rawAvg30Eur !== null ? Math.round(rawAvg30Eur * eurJpyRate) : null;
 
     const domesticRef = profile.askPrice ?? profile.midPrice;
+    const isMasterBall = profile.physicalCard.rarity === 'MASTER_BALL';
+    const isExtremeMismatch =
+      rawTrendJpy !== null &&
+      domesticRef !== null &&
+      domesticRef > 0 &&
+      (rawTrendJpy < domesticRef * 0.15 || rawTrendJpy > domesticRef * 6);
+
+    const isValidMatch = !isMasterBall && !isExtremeMismatch;
+    const trendEur = isValidMatch ? rawTrendEur : null;
+    const cardmarketTrendJpy = isValidMatch ? rawTrendJpy : null;
+    const cardmarketAvg30Jpy = isValidMatch ? rawAvg30Jpy : null;
+
     const globalGapPct =
       cardmarketTrendJpy !== null && domesticRef !== null && domesticRef > 0
         ? Number((((cardmarketTrendJpy - domesticRef) / domesticRef) * 100).toFixed(1))

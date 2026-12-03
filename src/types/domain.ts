@@ -52,6 +52,13 @@ export type PriceDriver = 'competitive' | 'collector' | 'scarcity' | 'both';
 
 export type MarketSourceType = 'rakuten_api' | 'yahoo_api' | 'manual_csv' | 'demo_seed';
 
+export interface ShopListingOffer {
+  shopName: string;
+  price: number;
+  url: string;
+  matchedItemName?: string;
+}
+
 export interface MarketEvidence {
   isLive: boolean;
   sourceType: MarketSourceType;
@@ -60,6 +67,9 @@ export interface MarketEvidence {
   thumbnailUrl: string | null;
   fetchedAt: string | null;
   note?: string;
+  shopMedianPrice?: number | null;
+  shopMaxPrice?: number | null;
+  shopListings?: ShopListingOffer[];
 }
 
 export interface LiveMarketSnapshotEntry {
@@ -73,6 +83,9 @@ export interface LiveMarketSnapshotEntry {
   thumbnailUrl: string | null;
   fetchedAt: string;
   note?: string;
+  shopMedianPrice?: number | null;
+  shopMaxPrice?: number | null;
+  shopListings?: ShopListingOffer[];
 }
 
 export interface LiveMarketSnapshot {

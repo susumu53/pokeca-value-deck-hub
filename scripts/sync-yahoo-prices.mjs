@@ -39,12 +39,15 @@ const snapshot = readSnapshot(snapshotPath);
 snapshot.cards = snapshot.cards || {};
 
 const onlyMissing = process.argv.includes('--only-missing');
+const refreshLive = process.argv.includes('--refresh-live');
 const baseTargets = physicalCards.filter(
   (card) => card.ungraded.shopMinPrice !== null && !card.id.includes('thin-promo'),
 );
-const targetCards = onlyMissing
-  ? baseTargets.filter((card) => !snapshot.cards[card.id]?.thumbnailUrl)
-  : baseTargets;
+const targetCards = refreshLive
+  ? baseTargets.filter((card) => Boolean(snapshot.cards[card.id]))
+  : onlyMissing
+    ? baseTargets.filter((card) => !snapshot.cards[card.id]?.thumbnailUrl)
+    : baseTargets;
 
 const limitArg = process.argv.find((arg) => arg.startsWith('--limit='));
 const maxItems = limitArg ? Math.max(1, Number(limitArg.split('=')[1])) : targetCards.length;
@@ -133,14 +136,26 @@ for (let i = 0; i < queue.length; i++) {
     }
 
     if (match) {
+      const wrappedListings = Array.isArray(match.listings)
+        ? match.listings.map((item) => ({
+            shopName: item.shopName,
+            price: item.price,
+            url: wrapAffiliateUrl(item.url),
+            matchedItemName: item.matchedItemName?.slice(0, 60),
+          }))
+        : undefined;
+
       snapshot.cards[card.id] = {
         ...snapshot.cards[card.id],
         sourceType: 'yahoo_api',
         shopMinPrice: match.minPrice,
+        shopMedianPrice: match.medianPrice ?? match.minPrice,
+        shopMaxPrice: match.maxPrice ?? match.minPrice,
         stockCount: match.itemCount,
         shopName: match.shopName,
         evidenceUrl: wrapAffiliateUrl(match.evidenceUrl),
         thumbnailUrl: match.thumbnailUrl,
+        shopListings: wrappedListings,
         fetchedAt: new Date().toISOString(),
         note: `Yahoo!ショッピング「${match.matchedItemName.slice(0, 40)}」より取得`,
       };

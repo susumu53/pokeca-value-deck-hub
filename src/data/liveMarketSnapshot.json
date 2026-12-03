@@ -1,235 +1,801 @@
 {
-  "updatedAt": "2026-12-02T23:26:48.197Z",
+  "updatedAt": "2026-12-03T05:18:03.073Z",
   "cards": {
     "sv8a-217-umbreon-sar": {
       "sourceType": "yahoo_api",
       "shopMinPrice": 44000,
       "stockCount": 4,
       "shopName": "スリフト",
-      "evidenceUrl": "https://store.shopping.yahoo.co.jp/thrift-webshop/u-081-ux3595-17.html",
+      "evidenceUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fthrift-webshop%2Fu-081-ux3595-17.html",
       "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/thrift-webshop_u-081-ux3595-17",
-      "fetchedAt": "2026-12-02T23:00:20.194Z",
-      "note": "Yahoo!ショッピング「ポケカ ポケモンカード ブラッキーex H sv8α 217/187 SAR #」より取得"
+      "fetchedAt": "2026-12-03T05:17:36.152Z",
+      "note": "Yahoo!ショッピング「ポケカ ポケモンカード ブラッキーex H sv8α 217/187 SAR #」より取得",
+      "shopMedianPrice": 53400,
+      "shopMaxPrice": 61100,
+      "shopListings": [
+        {
+          "shopName": "スリフト",
+          "price": 44000,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fthrift-webshop%2Fu-081-ux3595-17.html",
+          "matchedItemName": "ポケカ ポケモンカード ブラッキーex H sv8α 217/187 SAR #UX3595"
+        },
+        {
+          "shopName": "トレカショップ竜のしっぽ Yahoo!店",
+          "price": 51500,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fryuunoshippo%2F240809376.html",
+          "matchedItemName": "ブラッキーex(217/187 SAR) ポケモンカード"
+        },
+        {
+          "shopName": "駿河屋Yahoo!店",
+          "price": 55300,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fsuruga-ya%2Fgn764517.html",
+          "matchedItemName": "中古ポケモンカードゲーム 217/187[SAR]：(キラ)ブラッキーex"
+        },
+        {
+          "shopName": "なんでもリサイクルビッグバン トレカ館 ヤフー店",
+          "price": 61100,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Foka-bigban%2F1032000054232.html",
+          "matchedItemName": "トレカ ポケモンカード ブラッキーex 217/187/SV8a/B SAR やや傷や汚れあり"
+        }
+      ]
     },
     "sv8-132-pikachu-sar": {
       "sourceType": "yahoo_api",
       "shopMinPrice": 64600,
       "stockCount": 3,
       "shopName": "バトンストア Yahoo!店",
-      "evidenceUrl": "https://store.shopping.yahoo.co.jp/baton-store/ctoy-01037.html",
+      "evidenceUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fbaton-store%2Fctoy-01037.html",
       "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/baton-store_ctoy-01037",
-      "fetchedAt": "2026-12-02T23:00:20.753Z",
-      "note": "Yahoo!ショッピング「【ランクA】ピカチュウex 【SAR】 {132/106} [SV8] ポケモン」より取得"
+      "fetchedAt": "2026-12-03T05:17:37.366Z",
+      "note": "Yahoo!ショッピング「【ランクA】ピカチュウex 【SAR】 {132/106} [SV8] ポケモン」より取得",
+      "shopMedianPrice": 66400,
+      "shopMaxPrice": 67000,
+      "shopListings": [
+        {
+          "shopName": "バトンストア Yahoo!店",
+          "price": 64600,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fbaton-store%2Fctoy-01037.html",
+          "matchedItemName": "【ランクA】ピカチュウex 【SAR】 {132/106} [SV8] ポケモンカード 【中古】"
+        },
+        {
+          "shopName": "駿河屋Yahoo!店",
+          "price": 66400,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fsuruga-ya%2Fgn709419.html",
+          "matchedItemName": "中古ポケモンカードゲーム 132/106[SAR]：(キラ)ピカチュウex"
+        },
+        {
+          "shopName": "リユースショップ BICLOCK",
+          "price": 67000,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fbiclock%2Fgv1042.html",
+          "matchedItemName": "素体 ピカチュウex 美品 Pokemon ポケモン ポケモンカード ピカチュウex 132/106 トレーディングカー"
+        }
+      ]
     },
     "m2-116-mega-charizard-mur": {
       "sourceType": "yahoo_api",
       "shopMinPrice": 235200,
       "stockCount": 2,
       "shopName": "カードミュージアム Yahoo!店",
-      "evidenceUrl": "https://store.shopping.yahoo.co.jp/card-museum/pmm02-116-mur.html",
+      "evidenceUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fcard-museum%2Fpmm02-116-mur.html",
       "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/card-museum_pmm02-116-mur",
-      "fetchedAt": "2026-12-02T23:00:21.285Z",
-      "note": "Yahoo!ショッピング「ポケモンカードゲームMEGA M2 拡張パック インフェルノX  メガリザードン」より取得"
+      "fetchedAt": "2026-12-03T05:17:38.551Z",
+      "note": "Yahoo!ショッピング「ポケモンカードゲームMEGA M2 拡張パック インフェルノX  メガリザードン」より取得",
+      "shopMedianPrice": 239400,
+      "shopMaxPrice": 243600,
+      "shopListings": [
+        {
+          "shopName": "カードミュージアム Yahoo!店",
+          "price": 235200,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fcard-museum%2Fpmm02-116-mur.html",
+          "matchedItemName": "ポケモンカードゲームMEGA M2 拡張パック インフェルノX  メガリザードンXex MUR  (116/080)  "
+        },
+        {
+          "shopName": "トレードラボジャパン",
+          "price": 243600,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Ftrade-lab-japan%2Fpmm02-116-mur.html",
+          "matchedItemName": "ポケモンカード M2 拡張パック インフェルノX  メガリザードンXex MUR  (116/080)  ポケカ  炎 "
+        }
+      ]
     },
     "sv9-126-lillies-clefairy-sar": {
       "sourceType": "yahoo_api",
       "shopMinPrice": 20000,
       "stockCount": 7,
       "shopName": "リサイクルビッグバンヤフー店",
-      "evidenceUrl": "https://store.shopping.yahoo.co.jp/bigban/1012104046067.html",
+      "evidenceUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fbigban%2F1012104046067.html",
       "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/bigban_1012104046067",
-      "fetchedAt": "2026-12-02T23:00:21.820Z",
-      "note": "Yahoo!ショッピング「ポケモンカード リーリエのピッピex 126/100SAR」より取得"
+      "fetchedAt": "2026-12-03T05:17:39.774Z",
+      "note": "Yahoo!ショッピング「ポケモンカード リーリエのピッピex 126/100SAR」より取得",
+      "shopMedianPrice": 26100,
+      "shopMaxPrice": 51800,
+      "shopListings": [
+        {
+          "shopName": "リサイクルビッグバンヤフー店",
+          "price": 20000,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fbigban%2F1012104046067.html",
+          "matchedItemName": "ポケモンカード リーリエのピッピex 126/100SAR"
+        },
+        {
+          "shopName": "駿河屋Yahoo!店",
+          "price": 24200,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fsuruga-ya%2Fgn832700.html",
+          "matchedItemName": "中古ポケモンカードゲーム 126/100[SAR]：(キラ)リーリエのピッピex"
+        },
+        {
+          "shopName": "なんでもリサイクルビッグバン トレカ館 ヤフー店",
+          "price": 26100,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Foka-bigban%2F1032000046121.html",
+          "matchedItemName": "トレカ ポケモンカード リーリエのピッピex 126/100/SV9/B SAR やや傷や汚れあり"
+        },
+        {
+          "shopName": "カードミュージアム Yahoo!店",
+          "price": 41720,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fcard-museum%2Fpmsv9-126-sar.html",
+          "matchedItemName": "ポケモンカードゲームSV sv9 拡張パック バトルパートナーズ リーリエのピッピex SAR (126/100) | "
+        },
+        {
+          "shopName": "トレードラボジャパン",
+          "price": 43210,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Ftrade-lab-japan%2Fpmsv9-126-sar.html",
+          "matchedItemName": "ポケモンカード sv9 拡張パック バトルパートナーズ リーリエのピッピex SAR (126/100) ポケカ 超 た"
+        }
+      ]
     },
     "m1l-091-lillie-determination-sar": {
       "sourceType": "yahoo_api",
       "shopMinPrice": 12001,
       "stockCount": 6,
       "shopName": "リサイクルビッグバンヤフー店",
-      "evidenceUrl": "https://store.shopping.yahoo.co.jp/bigban/1012104105498.html",
+      "evidenceUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fbigban%2F1012104105498.html",
       "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/bigban_1012104105498",
-      "fetchedAt": "2026-12-02T23:00:23.503Z",
-      "note": "Yahoo!ショッピング「ポケモンカード リーリエの決心 091/063SAR ポケカ」より取得"
+      "fetchedAt": "2026-12-03T05:17:41.007Z",
+      "note": "Yahoo!ショッピング「ポケモンカード リーリエの決心 091/063SAR ポケカ」より取得",
+      "shopMedianPrice": 21010,
+      "shopMaxPrice": 31000,
+      "shopListings": [
+        {
+          "shopName": "リサイクルビッグバンヤフー店",
+          "price": 12001,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fbigban%2F1012104105498.html",
+          "matchedItemName": "ポケモンカード リーリエの決心 091/063SAR ポケカ"
+        },
+        {
+          "shopName": "B-button",
+          "price": 13800,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fbbutton2000%2Fbbtpc-8mvk6d.html",
+          "matchedItemName": "リーリエの決心 SAR 091/063 M1L ポケモンカード"
+        },
+        {
+          "shopName": "駿河屋Yahoo!店",
+          "price": 14300,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fsuruga-ya%2Fgu362717.html",
+          "matchedItemName": "中古ポケモンカードゲーム 091/063[SAR]：(キラ)リーリエの決心"
+        },
+        {
+          "shopName": "カードミュージアム Yahoo!店",
+          "price": 27720,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fcard-museum%2Fpmm01l-091-sar.html",
+          "matchedItemName": "ポケモンカードゲームMEGA M1L 拡張パック メガブレイブ  リーリエの決心 SAR  (091/063)  | ポ"
+        },
+        {
+          "shopName": "トレードラボジャパン",
+          "price": 28710,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Ftrade-lab-japan%2Fpmm01l-091-sar.html",
+          "matchedItemName": "ポケモンカード M1L 拡張パック メガブレイブ  リーリエの決心 SAR  (091/063)  ポケカ  サポート "
+        }
+      ]
     },
     "sv6-081-dragapult-rr": {
       "sourceType": "yahoo_api",
       "shopMinPrice": 90,
       "stockCount": 6,
       "shopName": "GAME38JAPAN",
-      "evidenceUrl": "https://store.shopping.yahoo.co.jp/game38japan/188337948.html",
+      "evidenceUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgame38japan%2F188337948.html",
       "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/game38japan_188337948",
-      "fetchedAt": "2026-12-02T23:00:24.600Z",
-      "note": "Yahoo!ショッピング「ドラパルトex RR sv6 081/101」より取得"
+      "fetchedAt": "2026-12-03T05:17:43.457Z",
+      "note": "Yahoo!ショッピング「ドラパルトex RR sv6 081/101」より取得",
+      "shopMedianPrice": 215,
+      "shopMaxPrice": 500,
+      "shopListings": [
+        {
+          "shopName": "GAME38JAPAN",
+          "price": 90,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgame38japan%2F188337948.html",
+          "matchedItemName": "ドラパルトex RR sv6 081/101"
+        },
+        {
+          "shopName": "フリーアイYK",
+          "price": 100,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Ffuriiaiyk%2Fpcdragon172.html",
+          "matchedItemName": "ポケモンカード ドラゴン ドラパルトex 081/101 SV6 RR"
+        },
+        {
+          "shopName": "駿河屋Yahoo!店",
+          "price": 180,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fsuruga-ya%2Fgn486550.html",
+          "matchedItemName": "中古ポケモンカードゲーム 081/101[RR]：(キラ)ドラパルトex"
+        },
+        {
+          "shopName": "トレカショップ竜のしっぽ Yahoo!店",
+          "price": 250,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fryuunoshippo%2F240808212.html",
+          "matchedItemName": "ドラパルトex(RR)(081/101) ポケモンカード"
+        },
+        {
+          "shopName": "ヒキツヨトレカ Yahoo!店",
+          "price": 280,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fhikitsuyotcg%2F081-101-sv6.html",
+          "matchedItemName": "ドラパルトex RR 081/101 SV6 ポケモンカード"
+        }
+      ]
     },
     "sv8a-221-dragapult-sar": {
       "sourceType": "yahoo_api",
       "shopMinPrice": 1760,
       "stockCount": 3,
       "shopName": "駿河屋Yahoo!店",
-      "evidenceUrl": "https://store.shopping.yahoo.co.jp/suruga-ya/gn764521.html",
+      "evidenceUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fsuruga-ya%2Fgn764521.html",
       "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/suruga-ya_gn764521",
-      "fetchedAt": "2026-12-02T23:00:25.139Z",
-      "note": "Yahoo!ショッピング「中古ポケモンカードゲーム 221/187[SAR]：(キラ)ドラパルトex」より取得"
+      "fetchedAt": "2026-12-03T05:17:44.673Z",
+      "note": "Yahoo!ショッピング「中古ポケモンカードゲーム 221/187[SAR]：(キラ)ドラパルトex」より取得",
+      "shopMedianPrice": 1900,
+      "shopMaxPrice": 2249,
+      "shopListings": [
+        {
+          "shopName": "駿河屋Yahoo!店",
+          "price": 1760,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fsuruga-ya%2Fgn764521.html",
+          "matchedItemName": "中古ポケモンカードゲーム 221/187[SAR]：(キラ)ドラパルトex"
+        },
+        {
+          "shopName": "トレカショップ竜のしっぽ Yahoo!店",
+          "price": 1900,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fryuunoshippo%2F240809380.html",
+          "matchedItemName": "ドラパルトex(221/187 SAR) ポケモンカード"
+        },
+        {
+          "shopName": "お宝島",
+          "price": 2249,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fotakarajima%2Ftrc-01kz5jvk42vmxe0ccgr5y3yh9t.html",
+          "matchedItemName": "[trc-108277] 【中古】 ポケモンカードゲーム ドラパルトex SV8A SV8A 221/187 SAR"
+        }
+      ]
     },
     "sv6a-038-fezandipiti-rr": {
       "sourceType": "yahoo_api",
       "shopMinPrice": 90,
       "stockCount": 8,
       "shopName": "GAME38JAPAN",
-      "evidenceUrl": "https://store.shopping.yahoo.co.jp/game38japan/188338096.html",
+      "evidenceUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgame38japan%2F188338096.html",
       "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/game38japan_188338096",
-      "fetchedAt": "2026-12-02T23:00:25.699Z",
-      "note": "Yahoo!ショッピング「キチキギスex RR sv6a 038/064」より取得"
+      "fetchedAt": "2026-12-03T05:17:45.908Z",
+      "note": "Yahoo!ショッピング「キチキギスex RR sv6a 038/064」より取得",
+      "shopMedianPrice": 395,
+      "shopMaxPrice": 990,
+      "shopListings": [
+        {
+          "shopName": "GAME38JAPAN",
+          "price": 90,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgame38japan%2F188338096.html",
+          "matchedItemName": "キチキギスex RR sv6a 038/064"
+        },
+        {
+          "shopName": "お宝島",
+          "price": 119,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fotakarajima%2Ftrc-01m2pg6ypbb5gcmgpqkkzh94er.html",
+          "matchedItemName": "[trc-114215] 【中古】 ポケモンカードゲーム キチキギスex SV6A SV6A 038/064 RR"
+        },
+        {
+          "shopName": "駿河屋Yahoo!店",
+          "price": 200,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fsuruga-ya%2Fgn544620.html",
+          "matchedItemName": "中古ポケモンカードゲーム 038/064[RR]：(キラ)キチキギスex"
+        },
+        {
+          "shopName": "トレカショップ竜のしっぽ Yahoo!店",
+          "price": 250,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fryuunoshippo%2F240808322.html",
+          "matchedItemName": "キチキギスex(038/064 RR) ポケモンカード"
+        },
+        {
+          "shopName": "ハウマッチYahoo!店",
+          "price": 539,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fhowmuch%2F2509lbm026.html",
+          "matchedItemName": "ポケモンカードゲーム 4枚まとめセット キチキギスex 038/064 RR 美品 2509LBM026"
+        }
+      ]
     },
     "sv7a-019-latias-rr": {
       "sourceType": "yahoo_api",
       "shopMinPrice": 150,
       "stockCount": 4,
       "shopName": "GAME38JAPAN",
-      "evidenceUrl": "https://store.shopping.yahoo.co.jp/game38japan/188338431.html",
+      "evidenceUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgame38japan%2F188338431.html",
       "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/game38japan_188338431",
-      "fetchedAt": "2026-12-02T23:00:27.334Z",
-      "note": "Yahoo!ショッピング「ラティアスex RR sv7a 019/064」より取得"
+      "fetchedAt": "2026-12-03T05:17:47.154Z",
+      "note": "Yahoo!ショッピング「ラティアスex RR sv7a 019/064」より取得",
+      "shopMedianPrice": 310,
+      "shopMaxPrice": 850,
+      "shopListings": [
+        {
+          "shopName": "GAME38JAPAN",
+          "price": 150,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgame38japan%2F188338431.html",
+          "matchedItemName": "ラティアスex RR sv7a 019/064"
+        },
+        {
+          "shopName": "トレカショップ竜のしっぽ Yahoo!店",
+          "price": 300,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fryuunoshippo%2F240808598.html",
+          "matchedItemName": "ラティアスex(RR)(sv7a)(019/064) ポケモンカード"
+        },
+        {
+          "shopName": "駿河屋Yahoo!店",
+          "price": 320,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fsuruga-ya%2Fgn660838.html",
+          "matchedItemName": "中古ポケモンカードゲーム 019/064[RR]：(キラ)ラティアスex"
+        },
+        {
+          "shopName": "トレカ道",
+          "price": 850,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Ftorekado0822%2Fpmsv7a-019.html",
+          "matchedItemName": "ラティアスex (RR) 楽園ドラゴーナ 019/064 ポケモンカードゲーム スカーレット&amp;バイオレット"
+        }
+      ]
     },
     "sv7a-087-latias-sar": {
       "sourceType": "yahoo_api",
       "shopMinPrice": 27600,
       "stockCount": 1,
       "shopName": "駿河屋Yahoo!店",
-      "evidenceUrl": "https://store.shopping.yahoo.co.jp/suruga-ya/gn660807.html",
+      "evidenceUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fsuruga-ya%2Fgn660807.html",
       "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/suruga-ya_gn660807",
-      "fetchedAt": "2026-12-02T23:00:27.892Z",
-      "note": "Yahoo!ショッピング「中古ポケモンカードゲーム 087/064[SAR]：(キラ)ラティアスex」より取得"
+      "fetchedAt": "2026-12-03T05:17:48.355Z",
+      "note": "Yahoo!ショッピング「中古ポケモンカードゲーム 087/064[SAR]：(キラ)ラティアスex」より取得",
+      "shopMedianPrice": 27600,
+      "shopMaxPrice": 27600,
+      "shopListings": [
+        {
+          "shopName": "駿河屋Yahoo!店",
+          "price": 27600,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fsuruga-ya%2Fgn660807.html",
+          "matchedItemName": "中古ポケモンカードゲーム 087/064[SAR]：(キラ)ラティアスex"
+        }
+      ]
     },
     "sv6-016-ogerpon-teal-rr": {
       "sourceType": "yahoo_api",
       "shopMinPrice": 90,
       "stockCount": 3,
       "shopName": "GAME38JAPAN",
-      "evidenceUrl": "https://store.shopping.yahoo.co.jp/game38japan/188337883.html",
+      "evidenceUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgame38japan%2F188337883.html",
       "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/game38japan_188337883",
-      "fetchedAt": "2026-12-02T23:00:28.423Z",
-      "note": "Yahoo!ショッピング「オーガポン みどりのめんex RR sv6 016/101」より取得"
+      "fetchedAt": "2026-12-03T05:17:49.552Z",
+      "note": "Yahoo!ショッピング「オーガポン みどりのめんex RR sv6 016/101」より取得",
+      "shopMedianPrice": 200,
+      "shopMaxPrice": 250,
+      "shopListings": [
+        {
+          "shopName": "GAME38JAPAN",
+          "price": 90,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgame38japan%2F188337883.html",
+          "matchedItemName": "オーガポン みどりのめんex RR sv6 016/101"
+        },
+        {
+          "shopName": "駿河屋Yahoo!店",
+          "price": 200,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fsuruga-ya%2Fgn486485.html",
+          "matchedItemName": "中古ポケモンカードゲーム 016/101[RR]：(キラ)オーガポン みどりのめんex"
+        },
+        {
+          "shopName": "トレカショップ竜のしっぽ Yahoo!店",
+          "price": 250,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fryuunoshippo%2F240808147.html",
+          "matchedItemName": "オーガポンみどりのめんex(RR)(016/101) ポケモンカード"
+        }
+      ]
     },
     "sv6-125-ogerpon-teal-sar": {
       "sourceType": "yahoo_api",
       "shopMinPrice": 1780,
       "stockCount": 4,
       "shopName": "ネットオフ もえたく!店",
-      "evidenceUrl": "https://store.shopping.yahoo.co.jp/moetaku/rc-itinsbkdjm85-srvt.html",
-      "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/moetaku_rc-itinsbkdjm85-srvt",
-      "fetchedAt": "2026-12-02T23:00:28.984Z",
-      "note": "Yahoo!ショッピング「オーガポンみどりのめんex SAR [変幻の仮面] SV6 125/101 ポケ」より取得"
+      "evidenceUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fmoetaku%2Frc-itj2g4x53tns-0twg.html",
+      "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/moetaku_rc-itj2g4x53tns-0twg",
+      "fetchedAt": "2026-12-03T05:17:50.779Z",
+      "note": "Yahoo!ショッピング「オーガポンみどりのめんex SAR [変幻の仮面] SV6 125/101 ポケ」より取得",
+      "shopMedianPrice": 1780,
+      "shopMaxPrice": 2760,
+      "shopListings": [
+        {
+          "shopName": "ネットオフ もえたく!店",
+          "price": 1780,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fmoetaku%2Frc-itj2g4x53tns-0twg.html",
+          "matchedItemName": "オーガポンみどりのめんex SAR [変幻の仮面] SV6 125/101 ポケモンカード ポケカ"
+        },
+        {
+          "shopName": "駿河屋Yahoo!店",
+          "price": 2760,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fsuruga-ya%2Fgn486594.html",
+          "matchedItemName": "中古ポケモンカードゲーム 125/101[SAR]：(キラ)オーガポン みどりのめんex"
+        }
+      ]
     },
     "sv5k-053-raging-bolt-rr": {
       "sourceType": "yahoo_api",
       "shopMinPrice": 90,
       "stockCount": 3,
       "shopName": "GAME38JAPAN",
-      "evidenceUrl": "https://store.shopping.yahoo.co.jp/game38japan/188337368.html",
+      "evidenceUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgame38japan%2F188337368.html",
       "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/game38japan_188337368",
-      "fetchedAt": "2026-12-02T23:00:29.528Z",
-      "note": "Yahoo!ショッピング「タケルライコex RR sv5K 053/071」より取得"
+      "fetchedAt": "2026-12-03T05:17:52.000Z",
+      "note": "Yahoo!ショッピング「タケルライコex RR sv5K 053/071」より取得",
+      "shopMedianPrice": 100,
+      "shopMaxPrice": 200,
+      "shopListings": [
+        {
+          "shopName": "GAME38JAPAN",
+          "price": 90,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgame38japan%2F188337368.html",
+          "matchedItemName": "タケルライコex RR sv5K 053/071"
+        },
+        {
+          "shopName": "フリーアイYK",
+          "price": 100,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Ffuriiaiyk%2Fpcdragon233.html",
+          "matchedItemName": "ポケモンカード ドラゴン タケルライコex 053/071 SV5K RR"
+        },
+        {
+          "shopName": "駿河屋Yahoo!店",
+          "price": 200,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fsuruga-ya%2Fgn369762.html",
+          "matchedItemName": "中古ポケモンカードゲーム 053/071[RR]：(キラ)タケルライコex"
+        }
+      ]
     },
     "m1l-088-mega-lucario-sar": {
       "sourceType": "yahoo_api",
       "shopMinPrice": 5580,
       "stockCount": 10,
       "shopName": "ネットオフ もえたく!店",
-      "evidenceUrl": "https://store.shopping.yahoo.co.jp/moetaku/rc-it41w10cu460-jbuk.html",
-      "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/moetaku_rc-it41w10cu460-jbuk",
-      "fetchedAt": "2026-12-02T23:00:31.697Z",
-      "note": "Yahoo!ショッピング「メガルカリオex SAR [メガブレイブ] M1L 088/063 ポケモンカー」より取得"
+      "evidenceUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fmoetaku%2Frc-itg9kvdlw980-pzl1.html",
+      "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/moetaku_rc-itg9kvdlw980-pzl1",
+      "fetchedAt": "2026-12-03T05:17:54.429Z",
+      "note": "Yahoo!ショッピング「メガルカリオex SAR [メガブレイブ] M1L 088/063 ポケモンカー」より取得",
+      "shopMedianPrice": 6540,
+      "shopMaxPrice": 12510,
+      "shopListings": [
+        {
+          "shopName": "ネットオフ もえたく!店",
+          "price": 5580,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fmoetaku%2Frc-itg9kvdlw980-pzl1.html",
+          "matchedItemName": "メガルカリオex SAR [メガブレイブ] M1L 088/063 ポケモンカード ポケカ"
+        },
+        {
+          "shopName": "トレカショップ竜のしっぽ Yahoo!店",
+          "price": 6200,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fryuunoshippo%2F240820857.html",
+          "matchedItemName": "メガルカリオex(SAR)(088/063) ポケモンカード"
+        },
+        {
+          "shopName": "お宝島",
+          "price": 6879,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fotakarajima%2Ftrc-01m2ezb2x9mw6hb6awd4atn9dd.html",
+          "matchedItemName": "[trc-113745] 【中古】 ポケモンカードゲーム メガルカリオex M1L M1L 088/063 SAR"
+        },
+        {
+          "shopName": "駿河屋Yahoo!店",
+          "price": 7200,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fsuruga-ya%2Fgu362714.html",
+          "matchedItemName": "中古ポケモンカードゲーム 088/063[SAR]：(キラ)メガルカリオex"
+        },
+        {
+          "shopName": "カードミュージアム Yahoo!店",
+          "price": 12080,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fcard-museum%2Fpmm01l-088-sar.html",
+          "matchedItemName": "ポケモンカードゲームMEGA M1L 拡張パック メガブレイブ  メガルカリオex SAR  (088/063)  | "
+        }
+      ]
     },
     "sv9-061-ns-zoroark-rr": {
       "sourceType": "yahoo_api",
       "shopMinPrice": 119,
       "stockCount": 4,
       "shopName": "お宝島",
-      "evidenceUrl": "https://store.shopping.yahoo.co.jp/otakarajima/trc-01m2hwsggr1sjb0z4efd8gm20r.html",
+      "evidenceUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fotakarajima%2Ftrc-01m2hwsggr1sjb0z4efd8gm20r.html",
       "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/otakarajima_trc-01m2hwsggr1sjb0z4efd8gm20r",
-      "fetchedAt": "2026-12-02T23:00:34.332Z",
-      "note": "Yahoo!ショッピング「[trc-114027] 【中古】 ポケモンカードゲーム Nのゾロアークex S」より取得"
+      "fetchedAt": "2026-12-03T05:17:55.652Z",
+      "note": "Yahoo!ショッピング「[trc-114027] 【中古】 ポケモンカードゲーム Nのゾロアークex S」より取得",
+      "shopMedianPrice": 155,
+      "shopMaxPrice": 250,
+      "shopListings": [
+        {
+          "shopName": "お宝島",
+          "price": 119,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fotakarajima%2Ftrc-01m2hwsggr1sjb0z4efd8gm20r.html",
+          "matchedItemName": "[trc-114027] 【中古】 ポケモンカードゲーム Nのゾロアークex SV9 SV9 061/100 RR"
+        },
+        {
+          "shopName": "GAME38JAPAN",
+          "price": 130,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgame38japan%2F188339430.html",
+          "matchedItemName": "Nのゾロアークex RR sv9 061/100"
+        },
+        {
+          "shopName": "駿河屋Yahoo!店",
+          "price": 180,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fsuruga-ya%2Fgn832731.html",
+          "matchedItemName": "中古ポケモンカードゲーム 061/100[RR]：(キラ)Nのゾロアークex"
+        },
+        {
+          "shopName": "トレカショップ竜のしっぽ Yahoo!店",
+          "price": 250,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fryuunoshippo%2F240809495.html",
+          "matchedItemName": "Nのゾロアークex(061/100 RR) ポケモンカード"
+        }
+      ]
     },
     "sv9-127-ns-zoroark-sar": {
       "sourceType": "yahoo_api",
       "shopMinPrice": 6000,
       "stockCount": 5,
       "shopName": "リサイクルビッグバンヤフー店",
-      "evidenceUrl": "https://store.shopping.yahoo.co.jp/bigban/1012104104378.html",
+      "evidenceUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fbigban%2F1012104104378.html",
       "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/bigban_1012104104378",
-      "fetchedAt": "2026-12-02T23:00:34.885Z",
-      "note": "Yahoo!ショッピング「ポケモンカード Nのゾロアークex 127/100SAR ポケカ」より取得"
+      "fetchedAt": "2026-12-03T05:17:56.898Z",
+      "note": "Yahoo!ショッピング「ポケモンカード Nのゾロアークex 127/100SAR ポケカ」より取得",
+      "shopMedianPrice": 8660,
+      "shopMaxPrice": 18560,
+      "shopListings": [
+        {
+          "shopName": "リサイクルビッグバンヤフー店",
+          "price": 6000,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fbigban%2F1012104104378.html",
+          "matchedItemName": "ポケモンカード Nのゾロアークex 127/100SAR ポケカ"
+        },
+        {
+          "shopName": "駿河屋Yahoo!店",
+          "price": 7750,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fsuruga-ya%2Fgn832701.html",
+          "matchedItemName": "中古ポケモンカードゲーム 127/100[SAR]：(キラ)Nのゾロアークex"
+        },
+        {
+          "shopName": "なんでもリサイクルビッグバン トレカ館 ヤフー店",
+          "price": 8660,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Foka-bigban%2F1032000060806.html",
+          "matchedItemName": "トレカ ポケモンカード Nのゾロアークex 127/100/SV9/B SAR やや傷や汚れあり"
+        },
+        {
+          "shopName": "カードミュージアム Yahoo!店",
+          "price": 17920,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fcard-museum%2Fpmsv9-127-sar.html",
+          "matchedItemName": "ポケモンカードゲームSV sv9 拡張パック バトルパートナーズ Nのゾロアークex SAR (127/100) | ポ"
+        },
+        {
+          "shopName": "トレードラボジャパン",
+          "price": 18560,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Ftrade-lab-japan%2Fpmsv9-127-sar.html",
+          "matchedItemName": "ポケモンカード sv9 拡張パック バトルパートナーズ Nのゾロアークex SAR (127/100) ポケカ 悪 1進"
+        }
+      ]
     },
     "sv2d-096-iono-sar": {
       "sourceType": "yahoo_api",
       "shopMinPrice": 5780,
       "stockCount": 9,
       "shopName": "ネットオフ もえたく!店",
-      "evidenceUrl": "https://store.shopping.yahoo.co.jp/moetaku/rc-itojnv2ixvje-ixqx.html",
+      "evidenceUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fmoetaku%2Frc-itojnv2ixvje-ixqx.html",
       "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/moetaku_rc-itojnv2ixvje-ixqx",
-      "fetchedAt": "2026-12-02T23:26:24.402Z",
-      "note": "Yahoo!ショッピング「ナンジャモ SAR [シャイニートレジャーex] SV4a 350/190 ポケ」より取得"
+      "fetchedAt": "2026-12-03T05:17:42.247Z",
+      "note": "Yahoo!ショッピング「ナンジャモ SAR [シャイニートレジャーex] SV4a 350/190 ポケ」より取得",
+      "shopMedianPrice": 6953,
+      "shopMaxPrice": 24360,
+      "shopListings": [
+        {
+          "shopName": "ネットオフ もえたく!店",
+          "price": 5780,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fmoetaku%2Frc-itojnv2ixvje-ixqx.html",
+          "matchedItemName": "ナンジャモ SAR [シャイニートレジャーex] SV4a 350/190 ポケモンカード ポケカ"
+        },
+        {
+          "shopName": "お宝島",
+          "price": 6953,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fotakarajima%2Ftrc-01krzbd49h0bwnk39tf2x69a31.html",
+          "matchedItemName": "[trc-97868] 【中古】 ポケモンカードゲーム ナンジャモ SV4A SV4A 350/190 SAR"
+        },
+        {
+          "shopName": "駿河屋Yahoo!店",
+          "price": 7750,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fsuruga-ya%2Fgn285557.html",
+          "matchedItemName": "中古ポケモンカードゲーム 350/190[SAR]：(キラ)ナンジャモ"
+        },
+        {
+          "shopName": "カードミュージアム Yahoo!店",
+          "price": 23520,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fcard-museum%2Fpmsv4a-350-sar.html",
+          "matchedItemName": "ポケモンカードゲームSV sv4a ハイクラスパック シャイニートレジャーex  ナンジャモ SAR  (350/190"
+        },
+        {
+          "shopName": "トレードラボジャパン",
+          "price": 24360,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Ftrade-lab-japan%2Fpmsv4a-350-sar.html",
+          "matchedItemName": "ポケモンカード sv4a ハイクラスパック シャイニートレジャーex  ナンジャモ SAR  (350/190)  ポケ"
+        }
+      ]
     },
     "sv5k-095-raging-bolt-sar": {
       "sourceType": "yahoo_api",
       "shopMinPrice": 5090,
       "stockCount": 2,
       "shopName": "駿河屋Yahoo!店",
-      "evidenceUrl": "https://store.shopping.yahoo.co.jp/suruga-ya/gn369804.html",
+      "evidenceUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fsuruga-ya%2Fgn369804.html",
       "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/suruga-ya_gn369804",
-      "fetchedAt": "2026-12-02T23:26:27.228Z",
-      "note": "Yahoo!ショッピング「中古ポケモンカードゲーム 095/071[SAR]：(キラ)タケルライコex」より取得"
+      "fetchedAt": "2026-12-03T05:17:53.192Z",
+      "note": "Yahoo!ショッピング「中古ポケモンカードゲーム 095/071[SAR]：(キラ)タケルライコex」より取得",
+      "shopMedianPrice": 5875,
+      "shopMaxPrice": 6660,
+      "shopListings": [
+        {
+          "shopName": "駿河屋Yahoo!店",
+          "price": 5090,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fsuruga-ya%2Fgn369804.html",
+          "matchedItemName": "中古ポケモンカードゲーム 095/071[SAR]：(キラ)タケルライコex"
+        },
+        {
+          "shopName": "なんでもリサイクルビッグバン トレカ館 ヤフー店",
+          "price": 6660,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Foka-bigban%2F1032000057714.html",
+          "matchedItemName": "トレカ ポケモンカード タケルライコex 095/071/SV5K/B SAR やや傷や汚れあり"
+        }
+      ]
     },
     "sv8-092-secret-box-ace": {
       "sourceType": "yahoo_api",
       "shopMinPrice": 540,
       "stockCount": 6,
       "shopName": "駿河屋Yahoo!店",
-      "evidenceUrl": "https://store.shopping.yahoo.co.jp/suruga-ya/gn486561.html",
+      "evidenceUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fsuruga-ya%2Fgn486561.html",
       "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/suruga-ya_gn486561",
-      "fetchedAt": "2026-12-02T23:26:40.108Z",
-      "note": "Yahoo!ショッピング「中古ポケモンカードゲーム 092/101[ACE]：(キラ)シークレットボックス」より取得"
+      "fetchedAt": "2026-12-03T05:17:58.262Z",
+      "note": "Yahoo!ショッピング「中古ポケモンカードゲーム 092/101[ACE]：(キラ)シークレットボックス」より取得",
+      "shopMedianPrice": 550,
+      "shopMaxPrice": 2838,
+      "shopListings": [
+        {
+          "shopName": "駿河屋Yahoo!店",
+          "price": 540,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fsuruga-ya%2Fgn486561.html",
+          "matchedItemName": "中古ポケモンカードゲーム 092/101[ACE]：(キラ)シークレットボックス"
+        },
+        {
+          "shopName": "E-asta イーストア",
+          "price": 550,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Feasta%2F1611031322.html",
+          "matchedItemName": "H33【ポケモン カード】 シークレットボックス sv6 092/101 ACE 即決"
+        },
+        {
+          "shopName": "トレカショップ竜のしっぽ Yahoo!店",
+          "price": 550,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fryuunoshippo%2F240808223.html",
+          "matchedItemName": "シークレットボックス(ACE)(092/101) ポケモンカード"
+        },
+        {
+          "shopName": "ハウマッチYahoo!店",
+          "price": 2838,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fhowmuch%2Flbm006079.html",
+          "matchedItemName": "ポケモンカードゲーム シークレットボックス 092/101 ACE 4枚まとめセット トレカ ポケカ"
+        }
+      ]
     },
     "sv5k-063-poffin-u": {
       "sourceType": "yahoo_api",
       "shopMinPrice": 130,
       "stockCount": 3,
       "shopName": "GAME38JAPAN",
-      "evidenceUrl": "https://store.shopping.yahoo.co.jp/game38japan/188337378.html",
+      "evidenceUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgame38japan%2F188337378.html",
       "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/game38japan_188337378",
-      "fetchedAt": "2026-12-02T23:26:41.295Z",
-      "note": "Yahoo!ショッピング「なかよしポフィン U sv5K 063/071」より取得"
+      "fetchedAt": "2026-12-03T05:17:59.454Z",
+      "note": "Yahoo!ショッピング「なかよしポフィン U sv5K 063/071」より取得",
+      "shopMedianPrice": 530,
+      "shopMaxPrice": 550,
+      "shopListings": [
+        {
+          "shopName": "GAME38JAPAN",
+          "price": 130,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgame38japan%2F188337378.html",
+          "matchedItemName": "なかよしポフィン U sv5K 063/071"
+        },
+        {
+          "shopName": "カードミュージアム Yahoo!店",
+          "price": 530,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fcard-museum%2Fpmsv5k-063-u.html",
+          "matchedItemName": "ポケモンカードゲームSV sv5K 拡張パック ワイルドフォース なかよしポフィン U (063/071) | ポケカ "
+        },
+        {
+          "shopName": "トレードラボジャパン",
+          "price": 550,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Ftrade-lab-japan%2Fpmsv5k-063-u.html",
+          "matchedItemName": "ポケモンカード sv5K 拡張パック ワイルドフォース なかよしポフィン U (063/071) ポケカ グッズ トレー"
+        }
+      ]
     },
     "sv6a-056-night-stretcher-u": {
       "sourceType": "yahoo_api",
       "shopMinPrice": 390,
       "stockCount": 2,
       "shopName": "カードミュージアム Yahoo!店",
-      "evidenceUrl": "https://store.shopping.yahoo.co.jp/card-museum/pmsv6a-056-u.html",
+      "evidenceUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fcard-museum%2Fpmsv6a-056-u.html",
       "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/card-museum_pmsv6a-056-u",
-      "fetchedAt": "2026-12-02T23:26:44.192Z",
-      "note": "Yahoo!ショッピング「ポケモンカードゲームSV sv6a 強化拡張パック ナイトワンダラー 夜のタンカ」より取得"
+      "fetchedAt": "2026-12-03T05:18:00.661Z",
+      "note": "Yahoo!ショッピング「ポケモンカードゲームSV sv6a 強化拡張パック ナイトワンダラー 夜のタンカ」より取得",
+      "shopMedianPrice": 400,
+      "shopMaxPrice": 410,
+      "shopListings": [
+        {
+          "shopName": "カードミュージアム Yahoo!店",
+          "price": 390,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fcard-museum%2Fpmsv6a-056-u.html",
+          "matchedItemName": "ポケモンカードゲームSV sv6a 強化拡張パック ナイトワンダラー 夜のタンカ U (056/064) | ポケカ グ"
+        },
+        {
+          "shopName": "トレードラボジャパン",
+          "price": 410,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Ftrade-lab-japan%2Fpmsv6a-056-u.html",
+          "matchedItemName": "ポケモンカード sv6a 強化拡張パック ナイトワンダラー 夜のタンカ U (056/064) ポケカ グッズ トレーナ"
+        }
+      ]
     },
     "sv8-137-night-stretcher-ur": {
       "sourceType": "yahoo_api",
       "shopMinPrice": 1250,
       "stockCount": 2,
       "shopName": "トレカショップ竜のしっぽ Yahoo!店",
-      "evidenceUrl": "https://store.shopping.yahoo.co.jp/ryuunoshippo/240808822.html",
+      "evidenceUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fryuunoshippo%2F240808822.html",
       "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/ryuunoshippo_240808822",
-      "fetchedAt": "2026-12-02T23:26:45.355Z",
-      "note": "Yahoo!ショッピング「夜のタンカ(UR)(137/106) ポケモンカード」より取得"
+      "fetchedAt": "2026-12-03T05:18:01.861Z",
+      "note": "Yahoo!ショッピング「夜のタンカ(UR)(137/106) ポケモンカード」より取得",
+      "shopMedianPrice": 1340,
+      "shopMaxPrice": 1430,
+      "shopListings": [
+        {
+          "shopName": "トレカショップ竜のしっぽ Yahoo!店",
+          "price": 1250,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fryuunoshippo%2F240808822.html",
+          "matchedItemName": "夜のタンカ(UR)(137/106) ポケモンカード"
+        },
+        {
+          "shopName": "駿河屋Yahoo!店",
+          "price": 1430,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fsuruga-ya%2Fgn709415.html",
+          "matchedItemName": "中古ポケモンカードゲーム 137/106[UR]：(キラ)夜のタンカ"
+        }
+      ]
     },
     "sv4k-060-earthen-vessel-u": {
       "sourceType": "yahoo_api",
       "shopMinPrice": 50,
       "stockCount": 2,
       "shopName": "フリーアイYK",
-      "evidenceUrl": "https://store.shopping.yahoo.co.jp/furiiaiyk/ptra885.html",
+      "evidenceUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Ffuriiaiyk%2Fptra885.html",
       "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/furiiaiyk_ptra885",
-      "fetchedAt": "2026-12-02T23:26:46.539Z",
-      "note": "Yahoo!ショッピング「ポケモンカード トレーナー 大地の器 060/066 SM4K U」より取得"
+      "fetchedAt": "2026-12-03T05:18:03.073Z",
+      "note": "Yahoo!ショッピング「ポケモンカード トレーナー 大地の器 060/066 SM4K U」より取得",
+      "shopMedianPrice": 115,
+      "shopMaxPrice": 180,
+      "shopListings": [
+        {
+          "shopName": "フリーアイYK",
+          "price": 50,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Ffuriiaiyk%2Fptra885.html",
+          "matchedItemName": "ポケモンカード トレーナー 大地の器 060/066 SM4K U"
+        },
+        {
+          "shopName": "駿河屋Yahoo!店",
+          "price": 180,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fsuruga-ya%2Fgn228484.html",
+          "matchedItemName": "中古ポケモンカードゲーム 060/066[U]：大地の器"
+        }
+      ]
     }
   }
 }

@@ -18,3 +18,4 @@
 | step-16 | Enlarge card images (180-230px), improve readability (30s summary, TOC, glossary, badges), and add affiliate system | done | 13 suites / 41 tests pass, tsc pass, 8/8 backfilled & verified live |
 | step-17 | Switch article & top-page thumbnails to live EC API Pokemon card images across all 8 categories | done | 13 suites / 42 tests pass, tsc pass, 8/8 backfilled & verified live |
 | step-18 | Configure ValueCommerce MyLink (sid=3791170, pid=892765216) across config, secrets, beacon & 8 live articles | done | 13 suites / 42 tests pass, tsc pass, 8/8 backfilled & verified live |
+| step-19 | Fix data integrity contradictions (buyback/graded/TCGdex), add multi-shop price diff & live tournament news | done | 13 suites / 43 tests pass, tsc pass, 23 live Yahoo multi-shop refreshed, 8/8 backfilled & audited live |
