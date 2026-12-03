@@ -82,6 +82,20 @@ export function parseAtomEntryResponse(
   };
 }
 
+export function parseAtomImageResponse(xmlText: string): string {
+  const srcMatch = xmlText.match(/<content[^>]*\bsrc=["']([^"']+)["']/i);
+  if (srcMatch?.[1]) {
+    return srcMatch[1].trim();
+  }
+  const urlMatch = xmlText.match(/https?:\/\/livedoor\.blogimg\.jp\/[^\s"'<>]+/i);
+  if (urlMatch?.[0]) {
+    return urlMatch[0].trim();
+  }
+  throw new Error(
+    `Livedoor 画像アップロード応答から画像URLを抽出できませんでした: ${xmlText.slice(0, 200)}`,
+  );
+}
+
 export interface LivedoorClientConfig {
   livedoorId: string;
   apiKey: string;
@@ -149,6 +163,36 @@ export class LivedoorAtomPubClient {
 
   public getArticleEndpoint(): string {
     return `${this.getCollectionEndpoint()}/article`;
+  }
+
+  public getImageEndpoint(): string {
+    return `${this.getCollectionEndpoint()}/image`;
+  }
+
+  public async uploadImage(
+    imageBytes: Uint8Array,
+    contentType: string = 'image/png',
+  ): Promise<string> {
+    const payload = new Uint8Array(imageBytes);
+    const res = await this.fetchImpl(this.getImageEndpoint(), {
+      method: 'POST',
+      headers: {
+        Authorization: this.getAuthHeader(),
+        'Content-Type': contentType,
+        'User-Agent': 'PokecaAssetResearchBlog/1.0',
+      },
+      body: payload,
+      signal: AbortSignal.timeout(this.timeoutMs),
+    });
+
+    const responseText = await res.text();
+    if (!res.ok) {
+      throw new Error(
+        `Livedoor AtomPub 画像アップロードエラー (${res.status} ${res.statusText}): ${responseText.slice(0, 240)}`,
+      );
+    }
+
+    return parseAtomImageResponse(responseText);
   }
 
   public async checkConnection(): Promise<LivedoorConnectionStatus> {

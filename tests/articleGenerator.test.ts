@@ -59,6 +59,18 @@ describe('articleGenerator and publishHistory', () => {
         expect(article.htmlBody).toContain('PriceCharting');
       }
     }
+
+    const withThumb = await generateBlogArticle({
+      articleType: 'high-value-ranking',
+      asOfDateJst: '2026-12-03',
+      eyecatchUrl: 'https://livedoor.blogimg.jp/ranking000-kmxqorh8/imgs/test/eyecatch.png',
+      geminiOptions: { enableAi: false },
+    });
+    expect(withThumb.compliance.valid).toBe(true);
+    expect(withThumb.htmlBody).toContain('class="pk-eyecatch"');
+    expect(withThumb.htmlBody).toContain(
+      'src="https://livedoor.blogimg.jp/ranking000-kmxqorh8/imgs/test/eyecatch.png"',
+    );
   });
 
   it('selects unposted card and unposted historical case first, then rotates oldest', () => {

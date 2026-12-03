@@ -9,6 +9,7 @@ import {
   renderCalloutBox,
   renderCardLinkRow,
   renderCrossCheckLinksBox,
+  renderEyecatchBanner,
   renderHorizontalBarChart,
   renderKpiGrid,
   renderResponsiveTable,
@@ -20,6 +21,7 @@ import {
   selectNextCardForValuation,
   selectNextHistoricalAsset,
 } from '@/blog/publishHistory';
+import { getThumbnailUrlForArticleType } from '@/blog/thumbnailStore';
 import { BlogArticleType, EditorialContext, GeneratedArticle } from '@/blog/types';
 import { HISTORICAL_ASSET_CASE_STUDIES } from '@/data/historicalAssets';
 import {
@@ -69,6 +71,7 @@ export interface GenerateBlogArticleOptions {
   asOfDateJst?: string;
   targetCardId?: string;
   targetHistoryId?: string;
+  eyecatchUrl?: string | null;
   history?: PublishHistory;
   amazonTag?: string;
   geminiOptions?: GeminiEnhanceOptions;
@@ -1436,6 +1439,31 @@ export async function generateBlogArticle(
         amazonTag,
       });
       break;
+  }
+
+  const eyecatchUrl =
+    options.eyecatchUrl !== undefined
+      ? options.eyecatchUrl
+      : getThumbnailUrlForArticleType(resolvedType);
+
+  if (eyecatchUrl) {
+    const eyecatchHtml = renderEyecatchBanner(
+      eyecatchUrl,
+      draftArticle.title,
+      `RESEARCH REPORT // ${draftArticle.categoryName}`,
+    );
+    const prHtml = buildPrDisclosureHtml();
+    if (draftArticle.htmlBody.startsWith(prHtml)) {
+      draftArticle = {
+        ...draftArticle,
+        htmlBody: `${prHtml}${eyecatchHtml}${draftArticle.htmlBody.slice(prHtml.length)}`,
+      };
+    } else {
+      draftArticle = {
+        ...draftArticle,
+        htmlBody: `${eyecatchHtml}${draftArticle.htmlBody}`,
+      };
+    }
   }
 
   const compliance = validateArticleCompliance(draftArticle);

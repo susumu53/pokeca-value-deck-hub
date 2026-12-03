@@ -46,11 +46,15 @@ export const FEATURED_MENU_ITEMS: readonly NavMenuItem[] = [
 ] as const;
 
 export function extractLivedoorCategoryMap(html: string): Record<string, string> {
+  const sanitizedHtml = html
+    .replace(/<nav\b[^>]*id=["']pokeca-global-nav["'][^>]*>[\s\S]*?<\/nav>/gi, '')
+    .replace(/<nav\b[^>]*aria-label=["']スマホメニュー["'][^>]*>[\s\S]*?<\/nav>/gi, '');
+
   const map: Record<string, string> = {};
   const regex =
     /<a\b[^>]*href=["'](https?:\/\/[^"']*\/archives\/cat_\d+\.html)["'][^>]*>([\s\S]*?)<\/a>/gi;
 
-  for (const match of html.matchAll(regex)) {
+  for (const match of sanitizedHtml.matchAll(regex)) {
     const url = match[1].trim();
     const rawText = match[2].replace(/<[^>]+>/g, '').trim();
     const cleanName = rawText.replace(/\s*\(\d+\)\s*$/, '').trim();
@@ -260,6 +264,35 @@ document.addEventListener("DOMContentLoaded", function () {
       link.classList.add("is-active");
     }
   });
+
+  // indexPhotoEntry 型トップページで画像が未表示のカードがあれば記事内アイキャッチを自動補完
+  var entryLinks = document.querySelectorAll(".photoEntry a[href]");
+  entryLinks.forEach(function (link) {
+    var photoBox = link.querySelector(".photoEntryBox");
+    if (!photoBox || photoBox.querySelector("img")) return;
+    var articleUrl = link.getAttribute("href");
+    if (!articleUrl) return;
+    fetch(articleUrl)
+      .then(function (res) { return res.text(); })
+      .then(function (html) {
+        var doc = new DOMParser().parseFromString(html, "text/html");
+        var targetImg =
+          doc.querySelector(".pk-eyecatch img") ||
+          doc.querySelector(".article-body img");
+        if (!targetImg) return;
+        var imgSrc = targetImg.getAttribute("src");
+        if (!imgSrc) return;
+        var wrap = document.createElement("div");
+        wrap.className = "pk-card-thumb";
+        var img = document.createElement("img");
+        img.src = imgSrc;
+        img.alt = "";
+        img.loading = "lazy";
+        wrap.appendChild(img);
+        photoBox.insertBefore(wrap, photoBox.firstChild);
+      })
+      .catch(function () {});
+  });
 });
 </script>`;
 }
@@ -344,6 +377,40 @@ body {
   transform: translateY(-2px) !important;
   box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08) !important;
   border-color: #f59e0b !important;
+}
+
+/* サムネイル・アイキャッチ画像（写真グリッド対応） */
+.photoEntryBox {
+  overflow: hidden !important;
+  border-radius: 10px !important;
+}
+
+.photoEntryBox img,
+.pk-card-thumb img {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 16 / 9;
+  object-fit: cover !important;
+  display: block !important;
+  border-radius: 8px 8px 0 0 !important;
+  transition: transform 0.3s ease !important;
+}
+
+.photoEntry a:hover .photoEntryBox img,
+.photoEntry a:hover .pk-card-thumb img {
+  transform: scale(1.04);
+}
+
+.pk-card-thumb {
+  width: 100%;
+  overflow: hidden;
+  background: #0f172a;
+  margin-bottom: 10px;
+  border-radius: 8px 8px 0 0;
+}
+
+.pk-eyecatch img {
+  transition: transform 0.3s ease;
 }
 
 .article-title a {

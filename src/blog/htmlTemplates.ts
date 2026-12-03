@@ -29,6 +29,14 @@ export interface BarChartItem {
   colorHex?: string;
 }
 
+export function renderEyecatchBanner(
+  imageUrl: string,
+  altText: string,
+  badgeLabel: string,
+): string {
+  return `<div class="pk-eyecatch" style="position:relative;margin:0 0 18px 0;border-radius:10px;overflow:hidden;border:1px solid #cbd5e1;background:#0f172a;"><img src="${escapeHtml(imageUrl)}" alt="${escapeHtml(altText)}" style="display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;" /><div style="padding:8px 12px;background:#0f172a;color:#fbbf24;font-size:11px;font-weight:700;letter-spacing:0.05em;">${escapeHtml(badgeLabel)}</div></div>`;
+}
+
 export function renderSectionHeading(title: string, subtitle?: string): string {
   const sub = subtitle
     ? `<div style="margin:4px 0 0 0;font-size:12px;color:#64748b;font-weight:400;">${escapeHtml(subtitle)}</div>`

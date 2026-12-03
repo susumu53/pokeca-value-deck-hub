@@ -19,6 +19,28 @@ describe('menuBuilder', () => {
     expect(map['高額ランキング']).toBe('https://pokmon.doorblog.jp/archives/cat_281999.html');
   });
 
+  it('ignores links inside #pokeca-global-nav and mobile nav when extracting categories', () => {
+    const sampleHtml = `
+      <nav id="pokeca-global-nav" class="pk-gnav-container" aria-label="メインメニュー">
+        <a href="https://pokmon.doorblog.jp/archives/cat_281295.html" class="pk-gnav-link">
+          <span class="pk-gnav-icon">👑</span>
+          <span class="pk-gnav-text">高額ランキング</span>
+        </a>
+      </nav>
+      <nav aria-label="スマホメニュー">
+        <a href="https://pokmon.doorblog.jp/archives/cat_281296.html">⚖️ スプレッド・出口</a>
+      </nav>
+      <div id="plugin-categorize-452327">
+        <a href="https://pokmon.doorblog.jp/archives/cat_281295.html">高額ランキング (1)</a>
+        <a href="https://pokmon.doorblog.jp/archives/cat_281296.html">スプレッド・出口戦略 (1)</a>
+      </div>
+    `;
+    const map = extractLivedoorCategoryMap(sampleHtml);
+    expect(Object.keys(map)).toEqual(['高額ランキング', 'スプレッド・出口戦略']);
+    expect(map['高額ランキング']).toBe('https://pokmon.doorblog.jp/archives/cat_281295.html');
+    expect(map['スプレッド・出口戦略']).toBe('https://pokmon.doorblog.jp/archives/cat_281296.html');
+  });
+
   it('uses resolved category URLs when present and falls back to search URLs otherwise', () => {
     const html = buildGlobalNavMenuHtml(
       {

@@ -14,3 +14,4 @@
 | step-12 | Migrate auto-publisher from Seesaa XML-RPC to Livedoor Blog AtomPub (pokmon.doorblog.jp) | done | 10 suites / 29 tests pass, tsc pass, dry-run pass |
 | step-13 | Implement 7-type financial article engine, API/RSS intelligence, cross-check links, and daily price log | done | 11 suites / 33 tests, tsc pass, all 7 weekly previews + dry-run pass |
 | step-14 | Build Livedoor homepage-style global navigation menu tags, custom CSS, and category URL sync CLI | done | 12 suites / 36 tests pass, tsc pass, templates generated |
+| step-15 | Add original category eyecatch thumbnails, Livedoor AtomPub image upload, and backfill 8 live articles | done | 12 suites / 38 tests pass, tsc pass, 8/8 uploaded & backfilled on pokmon.doorblog.jp |

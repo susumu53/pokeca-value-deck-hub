@@ -1,0 +1,96 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { loadEnvLocal } from '@/blog/envLoader';
+import {
+  DEFAULT_LIVEDOOR_ATOMPUB_BASE,
+  DEFAULT_LIVEDOOR_BLOG_ID,
+  DEFAULT_LIVEDOOR_BLOG_URL,
+  LivedoorAtomPubClient,
+} from '@/blog/livedoorAtomPub';
+import {
+  readThumbnailStore,
+  THUMBNAIL_ARTICLE_TYPES,
+  writeThumbnailStore,
+} from '@/blog/thumbnailStore';
+
+loadEnvLocal(process.cwd());
+
+const forceReupload = process.argv.includes('--force');
+
+const livedoorId = (process.env.LIVEDOOR_ID ?? '').trim();
+const apiKey = (process.env.LIVEDOOR_API_KEY ?? '').trim();
+const blogId =
+  (process.env.LIVEDOOR_BLOG_ID ?? DEFAULT_LIVEDOOR_BLOG_ID).trim() ||
+  DEFAULT_LIVEDOOR_BLOG_ID;
+const blogUrl =
+  (process.env.LIVEDOOR_BLOG_URL ?? DEFAULT_LIVEDOOR_BLOG_URL).trim() ||
+  DEFAULT_LIVEDOOR_BLOG_URL;
+const atomPubBaseUrl =
+  (process.env.LIVEDOOR_ATOMPUB_BASE ?? DEFAULT_LIVEDOOR_ATOMPUB_BASE).trim() ||
+  DEFAULT_LIVEDOOR_ATOMPUB_BASE;
+
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function main(): Promise<void> {
+  if (!livedoorId || !apiKey) {
+    console.error('❌ LIVEDOOR_ID または LIVEDOOR_API_KEY が未設定です (.env.local を確認してください)。');
+    process.exit(1);
+  }
+
+  const client = new LivedoorAtomPubClient({
+    livedoorId,
+    apiKey,
+    blogId,
+    blogUrl,
+    atomPubBaseUrl,
+  });
+
+  const store = readThumbnailStore();
+  const assetsDir = path.join(process.cwd(), 'assets', 'thumbnails');
+  let uploadedCount = 0;
+
+  const candidates: Array<{ ext: string; contentType: 'image/jpeg' | 'image/png' }> = [
+    { ext: '.jpg', contentType: 'image/jpeg' },
+    { ext: '.jpeg', contentType: 'image/jpeg' },
+    { ext: '.png', contentType: 'image/png' },
+  ];
+
+  for (const articleType of THUMBNAIL_ARTICLE_TYPES) {
+    if (!forceReupload && store.urls[articleType]) {
+      console.log(`⏭ [${articleType}] 既にアップロード済み: ${store.urls[articleType]}`);
+      continue;
+    }
+
+    let matched: { filePath: string; contentType: 'image/jpeg' | 'image/png' } | null = null;
+    for (const candidate of candidates) {
+      const candidatePath = path.join(assetsDir, `${articleType}${candidate.ext}`);
+      if (fs.existsSync(candidatePath)) {
+        matched = { filePath: candidatePath, contentType: candidate.contentType };
+        break;
+      }
+    }
+
+    if (!matched) {
+      console.warn(`⚠ [${articleType}] 画像ファイルが見つかりません: ${assetsDir}/${articleType}.(jpg|jpeg|png)`);
+      continue;
+    }
+
+    const bytes = fs.readFileSync(matched.filePath);
+    const uploadedUrl = await client.uploadImage(bytes, matched.contentType);
+    store.urls[articleType] = uploadedUrl;
+    store.updatedAt = new Date().toISOString();
+    writeThumbnailStore(store);
+    uploadedCount += 1;
+    console.log(`✅ [${articleType}] アップロード成功 (${path.basename(matched.filePath)}): ${uploadedUrl}`);
+    await sleep(1200);
+  }
+
+  console.log(`完了: 新規アップロード ${uploadedCount} 件 / 登録合計 ${Object.keys(store.urls).length} 件`);
+}
+
+main().catch((err) => {
+  console.error('❌ サムネイルアップロードエラー:', err instanceof Error ? err.message : err);
+  process.exit(1);
+});

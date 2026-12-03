@@ -192,5 +192,34 @@ document.addEventListener("DOMContentLoaded", function () {
       link.classList.add("is-active");
     }
   });
+
+  // indexPhotoEntry 型トップページで画像が未表示のカードがあれば記事内アイキャッチを自動補完
+  var entryLinks = document.querySelectorAll(".photoEntry a[href]");
+  entryLinks.forEach(function (link) {
+    var photoBox = link.querySelector(".photoEntryBox");
+    if (!photoBox || photoBox.querySelector("img")) return;
+    var articleUrl = link.getAttribute("href");
+    if (!articleUrl) return;
+    fetch(articleUrl)
+      .then(function (res) { return res.text(); })
+      .then(function (html) {
+        var doc = new DOMParser().parseFromString(html, "text/html");
+        var targetImg =
+          doc.querySelector(".pk-eyecatch img") ||
+          doc.querySelector(".article-body img");
+        if (!targetImg) return;
+        var imgSrc = targetImg.getAttribute("src");
+        if (!imgSrc) return;
+        var wrap = document.createElement("div");
+        wrap.className = "pk-card-thumb";
+        var img = document.createElement("img");
+        img.src = imgSrc;
+        img.alt = "";
+        img.loading = "lazy";
+        wrap.appendChild(img);
+        photoBox.insertBefore(wrap, photoBox.firstChild);
+      })
+      .catch(function () {});
+  });
 });
 </script>

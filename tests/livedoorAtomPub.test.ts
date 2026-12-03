@@ -3,6 +3,7 @@ import {
   buildAtomEntryXml,
   LivedoorAtomPubClient,
   parseAtomEntryResponse,
+  parseAtomImageResponse,
 } from '@/blog/livedoorAtomPub';
 
 describe('livedoorAtomPub', () => {
@@ -117,5 +118,34 @@ describe('livedoorAtomPub', () => {
         publish: true,
       }),
     ).rejects.toThrow(/401/);
+  });
+
+  it('uploads PNG image bytes via AtomPub image endpoint and parses livedoor.blogimg.jp URL', async () => {
+    const sampleImgXml = `<?xml version="1.0" encoding="utf-8"?>
+<entry xmlns="http://www.w3.org/2005/Atom">
+  <title>eyecatch.png</title>
+  <content type="image/png" src="https://livedoor.blogimg.jp/ranking000-kmxqorh8/imgs/a/b/ab123456.png" />
+</entry>`;
+
+    expect(parseAtomImageResponse(sampleImgXml)).toBe(
+      'https://livedoor.blogimg.jp/ranking000-kmxqorh8/imgs/a/b/ab123456.png',
+    );
+
+    const mockFetch: typeof fetch = async (input, init) => {
+      const headers = new Headers(init?.headers);
+      expect(String(input)).toBe('https://livedoor.blogcms.jp/atompub/ranking000-kmxqorh8/image');
+      expect(init?.method).toBe('POST');
+      expect(headers.get('Content-Type')).toBe('image/png');
+      return new Response(sampleImgXml, { status: 201 });
+    };
+
+    const client = new LivedoorAtomPubClient({
+      livedoorId: 'my_ld_id',
+      apiKey: 'my_api_key',
+      fetchImpl: mockFetch,
+    });
+
+    const url = await client.uploadImage(Uint8Array.from([137, 80, 78, 71]), 'image/png');
+    expect(url).toBe('https://livedoor.blogimg.jp/ranking000-kmxqorh8/imgs/a/b/ab123456.png');
   });
 });

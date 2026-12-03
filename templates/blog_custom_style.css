@@ -58,6 +58,40 @@ body {
   border-color: #f59e0b !important;
 }
 
+/* サムネイル・アイキャッチ画像（写真グリッド対応） */
+.photoEntryBox {
+  overflow: hidden !important;
+  border-radius: 10px !important;
+}
+
+.photoEntryBox img,
+.pk-card-thumb img {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 16 / 9;
+  object-fit: cover !important;
+  display: block !important;
+  border-radius: 8px 8px 0 0 !important;
+  transition: transform 0.3s ease !important;
+}
+
+.photoEntry a:hover .photoEntryBox img,
+.photoEntry a:hover .pk-card-thumb img {
+  transform: scale(1.04);
+}
+
+.pk-card-thumb {
+  width: 100%;
+  overflow: hidden;
+  background: #0f172a;
+  margin-bottom: 10px;
+  border-radius: 8px 8px 0 0;
+}
+
+.pk-eyecatch img {
+  transition: transform 0.3s ease;
+}
+
 .article-title a {
   font-size: 20px !important;
   font-weight: 800 !important;
