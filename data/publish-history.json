@@ -1,6 +1,85 @@
 {
   "records": [
     {
+      "publishedAt": "2026-12-03T03:08:24.996Z",
+      "asOfDateJst": "2026-12-03",
+      "articleType": "asset-history",
+      "dedupeKey": "asset-history:umbreon-vmax-alt-history:2026-12-03",
+      "title": "【ポケカ高額史】ブイズ系スペシャルアートが「青いチップ資産」へ昇格した構造｜5大要因と現行相場への教訓",
+      "categoryName": "高額カード史・解説",
+      "postId": "18222781",
+      "postUrl": "https://pokmon.doorblog.jp/archives/18222781.html",
+      "publishMode": "publish",
+      "targetHistoryId": "umbreon-vmax-alt-history"
+    },
+    {
+      "publishedAt": "2026-12-03T03:08:19.560Z",
+      "asOfDateJst": "2026-12-03",
+      "articleType": "card-valuation",
+      "dedupeKey": "card-valuation:m2-116-mega-charizard-mur:2026-12-03",
+      "title": "【銘柄分析】メガリザードンXex（M2 MUR）の換金率34.0%・鑑定倍率・出口戦略",
+      "categoryName": "個別銘柄分析",
+      "postId": "18222779",
+      "postUrl": "https://pokmon.doorblog.jp/archives/18222779.html",
+      "publishMode": "publish",
+      "targetCardId": "m2-116-mega-charizard-mur"
+    },
+    {
+      "publishedAt": "2026-12-03T03:08:14.342Z",
+      "asOfDateJst": "2026-12-03",
+      "articleType": "deck-cost-analysis",
+      "dedupeKey": "deck-cost-analysis:2026-12-03",
+      "title": "【デッキ構築予算比較】環境最強6デッキの最新作成費用｜最安通常版 vs フルレート倍率",
+      "categoryName": "デッキ構築コスト",
+      "postId": "18222776",
+      "postUrl": "https://pokmon.doorblog.jp/archives/18222776.html",
+      "publishMode": "publish"
+    },
+    {
+      "publishedAt": "2026-12-03T03:08:09.062Z",
+      "asOfDateJst": "2026-12-03",
+      "articleType": "catalyst-watchlist",
+      "dedupeKey": "catalyst-watchlist:2026-12-03",
+      "title": "【注目銘柄スクリーニング】需給タイト・大会シェア・海外価格差の4重シグナルTOP8 (2026-12-03)",
+      "categoryName": "注目銘柄・高騰予兆",
+      "postId": "18222775",
+      "postUrl": "https://pokmon.doorblog.jp/archives/18222775.html",
+      "publishMode": "publish"
+    },
+    {
+      "publishedAt": "2026-12-03T03:08:03.750Z",
+      "asOfDateJst": "2026-12-03",
+      "articleType": "grading-spread",
+      "dedupeKey": "grading-spread:2026-12-03",
+      "title": "【鑑定プレミアム分析】PSA10とARS10+の価格倍率TOP7＆コスト控除後の実質スプレッド",
+      "categoryName": "鑑定・プレミアム分析",
+      "postId": "18222774",
+      "postUrl": "https://pokmon.doorblog.jp/archives/18222774.html",
+      "publishMode": "publish"
+    },
+    {
+      "publishedAt": "2026-12-03T03:07:58.419Z",
+      "asOfDateJst": "2026-12-03",
+      "articleType": "spread-exit",
+      "dedupeKey": "spread-exit:2026-12-03",
+      "title": "【売値と買値ギャップ分析】ポケカ平均換金率77.5%・損しにくい銘柄と出口別手取り比較",
+      "categoryName": "スプレッド・出口戦略",
+      "postId": "18222773",
+      "postUrl": "https://pokmon.doorblog.jp/archives/18222773.html",
+      "publishMode": "publish"
+    },
+    {
+      "publishedAt": "2026-12-03T03:07:52.953Z",
+      "asOfDateJst": "2026-12-03",
+      "articleType": "high-value-ranking",
+      "dedupeKey": "high-value-ranking:2026-12-03",
+      "title": "【2026-12-03 高額ポケカランキングTOP10】未鑑定・PSA10・ARS10+と欧州相場を徹底比較",
+      "categoryName": "高額ランキング",
+      "postId": "18222772",
+      "postUrl": "https://pokmon.doorblog.jp/archives/18222772.html",
+      "publishMode": "publish"
+    },
+    {
       "publishedAt": "2026-12-03T02:39:47.144Z",
       "asOfDateJst": "2026-12-03",
       "articleType": "daily-market",
