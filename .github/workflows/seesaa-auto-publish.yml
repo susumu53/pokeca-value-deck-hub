@@ -30,6 +30,7 @@ on:
         description: '個別銘柄分析の対象カードID（任意・空欄で自動ローテーション）'
         required: false
         default: ''
+        type: string
       force:
         description: '重複投稿チェックを無視して再投稿するか'
         required: false
@@ -59,13 +60,18 @@ jobs:
           npm run sync:feeds
 
       - name: Sync Yahoo Shopping Prices (if YAHOO_APP_ID is set)
-        if: ${{ secrets.YAHOO_APP_ID != '' }}
         env:
           YAHOO_APP_ID: ${{ secrets.YAHOO_APP_ID }}
-          YAHOO_REFERER: ${{ secrets.YAHOO_REFERER || 'https://syoshinsya2525.seesaa.net/' }}
+          YAHOO_REFERER: ${{ secrets.YAHOO_REFERER }}
           VALUECOMMERCE_SID: ${{ secrets.VALUECOMMERCE_SID }}
           VALUECOMMERCE_PID: ${{ secrets.VALUECOMMERCE_PID }}
-        run: npm run sync:yahoo -- --only-missing --limit=18
+        run: |
+          if [ -n "$YAHOO_APP_ID" ]; then
+            export YAHOO_REFERER="${YAHOO_REFERER:-https://syoshinsya2525.seesaa.net/}"
+            npm run sync:yahoo -- --only-missing --limit=18
+          else
+            echo "YAHOO_APP_ID secret is not set. Skipping Yahoo price sync."
+          fi
 
       - name: Run Tests & Type Check
         run: |
@@ -76,23 +82,35 @@ jobs:
         env:
           SEESAA_EMAIL: ${{ secrets.SEESAA_EMAIL }}
           SEESAA_PASSWORD: ${{ secrets.SEESAA_PASSWORD }}
-          SEESAA_BLOG_ID: ${{ secrets.SEESAA_BLOG_ID || '4681940' }}
-          SEESAA_BLOG_SUBDOMAIN: ${{ secrets.SEESAA_BLOG_SUBDOMAIN || 'syoshinsya2525' }}
-          SEESAA_RPC_URL: ${{ secrets.SEESAA_RPC_URL || 'https://blog.seesaa.jp/rpc' }}
+          SEESAA_BLOG_ID: ${{ secrets.SEESAA_BLOG_ID }}
+          SEESAA_BLOG_SUBDOMAIN: ${{ secrets.SEESAA_BLOG_SUBDOMAIN }}
+          SEESAA_RPC_URL: ${{ secrets.SEESAA_RPC_URL }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL || 'gemini-2.5-flash' }}
+          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
           NEXT_PUBLIC_AMAZON_ASSOCIATE_TAG: ${{ secrets.NEXT_PUBLIC_AMAZON_ASSOCIATE_TAG }}
+          INPUT_ARTICLE_TYPE: ${{ inputs.article_type }}
+          INPUT_PUBLISH_MODE: ${{ inputs.publish_mode }}
+          INPUT_CARD_ID: ${{ inputs.card_id }}
+          INPUT_FORCE: ${{ inputs.force }}
         run: |
-          ARGS="--type=${{ inputs.article_type || 'auto' }}"
-          if [ "${{ inputs.publish_mode || 'publish' }}" = "dry-run" ]; then
+          export SEESAA_BLOG_ID="${SEESAA_BLOG_ID:-4681940}"
+          export SEESAA_BLOG_SUBDOMAIN="${SEESAA_BLOG_SUBDOMAIN:-syoshinsya2525}"
+          export SEESAA_RPC_URL="${SEESAA_RPC_URL:-https://blog.seesaa.jp/rpc}"
+          export GEMINI_MODEL="${GEMINI_MODEL:-gemini-2.5-flash}"
+
+          ARTICLE_TYPE="${INPUT_ARTICLE_TYPE:-auto}"
+          PUBLISH_MODE="${INPUT_PUBLISH_MODE:-publish}"
+
+          ARGS="--type=${ARTICLE_TYPE}"
+          if [ "$PUBLISH_MODE" = "dry-run" ]; then
             ARGS="$ARGS --dry-run"
-          elif [ "${{ inputs.publish_mode }}" = "draft" ]; then
+          elif [ "$PUBLISH_MODE" = "draft" ]; then
             ARGS="$ARGS --draft"
           fi
-          if [ -n "${{ inputs.card_id }}" ]; then
-            ARGS="$ARGS --card=${{ inputs.card_id }}"
+          if [ -n "$INPUT_CARD_ID" ]; then
+            ARGS="$ARGS --card=${INPUT_CARD_ID}"
           fi
-          if [ "${{ inputs.force }}" = "true" ]; then
+          if [ "$INPUT_FORCE" = "true" ]; then
             ARGS="$ARGS --force"
           fi
           npx tsx scripts/blog-publish.ts $ARGS
