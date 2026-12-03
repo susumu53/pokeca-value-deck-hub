@@ -1,0 +1,110 @@
+name: Seesaa Auto Publish Pokeca Financial Blog
+
+on:
+  schedule:
+    # 毎日 日本時間 08:00 (UTC 23:00) に自動実行
+    - cron: '0 23 * * *'
+  workflow_dispatch:
+    inputs:
+      article_type:
+        description: '記事種別 (auto / daily-market / card-valuation / grading-spread / exit-strategy)'
+        required: false
+        default: 'auto'
+        type: choice
+        options:
+          - auto
+          - daily-market
+          - card-valuation
+          - grading-spread
+          - exit-strategy
+      publish_mode:
+        description: '投稿モード'
+        required: false
+        default: 'publish'
+        type: choice
+        options:
+          - publish
+          - draft
+          - dry-run
+      card_id:
+        description: '個別銘柄分析の対象カードID（任意・空欄で自動ローテーション）'
+        required: false
+        default: ''
+      force:
+        description: '重複投稿チェックを無視して再投稿するか'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  sync-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - run: npm ci
+
+      - name: Sync TCGdex, Limitless TCG & RSS Feeds
+        run: |
+          npm run sync:tcgdex
+          npm run sync:limitless
+          npm run sync:feeds
+
+      - name: Sync Yahoo Shopping Prices (if YAHOO_APP_ID is set)
+        if: ${{ secrets.YAHOO_APP_ID != '' }}
+        env:
+          YAHOO_APP_ID: ${{ secrets.YAHOO_APP_ID }}
+          YAHOO_REFERER: ${{ secrets.YAHOO_REFERER || 'https://syoshinsya2525.seesaa.net/' }}
+          VALUECOMMERCE_SID: ${{ secrets.VALUECOMMERCE_SID }}
+          VALUECOMMERCE_PID: ${{ secrets.VALUECOMMERCE_PID }}
+        run: npm run sync:yahoo -- --only-missing --limit=18
+
+      - name: Run Tests & Type Check
+        run: |
+          npm test
+          npm run lint
+
+      - name: Generate & Publish Article to Seesaa
+        env:
+          SEESAA_EMAIL: ${{ secrets.SEESAA_EMAIL }}
+          SEESAA_PASSWORD: ${{ secrets.SEESAA_PASSWORD }}
+          SEESAA_BLOG_ID: ${{ secrets.SEESAA_BLOG_ID || '4681940' }}
+          SEESAA_BLOG_SUBDOMAIN: ${{ secrets.SEESAA_BLOG_SUBDOMAIN || 'syoshinsya2525' }}
+          SEESAA_RPC_URL: ${{ secrets.SEESAA_RPC_URL || 'https://blog.seesaa.jp/rpc' }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL || 'gemini-2.5-flash' }}
+          NEXT_PUBLIC_AMAZON_ASSOCIATE_TAG: ${{ secrets.NEXT_PUBLIC_AMAZON_ASSOCIATE_TAG }}
+        run: |
+          ARGS="--type=${{ inputs.article_type || 'auto' }}"
+          if [ "${{ inputs.publish_mode || 'publish' }}" = "dry-run" ]; then
+            ARGS="$ARGS --dry-run"
+          elif [ "${{ inputs.publish_mode }}" = "draft" ]; then
+            ARGS="$ARGS --draft"
+          fi
+          if [ -n "${{ inputs.card_id }}" ]; then
+            ARGS="$ARGS --card=${{ inputs.card_id }}"
+          fi
+          if [ "${{ inputs.force }}" = "true" ]; then
+            ARGS="$ARGS --force"
+          fi
+          npx tsx scripts/blog-publish.ts $ARGS
+
+      - name: Commit Updated Market Snapshots & Publish History
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/publish-history.json src/data/live*.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: auto-publish seesaa article and sync market snapshots"
+            git push
+          else
+            echo "No snapshot or history changes to commit."
+          fi
