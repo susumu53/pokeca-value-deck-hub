@@ -1,4 +1,235 @@
 {
-  "updatedAt": null,
-  "cards": {}
+  "updatedAt": "2026-12-02T23:26:48.197Z",
+  "cards": {
+    "sv8a-217-umbreon-sar": {
+      "sourceType": "yahoo_api",
+      "shopMinPrice": 44000,
+      "stockCount": 4,
+      "shopName": "スリフト",
+      "evidenceUrl": "https://store.shopping.yahoo.co.jp/thrift-webshop/u-081-ux3595-17.html",
+      "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/thrift-webshop_u-081-ux3595-17",
+      "fetchedAt": "2026-12-02T23:00:20.194Z",
+      "note": "Yahoo!ショッピング「ポケカ ポケモンカード ブラッキーex H sv8α 217/187 SAR #」より取得"
+    },
+    "sv8-132-pikachu-sar": {
+      "sourceType": "yahoo_api",
+      "shopMinPrice": 64600,
+      "stockCount": 3,
+      "shopName": "バトンストア Yahoo!店",
+      "evidenceUrl": "https://store.shopping.yahoo.co.jp/baton-store/ctoy-01037.html",
+      "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/baton-store_ctoy-01037",
+      "fetchedAt": "2026-12-02T23:00:20.753Z",
+      "note": "Yahoo!ショッピング「【ランクA】ピカチュウex 【SAR】 {132/106} [SV8] ポケモン」より取得"
+    },
+    "m2-116-mega-charizard-mur": {
+      "sourceType": "yahoo_api",
+      "shopMinPrice": 235200,
+      "stockCount": 2,
+      "shopName": "カードミュージアム Yahoo!店",
+      "evidenceUrl": "https://store.shopping.yahoo.co.jp/card-museum/pmm02-116-mur.html",
+      "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/card-museum_pmm02-116-mur",
+      "fetchedAt": "2026-12-02T23:00:21.285Z",
+      "note": "Yahoo!ショッピング「ポケモンカードゲームMEGA M2 拡張パック インフェルノX  メガリザードン」より取得"
+    },
+    "sv9-126-lillies-clefairy-sar": {
+      "sourceType": "yahoo_api",
+      "shopMinPrice": 20000,
+      "stockCount": 7,
+      "shopName": "リサイクルビッグバンヤフー店",
+      "evidenceUrl": "https://store.shopping.yahoo.co.jp/bigban/1012104046067.html",
+      "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/bigban_1012104046067",
+      "fetchedAt": "2026-12-02T23:00:21.820Z",
+      "note": "Yahoo!ショッピング「ポケモンカード リーリエのピッピex 126/100SAR」より取得"
+    },
+    "m1l-091-lillie-determination-sar": {
+      "sourceType": "yahoo_api",
+      "shopMinPrice": 12001,
+      "stockCount": 6,
+      "shopName": "リサイクルビッグバンヤフー店",
+      "evidenceUrl": "https://store.shopping.yahoo.co.jp/bigban/1012104105498.html",
+      "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/bigban_1012104105498",
+      "fetchedAt": "2026-12-02T23:00:23.503Z",
+      "note": "Yahoo!ショッピング「ポケモンカード リーリエの決心 091/063SAR ポケカ」より取得"
+    },
+    "sv6-081-dragapult-rr": {
+      "sourceType": "yahoo_api",
+      "shopMinPrice": 90,
+      "stockCount": 6,
+      "shopName": "GAME38JAPAN",
+      "evidenceUrl": "https://store.shopping.yahoo.co.jp/game38japan/188337948.html",
+      "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/game38japan_188337948",
+      "fetchedAt": "2026-12-02T23:00:24.600Z",
+      "note": "Yahoo!ショッピング「ドラパルトex RR sv6 081/101」より取得"
+    },
+    "sv8a-221-dragapult-sar": {
+      "sourceType": "yahoo_api",
+      "shopMinPrice": 1760,
+      "stockCount": 3,
+      "shopName": "駿河屋Yahoo!店",
+      "evidenceUrl": "https://store.shopping.yahoo.co.jp/suruga-ya/gn764521.html",
+      "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/suruga-ya_gn764521",
+      "fetchedAt": "2026-12-02T23:00:25.139Z",
+      "note": "Yahoo!ショッピング「中古ポケモンカードゲーム 221/187[SAR]：(キラ)ドラパルトex」より取得"
+    },
+    "sv6a-038-fezandipiti-rr": {
+      "sourceType": "yahoo_api",
+      "shopMinPrice": 90,
+      "stockCount": 8,
+      "shopName": "GAME38JAPAN",
+      "evidenceUrl": "https://store.shopping.yahoo.co.jp/game38japan/188338096.html",
+      "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/game38japan_188338096",
+      "fetchedAt": "2026-12-02T23:00:25.699Z",
+      "note": "Yahoo!ショッピング「キチキギスex RR sv6a 038/064」より取得"
+    },
+    "sv7a-019-latias-rr": {
+      "sourceType": "yahoo_api",
+      "shopMinPrice": 150,
+      "stockCount": 4,
+      "shopName": "GAME38JAPAN",
+      "evidenceUrl": "https://store.shopping.yahoo.co.jp/game38japan/188338431.html",
+      "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/game38japan_188338431",
+      "fetchedAt": "2026-12-02T23:00:27.334Z",
+      "note": "Yahoo!ショッピング「ラティアスex RR sv7a 019/064」より取得"
+    },
+    "sv7a-087-latias-sar": {
+      "sourceType": "yahoo_api",
+      "shopMinPrice": 27600,
+      "stockCount": 1,
+      "shopName": "駿河屋Yahoo!店",
+      "evidenceUrl": "https://store.shopping.yahoo.co.jp/suruga-ya/gn660807.html",
+      "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/suruga-ya_gn660807",
+      "fetchedAt": "2026-12-02T23:00:27.892Z",
+      "note": "Yahoo!ショッピング「中古ポケモンカードゲーム 087/064[SAR]：(キラ)ラティアスex」より取得"
+    },
+    "sv6-016-ogerpon-teal-rr": {
+      "sourceType": "yahoo_api",
+      "shopMinPrice": 90,
+      "stockCount": 3,
+      "shopName": "GAME38JAPAN",
+      "evidenceUrl": "https://store.shopping.yahoo.co.jp/game38japan/188337883.html",
+      "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/game38japan_188337883",
+      "fetchedAt": "2026-12-02T23:00:28.423Z",
+      "note": "Yahoo!ショッピング「オーガポン みどりのめんex RR sv6 016/101」より取得"
+    },
+    "sv6-125-ogerpon-teal-sar": {
+      "sourceType": "yahoo_api",
+      "shopMinPrice": 1780,
+      "stockCount": 4,
+      "shopName": "ネットオフ もえたく!店",
+      "evidenceUrl": "https://store.shopping.yahoo.co.jp/moetaku/rc-itinsbkdjm85-srvt.html",
+      "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/moetaku_rc-itinsbkdjm85-srvt",
+      "fetchedAt": "2026-12-02T23:00:28.984Z",
+      "note": "Yahoo!ショッピング「オーガポンみどりのめんex SAR [変幻の仮面] SV6 125/101 ポケ」より取得"
+    },
+    "sv5k-053-raging-bolt-rr": {
+      "sourceType": "yahoo_api",
+      "shopMinPrice": 90,
+      "stockCount": 3,
+      "shopName": "GAME38JAPAN",
+      "evidenceUrl": "https://store.shopping.yahoo.co.jp/game38japan/188337368.html",
+      "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/game38japan_188337368",
+      "fetchedAt": "2026-12-02T23:00:29.528Z",
+      "note": "Yahoo!ショッピング「タケルライコex RR sv5K 053/071」より取得"
+    },
+    "m1l-088-mega-lucario-sar": {
+      "sourceType": "yahoo_api",
+      "shopMinPrice": 5580,
+      "stockCount": 10,
+      "shopName": "ネットオフ もえたく!店",
+      "evidenceUrl": "https://store.shopping.yahoo.co.jp/moetaku/rc-it41w10cu460-jbuk.html",
+      "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/moetaku_rc-it41w10cu460-jbuk",
+      "fetchedAt": "2026-12-02T23:00:31.697Z",
+      "note": "Yahoo!ショッピング「メガルカリオex SAR [メガブレイブ] M1L 088/063 ポケモンカー」より取得"
+    },
+    "sv9-061-ns-zoroark-rr": {
+      "sourceType": "yahoo_api",
+      "shopMinPrice": 119,
+      "stockCount": 4,
+      "shopName": "お宝島",
+      "evidenceUrl": "https://store.shopping.yahoo.co.jp/otakarajima/trc-01m2hwsggr1sjb0z4efd8gm20r.html",
+      "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/otakarajima_trc-01m2hwsggr1sjb0z4efd8gm20r",
+      "fetchedAt": "2026-12-02T23:00:34.332Z",
+      "note": "Yahoo!ショッピング「[trc-114027] 【中古】 ポケモンカードゲーム Nのゾロアークex S」より取得"
+    },
+    "sv9-127-ns-zoroark-sar": {
+      "sourceType": "yahoo_api",
+      "shopMinPrice": 6000,
+      "stockCount": 5,
+      "shopName": "リサイクルビッグバンヤフー店",
+      "evidenceUrl": "https://store.shopping.yahoo.co.jp/bigban/1012104104378.html",
+      "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/bigban_1012104104378",
+      "fetchedAt": "2026-12-02T23:00:34.885Z",
+      "note": "Yahoo!ショッピング「ポケモンカード Nのゾロアークex 127/100SAR ポケカ」より取得"
+    },
+    "sv2d-096-iono-sar": {
+      "sourceType": "yahoo_api",
+      "shopMinPrice": 5780,
+      "stockCount": 9,
+      "shopName": "ネットオフ もえたく!店",
+      "evidenceUrl": "https://store.shopping.yahoo.co.jp/moetaku/rc-itojnv2ixvje-ixqx.html",
+      "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/moetaku_rc-itojnv2ixvje-ixqx",
+      "fetchedAt": "2026-12-02T23:26:24.402Z",
+      "note": "Yahoo!ショッピング「ナンジャモ SAR [シャイニートレジャーex] SV4a 350/190 ポケ」より取得"
+    },
+    "sv5k-095-raging-bolt-sar": {
+      "sourceType": "yahoo_api",
+      "shopMinPrice": 5090,
+      "stockCount": 2,
+      "shopName": "駿河屋Yahoo!店",
+      "evidenceUrl": "https://store.shopping.yahoo.co.jp/suruga-ya/gn369804.html",
+      "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/suruga-ya_gn369804",
+      "fetchedAt": "2026-12-02T23:26:27.228Z",
+      "note": "Yahoo!ショッピング「中古ポケモンカードゲーム 095/071[SAR]：(キラ)タケルライコex」より取得"
+    },
+    "sv8-092-secret-box-ace": {
+      "sourceType": "yahoo_api",
+      "shopMinPrice": 540,
+      "stockCount": 6,
+      "shopName": "駿河屋Yahoo!店",
+      "evidenceUrl": "https://store.shopping.yahoo.co.jp/suruga-ya/gn486561.html",
+      "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/suruga-ya_gn486561",
+      "fetchedAt": "2026-12-02T23:26:40.108Z",
+      "note": "Yahoo!ショッピング「中古ポケモンカードゲーム 092/101[ACE]：(キラ)シークレットボックス」より取得"
+    },
+    "sv5k-063-poffin-u": {
+      "sourceType": "yahoo_api",
+      "shopMinPrice": 130,
+      "stockCount": 3,
+      "shopName": "GAME38JAPAN",
+      "evidenceUrl": "https://store.shopping.yahoo.co.jp/game38japan/188337378.html",
+      "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/game38japan_188337378",
+      "fetchedAt": "2026-12-02T23:26:41.295Z",
+      "note": "Yahoo!ショッピング「なかよしポフィン U sv5K 063/071」より取得"
+    },
+    "sv6a-056-night-stretcher-u": {
+      "sourceType": "yahoo_api",
+      "shopMinPrice": 390,
+      "stockCount": 2,
+      "shopName": "カードミュージアム Yahoo!店",
+      "evidenceUrl": "https://store.shopping.yahoo.co.jp/card-museum/pmsv6a-056-u.html",
+      "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/card-museum_pmsv6a-056-u",
+      "fetchedAt": "2026-12-02T23:26:44.192Z",
+      "note": "Yahoo!ショッピング「ポケモンカードゲームSV sv6a 強化拡張パック ナイトワンダラー 夜のタンカ」より取得"
+    },
+    "sv8-137-night-stretcher-ur": {
+      "sourceType": "yahoo_api",
+      "shopMinPrice": 1250,
+      "stockCount": 2,
+      "shopName": "トレカショップ竜のしっぽ Yahoo!店",
+      "evidenceUrl": "https://store.shopping.yahoo.co.jp/ryuunoshippo/240808822.html",
+      "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/ryuunoshippo_240808822",
+      "fetchedAt": "2026-12-02T23:26:45.355Z",
+      "note": "Yahoo!ショッピング「夜のタンカ(UR)(137/106) ポケモンカード」より取得"
+    },
+    "sv4k-060-earthen-vessel-u": {
+      "sourceType": "yahoo_api",
+      "shopMinPrice": 50,
+      "stockCount": 2,
+      "shopName": "フリーアイYK",
+      "evidenceUrl": "https://store.shopping.yahoo.co.jp/furiiaiyk/ptra885.html",
+      "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/furiiaiyk_ptra885",
+      "fetchedAt": "2026-12-02T23:26:46.539Z",
+      "note": "Yahoo!ショッピング「ポケモンカード トレーナー 大地の器 060/066 SM4K U」より取得"
+    }
+  }
 }

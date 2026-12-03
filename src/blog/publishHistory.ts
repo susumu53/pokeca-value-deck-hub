@@ -1,0 +1,103 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { BlogArticleType } from '@/blog/types';
+import { CardFinancialProfile } from '@/lib/financialMetrics';
+
+export interface PublishRecord {
+  publishedAt: string;
+  asOfDateJst: string;
+  articleType: BlogArticleType;
+  dedupeKey: string;
+  title: string;
+  categoryName: string;
+  postId: string;
+  postUrl: string;
+  publishMode: 'publish' | 'draft';
+  targetCardId?: string;
+}
+
+export interface PublishHistory {
+  records: PublishRecord[];
+}
+
+export const DEFAULT_HISTORY_PATH = path.join(process.cwd(), 'data', 'publish-history.json');
+
+export function readPublishHistory(filePath: string = DEFAULT_HISTORY_PATH): PublishHistory {
+  if (!fs.existsSync(filePath)) {
+    return { records: [] };
+  }
+  try {
+    const raw = fs.readFileSync(filePath, 'utf8');
+    const parsed = JSON.parse(raw) as Partial<PublishHistory>;
+    return {
+      records: Array.isArray(parsed.records) ? parsed.records : [],
+    };
+  } catch {
+    return { records: [] };
+  }
+}
+
+export function writePublishHistory(
+  history: PublishHistory,
+  filePath: string = DEFAULT_HISTORY_PATH,
+): void {
+  const dir = path.dirname(filePath);
+  if (!fs.existsSync(dir)) {
+    fs.mkdirSync(dir, { recursive: true });
+  }
+  fs.writeFileSync(filePath, `${JSON.stringify(history, null, 2)}\n`, 'utf8');
+}
+
+export function hasAlreadyPublished(history: PublishHistory, dedupeKey: string): boolean {
+  return history.records.some((record) => record.dedupeKey === dedupeKey);
+}
+
+export function appendPublishRecord(
+  history: PublishHistory,
+  record: PublishRecord,
+): PublishHistory {
+  return {
+    records: [record, ...history.records],
+  };
+}
+
+export function selectNextCardForValuation(
+  profiles: CardFinancialProfile[],
+  history: PublishHistory,
+): CardFinancialProfile {
+  const candidates = profiles
+    .filter((p) => (p.midPrice ?? p.askPrice ?? 0) >= 1500)
+    .sort((a, b) => {
+      if (a.isLiveQuote !== b.isLiveQuote) {
+        return a.isLiveQuote ? -1 : 1;
+      }
+      return (b.midPrice ?? b.askPrice ?? 0) - (a.midPrice ?? a.askPrice ?? 0);
+    });
+
+  const pool = candidates.length > 0 ? candidates : profiles;
+  if (pool.length === 0) {
+    throw new Error('分析対象のカードプロファイルが存在しません。');
+  }
+
+  const lastPublishedAtByCard = new Map<string, string>();
+  for (const rec of history.records) {
+    if (rec.articleType !== 'card-valuation' || !rec.targetCardId) continue;
+    const prev = lastPublishedAtByCard.get(rec.targetCardId);
+    if (!prev || rec.publishedAt > prev) {
+      lastPublishedAtByCard.set(rec.targetCardId, rec.publishedAt);
+    }
+  }
+
+  const neverPublished = pool.find((p) => !lastPublishedAtByCard.has(p.physicalCard.id));
+  if (neverPublished) {
+    return neverPublished;
+  }
+
+  const sortedByOldest = [...pool].sort((a, b) => {
+    const timeA = lastPublishedAtByCard.get(a.physicalCard.id) ?? '';
+    const timeB = lastPublishedAtByCard.get(b.physicalCard.id) ?? '';
+    return timeA.localeCompare(timeB);
+  });
+
+  return sortedByOldest[0];
+}

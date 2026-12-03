@@ -3,8 +3,10 @@ import { getPhysicalCardById } from '@/lib/repository';
 import {
   buildAmazonSearchUrl,
   buildRakutenSearchUrl,
+  buildYahooSearchUrl,
   mergePhysicalCardWithSnapshot,
   selectBestRakutenItem,
+  selectBestYahooItem,
 } from '@/lib/marketSync';
 
 describe('marketSync', () => {
@@ -100,5 +102,139 @@ describe('marketSync', () => {
 
     const rakutenUrl = buildRakutenSearchUrl('ブラッキーex', 'SV8a', '217/187');
     expect(rakutenUrl).toContain('https://search.rakuten.co.jp/search/mall/');
+
+    const yahooUrl = buildYahooSearchUrl('ブラッキーex', 'SV8a', '217/187');
+    expect(yahooUrl).toContain('https://shopping.yahoo.co.jp/search?p=');
+  });
+
+  it('selectBestYahooItem filters noise/masterball mismatch, supports slashless set+number, and prefers exImage.url', () => {
+    const rawHits = [
+      {
+        name: '【オリパ】ドラパルトex確定くじ SV6 081/101',
+        price: 500,
+        inStock: true,
+        url: 'https://store.shopping.yahoo.co.jp/oripa/1.html',
+        seller: { name: 'オリパ屋' },
+        image: { medium: 'https://item-shopping.c.yimg.jp/i/g/oripa_1' },
+      },
+      {
+        name: 'ドラパルトex RR SV6 081/101 4枚セット',
+        price: 300,
+        inStock: true,
+        url: 'https://store.shopping.yahoo.co.jp/set/1.html',
+        seller: { name: 'セット販売店' },
+        image: { medium: 'https://item-shopping.c.yimg.jp/i/g/set_1' },
+      },
+      {
+        name: 'PSA10 ドラパルトex RR SV6 081/101',
+        price: 3500,
+        inStock: true,
+        url: 'https://store.shopping.yahoo.co.jp/psa/1.html',
+        seller: { name: '鑑定ショップ' },
+        image: { medium: 'https://item-shopping.c.yimg.jp/i/g/psa_1' },
+      },
+      {
+        name: 'ドラパルトex スリーブ SV6 081/101',
+        price: 800,
+        inStock: true,
+        url: 'https://store.shopping.yahoo.co.jp/sleeve/1.html',
+        seller: { name: 'サプライ店' },
+        image: { medium: 'https://item-shopping.c.yimg.jp/i/g/sleeve_1' },
+      },
+      {
+        name: 'ドラパルトex RR SV6 081/101 傷有',
+        price: 50,
+        inStock: true,
+        url: 'https://store.shopping.yahoo.co.jp/damaged/1.html',
+        seller: { name: 'キズ品ショップ' },
+        image: { medium: 'https://item-shopping.c.yimg.jp/i/g/damaged_1' },
+      },
+      {
+        name: 'ポケモンカードゲーム PK-SV6-081 ドラパルトex RR',
+        price: 90,
+        inStock: true,
+        url: 'https://store.shopping.yahoo.co.jp/fullahead/pk-sv6-081.html',
+        seller: { name: 'フルアヘッド' },
+        image: {
+          small: 'https://item-shopping.c.yimg.jp/i/c/fullahead_pk-sv6-081',
+          medium: 'https://item-shopping.c.yimg.jp/i/g/fullahead_pk-sv6-081',
+        },
+        exImage: {
+          url: 'https://item-shopping.c.yimg.jp/i/l/fullahead_pk-sv6-081',
+        },
+      },
+      {
+        name: 'ドラパルトex RR sv6 081/101',
+        price: 120,
+        inStock: true,
+        url: 'https://store.shopping.yahoo.co.jp/game38japan/1.html',
+        seller: { name: 'GAME38JAPAN' },
+        image: { medium: 'https://item-shopping.c.yimg.jp/i/g/game38_1' },
+      },
+    ];
+
+    const selected = selectBestYahooItem(rawHits, 'ドラパルトex', '081/101', {
+      setCode: 'SV6',
+      rarity: 'RR',
+    });
+    expect(selected).not.toBeNull();
+    expect(selected!.shopName).toBe('フルアヘッド');
+    expect(selected!.minPrice).toBe(90);
+    expect(selected!.thumbnailUrl).toBe('https://item-shopping.c.yimg.jp/i/l/fullahead_pk-sv6-081');
+    expect(selected!.itemCount).toBe(2);
+
+    const gengarHits = [
+      {
+        name: 'ゲンガー R SV2a 094/165',
+        price: 150,
+        inStock: true,
+        url: 'https://store.shopping.yahoo.co.jp/shop/normal.html',
+        seller: { name: 'ショップA' },
+        image: { medium: 'https://item-shopping.c.yimg.jp/i/g/normal' },
+      },
+      {
+        name: 'ゲンガー マスターボールミラー SV2a 094/165',
+        price: 29800,
+        inStock: true,
+        url: 'https://store.shopping.yahoo.co.jp/shop/masterball.html',
+        seller: { name: 'ショップB' },
+        exImage: { url: 'https://item-shopping.c.yimg.jp/i/l/masterball' },
+      },
+    ];
+
+    const masterBallOnly = selectBestYahooItem(gengarHits, 'ゲンガー', '094/165', {
+      setCode: 'SV2a',
+      rarity: 'MASTER_BALL',
+    });
+    expect(masterBallOnly).not.toBeNull();
+    expect(masterBallOnly!.minPrice).toBe(29800);
+    expect(masterBallOnly!.shopName).toBe('ショップB');
+
+    const nonMasterBall = selectBestYahooItem(gengarHits, 'ゲンガー', '094/165', {
+      setCode: 'SV2a',
+      rarity: 'R',
+    });
+    expect(nonMasterBall).not.toBeNull();
+    expect(nonMasterBall!.minPrice).toBe(150);
+    expect(nonMasterBall!.shopName).toBe('ショップA');
+  });
+
+  it('merges live yahoo_api snapshot values over seed values', () => {
+    const baseCard = getPhysicalCardById('sv8a-217-umbreon-sar')!;
+    const withYahooLive = mergePhysicalCardWithSnapshot(baseCard, {
+      sourceType: 'yahoo_api',
+      shopMinPrice: 41900,
+      stockCount: 3,
+      shopName: 'GAME38JAPAN',
+      evidenceUrl: 'https://store.shopping.yahoo.co.jp/game38japan/example.html',
+      thumbnailUrl: 'https://item-shopping.c.yimg.jp/i/l/game38japan_example',
+      fetchedAt: '2026-12-03T07:50:00Z',
+    });
+
+    expect(withYahooLive.marketEvidence?.isLive).toBe(true);
+    expect(withYahooLive.marketEvidence?.sourceType).toBe('yahoo_api');
+    expect(withYahooLive.marketEvidence?.shopName).toBe('GAME38JAPAN');
+    expect(withYahooLive.ungraded.shopMinPrice).toBe(41900);
+    expect(withYahooLive.ungraded.stockCount).toBe(3);
   });
 });

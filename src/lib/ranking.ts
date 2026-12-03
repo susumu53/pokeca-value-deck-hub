@@ -6,7 +6,15 @@ import {
   PriceDriver,
   ThreeAxisPrice,
 } from '@/types/domain';
-import { shouldIndexCardPage } from '@/lib/seoGate';
+
+function hasSufficientPriceData(card: PhysicalCard): boolean {
+  const { shopMinPrice, fleaMarketMedian, buybackMaxPrice } = card.ungraded;
+  const hasAnyPrice =
+    (shopMinPrice !== null && shopMinPrice > 0) ||
+    (fleaMarketMedian !== null && fleaMarketMedian > 0) ||
+    (buybackMaxPrice !== null && buybackMaxPrice > 0);
+  return hasAnyPrice && card.priceHistory30d.length >= 3;
+}
 
 export type RankingGradeFilter = 'ungraded' | GradeType;
 export type RankingSortBy = 'flea_median_desc' | 'buyback_max_desc' | 'change_30d_desc' | 'change_7d_desc';
@@ -83,7 +91,7 @@ export function getRankedCards(
   const entries: Omit<RankedCardEntry, 'rank'>[] = [];
 
   for (const physical of physicalCards) {
-    if (!shouldIndexCardPage(physical)) continue;
+    if (!hasSufficientPriceData(physical)) continue;
 
     const logical = logicalMap.get(physical.logicalCardId);
     if (!logical) continue;

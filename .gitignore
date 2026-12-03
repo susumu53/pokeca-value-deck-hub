@@ -35,5 +35,8 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# local html preview output
+/preview/
+
 # local agent config
 .agent/

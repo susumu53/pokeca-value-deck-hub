@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { getDeckBySlug, getLogicalCards, getPhysicalCards } from '@/lib/repository';
+import { PHYSICAL_CARDS } from '@/data/physicalCards';
+import { getDeckBySlug, getLogicalCards } from '@/lib/repository';
 import { calculateDeckCost } from '@/lib/deckCost';
 
 describe('calculateDeckCost', () => {
   const logicalCards = getLogicalCards();
-  const physicalCards = getPhysicalCards();
+  const physicalCards = PHYSICAL_CARDS;
 
   it('maps high-rarity options down to the cheapest active standard print in min_playable mode and switches up in max_rarity mode', () => {
     const deck = getDeckBySlug('dragapult-ex')!;

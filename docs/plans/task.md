@@ -1,14 +1,12 @@
 | id | task | status | notes |
 | --- | --- | --- | --- |
-| step-1 | Create design doc, implementation plan, and initialize Git repository | done | Initialized main branch and committed docs |
-| step-2 | Set up Next.js 15 + TypeScript + Tailwind CSS + Vitest static export config | done | Dependencies installed cleanly |
-| step-3 | Define 2-tier domain types and complete 60-card seed datasets with DUMMY DATA markers | done | 68+ logical/physical variants & 6 complete 60-card decks |
-| step-4 | Implement and test core business logic via TDD (deck cost, payout, ranking, SEO gate, parser) | done | 6 suites / 15 tests passing |
-| step-5 | Build legal-compliant UI components, SVG charts, simulators, and interactive deck cost tools | done | Image-free legal UI, SVG chart, payout & deck simulators |
-| step-6 | Build all App Router pages, dynamic metadata, JSON-LD, sitemap, and robots | done | 7 routes + sitemap.ts + robots.ts |
-| step-7 | Verify tests, static build, create public GitHub repo, and deploy to GitHub Pages | done | Deployed via gh-pages branch & verified live URL |
-| step-8 | Extend domain types, liveMarketSnapshot schema, CSV template, and env example | done | |
-| step-9 | Implement and test marketSync Rakuten parser & snapshot merger via TDD | done | 7 suites / 18 tests passing |
-| step-10 | Create sync:rakuten and sync:csv CLI scripts in scripts/ | done | Both CLI scripts verified |
-| step-11 | Update UI with compliant Rakuten thumbnails, evidence badges, and Amazon search link | done | |
-| step-12 | Verify tests, build, push main, and redeploy gh-pages | done | |
+| step-1 | Create design doc and update task tracker for Seesaa financial blog | done | Created 2026-12-03-pokeca-financial-blog-design.md |
+| step-2 | Remove Next.js web app assets and reconfigure package.json / tsconfig / vitest | done | 18 existing tests + tsc pass |
+| step-3 | Implement financial analysis engine (src/lib/financialMetrics.ts) via TDD | done | 2 new tests + tsc pass |
+| step-4 | Implement legal compliance validator & hybrid Gemini commentary engine | done | 2 new tests + tsc pass |
+| step-5 | Implement Seesaa HTML templates, publish history, and 4 article generators | done | 3 new tests + tsc pass |
+| step-6 | Implement Seesaa XML-RPC API client (src/blog/seesaaXmlRpc.ts) via TDD | done | 3 new tests + tsc pass |
+| step-7 | Create CLI scripts, GitHub Actions workflow, .env.example, and README | done | All CLI scripts, workflow, .env.example, README created |
+| step-8 | Verify tests, TypeScript check, 4 article previews, and dry-run publish | done | 10 suites / 28 tests pass, tsc pass, 4 previews + dry-run pass |
+| step-9 | Update Seesaa XML-RPC client, CLI, workflow, and tests for BlogID 4681940 resolution | done | 10 suites / 28 tests pass, tsc pass, dry-run pass |
+| step-10 | Push refactored codebase to origin/main and register available GitHub Secrets | done | Registered 4 secrets; pushed main (workflow checked separately) |

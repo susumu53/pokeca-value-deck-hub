@@ -1,0 +1,3380 @@
+{
+  "updatedAt": "2026-12-02T23:26:02.182Z",
+  "latestSets": [
+    {
+      "id": "MF",
+      "name": "30th CELEBRATION プレミアムデッキセット エーフィ・ブラッキー",
+      "releaseDate": "2026-09-16",
+      "cardCountTotal": 49,
+      "cardCountOfficial": 40
+    },
+    {
+      "id": "M6a",
+      "name": "30th CELEBRATION",
+      "releaseDate": "2026-09-16",
+      "cardCountTotal": 176,
+      "cardCountOfficial": 103
+    },
+    {
+      "id": "M6",
+      "name": "ストームエメラルダ",
+      "releaseDate": "2026-07-31",
+      "cardCountTotal": 113,
+      "cardCountOfficial": 76
+    },
+    {
+      "id": "M5",
+      "name": "アビスアイ",
+      "releaseDate": "2026-05-22",
+      "cardCountTotal": 118,
+      "cardCountOfficial": 81
+    },
+    {
+      "id": "M4",
+      "name": "ニンジャスピナー",
+      "releaseDate": "2026-03-13",
+      "cardCountTotal": 120,
+      "cardCountOfficial": 83
+    },
+    {
+      "id": "M3",
+      "name": "ムニキスゼロ",
+      "releaseDate": "2026-01-23",
+      "cardCountTotal": 117,
+      "cardCountOfficial": 80
+    },
+    {
+      "id": "MC",
+      "name": "スタートデッキ100 バトルコレクション",
+      "releaseDate": "2025-12-19",
+      "cardCountTotal": 774,
+      "cardCountOfficial": 742
+    },
+    {
+      "id": "M2a",
+      "name": "MEGAドリームex",
+      "releaseDate": "2025-11-28",
+      "cardCountTotal": 250,
+      "cardCountOfficial": 193
+    },
+    {
+      "id": "M2",
+      "name": "インフェルノX",
+      "releaseDate": "2025-09-26",
+      "cardCountTotal": 116,
+      "cardCountOfficial": 80
+    },
+    {
+      "id": "M1L",
+      "name": "メガブレイブ",
+      "releaseDate": "2025-08-01",
+      "cardCountTotal": 92,
+      "cardCountOfficial": 63
+    },
+    {
+      "id": "M1S",
+      "name": "メガシンフォニア",
+      "releaseDate": "2025-08-01",
+      "cardCountTotal": 92,
+      "cardCountOfficial": 63
+    },
+    {
+      "id": "M-P",
+      "name": "メガ プロモカード",
+      "releaseDate": "2025-07-28",
+      "cardCountTotal": 132,
+      "cardCountOfficial": 0
+    },
+    {
+      "id": "SV10",
+      "name": "ロケット団の栄光",
+      "releaseDate": "2025-04-18",
+      "cardCountTotal": 132,
+      "cardCountOfficial": 98
+    },
+    {
+      "id": "SV7a",
+      "name": "楽園ドラゴーナ",
+      "releaseDate": "2024-09-13",
+      "cardCountTotal": 94,
+      "cardCountOfficial": 64
+    },
+    {
+      "id": "SVLN",
+      "name": "スターターセット テラスタイプ：ステラ ニンフィアex",
+      "releaseDate": "2024-08-30",
+      "cardCountTotal": 22,
+      "cardCountOfficial": 22
+    },
+    {
+      "id": "SV6",
+      "name": "変幻の仮面",
+      "releaseDate": "2024-04-26",
+      "cardCountTotal": 133,
+      "cardCountOfficial": 101
+    },
+    {
+      "id": "SV3a",
+      "name": "レイジングサーフ",
+      "releaseDate": "2023-09-22",
+      "cardCountTotal": 92,
+      "cardCountOfficial": 62
+    },
+    {
+      "id": "SV2a",
+      "name": "ポケモンカード151",
+      "releaseDate": "2023-06-16",
+      "cardCountTotal": 210,
+      "cardCountOfficial": 165
+    },
+    {
+      "id": "SV2D",
+      "name": "クレイバースト",
+      "releaseDate": "2023-04-14",
+      "cardCountTotal": 99,
+      "cardCountOfficial": 71
+    },
+    {
+      "id": "SV-P",
+      "name": "スカーレット&バイオレット プロモカード",
+      "releaseDate": "2022-11-29",
+      "cardCountTotal": 288,
+      "cardCountOfficial": 0
+    }
+  ],
+  "cards": {
+    "sv8a-217-umbreon-sar": {
+      "tcgdexId": "SV8a-217",
+      "name": "ブラッキーex",
+      "setId": "SV8a",
+      "localId": "217",
+      "hp": 280,
+      "rarity": "None",
+      "regulationMark": "H",
+      "category": "Pokemon",
+      "types": [
+        "Darkness"
+      ],
+      "abilities": [],
+      "attacks": [
+        {
+          "name": "ムーンミラージュ",
+          "cost": [
+            "Darkness",
+            "Colorless",
+            "Colorless"
+          ],
+          "damage": 160,
+          "effect": "相手のバトルポケモンをこんらんにする。"
+        },
+        {
+          "name": "オニキス",
+          "cost": [
+            "Lightning",
+            "Psychic",
+            "Darkness"
+          ],
+          "effect": "このポケモンについているエネルギーをすべてトラッシュし、自分のサイドを1枚とる。"
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 378.97,
+        "low": 119,
+        "trend": 207.35,
+        "avg7": 242.85,
+        "avg30": 340.27
+      },
+      "fetchedAt": "2026-12-02T23:25:44.453Z"
+    },
+    "sv8-132-pikachu-sar": {
+      "tcgdexId": "SV8-132",
+      "name": "ピカチュウex",
+      "setId": "SV8",
+      "localId": "132",
+      "hp": 200,
+      "rarity": "Special illustration rare",
+      "regulationMark": "H",
+      "category": "Pokemon",
+      "types": [
+        "Lightning"
+      ],
+      "abilities": [
+        {
+          "name": "がんばりハート",
+          "effect": "このポケモンのHPがまんたんの状態で、このポケモンがワザのダメージを受けてきぜつするとき、きぜつせず、残りHPが「10」の状態で場に残る。",
+          "type": "Ability"
+        }
+      ],
+      "attacks": [
+        {
+          "name": "トパーズボルト",
+          "cost": [
+            "Grass",
+            "Lightning",
+            "Metal"
+          ],
+          "damage": 300,
+          "effect": "このポケモンについているエネルギーを3個選び、トラッシュする。"
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.003Z",
+        "unit": "EUR",
+        "avg": 194.8,
+        "low": 99,
+        "trend": 244.66,
+        "avg7": 240.26,
+        "avg30": 232.64
+      },
+      "fetchedAt": "2026-12-02T23:25:44.623Z"
+    },
+    "m2-116-mega-charizard-mur": {
+      "tcgdexId": "M2-116",
+      "name": "メガリザードンXex",
+      "setId": "M2",
+      "localId": "116",
+      "hp": 360,
+      "rarity": "Mega Hyper Rare",
+      "regulationMark": "I",
+      "category": "Pokemon",
+      "types": [
+        "Fire"
+      ],
+      "abilities": [],
+      "attacks": [
+        {
+          "name": "インフェルノX",
+          "cost": [
+            "Fire",
+            "Fire"
+          ],
+          "damage": "90x",
+          "effect": "自分の場のポケモンについているエネルギーを好きなだけトラッシュし、その枚数×90ダメージ。"
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 936.95,
+        "low": 144.95,
+        "trend": 633.71,
+        "avg7": 469.35,
+        "avg30": 489.18
+      },
+      "fetchedAt": "2026-12-02T23:25:44.791Z"
+    },
+    "sv9-126-lillies-clefairy-sar": {
+      "tcgdexId": "SV9-126",
+      "name": "リーリエのピッピex",
+      "setId": "SV9",
+      "localId": "126",
+      "hp": 190,
+      "rarity": "None",
+      "regulationMark": null,
+      "category": "Pokemon",
+      "types": [
+        "Psychic"
+      ],
+      "abilities": [
+        {
+          "name": "フェアリーゾーン",
+          "effect": "このポケモンがいるかぎり、相手の場のポケモン全員の弱点は、すべてタイプになる。［弱点は「×2」で計算する。］",
+          "type": "Ability"
+        }
+      ],
+      "attacks": [
+        {
+          "name": "フルムーンロンド",
+          "cost": [
+            "Psychic",
+            "Colorless"
+          ],
+          "damage": "20＋",
+          "effect": "おたがいのベンチポケモンの数×20ダメージ追加。"
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 71.33,
+        "low": 64.99,
+        "trend": 96.85,
+        "avg7": 90.41,
+        "avg30": 105.24
+      },
+      "fetchedAt": "2026-12-02T23:25:44.959Z"
+    },
+    "sv2a-094-gengar-masterball": {
+      "tcgdexId": "SV2a-094",
+      "name": "ゲンガー",
+      "setId": "SV2a",
+      "localId": "094",
+      "hp": 130,
+      "rarity": "Rare",
+      "regulationMark": "G",
+      "category": "Pokemon",
+      "types": [
+        "Psychic"
+      ],
+      "abilities": [],
+      "attacks": [
+        {
+          "name": "ポルターガイスト",
+          "cost": [
+            "Psychic"
+          ],
+          "damage": "50×",
+          "effect": "相手の手札を見て、その中にあるトレーナーズの枚数×50ダメージ。"
+        },
+        {
+          "name": "ホロウダイブ",
+          "cost": [
+            "Psychic",
+            "Colorless"
+          ],
+          "damage": 110,
+          "effect": "ダメカン3個を、相手のベンチポケモンに好きなようにのせる。"
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 1.97,
+        "low": 0.05,
+        "trend": 1.43,
+        "avg7": 2.72,
+        "avg30": 2.13
+      },
+      "fetchedAt": "2026-12-02T23:25:45.234Z"
+    },
+    "m1l-091-lillie-determination-sar": {
+      "tcgdexId": "M1L-091",
+      "name": "リーリエの決心",
+      "setId": "M1L",
+      "localId": "091",
+      "hp": null,
+      "rarity": "Special illustration rare",
+      "regulationMark": "I",
+      "category": "Trainer",
+      "types": [],
+      "abilities": [],
+      "attacks": [],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 47.27,
+        "low": 18,
+        "trend": 35,
+        "avg7": 44.84,
+        "avg30": 61.21
+      },
+      "fetchedAt": "2026-12-02T23:25:45.407Z"
+    },
+    "sv2d-096-iono-sar": {
+      "tcgdexId": "SV4a-350",
+      "name": "ナンジャモ",
+      "setId": "SV4a",
+      "localId": "350",
+      "hp": null,
+      "rarity": null,
+      "regulationMark": "G",
+      "category": "Trainer",
+      "types": [],
+      "abilities": [],
+      "attacks": [],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 31.35,
+        "low": 29.95,
+        "trend": 37.05,
+        "avg7": 32.4,
+        "avg30": 41.78
+      },
+      "fetchedAt": "2026-12-02T23:25:45.575Z"
+    },
+    "sv6-081-dragapult-rr": {
+      "tcgdexId": "SV6-081",
+      "name": "ドラパルトex",
+      "setId": "SV6",
+      "localId": "081",
+      "hp": 320,
+      "rarity": "Double rare",
+      "regulationMark": "H",
+      "category": "Pokemon",
+      "types": [
+        "Dragon"
+      ],
+      "abilities": [],
+      "attacks": [
+        {
+          "name": "ジェットヘッド",
+          "cost": [
+            "Colorless"
+          ],
+          "damage": 70
+        },
+        {
+          "name": "ファントムダイブ",
+          "cost": [
+            "Fire",
+            "Psychic"
+          ],
+          "damage": 200,
+          "effect": "ダメカン6個を、相手のベンチポケモンに好きなようにのせる。"
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.39,
+        "low": 0.09,
+        "trend": 0.45,
+        "avg7": 0.46,
+        "avg30": 0.35
+      },
+      "fetchedAt": "2026-12-02T23:25:45.742Z"
+    },
+    "sv8a-221-dragapult-sar": {
+      "tcgdexId": "SV8a-221",
+      "name": "ドラパルトex",
+      "setId": "SV8a",
+      "localId": "221",
+      "hp": 320,
+      "rarity": "None",
+      "regulationMark": "H",
+      "category": "Pokemon",
+      "types": [
+        "Dragon"
+      ],
+      "abilities": [],
+      "attacks": [
+        {
+          "name": "ジェットヘッド",
+          "cost": [
+            "Colorless"
+          ],
+          "damage": 70
+        },
+        {
+          "name": "ファントムダイブ",
+          "cost": [
+            "Fire",
+            "Psychic"
+          ],
+          "damage": 200,
+          "effect": "ダメカン6個を、相手のベンチポケモンに好きなようにのせる。"
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 15.61,
+        "low": 7.97,
+        "trend": 10.27,
+        "avg7": 10.56,
+        "avg30": 12.79
+      },
+      "fetchedAt": "2026-12-02T23:25:45.912Z"
+    },
+    "sv6a-038-fezandipiti-rr": {
+      "tcgdexId": "SV6a-038",
+      "name": "キチキギスex",
+      "setId": "SV6a",
+      "localId": "038",
+      "hp": 210,
+      "rarity": "Double rare",
+      "regulationMark": "H",
+      "category": "Pokemon",
+      "types": [
+        "Darkness"
+      ],
+      "abilities": [
+        {
+          "name": "さかてにとる",
+          "effect": "前の相手の番に、自分のポケモンがきぜつしていたなら、自分の番に1回使える。自分の山札を3枚引く。この番、すでに別の「さかてにとる」を使っていたなら、この特性は使えない。",
+          "type": "Ability"
+        }
+      ],
+      "attacks": [
+        {
+          "name": "クルーエルアロー",
+          "cost": [
+            "Colorless",
+            "Colorless",
+            "Colorless"
+          ],
+          "effect": "相手のポケモン1匹に、100ダメージ。［ベンチは弱点・抵抗力を計算しない。］"
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.21,
+        "low": 0.02,
+        "trend": 0.3,
+        "avg7": 0.2,
+        "avg30": 0.24
+      },
+      "fetchedAt": "2026-12-02T23:25:46.083Z"
+    },
+    "sv6a-087-fezandipiti-sar": {
+      "tcgdexId": "SV6a-087",
+      "name": "イイネイヌex",
+      "setId": "SV6a",
+      "localId": "087",
+      "hp": 250,
+      "rarity": "Special illustration rare",
+      "regulationMark": "H",
+      "category": "Pokemon",
+      "types": [
+        "Darkness"
+      ],
+      "abilities": [],
+      "attacks": [
+        {
+          "name": "ポイズンマッスル",
+          "cost": [
+            "Colorless"
+          ],
+          "effect": "自分の山札から「基本[D]エネルギー」を2枚まで選び、このポケモンにつける。そして山札を切る。つけた場合、このポケモンをどくにする。"
+        },
+        {
+          "name": "クレイジーチェーン",
+          "cost": [
+            "Darkness",
+            "Darkness",
+            "Colorless"
+          ],
+          "damage": "130+",
+          "effect": "このポケモンがどくなら、130ダメージ追加。"
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 7.84,
+        "low": 4.99,
+        "trend": 7.05,
+        "avg7": 7.04,
+        "avg30": 8.55
+      },
+      "fetchedAt": "2026-12-02T23:25:46.252Z"
+    },
+    "sv7a-019-latias-rr": {
+      "tcgdexId": "SV7a-019",
+      "name": "ラティアスex",
+      "setId": "SV7a",
+      "localId": "019",
+      "hp": 210,
+      "rarity": "Double rare",
+      "regulationMark": "H",
+      "category": "Pokemon",
+      "types": [
+        "Psychic"
+      ],
+      "abilities": [
+        {
+          "name": "スカイライン",
+          "effect": "このポケモンがいるかぎり、自分のたねポケモン全員のにげるためのエネルギーは、すべてなくなる。",
+          "type": "Ability"
+        }
+      ],
+      "attacks": [
+        {
+          "name": "むげんのやいば",
+          "cost": [
+            "Psychic",
+            "Psychic",
+            "Colorless"
+          ],
+          "damage": 200,
+          "effect": "次の自分の番、このポケモンはワザが使えない。"
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.51,
+        "low": 0.15,
+        "trend": 0.49,
+        "avg7": 0.33,
+        "avg30": 0.51
+      },
+      "fetchedAt": "2026-12-02T23:25:46.420Z"
+    },
+    "sv7a-087-latias-sar": {
+      "tcgdexId": "SV7a-087",
+      "name": "ラティアスex",
+      "setId": "SV7a",
+      "localId": "087",
+      "hp": 210,
+      "rarity": "None",
+      "regulationMark": null,
+      "category": "Pokemon",
+      "types": [
+        "Psychic"
+      ],
+      "abilities": [
+        {
+          "name": "スカイライン",
+          "effect": "このポケモンがいるかぎり、自分のたねポケモン全員のにげるためのエネルギーは、すべてなくなる。",
+          "type": "Ability"
+        }
+      ],
+      "attacks": [
+        {
+          "name": "むげんのやいば",
+          "cost": [
+            "Psychic",
+            "Psychic",
+            "Colorless"
+          ],
+          "damage": 200,
+          "effect": "次の自分の番、このポケモンはワザが使えない。"
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 125.89,
+        "low": 90,
+        "trend": 126.41,
+        "avg7": 137.67,
+        "avg30": 146.09
+      },
+      "fetchedAt": "2026-12-02T23:25:46.592Z"
+    },
+    "sv6-016-ogerpon-teal-rr": {
+      "tcgdexId": "SV6-016",
+      "name": "オーガポン みどりのめんex",
+      "setId": "SV6",
+      "localId": "016",
+      "hp": 210,
+      "rarity": "Double rare",
+      "regulationMark": "H",
+      "category": "Pokemon",
+      "types": [
+        "Grass"
+      ],
+      "abilities": [
+        {
+          "name": "みどりのまい",
+          "effect": "自分の番に1回使える。自分の手札から「基本[G]エネルギー」を1枚選び、このポケモンにつける。その後、自分の山札を1枚引く。",
+          "type": "Ability"
+        }
+      ],
+      "attacks": [
+        {
+          "name": "まんようしぐれ",
+          "cost": [
+            "Grass",
+            "Grass",
+            "Grass"
+          ],
+          "damage": "30+",
+          "effect": "おたがいのバトルポケモンについているエネルギーの数×30ダメージ追加。"
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.4,
+        "low": 0.2,
+        "trend": 0.37,
+        "avg7": 0.39,
+        "avg30": 0.39
+      },
+      "fetchedAt": "2026-12-02T23:25:46.760Z"
+    },
+    "sv6-125-ogerpon-teal-sar": {
+      "tcgdexId": "SV6-125",
+      "name": "オーガポン みどりのめんex",
+      "setId": "SV6",
+      "localId": "125",
+      "hp": 210,
+      "rarity": "Special illustration rare",
+      "regulationMark": "H",
+      "category": "Pokemon",
+      "types": [
+        "Grass"
+      ],
+      "abilities": [
+        {
+          "name": "みどりのまい",
+          "effect": "自分の番に1回使える。自分の手札から「基本[G]エネルギー」を1枚選び、このポケモンにつける。その後、自分の山札を1枚引く。",
+          "type": "Ability"
+        }
+      ],
+      "attacks": [
+        {
+          "name": "まんようしぐれ",
+          "cost": [
+            "Grass",
+            "Grass",
+            "Grass"
+          ],
+          "damage": "30+",
+          "effect": "おたがいのバトルポケモンについているエネルギーの数×30ダメージ追加。"
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 16.65,
+        "low": 9.9,
+        "trend": 14.83,
+        "avg7": 16.34,
+        "avg30": 16.58
+      },
+      "fetchedAt": "2026-12-02T23:25:46.930Z"
+    },
+    "sv5k-053-raging-bolt-rr": {
+      "tcgdexId": "SV5K-053",
+      "name": "タケルライコex",
+      "setId": "SV5K",
+      "localId": "053",
+      "hp": 240,
+      "rarity": "Double rare",
+      "regulationMark": "H",
+      "category": "Pokemon",
+      "types": [
+        "Dragon"
+      ],
+      "abilities": [],
+      "attacks": [
+        {
+          "name": "はじけるほうこう",
+          "cost": [
+            "Colorless"
+          ],
+          "effect": "自分の手札をすべてトラッシュし、山札を6枚引く。"
+        },
+        {
+          "name": "きょくらいごう",
+          "cost": [
+            "Lightning",
+            "Fighting"
+          ],
+          "damage": "70×",
+          "effect": "自分の場のポケモンについている基本エネルギーを好きなだけトラッシュし、その枚数×70ダメージ。"
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.003Z",
+        "unit": "EUR",
+        "avg": 0.26,
+        "low": 0.05,
+        "trend": 0.3,
+        "avg7": 0.3,
+        "avg30": 0.26
+      },
+      "fetchedAt": "2026-12-02T23:25:47.106Z"
+    },
+    "sv5k-095-raging-bolt-sar": {
+      "tcgdexId": "SV5K-095",
+      "name": "タケルライコex",
+      "setId": "SV5K",
+      "localId": "095",
+      "hp": 240,
+      "rarity": "Special illustration rare",
+      "regulationMark": "H",
+      "category": "Pokemon",
+      "types": [
+        "Dragon"
+      ],
+      "abilities": [],
+      "attacks": [
+        {
+          "name": "はじけるほうこう",
+          "cost": [
+            "Colorless"
+          ],
+          "effect": "自分の手札をすべてトラッシュし、山札を6枚引く。"
+        },
+        {
+          "name": "きょくらいごう",
+          "cost": [
+            "Lightning",
+            "Fighting"
+          ],
+          "damage": "70×",
+          "effect": "自分の場のポケモンについている基本エネルギーを好きなだけトラッシュし、その枚数×70ダメージ。"
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.003Z",
+        "unit": "EUR",
+        "avg": 37.39,
+        "low": 30.14,
+        "trend": 32.24,
+        "avg7": 34.01,
+        "avg30": 36.89
+      },
+      "fetchedAt": "2026-12-02T23:25:47.280Z"
+    },
+    "m1l-032-mega-lucario-rr": {
+      "tcgdexId": "M1L-032",
+      "name": "マーシャドー",
+      "setId": "M1L",
+      "localId": "032",
+      "hp": 90,
+      "rarity": "Uncommon",
+      "regulationMark": "I",
+      "category": "Pokemon",
+      "types": [
+        "Fighting"
+      ],
+      "abilities": [],
+      "attacks": [
+        {
+          "name": "シャドーソバット",
+          "cost": [
+            "Fighting",
+            "Fighting"
+          ],
+          "damage": 60,
+          "effect": "このワザのダメージで、相手のポケモンがきぜつしたなら、次の相手の番、このポケモンはワザのダメージや効果を受けない。"
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.02,
+        "low": 0.02,
+        "trend": 0.03,
+        "avg7": 0.03,
+        "avg30": 0.02
+      },
+      "fetchedAt": "2026-12-02T23:25:47.455Z"
+    },
+    "m1l-088-mega-lucario-sar": {
+      "tcgdexId": "M1L-088",
+      "name": "メガルカリオex",
+      "setId": "M1L",
+      "localId": "088",
+      "hp": 340,
+      "rarity": "Special illustration rare",
+      "regulationMark": "I",
+      "category": "Pokemon",
+      "types": [
+        "Fighting"
+      ],
+      "abilities": [],
+      "attacks": [
+        {
+          "name": "はどうづき",
+          "cost": [
+            "Fighting"
+          ],
+          "damage": 130,
+          "effect": "自分のトラッシュから「基本エネルギー」を3枚まで選び、ベンチポケモンに好きなようにつける。"
+        },
+        {
+          "name": "メガブレイブ",
+          "cost": [
+            "Fighting",
+            "Fighting"
+          ],
+          "damage": 270,
+          "effect": "次の自分の番、このポケモンは「メガブレイブ」が使えない。"
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 50.75,
+        "low": 38,
+        "trend": 47.17,
+        "avg7": 42.58,
+        "avg30": 47
+      },
+      "fetchedAt": "2026-12-02T23:25:47.622Z"
+    },
+    "m1s-045-mega-kangaskhan-rr": {
+      "tcgdexId": "M1S-045",
+      "name": "ブーピッグ",
+      "setId": "M1S",
+      "localId": "045",
+      "hp": 120,
+      "rarity": "Uncommon",
+      "regulationMark": "I",
+      "category": "Pokemon",
+      "types": [
+        "Psychic"
+      ],
+      "abilities": [
+        {
+          "name": "エナジーステップ",
+          "effect": "自分の番に、このカードを手札から出して進化させたとき、1回使える。自分の山札の上から4枚見て、その中から基本エネルギーを好きなだけ選び、自分のポケモンに好きなようにつける。残りのカードは山札にもどして切る。",
+          "type": "Ability"
+        }
+      ],
+      "attacks": [
+        {
+          "name": "ねんどうだん",
+          "cost": [
+            "Psychic",
+            "Colorless",
+            "Colorless"
+          ],
+          "damage": 60
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.03,
+        "low": 0.02,
+        "trend": 0.04,
+        "avg7": 0.03,
+        "avg30": 0.03
+      },
+      "fetchedAt": "2026-12-02T23:25:47.777Z"
+    },
+    "m1s-085-mega-kangaskhan-sar": {
+      "tcgdexId": "M1S-085",
+      "name": "ミツルの思いやり",
+      "setId": "M1S",
+      "localId": "085",
+      "hp": null,
+      "rarity": "Secret Rare",
+      "regulationMark": "I",
+      "category": "Trainer",
+      "types": [],
+      "abilities": [],
+      "attacks": [],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 1.16,
+        "low": 0.45,
+        "trend": 1.29,
+        "avg7": 1.55,
+        "avg30": 1.25
+      },
+      "fetchedAt": "2026-12-02T23:25:47.945Z"
+    },
+    "sv9-061-ns-zoroark-rr": {
+      "tcgdexId": "SV9-061",
+      "name": "Nのゾロアークex",
+      "setId": "SV9",
+      "localId": "061",
+      "hp": 280,
+      "rarity": "Double rare",
+      "regulationMark": "I",
+      "category": "Pokemon",
+      "types": [
+        "Darkness"
+      ],
+      "abilities": [
+        {
+          "name": "とりひき",
+          "effect": "自分の番に、自分の手札を1枚トラッシュするなら、1回使える。自分の山札を2枚引く。",
+          "type": "Ability"
+        }
+      ],
+      "attacks": [
+        {
+          "name": "ナイトジョーカー",
+          "cost": [
+            "Darkness",
+            "Darkness"
+          ],
+          "effect": "自分のベンチの「Nのポケモン」が持つワザを1つ選び、このワザとして使う。"
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.003Z",
+        "unit": "EUR",
+        "avg": 0.21,
+        "low": 0.04,
+        "trend": 0.28,
+        "avg7": 0.32,
+        "avg30": 0.25
+      },
+      "fetchedAt": "2026-12-02T23:25:48.119Z"
+    },
+    "sv9-127-ns-zoroark-sar": {
+      "tcgdexId": "SV9-127",
+      "name": "Nのゾロアークex",
+      "setId": "SV9",
+      "localId": "127",
+      "hp": 280,
+      "rarity": "None",
+      "regulationMark": null,
+      "category": "Pokemon",
+      "types": [
+        "Darkness"
+      ],
+      "abilities": [
+        {
+          "name": "とりひき",
+          "effect": "自分の番に、自分の手札を1枚トラッシュするなら、1回使える。自分の山札を2枚引く。",
+          "type": "Ability"
+        }
+      ],
+      "attacks": [
+        {
+          "name": "ナイトジョーカー",
+          "cost": [
+            "Darkness",
+            "Darkness"
+          ],
+          "effect": "自分のベンチの「Nのポケモン」が持つワザを1つ選び、このワザとして使う。"
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.003Z",
+        "unit": "EUR",
+        "avg": 40.63,
+        "low": 28.99,
+        "trend": 35.49,
+        "avg7": 35.47,
+        "avg30": 38.9
+      },
+      "fetchedAt": "2026-12-02T23:25:48.286Z"
+    },
+    "sv5m-052-prime-catcher-ace": {
+      "tcgdexId": "SV5M-052",
+      "name": "ミライドン",
+      "setId": "SV5M",
+      "localId": "052",
+      "hp": 110,
+      "rarity": "Rare",
+      "regulationMark": "H",
+      "category": "Pokemon",
+      "types": [
+        "Dragon"
+      ],
+      "abilities": [],
+      "attacks": [
+        {
+          "name": "アクセルピーク",
+          "cost": [
+            "Colorless"
+          ],
+          "damage": 40,
+          "effect": "自分の山札から基本エネルギーを2枚まで選び、自分の「未来」のポケモンに好きなようにつける。そして山札を切る。"
+        },
+        {
+          "name": "スパーキングアタック",
+          "cost": [
+            "Lightning",
+            "Lightning",
+            "Psychic"
+          ],
+          "damage": 160
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.003Z",
+        "unit": "EUR",
+        "avg": 0.04,
+        "low": 0.02,
+        "trend": 0.06,
+        "avg7": 0.05,
+        "avg30": 0.08
+      },
+      "fetchedAt": "2026-12-02T23:25:48.452Z"
+    },
+    "sv7-093-sparkling-crystal-ace": {
+      "tcgdexId": "SV7-093",
+      "name": "オッカのみ",
+      "setId": "SV7",
+      "localId": "093",
+      "hp": null,
+      "rarity": "Uncommon",
+      "regulationMark": "H",
+      "category": "Trainer",
+      "types": [],
+      "abilities": [],
+      "attacks": [],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.003Z",
+        "unit": "EUR",
+        "avg": 0.04,
+        "low": 0.02,
+        "trend": 0.03,
+        "avg7": 0.03,
+        "avg30": 0.03
+      },
+      "fetchedAt": "2026-12-02T23:25:48.644Z"
+    },
+    "sv5a-056-hyper-aroma-ace": {
+      "tcgdexId": "SV5a-056",
+      "name": "ポケモンいれかえ",
+      "setId": "SV5a",
+      "localId": "056",
+      "hp": null,
+      "rarity": "Uncommon",
+      "regulationMark": "G",
+      "category": "Trainer",
+      "types": [],
+      "abilities": [],
+      "attacks": [],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.003Z",
+        "unit": "EUR",
+        "avg": 0.06,
+        "low": 0.02,
+        "trend": 0.04,
+        "avg7": 0.05,
+        "avg30": 0.03
+      },
+      "fetchedAt": "2026-12-02T23:25:48.832Z"
+    },
+    "sv5m-053-maximum-belt-ace": {
+      "tcgdexId": "SV5M-053",
+      "name": "ベロリンガ",
+      "setId": "SV5M",
+      "localId": "053",
+      "hp": 100,
+      "rarity": "Common",
+      "regulationMark": "H",
+      "category": "Pokemon",
+      "types": [
+        "Colorless"
+      ],
+      "abilities": [],
+      "attacks": [
+        {
+          "name": "ベロでひきこむ",
+          "cost": [
+            "Colorless"
+          ],
+          "effect": "相手の手札を見て、その中からたねポケモンを2枚まで選び、相手のベンチに出す。"
+        },
+        {
+          "name": "かいりき",
+          "cost": [
+            "Colorless",
+            "Colorless",
+            "Colorless"
+          ],
+          "damage": 50
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.003Z",
+        "unit": "EUR",
+        "avg": 0.03,
+        "low": 0.02,
+        "trend": 0.02,
+        "avg7": 0.02,
+        "avg30": 0.03
+      },
+      "fetchedAt": "2026-12-02T23:25:49.007Z"
+    },
+    "sv8-092-secret-box-ace": {
+      "tcgdexId": "SV6-092",
+      "name": "シークレットボックス",
+      "setId": "SV6",
+      "localId": "092",
+      "hp": null,
+      "rarity": "ACE SPEC Rare",
+      "regulationMark": "H",
+      "category": "Trainer",
+      "types": [],
+      "abilities": [],
+      "attacks": [],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.003Z",
+        "unit": "EUR",
+        "avg": 1.56,
+        "low": 1,
+        "trend": 1.51,
+        "avg7": 1.55,
+        "avg30": 1.87
+      },
+      "fetchedAt": "2026-12-02T23:25:49.285Z"
+    },
+    "sv5k-063-poffin-u": {
+      "tcgdexId": "SV5K-063",
+      "name": "なかよしポフィン",
+      "setId": "SV5K",
+      "localId": "063",
+      "hp": null,
+      "rarity": "Uncommon",
+      "regulationMark": "H",
+      "category": "Trainer",
+      "types": [],
+      "abilities": [],
+      "attacks": [],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.04,
+        "low": 0.02,
+        "trend": 0.09,
+        "avg7": 0.05,
+        "avg30": 0.11
+      },
+      "fetchedAt": "2026-12-02T23:25:49.449Z"
+    },
+    "sv6-130-poffin-ur": {
+      "tcgdexId": "SV6-130",
+      "name": "ゼイユ",
+      "setId": "SV6",
+      "localId": "130",
+      "hp": null,
+      "rarity": "Special illustration rare",
+      "regulationMark": "H",
+      "category": "Trainer",
+      "types": [],
+      "abilities": [],
+      "attacks": [],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 350,
+        "low": 43,
+        "trend": 114.84,
+        "avg7": 115.69,
+        "avg30": 125.96
+      },
+      "fetchedAt": "2026-12-02T23:25:49.616Z"
+    },
+    "sv6a-056-night-stretcher-u": {
+      "tcgdexId": "SV6a-056",
+      "name": "夜のタンカ",
+      "setId": "SV6a",
+      "localId": "056",
+      "hp": null,
+      "rarity": "Uncommon",
+      "regulationMark": "H",
+      "category": "Trainer",
+      "types": [],
+      "abilities": [],
+      "attacks": [],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.003Z",
+        "unit": "EUR",
+        "avg": 0.02,
+        "low": 0.02,
+        "trend": 0.07,
+        "avg7": 0.06,
+        "avg30": 0.06
+      },
+      "fetchedAt": "2026-12-02T23:25:49.791Z"
+    },
+    "sv8-137-night-stretcher-ur": {
+      "tcgdexId": "SV8-137",
+      "name": "夜のタンカ",
+      "setId": "SV8",
+      "localId": "137",
+      "hp": null,
+      "rarity": "Mega Hyper Rare",
+      "regulationMark": "H",
+      "category": "Trainer",
+      "types": [],
+      "abilities": [],
+      "attacks": [],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 3.49,
+        "low": 2.2,
+        "trend": 3.8,
+        "avg7": 3.81,
+        "avg30": 4.3
+      },
+      "fetchedAt": "2026-12-02T23:25:49.957Z"
+    },
+    "sv4k-060-earthen-vessel-u": {
+      "tcgdexId": "SV4K-060",
+      "name": "大地の器",
+      "setId": "SV4K",
+      "localId": "060",
+      "hp": null,
+      "rarity": "Uncommon",
+      "regulationMark": "G",
+      "category": "Trainer",
+      "types": [],
+      "abilities": [],
+      "attacks": [],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.04,
+        "low": 0.02,
+        "trend": 0.06,
+        "avg7": 0.05,
+        "avg30": 0.09
+      },
+      "fetchedAt": "2026-12-02T23:25:50.124Z"
+    },
+    "sv8a-150-iono-c": {
+      "tcgdexId": "SV8a-150",
+      "name": "むしとりセット",
+      "setId": "SV8a",
+      "localId": "150",
+      "hp": null,
+      "rarity": "None",
+      "regulationMark": "H",
+      "category": "Trainer",
+      "types": [],
+      "abilities": [],
+      "attacks": [],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.03,
+        "low": 0.02,
+        "trend": 0.03,
+        "avg7": 0.03,
+        "avg30": 0.04
+      },
+      "fetchedAt": "2026-12-02T23:25:50.293Z"
+    },
+    "m1l-061-lillie-determination-u": {
+      "tcgdexId": "M1L-061",
+      "name": "マチスの取引",
+      "setId": "M1L",
+      "localId": "061",
+      "hp": null,
+      "rarity": "Uncommon",
+      "regulationMark": "I",
+      "category": "Trainer",
+      "types": [],
+      "abilities": [],
+      "attacks": [],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.03,
+        "low": 0.02,
+        "trend": 0.03,
+        "avg7": 0.02,
+        "avg30": 0.03
+      },
+      "fetchedAt": "2026-12-02T23:25:50.461Z"
+    },
+    "sv6-079-dorameshiya-c": {
+      "tcgdexId": "SV6-079",
+      "name": "ドラメシヤ",
+      "setId": "SV6",
+      "localId": "079",
+      "hp": 70,
+      "rarity": "Common",
+      "regulationMark": "H",
+      "category": "Pokemon",
+      "types": [
+        "Dragon"
+      ],
+      "abilities": [],
+      "attacks": [
+        {
+          "name": "ちょっとうらむ",
+          "cost": [
+            "Psychic"
+          ],
+          "damage": 10
+        },
+        {
+          "name": "かみつく",
+          "cost": [
+            "Fire",
+            "Psychic"
+          ],
+          "damage": 40
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.06,
+        "low": 0.02,
+        "trend": 0.06,
+        "avg7": 0.04,
+        "avg30": 0.04
+      },
+      "fetchedAt": "2026-12-02T23:25:50.632Z"
+    },
+    "sv6-080-doronchi-u": {
+      "tcgdexId": "SV6-080",
+      "name": "ドロンチ",
+      "setId": "SV6",
+      "localId": "080",
+      "hp": 90,
+      "rarity": "Common",
+      "regulationMark": "H",
+      "category": "Pokemon",
+      "types": [
+        "Dragon"
+      ],
+      "abilities": [
+        {
+          "name": "ていさつしれい",
+          "effect": "自分の番に1回使える。自分の山札を上から2枚見て、どちらか1枚を選び、手札に加える。残りのカードは、山札の下にもどす。",
+          "type": "Ability"
+        }
+      ],
+      "attacks": [
+        {
+          "name": "リューズヘッド",
+          "cost": [
+            "Fire",
+            "Psychic"
+          ],
+          "damage": 70
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.02,
+        "low": 0.02,
+        "trend": 0.06,
+        "avg7": 0.06,
+        "avg30": 0.06
+      },
+      "fetchedAt": "2026-12-02T23:25:50.801Z"
+    },
+    "sv6a-018-yomawaru-c": {
+      "tcgdexId": "SV6a-018",
+      "name": "ヨマワル",
+      "setId": "SV6a",
+      "localId": "018",
+      "hp": 60,
+      "rarity": "Common",
+      "regulationMark": "H",
+      "category": "Pokemon",
+      "types": [
+        "Psychic"
+      ],
+      "abilities": [],
+      "attacks": [
+        {
+          "name": "むかえにいく",
+          "cost": [
+            "Psychic"
+          ],
+          "effect": "自分のトラッシュから「ヨマワル」を3枚まで選び、ベンチに出す。"
+        },
+        {
+          "name": "つぶやく",
+          "cost": [
+            "Psychic",
+            "Psychic"
+          ],
+          "damage": 30
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.06,
+        "low": 0.02,
+        "trend": 0.07,
+        "avg7": 0.04,
+        "avg30": 0.05
+      },
+      "fetchedAt": "2026-12-02T23:25:50.988Z"
+    },
+    "sv6a-019-samayouru-u": {
+      "tcgdexId": "SV6a-019",
+      "name": "サマヨール",
+      "setId": "SV6a",
+      "localId": "019",
+      "hp": 90,
+      "rarity": "Common",
+      "regulationMark": "H",
+      "category": "Pokemon",
+      "types": [
+        "Psychic"
+      ],
+      "abilities": [
+        {
+          "name": "カースドボム",
+          "effect": "自分の番に1回使えて、使ったなら、このポケモンをきぜつさせる。相手のポケモン1匹に、ダメカンを5個のせる。",
+          "type": "Ability"
+        }
+      ],
+      "attacks": [
+        {
+          "name": "おにび",
+          "cost": [
+            "Psychic",
+            "Psychic"
+          ],
+          "damage": 50
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.03,
+        "low": 0.02,
+        "trend": 0.03,
+        "avg7": 0.02,
+        "avg30": 0.05
+      },
+      "fetchedAt": "2026-12-02T23:25:51.152Z"
+    },
+    "sv6a-020-yonoir-r": {
+      "tcgdexId": "SV6a-020",
+      "name": "ヨノワール",
+      "setId": "SV6a",
+      "localId": "020",
+      "hp": 160,
+      "rarity": "Rare",
+      "regulationMark": "H",
+      "category": "Pokemon",
+      "types": [
+        "Psychic"
+      ],
+      "abilities": [
+        {
+          "name": "カースドボム",
+          "effect": "自分の番に1回使えて、使ったなら、このポケモンをきぜつさせる。相手のポケモン1匹に、ダメカンを13個のせる。",
+          "type": "Ability"
+        }
+      ],
+      "attacks": [
+        {
+          "name": "かげしばり",
+          "cost": [
+            "Psychic",
+            "Psychic",
+            "Colorless"
+          ],
+          "damage": 150,
+          "effect": "次の相手の番、このワザを受けたポケモンは、にげられない。"
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.03,
+        "low": 0.02,
+        "trend": 0.07,
+        "avg7": 0.05,
+        "avg30": 0.07
+      },
+      "fetchedAt": "2026-12-02T23:25:51.323Z"
+    },
+    "sv8a-002-budew-c": {
+      "tcgdexId": "SV8a-002",
+      "name": "リーフィア",
+      "setId": "SV8a",
+      "localId": "002",
+      "hp": 120,
+      "rarity": "None",
+      "regulationMark": "H",
+      "category": "Pokemon",
+      "types": [
+        "Grass"
+      ],
+      "abilities": [],
+      "attacks": [
+        {
+          "name": "わかばのめぐみ",
+          "cost": [
+            "Colorless"
+          ],
+          "effect": "自分の手札から「基本エネルギー」を1枚選び、ベンチポケモンにつける。その後、つけたポケモンのHPをすべて回復する。"
+        },
+        {
+          "name": "ソーラービーム",
+          "cost": [
+            "Grass",
+            "Colorless"
+          ],
+          "damage": 70
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.15,
+        "low": 0.02,
+        "trend": 0.29,
+        "avg7": 0.07,
+        "avg30": 0.14
+      },
+      "fetchedAt": "2026-12-02T23:25:51.477Z"
+    },
+    "sv1s-040-hawlucha-u": {
+      "tcgdexId": "SV8a-084",
+      "name": "ルチャブル",
+      "setId": "SV8a",
+      "localId": "084",
+      "hp": 70,
+      "rarity": "None",
+      "regulationMark": "G",
+      "category": "Pokemon",
+      "types": [
+        "Fighting"
+      ],
+      "abilities": [
+        {
+          "name": "フライングエントリー",
+          "effect": "自分の番に、このカードを手札からベンチに出したとき、1回使える。相手のベンチポケモン2匹に、それぞれダメカンを1個のせる。",
+          "type": "Ability"
+        }
+      ],
+      "attacks": [
+        {
+          "name": "つばさでうつ",
+          "cost": [
+            "Fighting",
+            "Colorless",
+            "Colorless"
+          ],
+          "damage": 70
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.03,
+        "low": 0.02,
+        "trend": 0.02,
+        "avg7": 0.04,
+        "avg30": 0.07
+      },
+      "fetchedAt": "2026-12-02T23:25:51.645Z"
+    },
+    "sv2a-151-mew-rr": {
+      "tcgdexId": "SV4a-076",
+      "name": "ミュウex",
+      "setId": "SV4a",
+      "localId": "076",
+      "hp": 180,
+      "rarity": "Double rare",
+      "regulationMark": "G",
+      "category": "Pokemon",
+      "types": [
+        "Psychic"
+      ],
+      "abilities": [
+        {
+          "name": "リスタート",
+          "effect": "自分の番に1回使える。自分の手札が3枚になるように、山札を引く。",
+          "type": "Ability"
+        }
+      ],
+      "attacks": [
+        {
+          "name": "ゲノムハック",
+          "cost": [
+            "Colorless",
+            "Colorless",
+            "Colorless"
+          ],
+          "effect": "相手のバトルポケモンが持っているワザを1つ選び、このワザとして使う。"
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.77,
+        "low": 0.3,
+        "trend": 1.01,
+        "avg7": 0.93,
+        "avg30": 0.83
+      },
+      "fetchedAt": "2026-12-02T23:25:52.380Z"
+    },
+    "sv6-055-munkidori-r": {
+      "tcgdexId": "SV6-055",
+      "name": "マシマシラ",
+      "setId": "SV6",
+      "localId": "055",
+      "hp": 110,
+      "rarity": "Rare",
+      "regulationMark": "H",
+      "category": "Pokemon",
+      "types": [
+        "Psychic"
+      ],
+      "abilities": [
+        {
+          "name": "アドレナブレイン",
+          "effect": "このポケモンに[D]エネルギーがついているなら、自分の番に1回使える。自分の場のポケモン1匹にのっているダメカンを3個まで選び、相手の場のポケモン1匹にのせ替える。",
+          "type": "Ability"
+        }
+      ],
+      "attacks": [
+        {
+          "name": "サイコトリップ",
+          "cost": [
+            "Psychic",
+            "Colorless"
+          ],
+          "damage": 60,
+          "effect": "相手のバトルポケモンをこんらんにする。"
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.02,
+        "low": 0.04,
+        "trend": 0.14,
+        "avg7": 0.12,
+        "avg30": 0.25
+      },
+      "fetchedAt": "2026-12-02T23:25:52.560Z"
+    },
+    "sv4k-041-slither-wing-u": {
+      "tcgdexId": "SV4K-041",
+      "name": "チヲハウハネ",
+      "setId": "SV4K",
+      "localId": "041",
+      "hp": 140,
+      "rarity": "Uncommon",
+      "regulationMark": "G",
+      "category": "Pokemon",
+      "types": [
+        "Fighting"
+      ],
+      "abilities": [],
+      "attacks": [
+        {
+          "name": "ふみならす",
+          "cost": [
+            "Fighting"
+          ],
+          "effect": "相手の山札を上から1枚トラッシュする。"
+        },
+        {
+          "name": "ねっしょうどとう",
+          "cost": [
+            "Fighting",
+            "Fighting"
+          ],
+          "damage": 120,
+          "effect": "このポケモンにも90ダメージ。相手のバトルポケモンをやけどにする。"
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.03,
+        "low": 0.02,
+        "trend": 0.03,
+        "avg7": 0.03,
+        "avg30": 0.04
+      },
+      "fetchedAt": "2026-12-02T23:25:52.726Z"
+    },
+    "sv7-075-hoothoot-c": {
+      "tcgdexId": "SV7-075",
+      "name": "タケルライコ",
+      "setId": "SV7",
+      "localId": "075",
+      "hp": 130,
+      "rarity": "Rare",
+      "regulationMark": "H",
+      "category": "Pokemon",
+      "types": [
+        "Dragon"
+      ],
+      "abilities": [],
+      "attacks": [
+        {
+          "name": "らくらいあらし",
+          "cost": [
+            "Lightning",
+            "Fighting"
+          ],
+          "effect": "相手のポケモン1匹に、このポケモンについているエネルギーの数×30ダメージ。［ベンチは弱点・抵抗力を計算しない。］"
+        },
+        {
+          "name": "リューズヘッド",
+          "cost": [
+            "Lightning",
+            "Fighting",
+            "Colorless"
+          ],
+          "damage": 130
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.13,
+        "low": 0.02,
+        "trend": 0.2,
+        "avg7": 0.15,
+        "avg30": 0.17
+      },
+      "fetchedAt": "2026-12-02T23:25:52.895Z"
+    },
+    "sv7-076-noctowl-r": {
+      "tcgdexId": "SV7-076",
+      "name": "ホーホー",
+      "setId": "SV7",
+      "localId": "076",
+      "hp": 70,
+      "rarity": "Common",
+      "regulationMark": "H",
+      "category": "Pokemon",
+      "types": [
+        "Colorless"
+      ],
+      "abilities": [],
+      "attacks": [
+        {
+          "name": "さんどづき",
+          "cost": [
+            "Colorless"
+          ],
+          "damage": "10×",
+          "effect": "コインを3回投げ、オモテの数×10ダメージ。"
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.03,
+        "low": 0.02,
+        "trend": 0.02,
+        "avg7": 0.02,
+        "avg30": 0.04
+      },
+      "fetchedAt": "2026-12-02T23:25:53.067Z"
+    },
+    "sv5a-052-bloodmoon-ursaluna-rr": {
+      "tcgdexId": "SV5a-052",
+      "name": "ガチグマ アカツキex",
+      "setId": "SV5a",
+      "localId": "052",
+      "hp": 260,
+      "rarity": "Double rare",
+      "regulationMark": "H",
+      "category": "Pokemon",
+      "types": [
+        "Colorless"
+      ],
+      "abilities": [
+        {
+          "name": "ろうれんのわざ",
+          "effect": "相手がすでにとったサイドの枚数ぶん、このポケモンが「ブラッドムーン」を使うためのエネルギーは少なくなる。",
+          "type": "Ability"
+        }
+      ],
+      "attacks": [
+        {
+          "name": "ブラッドムーン",
+          "cost": [
+            "Colorless",
+            "Colorless",
+            "Colorless",
+            "Colorless",
+            "Colorless"
+          ],
+          "damage": 240,
+          "effect": "次の自分の番、このポケモンはワザが使えない。"
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.25,
+        "low": 0.05,
+        "trend": 0.32,
+        "avg7": 0.31,
+        "avg30": 0.28
+      },
+      "fetchedAt": "2026-12-02T23:25:53.574Z"
+    },
+    "m1l-031-riolu-c": {
+      "tcgdexId": "M1L-031",
+      "name": "ドクロッグ",
+      "setId": "M1L",
+      "localId": "031",
+      "hp": 130,
+      "rarity": "Common",
+      "regulationMark": "I",
+      "category": "Pokemon",
+      "types": [
+        "Fighting"
+      ],
+      "abilities": [],
+      "attacks": [
+        {
+          "name": "とつげき",
+          "cost": [
+            "Fighting"
+          ],
+          "damage": 70,
+          "effect": "このポケモンにも20ダメージ。"
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.02,
+        "low": 0.02,
+        "trend": 0.03,
+        "avg7": 0.02,
+        "avg30": 0.02
+      },
+      "fetchedAt": "2026-12-02T23:25:53.750Z"
+    },
+    "m1l-028-makuhita-c": {
+      "tcgdexId": "M1L-028",
+      "name": "リオル",
+      "setId": "M1L",
+      "localId": "028",
+      "hp": 80,
+      "rarity": "Common",
+      "regulationMark": "I",
+      "category": "Pokemon",
+      "types": [
+        "Fighting"
+      ],
+      "abilities": [],
+      "attacks": [
+        {
+          "name": "かそくづき",
+          "cost": [
+            "Fighting"
+          ],
+          "damage": 30,
+          "effect": "次の自分の番、このポケモンは「かそくづき」が使えない。"
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.02,
+        "low": 0.02,
+        "trend": 0.03,
+        "avg7": 0.03,
+        "avg30": 0.03
+      },
+      "fetchedAt": "2026-12-02T23:25:53.926Z"
+    },
+    "m1l-029-hariyama-u": {
+      "tcgdexId": "M1L-029",
+      "name": "メガルカリオex",
+      "setId": "M1L",
+      "localId": "029",
+      "hp": 340,
+      "rarity": "Double rare",
+      "regulationMark": "I",
+      "category": "Pokemon",
+      "types": [
+        "Fighting"
+      ],
+      "abilities": [],
+      "attacks": [
+        {
+          "name": "はどうづき",
+          "cost": [
+            "Fighting"
+          ],
+          "damage": 130,
+          "effect": "自分のトラッシュから「基本エネルギー」を3枚まで選び、ベンチポケモンに好きなようにつける。"
+        },
+        {
+          "name": "メガブレイブ",
+          "cost": [
+            "Fighting",
+            "Fighting"
+          ],
+          "damage": 270,
+          "effect": "次の自分の番、このポケモンは「メガブレイブ」が使えない。"
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.003Z",
+        "unit": "EUR",
+        "avg": 0.24,
+        "low": 0.03,
+        "trend": 0.26,
+        "avg7": 0.27,
+        "avg30": 0.26
+      },
+      "fetchedAt": "2026-12-02T23:25:54.092Z"
+    },
+    "m1l-034-solrock-c": {
+      "tcgdexId": "M1L-034",
+      "name": "コジオ",
+      "setId": "M1L",
+      "localId": "034",
+      "hp": 70,
+      "rarity": "Common",
+      "regulationMark": "I",
+      "category": "Pokemon",
+      "types": [
+        "Fighting"
+      ],
+      "abilities": [],
+      "attacks": [
+        {
+          "name": "ぶつかる",
+          "cost": [
+            "Colorless"
+          ],
+          "damage": 10
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.003Z",
+        "unit": "EUR",
+        "avg": 0.02,
+        "low": 0.02,
+        "trend": 0.03,
+        "avg7": 0.03,
+        "avg30": 0.02
+      },
+      "fetchedAt": "2026-12-02T23:25:54.259Z"
+    },
+    "m1l-035-lunatone-c": {
+      "tcgdexId": "M1L-035",
+      "name": "ジオヅム",
+      "setId": "M1L",
+      "localId": "035",
+      "hp": 110,
+      "rarity": "Common",
+      "regulationMark": "I",
+      "category": "Pokemon",
+      "types": [
+        "Fighting"
+      ],
+      "abilities": [],
+      "attacks": [
+        {
+          "name": "いわとばし",
+          "cost": [
+            "Fighting",
+            "Colorless"
+          ],
+          "damage": 50,
+          "effect": "このワザのダメージは抵抗力を計算しない。"
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.02,
+        "low": 0.02,
+        "trend": 0.03,
+        "avg7": 0.03,
+        "avg30": 0.02
+      },
+      "fetchedAt": "2026-12-02T23:25:54.428Z"
+    },
+    "sv9-060-ns-zorua-c": {
+      "tcgdexId": "SV9-060",
+      "name": "Nのゾロア",
+      "setId": "SV9",
+      "localId": "060",
+      "hp": 70,
+      "rarity": "Common",
+      "regulationMark": "I",
+      "category": "Pokemon",
+      "types": [
+        "Darkness"
+      ],
+      "abilities": [],
+      "attacks": [
+        {
+          "name": "ひっかく",
+          "cost": [
+            "Darkness"
+          ],
+          "damage": 20
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.003Z",
+        "unit": "EUR",
+        "avg": 0.02,
+        "low": 0.02,
+        "trend": 0.02,
+        "avg7": 0.02,
+        "avg30": 0.03
+      },
+      "fetchedAt": "2026-12-02T23:25:54.597Z"
+    },
+    "sv9-074-ns-reshiram-r": {
+      "tcgdexId": "SV9-074",
+      "name": "Nのレシラム",
+      "setId": "SV9",
+      "localId": "074",
+      "hp": 130,
+      "rarity": "Rare",
+      "regulationMark": "I",
+      "category": "Pokemon",
+      "types": [
+        "Dragon"
+      ],
+      "abilities": [],
+      "attacks": [
+        {
+          "name": "パワーレイジ",
+          "cost": [
+            "Fire",
+            "Lightning"
+          ],
+          "damage": "20×",
+          "effect": "このポケモンにのっているダメカンの数×20ダメージ。"
+        },
+        {
+          "name": "イノセントフレイム",
+          "cost": [
+            "Fire",
+            "Fire",
+            "Lightning",
+            "Colorless"
+          ],
+          "damage": 170
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.06,
+        "low": 0.02,
+        "trend": 0.06,
+        "avg7": 0.07,
+        "avg30": 0.08
+      },
+      "fetchedAt": "2026-12-02T23:25:54.773Z"
+    },
+    "sv9-015-ns-darumaka-c": {
+      "tcgdexId": "SV9-015",
+      "name": "Nのダルマッカ",
+      "setId": "SV9",
+      "localId": "015",
+      "hp": 80,
+      "rarity": "Common",
+      "regulationMark": "I",
+      "category": "Pokemon",
+      "types": [
+        "Fire"
+      ],
+      "abilities": [],
+      "attacks": [
+        {
+          "name": "ころがりタックル",
+          "cost": [
+            "Colorless",
+            "Colorless"
+          ],
+          "damage": 20
+        },
+        {
+          "name": "ほのお",
+          "cost": [
+            "Fire",
+            "Fire",
+            "Colorless"
+          ],
+          "damage": 50
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.04,
+        "low": 0.02,
+        "trend": 0.05,
+        "avg7": 0.03,
+        "avg30": 0.04
+      },
+      "fetchedAt": "2026-12-02T23:25:54.956Z"
+    },
+    "sv9-016-ns-darmanitan-u": {
+      "tcgdexId": "SV9-016",
+      "name": "Nのヒヒダルマ",
+      "setId": "SV9",
+      "localId": "016",
+      "hp": 140,
+      "rarity": "Uncommon",
+      "regulationMark": "I",
+      "category": "Pokemon",
+      "types": [
+        "Fire"
+      ],
+      "abilities": [],
+      "attacks": [
+        {
+          "name": "バックドラフト",
+          "cost": [
+            "Colorless",
+            "Colorless"
+          ],
+          "damage": "30×",
+          "effect": "相手のトラッシュにある基本エネルギーの枚数×30ダメージ。"
+        },
+        {
+          "name": "ひだるまキャノン",
+          "cost": [
+            "Fire",
+            "Fire",
+            "Colorless"
+          ],
+          "damage": 90,
+          "effect": "このポケモンについているエネルギーをすべてトラッシュし、相手のベンチポケモン1匹にも、90ダメージ。［ベンチは弱点・抵抗力を計算しない。］"
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.02,
+        "low": 0.02,
+        "trend": 0.04,
+        "avg7": 0.03,
+        "avg30": 0.04
+      },
+      "fetchedAt": "2026-12-02T23:25:55.118Z"
+    },
+    "sv6a-039-pecharunt-rr": {
+      "tcgdexId": "SV6a-039",
+      "name": "モモワロウex",
+      "setId": "SV6a",
+      "localId": "039",
+      "hp": 190,
+      "rarity": "Double rare",
+      "regulationMark": "H",
+      "category": "Pokemon",
+      "types": [
+        "Darkness"
+      ],
+      "abilities": [
+        {
+          "name": "しはいのくさり",
+          "effect": "自分の番に1回使える。自分のベンチの[D]ポケモン（「モモワロウex」をのぞく）を1匹選び、バトルポケモンと入れ替える。その後、新しいバトルポケモンをどくにする。この番、すでに別の「しはいのくさり」を使っていたなら、この特性は使えない。",
+          "type": "Ability"
+        }
+      ],
+      "attacks": [
+        {
+          "name": "イライラバースト",
+          "cost": [
+            "Darkness",
+            "Darkness"
+          ],
+          "damage": "60×",
+          "effect": "相手がすでにとったサイドの枚数×60ダメージ。"
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.18,
+        "low": 0.03,
+        "trend": 0.12,
+        "avg7": 0.19,
+        "avg30": 0.18
+      },
+      "fetchedAt": "2026-12-02T23:25:55.288Z"
+    },
+    "sv6-009-grookey-c": {
+      "tcgdexId": "SV6-009",
+      "name": "バチンキー",
+      "setId": "SV6",
+      "localId": "009",
+      "hp": 100,
+      "rarity": "Common",
+      "regulationMark": "H",
+      "category": "Pokemon",
+      "types": [
+        "Grass"
+      ],
+      "abilities": [
+        {
+          "name": "ドンドンだいこ",
+          "effect": "自分のバトルポケモンが特性「おまつりおんど」を持つポケモンなら、自分の番に1回使える。自分の山札から好きなカードを1枚選び、手札に加える。そして山札を切る。",
+          "type": "Ability"
+        }
+      ],
+      "attacks": [
+        {
+          "name": "たたく",
+          "cost": [
+            "Grass",
+            "Grass"
+          ],
+          "damage": 50
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.04,
+        "low": 0.02,
+        "trend": 0.06,
+        "avg7": 0.04,
+        "avg30": 0.06
+      },
+      "fetchedAt": "2026-12-02T23:25:55.456Z"
+    },
+    "sv6-010-thwackey-u": {
+      "tcgdexId": "SV6-010",
+      "name": "ゴリランダー",
+      "setId": "SV6",
+      "localId": "010",
+      "hp": 180,
+      "rarity": "Uncommon",
+      "regulationMark": "H",
+      "category": "Pokemon",
+      "types": [
+        "Grass"
+      ],
+      "abilities": [],
+      "attacks": [
+        {
+          "name": "ドラムアタック",
+          "cost": [
+            "Grass"
+          ],
+          "damage": 60,
+          "effect": "次の相手の番、このワザを受けたポケモンは、ワザを使うためのエネルギーとにげるためのエネルギーが、それぞれ[C]エネルギー1個ぶん多くなる。"
+        },
+        {
+          "name": "ウッドハンマー",
+          "cost": [
+            "Grass",
+            "Grass"
+          ],
+          "damage": 180,
+          "effect": "このポケモンにも50ダメージ。"
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.09,
+        "low": 0.02,
+        "trend": 0.08,
+        "avg7": 0.08,
+        "avg30": 0.06
+      },
+      "fetchedAt": "2026-12-02T23:25:55.626Z"
+    },
+    "sv6-026-goldeen-c": {
+      "tcgdexId": "SV6-026",
+      "name": "トサキント",
+      "setId": "SV6",
+      "localId": "026",
+      "hp": 50,
+      "rarity": "Common",
+      "regulationMark": "H",
+      "category": "Pokemon",
+      "types": [
+        "Water"
+      ],
+      "abilities": [
+        {
+          "name": "おまつりおんど",
+          "effect": "場に「お祭り会場」が出ているなら、このポケモンは、持っているワザを2回連続で使える。（1回目のワザで相手のバトルポケモンがきぜつしたなら、次のバトルポケモンが出たあと、2回目のワザを使う。）",
+          "type": "Ability"
+        }
+      ],
+      "attacks": [
+        {
+          "name": "うずしお",
+          "cost": [
+            "Colorless",
+            "Colorless"
+          ],
+          "damage": 10,
+          "effect": "コインを1回投げオモテなら、相手のバトルポケモンについているエネルギーを1個選び、トラッシュする。"
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.04,
+        "low": 0.02,
+        "trend": 0.05,
+        "avg7": 0.04,
+        "avg30": 0.04
+      },
+      "fetchedAt": "2026-12-02T23:25:55.792Z"
+    },
+    "sv6-027-seaking-u": {
+      "tcgdexId": "SV6-027",
+      "name": "アズマオウ",
+      "setId": "SV6",
+      "localId": "027",
+      "hp": 90,
+      "rarity": "Common",
+      "regulationMark": "H",
+      "category": "Pokemon",
+      "types": [
+        "Water"
+      ],
+      "abilities": [],
+      "attacks": [
+        {
+          "name": "つつきおとす",
+          "cost": [
+            "Water"
+          ],
+          "damage": 50,
+          "effect": "ダメージを与える前に、相手のバトルポケモンについている「ポケモンのどうぐ」をトラッシュする。"
+        },
+        {
+          "name": "つのドリル",
+          "cost": [
+            "Colorless",
+            "Colorless",
+            "Colorless"
+          ],
+          "damage": 90
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.04,
+        "low": 0.02,
+        "trend": 0.05,
+        "avg7": 0.05,
+        "avg30": 0.05
+      },
+      "fetchedAt": "2026-12-02T23:25:55.962Z"
+    },
+    "sv6-011-applin-c": {
+      "tcgdexId": "SV6-011",
+      "name": "カジッチュ",
+      "setId": "SV6",
+      "localId": "011",
+      "hp": 40,
+      "rarity": "Common",
+      "regulationMark": "H",
+      "category": "Pokemon",
+      "types": [
+        "Grass"
+      ],
+      "abilities": [],
+      "attacks": [
+        {
+          "name": "ローリングアタック",
+          "cost": [
+            "Grass"
+          ],
+          "damage": "10+",
+          "effect": "コインを1回投げオモテなら、20ダメージ追加。"
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.04,
+        "low": 0.02,
+        "trend": 0.04,
+        "avg7": 0.05,
+        "avg30": 0.04
+      },
+      "fetchedAt": "2026-12-02T23:25:56.140Z"
+    },
+    "sv6-012-dipplin-u": {
+      "tcgdexId": "SV6-012",
+      "name": "カミッチュ",
+      "setId": "SV6",
+      "localId": "012",
+      "hp": 80,
+      "rarity": "Uncommon",
+      "regulationMark": "H",
+      "category": "Pokemon",
+      "types": [
+        "Grass"
+      ],
+      "abilities": [
+        {
+          "name": "おまつりおんど",
+          "effect": "場に「お祭り会場」が出ているなら、このポケモンは、持っているワザを2回連続で使える。（1回目のワザで相手のバトルポケモンがきぜつしたなら、次のバトルポケモンが出たあと、2回目のワザを使う。）",
+          "type": "Ability"
+        }
+      ],
+      "attacks": [
+        {
+          "name": "ともだちのわ",
+          "cost": [
+            "Grass"
+          ],
+          "damage": "20×",
+          "effect": "自分のベンチポケモンの数×20ダメージ。"
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.04,
+        "low": 0.02,
+        "trend": 0.05,
+        "avg7": 0.06,
+        "avg30": 0.05
+      },
+      "fetchedAt": "2026-12-02T23:25:56.316Z"
+    },
+    "sv5m-009-rellor-c": {
+      "tcgdexId": "SV5M-009",
+      "name": "メブキジカ",
+      "setId": "SV5M",
+      "localId": "009",
+      "hp": 130,
+      "rarity": "Uncommon",
+      "regulationMark": "H",
+      "category": "Pokemon",
+      "types": [
+        "Grass"
+      ],
+      "abilities": [
+        {
+          "name": "しきのうつろい",
+          "effect": "自分の番に1回使える。自分の山札からスタジアムを1枚選び、相手に見せて、手札に加える。そして山札を切る。",
+          "type": "Ability"
+        }
+      ],
+      "attacks": [
+        {
+          "name": "かいりきホーン",
+          "cost": [
+            "Grass",
+            "Colorless",
+            "Colorless"
+          ],
+          "damage": 110
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.03,
+        "low": 0.02,
+        "trend": 0.04,
+        "avg7": 0.02,
+        "avg30": 0.05
+      },
+      "fetchedAt": "2026-12-02T23:25:56.482Z"
+    },
+    "sv5m-010-rabsca-u": {
+      "tcgdexId": "SV5M-010",
+      "name": "アゴジムシ",
+      "setId": "SV5M",
+      "localId": "010",
+      "hp": 70,
+      "rarity": "Common",
+      "regulationMark": "H",
+      "category": "Pokemon",
+      "types": [
+        "Grass"
+      ],
+      "abilities": [],
+      "attacks": [
+        {
+          "name": "むれる",
+          "cost": [
+            "Colorless"
+          ],
+          "effect": "自分の山札から「アゴジムシ」を2枚まで選び、ベンチに出す。そして山札を切る。"
+        },
+        {
+          "name": "はさむ",
+          "cost": [
+            "Colorless",
+            "Colorless"
+          ],
+          "damage": 10
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.02,
+        "low": 0.02,
+        "trend": 0.03,
+        "avg7": 0.03,
+        "avg30": 0.03
+      },
+      "fetchedAt": "2026-12-02T23:25:56.673Z"
+    },
+    "sv1v-069-nest-ball-u": {
+      "tcgdexId": "SV8a-139",
+      "name": "カウンターキャッチャー",
+      "setId": "SV8a",
+      "localId": "139",
+      "hp": null,
+      "rarity": "None",
+      "regulationMark": "G",
+      "category": "Trainer",
+      "types": [],
+      "abilities": [],
+      "attacks": [],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.19,
+        "low": 0.02,
+        "trend": 0.13,
+        "avg7": 0.15,
+        "avg30": 0.06
+      },
+      "fetchedAt": "2026-12-02T23:25:56.837Z"
+    },
+    "sv4a-169-ultra-ball-c": {
+      "tcgdexId": "SV8a-140",
+      "name": "ガラスのラッパ",
+      "setId": "SV8a",
+      "localId": "140",
+      "hp": null,
+      "rarity": "None",
+      "regulationMark": "H",
+      "category": "Trainer",
+      "types": [],
+      "abilities": [],
+      "attacks": [],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.02,
+        "low": 0.02,
+        "trend": 0.02,
+        "avg7": 0.02,
+        "avg30": 0.02
+      },
+      "fetchedAt": "2026-12-02T23:25:57.007Z"
+    },
+    "sv4m-058-counter-catcher-u": {
+      "tcgdexId": "SV4M-058",
+      "name": "テツノコウベ",
+      "setId": "SV4M",
+      "localId": "058",
+      "hp": 130,
+      "rarity": "Rare",
+      "regulationMark": "G",
+      "category": "Pokemon",
+      "types": [
+        "Colorless"
+      ],
+      "abilities": [],
+      "attacks": [
+        {
+          "name": "ホーミングヘッド",
+          "cost": [
+            "Colorless",
+            "Colorless",
+            "Colorless"
+          ],
+          "effect": "ダメカンがのっている相手のポケモン3匹に、それぞれ50ダメージ。［ベンチは弱点・抵抗力を計算しない。］"
+        },
+        {
+          "name": "バリオンビーム",
+          "cost": [
+            "Colorless",
+            "Colorless",
+            "Colorless",
+            "Colorless",
+            "Colorless"
+          ],
+          "damage": 150,
+          "effect": "このワザは、このポケモンに「ブーストエナジー 未来」がついているなら、エネルギー3個で使える。"
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.09,
+        "low": 0.02,
+        "trend": 0.07,
+        "avg7": 0.07,
+        "avg30": 0.13
+      },
+      "fetchedAt": "2026-12-02T23:25:57.214Z"
+    },
+    "sv1s-070-rare-candy-c": {
+      "tcgdexId": "SV8a-142",
+      "name": "つりざおMAX",
+      "setId": "SV8a",
+      "localId": "142",
+      "hp": null,
+      "rarity": "None",
+      "regulationMark": "H",
+      "category": "Trainer",
+      "types": [],
+      "abilities": [],
+      "attacks": [],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.23,
+        "low": 0.02,
+        "trend": 0.32,
+        "avg7": 0.33,
+        "avg30": 0.24
+      },
+      "fetchedAt": "2026-12-02T23:25:57.376Z"
+    },
+    "sv1s-067-energy-retrieval-c": {
+      "tcgdexId": "SV1S-067",
+      "name": "グルトン",
+      "setId": "SV1S",
+      "localId": "067",
+      "hp": 70,
+      "rarity": "Common",
+      "regulationMark": "G",
+      "category": "Pokemon",
+      "types": [
+        "Colorless"
+      ],
+      "abilities": [],
+      "attacks": [
+        {
+          "name": "きまぐれタックル",
+          "cost": [
+            "Colorless",
+            "Colorless",
+            "Colorless"
+          ],
+          "damage": 70,
+          "effect": "コインを1回投げウラなら、このワザは失敗。"
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.03,
+        "low": 0.02,
+        "trend": 0.04,
+        "avg7": 0.03,
+        "avg30": 0.04
+      },
+      "fetchedAt": "2026-12-02T23:25:57.546Z"
+    },
+    "sv1v-066-energy-switch-c": {
+      "tcgdexId": "SV8a-135",
+      "name": "テツノコウベ",
+      "setId": "SV8a",
+      "localId": "135",
+      "hp": 130,
+      "rarity": "None",
+      "regulationMark": "G",
+      "category": "Pokemon",
+      "types": [
+        "Colorless"
+      ],
+      "abilities": [],
+      "attacks": [
+        {
+          "name": "ホーミングヘッド",
+          "cost": [
+            "Colorless",
+            "Colorless",
+            "Colorless"
+          ],
+          "effect": "ダメカンがのっている相手のポケモン3匹に、それぞれ50ダメージ。［ベンチは弱点・抵抗力を計算しない。］"
+        },
+        {
+          "name": "バリオンビーム",
+          "cost": [
+            "Colorless",
+            "Colorless",
+            "Colorless",
+            "Colorless",
+            "Colorless"
+          ],
+          "damage": 150,
+          "effect": "このワザは、このポケモンに「ブーストエナジー 未来」がついているなら、エネルギー3個で使える。"
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.08,
+        "low": 0.02,
+        "trend": 0.11,
+        "avg7": 0.13,
+        "avg30": 0.08
+      },
+      "fetchedAt": "2026-12-02T23:25:57.718Z"
+    },
+    "sv1s-069-pokemon-catcher-c": {
+      "tcgdexId": "SV1S-069",
+      "name": "ともだちてちょう",
+      "setId": "SV1S",
+      "localId": "069",
+      "hp": null,
+      "rarity": "Uncommon",
+      "regulationMark": "G",
+      "category": "Trainer",
+      "types": [],
+      "abilities": [],
+      "attacks": [],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.04,
+        "low": 0.02,
+        "trend": 0.03,
+        "avg7": 0.03,
+        "avg30": 0.09
+      },
+      "fetchedAt": "2026-12-02T23:25:57.884Z"
+    },
+    "sv1s-068-switch-c": {
+      "tcgdexId": "SV8a-138",
+      "name": "改造ハンマー",
+      "setId": "SV8a",
+      "localId": "138",
+      "hp": null,
+      "rarity": "None",
+      "regulationMark": "H",
+      "category": "Trainer",
+      "types": [],
+      "abilities": [],
+      "attacks": [],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.04,
+        "low": 0.02,
+        "trend": 0.02,
+        "avg7": 0.03,
+        "avg30": 0.04
+      },
+      "fetchedAt": "2026-12-02T23:25:58.055Z"
+    },
+    "sv2p-064-super-rod-u": {
+      "tcgdexId": "SV2P-064",
+      "name": "アオガラス",
+      "setId": "SV2P",
+      "localId": "064",
+      "hp": 90,
+      "rarity": "Common",
+      "regulationMark": "G",
+      "category": "Pokemon",
+      "types": [
+        "Colorless"
+      ],
+      "abilities": [],
+      "attacks": [
+        {
+          "name": "かっくう",
+          "cost": [
+            "Colorless"
+          ],
+          "damage": 20
+        },
+        {
+          "name": "わしづかみ",
+          "cost": [
+            "Colorless",
+            "Colorless",
+            "Colorless"
+          ],
+          "damage": 70,
+          "effect": "次の相手の番、このワザを受けたポケモンは、にげられない。"
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.02,
+        "low": 0.02,
+        "trend": 0.03,
+        "avg7": 0.03,
+        "avg30": 0.04
+      },
+      "fetchedAt": "2026-12-02T23:25:58.225Z"
+    },
+    "sv6-089-bug-catching-set-u": {
+      "tcgdexId": "SV6-089",
+      "name": "スワンナ",
+      "setId": "SV6",
+      "localId": "089",
+      "hp": 110,
+      "rarity": "Uncommon",
+      "regulationMark": "H",
+      "category": "Pokemon",
+      "types": [
+        "Colorless"
+      ],
+      "abilities": [],
+      "attacks": [
+        {
+          "name": "とうしのつばさ",
+          "cost": [
+            "Colorless"
+          ],
+          "damage": "20+",
+          "effect": "相手のバトルポケモンが「ポケモンex・V」なら、90ダメージ追加。"
+        },
+        {
+          "name": "かぜおこし",
+          "cost": [
+            "Colorless",
+            "Colorless"
+          ],
+          "damage": 70
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.04,
+        "low": 0.02,
+        "trend": 0.02,
+        "avg7": 0.04,
+        "avg30": 0.05
+      },
+      "fetchedAt": "2026-12-02T23:25:58.393Z"
+    },
+    "m1l-056-fighting-gong-u": {
+      "tcgdexId": "M1L-056",
+      "name": "デカグース",
+      "setId": "M1L",
+      "localId": "056",
+      "hp": 100,
+      "rarity": "Uncommon",
+      "regulationMark": "I",
+      "category": "Pokemon",
+      "types": [
+        "Colorless"
+      ],
+      "abilities": [
+        {
+          "name": "しょうこあつめ",
+          "effect": "自分の番に1回使える。自分の手札を1枚選び、山札の上のカードと入れ替える。",
+          "type": "Ability"
+        }
+      ],
+      "attacks": [
+        {
+          "name": "かみつく",
+          "cost": [
+            "Colorless",
+            "Colorless"
+          ],
+          "damage": 50
+        }
+      ],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.02,
+        "low": 0.02,
+        "trend": 0.03,
+        "avg7": 0.03,
+        "avg30": 0.02
+      },
+      "fetchedAt": "2026-12-02T23:25:58.565Z"
+    },
+    "sv9-090-ns-pp-up-u": {
+      "tcgdexId": "SV9-090",
+      "name": "とりかえチケット",
+      "setId": "SV9",
+      "localId": "090",
+      "hp": null,
+      "rarity": "Uncommon",
+      "regulationMark": "I",
+      "category": "Trainer",
+      "types": [],
+      "abilities": [],
+      "attacks": [],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.03,
+        "low": 0.02,
+        "trend": 0.03,
+        "avg7": 0.03,
+        "avg30": 0.03
+      },
+      "fetchedAt": "2026-12-02T23:25:58.731Z"
+    },
+    "sv5k-066-rescue-board-u": {
+      "tcgdexId": "SV5K-066",
+      "name": "マキシマムベルト",
+      "setId": "SV5K",
+      "localId": "066",
+      "hp": null,
+      "rarity": "ACE SPEC Rare",
+      "regulationMark": "H",
+      "category": "Trainer",
+      "types": [],
+      "abilities": [],
+      "attacks": [],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.003Z",
+        "unit": "EUR",
+        "avg": 0.22,
+        "low": 0.04,
+        "trend": 0.2,
+        "avg7": 0.27,
+        "avg30": 0.29
+      },
+      "fetchedAt": "2026-12-02T23:25:58.899Z"
+    },
+    "sv2p-066-bravery-charm-u": {
+      "tcgdexId": "SV8a-146",
+      "name": "トレジャーガジェット",
+      "setId": "SV8a",
+      "localId": "146",
+      "hp": null,
+      "rarity": "None",
+      "regulationMark": "H",
+      "category": "Trainer",
+      "types": [],
+      "abilities": [],
+      "attacks": [],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.18,
+        "low": 0.02,
+        "trend": 0.17,
+        "avg7": 0.2,
+        "avg30": 0.17
+      },
+      "fetchedAt": "2026-12-02T23:25:59.072Z"
+    },
+    "sv1s-071-vitality-band-u": {
+      "tcgdexId": "SV1S-071",
+      "name": "岩のむねあて",
+      "setId": "SV1S",
+      "localId": "071",
+      "hp": null,
+      "rarity": "Uncommon",
+      "regulationMark": "G",
+      "category": "Trainer",
+      "types": [],
+      "abilities": [],
+      "attacks": [],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.003Z",
+        "unit": "EUR",
+        "avg": 0.06,
+        "low": 0.02,
+        "trend": 0.04,
+        "avg7": 0.04,
+        "avg30": 0.04
+      },
+      "fetchedAt": "2026-12-02T23:25:59.239Z"
+    },
+    "sv6a-059-binding-mochi-u": {
+      "tcgdexId": "SV6a-059",
+      "name": "アクロマの執念",
+      "setId": "SV6a",
+      "localId": "059",
+      "hp": null,
+      "rarity": "Uncommon",
+      "regulationMark": "H",
+      "category": "Trainer",
+      "types": [],
+      "abilities": [],
+      "attacks": [],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.1,
+        "low": 0.02,
+        "trend": 0.05,
+        "avg7": 0.04,
+        "avg30": 0.03
+      },
+      "fetchedAt": "2026-12-02T23:25:59.405Z"
+    },
+    "sv1v-074-arven-u": {
+      "tcgdexId": "SV8a-154",
+      "name": "くさりもち",
+      "setId": "SV8a",
+      "localId": "154",
+      "hp": null,
+      "rarity": "None",
+      "regulationMark": "H",
+      "category": "Trainer",
+      "types": [],
+      "abilities": [],
+      "attacks": [],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.02,
+        "low": 0.02,
+        "trend": 0.02,
+        "avg7": 0.02,
+        "avg30": 0.04
+      },
+      "fetchedAt": "2026-12-02T23:25:59.577Z"
+    },
+    "sv2-070-boss-orders-r": {
+      "tcgdexId": "SV8a-158",
+      "name": "ブーストエナジー 未来",
+      "setId": "SV8a",
+      "localId": "158",
+      "hp": null,
+      "rarity": "None",
+      "regulationMark": "G",
+      "category": "Trainer",
+      "types": [],
+      "abilities": [],
+      "attacks": [],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.03,
+        "low": 0.02,
+        "trend": 0.05,
+        "avg7": 0.03,
+        "avg30": 0.03
+      },
+      "fetchedAt": "2026-12-02T23:25:59.743Z"
+    },
+    "sv7-099-crispin-u": {
+      "tcgdexId": "SV7-099",
+      "name": "ハイダイ",
+      "setId": "SV7",
+      "localId": "099",
+      "hp": null,
+      "rarity": "Uncommon",
+      "regulationMark": "H",
+      "category": "Trainer",
+      "types": [],
+      "abilities": [],
+      "attacks": [],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.03,
+        "low": 0.02,
+        "trend": 0.03,
+        "avg7": 0.03,
+        "avg30": 0.04
+      },
+      "fetchedAt": "2026-12-02T23:25:59.911Z"
+    },
+    "sv4k-065-sada-vitality-u": {
+      "tcgdexId": "SV4K-065",
+      "name": "センリ",
+      "setId": "SV4K",
+      "localId": "065",
+      "hp": null,
+      "rarity": "Uncommon",
+      "regulationMark": "G",
+      "category": "Trainer",
+      "types": [],
+      "abilities": [],
+      "attacks": [],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.04,
+        "low": 0.02,
+        "trend": 0.03,
+        "avg7": 0.04,
+        "avg30": 0.04
+      },
+      "fetchedAt": "2026-12-02T23:26:00.083Z"
+    },
+    "sv1s-075-professors-research-c": {
+      "tcgdexId": "SV8a-155",
+      "name": "ゴージャスマント",
+      "setId": "SV8a",
+      "localId": "155",
+      "hp": null,
+      "rarity": "None",
+      "regulationMark": "G",
+      "category": "Trainer",
+      "types": [],
+      "abilities": [],
+      "attacks": [],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.02,
+        "low": 0.02,
+        "trend": 0.02,
+        "avg7": 0.02,
+        "avg30": 0.03
+      },
+      "fetchedAt": "2026-12-02T23:26:00.254Z"
+    },
+    "sv6-098-kieran-u": {
+      "tcgdexId": "SV6-098",
+      "name": "ハッサク",
+      "setId": "SV6",
+      "localId": "098",
+      "hp": null,
+      "rarity": "Uncommon",
+      "regulationMark": "H",
+      "category": "Trainer",
+      "types": [],
+      "abilities": [],
+      "attacks": [],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.08,
+        "low": 0.02,
+        "trend": 0.07,
+        "avg7": 0.07,
+        "avg30": 0.05
+      },
+      "fetchedAt": "2026-12-02T23:26:00.425Z"
+    },
+    "sv6-100-jamming-tower-u": {
+      "tcgdexId": "SV6-100",
+      "name": "ジャミングタワー",
+      "setId": "SV6",
+      "localId": "100",
+      "hp": null,
+      "rarity": "Uncommon",
+      "regulationMark": "H",
+      "category": "Trainer",
+      "types": [],
+      "abilities": [],
+      "attacks": [],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": null,
+        "low": 0.02,
+        "trend": 0.04,
+        "avg7": 0.04,
+        "avg30": 0.05
+      },
+      "fetchedAt": "2026-12-02T23:26:00.595Z"
+    },
+    "sv7-102-area-zero-u": {
+      "tcgdexId": "SV7-102",
+      "name": "ゼロの大空洞",
+      "setId": "SV7",
+      "localId": "102",
+      "hp": null,
+      "rarity": "Uncommon",
+      "regulationMark": "H",
+      "category": "Trainer",
+      "types": [],
+      "abilities": [],
+      "attacks": [],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.02,
+        "low": 0.02,
+        "trend": 0.03,
+        "avg7": 0.03,
+        "avg30": 0.04
+      },
+      "fetchedAt": "2026-12-02T23:26:00.766Z"
+    },
+    "sv3-107-town-store-u": {
+      "tcgdexId": "SV3-107",
+      "name": "タウンデパート",
+      "setId": "SV3",
+      "localId": "107",
+      "hp": null,
+      "rarity": "Uncommon",
+      "regulationMark": "G",
+      "category": "Trainer",
+      "types": [],
+      "abilities": [],
+      "attacks": [],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": null,
+        "low": 0.02,
+        "trend": 0.03,
+        "avg7": 0.04,
+        "avg30": 0.03
+      },
+      "fetchedAt": "2026-12-02T23:26:00.933Z"
+    },
+    "sv9-098-ns-castle-u": {
+      "tcgdexId": "SV9-098",
+      "name": "ハッコウシティ",
+      "setId": "SV9",
+      "localId": "098",
+      "hp": null,
+      "rarity": "Uncommon",
+      "regulationMark": "I",
+      "category": "Trainer",
+      "types": [],
+      "abilities": [],
+      "attacks": [],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.05,
+        "low": 0.02,
+        "trend": 0.05,
+        "avg7": 0.02,
+        "avg30": 0.04
+      },
+      "fetchedAt": "2026-12-02T23:26:01.108Z"
+    },
+    "sv2d-071-artazon-u": {
+      "tcgdexId": "SV8a-164",
+      "name": "アクロマの執念",
+      "setId": "SV8a",
+      "localId": "164",
+      "hp": null,
+      "rarity": "None",
+      "regulationMark": "H",
+      "category": "Trainer",
+      "types": [],
+      "abilities": [],
+      "attacks": [],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.02,
+        "low": 0.02,
+        "trend": 0.03,
+        "avg7": 0.02,
+        "avg30": 0.05
+      },
+      "fetchedAt": "2026-12-02T23:26:01.276Z"
+    },
+    "sv6-101-festival-grounds-u": {
+      "tcgdexId": "SV6-101",
+      "name": "レガシーエネルギー",
+      "setId": "SV6",
+      "localId": "101",
+      "hp": null,
+      "rarity": "ACE SPEC Rare",
+      "regulationMark": "H",
+      "category": "Energy",
+      "types": [],
+      "abilities": [],
+      "attacks": [],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.41,
+        "low": 0.07,
+        "trend": 0.15,
+        "avg7": 0.17,
+        "avg30": 0.45
+      },
+      "fetchedAt": "2026-12-02T23:26:01.441Z"
+    },
+    "sv2-071-luminous-energy-u": {
+      "tcgdexId": "SV2D-071",
+      "name": "セラピーエネルギー",
+      "setId": "SV2D",
+      "localId": "071",
+      "hp": null,
+      "rarity": "Uncommon",
+      "regulationMark": "G",
+      "category": "Energy",
+      "types": [],
+      "abilities": [],
+      "attacks": [],
+      "cardmarket": {
+        "updated": "2026-12-02T10:29:56.007Z",
+        "unit": "EUR",
+        "avg": 0.02,
+        "low": 0.02,
+        "trend": 0.07,
+        "avg7": 0.08,
+        "avg30": 0.05
+      },
+      "fetchedAt": "2026-12-02T23:26:01.612Z"
+    }
+  }
+}

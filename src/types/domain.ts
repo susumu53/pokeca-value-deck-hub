@@ -50,7 +50,7 @@ export type GradeType = 'PSA10' | 'ARS10' | 'ARS10+' | 'BGS10';
 
 export type PriceDriver = 'competitive' | 'collector' | 'scarcity' | 'both';
 
-export type MarketSourceType = 'rakuten_api' | 'manual_csv' | 'demo_seed';
+export type MarketSourceType = 'rakuten_api' | 'yahoo_api' | 'manual_csv' | 'demo_seed';
 
 export interface MarketEvidence {
   isLive: boolean;
@@ -63,7 +63,7 @@ export interface MarketEvidence {
 }
 
 export interface LiveMarketSnapshotEntry {
-  sourceType: 'rakuten_api' | 'manual_csv';
+  sourceType: 'rakuten_api' | 'yahoo_api' | 'manual_csv';
   shopMinPrice?: number | null;
   fleaMarketMedian?: number | null;
   buybackMaxPrice?: number | null;
@@ -152,4 +152,98 @@ export interface DeckArchetype {
   strengths: string[];
   weaknesses: string[];
   cards: DeckCardEntry[];
+}
+
+export interface TcgdexAbility {
+  name: string;
+  effect: string;
+  type?: string;
+}
+
+export interface TcgdexAttack {
+  name: string;
+  cost?: string[];
+  damage?: string | number;
+  effect?: string;
+}
+
+export interface TcgdexCardmarketPrice {
+  updated: string | null;
+  unit: string;
+  avg: number | null;
+  low: number | null;
+  trend: number | null;
+  avg7: number | null;
+  avg30: number | null;
+}
+
+export interface TcgdexCardSnapshotEntry {
+  tcgdexId: string;
+  name: string;
+  setId: string;
+  localId: string;
+  hp: number | null;
+  rarity: string | null;
+  regulationMark: string | null;
+  category: string | null;
+  types: string[];
+  abilities: TcgdexAbility[];
+  attacks: TcgdexAttack[];
+  cardmarket: TcgdexCardmarketPrice | null;
+  fetchedAt: string;
+}
+
+export interface TcgdexSetSummary {
+  id: string;
+  name: string;
+  releaseDate: string | null;
+  cardCountTotal: number;
+  cardCountOfficial: number;
+}
+
+export interface LiveTcgdexSnapshot {
+  updatedAt: string | null;
+  latestSets: TcgdexSetSummary[];
+  cards: Record<string, TcgdexCardSnapshotEntry>;
+}
+
+export interface LimitlessTournamentSummary {
+  id: string;
+  name: string;
+  date: string;
+  players: number;
+  winnerDeck: string | null;
+  url: string;
+}
+
+export interface LimitlessDeckMetaEntry {
+  deckId: string;
+  deckName: string;
+  count: number;
+  sharePct: number;
+  wins: number;
+  top8: number;
+  url: string;
+}
+
+export interface LiveLimitlessSnapshot {
+  updatedAt: string | null;
+  sampleTournaments: number;
+  samplePlayers: number;
+  tournaments: LimitlessTournamentSummary[];
+  topDecks: LimitlessDeckMetaEntry[];
+}
+
+export interface FeedArticleItem {
+  sourceId: string;
+  sourceName: string;
+  title: string;
+  link: string;
+  publishedAt: string;
+  category?: string;
+}
+
+export interface LiveFeedsSnapshot {
+  updatedAt: string | null;
+  items: FeedArticleItem[];
 }
