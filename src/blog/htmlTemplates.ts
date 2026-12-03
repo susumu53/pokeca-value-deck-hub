@@ -66,6 +66,39 @@ export function renderEyecatchBanner(
   return `<div class="pk-eyecatch" style="position:relative;margin:0 0 18px 0;border-radius:10px;overflow:hidden;border:1px solid #cbd5e1;background:#0f172a;"><img src="${escapeHtml(imageUrl)}" alt="${escapeHtml(altText)}" style="display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;" /><div style="padding:8px 12px;background:#0f172a;color:#fbbf24;font-size:11px;font-weight:700;letter-spacing:0.05em;">${escapeHtml(badgeLabel)}</div></div>`;
 }
 
+export function renderCardEyecatchBanner(
+  profile: CardFinancialProfile,
+  badgeLabel: string,
+  affiliateConfig: AffiliateConfig = EMPTY_AFFILIATE_CONFIG,
+): string {
+  const { physicalCard, logicalCard } = profile;
+  const rarityLabel = RARITY_LABELS[physicalCard.rarity] ?? physicalCard.rarity;
+  const evidence = physicalCard.marketEvidence;
+  const links = buildCardAffiliateLinks(
+    logicalCard.name,
+    physicalCard.setCode,
+    physicalCard.cardNumber,
+    evidence?.isLive ? evidence.evidenceUrl : null,
+    affiliateConfig,
+  );
+  const primaryHref = links.evidenceUrl ?? links.yahooUrl;
+  const hasThumb = isEcApiThumbnail(profile);
+
+  const leftMedia = hasThumb
+    ? `<div style="flex:0 0 192px;text-align:center;"><a href="${escapeHtml(primaryHref)}" target="_blank" rel="${SPONSORED_REL}" style="display:block;text-decoration:none;"><img class="pk-lead-card-thumb" src="${escapeHtml(evidence!.thumbnailUrl!)}" alt="${escapeHtml(logicalCard.name)} ポケモンカード画像" style="width:185px;max-width:100%;height:255px;object-fit:contain;border-radius:10px;background:#ffffff;border:2px solid #f59e0b;padding:4px;box-shadow:0 8px 20px rgba(0,0,0,0.45);display:block;margin:0 auto;" /></a><div style="font-size:10px;color:#cbd5e1;margin-top:5px;">Yahoo!ショッピングAPI提供画像（PR）</div></div>`
+    : `<div style="flex:0 0 192px;text-align:center;">${renderCardPlaceholderSpecBox(profile, 240, '185px')}</div>`;
+
+  return `<div class="pk-eyecatch pk-card-eyecatch" style="margin:0 0 18px 0;padding:16px;border-radius:12px;border:2px solid #f59e0b;background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);color:#f8fafc;display:flex;flex-wrap:wrap;gap:16px;align-items:center;box-shadow:0 6px 20px rgba(15,23,42,0.22);">${leftMedia}<div style="flex:1 1 250px;"><div style="display:inline-block;padding:3px 10px;background:rgba(245,158,11,0.18);border:1px solid #f59e0b;border-radius:999px;font-size:11px;font-weight:800;color:#fbbf24;letter-spacing:0.05em;margin-bottom:8px;">${escapeHtml(badgeLabel)}</div><div style="font-size:20px;font-weight:900;color:#ffffff;line-height:1.35;margin-bottom:4px;">${escapeHtml(logicalCard.name)}</div><div style="font-size:12.5px;color:#cbd5e1;margin-bottom:10px;">${escapeHtml(physicalCard.setName)} [${escapeHtml(physicalCard.setCode)} ${escapeHtml(physicalCard.cardNumber)} / ${escapeHtml(rarityLabel)}]</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;"><div style="padding:6px 10px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.16);border-radius:6px;font-size:12px;color:#e2e8f0;">売値最安: <strong style="color:#ffffff;font-size:14px;">${escapeHtml(formatYen(profile.askPrice))}</strong></div><div style="padding:6px 10px;background:rgba(16,185,129,0.16);border:1px solid rgba(52,211,153,0.45);border-radius:6px;font-size:12px;color:#d1fae5;">最高買取: <strong style="color:#6ee7b7;font-size:14px;">${escapeHtml(formatYen(profile.bidPrice))}</strong></div><div style="display:flex;align-items:center;">${renderLiquidationBadge(profile.liquidationRatioPct)}</div></div><a href="${escapeHtml(primaryHref)}" target="_blank" rel="${SPONSORED_REL}" style="display:inline-block;padding:9px 16px;background:linear-gradient(135deg,#f59e0b 0%,#d97706 100%);color:#0f172a;text-decoration:none;border-radius:7px;font-size:13px;font-weight:900;">🛒 このカードの最安ショップを見る ▶</a></div></div>`;
+}
+
+export function renderCategoryFooterBanner(
+  imageUrl: string,
+  altText: string,
+  badgeLabel: string,
+): string {
+  return `<div class="pk-category-footer-banner" style="margin:18px 0 14px 0;border-radius:10px;overflow:hidden;border:1px solid #cbd5e1;background:#0f172a;"><img src="${escapeHtml(imageUrl)}" alt="${escapeHtml(altText)}" style="display:block;width:100%;height:auto;max-height:180px;object-fit:cover;" /><div style="padding:7px 12px;background:#0f172a;color:#fbbf24;font-size:11px;font-weight:700;letter-spacing:0.05em;">${escapeHtml(badgeLabel)}</div></div>`;
+}
+
 export function renderSectionHeading(
   title: string,
   subtitle?: string,
@@ -316,7 +349,7 @@ export function renderHeroCardShowcase(
   const primaryHref = links.evidenceUrl ?? links.yahooUrl;
 
   const mediaHtml = isEcApiThumbnail(profile)
-    ? `<div style="flex:0 0 236px;text-align:center;"><a href="${escapeHtml(primaryHref)}" target="_blank" rel="${SPONSORED_REL}" style="display:block;text-decoration:none;"><img class="pk-card-hero" src="${escapeHtml(evidence!.thumbnailUrl!)}" alt="${escapeHtml(logicalCard.name)} 拡大カード画像" style="width:230px;max-width:100%;height:310px;object-fit:contain;border:2px solid #cbd5e1;border-radius:10px;background:#ffffff;padding:6px;box-shadow:0 8px 20px rgba(15,23,42,0.12);display:block;margin:0 auto;" /></a><div style="font-size:11px;color:#64748b;margin-top:5px;">EC API実測画像（タップで商品確認）</div></div>`
+    ? `<div style="flex:0 0 236px;text-align:center;"><a href="${escapeHtml(primaryHref)}" target="_blank" rel="${SPONSORED_REL}" style="display:block;text-decoration:none;"><img class="pk-card-hero pk-lead-card-thumb" src="${escapeHtml(evidence!.thumbnailUrl!)}" alt="${escapeHtml(logicalCard.name)} 拡大カード画像" style="width:230px;max-width:100%;height:310px;object-fit:contain;border:2px solid #cbd5e1;border-radius:10px;background:#ffffff;padding:6px;box-shadow:0 8px 20px rgba(15,23,42,0.12);display:block;margin:0 auto;" /></a><div style="font-size:11px;color:#64748b;margin-top:5px;">EC API実測画像（タップで商品確認）</div></div>`
     : `<div style="flex:0 0 236px;text-align:center;">${renderCardPlaceholderSpecBox(profile, 300, '230px')}</div>`;
 
   return `<div style="margin:14px 0 20px 0;padding:18px;background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);border:2px solid #0f172a;border-radius:12px;box-shadow:0 6px 20px rgba(15,23,42,0.08);display:flex;flex-wrap:wrap;gap:18px;align-items:center;">${mediaHtml}<div style="flex:1 1 280px;"><div style="font-size:11px;font-weight:800;color:#b45309;letter-spacing:0.06em;margin-bottom:4px;">FEATURED CARD ANALYTICS</div><div style="font-size:21px;font-weight:900;color:#0f172a;line-height:1.3;margin-bottom:6px;">${escapeHtml(logicalCard.name)}</div><div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:12px;"><span style="font-size:12.5px;color:#334155;font-weight:700;">${escapeHtml(physicalCard.setName)} [${escapeHtml(physicalCard.setCode)} ${escapeHtml(physicalCard.cardNumber)} / ${escapeHtml(rarityLabel)}]</span>${renderLiquidationBadge(profile.liquidationRatioPct)}${renderChangeBadge(profile.change30dPct)}</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;"><div style="flex:1 1 120px;padding:10px;background:#ffffff;border:1px solid #cbd5e1;border-radius:8px;"><div style="font-size:11px;color:#64748b;font-weight:700;">売値最安 (Ask)</div><div style="font-size:18px;font-weight:900;color:#0f172a;">${escapeHtml(formatYen(profile.askPrice))}</div></div><div style="flex:1 1 120px;padding:10px;background:#ffffff;border:1px solid #cbd5e1;border-radius:8px;"><div style="font-size:11px;color:#64748b;font-weight:700;">フリマ中央 (Mid)</div><div style="font-size:18px;font-weight:900;color:#1e40af;">${escapeHtml(formatYen(profile.midPrice))}</div></div><div style="flex:1 1 120px;padding:10px;background:#f0fdf4;border:1px solid #86efac;border-radius:8px;"><div style="font-size:11px;color:#166534;font-weight:700;">最高買取 (Bid)</div><div style="font-size:18px;font-weight:900;color:#15803d;">${escapeHtml(formatYen(profile.bidPrice))}</div></div></div>${renderCardCtaButtons(links, officialUrl, evidence?.shopName ?? null, true)}</div></div>`;

@@ -95,8 +95,10 @@ export function resolveMenuItemHref(
 export function buildGlobalNavMenuHtml(
   categoryMap: Record<string, string>,
   blogUrl: string = 'https://pokmon.doorblog.jp/',
+  cardThumbMap: Record<string, string> = {},
 ): string {
   const cleanBase = `${blogUrl.replace(/\/+$/, '')}/`;
+  const safeCardThumbJson = JSON.stringify(cardThumbMap).replace(/</g, '\\u003c');
 
   const primaryLinks = PRIMARY_MENU_ITEMS.map((item) => {
     const href = resolveMenuItemHref(item, categoryMap, cleanBase);
@@ -235,6 +237,22 @@ ${featuredLinks}
   background: #f59e0b;
   color: #0f172a;
 }
+.photoEntryBox .listImage img.pk-card-real-thumb,
+.pk-card-thumb img.pk-card-real-thumb {
+  width: 100% !important;
+  height: 240px !important;
+  aspect-ratio: 1 / 1 !important;
+  object-fit: contain !important;
+  background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%) !important;
+  padding: 10px !important;
+  box-sizing: border-box !important;
+  border-radius: 8px 8px 0 0 !important;
+  transition: transform 0.25s ease !important;
+}
+.photoEntry a:hover .photoEntryBox .listImage img.pk-card-real-thumb,
+.photoEntry a:hover .pk-card-thumb img.pk-card-real-thumb {
+  transform: scale(1.04) !important;
+}
 @media (max-width: 768px) {
   .pk-gnav-inner {
     justify-content: flex-start;
@@ -274,31 +292,58 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 
-  // indexPhotoEntry 型トップページで画像が未表示のカードがあれば記事内アイキャッチを自動補完
+  // トップ・カテゴリ一覧 (.photoEntryBox) のサムネイルを各記事のポケモンカード実測画像へ自動切替
+  var cardThumbMap = ${safeCardThumbJson};
+  function applyCardThumb(photoBox, imgSrc) {
+    if (!photoBox || !imgSrc) return;
+    var existingImg = photoBox.querySelector(".listImage img, img");
+    if (existingImg) {
+      existingImg.src = imgSrc;
+      existingImg.removeAttribute("width");
+      existingImg.removeAttribute("height");
+      existingImg.classList.add("pk-card-real-thumb");
+      return;
+    }
+    var wrap = document.createElement("div");
+    wrap.className = "pk-card-thumb";
+    var img = document.createElement("img");
+    img.className = "pk-card-real-thumb";
+    img.src = imgSrc;
+    img.alt = "";
+    img.loading = "lazy";
+    wrap.appendChild(img);
+    photoBox.insertBefore(wrap, photoBox.firstChild);
+  }
+
   var entryLinks = document.querySelectorAll(".photoEntry a[href]");
   entryLinks.forEach(function (link) {
     var photoBox = link.querySelector(".photoEntryBox");
-    if (!photoBox || photoBox.querySelector("img")) return;
-    var articleUrl = link.getAttribute("href");
-    if (!articleUrl) return;
+    if (!photoBox) return;
+    var articleUrl = link.getAttribute("href") || "";
+    var postMatch = articleUrl.match(/\\/archives\\/(\\d+)\\.html/);
+    var postId = postMatch ? postMatch[1] : null;
+    if (postId && cardThumbMap[postId]) {
+      applyCardThumb(photoBox, cardThumbMap[postId]);
+      return;
+    }
+    var curImg = photoBox.querySelector(".listImage img, img");
+    var curSrc = curImg ? curImg.getAttribute("src") || "" : "";
+    if (!articleUrl || curSrc.indexOf("item-shopping.c.yimg.jp") !== -1) return;
     fetch(articleUrl)
       .then(function (res) { return res.text(); })
       .then(function (html) {
         var doc = new DOMParser().parseFromString(html, "text/html");
         var targetImg =
+          doc.querySelector("img.pk-lead-card-thumb") ||
+          doc.querySelector("img.pk-card-hero") ||
+          doc.querySelector('img[src*="item-shopping.c.yimg.jp"]') ||
           doc.querySelector(".pk-eyecatch img") ||
           doc.querySelector(".article-body img");
         if (!targetImg) return;
         var imgSrc = targetImg.getAttribute("src");
-        if (!imgSrc) return;
-        var wrap = document.createElement("div");
-        wrap.className = "pk-card-thumb";
-        var img = document.createElement("img");
-        img.src = imgSrc;
-        img.alt = "";
-        img.loading = "lazy";
-        wrap.appendChild(img);
-        photoBox.insertBefore(wrap, photoBox.firstChild);
+        if (imgSrc) {
+          applyCardThumb(photoBox, imgSrc);
+        }
       })
       .catch(function () {});
   });
@@ -408,6 +453,18 @@ body {
 .photoEntry a:hover .photoEntryBox img,
 .photoEntry a:hover .pk-card-thumb img {
   transform: scale(1.04);
+}
+
+.photoEntryBox .listImage img.pk-card-real-thumb,
+.pk-card-thumb img.pk-card-real-thumb {
+  width: 100% !important;
+  height: 240px !important;
+  aspect-ratio: 1 / 1 !important;
+  object-fit: contain !important;
+  background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%) !important;
+  padding: 10px !important;
+  box-sizing: border-box !important;
+  border-radius: 8px 8px 0 0 !important;
 }
 
 .pk-card-thumb {

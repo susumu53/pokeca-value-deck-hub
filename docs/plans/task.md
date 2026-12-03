@@ -16,3 +16,4 @@
 | step-14 | Build Livedoor homepage-style global navigation menu tags, custom CSS, and category URL sync CLI | done | 12 suites / 36 tests pass, tsc pass, templates generated |
 | step-15 | Add original category eyecatch thumbnails, Livedoor AtomPub image upload, and backfill 8 live articles | done | 12 suites / 38 tests pass, tsc pass, 8/8 uploaded & backfilled on pokmon.doorblog.jp |
 | step-16 | Enlarge card images (180-230px), improve readability (30s summary, TOC, glossary, badges), and add affiliate system | done | 13 suites / 41 tests pass, tsc pass, 8/8 backfilled & verified live |
+| step-17 | Switch article & top-page thumbnails to live EC API Pokemon card images across all 8 categories | done | 13 suites / 42 tests pass, tsc pass, 8/8 backfilled & verified live |

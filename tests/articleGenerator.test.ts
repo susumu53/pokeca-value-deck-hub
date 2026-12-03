@@ -51,6 +51,8 @@ describe('articleGenerator and publishHistory', () => {
       expect(article.htmlBody).toContain('この記事のもくじ');
       expect(article.htmlBody).toContain('かんたん用語ガイド');
       expect(article.htmlBody).toContain('rel="sponsored nofollow noopener noreferrer"');
+      expect(article.htmlBody).toContain('pk-lead-card-thumb');
+      expect(article.htmlBody).toContain('item-shopping.c.yimg.jp');
       expect(article.htmlBody).not.toContain('width:84px');
       expect(article.htmlBody).not.toContain('<script');
       expect(article.generatedBy).toBe('rule-based');
@@ -75,15 +77,15 @@ describe('articleGenerator and publishHistory', () => {
       geminiOptions: { enableAi: false },
     });
     expect(withThumb.compliance.valid).toBe(true);
-    expect(withThumb.htmlBody).toContain('class="pk-eyecatch"');
+    expect(withThumb.htmlBody).toContain('pk-card-eyecatch');
+    expect(withThumb.htmlBody).toContain('pk-lead-card-thumb');
+    expect(withThumb.htmlBody).toContain('pk-category-footer-banner');
     expect(withThumb.htmlBody).toContain(
       'src="https://livedoor.blogimg.jp/ranking000-kmxqorh8/imgs/test/eyecatch.png"',
     );
     const firstImgMatch = withThumb.htmlBody.match(/<img\b[^>]*src="([^"]+)"/i);
-    expect(firstImgMatch?.[1]).toBe(
-      'https://livedoor.blogimg.jp/ranking000-kmxqorh8/imgs/test/eyecatch.png',
-    );
-    expect(withThumb.htmlBody).toMatch(/width:(180px|100%;max-width:210px|230px)/);
+    expect(firstImgMatch?.[1]).toContain('item-shopping.c.yimg.jp');
+    expect(withThumb.htmlBody).toMatch(/width:(185px|180px|100%;max-width:210px|230px)/);
   });
 
   it('selects unposted card and unposted historical case first, then rotates oldest', () => {

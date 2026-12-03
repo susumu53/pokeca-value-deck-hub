@@ -91,4 +91,21 @@ describe('menuBuilder', () => {
     expect(widget).toContain('トレトク');
     expect(widget).toContain('rel="sponsored nofollow noopener noreferrer"');
   });
+
+  it('embeds card thumbnail map and real-card thumbnail CSS/extraction script in global nav HTML', () => {
+    const html = buildGlobalNavMenuHtml(
+      {
+        高額ランキング: 'https://pokmon.doorblog.jp/archives/cat_281295.html',
+      },
+      'https://pokmon.doorblog.jp/',
+      {
+        '18222772': 'https://item-shopping.c.yimg.jp/i/l/test_card_thumb',
+      },
+    );
+
+    expect(html).toContain('pk-card-real-thumb');
+    expect(html).toContain('18222772');
+    expect(html).toContain('https://item-shopping.c.yimg.jp/i/l/test_card_thumb');
+    expect(html).toContain('img.pk-lead-card-thumb');
+  });
 });

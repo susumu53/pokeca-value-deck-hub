@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadAffiliateConfig } from '@/blog/affiliate';
+import { selectLeadCardProfile } from '@/blog/articleGenerator';
 import { loadEnvLocal } from '@/blog/envLoader';
 import { DEFAULT_LIVEDOOR_BLOG_URL } from '@/blog/livedoorAtomPub';
 import {
@@ -10,6 +11,10 @@ import {
   buildMobileHeaderMenuHtml,
   extractLivedoorCategoryMap,
 } from '@/blog/menuBuilder';
+import { readPublishHistory } from '@/blog/publishHistory';
+import { HISTORICAL_ASSET_CASE_STUDIES } from '@/data/historicalAssets';
+import { buildAllFinancialProfiles } from '@/lib/financialMetrics';
+import { getDecks, getLogicalCards, getPhysicalCards } from '@/lib/repository';
 
 loadEnvLocal(process.cwd());
 
@@ -50,8 +55,37 @@ async function fetchCategoryMap(): Promise<Record<string, string>> {
   }
 }
 
+function buildPublishedCardThumbMap(): Record<string, string> {
+  const history = readPublishHistory();
+  const profiles = buildAllFinancialProfiles(getLogicalCards(), getPhysicalCards(), getDecks());
+  const map: Record<string, string> = {};
+
+  for (const rec of history.records) {
+    const preferredIds = rec.targetHistoryId
+      ? HISTORICAL_ASSET_CASE_STUDIES.find((c) => c.id === rec.targetHistoryId)
+          ?.relatedPhysicalCardIds ?? []
+      : [];
+    const preferredProfiles = preferredIds
+      .map((id) => profiles.find((p) => p.physicalCard.id === id))
+      .filter((p): p is NonNullable<typeof p> => p !== undefined);
+
+    const lead = selectLeadCardProfile(
+      rec.articleType,
+      profiles,
+      preferredProfiles,
+      rec.targetCardId,
+    );
+    const thumb = lead?.physicalCard.marketEvidence?.thumbnailUrl;
+    if (rec.postId && thumb) {
+      map[rec.postId] = thumb;
+    }
+  }
+  return map;
+}
+
 async function main(): Promise<void> {
   const categoryMap = await fetchCategoryMap();
+  const cardThumbMap = buildPublishedCardThumbMap();
   const rootDir = process.cwd();
   const templatesDir = path.join(rootDir, 'templates');
   const previewDir = path.join(rootDir, 'preview');
@@ -60,7 +94,7 @@ async function main(): Promise<void> {
   fs.mkdirSync(previewDir, { recursive: true });
 
   const affiliateConfig = loadAffiliateConfig(rootDir);
-  const globalNavHtml = buildGlobalNavMenuHtml(categoryMap, blogUrl);
+  const globalNavHtml = buildGlobalNavMenuHtml(categoryMap, blogUrl, cardThumbMap);
   const mobileNavHtml = buildMobileHeaderMenuHtml(categoryMap, blogUrl);
   const affiliateWidgetHtml = buildAffiliateSidebarWidgetHtml(affiliateConfig);
   const customCss = buildBlogCustomCss();
@@ -107,7 +141,8 @@ async function main(): Promise<void> {
 
   console.log('✅ Livedoor ホームページ風メニュー・CSSを生成しました');
   console.log(`  対象ブログ       : ${blogUrl}`);
-  console.log(`  検出カテゴリ数   : ${Object.keys(categoryMap).length}件 (${Object.keys(categoryMap).join(', ') || 'なし'})`);
+  console.log(`  検出カテゴリ数       : ${Object.keys(categoryMap).length}件 (${Object.keys(categoryMap).join(', ') || 'なし'})`);
+  console.log(`  カードサムネ登録数   : ${Object.keys(cardThumbMap).length}件`);
   console.log(`  PC用メニューHTML     : ${globalNavPath}`);
   console.log(`  スマホ用メニュー     : ${mobileNavPath}`);
   console.log(`  アフィリエイトパーツ : ${affiliateWidgetPath}`);

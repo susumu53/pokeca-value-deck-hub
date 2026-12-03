@@ -14,10 +14,11 @@ import { GeminiEnhanceOptions, generateEditorialCommentary } from '@/blog/gemini
 import {
   renderBuybackAffiliateBox,
   renderCalloutBox,
+  renderCardEyecatchBanner,
   renderCardLinkRow,
+  renderCategoryFooterBanner,
   renderChangeBadge,
   renderCrossCheckLinksBox,
-  renderEyecatchBanner,
   renderFeaturedCardGallery,
   renderGlossaryBox,
   renderHeroCardShowcase,
@@ -81,6 +82,62 @@ export const ARTICLE_CATEGORY_MAP: Record<BlogArticleType, string> = {
   'daily-market': '市況レポート',
   'exit-strategy': '出口戦略・流動性',
 };
+
+export const DEFAULT_LEAD_CARD_BY_TYPE: Record<BlogArticleType, string> = {
+  'card-valuation': 'm2-116-mega-charizard-mur',
+  'asset-history': 'sv8a-217-umbreon-sar',
+  'high-value-ranking': 'sv8-132-pikachu-sar',
+  'grading-spread': 'sv7a-087-latias-sar',
+  'catalyst-watchlist': 'sv9-126-lillies-clefairy-sar',
+  'spread-exit': 'sv2d-096-iono-sar',
+  'exit-strategy': 'sv2d-096-iono-sar',
+  'deck-cost-analysis': 'sv8a-221-dragapult-sar',
+  'daily-market': 'm1l-091-lillie-determination-sar',
+};
+
+function hasLiveCardThumbnail(profile: CardFinancialProfile | undefined): profile is CardFinancialProfile {
+  const ev = profile?.physicalCard.marketEvidence;
+  return Boolean(
+    ev?.isLive &&
+      ev.thumbnailUrl &&
+      (ev.sourceType === 'yahoo_api' || ev.sourceType === 'rakuten_api'),
+  );
+}
+
+export function selectLeadCardProfile(
+  articleType: BlogArticleType,
+  profiles: CardFinancialProfile[],
+  preferredProfiles: CardFinancialProfile[] = [],
+  targetCardId?: string,
+): CardFinancialProfile | null {
+  if (targetCardId) {
+    const exact = profiles.find((p) => p.physicalCard.id === targetCardId);
+    if (hasLiveCardThumbnail(exact)) {
+      return exact;
+    }
+  }
+
+  if (articleType === 'asset-history') {
+    const relLive = preferredProfiles.find((p) => hasLiveCardThumbnail(p));
+    if (relLive) return relLive;
+  }
+
+  const preferredId = DEFAULT_LEAD_CARD_BY_TYPE[articleType];
+  if (preferredId) {
+    const defaultMatch = profiles.find((p) => p.physicalCard.id === preferredId);
+    if (hasLiveCardThumbnail(defaultMatch)) {
+      return defaultMatch;
+    }
+  }
+
+  const preferredLive = preferredProfiles.find((p) => hasLiveCardThumbnail(p));
+  if (preferredLive) return preferredLive;
+
+  const anyLive = profiles.find((p) => hasLiveCardThumbnail(p));
+  if (anyLive) return anyLive;
+
+  return preferredProfiles[0] ?? profiles[0] ?? null;
+}
 
 export interface GenerateBlogArticleOptions {
   articleType?: BlogArticleType | 'auto';
@@ -1871,27 +1928,63 @@ export async function generateBlogArticle(
       break;
   }
 
+  const preferredIds = draftArticle.targetHistoryId
+    ? HISTORICAL_ASSET_CASE_STUDIES.find((c) => c.id === draftArticle.targetHistoryId)
+        ?.relatedPhysicalCardIds ?? []
+    : [];
+  const preferredProfiles = preferredIds
+    .map((id) => profiles.find((p) => p.physicalCard.id === id))
+    .filter((p): p is CardFinancialProfile => p !== undefined);
+
+  const leadCard = selectLeadCardProfile(
+    resolvedType,
+    profiles,
+    preferredProfiles,
+    draftArticle.targetCardId ?? options.targetCardId,
+  );
+
+  if (resolvedType !== 'card-valuation' && leadCard && hasLiveCardThumbnail(leadCard)) {
+    const cardBannerHtml = renderCardEyecatchBanner(
+      leadCard,
+      `注目ポケモンカード // ${draftArticle.categoryName}`,
+      affiliateConfig,
+    );
+    const prHtml = buildPrDisclosureHtml();
+    if (draftArticle.htmlBody.startsWith(prHtml)) {
+      draftArticle = {
+        ...draftArticle,
+        htmlBody: `${prHtml}${cardBannerHtml}${draftArticle.htmlBody.slice(prHtml.length)}`,
+      };
+    } else {
+      draftArticle = {
+        ...draftArticle,
+        htmlBody: `${cardBannerHtml}${draftArticle.htmlBody}`,
+      };
+    }
+  }
+
   const eyecatchUrl =
     options.eyecatchUrl !== undefined
       ? options.eyecatchUrl
       : getThumbnailUrlForArticleType(resolvedType);
 
   if (eyecatchUrl) {
-    const eyecatchHtml = renderEyecatchBanner(
+    const footerBannerHtml = renderCategoryFooterBanner(
       eyecatchUrl,
       draftArticle.title,
-      `RESEARCH REPORT // ${draftArticle.categoryName}`,
+      `CATEGORY ARCHIVE // ${draftArticle.categoryName}`,
     );
-    const prHtml = buildPrDisclosureHtml();
-    if (draftArticle.htmlBody.startsWith(prHtml)) {
+    const disclaimerMarker = '<div data-compliance="financial-disclaimer"';
+    const disclaimerIndex = draftArticle.htmlBody.lastIndexOf(disclaimerMarker);
+    if (disclaimerIndex >= 0) {
       draftArticle = {
         ...draftArticle,
-        htmlBody: `${prHtml}${eyecatchHtml}${draftArticle.htmlBody.slice(prHtml.length)}`,
+        htmlBody: `${draftArticle.htmlBody.slice(0, disclaimerIndex)}${footerBannerHtml}${draftArticle.htmlBody.slice(disclaimerIndex)}`,
       };
     } else {
       draftArticle = {
         ...draftArticle,
-        htmlBody: `${eyecatchHtml}${draftArticle.htmlBody}`,
+        htmlBody: `${draftArticle.htmlBody}${footerBannerHtml}`,
       };
     }
   }
