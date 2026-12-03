@@ -154,15 +154,20 @@
   background: #f59e0b;
   color: #0f172a;
 }
+.photoEntryBox .listImage {
+  width: 240px !important;
+  height: 240px !important;
+  overflow: hidden !important;
+}
 .photoEntryBox .listImage img.pk-card-real-thumb,
 .pk-card-thumb img.pk-card-real-thumb {
-  width: 100% !important;
+  width: 240px !important;
   height: 240px !important;
-  aspect-ratio: 1 / 1 !important;
   object-fit: contain !important;
   background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%) !important;
-  padding: 10px !important;
+  padding: 8px !important;
   box-sizing: border-box !important;
+  display: block !important;
   border-radius: 8px 8px 0 0 !important;
   transition: transform 0.25s ease !important;
 }
