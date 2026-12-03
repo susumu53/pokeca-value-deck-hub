@@ -5,17 +5,17 @@ import { generateBlogArticle } from '@/blog/articleGenerator';
 import { getArgValue, loadEnvLocal } from '@/blog/envLoader';
 import { renderPreviewDocument } from '@/blog/htmlTemplates';
 import {
+  DEFAULT_LIVEDOOR_ATOMPUB_BASE,
+  DEFAULT_LIVEDOOR_BLOG_ID,
+  DEFAULT_LIVEDOOR_BLOG_URL,
+  LivedoorAtomPubClient,
+} from '@/blog/livedoorAtomPub';
+import {
   appendPublishRecord,
   hasAlreadyPublished,
   readPublishHistory,
   writePublishHistory,
 } from '@/blog/publishHistory';
-import {
-  DEFAULT_SEESAA_BLOG_ID,
-  DEFAULT_SEESAA_BLOG_SUBDOMAIN,
-  DEFAULT_SEESAA_RPC_URL,
-  SeesaaXmlRpcClient,
-} from '@/blog/seesaaXmlRpc';
 import { BlogArticleType } from '@/blog/types';
 
 loadEnvLocal(process.cwd());
@@ -78,37 +78,41 @@ async function main(): Promise<void> {
   }
 
   if (isDryRun) {
-    console.log('✅ DRY-RUN 完了: コンプライアンス検証・重複チェックともに正常です（Seesaaへの送信はスキップしました）。');
+    console.log('✅ DRY-RUN 完了: コンプライアンス検証・重複チェックともに正常です（Livedoorへの送信はスキップしました）。');
     return;
   }
 
-  const email = (process.env.SEESAA_EMAIL ?? '').trim();
-  const password = process.env.SEESAA_PASSWORD ?? '';
-  const blogId = (process.env.SEESAA_BLOG_ID ?? DEFAULT_SEESAA_BLOG_ID).trim() || DEFAULT_SEESAA_BLOG_ID;
-  const blogSubdomain =
-    (process.env.SEESAA_BLOG_SUBDOMAIN ?? DEFAULT_SEESAA_BLOG_SUBDOMAIN).trim() ||
-    DEFAULT_SEESAA_BLOG_SUBDOMAIN;
-  const rpcUrl = (process.env.SEESAA_RPC_URL ?? DEFAULT_SEESAA_RPC_URL).trim() || DEFAULT_SEESAA_RPC_URL;
+  const livedoorId = (process.env.LIVEDOOR_ID ?? '').trim();
+  const apiKey = (process.env.LIVEDOOR_API_KEY ?? '').trim();
+  const blogId =
+    (process.env.LIVEDOOR_BLOG_ID ?? DEFAULT_LIVEDOOR_BLOG_ID).trim() ||
+    DEFAULT_LIVEDOOR_BLOG_ID;
+  const blogUrl =
+    (process.env.LIVEDOOR_BLOG_URL ?? DEFAULT_LIVEDOOR_BLOG_URL).trim() ||
+    DEFAULT_LIVEDOOR_BLOG_URL;
+  const atomPubBaseUrl =
+    (process.env.LIVEDOOR_ATOMPUB_BASE ?? DEFAULT_LIVEDOOR_ATOMPUB_BASE).trim() ||
+    DEFAULT_LIVEDOOR_ATOMPUB_BASE;
 
-  if (!email || !password) {
+  if (!livedoorId || !apiKey) {
     console.error('');
-    console.error('❌ SEESAA_EMAIL または SEESAA_PASSWORD が未設定のため自動投稿できません。');
+    console.error('❌ LIVEDOOR_ID または LIVEDOOR_API_KEY が未設定のため自動投稿できません。');
     console.error('   .env.local（ローカル実行）または GitHub Secrets（定期実行）に以下を設定してください:');
-    console.error('     SEESAA_EMAIL=登録メールアドレス');
-    console.error('     SEESAA_PASSWORD=ログインパスワード');
-    console.error(`     SEESAA_BLOG_ID=${blogId}`);
-    console.error(`     SEESAA_BLOG_SUBDOMAIN=${blogSubdomain}`);
+    console.error('     LIVEDOOR_ID=あなたのlivedoor ID');
+    console.error('     LIVEDOOR_API_KEY=AtomPub用APIキー');
+    console.error(`     LIVEDOOR_BLOG_ID=${blogId}`);
+    console.error(`     LIVEDOOR_BLOG_URL=${blogUrl}`);
     process.exit(1);
   }
 
   console.log('');
-  console.log(`=== Step 3: Seesaa XML-RPC 投稿 (${blogSubdomain}.seesaa.net / ID: ${blogId}) ===`);
-  const client = new SeesaaXmlRpcClient({
-    endpoint: rpcUrl,
+  console.log(`=== Step 3: Livedoor AtomPub 投稿 (${blogUrl} / ID: ${blogId}) ===`);
+  const client = new LivedoorAtomPubClient({
+    livedoorId,
+    apiKey,
     blogId,
-    blogSubdomain,
-    username: email,
-    password,
+    blogUrl,
+    atomPubBaseUrl,
   });
 
   const publishFlag = !isDraft;
@@ -116,7 +120,6 @@ async function main(): Promise<void> {
     title: article.title,
     htmlBody: article.htmlBody,
     categoryName: article.categoryName,
-    keywords: article.keywords,
     publish: publishFlag,
   });
 
@@ -129,21 +132,15 @@ async function main(): Promise<void> {
     categoryName: article.categoryName,
     postId: result.postId,
     postUrl: result.postUrl,
-    publishMode: publishFlag ? 'publish' : 'draft',
+    publishMode: result.publishMode,
     targetCardId: article.targetCardId,
   });
   writePublishHistory(nextHistory);
 
-  console.log('✅ Seesaa ブログへの投稿が完了しました！');
-  console.log(`  記事ID     : ${result.postId}`);
-  console.log(`  推測URL    : ${result.postUrl}`);
-  console.log(`  カテゴリ一致: ${result.categoryMatched ? 'はい' : 'いいえ（未登録のためデフォルト）'}`);
-  if (result.warnings.length > 0) {
-    console.log('  警告:');
-    for (const w of result.warnings) {
-      console.log(`    - ${w}`);
-    }
-  }
+  console.log('✅ Livedoor ブログへの投稿が完了しました！');
+  console.log(`  記事ID   : ${result.postId}`);
+  console.log(`  公開URL  : ${result.postUrl}`);
+  console.log(`  カテゴリ : ${article.categoryName}`);
 }
 
 main().catch((err) => {

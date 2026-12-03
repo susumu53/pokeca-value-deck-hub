@@ -23,25 +23,25 @@ $logPath = Join-Path $logsDir "autopost-$dateStr.log"
 
 $exitCode = 0
 try {
-  "[$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')] === Pokeca Seesaa Local AutoPost Start ===" | Tee-Object -FilePath $logPath -Append
+  "[$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')] === Pokeca Livedoor Local AutoPost Start ===" | Tee-Object -FilePath $logPath -Append
 
   $envFile = Join-Path $rootDir '.env.local'
   if (-not $DryRun) {
     if (-not (Test-Path $envFile)) {
-      throw ".env.local が見つかりません。SEESAA_EMAIL / SEESAA_PASSWORD を設定してください。"
+      throw ".env.local が見つかりません。LIVEDOOR_ID / LIVEDOOR_API_KEY を設定してください。"
     }
-    $hasEmail = $false
-    $hasPassword = $false
+    $hasId = $false
+    $hasKey = $false
     foreach ($line in Get-Content $envFile -Encoding UTF8) {
-      if ($line -match '^SEESAA_EMAIL=(.+)$' -and -not [string]::IsNullOrWhiteSpace($matches[1])) {
-        $hasEmail = $true
+      if ($line -match '^LIVEDOOR_ID=(.+)$' -and -not [string]::IsNullOrWhiteSpace($matches[1])) {
+        $hasId = $true
       }
-      if ($line -match '^SEESAA_PASSWORD=(.+)$' -and -not [string]::IsNullOrWhiteSpace($matches[1])) {
-        $hasPassword = $true
+      if ($line -match '^LIVEDOOR_API_KEY=(.+)$' -and -not [string]::IsNullOrWhiteSpace($matches[1])) {
+        $hasKey = $true
       }
     }
-    if (-not $hasEmail -or -not $hasPassword) {
-      throw ".env.local に SEESAA_EMAIL または SEESAA_PASSWORD が未設定です。"
+    if (-not $hasId -or -not $hasKey) {
+      throw ".env.local に LIVEDOOR_ID または LIVEDOOR_API_KEY が未設定です。"
     }
   }
 

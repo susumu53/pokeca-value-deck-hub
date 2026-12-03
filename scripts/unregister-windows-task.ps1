@@ -1,5 +1,5 @@
 param(
-  [string]$TaskName = 'PokecaSeesaaAutoPost'
+  [string]$TaskName = 'PokecaLivedoorAutoPost'
 )
 
 $ErrorActionPreference = 'Stop'

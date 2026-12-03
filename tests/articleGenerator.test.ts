@@ -47,7 +47,7 @@ describe('articleGenerator and publishHistory', () => {
           title: 'test',
           categoryName: '個別銘柄分析',
           postId: '100',
-          postUrl: 'https://syoshinsya2525.seesaa.net/article/100.html',
+          postUrl: 'https://pokmon.doorblog.jp/archives/100.html',
           publishMode: 'publish',
           targetCardId: first.physicalCard.id,
         },

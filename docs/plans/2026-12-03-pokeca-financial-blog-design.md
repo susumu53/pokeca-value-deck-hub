@@ -1,8 +1,8 @@
-# ポケカ資産リサーチ（Seesaaブログ自動投稿エンジン）設計書
+# ポケカ資産リサーチ（Livedoorブログ自動投稿エンジン）設計書
 
 **作成日**: 2026-12-03  
-**ターゲットブログ**: `https://syoshinsya2525.seesaa.net/`（ブログID: `syoshinsya2525`）  
-**プロジェクト名**: Pokeca Asset Research & Seesaa Auto-Publisher  
+**ターゲットブログ**: `https://pokmon.doorblog.jp/`（ブログID: `ranking000-kmxqorh8`）  
+**プロジェクト名**: Pokeca Asset Research & Livedoor Auto-Publisher  
 
 ---
 
@@ -43,17 +43,17 @@
         ▼
 [3. ハイブリッド記事生成 & コンプライアンス層] (src/blog/)
   ├── geminiEnhancer.ts : GEMINI_API_KEY 設定時は市況解説をAI補強 / 未設定時は0円ルールベース生成
-  ├── htmlTemplates.ts  : Seesaa向けインラインCSS完結型HTML・比較表・CSSバーチャート
+  ├── htmlTemplates.ts  : ブログ向けインラインCSS完結型HTML・比較表・CSSバーチャート
   ├── articleGenerator.ts : 4種の金融レポート生成 (daily-market / card-valuation / grading-spread / exit-strategy)
   ├── compliance.ts     : 景表法PR表記・非公式免責・金商法配慮・NG煽り表現バリデーター
   └── publishHistory.ts : data/publish-history.json による重複投稿防止・自動ローテーション選定
         │
         ▼
-[4. Seesaa XML-RPC 自動投稿層] (src/blog/seesaaXmlRpc.ts)
-  ├── https://blog.seesaa.jp/rpc
-  ├── metaWeblog.newPost (mt_convert_breaks="0", publish=true デフォルト)
-  ├── mt.getCategoryList + mt.setPostCategories (カテゴリID紐付け)
-  └── mt.publishPost (公開確定)
+[4. Livedoor AtomPub 自動投稿層] (src/blog/livedoorAtomPub.ts)
+  ├── https://livedoor.blogcms.jp/atompub/ranking000-kmxqorh8/article
+  ├── HTTP Basic Auth (LIVEDOOR_ID / LIVEDOOR_API_KEY)
+  ├── <category term="..." /> (カテゴリ自動設定)
+  └── <app:control><app:draft>no|yes</app:draft></app:control>
 ```
 
 ---

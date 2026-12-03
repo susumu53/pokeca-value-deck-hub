@@ -1,7 +1,7 @@
 @echo off
 chcp 65001 >nul
 cd /d "%~dp0"
-echo === Pokeca Financial Blog AutoPost (Seesaa) ===
+echo === Pokeca Financial Blog AutoPost (Livedoor) ===
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0scripts\run-local-autopost.ps1" -NoPause
 set EXIT_CODE=%ERRORLEVEL%
 echo.

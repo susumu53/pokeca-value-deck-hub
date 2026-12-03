@@ -1,6 +1,6 @@
 param(
   [string]$Time = '08:00',
-  [string]$TaskName = 'PokecaSeesaaAutoPost'
+  [string]$TaskName = 'PokecaLivedoorAutoPost'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -31,7 +31,7 @@ Register-ScheduledTask `
   -Trigger $trigger `
   -Settings $settings `
   -Principal $principal `
-  -Description "Daily Pokeca financial asset blog auto-post to syoshinsya2525.seesaa.net ($Time JST)" `
+  -Description "Daily Pokeca financial asset blog auto-post to pokmon.doorblog.jp ($Time JST)" `
   -Force | Out-Null
 
 $task = Get-ScheduledTask -TaskName $TaskName

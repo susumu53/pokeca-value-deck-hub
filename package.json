@@ -14,7 +14,7 @@
     "sync:cardbase": "node scripts/sync-cardbase.mjs",
     "sync:csv": "node scripts/sync-csv-prices.mjs",
     "sync:all": "node scripts/sync-all.mjs",
-    "seesaa:check": "tsx scripts/seesaa-check.ts",
+    "livedoor:check": "tsx scripts/livedoor-check.ts",
     "blog:generate": "tsx scripts/blog-generate.ts",
     "blog:publish": "tsx scripts/blog-publish.ts",
     "blog:auto": "tsx scripts/blog-publish.ts --sync"

@@ -12,7 +12,7 @@ loadEnvLocal(rootDir);
 
 const appId = process.env.YAHOO_APP_ID?.trim();
 const referer =
-  process.env.YAHOO_REFERER?.trim() || 'https://syoshinsya2525.seesaa.net/';
+  process.env.YAHOO_REFERER?.trim() || 'https://pokmon.doorblog.jp/';
 const vcSid = process.env.VALUECOMMERCE_SID?.trim();
 const vcPid = process.env.VALUECOMMERCE_PID?.trim();
 
