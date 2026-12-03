@@ -1,8 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { loadAffiliateConfig } from '@/blog/affiliate';
 import { loadEnvLocal } from '@/blog/envLoader';
 import { DEFAULT_LIVEDOOR_BLOG_URL } from '@/blog/livedoorAtomPub';
 import {
+  buildAffiliateSidebarWidgetHtml,
   buildBlogCustomCss,
   buildGlobalNavMenuHtml,
   buildMobileHeaderMenuHtml,
@@ -57,17 +59,21 @@ async function main(): Promise<void> {
   fs.mkdirSync(templatesDir, { recursive: true });
   fs.mkdirSync(previewDir, { recursive: true });
 
+  const affiliateConfig = loadAffiliateConfig(rootDir);
   const globalNavHtml = buildGlobalNavMenuHtml(categoryMap, blogUrl);
   const mobileNavHtml = buildMobileHeaderMenuHtml(categoryMap, blogUrl);
+  const affiliateWidgetHtml = buildAffiliateSidebarWidgetHtml(affiliateConfig);
   const customCss = buildBlogCustomCss();
 
   const globalNavPath = path.join(templatesDir, 'global_nav_menu.html');
   const mobileNavPath = path.join(templatesDir, 'mobile_header_menu.html');
+  const affiliateWidgetPath = path.join(templatesDir, 'affiliate_sidebar_widget.html');
   const cssPath = path.join(templatesDir, 'blog_custom_style.css');
   const previewPath = path.join(previewDir, 'menu-preview.html');
 
   fs.writeFileSync(globalNavPath, `${globalNavHtml}\n`, 'utf8');
   fs.writeFileSync(mobileNavPath, `${mobileNavHtml}\n`, 'utf8');
+  fs.writeFileSync(affiliateWidgetPath, `${affiliateWidgetHtml}\n`, 'utf8');
   fs.writeFileSync(cssPath, `${customCss}\n`, 'utf8');
 
   const previewDoc = `<!DOCTYPE html>
@@ -102,10 +108,11 @@ async function main(): Promise<void> {
   console.log('✅ Livedoor ホームページ風メニュー・CSSを生成しました');
   console.log(`  対象ブログ       : ${blogUrl}`);
   console.log(`  検出カテゴリ数   : ${Object.keys(categoryMap).length}件 (${Object.keys(categoryMap).join(', ') || 'なし'})`);
-  console.log(`  PC用メニューHTML : ${globalNavPath}`);
-  console.log(`  スマホ用メニュー : ${mobileNavPath}`);
-  console.log(`  カスタムCSS      : ${cssPath}`);
-  console.log(`  プレビューHTML   : ${previewPath}`);
+  console.log(`  PC用メニューHTML     : ${globalNavPath}`);
+  console.log(`  スマホ用メニュー     : ${mobileNavPath}`);
+  console.log(`  アフィリエイトパーツ : ${affiliateWidgetPath}`);
+  console.log(`  カスタムCSS          : ${cssPath}`);
+  console.log(`  プレビューHTML       : ${previewPath}`);
 }
 
 main().catch((err) => {

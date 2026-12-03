@@ -92,6 +92,34 @@ body {
   transition: transform 0.3s ease;
 }
 
+/* 記事内 大型カード画像・目次 */
+.pk-card-hero,
+.pk-card-gallery-img,
+.pk-card-row-img {
+  transition: transform 0.25s ease, box-shadow 0.25s ease !important;
+}
+
+.pk-card-hero:hover,
+.pk-card-gallery-img:hover,
+.pk-card-row-img:hover {
+  transform: scale(1.03);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16) !important;
+}
+
+.pk-toc a:hover {
+  text-decoration: underline !important;
+  color: #b45309 !important;
+}
+
+@media (max-width: 640px) {
+  .pk-card-hero,
+  .pk-card-row-img {
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: 300px;
+  }
+}
+
 .article-title a {
   font-size: 20px !important;
   font-weight: 800 !important;

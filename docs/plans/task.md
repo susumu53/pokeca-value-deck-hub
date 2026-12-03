@@ -15,3 +15,4 @@
 | step-13 | Implement 7-type financial article engine, API/RSS intelligence, cross-check links, and daily price log | done | 11 suites / 33 tests, tsc pass, all 7 weekly previews + dry-run pass |
 | step-14 | Build Livedoor homepage-style global navigation menu tags, custom CSS, and category URL sync CLI | done | 12 suites / 36 tests pass, tsc pass, templates generated |
 | step-15 | Add original category eyecatch thumbnails, Livedoor AtomPub image upload, and backfill 8 live articles | done | 12 suites / 38 tests pass, tsc pass, 8/8 uploaded & backfilled on pokmon.doorblog.jp |
+| step-16 | Enlarge card images (180-230px), improve readability (30s summary, TOC, glossary, badges), and add affiliate system | done | 13 suites / 41 tests pass, tsc pass, 8/8 backfilled & verified live |

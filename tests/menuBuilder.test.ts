@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  buildAffiliateSidebarWidgetHtml,
   buildBlogCustomCss,
   buildGlobalNavMenuHtml,
   buildMobileHeaderMenuHtml,
@@ -82,5 +83,12 @@ describe('menuBuilder', () => {
     expect(css).toContain('#blog-title a');
     expect(css).toContain('.article');
     expect(css).toContain('.sidewrapper');
+    expect(css).toContain('.pk-card-hero');
+    expect(css).toContain('.pk-toc');
+
+    const widget = buildAffiliateSidebarWidgetHtml();
+    expect(widget).toContain('pk-affiliate-widget');
+    expect(widget).toContain('トレトク');
+    expect(widget).toContain('rel="sponsored nofollow noopener noreferrer"');
   });
 });

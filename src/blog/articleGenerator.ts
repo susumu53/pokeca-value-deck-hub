@@ -1,4 +1,10 @@
 import {
+  AffiliateConfig,
+  getBuybackAffiliateOffers,
+  getProtectionGearOffers,
+  loadAffiliateConfig,
+} from '@/blog/affiliate';
+import {
   buildFinancialDisclaimerHtml,
   buildPrDisclosureHtml,
   escapeHtml,
@@ -6,14 +12,24 @@ import {
 } from '@/blog/compliance';
 import { GeminiEnhanceOptions, generateEditorialCommentary } from '@/blog/geminiEnhancer';
 import {
+  renderBuybackAffiliateBox,
   renderCalloutBox,
   renderCardLinkRow,
+  renderChangeBadge,
   renderCrossCheckLinksBox,
   renderEyecatchBanner,
+  renderFeaturedCardGallery,
+  renderGlossaryBox,
+  renderHeroCardShowcase,
   renderHorizontalBarChart,
   renderKpiGrid,
+  renderLiquidationBadge,
+  renderProtectionGearAffiliateBox,
+  renderQuickSummaryBox,
   renderResponsiveTable,
   renderSectionHeading,
+  renderSignalBadge,
+  renderTableOfContents,
   TableCell,
 } from '@/blog/htmlTemplates';
 import {
@@ -74,6 +90,7 @@ export interface GenerateBlogArticleOptions {
   eyecatchUrl?: string | null;
   history?: PublishHistory;
   amazonTag?: string;
+  affiliateConfig?: AffiliateConfig;
   geminiOptions?: GeminiEnhanceOptions;
 }
 
@@ -111,17 +128,23 @@ function buildSourceNotes(extraNotes: string[] = []): string[] {
 function renderLinksSection(
   title: string,
   profiles: CardFinancialProfile[],
-  amazonTag?: string,
+  affiliateConfig: AffiliateConfig,
+  anchorId?: string,
 ): string {
   const rows = profiles
-    .map((profile, idx) =>
+    .map((profile) =>
       renderCardLinkRow(profile, {
-        amazonTag,
-        includeThumbnail: idx < 3,
+        affiliateConfig,
+        includeThumbnail: true,
       }),
     )
     .join('');
-  return `${renderSectionHeading(title, '公式カード検索テキストリンク & 各EC在庫・相場確認導線（PR）')}${rows}`;
+  return `${renderSectionHeading(title, '拡大カード画像・3軸価格 & 各ショップ最安比較リンク（PR）', anchorId)}${rows}`;
+}
+
+function resolveCardNameCell(p: CardFinancialProfile): string {
+  const rarityLabel = RARITY_LABELS[p.physicalCard.rarity] ?? p.physicalCard.rarity;
+  return `<strong>${escapeHtml(p.logicalCard.name)}</strong><br/><span style="font-size:11px;color:#64748b;">${escapeHtml(p.physicalCard.setCode)} ${escapeHtml(p.physicalCard.cardNumber)} / ${escapeHtml(rarityLabel)}</span>`;
 }
 
 async function generateHighValueRankingArticle(
@@ -129,12 +152,17 @@ async function generateHighValueRankingArticle(
   profiles: CardFinancialProfile[],
   summary: MarketIndexSummary,
   options: GenerateBlogArticleOptions,
+  affiliateConfig: AffiliateConfig,
 ): Promise<Omit<GeneratedArticle, 'compliance'>> {
   const eurJpyRate = resolveEurJpyRate();
   const tcgdex = getTcgdexSnapshot();
   const globalMetrics = attachGlobalMarketMetrics(profiles, tcgdex, eurJpyRate);
   const topHighValue = [...globalMetrics]
-    .sort((a, b) => (b.profile.midPrice ?? b.profile.askPrice ?? 0) - (a.profile.midPrice ?? a.profile.askPrice ?? 0))
+    .sort(
+      (a, b) =>
+        (b.profile.midPrice ?? b.profile.askPrice ?? 0) -
+        (a.profile.midPrice ?? a.profile.askPrice ?? 0),
+    )
     .slice(0, 10);
 
   const leader = topHighValue[0];
@@ -165,14 +193,14 @@ async function generateHighValueRankingArticle(
     const psa10 = p.gradingPremiums.find((g) => g.grade === 'PSA10');
     const arsPlus = p.gradingPremiums.find((g) => g.grade === 'ARS10+');
     return [
-      { text: `${idx + 1}`, align: 'center' },
-      { text: `${p.logicalCard.name} (${p.physicalCard.setCode} ${p.physicalCard.rarity})` },
+      { text: `${idx + 1}位`, align: 'center' },
+      { html: resolveCardNameCell(p) },
       { text: formatYen(p.askPrice), align: 'right' },
       { text: formatYen(p.bidPrice), align: 'right' },
+      { html: renderLiquidationBadge(p.liquidationRatioPct), align: 'center' },
       { text: psa10 ? formatYen(psa10.midPrice) : '-', align: 'right' },
       { text: arsPlus ? formatYen(arsPlus.midPrice) : '-', align: 'right' },
       { text: item.cardmarketTrendJpy ? formatYen(item.cardmarketTrendJpy) : '-', align: 'right' },
-      { text: `${p.stockCount}点 (${p.quoteSourceLabel})`, align: 'center' },
     ];
   });
 
@@ -184,6 +212,14 @@ async function generateHighValueRankingArticle(
         leadProfile.physicalCard.cardNumber,
       )
     : buildCardCrossCheckLinks('ポケモンカード', '', '');
+
+  const summaryPoints = [
+    leader
+      ? `今回の高額トップは「${leader.profile.logicalCard.name}」（売値目安 ${formatYen(leader.profile.askPrice)} / 買取目安 ${formatYen(leader.profile.bidPrice)}）`
+      : '主要高額カード10銘柄の売値・買取・鑑定相場を比較',
+    `全追跡${summary.trackedAssetCount}銘柄の平均換金率は ${summary.avgLiquidationRatioPct.toFixed(1)}%（75%以上が高換金の目安）`,
+    '注目カードの大きな実測画像と、最安ショップ・宅配買取・保護グッズへの比較導線を一括整理',
+  ];
 
   const disclaimerHtml = buildFinancialDisclaimerHtml({
     asOfDateJst,
@@ -197,12 +233,20 @@ async function generateHighValueRankingArticle(
 
   const htmlBody = [
     buildPrDisclosureHtml(),
+    renderQuickSummaryBox(summaryPoints),
+    renderTableOfContents([
+      { id: 'sec-gallery', label: '注目の高額カード（拡大画像＆最安チェック）' },
+      { id: 'sec-ranking', label: '高額ポケカランキング TOP10比較表' },
+      { id: 'sec-shops', label: '上位銘柄のショップ在庫・価格リンク' },
+      { id: 'sec-buyback', label: '高額売却向けおすすめ宅配買取（PR）' },
+      { id: 'sec-gear', label: '高額カードを守る必須保護グッズ（PR）' },
+    ]),
     `<p style="font-size:15px;line-height:1.8;color:#1e293b;margin:0 0 14px 0;">${escapeHtml(commentary.leadParagraph)}</p>`,
     renderKpiGrid([
       {
         label: '時価総額トップ銘柄',
         value: leader ? leader.profile.logicalCard.name : '-',
-        subtext: leader ? `Ask ${formatYen(leader.profile.askPrice)}` : undefined,
+        subtext: leader ? `売値 ${formatYen(leader.profile.askPrice)}` : undefined,
         accentColor: '#0f172a',
       },
       {
@@ -212,40 +256,62 @@ async function generateHighValueRankingArticle(
         accentColor: '#2563eb',
       },
       {
-        label: '全銘柄 30日平均騰落',
+        label: '30日平均の値動き',
         value: formatPct(summary.avgChange30dPct),
         subtext: `7日平均: ${formatPct(summary.avgChange7dPct)}`,
         accentColor: '#059669',
       },
       {
-        label: '全体平均換金率',
+        label: '全体平均の換金率',
         value: `${summary.avgLiquidationRatioPct.toFixed(1)}%`,
-        subtext: `平均スプレッド: ${summary.avgBidAskSpreadPct.toFixed(1)}%`,
+        subtext: `平均値差(スプレッド): ${summary.avgBidAskSpreadPct.toFixed(1)}%`,
         accentColor: '#d97706',
       },
     ]),
-    renderCalloutBox('高額帯のアセット分析視点', commentary.analystInsight, 'insight'),
-    renderSectionHeading('1. 高額ポケモンカード資産ランキング TOP10', `未鑑定Ask/Bid × PSA10 / ARS10+ × 欧州Cardmarket換算 (1EUR=${eurJpyRate}円目安)`),
+    renderGlossaryBox(),
+    renderFeaturedCardGallery(
+      '1. 注目の高額カードギャラリー（拡大画像）',
+      topHighValue.map((x) => x.profile),
+      affiliateConfig,
+      'sec-gallery',
+    ),
+    renderCalloutBox('高額帯を読み解くポイント', commentary.analystInsight, 'insight'),
+    renderSectionHeading(
+      '2. 高額ポケモンカード資産ランキング TOP10',
+      `売値(Ask) / 買取(Bid) / 換金率判定 × PSA10 / ARS10+ × 欧州相場換算 (1EUR=${eurJpyRate}円目安)`,
+      'sec-ranking',
+    ),
     renderResponsiveTable(
       [
-        { label: '#', align: 'center' },
-        { label: '銘柄' },
-        { label: '最安Ask', align: 'right' },
-        { label: '最高買取Bid', align: 'right' },
+        { label: '順位', align: 'center' },
+        { label: 'カード名 / 型番' },
+        { label: 'ショップ最安', align: 'right' },
+        { label: '最高買取', align: 'right' },
+        { label: '換金しやすさ', align: 'center' },
         { label: 'PSA10(参考)', align: 'right' },
         { label: 'ARS10+(参考)', align: 'right' },
         { label: '欧州相場換算', align: 'right' },
-        { label: '在庫/出典', align: 'center' },
       ],
       rankingRows,
     ),
-    renderCalloutBox('リスク管理メモ', commentary.riskNote, 'warn'),
+    renderCalloutBox('売買前の注意点', commentary.riskNote, 'warn'),
     renderLinksSection(
-      '2. TOP銘柄のEC実勢リンク',
-      topHighValue.slice(0, 4).map((x) => x.profile),
-      options.amazonTag,
+      '3. 上位銘柄の詳細価格・在庫リンク',
+      topHighValue.slice(0, 6).map((x) => x.profile),
+      affiliateConfig,
+      'sec-shops',
     ),
-    renderCrossCheckLinksBox('3. 主要相場サイト横断リンク（価格裏取り用）', crossCheckLinks),
+    renderBuybackAffiliateBox(
+      getBuybackAffiliateOffers(affiliateConfig),
+      '💰 高額カードを賢く現金化！おすすめ宅配買取（PR）',
+      'sec-buyback',
+    ),
+    renderProtectionGearAffiliateBox(
+      getProtectionGearOffers(affiliateConfig, 'collectible'),
+      'collectible',
+      'sec-gear',
+    ),
+    renderCrossCheckLinksBox('4. 主要相場サイト横断リンク（価格裏取り用）', crossCheckLinks),
     disclaimerHtml,
   ].join('');
 
@@ -253,7 +319,7 @@ async function generateHighValueRankingArticle(
     articleType: 'high-value-ranking',
     asOfDateJst,
     dedupeKey: `high-value-ranking:${asOfDateJst}`,
-    title: `【${asOfDateJst} 高額ポケカランキングTOP10】未鑑定・PSA10・ARS10+と欧州相場を徹底比較`,
+    title: `【${asOfDateJst} 高額ポケカランキングTOP10】未鑑定・PSA10・ARS10+と欧州相場を画像付きで比較`,
     categoryName: ARTICLE_CATEGORY_MAP['high-value-ranking'],
     keywords: ['ポケカ高額ランキング', 'PSA10', 'ARS10+', 'ポケカ相場', 'ポケモンカード'],
     htmlBody,
@@ -267,6 +333,7 @@ async function generateSpreadExitArticle(
   profiles: CardFinancialProfile[],
   summary: MarketIndexSummary,
   options: GenerateBlogArticleOptions,
+  affiliateConfig: AffiliateConfig,
 ): Promise<Omit<GeneratedArticle, 'compliance'>> {
   const targets = [...profiles]
     .filter((p) => (p.askPrice ?? 0) >= 1500 && p.liquidationRatioPct !== null)
@@ -305,34 +372,38 @@ async function generateSpreadExitArticle(
   const commentary = await generateEditorialCommentary(context, options.geminiOptions);
 
   const bestRows: TableCell[][] = bestLiq.map((p) => [
-    { text: `${p.logicalCard.name} (${p.physicalCard.setCode} ${p.physicalCard.rarity})` },
+    { html: resolveCardNameCell(p) },
     { text: formatYen(p.askPrice), align: 'right' },
     { text: formatYen(p.bidPrice), align: 'right' },
     { text: formatYen(p.bidAskSpreadYen), align: 'right' },
-    { text: p.bidAskSpreadPct !== null ? `${p.bidAskSpreadPct.toFixed(1)}%` : '-', align: 'right' },
-    { text: p.liquidationRatioPct !== null ? `${p.liquidationRatioPct.toFixed(1)}%` : '-', align: 'right' },
+    { html: renderLiquidationBadge(p.liquidationRatioPct), align: 'center' },
     { text: p.quoteSourceLabel, align: 'center' },
   ]);
 
   const wideRows: TableCell[][] = wideSpread.map((p) => [
-    { text: `${p.logicalCard.name} (${p.physicalCard.setCode} ${p.physicalCard.rarity})` },
+    { html: resolveCardNameCell(p) },
     { text: formatYen(p.askPrice), align: 'right' },
     { text: formatYen(p.bidPrice), align: 'right' },
     { text: p.bidAskSpreadPct !== null ? `${p.bidAskSpreadPct.toFixed(1)}%` : '-', align: 'right' },
-    { text: p.liquidationRatioPct !== null ? `${p.liquidationRatioPct.toFixed(1)}%` : '-', align: 'right' },
+    { html: renderLiquidationBadge(p.liquidationRatioPct), align: 'center' },
   ]);
 
   const payoutRows: TableCell[][] = highValuePayouts.map((p) => {
     const mercari = p.payout.platforms.find((pl) => pl.id === 'mercari');
-    const recLabel =
-      p.payout.recommendationType === 'buyback' ? '店舗/宅配買取' : p.payout.bestFleaPlatform.name;
+    const isBuybackBetter = p.payout.recommendationType === 'buyback';
     return [
-      { text: `${p.logicalCard.name} (${p.physicalCard.rarity})` },
+      { html: resolveCardNameCell(p) },
       { text: formatYen(p.payout.salePrice), align: 'right' },
       { text: formatYen(p.payout.bestFleaPlatform.netPayout), align: 'right' },
       { text: formatYen(mercari?.netPayout ?? 0), align: 'right' },
       { text: formatYen(p.bidPrice), align: 'right' },
-      { text: recLabel, align: 'center' },
+      {
+        html: renderSignalBadge(
+          isBuybackBetter ? '🏪 店舗/宅配買取' : `📱 ${p.payout.bestFleaPlatform.name}`,
+          isBuybackBetter ? 'amber' : 'blue',
+        ),
+        align: 'center',
+      },
     ];
   });
 
@@ -350,6 +421,14 @@ async function generateSpreadExitArticle(
       )
     : buildCardCrossCheckLinks('ポケモンカード', '', '');
 
+  const summaryPoints = [
+    lead && lead.liquidationRatioPct !== null
+      ? `一番目減りしにくい高換金カードは「${lead.logicalCard.name}」（換金率 ${lead.liquidationRatioPct.toFixed(1)}%）`
+      : '主要カード1,500円以上の換金効率を比較',
+    `市場全体の平均換金率は ${summary.avgLiquidationRatioPct.toFixed(1)}% ／ 売値と買値の差は平均 ${summary.avgBidAskSpreadPct.toFixed(1)}%`,
+    'フリマ出品（手数料5%〜10%）と宅配買取の手取り額を比べ、最適な売り方（出口）が一目でわかる構成',
+  ];
+
   const disclaimerHtml = buildFinancialDisclaimerHtml({
     asOfDateJst,
     liveVerifiedCount: summary.liveVerifiedCount,
@@ -362,65 +441,87 @@ async function generateSpreadExitArticle(
 
   const htmlBody = [
     buildPrDisclosureHtml(),
+    renderQuickSummaryBox(summaryPoints),
+    renderTableOfContents([
+      { id: 'sec-gallery', label: '換金しやすい注目カード（拡大画像）' },
+      { id: 'sec-best-liq', label: '値差が小さい高換金ランキング TOP6' },
+      { id: 'sec-payout', label: 'フリマ vs 買取 実質手取り比較' },
+      { id: 'sec-buyback', label: '目的別おすすめトレカ宅配買取（PR）' },
+      { id: 'sec-gear', label: '査定減額を防ぐ必須保護グッズ（PR）' },
+    ]),
     `<p style="font-size:15px;line-height:1.8;color:#1e293b;margin:0 0 14px 0;">${escapeHtml(commentary.leadParagraph)}</p>`,
     renderKpiGrid([
       {
-        label: '全体平均 換金率(Bid/Ask)',
+        label: '全体平均の換金率',
         value: `${summary.avgLiquidationRatioPct.toFixed(1)}%`,
         subtext: '買値に対する買取上限の平均比率',
         accentColor: '#059669',
       },
       {
-        label: '全体平均 スプレッド率',
+        label: '売値と買値の差(平均)',
         value: `${summary.avgBidAskSpreadPct.toFixed(1)}%`,
-        subtext: '売買摩擦コストの市場平均',
+        subtext: '売買時に発生する値差コスト目安',
         accentColor: '#d97706',
       },
       {
-        label: '高換金率トップ銘柄',
+        label: '換金率トップ銘柄',
         value: lead ? lead.logicalCard.name : '-',
         subtext: lead?.liquidationRatioPct ? `換金率 ${lead.liquidationRatioPct.toFixed(1)}%` : undefined,
         accentColor: '#2563eb',
       },
     ]),
+    renderGlossaryBox(),
+    renderFeaturedCardGallery(
+      '1. 高換金率カードギャラリー（拡大画像＆最安チェック）',
+      bestLiq,
+      affiliateConfig,
+      'sec-gallery',
+    ),
     renderCalloutBox('スプレッド分析のポイント', commentary.analystInsight, 'insight'),
-    renderSectionHeading('1. 売値と買値ギャップが小さい高換金率銘柄 TOP6', '即時キャッシュ化効率の高い銘柄（1,500円以上）'),
+    renderSectionHeading(
+      '2. 売値と買値のギャップが小さい高換金率銘柄 TOP6',
+      '買ったあとに売り直しても値減りしにくい銘柄（1,500円以上）',
+      'sec-best-liq',
+    ),
     renderResponsiveTable(
       [
-        { label: '銘柄' },
-        { label: '売値(Ask)', align: 'right' },
-        { label: '買値(Bid)', align: 'right' },
+        { label: 'カード名 / 型番' },
+        { label: '売値(最安)', align: 'right' },
+        { label: '買値(最高買取)', align: 'right' },
         { label: 'ギャップ額', align: 'right' },
-        { label: 'スプレッド率', align: 'right' },
-        { label: '換金率', align: 'right' },
+        { label: '換金しやすさ', align: 'center' },
         { label: '出典', align: 'center' },
       ],
       bestRows,
     ),
-    renderSectionHeading('2. スプレッドが広い要注意銘柄（ギャップ拡大中）', '購入直後の換金目減りが大きい銘柄リスト'),
+    renderSectionHeading('3. 値差が広い要注意銘柄（ギャップ拡大中）', '購入直後の売却だと手取りが大きく下がりやすいリスト'),
     renderResponsiveTable(
       [
-        { label: '銘柄' },
-        { label: '売値(Ask)', align: 'right' },
-        { label: '買値(Bid)', align: 'right' },
-        { label: 'スプレッド率', align: 'right' },
-        { label: '換金率', align: 'right' },
+        { label: 'カード名 / 型番' },
+        { label: '売値(最安)', align: 'right' },
+        { label: '買値(最高買取)', align: 'right' },
+        { label: '値差率', align: 'right' },
+        { label: '換金判定', align: 'center' },
       ],
       wideRows,
     ),
-    renderSectionHeading('3. 高額銘柄の出口別・実質手取り比較', 'Yahoo!フリマ(5%) vs メルカリ(10%) vs 店舗最高買取(Bid)'),
+    renderSectionHeading(
+      '4. 高額銘柄の売り方別・実質手取り比較',
+      'Yahoo!フリマ(5%) vs メルカリ(10%) vs 店舗最高買取(Bid)',
+      'sec-payout',
+    ),
     renderResponsiveTable(
       [
-        { label: '銘柄' },
+        { label: 'カード名 / 型番' },
         { label: '想定売価', align: 'right' },
         { label: '最安フリマ手取', align: 'right' },
         { label: 'メルカリ手取', align: 'right' },
         { label: '店舗最高買取', align: 'right' },
-        { label: '合理的出口', align: 'center' },
+        { label: 'おすすめの売り方', align: 'center' },
       ],
       payoutRows,
     ),
-    renderSectionHeading('4. 目的別の宅配買取チャネル整理（PR）', '手間・減額透明性・まとめ売り適性による使い分け'),
+    renderSectionHeading('5. 売却チャネル別の特徴整理（PR）', '手間・減額の納得感・まとめ売り適性で比較'),
     renderResponsiveTable(
       [
         { label: '買取チャネル' },
@@ -429,9 +530,19 @@ async function generateSpreadExitArticle(
       ],
       guideRows,
     ),
-    renderCalloutBox('出口執行時の注意点', commentary.riskNote, 'warn'),
-    renderLinksSection('5. 対象銘柄の最新実勢リンク', bestLiq.slice(0, 3), options.amazonTag),
-    renderCrossCheckLinksBox('6. 買取表・フリマ相場 横断比較リンク', crossLinks),
+    renderBuybackAffiliateBox(
+      getBuybackAffiliateOffers(affiliateConfig),
+      '💰 手間なく高値で売りたい方へ！おすすめトレカ宅配買取（PR）',
+      'sec-buyback',
+    ),
+    renderCalloutBox('売る前の注意点', commentary.riskNote, 'warn'),
+    renderLinksSection('6. 対象カードの画像付き最安リンク', bestLiq.slice(0, 4), affiliateConfig),
+    renderProtectionGearAffiliateBox(
+      getProtectionGearOffers(affiliateConfig, 'collectible'),
+      'collectible',
+      'sec-gear',
+    ),
+    renderCrossCheckLinksBox('7. 買取表・フリマ相場 横断比較リンク', crossLinks),
     disclaimerHtml,
   ].join('');
 
@@ -439,7 +550,7 @@ async function generateSpreadExitArticle(
     articleType: 'spread-exit',
     asOfDateJst,
     dedupeKey: `spread-exit:${asOfDateJst}`,
-    title: `【売値と買値ギャップ分析】ポケカ平均換金率${summary.avgLiquidationRatioPct.toFixed(1)}%・損しにくい銘柄と出口別手取り比較`,
+    title: `【売値と買値ギャップ分析】ポケカ平均換金率${summary.avgLiquidationRatioPct.toFixed(1)}%・目減りしにくい銘柄と手取り比較`,
     categoryName: ARTICLE_CATEGORY_MAP['spread-exit'],
     keywords: ['ポケカ買取', '換金率', 'スプレッド', 'メルカリ手数料', 'Yahooフリマ'],
     htmlBody,
@@ -453,6 +564,7 @@ async function generateCatalystWatchlistArticle(
   profiles: CardFinancialProfile[],
   summary: MarketIndexSummary,
   options: GenerateBlogArticleOptions,
+  affiliateConfig: AffiliateConfig,
 ): Promise<Omit<GeneratedArticle, 'compliance'>> {
   const eurJpyRate = resolveEurJpyRate();
   const limitless = getLimitlessSnapshot();
@@ -490,9 +602,15 @@ async function generateCatalystWatchlistArticle(
   const commentary = await generateEditorialCommentary(context, options.geminiOptions);
 
   const watchlistRows: TableCell[][] = watchlist.map((c, idx) => [
-    { text: `${idx + 1}`, align: 'center' },
-    { text: `${c.profile.logicalCard.name} (${c.profile.physicalCard.setCode} ${c.profile.physicalCard.rarity})` },
-    { text: `${c.catalystScore} / 100`, align: 'right' },
+    { text: `${idx + 1}位`, align: 'center' },
+    { html: resolveCardNameCell(c.profile) },
+    {
+      html: renderSignalBadge(
+        `${c.catalystScore} / 100`,
+        c.catalystScore >= 60 ? 'green' : c.catalystScore >= 40 ? 'amber' : 'slate',
+      ),
+      align: 'center',
+    },
     { text: formatYen(c.profile.askPrice), align: 'right' },
     { text: `${c.profile.stockCount}点`, align: 'right' },
     { text: c.globalGapPct !== null ? formatPct(c.globalGapPct) : '-', align: 'right' },
@@ -524,6 +642,16 @@ async function generateCatalystWatchlistArticle(
       )
     : buildCardCrossCheckLinks('ポケモンカード', '', '');
 
+  const summaryPoints = [
+    lead
+      ? `注目シグナル首位は「${lead.profile.logicalCard.name}」（${lead.catalystScore}点 / 要因: ${lead.triggeredSignals.slice(0, 2).join('・')}）`
+      : '4重の需給シグナルから注目カードを抽出',
+    rssTrends[0]
+      ? `国内ポケカ記事でいま一番話題のキーワードは「${rssTrends[0].label}」（直近${rssTrends[0].mentionCount}回登場）`
+      : '国内RSS見出しの注目テーマを自動集計',
+    '大会採用率・在庫の少なさ・海外相場との価格差・話題性の4点から見やすく整理',
+  ];
+
   const disclaimerHtml = buildFinancialDisclaimerHtml({
     asOfDateJst,
     liveVerifiedCount: summary.liveVerifiedCount,
@@ -536,32 +664,55 @@ async function generateCatalystWatchlistArticle(
 
   const htmlBody = [
     buildPrDisclosureHtml(),
+    renderQuickSummaryBox(summaryPoints),
+    renderTableOfContents([
+      { id: 'sec-gallery', label: '注目シグナル点灯カード（拡大画像）' },
+      { id: 'sec-watchlist', label: '注目銘柄ウォッチリスト TOP8' },
+      { id: 'sec-rss', label: '国内ポケカメディア トレンド集計' },
+      { id: 'sec-shops', label: '対象カードのショップ在庫チェック' },
+      { id: 'sec-gear', label: '注目カードの傷・反り防止グッズ（PR）' },
+    ]),
     `<p style="font-size:15px;line-height:1.8;color:#1e293b;margin:0 0 14px 0;">${escapeHtml(commentary.leadParagraph)}</p>`,
+    renderGlossaryBox(),
+    renderFeaturedCardGallery(
+      '1. 注目シグナル上位カード（拡大画像）',
+      watchlist.map((c) => c.profile),
+      affiliateConfig,
+      'sec-gallery',
+    ),
     renderCalloutBox('注目シグナルの読み解き方', commentary.analystInsight, 'insight'),
-    renderSectionHeading('1. 4重定量シグナル 注目銘柄ウォッチリスト TOP8', '競技需要 × 在庫逼迫 × 欧州Cardmarket内外価格差 × 国内RSS熱量'),
+    renderSectionHeading(
+      '2. 4重定量シグナル 注目銘柄ウォッチリスト TOP8',
+      '競技需要 × 在庫の少なさ × 海外Cardmarket価格差 × 国内RSS熱量',
+      'sec-watchlist',
+    ),
     renderResponsiveTable(
       [
-        { label: '#', align: 'center' },
-        { label: '銘柄' },
-        { label: '総合スコア', align: 'right' },
-        { label: '最安Ask', align: 'right' },
+        { label: '順位', align: 'center' },
+        { label: 'カード名 / 型番' },
+        { label: '注目スコア', align: 'center' },
+        { label: '売値(最安)', align: 'right' },
         { label: '在庫', align: 'right' },
         { label: '欧州比', align: 'right' },
-        { label: '主な点灯シグナル' },
+        { label: '点灯している理由' },
       ],
       watchlistRows,
     ),
-    renderSectionHeading('2. 国内メディアRSS 直近トレンド集計', 'ポケカ飯・ポケカブック等の公式RSS見出しから頻出テーマを抽出'),
+    renderSectionHeading(
+      '3. 国内メディアRSS 直近トレンド集計',
+      'ポケカ飯・ポケカブック等の公式RSS見出しから頻出テーマを抽出',
+      'sec-rss',
+    ),
     renderResponsiveTable(
       [
-        { label: '環境/デッキキーワード' },
-        { label: '言及数', align: 'right' },
+        { label: '環境・デッキキーワード' },
+        { label: '登場数', align: 'right' },
         { label: '媒体', align: 'center' },
         { label: '代表トピック（元記事リンク）' },
       ],
       rssRows,
     ),
-    renderSectionHeading('3. TCGdex API 最新パック別シークレット枠比率', '通常収録以外の高レア枠が多い弾ほど一点狙いの希少性圧力が高い傾向'),
+    renderSectionHeading('4. 最新パック別シークレット枠比率（希少性指標）', '通常収録以外の高レア枠が多いパックほど1点狙いの希少性が高まりやすい傾向'),
     renderResponsiveTable(
       [
         { label: 'パック名' },
@@ -574,11 +725,21 @@ async function generateCatalystWatchlistArticle(
     ),
     renderCalloutBox('留意点・下落シナリオ', commentary.riskNote, 'warn'),
     renderLinksSection(
-      '4. 注目銘柄の在庫・価格チェックリンク',
+      '5. 注目銘柄の在庫・最安チェックリンク',
       watchlist.slice(0, 4).map((c) => c.profile),
-      options.amazonTag,
+      affiliateConfig,
+      'sec-shops',
     ),
-    renderCrossCheckLinksBox('5. 相場・環境裏取りリンク集', crossLinks),
+    renderBuybackAffiliateBox(
+      getBuybackAffiliateOffers(affiliateConfig),
+      '💰 注目カードが高値のうちに整理したい方へ（宅配買取比較 PR）',
+    ),
+    renderProtectionGearAffiliateBox(
+      getProtectionGearOffers(affiliateConfig, 'collectible'),
+      'collectible',
+      'sec-gear',
+    ),
+    renderCrossCheckLinksBox('6. 相場・環境裏取りリンク集', crossLinks),
     disclaimerHtml,
   ].join('');
 
@@ -586,7 +747,7 @@ async function generateCatalystWatchlistArticle(
     articleType: 'catalyst-watchlist',
     asOfDateJst,
     dedupeKey: `catalyst-watchlist:${asOfDateJst}`,
-    title: `【注目銘柄スクリーニング】需給タイト・大会シェア・海外価格差の4重シグナルTOP${watchlist.length} (${asOfDateJst})`,
+    title: `【注目カード予兆】需給タイト・大会シェア・海外価格差の4重シグナルTOP${watchlist.length} (${asOfDateJst})`,
     categoryName: ARTICLE_CATEGORY_MAP['catalyst-watchlist'],
     keywords: ['ポケカ高騰', '注目カード', 'Cardmarket', 'LimitlessTCG', 'ポケカ相場'],
     htmlBody,
@@ -597,8 +758,10 @@ async function generateCatalystWatchlistArticle(
 
 async function generateDeckCostAnalysisArticle(
   asOfDateJst: string,
+  profiles: CardFinancialProfile[],
   summary: MarketIndexSummary,
   options: GenerateBlogArticleOptions,
+  affiliateConfig: AffiliateConfig,
 ): Promise<Omit<GeneratedArticle, 'compliance'>> {
   const logicalCards = getLogicalCards();
   const physicalCards = getPhysicalCards();
@@ -607,6 +770,26 @@ async function generateDeckCostAnalysisArticle(
 
   const cheapest = [...analytics].sort((a, b) => a.minPlayableCost - b.minPlayableCost)[0];
   const topMeta = analytics[0];
+
+  // Extract major bottleneck cards used in top meta decks to showcase large card images
+  const profileByLogicalId = new Map<string, CardFinancialProfile[]>();
+  for (const p of profiles) {
+    const arr = profileByLogicalId.get(p.logicalCard.id) ?? [];
+    arr.push(p);
+    profileByLogicalId.set(p.logicalCard.id, arr);
+  }
+  const deckKeyCardProfiles: CardFinancialProfile[] = [];
+  for (const entry of analytics) {
+    for (const b of entry.bottleneckCards) {
+      const candidates = profileByLogicalId.get(b.logicalCard.id) ?? [];
+      const best =
+        candidates.find((c) => Boolean(c.physicalCard.marketEvidence?.thumbnailUrl)) ??
+        candidates[0];
+      if (best) {
+        deckKeyCardProfiles.push(best);
+      }
+    }
+  }
 
   const context: EditorialContext = {
     articleType: 'deck-cost-analysis',
@@ -641,7 +824,7 @@ async function generateDeckCostAnalysisArticle(
       .map((b) => `${b.logicalCard.name}×${b.requiredCount}(${formatYen(b.lineTotalCost)})`)
       .join(' / ');
     return [
-      { text: `${entry.deck.name} (${entry.deck.tier})` },
+      { html: `<strong>${escapeHtml(entry.deck.name)}</strong><br/>${renderSignalBadge(entry.deck.tier, entry.deck.tier === 'Tier 1' ? 'blue' : 'slate')}` },
       { text: `${entry.deck.sharePct.toFixed(1)}% / ${entry.deck.winRatePct.toFixed(1)}%`, align: 'right' },
       { text: formatYen(entry.minPlayableCost), align: 'right' },
       { text: formatYen(entry.maxRarityCost), align: 'right' },
@@ -661,6 +844,16 @@ async function generateDeckCostAnalysisArticle(
 
   const deckLinks = buildDeckCrossCheckLinks(topMeta?.deck.name ?? 'ドラパルトex');
 
+  const summaryPoints = [
+    cheapest
+      ? `一番安く組める環境デッキは「${cheapest.deck.name}」（通常版60枚で ${formatYen(cheapest.minPlayableCost)}）`
+      : '主要環境デッキ60枚の通常版・最高レア版費用を比較',
+    topMeta
+      ? `環境筆頭「${topMeta.deck.name}」は通常版 ${formatYen(topMeta.minPlayableCost)}、フルレア統一時は ${formatYen(topMeta.maxRarityCost)}`
+      : '高レア統一時の資産倍率を可視化',
+    '予算を圧迫しやすい主要パーツカードの拡大画像＆ショップ最安リンク・必須スリーブ情報も掲載',
+  ];
+
   const disclaimerHtml = buildFinancialDisclaimerHtml({
     asOfDateJst,
     liveVerifiedCount: summary.liveVerifiedCount,
@@ -673,6 +866,13 @@ async function generateDeckCostAnalysisArticle(
 
   const htmlBody = [
     buildPrDisclosureHtml(),
+    renderQuickSummaryBox(summaryPoints),
+    renderTableOfContents([
+      { id: 'sec-deck-cards', label: 'デッキ主要採用パーツ（拡大画像＆最安）' },
+      { id: 'sec-deck-chart', label: '環境デッキ60枚 予算比較グラフ＆一覧表' },
+      { id: 'sec-deck-gear', label: '大会・普段使いの必須サプライ3選（PR）' },
+      { id: 'sec-buyback', label: '余剰カードを売ってデッキ資金にする方法（PR）' },
+    ]),
     `<p style="font-size:15px;line-height:1.8;color:#1e293b;margin:0 0 14px 0;">${escapeHtml(commentary.leadParagraph)}</p>`,
     renderKpiGrid([
       {
@@ -694,24 +894,50 @@ async function generateDeckCostAnalysisArticle(
         accentColor: '#d97706',
       },
     ]),
+    renderGlossaryBox(),
+    ...(deckKeyCardProfiles.length > 0
+      ? [
+          renderFeaturedCardGallery(
+            '1. 環境デッキの要・高額パーツカード（拡大画像）',
+            deckKeyCardProfiles,
+            affiliateConfig,
+            'sec-deck-cards',
+            'デッキ費用を左右する汎用エース・メインアタッカーの最新ショップ最安値',
+          ),
+        ]
+      : []),
     renderCalloutBox('競技コストと資産価値の分離視点', commentary.analystInsight, 'insight'),
-    renderSectionHeading('1. 環境上位デッキ 通常版 vs フルレート 構築費用比較', '勝率1%あたりのコストと主要高額ボトルネックカード'),
+    renderSectionHeading(
+      '2. 環境上位デッキ 通常版 vs フルレート 構築費用比較',
+      '勝率1%あたりのコストと主要高額ボトルネックカード',
+      'sec-deck-chart',
+    ),
     renderHorizontalBarChart('通常版 最安構築予算比較（円）', barItems),
     renderResponsiveTable(
       [
-        { label: 'アーキタイプ' },
+        { label: 'デッキ名' },
         { label: 'シェア/勝率', align: 'right' },
         { label: '最安通常版', align: 'right' },
         { label: '最高レア版', align: 'right' },
         { label: 'レア倍率', align: 'right' },
         { label: '勝率1%単価', align: 'right' },
-        { label: '高額ボトルネックTOP2' },
+        { label: '費用を押し上げる主要カード' },
       ],
       deckRows,
     ),
     renderCalloutBox('構築投資の注意点', commentary.riskNote, 'warn'),
+    renderProtectionGearAffiliateBox(
+      getProtectionGearOffers(affiliateConfig, 'deck'),
+      'deck',
+      'sec-deck-gear',
+    ),
+    renderBuybackAffiliateBox(
+      getBuybackAffiliateOffers(affiliateConfig),
+      '💰 使わないカードを整理して新デッキの予算に（宅配買取 PR）',
+      'sec-buyback',
+    ),
     renderCrossCheckLinksBox(
-      '2. 大会入賞レシピ・環境Tier 横断参照リンク',
+      '3. 大会入賞レシピ・環境Tier 横断参照リンク',
       deckLinks,
       'ポケカ飯・ポケカブック・カードラッシュメディア・DMMマイカ・ポケカ入賞デッキ(12万件超)・ハシム(3万件超)・Limitless等で最新レシピを確認',
     ),
@@ -722,7 +948,7 @@ async function generateDeckCostAnalysisArticle(
     articleType: 'deck-cost-analysis',
     asOfDateJst,
     dedupeKey: `deck-cost-analysis:${asOfDateJst}`,
-    title: `【デッキ構築予算比較】環境最強${analytics.length}デッキの最新作成費用｜最安通常版 vs フルレート倍率`,
+    title: `【デッキ構築予算比較】環境最強${analytics.length}デッキの最新作成費用｜主要パーツ画像＆最安ガイド`,
     categoryName: ARTICLE_CATEGORY_MAP['deck-cost-analysis'],
     keywords: ['ポケカデッキ価格', '構築費用', '環境デッキ', 'Tier表', 'ドラパルトex'],
     htmlBody,
@@ -736,6 +962,7 @@ async function generateCardValuationArticle(
   profiles: CardFinancialProfile[],
   summary: MarketIndexSummary,
   options: GenerateBlogArticleOptions,
+  affiliateConfig: AffiliateConfig,
 ): Promise<Omit<GeneratedArticle, 'compliance'>> {
   const history = options.history ?? { records: [] };
   const target = options.targetCardId
@@ -752,6 +979,15 @@ async function generateCardValuationArticle(
 
   const rarityLabel = RARITY_LABELS[target.physicalCard.rarity] ?? target.physicalCard.rarity;
   const driverLabel = PRICE_DRIVER_LABELS[target.physicalCard.priceDriver].label;
+
+  // Peer cards sharing the same price driver (excluding target)
+  const peerProfiles = profiles
+    .filter(
+      (p) =>
+        p.physicalCard.id !== target.physicalCard.id &&
+        p.physicalCard.priceDriver === target.physicalCard.priceDriver,
+    )
+    .slice(0, 4);
 
   const context: EditorialContext = {
     articleType: 'card-valuation',
@@ -794,14 +1030,14 @@ async function generateCardValuationArticle(
 
   const gradingBars = [
     {
-      label: `未鑑定 (Raw Mid / ${target.quoteSourceLabel})`,
-      valueText: `${formatYen(target.midPrice ?? target.askPrice)} (1.00x)`,
+      label: `未鑑定 (素体 / ${target.quoteSourceLabel})`,
+      valueText: `${formatYen(target.midPrice ?? target.askPrice)} (1.00倍)`,
       ratioPct: ((target.midPrice ?? target.askPrice ?? 0) / maxGradeMid) * 100,
       colorHex: '#64748b',
     },
     ...target.gradingPremiums.map((g) => ({
       label: `${g.grade} (鑑定品参考)`,
-      valueText: `${formatYen(g.midPrice ?? g.shopMinPrice)} (${g.multipleVsRaw ? `${g.multipleVsRaw.toFixed(2)}x` : '-'})`,
+      valueText: `${formatYen(g.midPrice ?? g.shopMinPrice)} (${g.multipleVsRaw ? `${g.multipleVsRaw.toFixed(2)}倍` : '-'})`,
       ratioPct: (((g.midPrice ?? g.shopMinPrice) ?? 0) / maxGradeMid) * 100,
       colorHex: g.grade === 'BGS10' ? '#7c3aed' : g.grade === 'ARS10+' ? '#d97706' : '#2563eb',
     })),
@@ -847,6 +1083,12 @@ async function generateCardValuationArticle(
     target.physicalCard.cardNumber,
   );
 
+  const summaryPoints = [
+    `ショップ最安 ${formatYen(target.askPrice)} ／ 最高買取 ${formatYen(target.bidPrice)}（換金率 ${target.liquidationRatioPct !== null ? `${target.liquidationRatioPct.toFixed(1)}%` : '計測中'}）`,
+    `売る時のベスト出口判定：${target.payout.recommendationType === 'buyback' ? '店舗/宅配買取が合理的' : `${target.payout.bestFleaPlatform.name}出品（想定手取り ${formatYen(target.payout.bestFleaPlatform.netPayout)}）が有利`}`,
+    '大型カード画像・30日価格推移・PSA10鑑定倍率・宅配買取比較・状態保護グッズを1ページで総まとめ',
+  ];
+
   const disclaimerHtml = buildFinancialDisclaimerHtml({
     asOfDateJst,
     liveVerifiedCount: summary.liveVerifiedCount,
@@ -860,6 +1102,16 @@ async function generateCardValuationArticle(
 
   const htmlBody = [
     buildPrDisclosureHtml(),
+    renderQuickSummaryBox(summaryPoints),
+    renderTableOfContents([
+      { id: 'sec-hero', label: `${target.logicalCard.name} 大型ビジュアル＆価格まとめ` },
+      { id: 'sec-history', label: '30日間の価格推移（売値・フリマ・買取）' },
+      { id: 'sec-payout', label: 'フリマ vs 買取 実質手取りシミュレーション' },
+      { id: 'sec-buyback', label: 'おすすめ宅配買取・必須保護グッズ（PR）' },
+      { id: 'sec-peers', label: 'あわせて比較したい同系銘柄' },
+    ]),
+    `<div id="sec-hero"></div>`,
+    renderHeroCardShowcase(target, affiliateConfig),
     `<p style="font-size:15px;line-height:1.8;color:#1e293b;margin:0 0 14px 0;">${escapeHtml(commentary.leadParagraph)}</p>`,
     renderKpiGrid([
       {
@@ -869,29 +1121,30 @@ async function generateCardValuationArticle(
         accentColor: '#0f172a',
       },
       {
-        label: 'フリマ中央値 Mid / 最高買取 Bid',
+        label: 'フリマ中央 / 最高買取',
         value: `${formatYen(target.midPrice)} / ${formatYen(target.bidPrice)}`,
         subtext: `30日騰落: ${formatPct(target.change30dPct)}`,
         accentColor: '#2563eb',
       },
       {
-        label: '実質換金率 / スプレッド',
+        label: '実質換金率 / 値差率',
         value:
           target.liquidationRatioPct !== null
             ? `${target.liquidationRatioPct.toFixed(1)}% / ${target.bidAskSpreadPct?.toFixed(1)}%`
             : '計測中',
-        subtext: `値差: ${formatYen(target.bidAskSpreadYen)}`,
+        subtext: `値差額: ${formatYen(target.bidAskSpreadYen)}`,
         accentColor: '#059669',
       },
       {
-        label: 'ボラティリティ / 最大下落(30d)',
+        label: '変動幅 / 最大下落(30日)',
         value: `${target.volatility30dPct.toFixed(1)}% / ${target.maxDrawdown30dPct.toFixed(1)}%`,
-        subtext: `リスク調整スコア: ${target.riskAdjustedScore.toFixed(2)}`,
+        subtext: `安定スコア: ${target.riskAdjustedScore.toFixed(2)}`,
         accentColor: '#d97706',
       },
     ]),
+    renderGlossaryBox(),
     renderCalloutBox(
-      `アセット特性：${driverLabel} × ${target.regulationRisk}`,
+      `値動きの特徴：${driverLabel} × ${target.regulationRisk}`,
       `${target.physicalCard.priceDriverNote} ${commentary.analystInsight}`,
       'insight',
     ),
@@ -904,7 +1157,11 @@ async function generateCardValuationArticle(
           ),
         ]
       : []),
-    renderSectionHeading('1. 30日3軸価格推移（Ask / Mid / Bid）', `収録: ${target.physicalCard.setName} (${target.physicalCard.releaseDate}発売)`),
+    renderSectionHeading(
+      '1. 30日3軸価格推移（売値 / フリマ / 買取）',
+      `収録: ${target.physicalCard.setName} (${target.physicalCard.releaseDate}発売)`,
+      'sec-history',
+    ),
     renderResponsiveTable(
       [
         { label: '日付' },
@@ -916,11 +1173,15 @@ async function generateCardValuationArticle(
     ),
     ...(target.gradingPremiums.length > 0
       ? [
-          renderSectionHeading('2. 鑑定グレード別プレミアム比較', '未鑑定(Raw)を1.00xとした倍率と評価額（参考試算含む）'),
+          renderSectionHeading('2. 鑑定グレード別プレミアム比較', '素体(未鑑定)を1.00倍とした場合の倍率（参考試算含む）'),
           renderHorizontalBarChart('鑑定グレード別 相場水準比較', gradingBars),
         ]
       : []),
-    renderSectionHeading('3. 出口別・実質手取りシミュレーション', `想定売価 ${formatYen(target.payout.salePrice)} vs 最高買取 ${formatYen(target.bidPrice)}`),
+    renderSectionHeading(
+      '3. 売り方別・実質手取りシミュレーション',
+      `想定売価 ${formatYen(target.payout.salePrice)} vs 最高買取 ${formatYen(target.bidPrice)}`,
+      'sec-payout',
+    ),
     renderCalloutBox('出口最適化の判定', target.payout.recommendationReason, 'info'),
     renderResponsiveTable(
       [
@@ -934,8 +1195,27 @@ async function generateCardValuationArticle(
     renderSectionHeading('4. 競技需要（採用環境デッキ）とリスク', `合算メタシェア: ${target.totalDeckAdoptionSharePct.toFixed(1)}% / レギュ区分: ${target.regulationRisk}`),
     adoptingDeckHtml,
     renderCalloutBox('リスク評価・留意点', commentary.riskNote, 'warn'),
-    renderLinksSection('5. 市場確認・検索リンク', [target], options.amazonTag),
-    renderCrossCheckLinksBox('6. 国内・海外11サイト 相場裏取りリンク', crossLinks),
+    renderBuybackAffiliateBox(
+      getBuybackAffiliateOffers(affiliateConfig),
+      `💰 ${target.logicalCard.name}を売るなら比較必須！宅配買取チャネル（PR）`,
+      'sec-buyback',
+    ),
+    renderProtectionGearAffiliateBox(
+      getProtectionGearOffers(affiliateConfig, 'collectible'),
+      'collectible',
+    ),
+    ...(peerProfiles.length > 0
+      ? [
+          renderFeaturedCardGallery(
+            '5. あわせて比較したい同系注目カード',
+            peerProfiles,
+            affiliateConfig,
+            'sec-peers',
+          ),
+        ]
+      : []),
+    renderLinksSection('6. 市場確認・ショップリンク', [target], affiliateConfig),
+    renderCrossCheckLinksBox('7. 国内・海外11サイト 相場裏取りリンク', crossLinks),
     disclaimerHtml,
   ].join('');
 
@@ -943,7 +1223,7 @@ async function generateCardValuationArticle(
     articleType: 'card-valuation',
     asOfDateJst,
     dedupeKey: `card-valuation:${target.physicalCard.id}:${asOfDateJst}`,
-    title: `【銘柄分析】${target.logicalCard.name}（${target.physicalCard.setCode} ${rarityLabel}）の換金率${target.liquidationRatioPct !== null ? `${target.liquidationRatioPct.toFixed(1)}%` : ''}・鑑定倍率・出口戦略`,
+    title: `【銘柄分析】${target.logicalCard.name}（${target.physicalCard.setCode} ${rarityLabel}）の換金率${target.liquidationRatioPct !== null ? `${target.liquidationRatioPct.toFixed(1)}%` : ''}・鑑定倍率・売り方比較`,
     categoryName: ARTICLE_CATEGORY_MAP['card-valuation'],
     keywords: [
       'ポケモンカード',
@@ -965,6 +1245,7 @@ async function generateAssetHistoryArticle(
   profiles: CardFinancialProfile[],
   summary: MarketIndexSummary,
   options: GenerateBlogArticleOptions,
+  affiliateConfig: AffiliateConfig,
 ): Promise<Omit<GeneratedArticle, 'compliance'>> {
   const history = options.history ?? { records: [] };
   const targetCase = options.targetHistoryId
@@ -978,6 +1259,11 @@ async function generateAssetHistoryArticle(
   const relatedProfiles = targetCase.relatedPhysicalCardIds
     .map((id) => profiles.find((p) => p.physicalCard.id === id))
     .filter((p): p is CardFinancialProfile => p !== undefined);
+
+  const galleryProfiles =
+    relatedProfiles.length >= 2
+      ? relatedProfiles
+      : [...relatedProfiles, ...summary.topMomentum.slice(0, 4)];
 
   const context: EditorialContext = {
     articleType: 'asset-history',
@@ -1044,6 +1330,12 @@ async function generateAssetHistoryArticle(
       )
     : buildCardCrossCheckLinks('ポケモンカード', '', '');
 
+  const summaryPoints = [
+    `解説テーマ：${targetCase.eraLabel}「${targetCase.categoryTheme}」`,
+    `歴史から学べる核心：${targetCase.financialLesson}`,
+    '現行市場で比較対象となる関連カードの実測画像・最新相場・保管グッズもあわせて掲載',
+  ];
+
   const disclaimerHtml = buildFinancialDisclaimerHtml({
     asOfDateJst,
     liveVerifiedCount: summary.liveVerifiedCount,
@@ -1056,15 +1348,31 @@ async function generateAssetHistoryArticle(
 
   const htmlBody = [
     buildPrDisclosureHtml(),
+    renderQuickSummaryBox(summaryPoints),
+    renderTableOfContents([
+      { id: 'sec-factors', label: '高額化する5大要素のスコア分析' },
+      { id: 'sec-timeline', label: '価格形成のタイムライン（当時〜現在）' },
+      { id: 'sec-related', label: '現行市場の関連注目カード（拡大画像）' },
+      { id: 'sec-gear', label: '長期保管に欠かせない保護グッズ＆買取比較（PR）' },
+    ]),
     `<p style="font-size:15px;line-height:1.8;color:#1e293b;margin:0 0 14px 0;">${escapeHtml(commentary.leadParagraph)}</p>`,
+    renderGlossaryBox(),
     renderCalloutBox(
       `歴史的背景サマリー（${targetCase.eraLabel}）`,
       `${targetCase.historicalRangeNote} ${commentary.analystInsight}`,
       'insight',
     ),
-    renderSectionHeading('1. 資産価値を支える5大金融ファクター評価', '過去事例における構造的強みの分解（5段階参考スコア）'),
+    renderSectionHeading(
+      '1. 資産価値を支える5大金融ファクター評価',
+      '過去事例における構造的強みの分解（5段階参考スコア）',
+      'sec-factors',
+    ),
     renderHorizontalBarChart('5大アセット評価ファクター', factorBars),
-    renderSectionHeading('2. 価格形成と市場構造のタイムライン', '黎明・流通・成熟の各フェーズで何が起きたか'),
+    renderSectionHeading(
+      '2. 価格形成と市場構造のタイムライン',
+      '黎明・流通・成熟の各フェーズで何が起きたか',
+      'sec-timeline',
+    ),
     renderResponsiveTable(
       [
         { label: 'フェーズ' },
@@ -1074,10 +1382,25 @@ async function generateAssetHistoryArticle(
       timelineRows,
     ),
     renderCalloutBox('金融的教訓（リスク・留意点）', `${targetCase.financialLesson} ${commentary.riskNote}`, 'warn'),
+    renderFeaturedCardGallery(
+      '3. 現行市場で比較したい関連カード（拡大画像）',
+      galleryProfiles,
+      affiliateConfig,
+      'sec-related',
+    ),
     ...(relatedProfiles.length > 0
-      ? [renderLinksSection('3. 現行市場で比較対象となる関連銘柄の実勢', relatedProfiles, options.amazonTag)]
+      ? [renderLinksSection('4. 関連銘柄の詳細ショップリンク', relatedProfiles, affiliateConfig)]
       : []),
-    renderCrossCheckLinksBox('4. 長期チャート・海外相場 横断リンク（ポケカチャート / PriceCharting 等）', crossLinks),
+    renderProtectionGearAffiliateBox(
+      getProtectionGearOffers(affiliateConfig, 'collectible'),
+      'collectible',
+      'sec-gear',
+    ),
+    renderBuybackAffiliateBox(
+      getBuybackAffiliateOffers(affiliateConfig),
+      '💰 コレクション整理・売却時の宅配買取比較（PR）',
+    ),
+    renderCrossCheckLinksBox('5. 長期チャート・海外相場 横断リンク（ポケカチャート / PriceCharting 等）', crossLinks),
     disclaimerHtml,
   ].join('');
 
@@ -1099,6 +1422,7 @@ async function generateGradingSpreadArticle(
   asOfDateJst: string,
   summary: MarketIndexSummary,
   options: GenerateBlogArticleOptions,
+  affiliateConfig: AffiliateConfig,
 ): Promise<Omit<GeneratedArticle, 'compliance'>> {
   const topList = summary.topGradingPremium;
   const topItem = topList[0];
@@ -1142,17 +1466,17 @@ async function generateGradingSpreadArticle(
     const psa10 = item.profile.gradingPremiums.find((g) => g.grade === 'PSA10');
     const arsPlus = item.profile.gradingPremiums.find((g) => g.grade === 'ARS10+');
     return [
-      { text: `${item.profile.logicalCard.name} (${item.profile.physicalCard.setCode} ${item.profile.physicalCard.rarity})` },
+      { html: resolveCardNameCell(item.profile) },
       { text: formatYen(rawMid), align: 'right' },
       {
         text: psa10
-          ? `${formatYen(psa10.midPrice)} (${psa10.multipleVsRaw?.toFixed(2) ?? '-'}x)`
+          ? `${formatYen(psa10.midPrice)} (${psa10.multipleVsRaw?.toFixed(2) ?? '-'}倍)`
           : '-',
         align: 'right',
       },
       {
         text: arsPlus
-          ? `${formatYen(arsPlus.midPrice)} (${arsPlus.multipleVsRaw?.toFixed(2) ?? '-'}x)`
+          ? `${formatYen(arsPlus.midPrice)} (${arsPlus.multipleVsRaw?.toFixed(2) ?? '-'}倍)`
           : '-',
         align: 'right',
       },
@@ -1174,6 +1498,14 @@ async function generateGradingSpreadArticle(
       )
     : buildCardCrossCheckLinks('ポケモンカード', '', '');
 
+  const summaryPoints = [
+    topItem && topItem.bestGrade.multipleVsRaw
+      ? `鑑定で最も価格が跳ねやすい筆頭は「${topItem.profile.logicalCard.name}」（素体比 ${topItem.bestGrade.multipleVsRaw.toFixed(2)}倍）`
+      : 'PSA10・ARS10+の未鑑定比プレミアム倍率をランキング',
+    '鑑定手数料（PSA約5,500円・ARS約4,500円）を差し引いた後の理論価格差まで可視化',
+    '鑑定提出前の傷防止・PSA/ARSケース用のUVカット保護グッズや買取比較も紹介',
+  ];
+
   const disclaimerHtml = buildFinancialDisclaimerHtml({
     asOfDateJst,
     liveVerifiedCount: summary.liveVerifiedCount,
@@ -1186,15 +1518,37 @@ async function generateGradingSpreadArticle(
 
   const htmlBody = [
     buildPrDisclosureHtml(),
+    renderQuickSummaryBox(summaryPoints),
+    renderTableOfContents([
+      { id: 'sec-gallery', label: '鑑定人気が高い注目カード（拡大画像）' },
+      { id: 'sec-chart', label: 'PSA10 / ARS10+ 鑑定倍率ランキング' },
+      { id: 'sec-table', label: 'グレード別相場＆理論差額一覧' },
+      { id: 'sec-gear', label: '鑑定ケース保護グッズ＆買取比較（PR）' },
+    ]),
     `<p style="font-size:15px;line-height:1.8;color:#1e293b;margin:0 0 14px 0;">${escapeHtml(commentary.leadParagraph)}</p>`,
+    renderGlossaryBox(),
+    renderFeaturedCardGallery(
+      '1. 鑑定人気が高い注目カード（拡大画像）',
+      topList.map((x) => x.profile),
+      affiliateConfig,
+      'sec-gallery',
+    ),
     renderCalloutBox('鑑定プレミアムの構造分析', commentary.analystInsight, 'insight'),
-    renderSectionHeading('1. 最高鑑定プレミアム倍率ランキング', '未鑑定(Raw)に対する PSA10 / ARS10+ 評価倍率'),
+    renderSectionHeading(
+      '2. 最高鑑定プレミアム倍率ランキング',
+      '未鑑定(素体)に対する PSA10 / ARS10+ 評価倍率',
+      'sec-chart',
+    ),
     renderHorizontalBarChart('未鑑定比 鑑定プレミアム倍率（倍）', barItems),
-    renderSectionHeading('2. 鑑定グレード別スプレッド＆理論裁定余地（参考試算）', '鑑定手数料目安控除後の価格差（10点取得前提の理論値）'),
+    renderSectionHeading(
+      '3. 鑑定グレード別スプレッド＆理論差額（参考試算）',
+      '鑑定手数料目安控除後の価格差（10点取得前提の理論値）',
+      'sec-table',
+    ),
     renderResponsiveTable(
       [
-        { label: '銘柄' },
-        { label: '未鑑定 Mid', align: 'right' },
+        { label: 'カード名 / 型番' },
+        { label: '未鑑定 中央値', align: 'right' },
         { label: 'PSA10 (倍率)', align: 'right' },
         { label: 'ARS10+ (倍率)', align: 'right' },
         { label: '理論純差額(参考)', align: 'right' },
@@ -1203,11 +1557,20 @@ async function generateGradingSpreadArticle(
     ),
     renderCalloutBox('鑑定投資の留意事項', commentary.riskNote, 'warn'),
     renderLinksSection(
-      '3. 対象銘柄の最新在庫・相場リンク',
+      '4. 対象銘柄の最新在庫・最安リンク',
       topList.slice(0, 4).map((x) => x.profile),
-      options.amazonTag,
+      affiliateConfig,
     ),
-    renderCrossCheckLinksBox('4. 鑑定品・海外相場 横断確認リンク', crossLinks),
+    renderProtectionGearAffiliateBox(
+      getProtectionGearOffers(affiliateConfig, 'collectible'),
+      'collectible',
+      'sec-gear',
+    ),
+    renderBuybackAffiliateBox(
+      getBuybackAffiliateOffers(affiliateConfig),
+      '💰 鑑定品・美品カードの宅配買取比較（PR）',
+    ),
+    renderCrossCheckLinksBox('5. 鑑定品・海外相場 横断確認リンク', crossLinks),
     disclaimerHtml,
   ].join('');
 
@@ -1215,7 +1578,7 @@ async function generateGradingSpreadArticle(
     articleType: 'grading-spread',
     asOfDateJst,
     dedupeKey: `grading-spread:${asOfDateJst}`,
-    title: `【鑑定プレミアム分析】PSA10とARS10+の価格倍率TOP${topList.length}＆コスト控除後の実質スプレッド`,
+    title: `【鑑定プレミアム分析】PSA10とARS10+の価格倍率TOP${topList.length}＆コスト控除後の実質値差`,
     categoryName: ARTICLE_CATEGORY_MAP['grading-spread'],
     keywords: ['PSA10', 'ARS10+', 'ポケカ鑑定', 'スプレッド', 'ポケモンカード'],
     htmlBody,
@@ -1228,6 +1591,7 @@ async function generateDailyMarketArticle(
   asOfDateJst: string,
   summary: MarketIndexSummary,
   options: GenerateBlogArticleOptions,
+  affiliateConfig: AffiliateConfig,
 ): Promise<Omit<GeneratedArticle, 'compliance'>> {
   const leadTop = summary.topMomentum[0];
   const topLiq = summary.topLiquidation[0];
@@ -1261,19 +1625,27 @@ async function generateDailyMarketArticle(
   const sectorRows: TableCell[][] = summary.sectorPerformance.map((sec) => [
     { text: sec.label },
     { text: `${sec.count}銘柄`, align: 'right' },
-    { text: formatPct(sec.avgChange30dPct), align: 'right' },
-    { text: `${sec.avgLiquidationRatioPct.toFixed(1)}%`, align: 'right' },
+    { html: renderChangeBadge(sec.avgChange30dPct), align: 'center' },
+    { html: renderLiquidationBadge(sec.avgLiquidationRatioPct), align: 'center' },
   ]);
 
   const momentumRows: TableCell[][] = summary.topMomentum.map((p, idx) => [
-    { text: `${idx + 1}`, align: 'center' },
-    { text: `${p.logicalCard.name} (${p.physicalCard.setCode} ${p.physicalCard.rarity})` },
+    { text: `${idx + 1}位`, align: 'center' },
+    { html: resolveCardNameCell(p) },
     { text: formatYen(p.askPrice), align: 'right' },
     { text: formatYen(p.bidPrice), align: 'right' },
-    { text: p.liquidationRatioPct !== null ? `${p.liquidationRatioPct.toFixed(1)}%` : '-', align: 'right' },
-    { text: formatPct(p.change30dPct), align: 'right' },
+    { html: renderLiquidationBadge(p.liquidationRatioPct), align: 'center' },
+    { html: renderChangeBadge(p.change30dPct), align: 'center' },
     { text: p.quoteSourceLabel, align: 'center' },
   ]);
+
+  const summaryPoints = [
+    `全${summary.trackedAssetCount}銘柄の30日平均値動きは ${formatPct(summary.avgChange30dPct)} ／ 平均換金率は ${summary.avgLiquidationRatioPct.toFixed(1)}%`,
+    leadTop
+      ? `直近30日の上昇トップは「${leadTop.logicalCard.name}」（${formatPct(leadTop.change30dPct)}）`
+      : '主要セクター別の騰落率と換金効率を集計',
+    '注目カードの拡大画像と、最安ショップ・宅配買取・保管サプライへの導線を掲載',
+  ];
 
   const disclaimerHtml = buildFinancialDisclaimerHtml({
     asOfDateJst,
@@ -1285,6 +1657,13 @@ async function generateDailyMarketArticle(
 
   const htmlBody = [
     buildPrDisclosureHtml(),
+    renderQuickSummaryBox(summaryPoints),
+    renderTableOfContents([
+      { id: 'sec-gallery', label: '本日の注目モメンタムカード（拡大画像）' },
+      { id: 'sec-sectors', label: 'タイプ別パフォーマンス比較' },
+      { id: 'sec-momentum', label: '直近30日 値動き上位ランキング' },
+      { id: 'sec-buyback', label: '宅配買取＆必須保護グッズ（PR）' },
+    ]),
     `<p style="font-size:15px;line-height:1.8;color:#1e293b;margin:0 0 14px 0;">${escapeHtml(commentary.leadParagraph)}</p>`,
     renderKpiGrid([
       {
@@ -1300,44 +1679,68 @@ async function generateDailyMarketArticle(
         accentColor: summary.avgChange30dPct >= 0 ? '#059669' : '#dc2626',
       },
       {
-        label: '平均換金率 (Bid/Ask)',
+        label: '平均換金率 (戻ってくる割合)',
         value: `${summary.avgLiquidationRatioPct.toFixed(1)}%`,
         subtext: '店頭買値に対する最高買取の比率',
         accentColor: '#2563eb',
       },
       {
-        label: '平均Bid/Askスプレッド',
+        label: '平均売値/買値の値差',
         value: `${summary.avgBidAskSpreadPct.toFixed(1)}%`,
         subtext: '売買摩擦コストの全体目安',
         accentColor: '#d97706',
       },
     ]),
+    renderGlossaryBox(),
+    renderFeaturedCardGallery(
+      '1. 本日の値動き注目カード（拡大画像）',
+      [...summary.topMomentum, ...summary.topLiquidation],
+      affiliateConfig,
+      'sec-gallery',
+    ),
     renderCalloutBox('アナリスト所見（市況構造）', commentary.analystInsight, 'insight'),
-    renderSectionHeading('1. 需要ドライバー別パフォーマンス', 'コレクター・競技・複合・希少枠の30日比較'),
+    renderSectionHeading(
+      '2. 需要タイプ別パフォーマンス',
+      'コレクター枠・対戦パーツ・希少枠の30日比較',
+      'sec-sectors',
+    ),
     renderResponsiveTable(
       [
-        { label: 'セクター' },
+        { label: 'カテゴリー' },
         { label: '銘柄数', align: 'right' },
-        { label: '30日平均騰落', align: 'right' },
-        { label: '平均換金率', align: 'right' },
+        { label: '30日平均騰落', align: 'center' },
+        { label: '平均換金率', align: 'center' },
       ],
       sectorRows,
     ),
-    renderSectionHeading('2. 30日モメンタム上位銘柄', 'Ask（ショップ最安）× Bid（最高買取）× 換金率'),
+    renderSectionHeading(
+      '3. 30日値動き上位銘柄（モメンタムTOP）',
+      '売値（ショップ最安）× 買値（最高買取）× 換金しやすさ',
+      'sec-momentum',
+    ),
     renderResponsiveTable(
       [
-        { label: '#', align: 'center' },
-        { label: '銘柄' },
+        { label: '順位', align: 'center' },
+        { label: 'カード名 / 型番' },
         { label: 'ショップ最安', align: 'right' },
         { label: '最高買取', align: 'right' },
-        { label: '換金率', align: 'right' },
-        { label: '30日騰落', align: 'right' },
+        { label: '換金判定', align: 'center' },
+        { label: '30日値動き', align: 'center' },
         { label: '出典', align: 'center' },
       ],
       momentumRows,
     ),
     renderCalloutBox('リスク管理メモ', commentary.riskNote, 'warn'),
-    renderLinksSection('3. 注目銘柄の市場確認リンク', summary.topMomentum.slice(0, 4), options.amazonTag),
+    renderLinksSection('4. 注目銘柄の市場確認リンク', summary.topMomentum.slice(0, 4), affiliateConfig),
+    renderBuybackAffiliateBox(
+      getBuybackAffiliateOffers(affiliateConfig),
+      '💰 相場上昇時の利益確定に！おすすめ宅配買取比較（PR）',
+      'sec-buyback',
+    ),
+    renderProtectionGearAffiliateBox(
+      getProtectionGearOffers(affiliateConfig, 'collectible'),
+      'collectible',
+    ),
     disclaimerHtml,
   ].join('');
 
@@ -1363,8 +1766,13 @@ export async function generateBlogArticle(
       ? resolveAutoArticleType(asOfDateJst)
       : options.articleType;
 
-  const amazonTag =
-    (options.amazonTag ?? process.env.NEXT_PUBLIC_AMAZON_ASSOCIATE_TAG ?? '').trim() || undefined;
+  const baseAffiliate = options.affiliateConfig ?? loadAffiliateConfig();
+  const amazonOverride =
+    (options.amazonTag ?? '').trim() || baseAffiliate.amazonAssociateTag;
+  const affiliateConfig: AffiliateConfig = {
+    ...baseAffiliate,
+    amazonAssociateTag: amazonOverride,
+  };
 
   const logicalCards = getLogicalCards();
   const physicalCards = getPhysicalCards();
@@ -1381,17 +1789,23 @@ export async function generateBlogArticle(
   let draftArticle: Omit<GeneratedArticle, 'compliance'>;
   switch (resolvedType) {
     case 'high-value-ranking':
-      draftArticle = await generateHighValueRankingArticle(asOfDateJst, profiles, summary, {
-        ...options,
-        amazonTag,
-      });
+      draftArticle = await generateHighValueRankingArticle(
+        asOfDateJst,
+        profiles,
+        summary,
+        options,
+        affiliateConfig,
+      );
       break;
     case 'spread-exit':
     case 'exit-strategy': {
-      const generated = await generateSpreadExitArticle(asOfDateJst, profiles, summary, {
-        ...options,
-        amazonTag,
-      });
+      const generated = await generateSpreadExitArticle(
+        asOfDateJst,
+        profiles,
+        summary,
+        options,
+        affiliateConfig,
+      );
       draftArticle =
         resolvedType === 'exit-strategy'
           ? {
@@ -1404,40 +1818,56 @@ export async function generateBlogArticle(
       break;
     }
     case 'grading-spread':
-      draftArticle = await generateGradingSpreadArticle(asOfDateJst, summary, {
-        ...options,
-        amazonTag,
-      });
+      draftArticle = await generateGradingSpreadArticle(
+        asOfDateJst,
+        summary,
+        options,
+        affiliateConfig,
+      );
       break;
     case 'catalyst-watchlist':
-      draftArticle = await generateCatalystWatchlistArticle(asOfDateJst, profiles, summary, {
-        ...options,
-        amazonTag,
-      });
+      draftArticle = await generateCatalystWatchlistArticle(
+        asOfDateJst,
+        profiles,
+        summary,
+        options,
+        affiliateConfig,
+      );
       break;
     case 'deck-cost-analysis':
-      draftArticle = await generateDeckCostAnalysisArticle(asOfDateJst, summary, {
-        ...options,
-        amazonTag,
-      });
+      draftArticle = await generateDeckCostAnalysisArticle(
+        asOfDateJst,
+        profiles,
+        summary,
+        options,
+        affiliateConfig,
+      );
       break;
     case 'card-valuation':
-      draftArticle = await generateCardValuationArticle(asOfDateJst, profiles, summary, {
-        ...options,
-        amazonTag,
-      });
+      draftArticle = await generateCardValuationArticle(
+        asOfDateJst,
+        profiles,
+        summary,
+        options,
+        affiliateConfig,
+      );
       break;
     case 'asset-history':
-      draftArticle = await generateAssetHistoryArticle(asOfDateJst, profiles, summary, {
-        ...options,
-        amazonTag,
-      });
+      draftArticle = await generateAssetHistoryArticle(
+        asOfDateJst,
+        profiles,
+        summary,
+        options,
+        affiliateConfig,
+      );
       break;
     case 'daily-market':
-      draftArticle = await generateDailyMarketArticle(asOfDateJst, summary, {
-        ...options,
-        amazonTag,
-      });
+      draftArticle = await generateDailyMarketArticle(
+        asOfDateJst,
+        summary,
+        options,
+        affiliateConfig,
+      );
       break;
   }
 

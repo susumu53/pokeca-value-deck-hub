@@ -1,0 +1,318 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {
+  buildAmazonSearchUrl,
+  buildRakutenSearchUrl,
+  buildYahooSearchUrl,
+} from '@/lib/marketSync';
+
+export interface AffiliateConfig {
+  amazonAssociateTag: string;
+  rakutenAffiliateId: string;
+  valueCommerceSid: string;
+  valueCommercePid: string;
+  moshimoAmazonAId: string;
+  moshimoRakutenAId: string;
+  moshimoYahooAId: string;
+  buyback: {
+    toretokuUrl: string;
+    moetakuUrl: string;
+    surugayaUrl: string;
+    yuyuteiUrl: string;
+  };
+  shops: {
+    cardbellUrl: string;
+  };
+}
+
+export interface CardAffiliateLinks {
+  evidenceUrl: string | null;
+  yahooUrl: string;
+  rakutenUrl: string;
+  amazonUrl: string;
+}
+
+export interface BuybackAffiliateOffer {
+  id: 'toretoku' | 'moetaku' | 'surugaya' | 'yuyutei';
+  name: string;
+  badge: string;
+  targetUser: string;
+  strength: string;
+  ctaLabel: string;
+  url: string;
+  isAffiliateActive: boolean;
+}
+
+export interface ProtectionGearOffer {
+  id: string;
+  name: string;
+  badge: string;
+  description: string;
+  amazonUrl: string;
+  rakutenUrl: string;
+  yahooUrl: string;
+}
+
+export const EMPTY_AFFILIATE_CONFIG: AffiliateConfig = {
+  amazonAssociateTag: '',
+  rakutenAffiliateId: '',
+  valueCommerceSid: '',
+  valueCommercePid: '',
+  moshimoAmazonAId: '',
+  moshimoRakutenAId: '',
+  moshimoYahooAId: '',
+  buyback: {
+    toretokuUrl: '',
+    moetakuUrl: '',
+    surugayaUrl: '',
+    yuyuteiUrl: '',
+  },
+  shops: {
+    cardbellUrl: '',
+  },
+};
+
+function cleanStr(val: unknown): string {
+  return typeof val === 'string' ? val.trim() : '';
+}
+
+export function loadAffiliateConfig(
+  rootDir: string = process.cwd(),
+  env: Record<string, string | undefined> = process.env,
+): AffiliateConfig {
+  const filePath = path.join(rootDir, 'config', 'affiliate.json');
+  let fileCfg: Partial<AffiliateConfig> = {};
+
+  if (fs.existsSync(filePath)) {
+    try {
+      fileCfg = JSON.parse(fs.readFileSync(filePath, 'utf8')) as Partial<AffiliateConfig>;
+    } catch {
+      fileCfg = {};
+    }
+  }
+
+  return {
+    amazonAssociateTag:
+      cleanStr(env.AMAZON_ASSOCIATE_TAG) ||
+      cleanStr(env.NEXT_PUBLIC_AMAZON_ASSOCIATE_TAG) ||
+      cleanStr(fileCfg.amazonAssociateTag),
+    rakutenAffiliateId:
+      cleanStr(env.RAKUTEN_AFFILIATE_ID) || cleanStr(fileCfg.rakutenAffiliateId),
+    valueCommerceSid:
+      cleanStr(env.VALUECOMMERCE_SID) || cleanStr(fileCfg.valueCommerceSid),
+    valueCommercePid:
+      cleanStr(env.VALUECOMMERCE_PID) || cleanStr(fileCfg.valueCommercePid),
+    moshimoAmazonAId:
+      cleanStr(env.MOSHIMO_AMAZON_A_ID) || cleanStr(fileCfg.moshimoAmazonAId),
+    moshimoRakutenAId:
+      cleanStr(env.MOSHIMO_RAKUTEN_A_ID) || cleanStr(fileCfg.moshimoRakutenAId),
+    moshimoYahooAId:
+      cleanStr(env.MOSHIMO_YAHOO_A_ID) || cleanStr(fileCfg.moshimoYahooAId),
+    buyback: {
+      toretokuUrl:
+        cleanStr(env.AFFILIATE_BUYBACK_TORETOKU_URL) || cleanStr(fileCfg.buyback?.toretokuUrl),
+      moetakuUrl:
+        cleanStr(env.AFFILIATE_BUYBACK_MOETAKU_URL) || cleanStr(fileCfg.buyback?.moetakuUrl),
+      surugayaUrl:
+        cleanStr(env.AFFILIATE_BUYBACK_SURUGAYA_URL) || cleanStr(fileCfg.buyback?.surugayaUrl),
+      yuyuteiUrl:
+        cleanStr(env.AFFILIATE_BUYBACK_YUYUTEI_URL) || cleanStr(fileCfg.buyback?.yuyuteiUrl),
+    },
+    shops: {
+      cardbellUrl:
+        cleanStr(env.AFFILIATE_SHOP_CARDBELL_URL) || cleanStr(fileCfg.shops?.cardbellUrl),
+    },
+  };
+}
+
+function isAlreadyWrappedAffiliateUrl(url: string): boolean {
+  return (
+    url.includes('ck.jp.ap.valuecommerce.com') ||
+    url.includes('hb.afl.rakuten.co.jp') ||
+    url.includes('af.moshimo.com')
+  );
+}
+
+export function wrapYahooAffiliateUrl(targetUrl: string, config: AffiliateConfig): string {
+  const trimmed = targetUrl.trim();
+  if (!trimmed || isAlreadyWrappedAffiliateUrl(trimmed)) {
+    return trimmed;
+  }
+  if (config.valueCommerceSid && config.valueCommercePid) {
+    return `https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=${encodeURIComponent(config.valueCommerceSid)}&pid=${encodeURIComponent(config.valueCommercePid)}&vc_url=${encodeURIComponent(trimmed)}`;
+  }
+  if (config.moshimoYahooAId) {
+    return `https://af.moshimo.com/af/c/click?a_id=${encodeURIComponent(config.moshimoYahooAId)}&p_id=1225&pc_id=1925&pl_id=4061&url=${encodeURIComponent(trimmed)}`;
+  }
+  return trimmed;
+}
+
+export function wrapRakutenAffiliateUrl(targetUrl: string, config: AffiliateConfig): string {
+  const trimmed = targetUrl.trim();
+  if (!trimmed || isAlreadyWrappedAffiliateUrl(trimmed)) {
+    return trimmed;
+  }
+  if (config.rakutenAffiliateId) {
+    return `https://hb.afl.rakuten.co.jp/hgc/${encodeURIComponent(config.rakutenAffiliateId)}/?pc=${encodeURIComponent(trimmed)}&m=${encodeURIComponent(trimmed)}`;
+  }
+  if (config.moshimoRakutenAId) {
+    return `https://af.moshimo.com/af/c/click?a_id=${encodeURIComponent(config.moshimoRakutenAId)}&p_id=54&pc_id=54&pl_id=616&url=${encodeURIComponent(trimmed)}`;
+  }
+  return trimmed;
+}
+
+export function buildAffiliateAmazonUrl(keyword: string, config: AffiliateConfig): string {
+  const searchUrl = `https://www.amazon.co.jp/s?k=${encodeURIComponent(keyword)}`;
+  if (config.amazonAssociateTag) {
+    return `${searchUrl}&tag=${encodeURIComponent(config.amazonAssociateTag)}`;
+  }
+  if (config.moshimoAmazonAId) {
+    return `https://af.moshimo.com/af/c/click?a_id=${encodeURIComponent(config.moshimoAmazonAId)}&p_id=170&pc_id=185&pl_id=4062&url=${encodeURIComponent(searchUrl)}`;
+  }
+  return searchUrl;
+}
+
+export function buildCardAffiliateLinks(
+  logicalName: string,
+  setCode: string,
+  cardNumber: string,
+  evidenceUrl: string | null | undefined,
+  config: AffiliateConfig,
+): CardAffiliateLinks {
+  const rawYahoo = buildYahooSearchUrl(logicalName, setCode, cardNumber);
+  const rawRakuten = buildRakutenSearchUrl(logicalName, setCode, cardNumber);
+  const amazonUrl = config.amazonAssociateTag
+    ? buildAmazonSearchUrl(logicalName, setCode, cardNumber, config.amazonAssociateTag)
+    : buildAffiliateAmazonUrl(`ポケモンカード ${logicalName} ${setCode} ${cardNumber}`, config);
+
+  let resolvedEvidence: string | null = evidenceUrl?.trim() ? evidenceUrl.trim() : null;
+  if (resolvedEvidence && !isAlreadyWrappedAffiliateUrl(resolvedEvidence)) {
+    if (/shopping\.yahoo\.co\.jp/i.test(resolvedEvidence)) {
+      resolvedEvidence = wrapYahooAffiliateUrl(resolvedEvidence, config);
+    } else if (/rakuten\.co\.jp/i.test(resolvedEvidence)) {
+      resolvedEvidence = wrapRakutenAffiliateUrl(resolvedEvidence, config);
+    }
+  }
+
+  return {
+    evidenceUrl: resolvedEvidence,
+    yahooUrl: wrapYahooAffiliateUrl(rawYahoo, config),
+    rakutenUrl: wrapRakutenAffiliateUrl(rawRakuten, config),
+    amazonUrl,
+  };
+}
+
+export function getBuybackAffiliateOffers(config: AffiliateConfig): BuybackAffiliateOffer[] {
+  return [
+    {
+      id: 'toretoku',
+      name: 'トレトク（宅配買取）',
+      badge: 'まとめ売り向け',
+      targetUser: '仕分けせずノーマル〜高レアを一括整理したい方',
+      strength: '無料の宅配キットにスリーブ・ファイルごと詰めて送るだけ。査定進捗もマイページで確認可能。',
+      ctaLabel: 'トレトクの宅配買取を見る',
+      url: config.buyback.toretokuUrl || 'https://toretoku.jp/',
+      isAffiliateActive: Boolean(config.buyback.toretokuUrl),
+    },
+    {
+      id: 'moetaku',
+      name: 'もえたく！（宅配買取）',
+      badge: '事前査定対応',
+      targetUser: '売る前に買取目安額と減額条件を確認したい方',
+      strength: '申込時の価格保証や愛情買取キャンペーン等があり、納得してから売却判断しやすい。',
+      ctaLabel: 'もえたく！の買取査定を見る',
+      url: config.buyback.moetakuUrl || 'https://www.netoff.co.jp/moetaku/pokemoncard/',
+      isAffiliateActive: Boolean(config.buyback.moetakuUrl),
+    },
+    {
+      id: 'surugaya',
+      name: '駿河屋（あんしん買取）',
+      badge: '1枚高額向け',
+      targetUser: 'SAR・旧裏・鑑定品などを1枚ごとの見積りで売りたい方',
+      strength: '事前見積りで高額帯の買取価格を把握しやすく、高レア単品の売却比較に定番。',
+      ctaLabel: '駿河屋のポケカ買取相場を見る',
+      url: config.buyback.surugayaUrl || 'https://www.suruga-ya.jp/kaitori/kaitori_list/pokemon',
+      isAffiliateActive: Boolean(config.buyback.surugayaUrl),
+    },
+    {
+      id: 'yuyutei',
+      name: '遊々亭（ポケカ買取）',
+      badge: '相場基準・ポイント特典',
+      targetUser: '環境カードやSR/SARをスピード現金化したい方',
+      strength: '全カードの買取表が常時公開されており、メンバー登録＋ポイント受取時の上乗せ特典が強力。',
+      ctaLabel: '遊々亭の最新買取表を見る',
+      url: config.buyback.yuyuteiUrl || 'https://yuyu-tei.jp/sell/poc',
+      isAffiliateActive: Boolean(config.buyback.yuyuteiUrl),
+    },
+  ];
+}
+
+export function getProtectionGearOffers(
+  config: AffiliateConfig,
+  variant: 'collectible' | 'deck' = 'collectible',
+): ProtectionGearOffer[] {
+  const specs =
+    variant === 'deck'
+      ? [
+          {
+            id: 'inner-over-sleeve',
+            name: 'トレカ インナースリーブ＋オーバースリーブ（63×88mm対応）',
+            badge: 'デッキ保護の基本',
+            description: '高額デッキパーツを擦れ・白欠けから守る多重スリーブ構成の必須アイテム。',
+            keyword: 'ポケモンカード インナースリーブ カドまる 63×88',
+          },
+          {
+            id: 'deck-case',
+            name: '大容量ダブルデッキケース（仕切り・ダイス収納付き）',
+            badge: '大会持ち運び',
+            description: '多重スリーブ60枚×2デッキやダメカン・コインをまとめて安全に持ち運び可能。',
+            keyword: 'トレカ ダブルデッキケース 大容量',
+          },
+          {
+            id: 'card-binder',
+            name: '9ポケット カードバインダー / ファスナーファイル',
+            badge: '汎用パーツ管理',
+            description: '汎用UR・SR・ACE SPECを傷つけず一覧管理でき、入れ替え時の時短に最適。',
+            keyword: 'トレカ ファイル 9ポケット ファスナー',
+          },
+        ]
+      : [
+          {
+            id: 'magnetic-loader',
+            name: 'UVカット マグネットローダー（35pt / レギュラーサイズ対応）',
+            badge: '高額カード必須',
+            description: '紫外線による色褪せ（日焼け減額）と折れを防ぐ硬質保護ケースの定番。',
+            keyword: 'トレカ マグネットローダー 35pt UVカット',
+          },
+          {
+            id: 'psa-case',
+            name: 'PSA / ARS 鑑定ケース用 UVカットアクリルフレーム・保護スリーブ',
+            badge: '鑑定品保管',
+            description: 'PSA10・ARS10+スラブのケース擦れ・ホコリを防ぎつつディスプレイ可能。',
+            keyword: 'PSA 鑑定ケース UVカット フレーム スリーブ',
+          },
+          {
+            id: 'dry-box',
+            name: 'トレカ保管用 ドライボックス / 防湿庫（湿度管理）',
+            badge: '湿気・反り対策',
+            description: 'SR・SAR特有の湿度によるホイル反りを抑え、美品評価を維持するための保管環境。',
+            keyword: 'トレカ 防湿庫 ドライボックス 乾燥剤',
+          },
+        ];
+
+  return specs.map((item) => ({
+    id: item.id,
+    name: item.name,
+    badge: item.badge,
+    description: item.description,
+    amazonUrl: buildAffiliateAmazonUrl(item.keyword, config),
+    rakutenUrl: wrapRakutenAffiliateUrl(
+      `https://search.rakuten.co.jp/search/mall/${encodeURIComponent(item.keyword)}/`,
+      config,
+    ),
+    yahooUrl: wrapYahooAffiliateUrl(
+      `https://shopping.yahoo.co.jp/search?p=${encodeURIComponent(item.keyword)}`,
+      config,
+    ),
+  }));
+}

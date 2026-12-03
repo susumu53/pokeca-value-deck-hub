@@ -1,0 +1,130 @@
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { describe, expect, it } from 'vitest';
+import {
+  buildAffiliateAmazonUrl,
+  buildCardAffiliateLinks,
+  EMPTY_AFFILIATE_CONFIG,
+  getBuybackAffiliateOffers,
+  getProtectionGearOffers,
+  loadAffiliateConfig,
+  wrapRakutenAffiliateUrl,
+  wrapYahooAffiliateUrl,
+} from '@/blog/affiliate';
+
+describe('affiliate module', () => {
+  it('wraps Yahoo, Rakuten, and Amazon URLs according to configured IDs and avoids double wrapping', () => {
+    const vcCfg = {
+      ...EMPTY_AFFILIATE_CONFIG,
+      amazonAssociateTag: 'pokeca-22',
+      rakutenAffiliateId: 'rakuten-aff-01',
+      valueCommerceSid: '12345',
+      valueCommercePid: '67890',
+    };
+
+    const yahooWrapped = wrapYahooAffiliateUrl(
+      'https://store.shopping.yahoo.co.jp/example/card.html',
+      vcCfg,
+    );
+    expect(yahooWrapped).toContain('https://ck.jp.ap.valuecommerce.com/servlet/referral');
+    expect(yahooWrapped).toContain('sid=12345');
+    expect(yahooWrapped).toContain('pid=67890');
+    // Must not double-wrap
+    expect(wrapYahooAffiliateUrl(yahooWrapped, vcCfg)).toBe(yahooWrapped);
+
+    const rakutenWrapped = wrapRakutenAffiliateUrl(
+      'https://item.rakuten.co.jp/example/card/',
+      vcCfg,
+    );
+    expect(rakutenWrapped).toContain('https://hb.afl.rakuten.co.jp/hgc/rakuten-aff-01/');
+    expect(wrapRakutenAffiliateUrl(rakutenWrapped, vcCfg)).toBe(rakutenWrapped);
+
+    const amazonUrl = buildAffiliateAmazonUrl('ポケモンカード ブラッキーex', vcCfg);
+    expect(amazonUrl).toContain('https://www.amazon.co.jp/s?k=');
+    expect(amazonUrl).toContain('tag=pokeca-22');
+
+    const cardLinks = buildCardAffiliateLinks(
+      'ブラッキーex',
+      'SV8a',
+      '217/187',
+      'https://store.shopping.yahoo.co.jp/thrift-webshop/u-081.html',
+      vcCfg,
+    );
+    expect(cardLinks.evidenceUrl).toContain('ck.jp.ap.valuecommerce.com');
+    expect(cardLinks.yahooUrl).toContain('ck.jp.ap.valuecommerce.com');
+    expect(cardLinks.rakutenUrl).toContain('hb.afl.rakuten.co.jp');
+    expect(cardLinks.amazonUrl).toContain('tag=pokeca-22');
+  });
+
+  it('falls back to Moshimo affiliate IDs or plain URLs when direct tags are absent', () => {
+    const moshimoCfg = {
+      ...EMPTY_AFFILIATE_CONFIG,
+      moshimoAmazonAId: '111111',
+      moshimoRakutenAId: '222222',
+      moshimoYahooAId: '333333',
+    };
+
+    expect(buildAffiliateAmazonUrl('ポケカ ローダー', moshimoCfg)).toContain(
+      'https://af.moshimo.com/af/c/click?a_id=111111',
+    );
+    expect(
+      wrapRakutenAffiliateUrl('https://search.rakuten.co.jp/search/mall/test/', moshimoCfg),
+    ).toContain('https://af.moshimo.com/af/c/click?a_id=222222');
+    expect(
+      wrapYahooAffiliateUrl('https://shopping.yahoo.co.jp/search?p=test', moshimoCfg),
+    ).toContain('https://af.moshimo.com/af/c/click?a_id=333333');
+
+    const plainLinks = buildCardAffiliateLinks(
+      'ピカチュウex',
+      'SV8',
+      '132/106',
+      null,
+      EMPTY_AFFILIATE_CONFIG,
+    );
+    expect(plainLinks.evidenceUrl).toBeNull();
+    expect(plainLinks.yahooUrl).toContain('https://shopping.yahoo.co.jp/search?p=');
+    expect(plainLinks.rakutenUrl).toContain('https://search.rakuten.co.jp/search/mall/');
+    expect(plainLinks.amazonUrl).toContain('https://www.amazon.co.jp/s?k=');
+    expect(plainLinks.amazonUrl).not.toContain('tag=');
+  });
+
+  it('loads config/affiliate.json with env overrides and builds buyback + gear offers', () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'pk-aff-test-'));
+    try {
+      fs.mkdirSync(path.join(tmpDir, 'config'), { recursive: true });
+      fs.writeFileSync(
+        path.join(tmpDir, 'config', 'affiliate.json'),
+        JSON.stringify({
+          amazonAssociateTag: 'file-tag-22',
+          buyback: { toretokuUrl: 'https://px.a8.net/svt/ejp?a8mat=file' },
+        }),
+        'utf8',
+      );
+
+      const loaded = loadAffiliateConfig(tmpDir, {
+        AMAZON_ASSOCIATE_TAG: 'env-tag-22',
+        AFFILIATE_BUYBACK_MOETAKU_URL: 'https://px.a8.net/svt/ejp?a8mat=env',
+      });
+
+      expect(loaded.amazonAssociateTag).toBe('env-tag-22');
+      expect(loaded.buyback.toretokuUrl).toBe('https://px.a8.net/svt/ejp?a8mat=file');
+      expect(loaded.buyback.moetakuUrl).toBe('https://px.a8.net/svt/ejp?a8mat=env');
+
+      const buyback = getBuybackAffiliateOffers(loaded);
+      expect(buyback).toHaveLength(4);
+      expect(buyback.find((b) => b.id === 'toretoku')?.isAffiliateActive).toBe(true);
+      expect(buyback.find((b) => b.id === 'surugaya')?.isAffiliateActive).toBe(false);
+
+      const collectibleGear = getProtectionGearOffers(loaded, 'collectible');
+      expect(collectibleGear).toHaveLength(3);
+      expect(collectibleGear[0].amazonUrl).toContain('tag=env-tag-22');
+
+      const deckGear = getProtectionGearOffers(loaded, 'deck');
+      expect(deckGear).toHaveLength(3);
+      expect(deckGear[0].name).toContain('スリーブ');
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+});

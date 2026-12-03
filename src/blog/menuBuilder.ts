@@ -1,3 +1,12 @@
+import {
+  AffiliateConfig,
+  buildAffiliateAmazonUrl,
+  EMPTY_AFFILIATE_CONFIG,
+  getBuybackAffiliateOffers,
+  getProtectionGearOffers,
+  wrapRakutenAffiliateUrl,
+  wrapYahooAffiliateUrl,
+} from '@/blog/affiliate';
 import { escapeHtml } from '@/blog/compliance';
 
 export interface NavMenuItem {
@@ -413,6 +422,34 @@ body {
   transition: transform 0.3s ease;
 }
 
+/* 記事内 大型カード画像・目次 */
+.pk-card-hero,
+.pk-card-gallery-img,
+.pk-card-row-img {
+  transition: transform 0.25s ease, box-shadow 0.25s ease !important;
+}
+
+.pk-card-hero:hover,
+.pk-card-gallery-img:hover,
+.pk-card-row-img:hover {
+  transform: scale(1.03);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16) !important;
+}
+
+.pk-toc a:hover {
+  text-decoration: underline !important;
+  color: #b45309 !important;
+}
+
+@media (max-width: 640px) {
+  .pk-card-hero,
+  .pk-card-row-img {
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: 300px;
+  }
+}
+
 .article-title a {
   font-size: 20px !important;
   font-weight: 800 !important;
@@ -484,4 +521,52 @@ body {
   }
 }
 `;
+}
+
+export function buildAffiliateSidebarWidgetHtml(
+  config: AffiliateConfig = EMPTY_AFFILIATE_CONFIG,
+): string {
+  const buybackOffers = getBuybackAffiliateOffers(config);
+  const gearOffers = getProtectionGearOffers(config, 'collectible');
+  const cardSearchYahoo = wrapYahooAffiliateUrl(
+    'https://shopping.yahoo.co.jp/search?p=' + encodeURIComponent('ポケモンカード シングル'),
+    config,
+  );
+  const cardSearchRakuten = wrapRakutenAffiliateUrl(
+    'https://search.rakuten.co.jp/search/mall/' + encodeURIComponent('ポケモンカード シングル') + '/',
+    config,
+  );
+  const cardSearchAmazon = buildAffiliateAmazonUrl('ポケモンカード シングル 高額', config);
+
+  const buybackItemsHtml = buybackOffers
+    .map(
+      (offer) =>
+        `<a href="${escapeHtml(offer.url)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="display:block;padding:8px 10px;margin-bottom:7px;background:#ffffff;border:1px solid #fcd34d;border-radius:6px;text-decoration:none;color:#0f172a;"><div style="font-size:12.5px;font-weight:800;color:#b45309;">▶ ${escapeHtml(offer.name)}</div><div style="font-size:11px;color:#475569;margin-top:2px;">${escapeHtml(offer.badge)}｜${escapeHtml(offer.targetUser)}</div></a>`,
+    )
+    .join('\n  ');
+
+  const gearItemsHtml = gearOffers
+    .map(
+      (gear) =>
+        `<div style="padding:7px 9px;margin-bottom:6px;background:#ffffff;border:1px solid #e2e8f0;border-radius:6px;"><div style="font-size:11.5px;font-weight:700;color:#0f172a;margin-bottom:4px;">${escapeHtml(gear.name)}</div><div style="display:flex;gap:5px;"><a href="${escapeHtml(gear.amazonUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="flex:1;text-align:center;padding:3px 0;background:#fffbeb;color:#b45309;border:1px solid #fcd34d;border-radius:4px;font-size:10.5px;font-weight:700;text-decoration:none;">Amazon</a><a href="${escapeHtml(gear.rakutenUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="flex:1;text-align:center;padding:3px 0;background:#fff1f2;color:#be123c;border:1px solid #fda4af;border-radius:4px;font-size:10.5px;font-weight:700;text-decoration:none;">楽天</a><a href="${escapeHtml(gear.yahooUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="flex:1;text-align:center;padding:3px 0;background:#fef2f2;color:#b91c1c;border:1px solid #fca5a5;border-radius:4px;font-size:10.5px;font-weight:700;text-decoration:none;">Yahoo!</a></div></div>`,
+    )
+    .join('\n  ');
+
+  return `<!-- ========================================================
+     【Livedoor サイドバー / 記事下フリーエリア用】アフィリエイト収益化ウィジェット (PR)
+     管理画面:「ブログ設定」>「ブログパーツ」>「フリーエリア」へ貼付
+     ======================================================== -->
+<div class="pk-affiliate-widget" style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:12px;font-family:sans-serif;">
+  <div style="font-size:10px;color:#64748b;margin-bottom:6px;">※PR（アフィリエイト広告を含みます）</div>
+  <div style="font-size:13px;font-weight:800;color:#0f172a;border-left:4px solid #f59e0b;padding-left:8px;margin-bottom:8px;">💰 おすすめポケカ宅配買取</div>
+  ${buybackItemsHtml}
+  <div style="font-size:13px;font-weight:800;color:#0f172a;border-left:4px solid #2563eb;padding-left:8px;margin:12px 0 8px 0;">🛒 ECモールで最安カードを探す</div>
+  <div style="display:flex;gap:6px;margin-bottom:12px;">
+    <a href="${escapeHtml(cardSearchYahoo)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="flex:1;text-align:center;padding:7px 4px;background:#fef2f2;color:#b91c1c;border:1px solid #fca5a5;border-radius:5px;font-size:11.5px;font-weight:700;text-decoration:none;">Yahoo!</a>
+    <a href="${escapeHtml(cardSearchRakuten)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="flex:1;text-align:center;padding:7px 4px;background:#fff1f2;color:#be123c;border:1px solid #fda4af;border-radius:5px;font-size:11.5px;font-weight:700;text-decoration:none;">楽天</a>
+    <a href="${escapeHtml(cardSearchAmazon)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="flex:1;text-align:center;padding:7px 4px;background:#fffbeb;color:#b45309;border:1px solid #fcd34d;border-radius:5px;font-size:11.5px;font-weight:700;text-decoration:none;">Amazon</a>
+  </div>
+  <div style="font-size:13px;font-weight:800;color:#0f172a;border-left:4px solid #059669;padding-left:8px;margin:0 0 8px 0;">🛡️ カード傷・反り防止グッズ</div>
+  ${gearItemsHtml}
+</div>`;
 }

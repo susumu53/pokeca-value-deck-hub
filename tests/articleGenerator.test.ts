@@ -47,6 +47,11 @@ describe('articleGenerator and publishHistory', () => {
       ).toBe(true);
       expect(article.htmlBody).toContain('data-compliance="pr-disclosure"');
       expect(article.htmlBody).toContain('data-compliance="financial-disclaimer"');
+      expect(article.htmlBody).toContain('30秒でわかる');
+      expect(article.htmlBody).toContain('この記事のもくじ');
+      expect(article.htmlBody).toContain('かんたん用語ガイド');
+      expect(article.htmlBody).toContain('rel="sponsored nofollow noopener noreferrer"');
+      expect(article.htmlBody).not.toContain('width:84px');
       expect(article.htmlBody).not.toContain('<script');
       expect(article.generatedBy).toBe('rule-based');
 
@@ -57,6 +62,9 @@ describe('articleGenerator and publishHistory', () => {
       if (articleType === 'high-value-ranking' || articleType === 'card-valuation') {
         expect(article.htmlBody).toContain('トレチャート');
         expect(article.htmlBody).toContain('PriceCharting');
+      }
+      if (articleType === 'card-valuation') {
+        expect(article.htmlBody).toContain('FEATURED CARD ANALYTICS');
       }
     }
 
@@ -71,6 +79,11 @@ describe('articleGenerator and publishHistory', () => {
     expect(withThumb.htmlBody).toContain(
       'src="https://livedoor.blogimg.jp/ranking000-kmxqorh8/imgs/test/eyecatch.png"',
     );
+    const firstImgMatch = withThumb.htmlBody.match(/<img\b[^>]*src="([^"]+)"/i);
+    expect(firstImgMatch?.[1]).toBe(
+      'https://livedoor.blogimg.jp/ranking000-kmxqorh8/imgs/test/eyecatch.png',
+    );
+    expect(withThumb.htmlBody).toMatch(/width:(180px|100%;max-width:210px|230px)/);
   });
 
   it('selects unposted card and unposted historical case first, then rotates oldest', () => {
