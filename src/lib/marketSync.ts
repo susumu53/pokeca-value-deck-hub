@@ -1,4 +1,5 @@
 import {
+  BookoffBuybackItem,
   GradedPriceEntry,
   GradeType,
   LiveMarketSnapshotEntry,
@@ -291,8 +292,18 @@ export function selectBestYahooItem(
 export function mergePhysicalCardWithSnapshot(
   card: PhysicalCard,
   snapshotEntry?: LiveMarketSnapshotEntry,
+  bookoffMatch?: BookoffBuybackItem | null,
 ): PhysicalCard {
+  const validBookoffPrice = (shopMin: number | null): number | null => {
+    if (!bookoffMatch || !(bookoffMatch.buybackPrice > 0)) return null;
+    if (shopMin !== null && shopMin > 0 && bookoffMatch.buybackPrice >= shopMin * 1.15) {
+      return null;
+    }
+    return bookoffMatch.buybackPrice;
+  };
+
   if (!snapshotEntry) {
+    const bookoffBid = validBookoffPrice(card.ungraded.shopMinPrice);
     const demoEvidence: MarketEvidence = {
       isLive: false,
       sourceType: 'demo_seed',
@@ -301,10 +312,20 @@ export function mergePhysicalCardWithSnapshot(
       thumbnailUrl: null,
       fetchedAt: null,
       note: 'MVPデモ試算値（Yahoo!ショッピング・楽天APIまたはCSV同期を実行すると実測価格・画像・根拠リンクへ自動切替されます）',
+      ...(bookoffBid !== null
+        ? {
+            buybackSource: 'BOOKOFF公式高価買取リスト',
+            buybackEvidenceUrl: 'https://www.bookoff.co.jp/selllist/tcg/index.html',
+          }
+        : {}),
     };
 
     return {
       ...card,
+      ungraded: {
+        ...card.ungraded,
+        buybackMaxPrice: bookoffBid ?? card.ungraded.buybackMaxPrice,
+      },
       marketEvidence: demoEvidence,
     };
   }
@@ -341,6 +362,11 @@ export function mergePhysicalCardWithSnapshot(
     }
   }
 
+  const bookoffBid = validBookoffPrice(nextShopMin);
+  if (bookoffBid !== null && snapshotEntry.buybackMaxPrice === undefined) {
+    nextBuybackMax = bookoffBid;
+  }
+
   const nextStock =
     snapshotEntry.stockCount !== undefined ? snapshotEntry.stockCount : card.ungraded.stockCount;
 
@@ -367,6 +393,12 @@ export function mergePhysicalCardWithSnapshot(
     shopMedianPrice: snapshotEntry.shopMedianPrice ?? null,
     shopMaxPrice: snapshotEntry.shopMaxPrice ?? null,
     shopListings: snapshotEntry.shopListings,
+    ...(bookoffBid !== null && snapshotEntry.buybackMaxPrice === undefined
+      ? {
+          buybackSource: 'BOOKOFF公式高価買取リスト',
+          buybackEvidenceUrl: 'https://www.bookoff.co.jp/selllist/tcg/index.html',
+        }
+      : {}),
   };
 
   return {

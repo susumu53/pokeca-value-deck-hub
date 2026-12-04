@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { PHYSICAL_CARDS } from '@/data/physicalCards';
 import { getPhysicalCardById } from '@/lib/repository';
 import {
   buildAmazonSearchUrl,
@@ -242,8 +243,8 @@ describe('marketSync', () => {
   });
 
   it('nullifies contradictory seed buyback, stale flea median, and inverted graded prices when live shopMinPrice updates', () => {
-    const lillieCard = getPhysicalCardById('m1l-091-lillie-determination-sar')!;
-    const mergedLillie = mergePhysicalCardWithSnapshot(lillieCard, {
+    const lillieSeed = PHYSICAL_CARDS.find((c) => c.id === 'm1l-091-lillie-determination-sar')!;
+    const mergedLillie = mergePhysicalCardWithSnapshot(lillieSeed, {
       sourceType: 'yahoo_api',
       shopMinPrice: 12001,
       shopMedianPrice: 21010,

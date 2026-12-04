@@ -5,9 +5,12 @@ import liveSnapshotRaw from '@/data/liveMarketSnapshot.json';
 import liveTcgdexRaw from '@/data/liveTcgdexSnapshot.json';
 import liveLimitlessRaw from '@/data/liveLimitlessSnapshot.json';
 import liveFeedsRaw from '@/data/liveFeedsSnapshot.json';
+import liveBookoffRaw from '@/data/liveBookoffSnapshot.json';
+import { matchBookoffItemForCard } from '@/lib/bookoffParser';
 import { mergePhysicalCardWithSnapshot } from '@/lib/marketSync';
 import {
   DeckArchetype,
+  LiveBookoffSnapshot,
   LiveFeedsSnapshot,
   LiveLimitlessSnapshot,
   LiveMarketSnapshot,
@@ -29,6 +32,17 @@ const liveSnapshot = liveSnapshotRaw as unknown as LiveMarketSnapshot;
 const liveTcgdex = liveTcgdexRaw as unknown as LiveTcgdexSnapshot;
 const liveLimitless = liveLimitlessRaw as unknown as LiveLimitlessSnapshot;
 const liveFeeds = liveFeedsRaw as unknown as LiveFeedsSnapshot;
+const liveBookoff = liveBookoffRaw as unknown as LiveBookoffSnapshot;
+const logicalNameMap = new Map(LOGICAL_CARDS.map((card) => [card.id, card.name]));
+
+function mergeCard(card: PhysicalCard): PhysicalCard {
+  const bookoffMatch = matchBookoffItemForCard(
+    card,
+    liveBookoff.items ?? [],
+    logicalNameMap.get(card.logicalCardId),
+  );
+  return mergePhysicalCardWithSnapshot(card, liveSnapshot.cards?.[card.id], bookoffMatch);
+}
 
 export function getLogicalCards(): LogicalCard[] {
   return LOGICAL_CARDS;
@@ -39,21 +53,17 @@ export function getLogicalCardById(id: string): LogicalCard | undefined {
 }
 
 export function getPhysicalCards(): PhysicalCard[] {
-  return PHYSICAL_CARDS.map((card) =>
-    mergePhysicalCardWithSnapshot(card, liveSnapshot.cards?.[card.id]),
-  );
+  return PHYSICAL_CARDS.map(mergeCard);
 }
 
 export function getPhysicalCardById(id: string): PhysicalCard | undefined {
   const found = PHYSICAL_CARDS.find((card) => card.id === id);
   if (!found) return undefined;
-  return mergePhysicalCardWithSnapshot(found, liveSnapshot.cards?.[found.id]);
+  return mergeCard(found);
 }
 
 export function getPhysicalCardsByLogicalId(logicalCardId: string): PhysicalCard[] {
-  return PHYSICAL_CARDS.filter((card) => card.logicalCardId === logicalCardId).map((card) =>
-    mergePhysicalCardWithSnapshot(card, liveSnapshot.cards?.[card.id]),
-  );
+  return PHYSICAL_CARDS.filter((card) => card.logicalCardId === logicalCardId).map(mergeCard);
 }
 
 export function getDecks(): DeckArchetype[] {
@@ -86,6 +96,10 @@ export function getFeedsSnapshot(): LiveFeedsSnapshot {
   return liveFeeds;
 }
 
+export function getBookoffSnapshot(): LiveBookoffSnapshot {
+  return liveBookoff;
+}
+
 export interface LiveSyncSummary {
   liveMarketCardCount: number;
   liveThumbnailCount: number;
@@ -94,6 +108,7 @@ export interface LiveSyncSummary {
   limitlessTournamentCount: number;
   limitlessPlayerCount: number;
   feedArticleCount: number;
+  bookoffBuybackCount: number;
   latestUpdatedAt: string | null;
 }
 
@@ -104,6 +119,7 @@ export function getLiveSyncSummary(): LiveSyncSummary {
     liveTcgdex.updatedAt,
     liveLimitless.updatedAt,
     liveFeeds.updatedAt,
+    liveBookoff.updatedAt,
   ].filter((t): t is string => Boolean(t));
 
   timestamps.sort((a, b) => b.localeCompare(a));
@@ -116,6 +132,7 @@ export function getLiveSyncSummary(): LiveSyncSummary {
     limitlessTournamentCount: liveLimitless.sampleTournaments ?? 0,
     limitlessPlayerCount: liveLimitless.samplePlayers ?? 0,
     feedArticleCount: liveFeeds.items?.length ?? 0,
+    bookoffBuybackCount: liveBookoff.items?.length ?? 0,
     latestUpdatedAt: timestamps[0] ?? null,
   };
 }

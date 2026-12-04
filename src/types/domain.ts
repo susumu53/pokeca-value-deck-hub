@@ -70,6 +70,8 @@ export interface MarketEvidence {
   shopMedianPrice?: number | null;
   shopMaxPrice?: number | null;
   shopListings?: ShopListingOffer[];
+  buybackSource?: string | null;
+  buybackEvidenceUrl?: string | null;
 }
 
 export interface LiveMarketSnapshotEntry {
@@ -259,4 +261,24 @@ export interface FeedArticleItem {
 export interface LiveFeedsSnapshot {
   updatedAt: string | null;
   items: FeedArticleItem[];
+}
+
+export interface BookoffBuybackItem {
+  title: string;
+  rarity: string | null;
+  cardNumber: string | null;
+  setCode: string | null;
+  setName: string | null;
+  rawCode: string;
+  buybackPrice: number;
+}
+
+export interface LiveBookoffSnapshot {
+  updatedAt: string | null;
+  source: string;
+  sourceUrl: string;
+  sourceUpdatedDate: string | null;
+  totalPages: number;
+  totalPokemonItems: number;
+  items: BookoffBuybackItem[];
 }

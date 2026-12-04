@@ -131,6 +131,14 @@ export const ECOSYSTEM_SOURCES: EcosystemSource[] = [
     summary: '全国カードショップの買取価格・販売相場比較の横断参照先。',
   },
   {
+    id: 'bookoff-tcg-selllist',
+    name: 'BOOKOFF公式 トレカ高価買取リスト',
+    category: 'jp_market',
+    integrationMode: 'live_api',
+    url: 'https://www.bookoff.co.jp/selllist/tcg/index.html',
+    summary: 'BOOKOFF公式のトレーディングカード高価買取リストからポケモンカード実測買取価格を自動取得。',
+  },
+  {
     id: 'pokeca-chart',
     name: 'ポケカチャート（みんなのポケカ相場 GR）',
     category: 'jp_market',
@@ -279,6 +287,13 @@ export function buildCardCrossCheckLinks(
       badge: '買取比較',
       url: `https://tradecard.jp/`,
       description: '店舗買取表比較',
+    },
+    {
+      id: 'bookoff-selllist',
+      name: 'BOOKOFF公式買取表',
+      badge: '公式買取実測',
+      url: 'https://www.bookoff.co.jp/selllist/tcg/index.html',
+      description: '公式高価買取リスト',
     },
     {
       id: 'pokeca-chart',

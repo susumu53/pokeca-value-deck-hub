@@ -3,6 +3,7 @@ import {
   buildCardAffiliateLinks,
   BuybackAffiliateOffer,
   EMPTY_AFFILIATE_CONFIG,
+  getBuybackAffiliateOffers,
   ProtectionGearOffer,
   wrapYahooAffiliateUrl,
 } from '@/blog/affiliate';
@@ -11,7 +12,11 @@ import { GeneratedArticle } from '@/blog/types';
 import { CrossCheckLink } from '@/data/referenceEcosystem';
 import { CardFinancialProfile } from '@/lib/financialMetrics';
 import { formatPct, formatYen, getOfficialCardSearchUrl, RARITY_LABELS } from '@/lib/format';
-import { LiveFeedsSnapshot, LiveLimitlessSnapshot } from '@/types/domain';
+import {
+  LiveBookoffSnapshot,
+  LiveFeedsSnapshot,
+  LiveLimitlessSnapshot,
+} from '@/types/domain';
 
 export interface KpiItem {
   label: string;
@@ -519,8 +524,11 @@ export function renderShopComparisonCard(
     shopCompareHtml = `<div style="margin:8px 0 10px 0;padding:8px 10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;"><span style="font-size:12px;font-weight:800;color:#0f172a;">🏬 Yahoo!ショップ別 実売価格比較（全${profile.stockCount}件中 上位${Math.min(4, listings.length)}店）</span>${savingsBadge}</div><div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-family:sans-serif;"><thead><tr style="background:#e2e8f0;color:#334155;font-size:11px;"><th style="padding:4px 8px;text-align:left;">ショップ名</th><th style="padding:4px 8px;text-align:right;">販売価格</th><th style="padding:4px 8px;text-align:right;">最安比</th><th style="padding:4px 8px;text-align:center;">商品ページ</th></tr></thead><tbody>${rowsHtml}</tbody></table></div></div>`;
   }
 
+  const bidLabel = evidence?.buybackSource
+    ? `公式買取(${evidence.buybackSource}):`
+    : '買取上限目安:';
   const priceRowHtml = hasBuyback
-    ? `<div style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px 0;"><div style="padding:5px 9px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;font-size:12px;color:#334155;">実売最安: <strong style="color:#0f172a;">${escapeHtml(formatYen(profile.askPrice))}</strong></div><div style="padding:5px 9px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;font-size:12px;color:#334155;">他店/フリマ中央: <strong style="color:#1e40af;">${escapeHtml(formatYen(profile.midPrice))}</strong></div><div style="padding:5px 9px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:6px;font-size:12px;color:#166534;">買取上限目安: <strong style="color:#15803d;">${escapeHtml(formatYen(profile.bidPrice))}</strong></div></div>`
+    ? `<div style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px 0;"><div style="padding:5px 9px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;font-size:12px;color:#334155;">実売最安: <strong style="color:#0f172a;">${escapeHtml(formatYen(profile.askPrice))}</strong></div><div style="padding:5px 9px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;font-size:12px;color:#334155;">他店/フリマ中央: <strong style="color:#1e40af;">${escapeHtml(formatYen(profile.midPrice))}</strong></div><div style="padding:5px 9px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:6px;font-size:12px;color:#166534;">${escapeHtml(bidLabel)} <strong style="color:#15803d;">${escapeHtml(formatYen(profile.bidPrice))}</strong></div></div>`
     : `<div style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px 0;"><div style="padding:5px 9px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;font-size:12px;color:#334155;">実売最安: <strong style="color:#0f172a;">${escapeHtml(formatYen(profile.askPrice))}</strong></div><div style="padding:5px 9px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;font-size:12px;color:#334155;">ショップ中央値: <strong style="color:#1e40af;">${escapeHtml(formatYen(evidence?.shopMedianPrice ?? profile.midPrice))}</strong></div></div>`;
 
   return `<div style="display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;padding:15px 16px;margin:12px 0;background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">${thumbHtml}<div style="flex:1 1 280px;"><div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px;"><span style="font-size:16.5px;font-weight:900;color:#0f172a;">${escapeHtml(logicalCard.name)}</span><span style="font-size:12px;color:#475569;font-weight:700;">[${escapeHtml(physicalCard.setCode)} ${escapeHtml(physicalCard.cardNumber)} / ${escapeHtml(rarityLabel)}]</span>${statusBadge}${renderChangeBadge(profile.change30dPct)}</div><div style="font-size:11.5px;color:#64748b;margin-bottom:8px;">収録: ${escapeHtml(physicalCard.setName)}（${escapeHtml(physicalCard.releaseDate)}発売） ／ レギュ: ${escapeHtml(profile.regulationRisk)} ／ 出典: ${escapeHtml(profile.quoteSourceLabel)}</div>${analysisHtml}${priceRowHtml}${shopCompareHtml}${renderCardCtaButtons(links, officialUrl, evidence?.shopName ?? null)}</div></div>`;
@@ -662,6 +670,59 @@ export function renderLiveTournamentNewsSection(
         )
       : ''
   }`;
+}
+
+export function renderBookoffBuybackSection(
+  snapshot: LiveBookoffSnapshot,
+  limit: number = 12,
+  affiliateConfig: AffiliateConfig = EMPTY_AFFILIATE_CONFIG,
+  anchorId?: string,
+): string {
+  const items = (snapshot.items ?? []).slice(0, limit);
+  if (items.length === 0) {
+    return '';
+  }
+
+  const rows: TableCell[][] = items.map((item, idx) => {
+    const metaParts = [
+      item.rarity ?? '-',
+      item.cardNumber ? `[${item.cardNumber}]` : '',
+      item.setCode ?? '',
+      item.setName ?? '',
+    ].filter(Boolean);
+    return [
+      { text: `${idx + 1}`, align: 'center' },
+      { html: `<strong>${escapeHtml(item.title)}</strong>` },
+      { html: `<span style="font-size:12px;color:#475569;">${escapeHtml(metaParts.join(' '))}</span>` },
+      {
+        html: `<strong style="color:#15803d;">${escapeHtml(formatYen(item.buybackPrice))}</strong>`,
+        align: 'right',
+      },
+    ];
+  });
+
+  const bookoffOffer = getBuybackAffiliateOffers(affiliateConfig).find((o) => o.id === 'bookoff');
+  const ctaHtml = bookoffOffer
+    ? `<div style="margin:10px 0 18px 0;padding:12px 14px;background:#fffbeb;border:1px solid #fcd34d;border-radius:8px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;"><div style="font-size:12px;color:#475569;line-height:1.55;"><div>※ 出典: <a href="${escapeHtml(snapshot.sourceUrl)}" target="_blank" rel="nofollow noopener noreferrer" style="color:#1e40af;font-weight:700;">BOOKOFF公式 トレカ高価買取リスト</a>（公式サイト更新日: ${escapeHtml(snapshot.sourceUpdatedDate ?? '-')} ／ 全${snapshot.totalPokemonItems}件中 上位${items.length}件を表示）</div><div>※ 店舗や状態により買取価格は異なります。買取価格は予告なく変更される場合があります。</div></div><div style="flex-shrink:0;"><a href="${escapeHtml(bookoffOffer.url)}" target="_blank" rel="${SPONSORED_REL}" style="display:inline-block;padding:9px 14px;background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);color:#fbbf24;border:1px solid #f59e0b;border-radius:6px;text-decoration:none;font-size:12.5px;font-weight:800;">📘 ブックオフ公式宅配買取で見積もる (PR) ▶</a>${
+        bookoffOffer.beaconUrl
+          ? `<img src="${escapeHtml(bookoffOffer.beaconUrl)}" width="1" height="1" alt="" style="width:1px;height:1px;border:0;display:inline;" />`
+          : ''
+      }</div></div>`
+    : '';
+
+  return `${renderSectionHeading(
+    '📘 ブックオフ公式 高価買取リスト（ポケモンカード最新実測）',
+    `公式サイト掲載${snapshot.totalPokemonItems}件から高額買取上位${items.length}枚を自動集計`,
+    anchorId,
+  )}${renderResponsiveTable(
+    [
+      { label: '#', align: 'center' },
+      { label: 'カード名' },
+      { label: 'レアリティ・収録パック' },
+      { label: '公式買取価格', align: 'right' },
+    ],
+    rows,
+  )}${ctaHtml}`;
 }
 
 export function renderCrossCheckLinksBox(

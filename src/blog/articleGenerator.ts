@@ -13,6 +13,7 @@ import {
 } from '@/blog/compliance';
 import { GeminiEnhanceOptions, generateEditorialCommentary } from '@/blog/geminiEnhancer';
 import {
+  renderBookoffBuybackSection,
   renderBuybackAffiliateBox,
   renderCalloutBox,
   renderCardEyecatchBanner,
@@ -66,6 +67,7 @@ import {
 } from '@/lib/marketIntelligence';
 import { BUYBACK_GUIDES } from '@/lib/payoutSimulator';
 import {
+  getBookoffSnapshot,
   getDecks,
   getFeedsSnapshot,
   getLimitlessSnapshot,
@@ -73,7 +75,11 @@ import {
   getPhysicalCards,
   getTcgdexSnapshot,
 } from '@/lib/repository';
-import { LiveFeedsSnapshot, LiveLimitlessSnapshot } from '@/types/domain';
+import {
+  LiveBookoffSnapshot,
+  LiveFeedsSnapshot,
+  LiveLimitlessSnapshot,
+} from '@/types/domain';
 
 export const ARTICLE_CATEGORY_MAP: Record<BlogArticleType, string> = {
   'high-value-ranking': '高額ランキング',
@@ -181,7 +187,7 @@ export function resolveAutoArticleType(asOfDateJst: string): BlogArticleType {
 function buildSourceNotes(extraNotes: string[] = []): string[] {
   return [
     ...extraNotes,
-    '価格ソース: Yahoo!ショッピング商品検索API V3（複数店舗実測）／ 楽天市場API ／ 手動CSV（買取未実測の銘柄は「未実測」として分離表示）',
+    '価格ソース: Yahoo!ショッピング商品検索API V3（複数店舗実測）／ BOOKOFF公式高価買取リスト ／ 楽天市場API ／ 手動CSV（買取未実測の銘柄は「未実測」として分離表示）',
     '大会メタ・カード詳細・新弾情報: Limitless TCG API / TCGdex API / 国内ポケカメディア公式RSS（ポケカ飯・ポケカブック等）',
   ];
 }
@@ -288,6 +294,7 @@ async function generateHighValueRankingArticle(
   summary: MarketIndexSummary,
   limitless: LiveLimitlessSnapshot,
   feeds: LiveFeedsSnapshot,
+  bookoff: LiveBookoffSnapshot,
   globalMetricsMap: Map<string, CardGlobalMetric>,
   options: GenerateBlogArticleOptions,
   affiliateConfig: AffiliateConfig,
@@ -373,6 +380,7 @@ async function generateHighValueRankingArticle(
       { id: 'sec-deals', label: 'ショップ選びで数千円〜1万円以上得する実売価格差一覧' },
       { id: 'sec-ranking', label: '高額ポケカランキング TOP10（整合済み比較表）' },
       { id: 'sec-cards-detail', label: '上位カードの画像・複数ショップ比較＆詳細解説' },
+      { id: 'sec-bookoff', label: 'ブックオフ公式 高価買取リスト（最新実測TOP12）' },
       { id: 'sec-news', label: '最新大会・環境ニュース（公式RSS × 海外集計）' },
       { id: 'sec-buyback', label: '高額売却＆専門通販のおすすめ宅配買取（PR）' },
       { id: 'sec-gear', label: '高額カードを守る必須保護グッズ（PR）' },
@@ -438,6 +446,7 @@ async function generateHighValueRankingArticle(
       'sec-cards-detail',
       5,
     ),
+    renderBookoffBuybackSection(bookoff, 12, affiliateConfig, 'sec-bookoff'),
     renderLiveTournamentNewsSection(limitless, feeds, 'sec-news'),
     renderBuybackAffiliateBox(
       getBuybackAffiliateOffers(affiliateConfig),
@@ -473,6 +482,7 @@ async function generateSpreadExitArticle(
   summary: MarketIndexSummary,
   limitless: LiveLimitlessSnapshot,
   feeds: LiveFeedsSnapshot,
+  bookoff: LiveBookoffSnapshot,
   globalMetricsMap: Map<string, CardGlobalMetric>,
   options: GenerateBlogArticleOptions,
   affiliateConfig: AffiliateConfig,
@@ -588,6 +598,7 @@ async function generateSpreadExitArticle(
       { id: 'sec-best-liq', label: '値差が小さい高換金ランキング TOP6' },
       { id: 'sec-payout', label: 'フリマ vs 買取 実質手取り比較シミュレーション' },
       { id: 'sec-cards-detail', label: '対象カードの複数ショップ実勢比較' },
+      { id: 'sec-bookoff', label: 'ブックオフ公式 高価買取リスト（最新実測TOP12）' },
       { id: 'sec-buyback', label: '目的別おすすめトレカ宅配買取（PR）' },
       { id: 'sec-news', label: '直近大会・環境ニュース速報' },
     ]),
@@ -674,6 +685,7 @@ async function generateSpreadExitArticle(
       ],
       guideRows,
     ),
+    renderBookoffBuybackSection(bookoff, 12, affiliateConfig, 'sec-bookoff'),
     renderBuybackAffiliateBox(
       getBuybackAffiliateOffers(affiliateConfig),
       '💰 手間なく高値で売りたい方へ！おすすめトレカ宅配買取（PR）',
@@ -1763,6 +1775,7 @@ async function generateDailyMarketArticle(
   summary: MarketIndexSummary,
   limitless: LiveLimitlessSnapshot,
   feeds: LiveFeedsSnapshot,
+  bookoff: LiveBookoffSnapshot,
   globalMetricsMap: Map<string, CardGlobalMetric>,
   options: GenerateBlogArticleOptions,
   affiliateConfig: AffiliateConfig,
@@ -1840,6 +1853,7 @@ async function generateDailyMarketArticle(
       { id: 'sec-news', label: '国内RSS＆海外大会 最新環境レポート' },
       { id: 'sec-sectors', label: 'タイプ別＆モメンタム上位一覧表' },
       { id: 'sec-cards-detail', label: '注目モメンタムカードのショップ比較＆解説' },
+      { id: 'sec-bookoff', label: 'ブックオフ公式 高価買取リスト（最新実測TOP12）' },
       { id: 'sec-buyback', label: '利益確定に使える宅配買取比較（PR）' },
     ]),
     `<p style="font-size:15px;line-height:1.8;color:#1e293b;margin:0 0 14px 0;">${escapeHtml(commentary.leadParagraph)}</p>`,
@@ -1912,6 +1926,7 @@ async function generateDailyMarketArticle(
       'sec-cards-detail',
       4,
     ),
+    renderBookoffBuybackSection(bookoff, 12, affiliateConfig, 'sec-bookoff'),
     renderBuybackAffiliateBox(
       getBuybackAffiliateOffers(affiliateConfig),
       '💰 相場上昇時の整理・利益確定に！おすすめ宅配買取比較（PR）',
@@ -1957,6 +1972,7 @@ export async function generateBlogArticle(
   const limitless = getLimitlessSnapshot();
   const feeds = getFeedsSnapshot();
   const tcgdex = getTcgdexSnapshot();
+  const bookoff = getBookoffSnapshot();
   const profiles = buildAllFinancialProfiles(logicalCards, physicalCards, decks);
   const summary = buildMarketIndexSummary(profiles, limitless, feeds, tcgdex, asOfDateJst);
   const eurJpyRate = resolveEurJpyRate();
@@ -1972,6 +1988,7 @@ export async function generateBlogArticle(
         summary,
         limitless,
         feeds,
+        bookoff,
         globalMetricsMap,
         options,
         affiliateConfig,
@@ -1985,6 +2002,7 @@ export async function generateBlogArticle(
         summary,
         limitless,
         feeds,
+        bookoff,
         globalMetricsMap,
         options,
         affiliateConfig,
@@ -2061,6 +2079,7 @@ export async function generateBlogArticle(
         summary,
         limitless,
         feeds,
+        bookoff,
         globalMetricsMap,
         options,
         affiliateConfig,
