@@ -16,12 +16,17 @@ export interface AffiliateConfig {
   moshimoYahooAId: string;
   buyback: {
     toretokuUrl: string;
+    toretokuBeaconUrl?: string;
     moetakuUrl: string;
+    moetakuBeaconUrl?: string;
+    bookoffUrl?: string;
+    bookoffBeaconUrl?: string;
     surugayaUrl: string;
     yuyuteiUrl: string;
   };
   shops: {
     cardbellUrl: string;
+    cardbellBeaconUrl?: string;
   };
 }
 
@@ -33,13 +38,14 @@ export interface CardAffiliateLinks {
 }
 
 export interface BuybackAffiliateOffer {
-  id: 'toretoku' | 'moetaku' | 'surugaya' | 'yuyutei';
+  id: 'toretoku' | 'moetaku' | 'bookoff' | 'cardbell' | 'surugaya' | 'yuyutei';
   name: string;
   badge: string;
   targetUser: string;
   strength: string;
   ctaLabel: string;
   url: string;
+  beaconUrl?: string;
   isAffiliateActive: boolean;
 }
 
@@ -63,12 +69,17 @@ export const EMPTY_AFFILIATE_CONFIG: AffiliateConfig = {
   moshimoYahooAId: '',
   buyback: {
     toretokuUrl: '',
+    toretokuBeaconUrl: '',
     moetakuUrl: '',
+    moetakuBeaconUrl: '',
+    bookoffUrl: '',
+    bookoffBeaconUrl: '',
     surugayaUrl: '',
     yuyuteiUrl: '',
   },
   shops: {
     cardbellUrl: '',
+    cardbellBeaconUrl: '',
   },
 };
 
@@ -111,8 +122,19 @@ export function loadAffiliateConfig(
     buyback: {
       toretokuUrl:
         cleanStr(env.AFFILIATE_BUYBACK_TORETOKU_URL) || cleanStr(fileCfg.buyback?.toretokuUrl),
+      toretokuBeaconUrl:
+        cleanStr(env.AFFILIATE_BUYBACK_TORETOKU_BEACON_URL) ||
+        cleanStr(fileCfg.buyback?.toretokuBeaconUrl),
       moetakuUrl:
         cleanStr(env.AFFILIATE_BUYBACK_MOETAKU_URL) || cleanStr(fileCfg.buyback?.moetakuUrl),
+      moetakuBeaconUrl:
+        cleanStr(env.AFFILIATE_BUYBACK_MOETAKU_BEACON_URL) ||
+        cleanStr(fileCfg.buyback?.moetakuBeaconUrl),
+      bookoffUrl:
+        cleanStr(env.AFFILIATE_BUYBACK_BOOKOFF_URL) || cleanStr(fileCfg.buyback?.bookoffUrl),
+      bookoffBeaconUrl:
+        cleanStr(env.AFFILIATE_BUYBACK_BOOKOFF_BEACON_URL) ||
+        cleanStr(fileCfg.buyback?.bookoffBeaconUrl),
       surugayaUrl:
         cleanStr(env.AFFILIATE_BUYBACK_SURUGAYA_URL) || cleanStr(fileCfg.buyback?.surugayaUrl),
       yuyuteiUrl:
@@ -121,6 +143,9 @@ export function loadAffiliateConfig(
     shops: {
       cardbellUrl:
         cleanStr(env.AFFILIATE_SHOP_CARDBELL_URL) || cleanStr(fileCfg.shops?.cardbellUrl),
+      cardbellBeaconUrl:
+        cleanStr(env.AFFILIATE_SHOP_CARDBELL_BEACON_URL) ||
+        cleanStr(fileCfg.shops?.cardbellBeaconUrl),
     },
   };
 }
@@ -203,7 +228,7 @@ export function buildCardAffiliateLinks(
 }
 
 export function getBuybackAffiliateOffers(config: AffiliateConfig): BuybackAffiliateOffer[] {
-  return [
+  const offers: BuybackAffiliateOffer[] = [
     {
       id: 'toretoku',
       name: 'トレトク（宅配買取）',
@@ -212,39 +237,71 @@ export function getBuybackAffiliateOffers(config: AffiliateConfig): BuybackAffil
       strength: '無料の宅配キットにスリーブ・ファイルごと詰めて送るだけ。査定進捗もマイページで確認可能。',
       ctaLabel: 'トレトクの宅配買取を見る',
       url: config.buyback.toretokuUrl || 'https://toretoku.jp/',
+      beaconUrl: config.buyback.toretokuBeaconUrl || undefined,
       isAffiliateActive: Boolean(config.buyback.toretokuUrl),
     },
     {
       id: 'moetaku',
       name: 'もえたく！（宅配買取）',
-      badge: '事前査定対応',
-      targetUser: '売る前に買取目安額と減額条件を確認したい方',
+      badge: '1点〜OK・事前査定',
+      targetUser: 'ポケモンカード1点から事前査定・価格保証付きで売りたい方',
       strength: '申込時の価格保証や愛情買取キャンペーン等があり、納得してから売却判断しやすい。',
-      ctaLabel: 'もえたく！の買取査定を見る',
+      ctaLabel: 'もえたく！公式買取を見る',
       url: config.buyback.moetakuUrl || 'https://www.netoff.co.jp/moetaku/pokemoncard/',
+      beaconUrl: config.buyback.moetakuBeaconUrl || undefined,
       isAffiliateActive: Boolean(config.buyback.moetakuUrl),
     },
     {
+      id: 'bookoff',
+      name: 'ブックオフ（公式宅配買取）',
+      badge: '大手安心・まとめて整理',
+      targetUser: '大手サービスの宅配買取でトレカや周辺アイテムを手軽に売りたい方',
+      strength: '送料・手数料無料で自宅から発送でき、大手ならではの安心感と手軽さが強み。',
+      ctaLabel: 'ブックオフ宅配買取を見る',
+      url: config.buyback.bookoffUrl || 'https://www.bookoffonline.co.jp/files/sell/sell_top.html',
+      beaconUrl: config.buyback.bookoffBeaconUrl || undefined,
+      isAffiliateActive: Boolean(config.buyback.bookoffUrl),
+    },
+    {
+      id: 'cardbell',
+      name: 'カーナベル（専門通販・買取）',
+      badge: 'トレカ専門店・購入/売却',
+      targetUser: '状態ランク別での購入やトレカ専門店での売却・買い替えを行いたい方',
+      strength: '丁寧な状態ランク管理と迅速配送で人気のトレカ専門通販。環境デッキパーツ探しにも好適。',
+      ctaLabel: 'カーナベル公式サイトを見る',
+      url: config.shops.cardbellUrl || 'https://www.ka-nabell.com/',
+      beaconUrl: config.shops.cardbellBeaconUrl || undefined,
+      isAffiliateActive: Boolean(config.shops.cardbellUrl),
+    },
+  ];
+
+  if (config.buyback.surugayaUrl) {
+    offers.push({
       id: 'surugaya',
       name: '駿河屋（あんしん買取）',
       badge: '1枚高額向け',
       targetUser: 'SAR・旧裏・鑑定品などを1枚ごとの見積りで売りたい方',
       strength: '事前見積りで高額帯の買取価格を把握しやすく、高レア単品の売却比較に定番。',
       ctaLabel: '駿河屋のポケカ買取相場を見る',
-      url: config.buyback.surugayaUrl || 'https://www.suruga-ya.jp/kaitori/kaitori_list/pokemon',
-      isAffiliateActive: Boolean(config.buyback.surugayaUrl),
-    },
-    {
+      url: config.buyback.surugayaUrl,
+      isAffiliateActive: true,
+    });
+  }
+
+  if (config.buyback.yuyuteiUrl) {
+    offers.push({
       id: 'yuyutei',
       name: '遊々亭（ポケカ買取）',
       badge: '相場基準・ポイント特典',
       targetUser: '環境カードやSR/SARをスピード現金化したい方',
       strength: '全カードの買取表が常時公開されており、メンバー登録＋ポイント受取時の上乗せ特典が強力。',
       ctaLabel: '遊々亭の最新買取表を見る',
-      url: config.buyback.yuyuteiUrl || 'https://yuyu-tei.jp/sell/poc',
-      isAffiliateActive: Boolean(config.buyback.yuyuteiUrl),
-    },
-  ];
+      url: config.buyback.yuyuteiUrl,
+      isAffiliateActive: true,
+    });
+  }
+
+  return offers;
 }
 
 export function getProtectionGearOffers(

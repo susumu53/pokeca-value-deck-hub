@@ -97,7 +97,15 @@ describe('affiliate module', () => {
         path.join(tmpDir, 'config', 'affiliate.json'),
         JSON.stringify({
           amazonAssociateTag: 'file-tag-22',
-          buyback: { toretokuUrl: 'https://px.a8.net/svt/ejp?a8mat=file' },
+          buyback: {
+            toretokuUrl: 'https://px.a8.net/svt/ejp?a8mat=file',
+            toretokuBeaconUrl: 'https://www13.a8.net/0.gif?a8mat=file',
+            bookoffUrl: 'https://px.a8.net/svt/ejp?a8mat=bookoff',
+            bookoffBeaconUrl: 'https://www10.a8.net/0.gif?a8mat=bookoff',
+          },
+          shops: {
+            cardbellUrl: '',
+          },
         }),
         'utf8',
       );
@@ -110,11 +118,16 @@ describe('affiliate module', () => {
       expect(loaded.amazonAssociateTag).toBe('env-tag-22');
       expect(loaded.buyback.toretokuUrl).toBe('https://px.a8.net/svt/ejp?a8mat=file');
       expect(loaded.buyback.moetakuUrl).toBe('https://px.a8.net/svt/ejp?a8mat=env');
+      expect(loaded.buyback.bookoffUrl).toBe('https://px.a8.net/svt/ejp?a8mat=bookoff');
 
       const buyback = getBuybackAffiliateOffers(loaded);
       expect(buyback).toHaveLength(4);
       expect(buyback.find((b) => b.id === 'toretoku')?.isAffiliateActive).toBe(true);
-      expect(buyback.find((b) => b.id === 'surugaya')?.isAffiliateActive).toBe(false);
+      expect(buyback.find((b) => b.id === 'toretoku')?.beaconUrl).toBe(
+        'https://www13.a8.net/0.gif?a8mat=file',
+      );
+      expect(buyback.find((b) => b.id === 'bookoff')?.isAffiliateActive).toBe(true);
+      expect(buyback.find((b) => b.id === 'cardbell')?.isAffiliateActive).toBe(false);
 
       const collectibleGear = getProtectionGearOffers(loaded, 'collectible');
       expect(collectibleGear).toHaveLength(3);

@@ -374,6 +374,7 @@ async function generateHighValueRankingArticle(
       { id: 'sec-ranking', label: '高額ポケカランキング TOP10（整合済み比較表）' },
       { id: 'sec-cards-detail', label: '上位カードの画像・複数ショップ比較＆詳細解説' },
       { id: 'sec-news', label: '最新大会・環境ニュース（公式RSS × 海外集計）' },
+      { id: 'sec-buyback', label: '高額売却＆専門通販のおすすめ宅配買取（PR）' },
       { id: 'sec-gear', label: '高額カードを守る必須保護グッズ（PR）' },
     ]),
     `<p style="font-size:15px;line-height:1.8;color:#1e293b;margin:0 0 14px 0;">${escapeHtml(commentary.leadParagraph)}</p>`,
@@ -438,6 +439,11 @@ async function generateHighValueRankingArticle(
       5,
     ),
     renderLiveTournamentNewsSection(limitless, feeds, 'sec-news'),
+    renderBuybackAffiliateBox(
+      getBuybackAffiliateOffers(affiliateConfig),
+      '💰 高額カード売却・専門通販のおすすめ4選（PR）',
+      'sec-buyback',
+    ),
     renderProtectionGearAffiliateBox(
       getProtectionGearOffers(affiliateConfig, 'collectible'),
       'collectible',

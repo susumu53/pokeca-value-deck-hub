@@ -426,13 +426,15 @@ export function renderBuybackAffiliateBox(
   anchorId?: string,
 ): string {
   const cardsHtml = offers
-    .map(
-      (offer) =>
-        `<div style="flex:1 1 250px;min-width:230px;padding:13px;background:#ffffff;border:1px solid #fcd34d;border-radius:8px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;"><div><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;"><strong style="font-size:14px;color:#0f172a;">${escapeHtml(offer.name)}</strong>${renderSignalBadge(offer.badge, 'amber')}</div><div style="font-size:11.5px;color:#1e40af;font-weight:700;margin-bottom:5px;">おすすめ: ${escapeHtml(offer.targetUser)}</div><div style="font-size:12px;color:#475569;line-height:1.55;margin-bottom:10px;">${escapeHtml(offer.strength)}</div></div><a href="${escapeHtml(offer.url)}" target="_blank" rel="${SPONSORED_REL}" style="display:block;text-align:center;padding:9px 12px;background:linear-gradient(135deg,#d97706 0%,#b45309 100%);color:#ffffff;text-decoration:none;border-radius:6px;font-size:12.5px;font-weight:800;">${escapeHtml(offer.ctaLabel)} ▶</a></div>`,
-    )
+    .map((offer) => {
+      const beaconHtml = offer.beaconUrl
+        ? `<img src="${escapeHtml(offer.beaconUrl)}" width="1" height="1" alt="" style="width:1px;height:1px;border:0;display:inline;" />`
+        : '';
+      return `<div style="flex:1 1 250px;min-width:230px;padding:13px;background:#ffffff;border:1px solid #fcd34d;border-radius:8px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;"><div><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;"><strong style="font-size:14px;color:#0f172a;">${escapeHtml(offer.name)}</strong>${renderSignalBadge(offer.badge, 'amber')}</div><div style="font-size:11.5px;color:#1e40af;font-weight:700;margin-bottom:5px;">おすすめ: ${escapeHtml(offer.targetUser)}</div><div style="font-size:12px;color:#475569;line-height:1.55;margin-bottom:10px;">${escapeHtml(offer.strength)}</div></div><div><a href="${escapeHtml(offer.url)}" target="_blank" rel="${SPONSORED_REL}" style="display:block;text-align:center;padding:9px 12px;background:linear-gradient(135deg,#d97706 0%,#b45309 100%);color:#ffffff;text-decoration:none;border-radius:6px;font-size:12.5px;font-weight:800;">${escapeHtml(offer.ctaLabel)} ▶</a>${beaconHtml}</div></div>`;
+    })
     .join('');
 
-  return `${renderSectionHeading(title, 'まとめて売る・事前査定で納得してから売る等、目的に合わせて選べる買取チャネル', anchorId)}<div style="margin:10px 0 20px 0;padding:14px;background:linear-gradient(180deg,#fffbeb 0%,#ffffff 100%);border:2px solid #f59e0b;border-radius:10px;"><div style="display:flex;flex-wrap:wrap;gap:12px;">${cardsHtml}</div></div>`;
+  return `${renderSectionHeading(title, 'まとめて売る・1点査定・専門通販など目的に合わせて選べる買取＆通販チャネル', anchorId)}<div style="margin:10px 0 20px 0;padding:14px;background:linear-gradient(180deg,#fffbeb 0%,#ffffff 100%);border:2px solid #f59e0b;border-radius:10px;"><div style="display:flex;flex-wrap:wrap;gap:12px;">${cardsHtml}</div></div>`;
 }
 
 export function renderProtectionGearAffiliateBox(

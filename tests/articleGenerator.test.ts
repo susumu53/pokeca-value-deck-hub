@@ -95,6 +95,22 @@ describe('articleGenerator and publishHistory', () => {
     // Regression guard: never emit >100% fake liquidation ratios or mismatched 236 yen Gengar MB
     expect(withThumb.htmlBody).not.toMatch(/高換金\s*(?:1\d\d|[2-9]\d\d)\.\d%/);
     expect(withThumb.htmlBody).not.toContain('>236円<');
+
+    for (const articleType of ['high-value-ranking', 'spread-exit', 'card-valuation'] as const) {
+      const a8Article = await generateBlogArticle({
+        articleType,
+        asOfDateJst: '2026-12-03',
+        geminiOptions: { enableAi: false },
+      });
+      expect(a8Article.htmlBody).toContain('https://px.a8.net/svt/ejp?a8mat=4BIINW+9ERVPE+2QOI+1BUE6A');
+      expect(a8Article.htmlBody).toContain('https://px.a8.net/svt/ejp?a8mat=4BIINW+9HR1QA+1SOW+2HFQHU');
+      expect(a8Article.htmlBody).toContain('https://px.a8.net/svt/ejp?a8mat=4BIINW+8FNB0I+3NFE+626XU');
+      expect(a8Article.htmlBody).toContain('https://px.a8.net/svt/ejp?a8mat=4BIINW+9K4S5E+49YI+BZGEQ');
+      expect(a8Article.htmlBody).toContain('https://www13.a8.net/0.gif?a8mat=4BIINW+9ERVPE+2QOI+1BUE6A');
+      expect(a8Article.htmlBody).toContain('https://www12.a8.net/0.gif?a8mat=4BIINW+9HR1QA+1SOW+2HFQHU');
+      expect(a8Article.htmlBody).toContain('https://www10.a8.net/0.gif?a8mat=4BIINW+8FNB0I+3NFE+626XU');
+      expect(a8Article.htmlBody).toContain('https://www10.a8.net/0.gif?a8mat=4BIINW+9K4S5E+49YI+BZGEQ');
+    }
   });
 
   it('selects unposted card and unposted historical case first, then rotates oldest', () => {

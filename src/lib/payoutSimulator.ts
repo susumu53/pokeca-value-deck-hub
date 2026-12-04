@@ -94,19 +94,25 @@ export const BUYBACK_GUIDES: BuybackChannelGuide[] = [
     id: 'toretoku',
     name: 'トレトク（宅配買取）',
     targetUser: '汎用カードやノーマルを仕分けせずまとめて整理したい方',
-    strength: 'スリーブ・ファイルに入れたまま送付でき、大量処分に好適（PR）',
+    strength: '無料宅配キットでスリーブ・ファイルごと送付でき、大量処分に好適（PR）',
   },
   {
     id: 'moetaku',
     name: 'もえたく！（宅配買取）',
-    targetUser: '事前査定金額を確認してから売るか決めたい方',
-    strength: '減額根拠の確認と返送判断のしやすさが強み（PR）',
+    targetUser: 'ポケモンカード1点から事前査定・価格保証付きで売りたい方',
+    strength: '減額根拠の確認や愛情買取キャンペーン等、納得して売却しやすい（PR）',
   },
   {
-    id: 'yuyutei-surugaya',
-    name: '遊々亭 / 駿河屋（1枚見積り）',
-    targetUser: '高額SAR・環境パーツを1枚単位の公開価格で確実に出したい方',
-    strength: '事前見積り価格の透明性が高く、ポイント還元特典も活用可能（PR）',
+    id: 'bookoff',
+    name: 'ブックオフ（公式宅配買取）',
+    targetUser: '大手サービスの宅配買取でトレカや周辺品を手軽に整理したい方',
+    strength: '送料・手数料無料で自宅から発送でき、大手ならではの安心感がある（PR）',
+  },
+  {
+    id: 'cardbell',
+    name: 'カーナベル（専門通販・買取）',
+    targetUser: '美品ランク別購入や専門店での買取・買い替えを行いたい方',
+    strength: '丁寧な状態ランク管理とスピード発送で人気のトレカ専門ショップ（PR）',
   },
 ];
 

@@ -599,10 +599,12 @@ export function buildAffiliateSidebarWidgetHtml(
   const cardSearchAmazon = buildAffiliateAmazonUrl('ポケモンカード シングル 高額', config);
 
   const buybackItemsHtml = buybackOffers
-    .map(
-      (offer) =>
-        `<a href="${escapeHtml(offer.url)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="display:block;padding:8px 10px;margin-bottom:7px;background:#ffffff;border:1px solid #fcd34d;border-radius:6px;text-decoration:none;color:#0f172a;"><div style="font-size:12.5px;font-weight:800;color:#b45309;">▶ ${escapeHtml(offer.name)}</div><div style="font-size:11px;color:#475569;margin-top:2px;">${escapeHtml(offer.badge)}｜${escapeHtml(offer.targetUser)}</div></a>`,
-    )
+    .map((offer) => {
+      const beaconHtml = offer.beaconUrl
+        ? `<img src="${escapeHtml(offer.beaconUrl)}" width="1" height="1" alt="" style="width:1px;height:1px;border:0;display:inline;" />`
+        : '';
+      return `<a href="${escapeHtml(offer.url)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="display:block;padding:8px 10px;margin-bottom:7px;background:#ffffff;border:1px solid #fcd34d;border-radius:6px;text-decoration:none;color:#0f172a;"><div style="font-size:12.5px;font-weight:800;color:#b45309;">▶ ${escapeHtml(offer.name)}</div><div style="font-size:11px;color:#475569;margin-top:2px;">${escapeHtml(offer.badge)}｜${escapeHtml(offer.targetUser)}</div></a>${beaconHtml}`;
+    })
     .join('\n  ');
 
   const gearItemsHtml = gearOffers
