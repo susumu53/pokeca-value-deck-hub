@@ -4,7 +4,6 @@ import {
   EMPTY_AFFILIATE_CONFIG,
   getBuybackAffiliateOffers,
   getProtectionGearOffers,
-  wrapRakutenAffiliateUrl,
   wrapYahooAffiliateUrl,
 } from '@/blog/affiliate';
 import { escapeHtml } from '@/blog/compliance';
@@ -592,10 +591,6 @@ export function buildAffiliateSidebarWidgetHtml(
     'https://shopping.yahoo.co.jp/search?p=' + encodeURIComponent('ポケモンカード シングル'),
     config,
   );
-  const cardSearchRakuten = wrapRakutenAffiliateUrl(
-    'https://search.rakuten.co.jp/search/mall/' + encodeURIComponent('ポケモンカード シングル') + '/',
-    config,
-  );
   const cardSearchAmazon = buildAffiliateAmazonUrl('ポケモンカード シングル 高額', config);
 
   const buybackItemsHtml = buybackOffers
@@ -610,7 +605,7 @@ export function buildAffiliateSidebarWidgetHtml(
   const gearItemsHtml = gearOffers
     .map(
       (gear) =>
-        `<div style="padding:7px 9px;margin-bottom:6px;background:#ffffff;border:1px solid #e2e8f0;border-radius:6px;"><div style="font-size:11.5px;font-weight:700;color:#0f172a;margin-bottom:4px;">${escapeHtml(gear.name)}</div><div style="display:flex;gap:5px;"><a href="${escapeHtml(gear.amazonUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="flex:1;text-align:center;padding:3px 0;background:#fffbeb;color:#b45309;border:1px solid #fcd34d;border-radius:4px;font-size:10.5px;font-weight:700;text-decoration:none;">Amazon</a><a href="${escapeHtml(gear.rakutenUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="flex:1;text-align:center;padding:3px 0;background:#fff1f2;color:#be123c;border:1px solid #fda4af;border-radius:4px;font-size:10.5px;font-weight:700;text-decoration:none;">楽天</a><a href="${escapeHtml(gear.yahooUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="flex:1;text-align:center;padding:3px 0;background:#fef2f2;color:#b91c1c;border:1px solid #fca5a5;border-radius:4px;font-size:10.5px;font-weight:700;text-decoration:none;">Yahoo!</a></div></div>`,
+        `<div style="padding:7px 9px;margin-bottom:6px;background:#ffffff;border:1px solid #e2e8f0;border-radius:6px;"><div style="font-size:11.5px;font-weight:700;color:#0f172a;margin-bottom:4px;">${escapeHtml(gear.name)}</div><div style="display:flex;gap:5px;"><a href="${escapeHtml(gear.amazonUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="flex:1;text-align:center;padding:3px 0;background:#fffbeb;color:#b45309;border:1px solid #fcd34d;border-radius:4px;font-size:10.5px;font-weight:700;text-decoration:none;">Amazon</a><a href="${escapeHtml(gear.yahooUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="flex:1;text-align:center;padding:3px 0;background:#fef2f2;color:#b91c1c;border:1px solid #fca5a5;border-radius:4px;font-size:10.5px;font-weight:700;text-decoration:none;">Yahoo!</a></div></div>`,
     )
     .join('\n  ');
 
@@ -621,7 +616,6 @@ export function buildAffiliateSidebarWidgetHtml(
   <div style="font-size:13px;font-weight:800;color:#0f172a;border-left:4px solid #2563eb;padding-left:8px;margin:12px 0 8px 0;">🛒 ECモールで最安カードを探す</div>
   <div style="display:flex;gap:6px;margin-bottom:12px;">
     <a href="${escapeHtml(cardSearchYahoo)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="flex:1;text-align:center;padding:7px 4px;background:#fef2f2;color:#b91c1c;border:1px solid #fca5a5;border-radius:5px;font-size:11.5px;font-weight:700;text-decoration:none;">Yahoo!</a>
-    <a href="${escapeHtml(cardSearchRakuten)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="flex:1;text-align:center;padding:7px 4px;background:#fff1f2;color:#be123c;border:1px solid #fda4af;border-radius:5px;font-size:11.5px;font-weight:700;text-decoration:none;">楽天</a>
     <a href="${escapeHtml(cardSearchAmazon)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="flex:1;text-align:center;padding:7px 4px;background:#fffbeb;color:#b45309;border:1px solid #fcd34d;border-radius:5px;font-size:11.5px;font-weight:700;text-decoration:none;">Amazon</a>
   </div>
   <div style="font-size:13px;font-weight:800;color:#0f172a;border-left:4px solid #059669;padding-left:8px;margin:0 0 8px 0;">🛡️ カード傷・反り防止グッズ</div>

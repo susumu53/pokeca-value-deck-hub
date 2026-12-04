@@ -92,6 +92,9 @@ describe('articleGenerator and publishHistory', () => {
     expect(withThumb.htmlBody).toContain(
       'ad.jp.ap.valuecommerce.com/servlet/gifbanner?sid=3791170&amp;pid=892765216',
     );
+    expect(withThumb.htmlBody).toContain('tag=blogseesaa090-22&amp;linkCode=ll2&amp;ref_=as_li_ss_tl');
+    expect(withThumb.htmlBody).not.toContain('楽天で探す');
+    expect(withThumb.htmlBody).not.toContain('>楽天<');
     // Regression guard: never emit >100% fake liquidation ratios or mismatched 236 yen Gengar MB
     expect(withThumb.htmlBody).not.toMatch(/高換金\s*(?:1\d\d|[2-9]\d\d)\.\d%/);
     expect(withThumb.htmlBody).not.toContain('>236円<');

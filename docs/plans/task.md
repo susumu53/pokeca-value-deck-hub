@@ -20,3 +20,4 @@
 | step-18 | Configure ValueCommerce MyLink (sid=3791170, pid=892765216) across config, secrets, beacon & 8 live articles | done | 13 suites / 42 tests pass, tsc pass, 8/8 backfilled & verified live |
 | step-19 | Fix data integrity contradictions (buyback/graded/TCGdex), add multi-shop price diff & live tournament news | done | 13 suites / 43 tests pass, tsc pass, 23 live Yahoo multi-shop refreshed, 8/8 backfilled & audited live |
 | step-20 | Configure A8.net affiliate links & 0.gif beacons for Toretoku, Moetaku, Bookoff, and Ka-nabell | done | 13 suites / 43 tests pass, tsc pass, all 4 links + beacons verified live on 18222772/73/79 |
+| step-21 | Configure Amazon Associate tag (blogseesaa090-22) with ll2 params and remove Rakuten buttons | done | 13 suites / 43 tests pass, tsc pass, 8/8 backfilled, live Amazon tag & 0 Rakuten verified |
