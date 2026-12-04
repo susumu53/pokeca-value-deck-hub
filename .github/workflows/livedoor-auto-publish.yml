@@ -1,4 +1,4 @@
-name: Seesaa Auto Publish Pokeca Financial Blog
+name: Livedoor Auto Publish Pokeca Financial Blog
 
 on:
   schedule:
@@ -7,15 +7,20 @@ on:
   workflow_dispatch:
     inputs:
       article_type:
-        description: '記事種別 (auto / daily-market / card-valuation / grading-spread / exit-strategy)'
+        description: '記事種別 (auto で曜日別7種自動ローテーション)'
         required: false
         default: 'auto'
         type: choice
         options:
           - auto
-          - daily-market
-          - card-valuation
+          - high-value-ranking
+          - spread-exit
           - grading-spread
+          - catalyst-watchlist
+          - deck-cost-analysis
+          - card-valuation
+          - asset-history
+          - daily-market
           - exit-strategy
       publish_mode:
         description: '投稿モード'
@@ -53,11 +58,12 @@ jobs:
 
       - run: npm ci
 
-      - name: Sync TCGdex, Limitless TCG & RSS Feeds
+      - name: Sync TCGdex, Limitless TCG, RSS Feeds & BOOKOFF Buyback
         run: |
           npm run sync:tcgdex
           npm run sync:limitless
           npm run sync:feeds
+          npm run sync:bookoff || echo "BOOKOFF buyback sync skipped on error."
 
       - name: Sync Yahoo Shopping Prices (if YAHOO_APP_ID is set)
         env:
@@ -67,35 +73,51 @@ jobs:
           VALUECOMMERCE_PID: ${{ secrets.VALUECOMMERCE_PID }}
         run: |
           if [ -n "$YAHOO_APP_ID" ]; then
-            export YAHOO_REFERER="${YAHOO_REFERER:-https://syoshinsya2525.seesaa.net/}"
+            export YAHOO_REFERER="${YAHOO_REFERER:-https://pokmon.doorblog.jp/}"
             npm run sync:yahoo -- --only-missing --limit=18
           else
             echo "YAHOO_APP_ID secret is not set. Skipping Yahoo price sync."
           fi
+
+      - name: Record Daily Price Log
+        run: npm run sync:log
 
       - name: Run Tests & Type Check
         run: |
           npm test
           npm run lint
 
-      - name: Generate & Publish Article to Seesaa
+      - name: Generate & Publish Article to Livedoor
         env:
-          SEESAA_EMAIL: ${{ secrets.SEESAA_EMAIL }}
-          SEESAA_PASSWORD: ${{ secrets.SEESAA_PASSWORD }}
-          SEESAA_BLOG_ID: ${{ secrets.SEESAA_BLOG_ID }}
-          SEESAA_BLOG_SUBDOMAIN: ${{ secrets.SEESAA_BLOG_SUBDOMAIN }}
-          SEESAA_RPC_URL: ${{ secrets.SEESAA_RPC_URL }}
+          LIVEDOOR_ID: ${{ secrets.LIVEDOOR_ID }}
+          LIVEDOOR_API_KEY: ${{ secrets.LIVEDOOR_API_KEY }}
+          LIVEDOOR_BLOG_ID: ${{ secrets.LIVEDOOR_BLOG_ID }}
+          LIVEDOOR_BLOG_URL: ${{ secrets.LIVEDOOR_BLOG_URL }}
+          LIVEDOOR_ATOMPUB_BASE: ${{ secrets.LIVEDOOR_ATOMPUB_BASE }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
+          AMAZON_ASSOCIATE_TAG: ${{ secrets.AMAZON_ASSOCIATE_TAG }}
           NEXT_PUBLIC_AMAZON_ASSOCIATE_TAG: ${{ secrets.NEXT_PUBLIC_AMAZON_ASSOCIATE_TAG }}
+          VALUECOMMERCE_SID: ${{ secrets.VALUECOMMERCE_SID }}
+          VALUECOMMERCE_PID: ${{ secrets.VALUECOMMERCE_PID }}
+          RAKUTEN_AFFILIATE_ID: ${{ secrets.RAKUTEN_AFFILIATE_ID }}
+          MOSHIMO_AMAZON_A_ID: ${{ secrets.MOSHIMO_AMAZON_A_ID }}
+          MOSHIMO_RAKUTEN_A_ID: ${{ secrets.MOSHIMO_RAKUTEN_A_ID }}
+          MOSHIMO_YAHOO_A_ID: ${{ secrets.MOSHIMO_YAHOO_A_ID }}
+          AFFILIATE_BUYBACK_TORETOKU_URL: ${{ secrets.AFFILIATE_BUYBACK_TORETOKU_URL }}
+          AFFILIATE_BUYBACK_MOETAKU_URL: ${{ secrets.AFFILIATE_BUYBACK_MOETAKU_URL }}
+          AFFILIATE_BUYBACK_BOOKOFF_URL: ${{ secrets.AFFILIATE_BUYBACK_BOOKOFF_URL }}
+          AFFILIATE_BUYBACK_SURUGAYA_URL: ${{ secrets.AFFILIATE_BUYBACK_SURUGAYA_URL }}
+          AFFILIATE_BUYBACK_YUYUTEI_URL: ${{ secrets.AFFILIATE_BUYBACK_YUYUTEI_URL }}
+          AFFILIATE_SHOP_CARDBELL_URL: ${{ secrets.AFFILIATE_SHOP_CARDBELL_URL }}
           INPUT_ARTICLE_TYPE: ${{ inputs.article_type }}
           INPUT_PUBLISH_MODE: ${{ inputs.publish_mode }}
           INPUT_CARD_ID: ${{ inputs.card_id }}
           INPUT_FORCE: ${{ inputs.force }}
         run: |
-          export SEESAA_BLOG_ID="${SEESAA_BLOG_ID:-4681940}"
-          export SEESAA_BLOG_SUBDOMAIN="${SEESAA_BLOG_SUBDOMAIN:-syoshinsya2525}"
-          export SEESAA_RPC_URL="${SEESAA_RPC_URL:-https://blog.seesaa.jp/rpc}"
+          export LIVEDOOR_BLOG_ID="${LIVEDOOR_BLOG_ID:-ranking000-kmxqorh8}"
+          export LIVEDOOR_BLOG_URL="${LIVEDOOR_BLOG_URL:-https://pokmon.doorblog.jp/}"
+          export LIVEDOOR_ATOMPUB_BASE="${LIVEDOOR_ATOMPUB_BASE:-https://livedoor.blogcms.jp/atompub}"
           export GEMINI_MODEL="${GEMINI_MODEL:-gemini-2.5-flash}"
 
           ARTICLE_TYPE="${INPUT_ARTICLE_TYPE:-auto}"
@@ -119,9 +141,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/publish-history.json src/data/live*.json
+          git add data/publish-history.json data/daily-price-log.json src/data/live*.json
           if ! git diff --cached --quiet; then
-            git commit -m "chore: auto-publish seesaa article and sync market snapshots"
+            git commit -m "chore: auto-publish livedoor article and sync market snapshots"
             git push
           else
             echo "No snapshot or history changes to commit."
