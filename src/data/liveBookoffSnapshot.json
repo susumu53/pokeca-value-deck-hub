@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-06T12:56:25.476Z",
+  "updatedAt": "2026-12-12T22:45:04.270Z",
   "source": "BOOKOFF公式高価買取リスト",
   "sourceUrl": "https://www.bookoff.co.jp/selllist/tcg/index.html",
-  "sourceUpdatedDate": "2026-12-02",
+  "sourceUpdatedDate": "2026-12-09",
   "totalPages": 18,
-  "totalPokemonItems": 204,
+  "totalPokemonItems": 198,
   "items": [
     {
       "title": "メガカイリューex",
@@ -13,15 +13,6 @@
       "setCode": "M2a",
       "setName": "ハイクラスパック「MEGAドリームex」",
       "rawCode": "[246/193]M2a ハイクラスパック「MEGAドリームex」",
-      "buybackPrice": 10000
-    },
-    {
-      "title": "メガダークライex",
-      "rarity": "SAR",
-      "cardNumber": "114/081",
-      "setCode": "M5",
-      "setName": "拡張パック「アビスアイ」",
-      "rawCode": "[114/081]M5 拡張パック「アビスアイ」",
       "buybackPrice": 10000
     },
     {
@@ -52,13 +43,13 @@
       "buybackPrice": 9000
     },
     {
-      "title": "ゼイユ",
+      "title": "ルチアのアピール",
       "rarity": "SAR",
-      "cardNumber": "130/101",
-      "setCode": "SV6",
-      "setName": "拡張パック「変幻の仮面」",
-      "rawCode": "[130/101]SV6 拡張パック「変幻の仮面」",
-      "buybackPrice": 8500
+      "cardNumber": "091/064",
+      "setCode": "SV7a",
+      "setName": "強化拡張パック「楽園ドラゴーナ」",
+      "rawCode": "[091/064]SV7a 強化拡張パック「楽園ドラゴーナ」",
+      "buybackPrice": 9000
     },
     {
       "title": "リーリエの決心",
@@ -70,21 +61,21 @@
       "buybackPrice": 8000
     },
     {
-      "title": "トウホクのピカチュウ",
-      "rarity": "P",
-      "cardNumber": "260/SV-P",
-      "setCode": null,
-      "setName": "スカーレット&バイオレット プロモーションカード",
-      "rawCode": "[260/SV-P]スカーレット＆バイオレット プロモーションカード",
-      "buybackPrice": 7500
-    },
-    {
       "title": "メガゲッコウガex",
       "rarity": "SAR",
       "cardNumber": "114/083",
       "setCode": "M4",
       "setName": "拡張パック「ニンジャスピナー」",
       "rawCode": "[114/083]M4 拡張パック「ニンジャスピナー」",
+      "buybackPrice": 7500
+    },
+    {
+      "title": "メガダークライex",
+      "rarity": "SAR",
+      "cardNumber": "114/081",
+      "setCode": "M5",
+      "setName": "拡張パック「アビスアイ」",
+      "rawCode": "[114/081]M5 拡張パック「アビスアイ」",
       "buybackPrice": 7500
     },
     {
@@ -95,6 +86,33 @@
       "setName": "30th CELEBRATION プレミアムデッキセット エーフィ・ブラッキー",
       "rawCode": "[044/040]MF 30th CELEBRATION プレミアムデッキセット エーフィ・ブラッキー",
       "buybackPrice": 7000
+    },
+    {
+      "title": "ゼイユ",
+      "rarity": "SAR",
+      "cardNumber": "130/101",
+      "setCode": "SV6",
+      "setName": "拡張パック「変幻の仮面」",
+      "rawCode": "[130/101]SV6 拡張パック「変幻の仮面」",
+      "buybackPrice": 6500
+    },
+    {
+      "title": "トウホクのピカチュウ",
+      "rarity": "P",
+      "cardNumber": "260/SV-P",
+      "setCode": null,
+      "setName": "スカーレット&バイオレット プロモーションカード",
+      "rawCode": "[260/SV-P]スカーレット＆バイオレット プロモーションカード",
+      "buybackPrice": 6500
+    },
+    {
+      "title": "メガルカリオZex",
+      "rarity": "SAR",
+      "cardNumber": "110/078",
+      "setCode": "M7",
+      "setName": "拡張パック「ハドウシーカー」",
+      "rawCode": "[110/078]M7 拡張パック「ハドウシーカー」",
+      "buybackPrice": 6500
     },
     {
       "title": "ミロカロスex",
@@ -113,24 +131,6 @@
       "setName": "ハイクラスパック「MEGAドリームex」",
       "rawCode": "[237/193]M2a ハイクラスパック「MEGAドリームex」",
       "buybackPrice": 6000
-    },
-    {
-      "title": "メガルカリオZex",
-      "rarity": "SAR",
-      "cardNumber": "110/078",
-      "setCode": "M7",
-      "setName": "拡張パック「ハドウシーカー」",
-      "rawCode": "[110/078]M7 拡張パック「ハドウシーカー」",
-      "buybackPrice": 5200
-    },
-    {
-      "title": "サザレ",
-      "rarity": "SAR",
-      "cardNumber": "092/066",
-      "setCode": "SV5a",
-      "setName": "強化拡張パック「クリムゾンヘイズ」",
-      "rawCode": "[092/066]SV5a 強化拡張パック「クリムゾンヘイズ」",
-      "buybackPrice": 4600
     },
     {
       "title": "メガサーナイトex",
@@ -247,15 +247,6 @@
       "setCode": "M2a",
       "setName": "ハイクラスパック「MEGAドリームex」",
       "rawCode": "[242/193]M2a ハイクラスパック「MEGAドリームex」",
-      "buybackPrice": 3200
-    },
-    {
-      "title": "ガマゲロゲ",
-      "rarity": "AR",
-      "cardNumber": "109/086",
-      "setCode": "SV11B",
-      "setName": "拡張パック「ブラックボルト」",
-      "rawCode": "[109/086]SV11B 拡張パック「ブラックボルト」",
       "buybackPrice": 3200
     },
     {
@@ -448,15 +439,6 @@
       "buybackPrice": 2100
     },
     {
-      "title": "ボーマンダex",
-      "rarity": "SAR",
-      "cardNumber": "129/100",
-      "setCode": "SV9",
-      "setName": "拡張パック「バトルパートナーズ」",
-      "rawCode": "[129/100]SV9 拡張パック「バトルパートナーズ」",
-      "buybackPrice": 2100
-    },
-    {
       "title": "メガガブリアスZex",
       "rarity": "SAR",
       "cardNumber": "111/078",
@@ -499,6 +481,15 @@
       "setCode": "M6a",
       "setName": "拡張パック「30th CELEBRATION」",
       "rawCode": "[128/103]M6a 拡張パック「30th CELEBRATION」",
+      "buybackPrice": 1900
+    },
+    {
+      "title": "ロケット団のラムダ",
+      "rarity": "SR",
+      "cardNumber": "122/098",
+      "setCode": "SV10",
+      "setName": "拡張パック「ロケット団の栄光」",
+      "rawCode": "[122/098]SV10 拡張パック「ロケット団の栄光」",
       "buybackPrice": 1900
     },
     {
@@ -592,21 +583,21 @@
       "buybackPrice": 1700
     },
     {
+      "title": "メガガルーラex",
+      "rarity": "SAR",
+      "cardNumber": "089/063",
+      "setCode": "M1S",
+      "setName": "拡張パック「メガシンフォニア」",
+      "rawCode": "[089/063]M1S 拡張パック「メガシンフォニア」",
+      "buybackPrice": 1700
+    },
+    {
       "title": "ロケット団のミュウツーex",
       "rarity": "SR",
       "cardNumber": "114/098",
       "setCode": "SV10",
       "setName": "拡張パック「ロケット団の栄光」",
       "rawCode": "[114/098]SV10 拡張パック「ロケット団の栄光」",
-      "buybackPrice": 1700
-    },
-    {
-      "title": "ロケット団のラムダ",
-      "rarity": "SR",
-      "cardNumber": "122/098",
-      "setCode": "SV10",
-      "setName": "拡張パック「ロケット団の栄光」",
-      "rawCode": "[122/098]SV10 拡張パック「ロケット団の栄光」",
       "buybackPrice": 1700
     },
     {
@@ -646,6 +637,15 @@
       "buybackPrice": 1600
     },
     {
+      "title": "ミカンのまなざし",
+      "rarity": "SAR",
+      "cardNumber": "135/106",
+      "setCode": "SV8",
+      "setName": "拡張パック「超電ブレイカー」",
+      "rawCode": "[135/106]SV8 拡張パック「超電ブレイカー」",
+      "buybackPrice": 1600
+    },
+    {
       "title": "ムク",
       "rarity": "SAR",
       "cardNumber": "117/081",
@@ -679,15 +679,6 @@
       "setCode": "M2",
       "setName": "拡張パック「インフェルノX」",
       "rawCode": "[115/080]M2 拡張パック「インフェルノX」",
-      "buybackPrice": 1500
-    },
-    {
-      "title": "メガガルーラex",
-      "rarity": "SAR",
-      "cardNumber": "089/063",
-      "setCode": "M1S",
-      "setName": "拡張パック「メガシンフォニア」",
-      "rawCode": "[089/063]M1S 拡張パック「メガシンフォニア」",
       "buybackPrice": 1500
     },
     {
@@ -790,6 +781,15 @@
       "buybackPrice": 1300
     },
     {
+      "title": "メガゲンガーex",
+      "rarity": "MA",
+      "cardNumber": "230/193",
+      "setCode": "M2a",
+      "setName": "ハイクラスパック「MEGAドリームex」",
+      "rawCode": "[230/193]M2a ハイクラスパック「MEGAドリームex」",
+      "buybackPrice": 1300
+    },
+    {
       "title": "Nのゾロアークex",
       "rarity": "UR",
       "cardNumber": "131/100",
@@ -826,15 +826,6 @@
       "buybackPrice": 1200
     },
     {
-      "title": "メガゲンガーex",
-      "rarity": "MA",
-      "cardNumber": "230/193",
-      "setCode": "M2a",
-      "setName": "ハイクラスパック「MEGAドリームex」",
-      "rawCode": "[230/193]M2a ハイクラスパック「MEGAドリームex」",
-      "buybackPrice": 1200
-    },
-    {
       "title": "メガリザードンXex",
       "rarity": "SR",
       "cardNumber": "094/080",
@@ -860,15 +851,6 @@
       "setName": "スターターセットex マリィのモルペコ&オーロンゲex",
       "rawCode": "[020/019]SVOM スターターセットex マリィのモルペコ＆オーロンゲex",
       "buybackPrice": 1100
-    },
-    {
-      "title": "イシズマイ",
-      "rarity": "AR",
-      "cardNumber": "135/086",
-      "setCode": "SV11B",
-      "setName": "拡張パック「ブラックボルト」",
-      "rawCode": "[135/086]SV11B 拡張パック「ブラックボルト」",
-      "buybackPrice": 1000
     },
     {
       "title": "チラチーノex",
@@ -961,6 +943,15 @@
       "buybackPrice": 950
     },
     {
+      "title": "メガルカリオZex",
+      "rarity": "SR",
+      "cardNumber": "096/078",
+      "setCode": "M7",
+      "setName": "拡張パック「ハドウシーカー」",
+      "rawCode": "[096/078]M7 拡張パック「ハドウシーカー」",
+      "buybackPrice": 950
+    },
+    {
       "title": "メガジガルデex",
       "rarity": "SAR",
       "cardNumber": "113/080",
@@ -1006,21 +997,21 @@
       "buybackPrice": 900
     },
     {
-      "title": "ロケット団のアテナ",
+      "title": "アイアントex",
       "rarity": "SAR",
-      "cardNumber": "128/098",
-      "setCode": "SV10",
-      "setName": "拡張パック「ロケット団の栄光」",
-      "rawCode": "[128/098]SV10 拡張パック「ロケット団の栄光」",
-      "buybackPrice": 900
+      "cardNumber": "130/106",
+      "setCode": "SV8",
+      "setName": "拡張パック「超電ブレイカー」",
+      "rawCode": "[130/106]SV8 拡張パック「超電ブレイカー」",
+      "buybackPrice": 850
     },
     {
-      "title": "イーブイ[マスターボール]",
+      "title": "ダイゴのダンバル",
       "rarity": null,
-      "cardNumber": "125/187",
-      "setCode": "SV8a",
-      "setName": "ハイクラスパック「テラスタルフェスex」",
-      "rawCode": "[125/187]SV8a ハイクラスパック「テラスタルフェスex」",
+      "cardNumber": "019/018",
+      "setCode": "SVOD",
+      "setName": "スターターセットex ダイゴのダンバル&メタグロスex",
+      "rawCode": "[019/018]SVOD スターターセットex ダイゴのダンバル＆メタグロスex",
       "buybackPrice": 850
     },
     {
@@ -1030,15 +1021,6 @@
       "setCode": "M6a",
       "setName": "拡張パック「30th CELEBRATION」",
       "rawCode": "[160/103]M6a 拡張パック「30th CELEBRATION」",
-      "buybackPrice": 850
-    },
-    {
-      "title": "メガルカリオZex",
-      "rarity": "SR",
-      "cardNumber": "096/078",
-      "setCode": "M7",
-      "setName": "拡張パック「ハドウシーカー」",
-      "rawCode": "[096/078]M7 拡張パック「ハドウシーカー」",
       "buybackPrice": 850
     },
     {
@@ -1057,15 +1039,6 @@
       "setCode": "SV5a",
       "setName": "強化拡張パック「クリムゾンヘイズ」",
       "rawCode": "[089/066]SV5a 強化拡張パック「クリムゾンヘイズ」",
-      "buybackPrice": 850
-    },
-    {
-      "title": "ラティアスex",
-      "rarity": "SR",
-      "cardNumber": "078/064",
-      "setCode": "SV7a",
-      "setName": "強化拡張パック「楽園ドラゴーナ」",
-      "rawCode": "[078/064]SV7a 強化拡張パック「楽園ドラゴーナ」",
       "buybackPrice": 850
     },
     {
@@ -1093,24 +1066,6 @@
       "setCode": "M6a",
       "setName": "拡張パック「30th CELEBRATION」",
       "rawCode": "[132/103]M6a 拡張パック「30th CELEBRATION」",
-      "buybackPrice": 800
-    },
-    {
-      "title": "テツノイサハex",
-      "rarity": "SAR",
-      "cardNumber": "093/071",
-      "setCode": "SV5M",
-      "setName": "拡張パック「サイバージャッジ」",
-      "rawCode": "[093/071]SV5M 拡張パック「サイバージャッジ」",
-      "buybackPrice": 800
-    },
-    {
-      "title": "ビクティニ",
-      "rarity": "AR",
-      "cardNumber": "097/086",
-      "setCode": "SV11B",
-      "setName": "拡張パック「ブラックボルト」",
-      "rawCode": "[097/086]SV11B 拡張パック「ブラックボルト」",
       "buybackPrice": 800
     },
     {
@@ -1228,15 +1183,6 @@
       "setCode": "SV8a",
       "setName": "ハイクラスパック「テラスタルフェスex」",
       "rawCode": "[203/187]SV8a ハイクラスパック「テラスタルフェスex」",
-      "buybackPrice": 700
-    },
-    {
-      "title": "ダイゴのダンバル",
-      "rarity": null,
-      "cardNumber": "019/018",
-      "setCode": "SVOD",
-      "setName": "スターターセットex ダイゴのダンバル&メタグロスex",
-      "rawCode": "[019/018]SVOD スターターセットex ダイゴのダンバル＆メタグロスex",
       "buybackPrice": 700
     },
     {
@@ -1393,6 +1339,15 @@
       "buybackPrice": 700
     },
     {
+      "title": "ラティアスex",
+      "rarity": "SR",
+      "cardNumber": "078/064",
+      "setCode": "SV7a",
+      "setName": "強化拡張パック「楽園ドラゴーナ」",
+      "rawCode": "[078/064]SV7a 強化拡張パック「楽園ドラゴーナ」",
+      "buybackPrice": 700
+    },
+    {
       "title": "ロケット団のニャース",
       "rarity": "AR",
       "cardNumber": "109/098",
@@ -1409,15 +1364,6 @@
       "setName": "拡張パック「超電ブレイカー」",
       "rawCode": "[137/106]SV8 拡張パック「超電ブレイカー」",
       "buybackPrice": 700
-    },
-    {
-      "title": "ウルガモス",
-      "rarity": "AR",
-      "cardNumber": "104/086",
-      "setCode": "SV11B",
-      "setName": "拡張パック「ブラックボルト」",
-      "rawCode": "[104/086]SV11B 拡張パック「ブラックボルト」",
-      "buybackPrice": 600
     },
     {
       "title": "エモンガ",
@@ -1561,15 +1507,6 @@
       "setCode": "MC",
       "setName": "スタートデッキ100 バトルコレクション",
       "rawCode": "[745/742]MC スタートデッキ100 バトルコレクション",
-      "buybackPrice": 600
-    },
-    {
-      "title": "ブラッキー[モンスターボール]",
-      "rarity": null,
-      "cardNumber": "092/187",
-      "setCode": "SV8a",
-      "setName": "ハイクラスパック「テラスタルフェスex」",
-      "rawCode": "[092/187]SV8a ハイクラスパック「テラスタルフェスex」",
       "buybackPrice": 600
     },
     {
@@ -1735,6 +1672,15 @@
       "buybackPrice": 500
     },
     {
+      "title": "タケシのスカウト",
+      "rarity": "SR",
+      "cardNumber": "123/100",
+      "setCode": "SV9",
+      "setName": "拡張パック「バトルパートナーズ」",
+      "rawCode": "[123/100]SV9 拡張パック「バトルパートナーズ」",
+      "buybackPrice": 500
+    },
+    {
       "title": "デンチュラex",
       "rarity": "SAR",
       "cardNumber": "128/102",
@@ -1816,21 +1762,21 @@
       "buybackPrice": 500
     },
     {
-      "title": "ヨーテリー",
-      "rarity": "AR",
-      "cardNumber": "153/086",
-      "setCode": "SV11W",
-      "setName": "拡張パック「ホワイトフレア」",
-      "rawCode": "[153/086]SV11W 拡張パック「ホワイトフレア」",
-      "buybackPrice": 500
-    },
-    {
       "title": "ラティオス",
       "rarity": "AR",
       "cardNumber": "070/064",
       "setCode": "SV7a",
       "setName": "強化拡張パック「楽園ドラゴーナ」",
       "rawCode": "[070/064]SV7a 強化拡張パック「楽園ドラゴーナ」",
+      "buybackPrice": 500
+    },
+    {
+      "title": "リオル",
+      "rarity": null,
+      "cardNumber": "064/175",
+      "setCode": "SVM",
+      "setName": "スタートデッキ Generations",
+      "rawCode": "[064/175]SVM スタートデッキ Generations",
       "buybackPrice": 500
     },
     {

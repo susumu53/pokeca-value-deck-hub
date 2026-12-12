@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T05:18:03.073Z",
+  "updatedAt": "2026-12-12T22:45:35.992Z",
   "cards": {
     "sv8a-217-umbreon-sar": {
       "sourceType": "yahoo_api",
@@ -796,6 +796,226 @@
           "matchedItemName": "中古ポケモンカードゲーム 060/066[U]：大地の器"
         }
       ]
+    },
+    "sv6-079-dorameshiya-c": {
+      "sourceType": "yahoo_api",
+      "shopMinPrice": 30,
+      "shopMedianPrice": 39,
+      "shopMaxPrice": 150,
+      "stockCount": 7,
+      "shopName": "GAME38JAPAN",
+      "evidenceUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgame38japan%2F188337946.html",
+      "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/game38japan_188337946",
+      "shopListings": [
+        {
+          "shopName": "GAME38JAPAN",
+          "price": 30,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgame38japan%2F188337946.html",
+          "matchedItemName": "ドラメシヤ C sv6 079/101"
+        },
+        {
+          "shopName": "お宝島",
+          "price": 37,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fotakarajima%2Ftrc-01ksrkte58wz4vjbxfy8jjvr4j.html",
+          "matchedItemName": "[trc-99048] 【中古】 ポケモンカードゲーム ドラメシヤ SV6 SV6 079/101 C"
+        },
+        {
+          "shopName": "トレカ道",
+          "price": 50,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Ftorekado0822%2Fpmsv6-079.html",
+          "matchedItemName": "ドラメシヤ (C) 変幻の仮面 079/101 ポケモンカードゲーム スカーレット&amp;バイオレット"
+        },
+        {
+          "shopName": "カードミュージアム Yahoo!店",
+          "price": 140,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fcard-museum%2Fpmsv6-079-c.html",
+          "matchedItemName": "ポケモンカードゲームSV sv6 拡張パック 変幻の仮面 ドラメシヤ C (079/101) | ポケカ ドラゴン たね"
+        },
+        {
+          "shopName": "トレードラボジャパン",
+          "price": 150,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Ftrade-lab-japan%2Fpmsv6-079-c.html",
+          "matchedItemName": "ポケモンカード sv6 拡張パック 変幻の仮面 ドラメシヤ C (079/101) ポケカ ドラゴン たねポケモン"
+        }
+      ],
+      "fetchedAt": "2026-12-12T22:45:28.913Z",
+      "note": "Yahoo!ショッピング「ドラメシヤ C sv6 079/101」より取得"
+    },
+    "sv6-080-doronchi-u": {
+      "sourceType": "yahoo_api",
+      "shopMinPrice": 10,
+      "shopMedianPrice": 30,
+      "shopMaxPrice": 150,
+      "stockCount": 6,
+      "shopName": "フリーアイYK",
+      "evidenceUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Ffuriiaiyk%2Fpcdragon174.html",
+      "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/furiiaiyk_pcdragon174",
+      "shopListings": [
+        {
+          "shopName": "フリーアイYK",
+          "price": 10,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Ffuriiaiyk%2Fpcdragon174.html",
+          "matchedItemName": "ポケモンカード ドラゴン ドロンチ 080/101 SV6 コモン"
+        },
+        {
+          "shopName": "お宝島",
+          "price": 29,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fotakarajima%2Ftrc-01kjxrxj7rxxh11yvvqd6nsdpp.html",
+          "matchedItemName": "[trc-80636] 【中古】 ポケモンカードゲーム ドロンチ SV6 SV6 080/101 C"
+        },
+        {
+          "shopName": "GAME38JAPAN",
+          "price": 30,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgame38japan%2F188337947.html",
+          "matchedItemName": "ドロンチ C sv6 080/101"
+        },
+        {
+          "shopName": "カードミュージアム Yahoo!店",
+          "price": 140,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fcard-museum%2Fpmsv6-080-c.html",
+          "matchedItemName": "ポケモンカードゲームSV sv6 拡張パック 変幻の仮面 ドロンチ C (080/101) | ポケカ ドラゴン 1進化"
+        },
+        {
+          "shopName": "トレードラボジャパン",
+          "price": 150,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Ftrade-lab-japan%2Fpmsv6-080-c.html",
+          "matchedItemName": "ポケモンカード sv6 拡張パック 変幻の仮面 ドロンチ C (080/101) ポケカ ドラゴン 1進化"
+        }
+      ],
+      "fetchedAt": "2026-12-12T22:45:30.222Z",
+      "note": "Yahoo!ショッピング「ポケモンカード ドラゴン ドロンチ 080/101 SV6 コモン」より取得"
+    },
+    "sv6a-018-yomawaru-c": {
+      "sourceType": "yahoo_api",
+      "shopMinPrice": 30,
+      "shopMedianPrice": 80,
+      "shopMaxPrice": 180,
+      "stockCount": 7,
+      "shopName": "トレカ道",
+      "evidenceUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Ftorekado0822%2Fpmsv6a-018.html",
+      "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/torekado0822_pmsv6a-018",
+      "shopListings": [
+        {
+          "shopName": "トレカ道",
+          "price": 30,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Ftorekado0822%2Fpmsv6a-018.html",
+          "matchedItemName": "ヨマワル C ナイトワンダラー 018/064 ポケモンカードゲーム スカーレット&amp;バイオレット"
+        },
+        {
+          "shopName": "お宝島",
+          "price": 39,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fotakarajima%2Ftrc-01m3twh96sj7mgyqwhj0vm7e2m.html",
+          "matchedItemName": "[trc-115219] 【中古】 ポケモンカードゲーム ヨマワル SV6A SV6A 018/064 C"
+        },
+        {
+          "shopName": "トレカショップ LEAD.",
+          "price": 80,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Flead-netstore%2Fsv6a072406tt018.html",
+          "matchedItemName": "ポケモンカードゲーム SV6a 018/064 ヨマワル 超 (C コモン) 強化拡張パック ナイトワンダラー"
+        },
+        {
+          "shopName": "カードミュージアム Yahoo!店",
+          "price": 110,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fcard-museum%2Fpmsv6a-018-c.html",
+          "matchedItemName": "ポケモンカードゲームSV sv6a 強化拡張パック ナイトワンダラー ヨマワル C (018/064) | ポケカ 超 "
+        },
+        {
+          "shopName": "トレードラボジャパン",
+          "price": 120,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Ftrade-lab-japan%2Fpmsv6a-018-c.html",
+          "matchedItemName": "ポケモンカード sv6a 強化拡張パック ナイトワンダラー ヨマワル C (018/064) ポケカ 超 たねポケモン"
+        }
+      ],
+      "fetchedAt": "2026-12-12T22:45:31.523Z",
+      "note": "Yahoo!ショッピング「ヨマワル C ナイトワンダラー 018/064 ポケモンカードゲーム スカーレッ」より取得"
+    },
+    "sv6a-019-samayouru-u": {
+      "sourceType": "yahoo_api",
+      "shopMinPrice": 10,
+      "shopMedianPrice": 59,
+      "shopMaxPrice": 180,
+      "stockCount": 8,
+      "shopName": "フリーアイYK",
+      "evidenceUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Ffuriiaiyk%2Fpe449.html",
+      "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/furiiaiyk_pe449",
+      "shopListings": [
+        {
+          "shopName": "フリーアイYK",
+          "price": 10,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Ffuriiaiyk%2Fpe449.html",
+          "matchedItemName": "ポケモンカード エスパー サマヨール 019/064 SV6a C"
+        },
+        {
+          "shopName": "トレカ道",
+          "price": 30,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Ftorekado0822%2Fpmsv6a-019.html",
+          "matchedItemName": "サマヨール C ナイトワンダラー 019/064 ポケモンカードゲーム スカーレット&amp;バイオレット"
+        },
+        {
+          "shopName": "GAME38JAPAN",
+          "price": 30,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgame38japan%2F188338077.html",
+          "matchedItemName": "サマヨール C sv6a 019/064"
+        },
+        {
+          "shopName": "お宝島",
+          "price": 37,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fotakarajima%2Ftrc-01kr2rssdkgc9ze7w2ktvpc8yd.html",
+          "matchedItemName": "[trc-95786] 【中古】 ポケモンカードゲーム サマヨール SV6A SV6A 019/064 C"
+        },
+        {
+          "shopName": "トレカショップ LEAD.",
+          "price": 80,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Flead-netstore%2Fsv6a072406tt019.html",
+          "matchedItemName": "ポケモンカードゲーム SV6a 019/064 サマヨール 超 (C コモン) 強化拡張パック ナイトワンダラー"
+        }
+      ],
+      "fetchedAt": "2026-12-12T22:45:32.818Z",
+      "note": "Yahoo!ショッピング「ポケモンカード エスパー サマヨール 019/064 SV6a C」より取得"
+    },
+    "sv6a-020-yonoir-r": {
+      "sourceType": "yahoo_api",
+      "shopMinPrice": 139,
+      "shopMedianPrice": 215,
+      "shopMaxPrice": 260,
+      "stockCount": 6,
+      "shopName": "お宝島",
+      "evidenceUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fotakarajima%2Ftrc-01kr0b4p0ma5xmjwwnqrmn9ash.html",
+      "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/otakarajima_trc-01kr0b4p0ma5xmjwwnqrmn9ash",
+      "shopListings": [
+        {
+          "shopName": "お宝島",
+          "price": 139,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fotakarajima%2Ftrc-01kr0b4p0ma5xmjwwnqrmn9ash.html",
+          "matchedItemName": "[trc-95496] 【中古】 ポケモンカードゲーム ヨノワール SV6A SV6A 020/064 R"
+        },
+        {
+          "shopName": "駿河屋Yahoo!店",
+          "price": 180,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fsuruga-ya%2Fgn544602.html",
+          "matchedItemName": "中古ポケモンカードゲーム 020/064[R]：(キラ)ヨノワール"
+        },
+        {
+          "shopName": "トレカショップ竜のしっぽ Yahoo!店",
+          "price": 250,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fryuunoshippo%2F240808304.html",
+          "matchedItemName": "ヨノワール(020/064 R) ポケモンカード"
+        },
+        {
+          "shopName": "カードミュージアム Yahoo!店",
+          "price": 250,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fcard-museum%2Fpmsv6a-020-r.html",
+          "matchedItemName": "ポケモンカードゲームSV sv6a 強化拡張パック ナイトワンダラー ヨノワール R (020/064) | ポケカ 超"
+        },
+        {
+          "shopName": "トレードラボジャパン",
+          "price": 260,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Ftrade-lab-japan%2Fpmsv6a-020-r.html",
+          "matchedItemName": "ポケモンカード sv6a 強化拡張パック ナイトワンダラー ヨノワール R (020/064) ポケカ 超 2進化"
+        }
+      ],
+      "fetchedAt": "2026-12-12T22:45:34.111Z",
+      "note": "Yahoo!ショッピング「[trc-95496] 【中古】 ポケモンカードゲーム ヨノワール SV6A S」より取得"
     }
   }
 }
