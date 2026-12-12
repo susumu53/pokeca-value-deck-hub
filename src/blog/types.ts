@@ -7,7 +7,10 @@ export type BlogArticleType =
   | 'card-valuation'
   | 'asset-history'
   | 'daily-market'
-  | 'exit-strategy';
+  | 'exit-strategy'
+  | 'intel-digest'
+  | 'deck-guide'
+  | 'high-value-report';
 
 export interface ArticleComplianceResult {
   valid: boolean;
@@ -26,6 +29,7 @@ export interface GeneratedArticle {
   model?: string;
   targetCardId?: string;
   targetHistoryId?: string;
+  targetDeckSlug?: string;
   compliance: ArticleComplianceResult;
 }
 

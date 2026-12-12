@@ -1,6 +1,130 @@
 {
   "records": [
     {
+      "publishedAt": "2026-12-12T22:05:23.203Z",
+      "asOfDateJst": "2026-12-13",
+      "articleType": "high-value-report",
+      "dedupeKey": "high-value-report:2026-12-13",
+      "title": "【2026年12月最新】現在発売中のポケカ高額TOP20実写まとめ＆BOX期待値・PSA10倍率分析",
+      "categoryName": "高額ランキング",
+      "postId": "18373206",
+      "postUrl": "https://pokmon.doorblog.jp/archives/18373206.html",
+      "publishMode": "publish"
+    },
+    {
+      "publishedAt": "2026-12-07T03:25:27.867Z",
+      "asOfDateJst": "2026-12-07",
+      "articleType": "deck-guide",
+      "dedupeKey": "deck-guide:dragapult-ex:2026-12-07",
+      "title": "【5段階デッキ解説＆購入ガイド】ドラパルトex（ボムドラパ型）｜回し方・確率・60枚最安まとめ (2026-12-07)",
+      "categoryName": "デッキ解説・構築ガイド",
+      "postId": "18286157",
+      "postUrl": "https://pokmon.doorblog.jp/archives/18286157.html",
+      "publishMode": "publish",
+      "targetDeckSlug": "dragapult-ex"
+    },
+    {
+      "publishedAt": "2026-12-06T12:57:18.129Z",
+      "asOfDateJst": "2026-12-06",
+      "articleType": "daily-market",
+      "dedupeKey": "daily-market:2026-12-06",
+      "title": "【2026-12-06 ポケカ市況】ショップ最安価格差＆最新大会トレンド・値動き注目銘柄まとめ",
+      "categoryName": "市況レポート",
+      "postId": "18275682",
+      "postUrl": "https://pokmon.doorblog.jp/archives/18275682.html",
+      "publishMode": "publish"
+    },
+    {
+      "publishedAt": "2026-12-06T12:57:12.969Z",
+      "asOfDateJst": "2026-12-06",
+      "articleType": "asset-history",
+      "dedupeKey": "asset-history:lillie-supporter-history:2026-12-06",
+      "title": "【ポケカ高額史】女性サポートSR・SAR市場の形成と「人物IPプレミアム」の変遷｜5大要因と現行相場への教訓",
+      "categoryName": "高額カード史・解説",
+      "postId": "18275681",
+      "postUrl": "https://pokmon.doorblog.jp/archives/18275681.html",
+      "publishMode": "publish",
+      "targetHistoryId": "lillie-supporter-history"
+    },
+    {
+      "publishedAt": "2026-12-06T12:57:08.122Z",
+      "asOfDateJst": "2026-12-06",
+      "articleType": "card-valuation",
+      "dedupeKey": "card-valuation:sv8a-217-umbreon-sar:2026-12-06",
+      "title": "【銘柄分析】ブラッキーex（SV8a SAR）の複数ショップ価格・鑑定倍率・売り方比較",
+      "categoryName": "個別銘柄分析",
+      "postId": "18275680",
+      "postUrl": "https://pokmon.doorblog.jp/archives/18275680.html",
+      "publishMode": "publish",
+      "targetCardId": "sv8a-217-umbreon-sar"
+    },
+    {
+      "publishedAt": "2026-12-06T12:57:03.545Z",
+      "asOfDateJst": "2026-12-06",
+      "articleType": "deck-cost-analysis",
+      "dedupeKey": "deck-cost-analysis:2026-12-06",
+      "title": "【デッキ構築予算比較】環境最強6デッキの最新作成費用｜最安パーツ＆直近大会メタ",
+      "categoryName": "デッキ構築コスト",
+      "postId": "18275678",
+      "postUrl": "https://pokmon.doorblog.jp/archives/18275678.html",
+      "publishMode": "publish"
+    },
+    {
+      "publishedAt": "2026-12-06T12:56:58.676Z",
+      "asOfDateJst": "2026-12-06",
+      "articleType": "catalyst-watchlist",
+      "dedupeKey": "catalyst-watchlist:2026-12-06",
+      "title": "【注目カード予兆】最新大会トレンド・在庫逼迫・海外価格差の4重シグナルTOP8 (2026-12-06)",
+      "categoryName": "注目銘柄・高騰予兆",
+      "postId": "18275677",
+      "postUrl": "https://pokmon.doorblog.jp/archives/18275677.html",
+      "publishMode": "publish"
+    },
+    {
+      "publishedAt": "2026-12-06T12:56:53.959Z",
+      "asOfDateJst": "2026-12-06",
+      "articleType": "grading-spread",
+      "dedupeKey": "grading-spread:2026-12-06",
+      "title": "【鑑定プレミアム分析】PSA10とARS10+の価格倍率TOP7＆コスト控除後の実質値差",
+      "categoryName": "鑑定・プレミアム分析",
+      "postId": "18275675",
+      "postUrl": "https://pokmon.doorblog.jp/archives/18275675.html",
+      "publishMode": "publish"
+    },
+    {
+      "publishedAt": "2026-12-06T12:56:49.448Z",
+      "asOfDateJst": "2026-12-06",
+      "articleType": "spread-exit",
+      "dedupeKey": "spread-exit:2026-12-06",
+      "title": "【売値と買値ギャップ分析】平均換金率35.0%・目減りしにくい銘柄と手取り比較",
+      "categoryName": "スプレッド・出口戦略",
+      "postId": "18275673",
+      "postUrl": "https://pokmon.doorblog.jp/archives/18275673.html",
+      "publishMode": "publish"
+    },
+    {
+      "publishedAt": "2026-12-06T12:56:44.581Z",
+      "asOfDateJst": "2026-12-06",
+      "articleType": "high-value-ranking",
+      "dedupeKey": "high-value-ranking:2026-12-06",
+      "title": "【2026-12-06 高額ポケカTOP10】複数ショップ最安価格差・PSA10・最新大会動向まとめ",
+      "categoryName": "高額ランキング",
+      "postId": "18275671",
+      "postUrl": "https://pokmon.doorblog.jp/archives/18275671.html",
+      "publishMode": "publish"
+    },
+    {
+      "publishedAt": "2026-12-06T12:56:39.763Z",
+      "asOfDateJst": "2026-12-06",
+      "articleType": "intel-digest",
+      "dedupeKey": "intel-digest:2026-12-06",
+      "title": "【2026-12-06 ポケカ総合情報】公式・大会・専門店・海外9媒体RSS＆注目相場まとめ",
+      "categoryName": "ニュース・環境まとめ",
+      "postId": "18275670",
+      "postUrl": "https://pokmon.doorblog.jp/archives/18275670.html",
+      "publishMode": "publish"
+    },
+    {
       "publishedAt": "2026-12-03T03:08:24.996Z",
       "asOfDateJst": "2026-12-03",
       "articleType": "asset-history",

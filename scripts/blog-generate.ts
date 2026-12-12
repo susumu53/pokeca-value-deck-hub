@@ -11,6 +11,7 @@ loadEnvLocal(process.cwd());
 const args = process.argv.slice(2);
 const typeArg = (getArgValue(args, '--type=') ?? 'auto') as BlogArticleType | 'auto';
 const cardArg = getArgValue(args, '--card=');
+const deckArg = getArgValue(args, '--deck=');
 const dateArg = getArgValue(args, '--date=');
 const outArg = getArgValue(args, '--out=');
 const noAi = args.includes('--no-ai');
@@ -20,6 +21,7 @@ async function main(): Promise<void> {
   const article = await generateBlogArticle({
     articleType: typeArg,
     targetCardId: cardArg,
+    targetDeckSlug: deckArg,
     asOfDateJst: dateArg,
     history,
     geminiOptions: {
@@ -41,7 +43,12 @@ async function main(): Promise<void> {
   }
 
   const html = renderPreviewDocument(article);
-  const datedFileName = `${article.asOfDateJst}-${article.articleType}${article.targetCardId ? `-${article.targetCardId}` : ''}.html`;
+  const targetSuffix = article.targetCardId
+    ? `-${article.targetCardId}`
+    : article.targetDeckSlug
+      ? `-${article.targetDeckSlug}`
+      : '';
+  const datedFileName = `${article.asOfDateJst}-${article.articleType}${targetSuffix}.html`;
   const primaryOut = outArg
     ? path.resolve(process.cwd(), outArg)
     : path.join(previewDir, datedFileName);

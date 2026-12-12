@@ -20,12 +20,18 @@ import {
   renderCategoryFooterBanner,
   renderChangeBadge,
   renderCrossCheckLinksBox,
+  renderDeckCoreShoppingCards,
+  renderDeckFullShoppingListTable,
+  renderDeckProbabilitySummaryBox,
+  renderDeckShoppingGuideBox,
   renderGlossaryBox,
+  renderHighValueReportCardGallery,
   renderHeroCardShowcase,
   renderHorizontalBarChart,
   renderKpiGrid,
   renderLiquidationBadge,
   renderLiveTournamentNewsSection,
+  renderMultiSourceIntelDigestSection,
   renderProtectionGearAffiliateBox,
   renderQuickSummaryBox,
   renderResponsiveTable,
@@ -39,15 +45,25 @@ import {
 import {
   PublishHistory,
   selectNextCardForValuation,
+  selectNextDeckForGuide,
   selectNextHistoricalAsset,
 } from '@/blog/publishHistory';
 import { getThumbnailUrlForArticleType } from '@/blog/thumbnailStore';
 import { BlogArticleType, EditorialContext, GeneratedArticle } from '@/blog/types';
+import {
+  CURRENT_BOX_MARKET_LIST,
+  CURRENT_HIGH_VALUE_TOP20,
+  loadReportThumbnailsSnapshot,
+  PULL_RATE_ESTIMATES,
+} from '@/data/currentHighValueReport';
+import { getDeckGuideBlueprint } from '@/data/deckGuides';
 import { HISTORICAL_ASSET_CASE_STUDIES } from '@/data/historicalAssets';
 import {
   buildCardCrossCheckLinks,
   buildDeckCrossCheckLinks,
 } from '@/data/referenceEcosystem';
+import { calculateDeckCost } from '@/lib/deckCost';
+import { probAtLeastOne } from '@/lib/deckProbability';
 import {
   buildAllFinancialProfiles,
   buildMarketIndexSummary,
@@ -64,6 +80,7 @@ import {
   CardGlobalMetric,
   computeSetScarcityMetrics,
   resolveEurJpyRate,
+  summarizeFeedIntelligence,
 } from '@/lib/marketIntelligence';
 import { BUYBACK_GUIDES } from '@/lib/payoutSimulator';
 import {
@@ -91,6 +108,9 @@ export const ARTICLE_CATEGORY_MAP: Record<BlogArticleType, string> = {
   'asset-history': '高額カード史・解説',
   'daily-market': '市況レポート',
   'exit-strategy': '出口戦略・流動性',
+  'intel-digest': 'ニュース・環境まとめ',
+  'deck-guide': 'デッキ解説・構築ガイド',
+  'high-value-report': '高額ランキング',
 };
 
 export const DEFAULT_LEAD_CARD_BY_TYPE: Record<BlogArticleType, string> = {
@@ -103,6 +123,9 @@ export const DEFAULT_LEAD_CARD_BY_TYPE: Record<BlogArticleType, string> = {
   'exit-strategy': 'sv2d-096-iono-sar',
   'deck-cost-analysis': 'sv8a-221-dragapult-sar',
   'daily-market': 'm1l-091-lillie-determination-sar',
+  'intel-digest': 'sv8-132-pikachu-sar',
+  'deck-guide': 'sv8a-221-dragapult-sar',
+  'high-value-report': 'm2-116-mega-charizard-mur',
 };
 
 function hasLiveCardThumbnail(profile: CardFinancialProfile | undefined): profile is CardFinancialProfile {
@@ -154,6 +177,7 @@ export interface GenerateBlogArticleOptions {
   asOfDateJst?: string;
   targetCardId?: string;
   targetHistoryId?: string;
+  targetDeckSlug?: string;
   eyecatchUrl?: string | null;
   history?: PublishHistory;
   amazonTag?: string;
@@ -188,7 +212,7 @@ function buildSourceNotes(extraNotes: string[] = []): string[] {
   return [
     ...extraNotes,
     '価格ソース: Yahoo!ショッピング商品検索API V3（複数店舗実測）／ BOOKOFF公式高価買取リスト ／ 楽天市場API ／ 手動CSV（買取未実測の銘柄は「未実測」として分離表示）',
-    '大会メタ・カード詳細・新弾情報: Limitless TCG API / TCGdex API / 国内ポケカメディア公式RSS（ポケカ飯・ポケカブック等）',
+    '大会メタ・カード詳細・ニュースRSS: Limitless TCG API / TCGdex API / ポケカ公式(GoogleニュースRSS経由) / ポケカ飯 / ポケカブック / ポケカードラボ / 晴れる屋2(Atom) / 4Gamer / インサイド / GAME Watch / note / PokéBeach',
   ];
 }
 
@@ -770,7 +794,7 @@ async function generateCatalystWatchlistArticle(
 
   const rssRows: TableCell[][] = rssTrends.map((t) => [
     { text: t.label },
-    { text: `${t.mentionCount}件`, align: 'right' },
+    { text: `${t.mentionCount}件 (${t.sourceCount}媒体)`, align: 'right' },
     { text: t.sampleSource, align: 'center' },
     {
       html: `<a href="${escapeHtml(t.sampleUrl)}" target="_blank" rel="nofollow noopener noreferrer">${escapeHtml(t.sampleTitle)}</a>`,
@@ -851,8 +875,8 @@ async function generateCatalystWatchlistArticle(
     renderResponsiveTable(
       [
         { label: '環境・デッキキーワード' },
-        { label: '登場数', align: 'right' },
-        { label: '媒体', align: 'center' },
+        { label: '登場 / 媒体数', align: 'right' },
+        { label: '代表媒体', align: 'center' },
         { label: '代表トピック（元記事リンク）' },
       ],
       rssRows,
@@ -1066,8 +1090,28 @@ async function generateDeckCostAnalysisArticle(
       affiliateConfig,
       globalMetricsMap,
       'sec-deck-cards',
-      4,
+      2,
     ),
+    ...(topMeta
+      ? (() => {
+          const topDeckMinCost = calculateDeckCost(
+            topMeta.deck.cards,
+            'min_playable',
+            {},
+            logicalCards,
+            physicalCards,
+          );
+          return [
+            renderSectionHeading(
+              `3. 環境筆頭「${topMeta.deck.name}」全60枚 優先購入ガイド＆購入リンク`,
+              '配置学カテゴリ順＋優先度別ナビでそのまま60枚をまとめ買い可能',
+              'sec-top-deck-buy',
+            ),
+            renderDeckShoppingGuideBox(topDeckMinCost, affiliateConfig),
+            renderDeckFullShoppingListTable(topDeckMinCost, affiliateConfig),
+          ];
+        })()
+      : []),
     renderProtectionGearAffiliateBox(
       getProtectionGearOffers(affiliateConfig, 'deck'),
       'deck',
@@ -1949,6 +1993,756 @@ async function generateDailyMarketArticle(
   };
 }
 
+async function generateIntelDigestArticle(
+  asOfDateJst: string,
+  profiles: CardFinancialProfile[],
+  summary: MarketIndexSummary,
+  limitless: LiveLimitlessSnapshot,
+  feeds: LiveFeedsSnapshot,
+  tcgdex: ReturnType<typeof getTcgdexSnapshot>,
+  bookoff: LiveBookoffSnapshot,
+  globalMetricsMap: Map<string, CardGlobalMetric>,
+  options: GenerateBlogArticleOptions,
+  affiliateConfig: AffiliateConfig,
+): Promise<Omit<GeneratedArticle, 'compliance'>> {
+  const eurJpyRate = resolveEurJpyRate();
+  const intel = summarizeFeedIntelligence(feeds);
+  const watchlist = buildCatalystWatchlist(profiles, limitless, feeds, tcgdex, eurJpyRate).slice(0, 5);
+  const topThemes = intel.topThemes.slice(0, 8);
+  const leadWatch = watchlist[0];
+
+  const context: EditorialContext = {
+    articleType: 'intel-digest',
+    asOfDateJst,
+    headline: `【${asOfDateJst}】国内外${intel.activeSourceCount}媒体横断 ポケカ総合ニュース・環境・相場ダイジェスト`,
+    metricsSummary: {
+      activeSourceCount: intel.activeSourceCount,
+      totalFeedItems: intel.totalItemCount,
+      releaseAlertCount: intel.releaseAndLotteryAlerts.length,
+      overseasAlertCount: intel.overseasAlerts.length,
+      avgChange30dPct: summary.avgChange30dPct,
+      topTheme: topThemes[0]?.label ?? '',
+    },
+    highlights: [
+      topThemes[0]
+        ? `多系統RSSの最多トピックは「${topThemes[0].label}」（${topThemes[0].mentionCount}件 / ${topThemes[0].sourceCount}媒体）`
+        : '国内外のポケカ公式・大会・専門店RSSを横断集計',
+      leadWatch
+        ? `4重定量シグナル首位は${leadWatch.profile.logicalCard.name}（${leadWatch.catalystScore}点）`
+        : '需給シグナル上位銘柄を抽出',
+    ],
+    riskFactors: [
+      '各外部メディアの速報見出し・抽選情報は一次元サイト側の発表変更により更新される場合があります。',
+      '価格・在庫・買取データは参考情報であり、将来の価格上昇や再販有無を保証するものではありません。',
+    ],
+  };
+
+  const commentary = await generateEditorialCommentary(context, options.geminiOptions);
+
+  const themeRows: TableCell[][] = topThemes.map((t) => [
+    { text: t.label },
+    { text: `${t.mentionCount}件 (${t.sourceCount}媒体)`, align: 'right' },
+    { text: t.sampleSource, align: 'center' },
+    {
+      html: `<a href="${escapeHtml(t.sampleUrl)}" target="_blank" rel="nofollow noopener noreferrer">${escapeHtml(t.sampleTitle)}</a>`,
+    },
+  ]);
+
+  const watchlistRows: TableCell[][] = watchlist.map((c, idx) => [
+    { text: `${idx + 1}位`, align: 'center' },
+    { html: resolveCardNameCell(c.profile) },
+    {
+      html: renderSignalBadge(
+        `${c.catalystScore} / 100`,
+        c.catalystScore >= 60 ? 'green' : c.catalystScore >= 40 ? 'amber' : 'slate',
+      ),
+      align: 'center',
+    },
+    { text: formatYen(c.profile.askPrice), align: 'right' },
+    { text: `${c.profile.stockCount}点`, align: 'right' },
+    { text: c.triggeredSignals.slice(0, 2).join('・') },
+  ]);
+
+  const summaryPoints = [
+    `稼働 ${intel.activeSourceCount} 媒体・計 ${intel.totalItemCount} 件の一次情報（公式・大会・専門店・ニュース・note・海外）を分野別に自動整理`,
+    topThemes[0]
+      ? `本日の最多出現キーワードは「${topThemes[0].label}」（${topThemes[0].mentionCount}件 / ${topThemes[0].sourceCount}媒体横断）`
+      : '主要大会・新弾トピックを自動抽出',
+    leadWatch
+      ? `需給×RSS連動の注目銘柄首位は「${leadWatch.profile.logicalCard.name}」（${leadWatch.catalystScore}点 / 最安 ${formatYen(leadWatch.profile.askPrice)}）`
+      : '4重定量シグナル上位銘柄の実売・買取比較を収録',
+  ];
+
+  const crossLinks = leadWatch
+    ? buildCardCrossCheckLinks(
+        leadWatch.profile.logicalCard.name,
+        leadWatch.profile.physicalCard.setCode,
+        leadWatch.profile.physicalCard.cardNumber,
+      )
+    : buildCardCrossCheckLinks('ポケモンカード', '', '');
+
+  const disclaimerHtml = buildFinancialDisclaimerHtml({
+    asOfDateJst,
+    liveVerifiedCount: summary.liveVerifiedCount,
+    trackedAssetCount: summary.trackedAssetCount,
+    sourceNotes: buildSourceNotes([
+      `収集済みフィード統計: 有効ソース ${intel.activeSourceCount} 媒体 / 記事 ${intel.totalItemCount} 件（抽選・新弾関連 ${intel.releaseAndLotteryAlerts.length} 件 / 海外速報 ${intel.overseasAlerts.length} 件）。`,
+    ]),
+    generatedBy: commentary.generatedBy,
+  });
+
+  const htmlBody = [
+    buildPrDisclosureHtml(),
+    renderQuickSummaryBox(summaryPoints),
+    renderTableOfContents([
+      { id: 'sec-intel', label: '国内外多系統ニュースレーダー（公式・大会・専門店・海外）' },
+      { id: 'sec-themes', label: 'RSS横断トレンドキーワードランキング' },
+      { id: 'sec-limitless', label: '海外大会メタ分布（Limitless TCG）' },
+      { id: 'sec-watchlist', label: 'RSS連動・4重注目シグナル TOP5＆最安比較' },
+      { id: 'sec-bookoff', label: 'BOOKOFF公式 高価買取チェック＆出口比較（PR）' },
+    ]),
+    `<p style="font-size:15px;line-height:1.8;color:#1e293b;margin:0 0 14px 0;">${escapeHtml(commentary.leadParagraph)}</p>`,
+    renderKpiGrid([
+      {
+        label: '連携情報源（稼働）',
+        value: `${intel.activeSourceCount} 媒体`,
+        subtext: `取得ヘッドライン ${intel.totalItemCount} 件`,
+        accentColor: '#1d4ed8',
+      },
+      {
+        label: '公式・新弾・抽選系',
+        value: `${intel.releaseAndLotteryAlerts.length} 件`,
+        subtext: '新弾・プロモ・再販関連',
+        accentColor: '#d97706',
+      },
+      {
+        label: '海外TCG速報',
+        value: `${intel.overseasAlerts.length} 件`,
+        subtext: 'PokéBeach 等',
+        accentColor: '#059669',
+      },
+      {
+        label: '国内実売同期銘柄',
+        value: `${summary.liveVerifiedCount} / ${summary.trackedAssetCount}`,
+        subtext: `30日平均騰落 ${formatPct(summary.avgChange30dPct)}`,
+      },
+    ]),
+    renderCalloutBox(
+      '多系統データの読み解きポイント',
+      `${commentary.analystInsight} ${commentary.riskNote}`,
+      'insight',
+    ),
+    renderMultiSourceIntelDigestSection(feeds, 'sec-intel'),
+    renderSectionHeading(
+      '📊 情報源横断トレンドキーワード（出現数 × 媒体数）',
+      '複数媒体で同時に話題化しているデッキ・新弾・カードテーマを自動集計',
+      'sec-themes',
+    ),
+    themeRows.length > 0
+      ? renderResponsiveTable(
+          [
+            { label: 'トピック / キーワード' },
+            { label: '登場 / 媒体数', align: 'right' },
+            { label: '代表媒体', align: 'center' },
+            { label: '代表ヘッドライン（元記事リンク）' },
+          ],
+          themeRows,
+        )
+      : '',
+    renderLiveTournamentNewsSection(limitless, feeds, 'sec-limitless'),
+    renderSectionHeading(
+      '🔎 RSS熱量×需給ギャップ 注目銘柄 TOP5',
+      '競技採用・在庫薄・欧州価格差・RSS言及数を統合スコア化',
+      'sec-watchlist',
+    ),
+    renderResponsiveTable(
+      [
+        { label: '順位', align: 'center' },
+        { label: 'カード名 / 型番' },
+        { label: '注目スコア', align: 'center' },
+        { label: '売値(最安)', align: 'right' },
+        { label: '在庫', align: 'right' },
+        { label: '主な点灯理由' },
+      ],
+      watchlistRows,
+    ),
+    renderDetailedComparisonSection(
+      '注目銘柄のショップ別最安比較・解説',
+      '実在庫のあるショップ間で最安値と中央値を比較',
+      watchlist.map((w) => w.profile),
+      affiliateConfig,
+      globalMetricsMap,
+      undefined,
+      4,
+    ),
+    renderBookoffBuybackSection(bookoff, 8, affiliateConfig, 'sec-bookoff'),
+    renderBuybackAffiliateBox(
+      getBuybackAffiliateOffers(affiliateConfig),
+      '💰 トレンド上昇時の利益確定・コレクション整理に（PR）',
+    ),
+    renderProtectionGearAffiliateBox(
+      getProtectionGearOffers(affiliateConfig, 'collectible'),
+      'collectible',
+    ),
+    renderCrossCheckLinksBox('外部一次情報・相場裏取りリンク集', crossLinks),
+    renderGlossaryBox(),
+    disclaimerHtml,
+  ].join('');
+
+  return {
+    articleType: 'intel-digest',
+    asOfDateJst,
+    dedupeKey: `intel-digest:${asOfDateJst}`,
+    title: `【${asOfDateJst} ポケカ総合情報】公式・大会・専門店・海外${intel.activeSourceCount}媒体RSS＆注目相場まとめ`,
+    categoryName: ARTICLE_CATEGORY_MAP['intel-digest'],
+    keywords: ['ポケモンカード', 'ポケカニュース', 'ポケカ大会', 'ポケカ相場', '新弾抽選'],
+    htmlBody,
+    generatedBy: commentary.generatedBy,
+    model: commentary.model,
+  };
+}
+
+async function generateDeckGuideArticle(
+  asOfDateJst: string,
+  summary: MarketIndexSummary,
+  limitless: LiveLimitlessSnapshot,
+  feeds: LiveFeedsSnapshot,
+  options: GenerateBlogArticleOptions,
+  affiliateConfig: AffiliateConfig,
+): Promise<Omit<GeneratedArticle, 'compliance'>> {
+  const logicalCards = getLogicalCards();
+  const physicalCards = getPhysicalCards();
+  const decks = getDecks();
+  const history = options.history ?? { records: [] };
+
+  const targetDeck =
+    (options.targetDeckSlug ? decks.find((d) => d.slug === options.targetDeckSlug) : undefined) ??
+    selectNextDeckForGuide(decks, history);
+
+  const blueprint = getDeckGuideBlueprint(targetDeck.slug);
+  if (!blueprint) {
+    throw new Error(`デッキガイド設計データが見つかりません: ${targetDeck.slug}`);
+  }
+
+  const minCost = calculateDeckCost(
+    targetDeck.cards,
+    'min_playable',
+    {},
+    logicalCards,
+    physicalCards,
+  );
+  const maxCost = calculateDeckCost(
+    targetDeck.cards,
+    'max_rarity',
+    {},
+    logicalCards,
+    physicalCards,
+  );
+  const rarityMultiple =
+    minCost.totalCost > 0 ? Number((maxCost.totalCost / minCost.totalCost).toFixed(1)) : 1;
+
+  const hitCount = targetDeck.cards
+    .filter((c) => blueprint.hitCardIds.includes(c.logicalCardId))
+    .reduce((sum, c) => sum + c.count, 0);
+  const openingHit8Pct = probAtLeastOne(60, hitCount, 8);
+
+  const context: EditorialContext = {
+    articleType: 'deck-guide',
+    asOfDateJst,
+    headline: `${targetDeck.name} 5段階デッキ解説＆60枚最安購入ガイド`,
+    metricsSummary: {
+      deckName: targetDeck.name,
+      tier: targetDeck.tier,
+      minPlayableCost: minCost.totalCost,
+      maxRarityCost: maxCost.totalCost,
+      openingHit8Pct,
+      offenseSidePlan: blueprint.offenseSidePlan,
+    },
+    highlights: [
+      blueprint.conceptSummary,
+      `通常版60枚最安目安は${formatYen(minCost.totalCost)}（最高レア${formatYen(maxCost.totalCost)}）、初手8枚の当たり札到達率は${openingHit8Pct.toFixed(1)}%`,
+    ],
+    riskFactors: [
+      'デッキ内の価格はショップ在庫変動や大会結果により日次で推移します。',
+      'Hレギュレーション採用カードは今後のレギュレーション変更時期に留意が必要です。',
+    ],
+  };
+
+  const commentary = await generateEditorialCommentary(context, options.geminiOptions);
+
+  const logicalMap = new Map(logicalCards.map((c) => [c.id, c]));
+  const deckCountMap = new Map(targetDeck.cards.map((c) => [c.logicalCardId, c.count]));
+
+  const roleRows: TableCell[][] = blueprint.roleGroups.map((group) => {
+    const memberSummary = group.cardIds
+      .map((id) => {
+        const name = logicalMap.get(id)?.name ?? id;
+        const cnt = deckCountMap.get(id) ?? 0;
+        return cnt > 0 ? `${name}(${cnt})` : name;
+      })
+      .join(' / ');
+    return [
+      { html: `<strong>${escapeHtml(group.roleLabel)}</strong><div style="font-size:11px;color:#64748b;margin-top:2px;">${escapeHtml(group.roleDescription)}</div>` },
+      { text: memberSummary },
+      { text: group.rationale },
+    ];
+  });
+
+  const excludedRows: TableCell[][] = blueprint.excludedCards.map((ex) => [
+    { html: `<strong>${escapeHtml(ex.cardName)}</strong><div style="font-size:11px;color:#1d4ed8;margin-top:2px;">強み: ${escapeHtml(ex.cardStrength)}</div>` },
+    { text: ex.exclusionReason },
+    { text: ex.swapCondition },
+  ]);
+
+  const openingGoalRows: TableCell[][] = [
+    [
+      { html: renderSignalBadge('① 必須目標', 'red'), align: 'center' },
+      { text: '達成できないと次ターン以降の要求が跳ね上がる最低ライン' },
+      { text: blueprint.openingGoals.mandatory },
+    ],
+    [
+      { html: renderSignalBadge('② 条件付き', 'amber'), align: 'center' },
+      { text: '先後・対面次第で必須へ格上げされる動き' },
+      { text: blueprint.openingGoals.conditional },
+    ],
+    [
+      { html: renderSignalBadge('③ 理想目標', 'green'), align: 'center' },
+      { text: '主導権を握り勝ちに直結する上振れ盤面' },
+      { text: blueprint.openingGoals.ideal },
+    ],
+    [
+      { html: renderSignalBadge('④ 下振れ妥協', 'slate'), align: 'center' },
+      { text: '事故時に被害を最小化し1ターン稼ぐ保険' },
+      { text: blueprint.openingGoals.lowRollCare },
+    ],
+  ];
+
+  const matchupRows: TableCell[][] = blueprint.matchups.map((m) => {
+    const badgeTone =
+      m.favorability === '有利' || m.favorability === '微有利'
+        ? 'green'
+        : m.favorability === '五分'
+          ? 'blue'
+          : 'amber';
+    return [
+      { html: `<strong>${escapeHtml(m.categoryName)}</strong><div style="font-size:11px;color:#64748b;margin-top:2px;">代表例: ${escapeHtml(m.representativeDecks)}</div>` },
+      { html: `${renderSignalBadge(m.favorability, badgeTone)}<div style="font-size:11px;color:#475569;margin-top:3px;">希望: ${escapeHtml(m.preferredTurnOrder)}</div>`, align: 'center' },
+      { text: m.sidePlan },
+      { html: `<div style="margin-bottom:4px;"><strong>勝ち筋:</strong> ${escapeHtml(m.winCondition)}</div><div><strong>負け筋ケア:</strong> ${escapeHtml(m.loseConditionAndCare)}</div>` },
+    ];
+  });
+
+  const summaryPoints = [
+    `【結論】${blueprint.conceptSummary}`,
+    `【構築予算】通常版60枚で ${formatYen(minCost.totalCost)}（最高レア統一 ${formatYen(maxCost.totalCost)} / ${rarityMultiple}倍）— 優先度A〜Cの3段階購入ナビ付き`,
+    `【再現性】初手8枚当たり札到達率 ${openingHit8Pct.toFixed(1)}% ／ 攻めプラン: ${blueprint.offenseSidePlan}`,
+  ];
+
+  const deckLinks = buildDeckCrossCheckLinks(targetDeck.name);
+  const disclaimerHtml = buildFinancialDisclaimerHtml({
+    asOfDateJst,
+    liveVerifiedCount: summary.liveVerifiedCount,
+    trackedAssetCount: summary.trackedAssetCount,
+    sourceNotes: buildSourceNotes([
+      'デッキ60枚価格は同名・同効果の通常版最安ショップ売値（Ask）を基準に集計しています。確率値は60枚デッキからの超幾何分布（厳密計算）です。',
+    ]),
+    generatedBy: commentary.generatedBy,
+  });
+
+  const htmlBody = [
+    buildPrDisclosureHtml(),
+    renderQuickSummaryBox(summaryPoints),
+    renderTableOfContents([
+      { id: 'sec-step1', label: 'STEP 1: 結論・立ち位置＆優先度別カード購入ナビ' },
+      { id: 'sec-core-buy', label: '主役・高額パーツをすぐ買う（画像＆最安リンク）' },
+      { id: 'sec-step2', label: 'STEP 2: 構築意図（経緯・役割分類・不採用理由）' },
+      { id: 'sec-60cards', label: '全60枚 配置学順レシピ＆1クリック購入リスト' },
+      { id: 'sec-step3', label: 'STEP 3: 初手・序盤想定（先後・確率・妥協ルート）' },
+      { id: 'sec-step4', label: 'STEP 4: 最終運用（サイドプラン・リソース・負け筋ケア）' },
+      { id: 'sec-step5', label: 'STEP 5: 構造別対面方針＆最新大会トレンド' },
+    ]),
+    `<p style="font-size:15px;line-height:1.8;color:#1e293b;margin:0 0 14px 0;">${escapeHtml(commentary.leadParagraph)}</p>`,
+    renderKpiGrid([
+      {
+        label: '通常版60枚 最安予算',
+        value: formatYen(minCost.totalCost),
+        subtext: `最高レア版: ${formatYen(maxCost.totalCost)} (${rarityMultiple}倍)`,
+        accentColor: '#059669',
+      },
+      {
+        label: '環境Tier / 使用率',
+        value: `${targetDeck.tier} (${targetDeck.sharePct.toFixed(1)}%)`,
+        subtext: `入賞勝率目安 ${targetDeck.winRatePct.toFixed(1)}%`,
+        accentColor: '#2563eb',
+      },
+      {
+        label: '当たり札8枚到達率',
+        value: `${openingHit8Pct.toFixed(1)}%`,
+        subtext: `初動対象 ${hitCount}枚合算`,
+        accentColor: '#d97706',
+      },
+      {
+        label: '推奨ターン選択',
+        value: `${blueprint.turnOrderPreference}選択`,
+        subtext: `たねポケモン ${blueprint.basicPokemonCount}枚`,
+      },
+    ]),
+    renderSectionHeading(
+      `STEP 1. 結論と前提：${targetDeck.name} が目指す勝ち筋`,
+      `ターゲット層: ${blueprint.targetAudience} ／ 想定環境: ${blueprint.assumedMeta}`,
+      'sec-step1',
+    ),
+    renderCalloutBox(
+      '50〜100字でわかる勝ち筋の結論（構築の軸）',
+      `${blueprint.conceptSummary} 【デッキの軸】${blueprint.deckAxis}`,
+      'insight',
+    ),
+    renderDeckShoppingGuideBox(minCost, affiliateConfig),
+    renderSectionHeading(
+      'すぐ買える！このデッキの主役・高額必須パーツ TOP4',
+      '在庫切れしやすいACE SPECやメインexを優先確保（Yahoo!最安・Amazon直リンク）',
+      'sec-core-buy',
+    ),
+    renderDeckCoreShoppingCards(minCost.items, affiliateConfig),
+    renderSectionHeading(
+      'STEP 2. 構築意図：60枚の必然性と不採用カード比較',
+      '経緯・配分バランス・役割別採用理由・不採用との条件付き入れ替え指針',
+      'sec-step2',
+    ),
+    renderCalloutBox(
+      '構築の経緯と60枚配分の設計思想',
+      `【変遷】${blueprint.buildEvolution} 【全体配分】${blueprint.balanceNote}`,
+      'info',
+    ),
+    renderResponsiveTable(
+      [
+        { label: '役割グループ' },
+        { label: '採用カード（枚数）' },
+        { label: '枚数決定の根拠と使い分け' },
+      ],
+      roleRows,
+    ),
+    renderResponsiveTable(
+      [
+        { label: '不採用・見送り候補' },
+        { label: '今回の構築と噛み合わない理由' },
+        { label: '入れ替え検討の環境条件' },
+      ],
+      excludedRows,
+    ),
+    renderSectionHeading(
+      '全60枚 配置学順デッキレシピ＆単品購入リンク一覧',
+      'ポケモン（主役先頭・進化隣接）→グッズ→どうぐ→サポート→スタジアム→エネルギー順',
+      'sec-60cards',
+    ),
+    renderDeckFullShoppingListTable(minCost, affiliateConfig),
+    renderSectionHeading(
+      'STEP 3. 初手・序盤想定：再現性を高める初動設計',
+      `推奨: ${blueprint.turnOrderPreference}（理想スタート: ${blueprint.idealStarters.join(' / ')}）`,
+      'sec-step3',
+    ),
+    renderCalloutBox(
+      `先攻・後攻の選択基準（${blueprint.turnOrderPreference}優先）と望まない側のプラン`,
+      `【優先理由】${blueprint.turnOrderReason} 【望まない側になった場合】${blueprint.fallbackTurnOrderPlan} 【避けたいスタート】${blueprint.avoidStarters.join('・')}`,
+      'info',
+    ),
+    renderDeckProbabilitySummaryBox(blueprint, targetDeck),
+    renderResponsiveTable(
+      [
+        { label: '目標レベル', align: 'center' },
+        { label: '判断基準' },
+        { label: '1〜2ターン目の具体的プレイ指針' },
+      ],
+      openingGoalRows,
+    ),
+    renderSectionHeading(
+      'STEP 4. 最終運用：サイドプラン・リソース・負け筋ケア',
+      '勝敗から逆算した攻めと押し付け・手札干渉の基準',
+      'sec-step4',
+    ),
+    renderCalloutBox(
+      '攻めと押し付けのサイドプラン＆本質的リソース管理',
+      `【攻めのプラン】${blueprint.offenseSidePlan} 【押し付け】${blueprint.defenseSidePush} 【本質的リソース】${blueprint.coreResourceManagement}`,
+      'insight',
+    ),
+    renderCalloutBox(
+      '負け筋の線引きと手札干渉（ナンジャモ等）の打ち方・ケア',
+      `【負け筋ケア】${blueprint.losingConditionCare} 【手札干渉戦略】${blueprint.handDisruptionStrategy}`,
+      'warn',
+    ),
+    renderSectionHeading(
+      'STEP 5. 構造カテゴリ別の対面方針＆実戦環境',
+      '相手のデッキ性質（たねアグロ／2進化高HP／妨害・弱点系統）ごとの立ち回り統一表',
+      'sec-step5',
+    ),
+    renderResponsiveTable(
+      [
+        { label: '対面構造カテゴリ' },
+        { label: '相性 / 希望', align: 'center' },
+        { label: '目指すサイドプラン' },
+        { label: '勝ち筋と負け筋ケア' },
+      ],
+      matchupRows,
+    ),
+    renderLiveTournamentNewsSection(limitless, feeds, 'sec-news'),
+    renderProtectionGearAffiliateBox(
+      getProtectionGearOffers(affiliateConfig, 'deck'),
+      'deck',
+      'sec-deck-gear',
+    ),
+    renderCrossCheckLinksBox(
+      '外部デッキレシピ・大会入賞リスト裏取りリンク',
+      deckLinks,
+      'ポケカ飯・ポケカブック・ポケカ入賞デッキ・ハシム・Limitless TCG 等で最新入賞リストを確認',
+    ),
+    renderGlossaryBox(),
+    disclaimerHtml,
+  ].join('');
+
+  return {
+    articleType: 'deck-guide',
+    asOfDateJst,
+    dedupeKey: `deck-guide:${targetDeck.slug}:${asOfDateJst}`,
+    title: `【5段階デッキ解説＆購入ガイド】${targetDeck.name}｜回し方・確率・60枚最安まとめ (${asOfDateJst})`,
+    categoryName: ARTICLE_CATEGORY_MAP['deck-guide'],
+    keywords: ['ポケカデッキ解説', targetDeck.name, '回し方', 'デッキレシピ', 'ポケカ購入'],
+    htmlBody,
+    generatedBy: commentary.generatedBy,
+    model: commentary.model,
+    targetDeckSlug: targetDeck.slug,
+  };
+}
+
+async function generateHighValueReportArticle(
+  asOfDateJst: string,
+  summary: MarketIndexSummary,
+  options: GenerateBlogArticleOptions,
+  affiliateConfig: AffiliateConfig,
+): Promise<Omit<GeneratedArticle, 'compliance'>> {
+  const thumbnails = loadReportThumbnailsSnapshot();
+  const cards = CURRENT_HIGH_VALUE_TOP20;
+  const attachedImageCount = cards.filter((c) => Boolean(thumbnails.cards[c.id]?.thumbnailUrl)).length;
+  const topCard = cards[0];
+
+  const context: EditorialContext = {
+    articleType: 'high-value-report',
+    asOfDateJst,
+    headline: `【${asOfDateJst}】現在発売中のポケモンカード高額ランキングTOP20＆市場構造分析`,
+    metricsSummary: {
+      topCardName: topCard.cardName,
+      topSellRange: topCard.rawSellRange,
+      attachedImageCount,
+      boxCount: CURRENT_BOX_MARKET_LIST.length,
+    },
+    highlights: [
+      'トップは30周年記念弾「30th CELEBRATION」隠しシークレットのRGBミュウ（赤：素体59〜73万円 / PSA10約93万円）',
+      '最新弾「ハドウシーカー」のメガルカリオZex MURは12月シティリーグ需要で初動から2倍超反発（販売4.28〜5.0万円）',
+    ],
+    riskFactors: [
+      '多くの現行高額カードは2026年春の過熱ピークから50〜84%調整した局面にあり、Hレギュ落ちや新シリーズ移行による資金移動に注意が必要です。',
+      '2026年後半は偽PSAラベルや偽試作カード詐欺が顕在化しており、購入時は番号＋公式スキャン写真＋信頼経路の確認が不可欠です。',
+    ],
+  };
+
+  const commentary = await generateEditorialCommentary(context, options.geminiOptions);
+
+  const maxMid = Math.max(1, ...cards.slice(0, 10).map((c) => c.rawSellMidYen));
+  const barItems = cards.slice(0, 10).map((c) => ({
+    label: `${c.rank}位 ${c.cardName} (${c.setCode})`,
+    valueText: `${c.rawSellRange} (PSA10: ${c.psa10Range})`,
+    ratioPct: (c.rawSellMidYen / maxMid) * 100,
+    colorHex: c.tier === 'S' ? '#d97706' : '#2563eb',
+  }));
+
+  const rankTableRows: TableCell[][] = cards.map((c) => [
+    { text: `${c.rank}位`, align: 'center' },
+    { html: `<strong>${escapeHtml(c.cardName)}</strong><div style="font-size:10.5px;color:#64748b">${escapeHtml(c.setName)} (${escapeHtml(c.cardNumber)})</div>` },
+    { text: c.rawSellRange, align: 'right' },
+    { text: c.rawBuybackRange, align: 'right' },
+    { text: c.psa10Range, align: 'right' },
+  ]);
+
+  const boxRows: TableCell[][] = CURRENT_BOX_MARKET_LIST.map((b) => [
+    { html: `<strong>${escapeHtml(b.name)}</strong> <span style="font-size:10.5px;color:#64748b">(${escapeHtml(b.setCode)} / ${escapeHtml(b.releaseDate)})</span>` },
+    { text: formatYen(b.msrpYen), align: 'right' },
+    { text: b.buybackRange, align: 'right' },
+    { text: b.sellRange, align: 'right' },
+    { text: b.expectedOpenValue, align: 'right' },
+    { text: b.topHitCard },
+  ]);
+
+  const pullRows: TableCell[][] = PULL_RATE_ESTIMATES.map((p) => [
+    { html: `<strong>${escapeHtml(p.rarityTarget)}</strong><div style="font-size:10.5px;color:#64748b">${escapeHtml(p.sampleSet)}</div>` },
+    { text: p.estimatedRate },
+    { text: p.selfPullCostEstimate },
+  ]);
+
+  const summaryPoints = [
+    `現行TOP3は「30th CELEBRATION」隠し枠のRGBミュウ（R:59〜73万 / B・G:49.8〜62.8万円）、4位はスタートデッキ100金のNo.001「メガリザードンYex MUR仕様」（PSA10約79.8万円）`,
+    `一般拡張パック首位はインフェルノX「メガリザードンXex MUR」（12.8〜21.3万円）、最新弾ハドウシーカー「メガルカリオZex MUR」は大会実績で4.28〜5.0万円へ反発`,
+    `全20銘柄のうち${attachedImageCount}銘柄の正規EC実写カード画像を添付し、未開封BOX期待値の逆転構造・MUR vs SARのPSA10倍率差・2026年最新の偽造対策まで網羅`,
+  ];
+
+  const crossLinks = buildCardCrossCheckLinks('メガリザードンXex', 'M2', '116/080');
+  const disclaimerHtml = buildFinancialDisclaimerHtml({
+    asOfDateJst,
+    liveVerifiedCount: summary.liveVerifiedCount,
+    trackedAssetCount: summary.trackedAssetCount,
+    sourceNotes: buildSourceNotes([
+      '2026年12月時点の現行流通弾相場レポート（主要ショップ・SNKRDUNK等集計レンジ）および Yahoo!ショッピングAPI V3 実売画像/最安スナップショット（20件）を参照。封入率・開封期待値は外部メディアの非公式推計値です。',
+    ]),
+    generatedBy: commentary.generatedBy,
+  });
+
+  const htmlBody = [
+    buildPrDisclosureHtml(),
+    renderQuickSummaryBox(summaryPoints),
+    renderTableOfContents([
+      { id: 'sec-gallery', label: `現行高額カードTOP20 実写画像付きビジュアル一覧（${attachedImageCount}枚）` },
+      { id: 'sec-table', label: 'TOP20 素体販売・買取・PSA10相場一覧＆価格グラフ' },
+      { id: 'sec-box', label: '収録パック・未開封BOX相場＆1BOX開封期待値の逆転構造' },
+      { id: 'sec-structure', label: '価格差を生む3要因（非公表封入率・PSA10二極化・今後の3変数）' },
+      { id: 'sec-safety', label: '2026年最新リスク対策（偽PSA・試作詐欺・状態ランク差）' },
+    ]),
+    `<p style="font-size:15px;line-height:1.8;color:#1e293b;margin:0 0 14px 0;">${escapeHtml(commentary.leadParagraph)}</p>`,
+    renderKpiGrid([
+      {
+        label: '現行シングル最高額 (1位)',
+        value: '59万〜73万円',
+        subtext: 'ミュウ(R)RGB / PSA10約93万円',
+        accentColor: '#d97706',
+      },
+      {
+        label: 'カード実写画像 添付数',
+        value: `${attachedImageCount} / 20枚`,
+        subtext: 'Yahoo!ショッピングAPI 600px正規取得',
+        accentColor: '#2563eb',
+      },
+      {
+        label: 'BOXプレミアム最高倍率',
+        value: '約5.1倍',
+        subtext: 'ブラックボルト(定価5,800→約2.94万円)',
+        accentColor: '#059669',
+      },
+      {
+        label: 'PSA10取得率の二極化',
+        value: 'MUR 35〜45%',
+        subtext: 'SAR(82〜94%)との差が倍率を規定',
+      },
+    ]),
+    renderCalloutBox('2026年12月時点の現行市場構造', `${commentary.analystInsight} ${commentary.riskNote}`, 'insight'),
+    renderSectionHeading(
+      '1. 現在発売中・流通中 ポケカ高額カードTOP20（画像＆ショップ最安リンク付き）',
+      '2024年12月〜2026年11月発売の現行流通弾を対象に、Tier S（1〜4位）とTier A（5〜20位）を実写画像付きで整理',
+      'sec-gallery',
+    ),
+    renderHighValueReportCardGallery(cards, thumbnails, affiliateConfig),
+    renderSectionHeading(
+      '2. 現行高額カードTOP20 相場一覧表＆TOP10価格比較',
+      'ショップ販売相場・買取相場・PSA10目安の横断比較（状態A基準、店舗在庫やフリマ取引で前後）',
+      'sec-table',
+    ),
+    renderHorizontalBarChart('現行高額シングルTOP10 素体販売相場レンジ中央値（円）', barItems),
+    renderResponsiveTable(
+      [
+        { label: '順位', align: 'center' },
+        { label: 'カード名 / 収録弾' },
+        { label: '素体販売目安', align: 'right' },
+        { label: '素体買取目安', align: 'right' },
+        { label: 'PSA10目安', align: 'right' },
+      ],
+      rankTableRows,
+    ),
+    renderCalloutBox(
+      'TOP20圏外の注目枠（30周年プロモ＆MEGAドリームex MA中国語箔押しエラー）',
+      'FUTURISTIC BOX限定「ピカチュウex（夜・132/M-P）」（販売約2.3万円）、30th「ルギア復刻」（約2.1万円）、「メガカイリューex MUR」（約2.2〜2.4万円）、「リーリエの決心 SAR」（約1.4〜1.9万円 / PSA10取得率50.8%で倍率2.73倍）も人気。またMEGAドリームexの一部MAでは「中国語箔押しエラー」（メガゲンガーex MA通常約2,480円→エラー版約2.95万円・PSA10約4.2万円）が特殊市場を形成しています。',
+      'info',
+    ),
+    renderSectionHeading(
+      '3. 収録パック・未開封BOX相場＆「開封期待値 ＜ 未開封BOX」の逆転構造',
+      '2025年プレミアム弾（定価2.4〜5.1倍）と2026年通常弾（1.1〜1.6倍）の二極化と12月定価再販動向',
+      'sec-box',
+    ),
+    renderResponsiveTable(
+      [
+        { label: '商品名 (記号 / 発売日)' },
+        { label: '定価', align: 'right' },
+        { label: 'BOX買取目安', align: 'right' },
+        { label: 'BOX実勢販売', align: 'right' },
+        { label: '1BOX期待値', align: 'right' },
+        { label: 'トップ当たり' },
+      ],
+      boxRows,
+    ),
+    renderCalloutBox(
+      'なぜBOXを開けると期待値割れしやすいのか（12月再販の狙い方）',
+      'ほぼすべての現行弾で未開封BOX相場が1BOX開封期待値を大きく上回っています（例：ホワイトフレアは買取期待値約4,900円に対し未開封BOX買取1.77〜2.22万円）。特定カード目的ならシングル購入が合理的で、BOXはポケセンオンライン（30th抽選12/16〜21等）や量販店の定価入手を前提に楽しむのが鉄則です。',
+      'info',
+    ),
+    renderSectionHeading(
+      '4. 価格差を生む3要因：非公表封入率・PSA10取得率・今後の3大変数',
+      '外部大規模開封に基づく推計封入率とMUR vs SARの鑑定供給差、2027年に向けた環境・価格イベント',
+      'sec-structure',
+    ),
+    renderResponsiveTable(
+      [
+        { label: '対象レアリティ / 収録例' },
+        { label: '推計封入率（非公式）' },
+        { label: '自引き定価換算コスト目安' },
+      ],
+      pullRows,
+    ),
+    renderCalloutBox(
+      'PSA10二極化（MUR 2.5〜3.2倍 vs SAR 1.3〜1.6倍）とPSA提出コスト',
+      '全面金加工のMURは初期傷・センタリング判定が厳しく（メガリザードンXex MUR取得率35.9%）、総Popが約970〜5,200枚に抑えられ高倍率を維持。一方SARは取得率82〜94%・Pop4.6万〜8.4万枚と潤沢で倍率が頭打ちです。自力鑑定はバリュー（5,980円）が申告上限8万円以下のため、10万円超カードはスタンダード（9,980円）〜エクスプレス（29,980円）以上が必要で納期中の下落リスクも織り込む必要があります。',
+      'info',
+    ),
+    renderCalloutBox(
+      '2026年12月以降の3大相場変数（Hレギュ落ち・230円値上げ・2027年新弾報道）',
+      '①Hレギュ落ち：例年通りなら2027年1月下旬目安（海外報道起因で5月延期説もあり）、ブラッキーex SARやドラパルトex等に影響する一方、I・JマークのメガルカリオZex等の存在感が増す可能性。②公式価格改定：2027年5月以降の一部5枚入り拡張パックが200円→230円へ値上げ予定。③2027年前半スケジュール：海外メディアは2月ハイクラス「MEGA×MEGAパレード」、5月新シリーズ「ex★」を報じており、大型弾前後の資金移動に留意が必要です。',
+      'info',
+    ),
+    renderSectionHeading(
+      '5. 2026年最新リスク対策：偽PSAラベル・試作詐欺・状態ランク下落幅',
+      '高額取引で失敗しないための4大防衛チェックと売却チャネル比較',
+      'sec-safety',
+    ),
+    renderCalloutBox(
+      '【要注意】2026年後半の偽造手口と4大自衛チェックリスト',
+      '2026年10月には本物ラベルの文字を消して別番号を上書き印刷した「番号一致の偽PSAスラブ」、11月には「試作カード（プロトタイプ）」と偽る詐欺逮捕事件が発生。①PSA品は番号照会だけでなく公式スキャン写真のホロ位置・四隅・ケース継ぎ目を照合、②試作・レプリカ・極端な格安出品を回避、③未開封BOXはシュリンク質感・側面シール線・折り目浮きを確認しフリマのバラパックを避ける、④到着後は開封ノーカット動画を撮影してください。',
+      'warn',
+    ),
+    renderCalloutBox(
+      '状態ランクによる下落幅（例：レシラムex BWR）と店舗間査定差',
+      '大手ショップ販売例では美品59,800円に対し状態A-で52,800円(88%)、状態Bで34,800円(58%)、状態Cで25,800円(43%)まで低下します。また店舗間の買取差も大きく（例：メガゲンガーex SARで1.8万〜2.8万円）、メルカリ手数料10%＋送料後の手取りと複数店の最新買取表を見比べて出口を選ぶのが堅実です。',
+      'insight',
+    ),
+    renderBuybackAffiliateBox(
+      getBuybackAffiliateOffers(affiliateConfig),
+      '💰 高額カード売却・まとめ買いの比較先（PR）',
+    ),
+    renderProtectionGearAffiliateBox(
+      getProtectionGearOffers(affiliateConfig, 'collectible'),
+      'collectible',
+    ),
+    renderCrossCheckLinksBox('主要相場サイト横断リンク（価格裏取り用）', crossLinks),
+    renderGlossaryBox(),
+    disclaimerHtml,
+  ].join('');
+
+  return {
+    articleType: 'high-value-report',
+    asOfDateJst,
+    dedupeKey: `high-value-report:${asOfDateJst}`,
+    title: `【2026年12月最新】現在発売中のポケカ高額TOP20実写まとめ＆BOX期待値・PSA10倍率分析`,
+    categoryName: ARTICLE_CATEGORY_MAP['high-value-report'],
+    keywords: ['ポケカ高額ランキング', '30th CELEBRATION', 'RGBミュウ', 'ハドウシーカー', 'PSA10'],
+    htmlBody,
+    generatedBy: commentary.generatedBy,
+    model: commentary.model,
+  };
+}
+
 export async function generateBlogArticle(
   options: GenerateBlogArticleOptions = {},
 ): Promise<GeneratedArticle> {
@@ -2085,15 +2879,56 @@ export async function generateBlogArticle(
         affiliateConfig,
       );
       break;
+    case 'intel-digest':
+      draftArticle = await generateIntelDigestArticle(
+        asOfDateJst,
+        profiles,
+        summary,
+        limitless,
+        feeds,
+        tcgdex,
+        bookoff,
+        globalMetricsMap,
+        options,
+        affiliateConfig,
+      );
+      break;
+    case 'deck-guide':
+      draftArticle = await generateDeckGuideArticle(
+        asOfDateJst,
+        summary,
+        limitless,
+        feeds,
+        options,
+        affiliateConfig,
+      );
+      break;
+    case 'high-value-report':
+      draftArticle = await generateHighValueReportArticle(
+        asOfDateJst,
+        summary,
+        options,
+        affiliateConfig,
+      );
+      break;
   }
 
-  const preferredIds = draftArticle.targetHistoryId
-    ? HISTORICAL_ASSET_CASE_STUDIES.find((c) => c.id === draftArticle.targetHistoryId)
-        ?.relatedPhysicalCardIds ?? []
-    : [];
-  const preferredProfiles = preferredIds
-    .map((id) => profiles.find((p) => p.physicalCard.id === id))
-    .filter((p): p is CardFinancialProfile => p !== undefined);
+  let preferredProfiles: CardFinancialProfile[] = [];
+  if (draftArticle.targetHistoryId) {
+    const preferredIds =
+      HISTORICAL_ASSET_CASE_STUDIES.find((c) => c.id === draftArticle.targetHistoryId)
+        ?.relatedPhysicalCardIds ?? [];
+    preferredProfiles = preferredIds
+      .map((id) => profiles.find((p) => p.physicalCard.id === id))
+      .filter((p): p is CardFinancialProfile => p !== undefined);
+  } else if (draftArticle.targetDeckSlug) {
+    const deck = decks.find((d) => d.slug === draftArticle.targetDeckSlug);
+    if (deck) {
+      preferredProfiles = deck.cards
+        .map((c) => profiles.find((p) => p.logicalCard.id === c.logicalCardId && hasLiveCardThumbnail(p)))
+        .filter((p): p is CardFinancialProfile => p !== undefined);
+    }
+  }
 
   const leadCard = selectLeadCardProfile(
     resolvedType,

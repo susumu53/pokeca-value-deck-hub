@@ -22,6 +22,9 @@ on:
           - asset-history
           - daily-market
           - exit-strategy
+          - intel-digest
+          - deck-guide
+          - high-value-report
       publish_mode:
         description: '投稿モード'
         required: false
@@ -33,6 +36,11 @@ on:
           - dry-run
       card_id:
         description: '個別銘柄分析の対象カードID（任意・空欄で自動ローテーション）'
+        required: false
+        default: ''
+        type: string
+      deck_slug:
+        description: 'デッキ解説の対象デッキslug（任意・空欄で自動ローテーション）'
         required: false
         default: ''
         type: string
@@ -60,9 +68,9 @@ jobs:
 
       - name: Sync TCGdex, Limitless TCG, RSS Feeds & BOOKOFF Buyback
         run: |
-          npm run sync:tcgdex
-          npm run sync:limitless
-          npm run sync:feeds
+          npm run sync:tcgdex || echo "TCGdex sync skipped on error."
+          npm run sync:limitless || echo "Limitless sync skipped on error."
+          npm run sync:feeds || echo "Feeds sync skipped on error."
           npm run sync:bookoff || echo "BOOKOFF buyback sync skipped on error."
 
       - name: Sync Yahoo Shopping Prices (if YAHOO_APP_ID is set)
@@ -113,6 +121,7 @@ jobs:
           INPUT_ARTICLE_TYPE: ${{ inputs.article_type }}
           INPUT_PUBLISH_MODE: ${{ inputs.publish_mode }}
           INPUT_CARD_ID: ${{ inputs.card_id }}
+          INPUT_DECK_SLUG: ${{ inputs.deck_slug }}
           INPUT_FORCE: ${{ inputs.force }}
         run: |
           export LIVEDOOR_BLOG_ID="${LIVEDOOR_BLOG_ID:-ranking000-kmxqorh8}"
@@ -131,6 +140,9 @@ jobs:
           fi
           if [ -n "$INPUT_CARD_ID" ]; then
             ARGS="$ARGS --card=${INPUT_CARD_ID}"
+          fi
+          if [ -n "$INPUT_DECK_SLUG" ]; then
+            ARGS="$ARGS --deck=${INPUT_DECK_SLUG}"
           fi
           if [ "$INPUT_FORCE" = "true" ]; then
             ARGS="$ARGS --force"

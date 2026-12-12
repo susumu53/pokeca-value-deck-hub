@@ -8,14 +8,19 @@
   - ショップ売値（Ask）・フリマ中央値（Mid）・店舗最高買取額（Bid）の3軸から、**Bid/Askスプレッド率**・**実質換金率（Bid/Ask）**・**30日ボラティリティ**・**最大下落率（MDD）**を算出。
   - PSA10 / ARS10 / ARS10+ / BGS10 の鑑定プレミアム倍率と想定鑑定コスト控除後の理論裁定余地を評価。
   - Limitless TCG の大会メタ採用シェアとレギュレーション残存期間（`H / I / J`）による償還リスク分類。
-- **7種の金融記事ラインナップ（曜日自動ローテーション）**
+- **7種の金融記事ラインナップ（曜日自動ローテーション）＋ 総合情報ダイジェスト**
   - 月: `high-value-ranking`（`高額ランキング`）— 未鑑定・PSA10・ARS10+・欧州Cardmarket比較TOP10
   - 火: `spread-exit`（`スプレッド・出口戦略`）— 売値と買値ギャップ・換金率＆フリマ6社手取り比較
   - 水: `grading-spread`（`鑑定・プレミアム分析`）— PSA10 / ARS10+ 倍率＆鑑定コスト損益分岐点
-  - 木: `catalyst-watchlist`（`注目銘柄・高騰予兆`）— 大会シェア×在庫薄×欧州価格差×公式RSSの4重シグナル
+  - 木: `catalyst-watchlist`（`注目銘柄・高騰予兆`）— 大会シェア×在庫薄×欧州価格差×多系統RSSの4重シグナル
   - 金: `deck-cost-analysis`（`デッキ構築コスト`）— 環境上位デッキの最安通常版 vs フルレート予算比較
   - 土: `card-valuation`（`個別銘柄分析`）— 単一カードの徹底バリュエーション（`data/publish-history.json` 自動巡回）
   - 日: `asset-history`（`高額カード史・解説`）— 過去高額化した銘柄の5大要因と現行相場への教訓
+  - 随時（手動/CLI指定）: `intel-digest`（`ニュース・環境まとめ`）— 国内外11媒体RSS/Atom・公式お知らせ・海外メタ・注目相場を1記事に集約
+  - 随時（手動/CLI指定）: `deck-guide`（`デッキ解説・構築ガイド`）— 5段階構成（結論→構築意図・超幾何分布確率・不採用理由→初手妥協ライン→サイドプラン・リソース・負け筋ケア→構造別対面）＋全60枚配置学順＆優先度別カード購入リンクを自動生成（`--deck=<slug>` で指定または自動巡回）
+- **国内外11媒体 多系統RSS/Atomインテリジェンス (`scripts/sync-feeds.mjs` / `src/lib/feedParserCore.mjs`)**
+  - RSS 2.0 / RDF (RSS 1.0) / Shopify Atom / GoogleニュースRSSを統合し、ポケカ公式・ポケカ飯・ポケカブック・ポケカードラボ・晴れる屋2・4Gamer・インサイド・GAME Watch・ポケカ総合ニュース・note・PokéBeach（Cloudflare 403時自動フォールバック）を巡回。
+  - 「ポケポケ」・競艇等スパム・法務NG語句を自動除外し、URL/タイトル重複排除後に `src/data/liveFeedsSnapshot.json` へ蓄積。
 - **独自の日次価格ログ蓄積 (`data/daily-price-log.json`)**
   - `npm.cmd run sync:log`（または `sync:all`）で Yahoo!実測価格・在庫数・TCGdex欧州相場を日次蓄積（最大90日）。
 - **ハイブリッド記事生成 (`src/blog/geminiEnhancer.ts`)**
@@ -68,8 +73,11 @@ npm.cmd run livedoor:check
 ### 4. ローカルHTMLプレビュー生成（投稿なし）
 ```powershell
 npm.cmd run blog:generate -- --type=auto
+npm.cmd run blog:generate -- --type=intel-digest --no-ai
+npm.cmd run blog:generate -- --type=deck-guide --deck=dragapult-ex --no-ai
 npm.cmd run blog:generate -- --type=card-valuation --card=sv8a-217-umbreon-sar
 ```
+`--no-ai` を付与すると Gemini API を呼ばず、トークン消費ゼロのルールベース解説のみで高速生成します。
 生成されたHTMLは `preview/latest-article.html` に保存され、ブラウザで確認できます。
 
 ### 5. Livedoor への手動投稿・ローカル定時実行

@@ -22,3 +22,6 @@
 | step-20 | Configure A8.net affiliate links & 0.gif beacons for Toretoku, Moetaku, Bookoff, and Ka-nabell | done | 13 suites / 43 tests pass, tsc pass, all 4 links + beacons verified live on 18222772/73/79 |
 | step-21 | Configure Amazon Associate tag (blogseesaa090-22) with ll2 params and remove Rakuten buttons | done | 13 suites / 43 tests pass, tsc pass, 8/8 backfilled, live Amazon tag & 0 Rakuten verified |
 | step-22 | Integrate BOOKOFF official TCG buyback list into sync pipeline, repository, and blog articles | done | 14 suites / 47 tests pass, tsc pass, 204 live items synced (7 matched), 8/8 backfilled |
+| step-23 | Expand RSS/Atom/Google News feed intelligence to 11 multi-category sources and add zero-token intel-digest article type | done | 15 suites / 53 tests pass, tsc pass, 9/11 live feeds (50 items), intel-digest & catalyst-watchlist dry-run pass |
+| step-24 | Implement 5-step deck guide architecture (deck-guide) with hypergeometric probabilities and 60-card frictionless shopping links | done | 16 suites / 57 tests pass, tsc pass, all 6 deck guides + dragapult-ex preview & dry-run pass |
+| step-25 | Add current high-value Pokemon card report (high-value-report) with 20 Yahoo API card images and publish live to Livedoor | done | 16 suites / 57 tests pass, tsc pass, 20/20 report thumbnails synced, published live on pokmon.doorblog.jp |

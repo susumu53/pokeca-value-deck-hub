@@ -29,6 +29,14 @@ describe('referenceEcosystem', () => {
       'ポケカシナジーハブ',
       'arush.jp',
       'Limitless TCG',
+      'ポケモンカードゲーム公式',
+      'ポケカードラボ',
+      '晴れる屋2',
+      '4Gamer.net',
+      'インサイド',
+      'GAME Watch',
+      'note',
+      'PokéBeach',
     ];
 
     for (const kw of expectedKeywords) {

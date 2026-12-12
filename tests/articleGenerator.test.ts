@@ -31,6 +31,9 @@ describe('articleGenerator and publishHistory', () => {
       'asset-history',
       'daily-market',
       'exit-strategy',
+      'intel-digest',
+      'deck-guide',
+      'high-value-report',
     ];
 
     for (const articleType of types) {
@@ -67,6 +70,24 @@ describe('articleGenerator and publishHistory', () => {
       }
       if (articleType === 'card-valuation') {
         expect(article.htmlBody).toContain('FEATURED CARD ANALYTICS');
+      }
+      if (articleType === 'intel-digest') {
+        expect(article.htmlBody).toContain('国内外ポケカ多系統ニュースレーダー');
+        expect(article.htmlBody).toContain('情報源横断トレンドキーワード');
+      }
+      if (articleType === 'deck-guide') {
+        expect(article.htmlBody).toContain('STEP 1.');
+        expect(article.htmlBody).toContain('全60枚 通常版合計目安');
+      }
+      if (articleType === 'high-value-report') {
+        expect(article.htmlBody).toContain('ミュウ（R）RGB');
+        expect(article.htmlBody).toContain('メガリザードンYex');
+        expect(article.htmlBody).toContain('ハドウシーカー');
+        expect(article.htmlBody).toContain('30th CELEBRATION');
+        expect(article.htmlBody).toContain('item-shopping.c.yimg.jp');
+        expect(article.htmlBody).not.toContain('pokemon-card.com/assets/images/card_images');
+        expect(article.htmlBody).not.toContain('楽天で探す');
+        expect(article.htmlBody).not.toContain('>楽天<');
       }
     }
 

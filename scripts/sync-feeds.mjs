@@ -1,101 +1,125 @@
 import path from 'node:path';
-import { writeSnapshot } from './lib/syncHelpers.mjs';
+import { readSnapshot, writeSnapshot } from './lib/syncHelpers.mjs';
+import { dedupeFeedItems, FEED_SOURCES, parseFeedXml } from '../src/lib/feedParserCore.mjs';
 
 const rootDir = process.cwd();
 const snapshotPath = path.join(rootDir, 'src', 'data', 'liveFeedsSnapshot.json');
+const USER_AGENT = 'PokecaAssetResearchBlog/1.0 (+https://pokmon.doorblog.jp/)';
 
-const FEEDS = [
-  {
-    sourceId: 'pokekameshi',
-    sourceName: 'ポケカ飯',
-    url: 'https://pokekameshi.com/feed/',
-  },
-  {
-    sourceId: 'pokecabook',
-    sourceName: 'ポケカブック',
-    url: 'https://pokecabook.com/feed/',
-  },
-];
-
-function decodeHtmlEntities(text) {
-  return text
-    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#039;|&apos;/g, "'")
-    .replace(/&#(\d+);/g, (_, num) => String.fromCharCode(Number(num)))
-    .replace(/<[^>]+>/g, '')
-    .trim();
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-function extractTag(block, tagName) {
-  const regex = new RegExp(`<${tagName}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${tagName}>`, 'i');
-  const match = block.match(regex);
-  return match ? decodeHtmlEntities(match[1]) : '';
-}
-
-function parseRssItems(xml, sourceId, sourceName, maxItems = 8) {
-  const items = [];
-  const itemMatches = xml.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi);
-  for (const m of itemMatches) {
-    const block = m[1];
-    const title = extractTag(block, 'title');
-    const link = extractTag(block, 'link');
-    const pubDateRaw = extractTag(block, 'pubDate');
-    const category = extractTag(block, 'category');
-    if (!title || !link || !link.startsWith('http')) continue;
-
-    const parsedDate = pubDateRaw ? new Date(pubDateRaw) : null;
-    const publishedAt =
-      parsedDate && !Number.isNaN(parsedDate.getTime())
-        ? parsedDate.toISOString()
-        : new Date().toISOString();
-
-    items.push({
-      sourceId,
-      sourceName,
-      title,
-      link,
-      publishedAt,
-      ...(category ? { category } : {}),
-    });
-
-    if (items.length >= maxItems) break;
+async function fetchFeedText(url, timeoutMs = 10000) {
+  const res = await fetch(url, {
+    headers: {
+      'User-Agent': USER_AGENT,
+      Accept: 'application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.8',
+    },
+    signal: AbortSignal.timeout(timeoutMs),
+  });
+  if (!res.ok) {
+    const err = new Error(`HTTP ${res.status}`);
+    err.httpStatus = res.status;
+    throw err;
   }
-  return items;
+  const text = await res.text();
+  return { status: res.status, text };
 }
 
-console.log('国内主要ポケカメディア 公式RSS 同期開始...');
+console.log(`国内外ポケカ情報源 (${FEED_SOURCES.length}ソース) RSS/Atom 同期開始...`);
 
 const collected = [];
+const sourceStatuses = [];
 
-for (const feed of FEEDS) {
+for (const source of FEED_SOURCES) {
+  let items = [];
+  let status = 'ok';
+  let httpStatus = undefined;
+  let note = undefined;
+
   try {
-    const res = await fetch(feed.url, {
-      headers: {
-        'User-Agent': 'PokecaAssetResearchBlog/1.0 (+https://pokmon.doorblog.jp/)',
-      },
-    });
-    if (!res.ok) {
-      console.warn(`${feed.sourceName} RSS 取得失敗: HTTP ${res.status}`);
-      continue;
+    const primary = await fetchFeedText(source.url);
+    httpStatus = primary.status;
+    items = parseFeedXml(primary.text, source);
+
+    if (items.length === 0 && source.fallbackUrl) {
+      const fb = await fetchFeedText(source.fallbackUrl);
+      httpStatus = fb.status;
+      items = parseFeedXml(fb.text, source);
+      if (items.length > 0) {
+        status = 'fallback';
+        note = 'Primary returned 0 matching items; used fallback feed';
+      }
     }
-    const xml = await res.text();
-    const parsed = parseRssItems(xml, feed.sourceId, feed.sourceName, 8);
-    console.log(`✓ ${feed.sourceName}: ${parsed.length}件取得`);
-    collected.push(...parsed);
-  } catch (err) {
-    console.warn(`${feed.sourceName} RSS 取得エラー: ${err.message}`);
+
+    if (items.length === 0) {
+      status = 'empty';
+    }
+  } catch (primaryErr) {
+    httpStatus = primaryErr.httpStatus;
+    if (source.fallbackUrl) {
+      try {
+        const fb = await fetchFeedText(source.fallbackUrl);
+        httpStatus = fb.status;
+        items = parseFeedXml(fb.text, source);
+        status = items.length > 0 ? 'fallback' : 'empty';
+        note = `Primary failed (${primaryErr.message}); used fallback feed`;
+      } catch (fbErr) {
+        status = 'error';
+        httpStatus = fbErr.httpStatus ?? httpStatus;
+        note = `Primary: ${primaryErr.message}; Fallback: ${fbErr.message}`;
+      }
+    } else {
+      status = 'error';
+      note = primaryErr.message;
+    }
   }
+
+  sourceStatuses.push({
+    sourceId: source.sourceId,
+    sourceName: source.sourceName,
+    sourceCategory: source.sourceCategory,
+    status,
+    itemCount: items.length,
+    ...(httpStatus !== undefined ? { httpStatus } : {}),
+    ...(note ? { note } : {}),
+  });
+
+  if (status === 'ok' || status === 'fallback') {
+    const tag = status === 'fallback' ? ' (fallback)' : '';
+    console.log(`✓ [${source.sourceCategory}] ${source.sourceName}${tag}: ${items.length}件取得`);
+    collected.push(...items);
+  } else if (status === 'empty') {
+    console.log(`- [${source.sourceCategory}] ${source.sourceName}: 該当記事 0件`);
+  } else {
+    console.warn(`✗ [${source.sourceCategory}] ${source.sourceName} 取得失敗: ${note}`);
+  }
+
+  await sleep(250);
 }
 
-collected.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+const deduped = dedupeFeedItems(collected);
 
-writeSnapshot(snapshotPath, {
-  updatedAt: new Date().toISOString(),
-  items: collected,
-});
-
-console.log(`RSS 同期完了: 合計 ${collected.length} 件`);
+if (deduped.length === 0) {
+  const prev = readSnapshot(snapshotPath);
+  const prevItems = Array.isArray(prev.items) ? prev.items : [];
+  console.warn(
+    `⚠ 全ソース取得が0件だったため、既存スナップショット (${prevItems.length}件) を保持します。`,
+  );
+  writeSnapshot(snapshotPath, {
+    updatedAt: prev.updatedAt ?? new Date().toISOString(),
+    sources: sourceStatuses,
+    items: prevItems,
+  });
+} else {
+  writeSnapshot(snapshotPath, {
+    updatedAt: new Date().toISOString(),
+    sources: sourceStatuses,
+    items: deduped,
+  });
+  const activeCount = sourceStatuses.filter((s) => s.itemCount > 0).length;
+  console.log(
+    `RSS/Atom 同期完了: 有効ソース ${activeCount}/${FEED_SOURCES.length} 媒体 / 重複除去後 ${deduped.length} 件`,
+  );
+}

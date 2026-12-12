@@ -63,6 +63,36 @@ export function buildRuleBasedCommentary(context: EditorialContext): EditorialCo
       analystInsight =
         '表面上の値上がり率だけでなく、Bid/Askスプレッド（売買摩擦コスト）と実質換金率を同時に確認することで、流動性の高い銘柄と板の薄い高ボラ銘柄を切り分けられます。';
       break;
+    case 'intel-digest': {
+      const avgChange = Number(context.metricsSummary.avgChange30dPct ?? 0);
+      const marketTone =
+        avgChange >= 10
+          ? '全体として強い上昇基調にあり、'
+          : avgChange <= -10
+            ? '全体として反落・調整局面にあり、'
+            : '全体としてレンジ推移で選別色が強まっており、';
+      const activeSources = context.metricsSummary.activeSourceCount ?? 0;
+      const releaseAlerts = context.metricsSummary.releaseAlertCount ?? 0;
+      leadParagraph = `${context.asOfDateJst}時点で稼働している国内外${activeSources}媒体のRSS/Atom・公式お知らせ・海外大会APIを横断集計し、新弾・抽選・環境トレンド・注目相場を1記事に整理しました。${highlightText}`;
+      analystInsight = `${marketTone}直近の抽選・新弾関連トピックは${releaseAlerts}件検知されています。大会入賞トレンドとショップ実売在庫・海外先行情報を突き合わせることで、短期的な需給変化を把握しやすくなります。`;
+      break;
+    }
+    case 'deck-guide': {
+      const deckName = String(context.metricsSummary.deckName ?? '注目環境デッキ');
+      const minCost = context.metricsSummary.minPlayableCost ?? '-';
+      const hitPct = context.metricsSummary.openingHit8Pct ?? '-';
+      const sidePlan = String(context.metricsSummary.offenseSidePlan ?? '2-2-2');
+      leadParagraph = `${deckName}について、「結論（レシピと勝ち筋）→構築意図と確率根拠→初手・序盤の妥協ライン→終盤サイドプラン→構造別対面方針」の5段階で整理し、そのまま60枚を購入できる最安ショップ比較をまとめました。${highlightText}`;
+      analystInsight = `通常版60枚の構築目安は${minCost}円、初手8枚での当たり札到達率は${hitPct}%です。${sidePlan}のサイドプランを軸に、優先度A（核・高額枠）から先に押さえて汎用パーツを専門通販でまとめるとムダなく組めます。`;
+      break;
+    }
+    case 'high-value-report': {
+      const imageCount = context.metricsSummary.attachedImageCount ?? 20;
+      leadParagraph = `2026年12月時点で発売中・再販流通している現行ポケモンカードの最新高額TOP20を、正規ショップ実写画像（${imageCount}枚）とともに素体販売・買取・PSA10相場まで一挙に整理しました。${highlightText}`;
+      analystInsight =
+        '現行市場は隠しシークレット枠（RGBミュウや金のNo.001）が30万〜90万円台のTier Sを形成する一方、通常BOXの高レアは「未開封BOX相場＞開封期待値」の逆転構造が定着しています。PSA10取得率の差や2026年後半の偽造対策まで含めて見極めることが重要です。';
+      break;
+    }
   }
 
   return {

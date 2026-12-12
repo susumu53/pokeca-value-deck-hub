@@ -249,17 +249,32 @@ export interface LiveLimitlessSnapshot {
   topDecks: LimitlessDeckMetaEntry[];
 }
 
+export type FeedSourceCategory = 'official' | 'deck' | 'shop' | 'news' | 'community' | 'global';
+
 export interface FeedArticleItem {
   sourceId: string;
   sourceName: string;
+  sourceCategory?: FeedSourceCategory;
   title: string;
   link: string;
   publishedAt: string;
   category?: string;
+  summary?: string;
+}
+
+export interface FeedSourceStatus {
+  sourceId: string;
+  sourceName: string;
+  sourceCategory: FeedSourceCategory;
+  status: 'ok' | 'fallback' | 'empty' | 'error';
+  itemCount: number;
+  httpStatus?: number;
+  note?: string;
 }
 
 export interface LiveFeedsSnapshot {
   updatedAt: string | null;
+  sources?: FeedSourceStatus[];
   items: FeedArticleItem[];
 }
 

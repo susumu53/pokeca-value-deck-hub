@@ -1,6 +1,7 @@
 import {
   AffiliateConfig,
   buildCardAffiliateLinks,
+  buildDeckCardBuyLinks,
   BuybackAffiliateOffer,
   EMPTY_AFFILIATE_CONFIG,
   getBuybackAffiliateOffers,
@@ -9,10 +10,36 @@ import {
 } from '@/blog/affiliate';
 import { escapeHtml } from '@/blog/compliance';
 import { GeneratedArticle } from '@/blog/types';
-import { CrossCheckLink } from '@/data/referenceEcosystem';
-import { CardFinancialProfile } from '@/lib/financialMetrics';
-import { formatPct, formatYen, getOfficialCardSearchUrl, RARITY_LABELS } from '@/lib/format';
 import {
+  CurrentHighValueCardEntry,
+  LiveReportThumbnailsSnapshot,
+} from '@/data/currentHighValueReport';
+import { DeckGuideBlueprint } from '@/data/deckGuides';
+import { CrossCheckLink } from '@/data/referenceEcosystem';
+import { DeckCostLineItem, DeckCostResult } from '@/lib/deckCost';
+import {
+  buildCopyProbabilityStats,
+  computeDeckMulliganStats,
+  probAtLeastOne,
+  probBothInDraw,
+} from '@/lib/deckProbability';
+import { CardFinancialProfile } from '@/lib/financialMetrics';
+import {
+  CATEGORY_LABELS,
+  formatPct,
+  formatYen,
+  getOfficialCardSearchUrl,
+  RARITY_LABELS,
+} from '@/lib/format';
+import {
+  selectBalancedFeedItems,
+  summarizeFeedIntelligence,
+} from '@/lib/marketIntelligence';
+import {
+  CardCategory,
+  DeckArchetype,
+  FeedArticleItem,
+  FeedSourceCategory,
   LiveBookoffSnapshot,
   LiveFeedsSnapshot,
   LiveLimitlessSnapshot,
@@ -605,18 +632,37 @@ export function renderShopDealTable(
   )}`;
 }
 
+const FEED_CATEGORY_BADGE: Record<
+  FeedSourceCategory,
+  { label: string; tone: 'blue' | 'green' | 'amber' | 'slate' }
+> = {
+  official: { label: '公式', tone: 'amber' },
+  deck: { label: '大会', tone: 'blue' },
+  shop: { label: '専門店', tone: 'green' },
+  news: { label: 'ニュース', tone: 'amber' },
+  community: { label: 'note', tone: 'slate' },
+  global: { label: '海外', tone: 'blue' },
+};
+
+function renderFeedSourceCell(item: FeedArticleItem): string {
+  const cat = item.sourceCategory ?? 'deck';
+  const meta = FEED_CATEGORY_BADGE[cat] ?? FEED_CATEGORY_BADGE.deck;
+  return `${renderSignalBadge(meta.label, meta.tone)}<div style="font-size:10px;color:#475569;margin-top:2px;font-weight:700;">${escapeHtml(item.sourceName)}</div>`;
+}
+
 export function renderLiveTournamentNewsSection(
   limitless: LiveLimitlessSnapshot,
   feeds: LiveFeedsSnapshot,
   anchorId?: string,
 ): string {
-  const recentFeeds = (feeds.items ?? []).slice(0, 6);
+  const recentFeeds = selectBalancedFeedItems(feeds, 10);
+  const activeSourceCount = new Set((feeds.items ?? []).map((i) => i.sourceId)).size;
   const topDecks = (limitless.topDecks ?? []).slice(0, 5);
   const recentTournaments = (limitless.tournaments ?? []).slice(0, 4);
 
   const feedRows: TableCell[][] = recentFeeds.map((item) => [
     { text: item.publishedAt.slice(0, 10), align: 'center' },
-    { html: renderSignalBadge(item.sourceName, 'blue'), align: 'center' },
+    { html: renderFeedSourceCell(item), align: 'center' },
     {
       html: `<a href="${escapeHtml(item.link)}" target="_blank" rel="nofollow noopener noreferrer" style="color:#1e40af;font-weight:700;text-decoration:none;">${escapeHtml(item.title)}</a>`,
     },
@@ -639,16 +685,16 @@ export function renderLiveTournamentNewsSection(
     .join('');
 
   return `${renderSectionHeading(
-    '🏆 最新大会・環境トレンド速報（国内RSS × 海外Limitless集計）',
-    `国内主要メディア最新記事 ＋ 海外直近${limitless.sampleTournaments}大会（延べ${limitless.samplePlayers}名）の優勝デッキ`,
+    '🏆 最新大会・環境トレンド速報（国内外RSS × 海外Limitless集計）',
+    `国内外${activeSourceCount}媒体RSS最新記事 ＋ 海外直近${limitless.sampleTournaments}大会（延べ${limitless.samplePlayers}名）の優勝デッキ`,
     anchorId,
   )}${
     feedRows.length > 0
       ? renderResponsiveTable(
           [
             { label: '日付', align: 'center' },
-            { label: '媒体', align: 'center' },
-            { label: '最新大会・環境レシピ記事（クリックで元記事へ）' },
+            { label: '区分 / 媒体', align: 'center' },
+            { label: '最新大会・新弾・環境記事（クリックで元記事へ）' },
           ],
           feedRows,
         )
@@ -670,6 +716,64 @@ export function renderLiveTournamentNewsSection(
         )
       : ''
   }`;
+}
+
+function renderIntelBucketTable(
+  heading: string,
+  items: FeedArticleItem[],
+): string {
+  if (items.length === 0) return '';
+  const rows: TableCell[][] = items.slice(0, 6).map((item) => [
+    { text: item.publishedAt.slice(0, 10), align: 'center' },
+    { html: renderFeedSourceCell(item), align: 'center' },
+    {
+      html: `<a href="${escapeHtml(item.link)}" target="_blank" rel="nofollow noopener noreferrer" style="color:#1e40af;font-weight:700;text-decoration:none;">${escapeHtml(item.title)}</a>`,
+    },
+  ]);
+
+  return `<div style="margin:12px 0 4px 0;font-size:13.5px;font-weight:800;color:#0f172a;">${escapeHtml(heading)}</div>${renderResponsiveTable(
+    [
+      { label: '日付', align: 'center' },
+      { label: '区分 / 媒体', align: 'center' },
+      { label: 'ヘッドライン（外部一次ソースへ）' },
+    ],
+    rows,
+  )}`;
+}
+
+export function renderMultiSourceIntelDigestSection(
+  feeds: LiveFeedsSnapshot,
+  anchorId?: string,
+): string {
+  const intel = summarizeFeedIntelligence(feeds);
+  if (intel.totalItemCount === 0) {
+    return '';
+  }
+
+  const officialAndNews = [...intel.byCategory.official, ...intel.byCategory.news].sort((a, b) =>
+    b.publishedAt.localeCompare(a.publishedAt),
+  );
+  const deckAndShop = [...intel.byCategory.deck, ...intel.byCategory.shop].sort((a, b) =>
+    b.publishedAt.localeCompare(a.publishedAt),
+  );
+  const communityAndGlobal = [...intel.byCategory.community, ...intel.byCategory.global].sort(
+    (a, b) => b.publishedAt.localeCompare(a.publishedAt),
+  );
+
+  return `${renderSectionHeading(
+    '📡 国内外ポケカ多系統ニュースレーダー（RSS / Atom 自動収集）',
+    `稼働 ${intel.activeSourceCount} 媒体・計 ${intel.totalItemCount} 件の一次情報を分野別に整理（公式・抽選・大会・専門店・note・海外）`,
+    anchorId,
+  )}${renderIntelBucketTable(
+    '1. 公式お知らせ・新弾・抽選販売ニュース（ポケカ公式 / 4Gamer / インサイド / GAME Watch / 総合）',
+    officialAndNews,
+  )}${renderIntelBucketTable(
+    '2. 国内大会優勝レシピ＆専門店コラム（ポケカ飯 / ポケカブック / ポケカードラボ / 晴れる屋2）',
+    deckAndShop,
+  )}${renderIntelBucketTable(
+    '3. コミュニティ考察（note）＆海外TCG速報（PokéBeach）',
+    communityAndGlobal,
+  )}`;
 }
 
 export function renderBookoffBuybackSection(
@@ -740,6 +844,293 @@ export function renderCrossCheckLinksBox(
     .join('');
 
   return `<div${idAttr} style="margin:18px 0;padding:14px 16px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;"><div style="font-size:14px;font-weight:700;color:#0f172a;">${escapeHtml(title)}</div><div style="font-size:12px;color:#64748b;margin:3px 0 10px 0;">${escapeHtml(subtitle)}</div><div style="display:flex;flex-wrap:wrap;gap:8px;">${chipsHtml}</div></div>`;
+}
+
+const DECK_CATEGORY_ORDER: readonly CardCategory[] = [
+  'pokemon',
+  'goods',
+  'tool',
+  'supporter',
+  'stadium',
+  'energy',
+];
+
+export function renderDeckShoppingGuideBox(
+  costResult: DeckCostResult,
+  affiliateConfig: AffiliateConfig = EMPTY_AFFILIATE_CONFIG,
+  anchorId?: string,
+): string {
+  const idAttr = anchorId ? ` id="${escapeHtml(anchorId)}"` : '';
+  const tierA = costResult.items.filter(
+    (item) => item.unitPrice >= 500 || item.logicalCard.isAceSpec,
+  );
+  const tierB = costResult.items.filter(
+    (item) =>
+      !item.logicalCard.isAceSpec && item.unitPrice >= 100 && item.unitPrice < 500,
+  );
+  const tierC = costResult.items.filter(
+    (item) => !item.logicalCard.isAceSpec && item.unitPrice < 100,
+  );
+
+  const summarizeTier = (list: DeckCostLineItem[]) => ({
+    kindCount: list.length,
+    cardCount: list.reduce((s, i) => s + i.requiredCount, 0),
+    subtotal: list.reduce((s, i) => s + i.lineTotalCost, 0),
+    sampleNames: list
+      .slice()
+      .sort((a, b) => b.lineTotalCost - a.lineTotalCost)
+      .slice(0, 3)
+      .map((i) => `${i.logicalCard.name}×${i.requiredCount}`)
+      .join(' / '),
+  });
+
+  const sumA = summarizeTier(tierA);
+  const sumB = summarizeTier(tierB);
+  const sumC = summarizeTier(tierC);
+
+  const cardbellUrl = affiliateConfig.shops.cardbellUrl || 'https://www.ka-nabell.com/';
+  const cardbellBeacon = affiliateConfig.shops.cardbellBeaconUrl
+    ? `<img src="${escapeHtml(affiliateConfig.shops.cardbellBeaconUrl)}" width="1" height="1" alt="" style="width:1px;height:1px;border:0;display:inline;" />`
+    : '';
+
+  const tierRows = [
+    {
+      badge: '🔴 優先度A（最優先・核＆高額枠 / 単価500円以上・ACE SPEC）',
+      bg: '#fef2f2',
+      border: '#fca5a5',
+      titleColor: '#991b1b',
+      summary: sumA,
+      tip: 'デッキの軸となるexやACE SPEC。実店舗在庫が切れやすいため、まずYahoo!/Amazonで単品最安を確保するのが得策です。',
+    },
+    {
+      badge: '🟡 優先度B（中核・汎用パーツ / 単価100〜499円）',
+      bg: '#fffbeb',
+      border: '#fcd34d',
+      titleColor: '#92400e',
+      summary: sumB,
+      tip: 'ボール・汎用サポート・進化ラインなど他デッキにも使い回せる資産パーツ。同じショップでまとめ買いすると送料を抑えられます。',
+    },
+    {
+      badge: '🟢 優先度C（低単価・ストレージ＆基本エネ / 単価100円未満）',
+      bg: '#f0fdf4',
+      border: '#86efac',
+      titleColor: '#166534',
+      summary: sumC,
+      tip: '基本エネルギーや汎用ノーマル枠。単品通販の送料負けを防ぐため、カードショップのストレージコーナーや専門通販の同梱が効率的です。',
+    },
+  ];
+
+  const cardsHtml = tierRows
+    .map(
+      (row) =>
+        `<div style="padding:11px 13px;background:${row.bg};border:1px solid ${row.border};border-radius:8px;margin-bottom:8px;"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;"><span style="font-size:13px;font-weight:800;color:${row.titleColor};">${escapeHtml(row.badge)}</span><span style="font-size:12.5px;font-weight:800;color:#0f172a;">${row.summary.kindCount}種 ${row.summary.cardCount}枚 ／ 小計 ${escapeHtml(formatYen(row.summary.subtotal))}</span></div><div style="font-size:12px;color:#334155;margin-bottom:3px;"><strong>主な該当:</strong> ${escapeHtml(row.summary.sampleNames || '該当なし')}</div><div style="font-size:11.5px;color:#475569;line-height:1.5;">${escapeHtml(row.tip)}</div></div>`,
+    )
+    .join('');
+
+  return `<div${idAttr} style="margin:16px 0 18px 0;padding:15px 16px;background:#f8fafc;border:2px solid #cbd5e1;border-radius:10px;"><div style="font-size:15px;font-weight:800;color:#0f172a;margin-bottom:4px;">🛒 効率よく揃える！3段階・購入優先度ナビ（全${costResult.totalCount}枚 合計目安: ${escapeHtml(formatYen(costResult.totalCost))}）</div><div style="font-size:12px;color:#475569;margin-bottom:10px;">バラバラに買うと送料が嵩みやすいため、「単価の高い核」と「専門通販のまとめ買い」を分けるのが最安構築のコツです。</div>${cardsHtml}<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:#ffffff;border:1px solid #cbd5e1;border-radius:8px;"><div style="font-size:12px;color:#1e293b;line-height:1.5;"><strong>まとめ買い推奨:</strong> トレカ専門通販なら状態ランクを確認しつつ汎用パーツを一括注文して送料を圧縮できます。</div><a href="${escapeHtml(cardbellUrl)}" target="_blank" rel="${SPONSORED_REL}" style="display:inline-block;padding:8px 14px;background:#0f172a;color:#fbbf24;border:1px solid #f59e0b;text-decoration:none;border-radius:6px;font-size:12.5px;font-weight:800;white-space:nowrap;">カーナベルでパーツをまとめて探す ▶</a>${cardbellBeacon}</div></div>`;
+}
+
+export function renderDeckCoreShoppingCards(
+  items: DeckCostLineItem[],
+  affiliateConfig: AffiliateConfig = EMPTY_AFFILIATE_CONFIG,
+  anchorId?: string,
+): string {
+  const sorted = [...items]
+    .sort((a, b) => {
+      const scoreA = a.lineTotalCost + (a.logicalCard.isAceSpec ? 3000 : 0);
+      const scoreB = b.lineTotalCost + (b.logicalCard.isAceSpec ? 3000 : 0);
+      return scoreB - scoreA;
+    })
+    .slice(0, 4);
+
+  if (sorted.length === 0) return '';
+
+  const idAttr = anchorId ? ` id="${escapeHtml(anchorId)}"` : '';
+  const cardsHtml = sorted
+    .map((item) => {
+      const { logicalCard, selectedPhysical } = item;
+      const evidence = selectedPhysical.marketEvidence;
+      const hasThumb = Boolean(
+        evidence?.isLive &&
+          evidence.thumbnailUrl &&
+          (evidence.sourceType === 'yahoo_api' || evidence.sourceType === 'rakuten_api'),
+      );
+      const links = buildDeckCardBuyLinks(
+        logicalCard.name,
+        selectedPhysical.setCode,
+        selectedPhysical.cardNumber,
+        evidence?.isLive ? evidence.evidenceUrl : null,
+        affiliateConfig,
+      );
+      const yahooHref = links.evidenceUrl ?? links.yahooUrl;
+      const rarityLabel = RARITY_LABELS[selectedPhysical.rarity] ?? selectedPhysical.rarity;
+      const prob = buildCopyProbabilityStats(item.requiredCount);
+
+      const mediaHtml = hasThumb
+        ? `<a href="${escapeHtml(yahooHref)}" target="_blank" rel="${SPONSORED_REL}" style="display:block;flex:0 0 92px;text-align:center;"><img src="${escapeHtml(evidence!.thumbnailUrl!)}" alt="${escapeHtml(logicalCard.name)}" style="width:92px;height:128px;object-fit:contain;border-radius:6px;background:#ffffff;border:1px solid #e2e8f0;padding:2px;" /></a>`
+        : `<div style="flex:0 0 92px;height:128px;display:flex;flex-direction:column;justify-content:space-between;padding:8px;box-sizing:border-box;border-radius:6px;background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);color:#f8fafc;border:1px solid #f59e0b;"><span style="font-size:10px;font-weight:700;color:#fbbf24;">${escapeHtml(selectedPhysical.setCode)}</span><span style="font-size:11px;font-weight:800;line-height:1.25;text-align:center;">${escapeHtml(logicalCard.name)}</span><span style="font-size:9px;color:#cbd5e1;text-align:center;">${escapeHtml(rarityLabel)}</span></div>`;
+
+      return `<div style="flex:1 1 320px;display:flex;gap:12px;padding:12px;background:#ffffff;border:1px solid #cbd5e1;border-radius:9px;box-shadow:0 1px 4px rgba(15,23,42,0.05);">${mediaHtml}<div style="flex:1 1 auto;min-width:0;"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:4px;"><div style="font-size:14.5px;font-weight:800;color:#0f172a;">${escapeHtml(logicalCard.name)} <span style="color:#1d4ed8;">×${item.requiredCount}枚</span></div>${renderSignalBadge(prob.badgeText, 'blue')}</div><div style="font-size:11px;color:#64748b;margin:2px 0 6px 0;">${escapeHtml(selectedPhysical.setCode)} ${escapeHtml(selectedPhysical.cardNumber)} (${escapeHtml(rarityLabel)}) ／ 単価 ${escapeHtml(formatYen(item.unitPrice))} → 小計 <strong>${escapeHtml(formatYen(item.lineTotalCost))}</strong></div><div style="font-size:11.5px;color:#334155;line-height:1.45;margin-bottom:8px;">${escapeHtml(logicalCard.roleSummary)}</div><div style="display:flex;flex-wrap:wrap;gap:6px;"><a href="${escapeHtml(yahooHref)}" target="_blank" rel="${SPONSORED_REL}" style="display:inline-block;padding:6px 10px;background:#fef2f2;color:#b91c1c;border:1px solid #fca5a5;text-decoration:none;border-radius:5px;font-size:11.5px;font-weight:800;">🛒 Yahoo!最安を見る</a><a href="${escapeHtml(links.amazonUrl)}" target="_blank" rel="${SPONSORED_REL}" style="display:inline-block;padding:6px 10px;background:#fffbeb;color:#b45309;border:1px solid #fcd34d;text-decoration:none;border-radius:5px;font-size:11.5px;font-weight:800;">Amazonで探す</a></div></div></div>`;
+    })
+    .join('');
+
+  return `<div${idAttr} style="margin:14px 0 18px 0;"><div style="display:flex;flex-wrap:wrap;gap:12px;">${cardsHtml}</div></div>`;
+}
+
+export function renderDeckFullShoppingListTable(
+  costResult: DeckCostResult,
+  affiliateConfig: AffiliateConfig = EMPTY_AFFILIATE_CONFIG,
+  anchorId?: string,
+): string {
+  const idAttr = anchorId ? ` id="${escapeHtml(anchorId)}"` : '';
+  const tdStyle = 'padding:5px 7px;border-bottom:1px solid #e2e8f0';
+  const thStyle = 'padding:7px;background:#1e293b;color:#f8fafc;font-size:12px;font-weight:700;white-space:nowrap';
+  const yBtnStyle = 'display:inline-block;padding:2px 6px;background:#fef2f2;color:#b91c1c;border:1px solid #fca5a5;text-decoration:none;border-radius:3px;font-size:11px;font-weight:700';
+  const aBtnStyle = 'display:inline-block;padding:2px 6px;background:#fffbeb;color:#b45309;border:1px solid #fcd34d;text-decoration:none;border-radius:3px;font-size:11px;font-weight:700';
+
+  const bodyRowsHtml = DECK_CATEGORY_ORDER.map((category) => {
+    const groupItems = costResult.items.filter(
+      (item) => item.logicalCard.category === category,
+    );
+    if (groupItems.length === 0) return '';
+
+    const groupCount = groupItems.reduce((s, i) => s + i.requiredCount, 0);
+    const groupSubtotal = groupItems.reduce((s, i) => s + i.lineTotalCost, 0);
+    const catLabel = CATEGORY_LABELS[category];
+
+    const dividerRow = `<tr style="background:#f1f5f9"><td colspan="4" style="padding:5px 8px;font-size:12px;font-weight:800;color:#0f172a;border-bottom:1px solid #cbd5e1">${escapeHtml(catLabel)}（${groupCount}枚） — 小計 ${escapeHtml(formatYen(groupSubtotal))}</td></tr>`;
+
+    const itemRows = groupItems
+      .map((item, idx) => {
+        const { logicalCard, selectedPhysical } = item;
+        const evidence = selectedPhysical.marketEvidence;
+        const links = buildDeckCardBuyLinks(
+          logicalCard.name,
+          selectedPhysical.setCode,
+          selectedPhysical.cardNumber,
+          evidence?.isLive ? evidence.evidenceUrl : null,
+          affiliateConfig,
+        );
+        const yahooHref = links.evidenceUrl ?? links.yahooUrl;
+        const prob = buildCopyProbabilityStats(item.requiredCount);
+        const rarityLabel = RARITY_LABELS[selectedPhysical.rarity] ?? selectedPhysical.rarity;
+        const regBadge = logicalCard.isBasicEnergy
+          ? '基本'
+          : `${logicalCard.regulationMark}`;
+        const rowBg = idx % 2 === 0 ? '#ffffff' : '#f8fafc';
+
+        return `<tr style="background:${rowBg}"><td style="${tdStyle}"><strong>${escapeHtml(logicalCard.name)}</strong> <span style="font-size:10px;color:#475569">[${escapeHtml(regBadge)}/${escapeHtml(selectedPhysical.setCode)} ${escapeHtml(rarityLabel)}]</span></td><td style="${tdStyle};text-align:center;white-space:nowrap"><strong>${item.requiredCount}枚</strong><div style="font-size:10px;color:#2563eb">${escapeHtml(prob.badgeText)}</div></td><td style="${tdStyle};text-align:right;white-space:nowrap"><strong>${escapeHtml(formatYen(item.lineTotalCost))}</strong><div style="font-size:10px;color:#64748b">(@${escapeHtml(formatYen(item.unitPrice))})</div></td><td style="${tdStyle};text-align:center;white-space:nowrap"><a href="${escapeHtml(yahooHref)}" target="_blank" rel="${SPONSORED_REL}" style="${yBtnStyle}">Yahoo!</a> <a href="${escapeHtml(links.amazonUrl)}" target="_blank" rel="${SPONSORED_REL}" style="${aBtnStyle}">Amazon</a></td></tr>`;
+      })
+      .join('');
+
+    return `${dividerRow}${itemRows}`;
+  }).join('');
+
+  const breakdownSummary = DECK_CATEGORY_ORDER.map((cat) => {
+    const cnt = costResult.items
+      .filter((i) => i.logicalCard.category === cat)
+      .reduce((s, i) => s + i.requiredCount, 0);
+    return `${CATEGORY_LABELS[cat]}${cnt}枚`;
+  }).join(' ／ ');
+
+  return `<div${idAttr} style="margin:12px 0 18px 0"><div style="overflow-x:auto;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:8px"><table style="width:100%;border-collapse:collapse;min-width:480px;font-family:sans-serif;font-size:12px;color:#1e293b"><thead><tr><th style="${thStyle};text-align:left">カード名 / 型番</th><th style="${thStyle};text-align:center">枚数 / 確率</th><th style="${thStyle};text-align:right">目安(計/単価)</th><th style="${thStyle};text-align:center">購入</th></tr></thead><tbody>${bodyRowsHtml}</tbody></table></div><div style="padding:10px 14px;background:#0f172a;color:#f8fafc;border-radius:8px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px"><div style="font-size:12px;color:#cbd5e1"><strong>60枚内訳（配置学順）:</strong> ${escapeHtml(breakdownSummary)}</div><div style="font-size:15px;font-weight:900;color:#fbbf24">全${costResult.totalCount}枚 通常版合計目安: ${escapeHtml(formatYen(costResult.totalCost))}</div></div></div>`;
+}
+
+export function renderDeckProbabilitySummaryBox(
+  blueprint: DeckGuideBlueprint,
+  deck: DeckArchetype,
+  anchorId?: string,
+): string {
+  const idAttr = anchorId ? ` id="${escapeHtml(anchorId)}"` : '';
+  const mulligan = computeDeckMulliganStats(blueprint.basicPokemonCount, 60);
+
+  const hitCount = deck.cards
+    .filter((c) => blueprint.hitCardIds.includes(c.logicalCardId))
+    .reduce((sum, c) => sum + c.count, 0);
+  const hit7 = probAtLeastOne(60, hitCount, 7);
+  const hit8 = probAtLeastOne(60, hitCount, 8);
+
+  const comboHtml = blueprint.comboReference
+    ? (() => {
+        const combo7 = probBothInDraw(
+          60,
+          blueprint.comboReference.copiesA,
+          blueprint.comboReference.copiesB,
+          7,
+        );
+        const combo8 = probBothInDraw(
+          60,
+          blueprint.comboReference.copiesA,
+          blueprint.comboReference.copiesB,
+          8,
+        );
+        return `<div style="margin-top:10px;padding:10px 12px;background:#fffbeb;border:1px solid #fcd34d;border-radius:7px;font-size:12.5px;color:#78350f;line-height:1.6;"><strong>⚡ 2枚コンボ同時初手率（上振れルート切り分け）:</strong> 「${escapeHtml(blueprint.comboReference.labelA)}(${blueprint.comboReference.copiesA}枚) ＋ ${escapeHtml(blueprint.comboReference.labelB)}(${blueprint.comboReference.copiesB}枚)」が両方揃う確率は初手7枚で <strong>${combo7.toFixed(2)}%</strong>（ドロー込み8枚で <strong>${combo8.toFixed(2)}%</strong>）。${escapeHtml(blueprint.comboReference.note)}</div>`;
+      })()
+    : '';
+
+  const copyRefRows: TableCell[][] = [4, 3, 2, 1].map((copies) => {
+    const s = buildCopyProbabilityStats(copies, 60);
+    return [
+      { text: `${copies}枚採用`, align: 'center' },
+      { text: `${s.opening7Pct.toFixed(2)}%`, align: 'right' },
+      { text: `${s.opening8Pct.toFixed(2)}%`, align: 'right' },
+      { text: `${s.atLeastOnePrizedPct.toFixed(2)}%`, align: 'right' },
+      { text: `${s.allPrizedPct.toFixed(2)}%`, align: 'right' },
+    ];
+  });
+
+  return `<div${idAttr} style="margin:14px 0 18px 0;padding:14px 16px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;"><div style="font-size:14.5px;font-weight:800;color:#1e3a8a;margin-bottom:8px;">📐 超幾何分布に基づく初手・サイド落ち確率データ（60枚デッキ厳密値）</div><div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px;"><div style="flex:1 1 200px;padding:10px 12px;background:#ffffff;border:1px solid #cbd5e1;border-radius:8px;"><div style="font-size:11px;color:#64748b;">たねポケモン総数 (${mulligan.basicPokemonCount}枚)</div><div style="font-size:18px;font-weight:900;color:#0f172a;">初手たね率 ${mulligan.hasBasicOpening7Pct.toFixed(2)}%</div><div style="font-size:11px;color:#475569;">マリガン（引き直し）率: ${mulligan.mulliganPct.toFixed(2)}%</div></div><div style="flex:1 1 240px;padding:10px 12px;background:#ffffff;border:1px solid #cbd5e1;border-radius:8px;"><div style="font-size:11px;color:#64748b;">${escapeHtml(blueprint.hitCardGroupLabel)}</div><div style="font-size:18px;font-weight:900;color:#1d4ed8;">当たり札 ${hitCount}枚 → 8枚確認 ${hit8.toFixed(2)}%</div><div style="font-size:11px;color:#475569;">初手7枚時点での到達率: ${hit7.toFixed(2)}%（サポート除外合算）</div></div></div>${comboHtml}<div style="font-size:12px;font-weight:700;color:#1e3a8a;margin-top:10px;">採用枚数別の初手到達率・サイド落ち早見表</div>${renderResponsiveTable(
+    [
+      { label: '採用枚数', align: 'center' },
+      { label: '初手7枚で1枚以上', align: 'right' },
+      { label: '8枚(ドロー込)', align: 'right' },
+      { label: '1枚以上サイド落ち', align: 'right' },
+      { label: '全枚数サイド落ち', align: 'right' },
+    ],
+    copyRefRows,
+  )}</div>`;
+}
+
+export function renderHighValueReportCardGallery(
+  cards: CurrentHighValueCardEntry[],
+  thumbnails: LiveReportThumbnailsSnapshot,
+  affiliateConfig: AffiliateConfig = EMPTY_AFFILIATE_CONFIG,
+  anchorId?: string,
+): string {
+  const idAttr = anchorId ? ` id="${escapeHtml(anchorId)}"` : '';
+  const cardStyle = 'flex:1 1 300px;display:flex;gap:10px;padding:10px;background:#ffffff;border:1px solid #cbd5e1;border-radius:9px';
+  const yBtn = 'display:inline-block;padding:4px 8px;background:#fef2f2;color:#b91c1c;border:1px solid #fca5a5;text-decoration:none;border-radius:4px;font-size:11px;font-weight:700';
+  const aBtn = 'display:inline-block;padding:4px 8px;background:#fffbeb;color:#b45309;border:1px solid #fcd34d;text-decoration:none;border-radius:4px;font-size:11px;font-weight:700';
+
+  const itemsHtml = cards
+    .map((c) => {
+      const thumbEntry = thumbnails.cards[c.id];
+      const links = buildDeckCardBuyLinks(
+        c.cardName.replace(/（[^）]*）/g, '').trim(),
+        c.setCode,
+        c.cardNumber,
+        thumbEntry?.evidenceUrl ?? null,
+        affiliateConfig,
+      );
+      const yahooHref = links.evidenceUrl ?? links.yahooUrl;
+      const tierBadge =
+        c.tier === 'S'
+          ? renderSignalBadge(`${c.rank}位 / Tier S`, 'amber')
+          : renderSignalBadge(`${c.rank}位 / Tier A`, 'blue');
+
+      const imgHtml = thumbEntry?.thumbnailUrl
+        ? `<a href="${escapeHtml(yahooHref)}" target="_blank" rel="${SPONSORED_REL}" style="flex:0 0 118px;display:block;text-align:center"><img src="${escapeHtml(thumbEntry.thumbnailUrl)}" alt="${escapeHtml(c.cardName)} ポケモンカード" style="width:118px;height:165px;object-fit:contain;border-radius:6px;background:#f8fafc;border:1px solid #cbd5e1;padding:2px" /></a>`
+        : `<div style="flex:0 0 118px;height:165px;display:flex;flex-direction:column;justify-content:space-between;padding:8px;box-sizing:border-box;border-radius:6px;background:#0f172a;color:#f8fafc;border:1px solid #f59e0b"><span style="font-size:10px;color:#fbbf24;font-weight:700">${escapeHtml(c.setCode)}</span><span style="font-size:11px;font-weight:800;text-align:center">${escapeHtml(c.cardName)}</span><span style="font-size:9px;color:#cbd5e1;text-align:center">${escapeHtml(c.cardNumber)}</span></div>`;
+
+      const liveNote = thumbEntry
+        ? `<div style="font-size:10.5px;color:#15803d;font-weight:700;margin:2px 0">Yahoo!実売例: ${escapeHtml(formatYen(thumbEntry.shopMinPrice))} (${escapeHtml(thumbEntry.shopName)})</div>`
+        : '';
+
+      return `<div style="${cardStyle}">${imgHtml}<div style="flex:1 1 auto;min-width:0"><div style="margin-bottom:3px">${tierBadge}</div><div style="font-size:14px;font-weight:800;color:#0f172a;line-height:1.3">${escapeHtml(c.cardName)}</div><div style="font-size:10.5px;color:#64748b;margin:2px 0 4px 0">${escapeHtml(c.setName)} [${escapeHtml(c.cardNumber)} / ${escapeHtml(c.releaseYm)}]</div><div style="font-size:11.5px;color:#1e293b;line-height:1.45">素体販売: <strong>${escapeHtml(c.rawSellRange)}</strong><br/>素体買取: <strong>${escapeHtml(c.rawBuybackRange)}</strong><br/>PSA10: <strong>${escapeHtml(c.psa10Range)}</strong></div>${liveNote}<div style="font-size:11px;color:#475569;margin:3px 0 6px 0;line-height:1.4">${escapeHtml(c.highlightNote)}</div><div><a href="${escapeHtml(yahooHref)}" target="_blank" rel="${SPONSORED_REL}" style="${yBtn}">Yahoo!実物を見る</a> <a href="${escapeHtml(links.amazonUrl)}" target="_blank" rel="${SPONSORED_REL}" style="${aBtn}">Amazon</a></div></div></div>`;
+    })
+    .join('');
+
+  return `<div${idAttr} style="margin:12px 0 18px 0"><div style="display:flex;flex-wrap:wrap;gap:10px">${itemsHtml}</div></div>`;
 }
 
 export function renderPreviewDocument(article: GeneratedArticle): string {

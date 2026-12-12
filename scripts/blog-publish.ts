@@ -28,6 +28,7 @@ const isForce = args.includes('--force');
 const noAi = args.includes('--no-ai');
 const typeArg = (getArgValue(args, '--type=') ?? 'auto') as BlogArticleType | 'auto';
 const cardArg = getArgValue(args, '--card=');
+const deckArg = getArgValue(args, '--deck=');
 const dateArg = getArgValue(args, '--date=');
 
 async function main(): Promise<void> {
@@ -40,6 +41,7 @@ async function main(): Promise<void> {
   const article = await generateBlogArticle({
     articleType: typeArg,
     targetCardId: cardArg,
+    targetDeckSlug: deckArg,
     asOfDateJst: dateArg,
     history,
     geminiOptions: {
@@ -135,6 +137,7 @@ async function main(): Promise<void> {
     publishMode: result.publishMode,
     targetCardId: article.targetCardId,
     targetHistoryId: article.targetHistoryId,
+    targetDeckSlug: article.targetDeckSlug,
   });
   writePublishHistory(nextHistory);
 

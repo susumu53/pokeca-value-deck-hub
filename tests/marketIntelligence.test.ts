@@ -5,6 +5,8 @@ import {
   buildCatalystWatchlist,
   buildDeckCostAnalytics,
   computeSetScarcityMetrics,
+  selectBalancedFeedItems,
+  summarizeFeedIntelligence,
 } from '@/lib/marketIntelligence';
 import { appendDailyPriceLog, DailyPriceLog } from '@/lib/dailyPriceLog';
 import { buildAllFinancialProfiles } from '@/lib/financialMetrics';
@@ -48,7 +50,71 @@ describe('marketIntelligence and dailyPriceLog', () => {
     const trends = analyzeRssTrends(feeds);
     expect(trends.length).toBeGreaterThan(0);
     expect(trends[0].mentionCount).toBeGreaterThanOrEqual(1);
+    expect(trends[0].sourceCount).toBeGreaterThanOrEqual(1);
+    expect(['meta', 'release', 'market', 'card']).toContain(trends[0].topicCategory);
     expect(trends[0].sampleUrl).toMatch(/^https?:\/\//);
+  });
+
+  it('balances multi-category feed items and summarizes feed intelligence', () => {
+    const sampleFeeds = {
+      updatedAt: '2026-12-06T10:00:00.000Z',
+      items: [
+        {
+          sourceId: 'pokekameshi',
+          sourceName: 'ポケカ飯',
+          sourceCategory: 'deck' as const,
+          title: 'シティリーグ優勝デッキ1',
+          link: 'https://pokekameshi.com/1',
+          publishedAt: '2026-12-06T09:00:00.000Z',
+        },
+        {
+          sourceId: 'pokekameshi',
+          sourceName: 'ポケカ飯',
+          sourceCategory: 'deck' as const,
+          title: 'シティリーグ優勝デッキ2',
+          link: 'https://pokekameshi.com/2',
+          publishedAt: '2026-12-06T08:00:00.000Z',
+        },
+        {
+          sourceId: 'official-gnews',
+          sourceName: 'ポケカ公式',
+          sourceCategory: 'official' as const,
+          title: '新弾拡張パック発売・抽選販売のお知らせ',
+          link: 'https://www.pokemon-card.com/info/1',
+          publishedAt: '2026-12-06T07:00:00.000Z',
+        },
+        {
+          sourceId: 'hareruya2',
+          sourceName: '晴れる屋2',
+          sourceCategory: 'shop' as const,
+          title: 'カミツオロチexデッキ解説',
+          link: 'https://www.hareruya2.com/blogs/news/1',
+          publishedAt: '2026-12-06T06:00:00.000Z',
+        },
+        {
+          sourceId: 'pokebeach',
+          sourceName: 'PokéBeach (海外)',
+          sourceCategory: 'global' as const,
+          title: '30th Celebration Set Guide and Promo Details',
+          link: 'https://www.pokebeach.com/1',
+          publishedAt: '2026-12-06T05:00:00.000Z',
+        },
+      ],
+    };
+
+    const balanced = selectBalancedFeedItems(sampleFeeds, 4);
+    expect(balanced).toHaveLength(4);
+    const categories = new Set(balanced.map((i) => i.sourceCategory));
+    expect(categories.has('official')).toBe(true);
+    expect(categories.has('deck')).toBe(true);
+    expect(categories.has('shop')).toBe(true);
+    expect(categories.has('global')).toBe(true);
+
+    const intel = summarizeFeedIntelligence(sampleFeeds);
+    expect(intel.activeSourceCount).toBe(4);
+    expect(intel.totalItemCount).toBe(5);
+    expect(intel.releaseAndLotteryAlerts.length).toBeGreaterThanOrEqual(2);
+    expect(intel.overseasAlerts).toHaveLength(1);
   });
 
   it('builds 4-signal catalyst watchlist and deck cost analytics', () => {

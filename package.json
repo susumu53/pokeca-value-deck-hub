@@ -14,6 +14,7 @@
     "sync:cardbase": "node scripts/sync-cardbase.mjs",
     "sync:csv": "node scripts/sync-csv-prices.mjs",
     "sync:bookoff": "node scripts/sync-bookoff-buyback.mjs",
+    "sync:report-thumbs": "node scripts/sync-report-thumbnails.mjs",
     "sync:log": "node scripts/record-price-log.mjs",
     "sync:all": "node scripts/sync-all.mjs",
     "livedoor:check": "tsx scripts/livedoor-check.ts",

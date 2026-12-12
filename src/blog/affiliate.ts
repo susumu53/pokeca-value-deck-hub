@@ -227,6 +227,45 @@ export function buildCardAffiliateLinks(
   };
 }
 
+export interface DeckCardBuyLinks {
+  evidenceUrl: string | null;
+  yahooUrl: string;
+  amazonUrl: string;
+  cardbellUrl: string;
+  cardbellBeaconUrl?: string;
+}
+
+export function buildDeckCardBuyLinks(
+  logicalName: string,
+  setCode: string,
+  _cardNumber: string,
+  evidenceUrl: string | null | undefined,
+  config: AffiliateConfig,
+): DeckCardBuyLinks {
+  const cleanSet =
+    setCode && !/energy|basic/i.test(setCode) ? ` ${setCode.trim()}` : '';
+  const shortQuery = `ポケカ ${logicalName}${cleanSet}`;
+  const rawYahoo = `https://shopping.yahoo.co.jp/search?p=${encodeURIComponent(shortQuery)}`;
+  const amazonUrl = buildAffiliateAmazonUrl(shortQuery, config);
+
+  let resolvedEvidence: string | null = evidenceUrl?.trim() ? evidenceUrl.trim() : null;
+  if (resolvedEvidence && !isAlreadyWrappedAffiliateUrl(resolvedEvidence)) {
+    if (/shopping\.yahoo\.co\.jp/i.test(resolvedEvidence)) {
+      resolvedEvidence = wrapYahooAffiliateUrl(resolvedEvidence, config);
+    } else if (/rakuten\.co\.jp/i.test(resolvedEvidence)) {
+      resolvedEvidence = wrapRakutenAffiliateUrl(resolvedEvidence, config);
+    }
+  }
+
+  return {
+    evidenceUrl: resolvedEvidence,
+    yahooUrl: wrapYahooAffiliateUrl(rawYahoo, config),
+    amazonUrl,
+    cardbellUrl: config.shops.cardbellUrl || 'https://www.ka-nabell.com/',
+    cardbellBeaconUrl: config.shops.cardbellBeaconUrl || undefined,
+  };
+}
+
 export function getBuybackAffiliateOffers(config: AffiliateConfig): BuybackAffiliateOffer[] {
   const offers: BuybackAffiliateOffer[] = [
     {

@@ -2,6 +2,8 @@ import { calculateDeckCost, DeckCostLineItem } from '@/lib/deckCost';
 import { CardFinancialProfile } from '@/lib/financialMetrics';
 import {
   DeckArchetype,
+  FeedArticleItem,
+  FeedSourceCategory,
   LiveFeedsSnapshot,
   LiveLimitlessSnapshot,
   LiveTcgdexSnapshot,
@@ -36,13 +38,26 @@ export interface SetScarcityMetric {
   secretRatioPct: number;
 }
 
+export type RssTopicCategory = 'meta' | 'release' | 'market' | 'card';
+
 export interface RssTrendTopic {
   keyword: string;
   label: string;
   mentionCount: number;
+  sourceCount: number;
+  topicCategory: RssTopicCategory;
   sampleTitle: string;
   sampleSource: string;
   sampleUrl: string;
+}
+
+export interface FeedIntelligenceSummary {
+  activeSourceCount: number;
+  totalItemCount: number;
+  byCategory: Record<FeedSourceCategory, FeedArticleItem[]>;
+  releaseAndLotteryAlerts: FeedArticleItem[];
+  overseasAlerts: FeedArticleItem[];
+  topThemes: RssTrendTopic[];
 }
 
 export interface CatalystCandidate {
@@ -67,20 +82,48 @@ export interface DeckCostAnalyticsEntry {
   categoryBreakdown: Record<string, number>;
 }
 
-const RSS_KEYWORD_RULES: readonly { keyword: string; label: string; aliases: string[] }[] = [
-  { keyword: 'ドラパルト', label: 'ドラパルト系', aliases: ['ドラパルト', 'ボムドラパ'] },
-  { keyword: 'タケルライコ', label: 'タケルライコ系', aliases: ['タケルライコ', 'ライコポン'] },
-  { keyword: 'おまつりおんど', label: 'おまつりおんど', aliases: ['おまつりおんど', 'バチンキー'] },
-  { keyword: 'ゾロアーク', label: 'Nのゾロアーク系', aliases: ['ゾロアーク'] },
-  { keyword: 'ルカリオ', label: 'メガルカリオ系', aliases: ['ルカリオ'] },
-  { keyword: 'サーナイト', label: 'サーナイト系', aliases: ['サーナイト'] },
-  { keyword: 'ジムバトル', label: 'ジムバトル優勝傾向', aliases: ['ジムバトル'] },
-  { keyword: 'シティリーグ', label: 'シティリーグ入賞', aliases: ['シティリーグ', 'シティ'] },
-  { keyword: 'エクストラ', label: 'エクストラ環境', aliases: ['エクストラ'] },
-  { keyword: 'ハドウシーカー', label: 'ハドウシーカー環境', aliases: ['ハドウシーカー'] },
-  { keyword: '30th', label: '30th CELEBRATION関連', aliases: ['30th', 'celebration'] },
-  { keyword: '優勝', label: '大会優勝まとめ', aliases: ['優勝'] },
+const RSS_KEYWORD_RULES: readonly {
+  keyword: string;
+  label: string;
+  topicCategory: RssTopicCategory;
+  aliases: string[];
+}[] = [
+  { keyword: 'ドラパルト', label: 'ドラパルト系', topicCategory: 'meta', aliases: ['ドラパルト', 'ボムドラパ'] },
+  { keyword: 'タケルライコ', label: 'タケルライコ系', topicCategory: 'meta', aliases: ['タケルライコ', 'ライコポン'] },
+  { keyword: 'おまつりおんど', label: 'おまつりおんど', topicCategory: 'meta', aliases: ['おまつりおんど', 'バチンキー'] },
+  { keyword: 'ゾロアーク', label: 'Nのゾロアーク系', topicCategory: 'meta', aliases: ['ゾロアーク', 'zoroark'] },
+  { keyword: 'ルカリオ', label: 'メガルカリオ系', topicCategory: 'meta', aliases: ['ルカリオ', 'lucario'] },
+  { keyword: 'サーナイト', label: 'サーナイト系', topicCategory: 'meta', aliases: ['サーナイト', 'gardevoir'] },
+  { keyword: 'ジムバトル', label: 'ジムバトル優勝傾向', topicCategory: 'meta', aliases: ['ジムバトル'] },
+  { keyword: 'シティリーグ', label: 'シティリーグ入賞', topicCategory: 'meta', aliases: ['シティリーグ', 'シティ'] },
+  { keyword: 'エクストラ', label: 'エクストラ環境', topicCategory: 'meta', aliases: ['エクストラ'] },
+  { keyword: 'ハドウシーカー', label: 'ハドウシーカー環境', topicCategory: 'release', aliases: ['ハドウシーカー'] },
+  { keyword: '30th', label: '30th CELEBRATION関連', topicCategory: 'release', aliases: ['30th', 'celebration'] },
+  { keyword: '優勝', label: '大会優勝まとめ', topicCategory: 'meta', aliases: ['優勝'] },
+  { keyword: '抽選・予約', label: '抽選・予約・再販速報', topicCategory: 'release', aliases: ['抽選', '予約', '再販', 'ポケセンオンライン'] },
+  { keyword: '新弾・拡張パック', label: '新弾・スターター情報', topicCategory: 'release', aliases: ['拡張パック', '新弾', 'ストームエメラルダ', 'スタートデッキ', 'スターターセット'] },
+  { keyword: 'チャンピオンズリーグ', label: 'CL・公式大型大会', topicCategory: 'meta', aliases: ['チャンピオンズリーグ', 'cl20', 'cl千葉', 'cl福岡', 'cl愛知', 'スクランブルバトル'] },
+  { keyword: '買取・相場動向', label: '買取・相場・高騰動向', topicCategory: 'market', aliases: ['買取', '相場', '高騰', '値動き', 'メルカリ'] },
+  { keyword: 'PSA・鑑定', label: 'PSA・鑑定・保護動向', topicCategory: 'market', aliases: ['psa', 'ars', '鑑定'] },
+  { keyword: 'プロモ・海外限定', label: 'プロモ・海外限定商品', topicCategory: 'release', aliases: ['プロモ', 'promo', 'merchandise', 'set guide', 'tins', '記念'] },
+  { keyword: 'リザードン', label: 'リザードン系', topicCategory: 'card', aliases: ['リザードン', 'charizard'] },
+  { keyword: 'ピカチュウ', label: 'ピカチュウ系', topicCategory: 'card', aliases: ['ピカチュウ', 'pikachu'] },
+  { keyword: 'ブラッキー・イーブイ', label: 'ブラッキー・イーブイ系', topicCategory: 'card', aliases: ['ブラッキー', 'イーブイ', 'eevee', 'umbreon'] },
+  { keyword: 'カミツオロチ', label: 'カミツオロチ系', topicCategory: 'card', aliases: ['カミツオロチ', 'hydrapple'] },
+  { keyword: 'ゲンガー', label: 'ゲンガー系', topicCategory: 'card', aliases: ['ゲンガー', 'gengar'] },
+  { keyword: 'サーフゴー', label: 'サーフゴー系', topicCategory: 'card', aliases: ['サーフゴー', 'gholdengo'] },
 ];
+
+const CATEGORY_ROUND_ROBIN_ORDER: readonly FeedSourceCategory[] = [
+  'official',
+  'deck',
+  'shop',
+  'news',
+  'community',
+  'global',
+];
+
+const RELEASE_ALERT_PATTERN = /抽選|予約|再販|発売|新弾|拡張パック|スターター|30th|celebration|プロモ|禁止|規制|レギュ/i;
 
 export function attachGlobalMarketMetrics(
   profiles: CardFinancialProfile[],
@@ -150,22 +193,106 @@ export function analyzeRssTrends(feedsSnapshot: LiveFeedsSnapshot): RssTrendTopi
 
   for (const rule of RSS_KEYWORD_RULES) {
     const matched = items.filter((item) => {
-      const text = `${item.title} ${item.category ?? ''}`.toLowerCase();
+      const text = `${item.title} ${item.category ?? ''} ${item.summary ?? ''}`.toLowerCase();
       return rule.aliases.some((alias) => text.includes(alias.toLowerCase()));
     });
     if (matched.length === 0) continue;
+
+    const distinctSources = new Set(matched.map((m) => m.sourceId));
 
     topics.push({
       keyword: rule.keyword,
       label: rule.label,
       mentionCount: matched.length,
+      sourceCount: distinctSources.size,
+      topicCategory: rule.topicCategory,
       sampleTitle: matched[0].title,
       sampleSource: matched[0].sourceName,
       sampleUrl: matched[0].link,
     });
   }
 
-  return topics.sort((a, b) => b.mentionCount - a.mentionCount);
+  return topics.sort((a, b) => {
+    if (b.mentionCount !== a.mentionCount) return b.mentionCount - a.mentionCount;
+    return b.sourceCount - a.sourceCount;
+  });
+}
+
+export function selectBalancedFeedItems(
+  feeds: LiveFeedsSnapshot,
+  maxTotal: number = 10,
+): FeedArticleItem[] {
+  const items = [...(feeds.items ?? [])].sort((a, b) =>
+    b.publishedAt.localeCompare(a.publishedAt),
+  );
+  const buckets = new Map<FeedSourceCategory, FeedArticleItem[]>();
+  for (const cat of CATEGORY_ROUND_ROBIN_ORDER) {
+    buckets.set(cat, []);
+  }
+  for (const item of items) {
+    const cat = item.sourceCategory ?? 'deck';
+    const list = buckets.get(cat) ?? buckets.get('deck')!;
+    list.push(item);
+  }
+
+  const selected: FeedArticleItem[] = [];
+  const cursors = new Map<FeedSourceCategory, number>(
+    CATEGORY_ROUND_ROBIN_ORDER.map((cat) => [cat, 0]),
+  );
+
+  while (selected.length < maxTotal) {
+    let addedInPass = false;
+    for (const cat of CATEGORY_ROUND_ROBIN_ORDER) {
+      if (selected.length >= maxTotal) break;
+      const list = buckets.get(cat) ?? [];
+      const idx = cursors.get(cat) ?? 0;
+      if (idx < list.length) {
+        selected.push(list[idx]);
+        cursors.set(cat, idx + 1);
+        addedInPass = true;
+      }
+    }
+    if (!addedInPass) break;
+  }
+
+  return selected;
+}
+
+export function summarizeFeedIntelligence(
+  feeds: LiveFeedsSnapshot,
+): FeedIntelligenceSummary {
+  const items = [...(feeds.items ?? [])].sort((a, b) =>
+    b.publishedAt.localeCompare(a.publishedAt),
+  );
+  const byCategory: Record<FeedSourceCategory, FeedArticleItem[]> = {
+    official: [],
+    deck: [],
+    shop: [],
+    news: [],
+    community: [],
+    global: [],
+  };
+  const distinctSources = new Set<string>();
+
+  for (const item of items) {
+    distinctSources.add(item.sourceId);
+    const cat = item.sourceCategory ?? 'deck';
+    byCategory[cat].push(item);
+  }
+
+  const releaseAndLotteryAlerts = items.filter((item) => {
+    const text = `${item.title} ${item.category ?? ''} ${item.summary ?? ''}`;
+    return item.sourceCategory === 'official' || RELEASE_ALERT_PATTERN.test(text);
+  });
+
+  return {
+    activeSourceCount: distinctSources.size,
+    totalItemCount: items.length,
+    byCategory,
+    releaseAndLotteryAlerts,
+    overseasAlerts: byCategory.global,
+    topThemes: analyzeRssTrends(feeds),
+  };
 }
 
 export function buildCatalystWatchlist(
@@ -244,19 +371,35 @@ export function buildCatalystWatchlist(
       globalArbitrageScore = 6;
     }
 
-    // 4. 国内RSSトレンド熱量 + 短期モメンタム (0-20点)
+    // 4. 国内外RSSトレンド熱量 + 短期モメンタム (0-20点)
     let rssHeatScore = 0;
     const cardNameLower = profile.logicalCard.name.toLowerCase();
-    const directRssHits = feedItems.filter((item) =>
-      item.title.toLowerCase().includes(cardNameLower),
-    ).length;
-    const deckRssHits = rssTrends.filter((t) =>
+    const directMatchedItems = feedItems.filter((item) =>
+      `${item.title} ${item.summary ?? ''}`.toLowerCase().includes(cardNameLower),
+    );
+    const deckMatchedTrends = rssTrends.filter((t) =>
       profile.adoptingDecks.some((d) => d.name.includes(t.keyword)),
-    ).length;
+    );
+    const matchedSources = new Set<string>(directMatchedItems.map((i) => i.sourceId));
+    for (const trend of deckMatchedTrends) {
+      for (const item of feedItems) {
+        if (`${item.title} ${item.category ?? ''} ${item.summary ?? ''}`.includes(trend.keyword)) {
+          matchedSources.add(item.sourceId);
+        }
+      }
+    }
 
-    if (directRssHits > 0 || deckRssHits > 0) {
-      rssHeatScore += Math.min(12, directRssHits * 6 + deckRssHits * 4);
-      triggeredSignals.push('国内メディアRSSで関連言及');
+    if (directMatchedItems.length > 0 || deckMatchedTrends.length > 0) {
+      const multiSourceBonus = matchedSources.size >= 2 ? 3 : 0;
+      rssHeatScore += Math.min(
+        12,
+        directMatchedItems.length * 5 + deckMatchedTrends.length * 4 + multiSourceBonus,
+      );
+      triggeredSignals.push(
+        matchedSources.size >= 2
+          ? `多系統RSS ${matchedSources.size}媒体で関連言及`
+          : '国内・海外RSSで関連言及',
+      );
     }
     if (profile.change7dPct >= 3) {
       rssHeatScore += Math.min(8, Math.round(profile.change7dPct));

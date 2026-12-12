@@ -86,6 +86,13 @@ export function validateArticleCompliance(article: Pick<GeneratedArticle, 'title
     errors.push('公式サイトのカード画像URLへの直リンクが検出されました');
   }
 
+  const bodyBytes = Buffer.byteLength(article.htmlBody, 'utf8');
+  if (bodyBytes > 145000) {
+    errors.push(
+      `記事HTML本文がLivedoor AtomPubの上限目安（145KB）を超えています（現在 ${bodyBytes} bytes）`,
+    );
+  }
+
   const forbidden = containsForbiddenClaims(`${article.title}\n${article.htmlBody}`);
   if (forbidden.length > 0) {
     errors.push(`禁止された断定・煽り表現が含まれています: ${forbidden.join(', ')}`);

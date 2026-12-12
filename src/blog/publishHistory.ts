@@ -3,6 +3,7 @@ import path from 'node:path';
 import { BlogArticleType } from '@/blog/types';
 import { HistoricalAssetCaseStudy } from '@/data/historicalAssets';
 import { CardFinancialProfile } from '@/lib/financialMetrics';
+import { DeckArchetype } from '@/types/domain';
 
 export interface PublishRecord {
   publishedAt: string;
@@ -16,6 +17,7 @@ export interface PublishRecord {
   publishMode: 'publish' | 'draft';
   targetCardId?: string;
   targetHistoryId?: string;
+  targetDeckSlug?: string;
 }
 
 export interface PublishHistory {
@@ -129,6 +131,35 @@ export function selectNextHistoricalAsset(
   return [...cases].sort((a, b) => {
     const timeA = lastPublishedById.get(a.id) ?? '';
     const timeB = lastPublishedById.get(b.id) ?? '';
+    return timeA.localeCompare(timeB);
+  })[0];
+}
+
+export function selectNextDeckForGuide(
+  decks: DeckArchetype[],
+  history: PublishHistory,
+): DeckArchetype {
+  if (decks.length === 0) {
+    throw new Error('解説対象のデッキデータが存在しません。');
+  }
+
+  const lastPublishedBySlug = new Map<string, string>();
+  for (const rec of history.records) {
+    if (rec.articleType !== 'deck-guide' || !rec.targetDeckSlug) continue;
+    const prev = lastPublishedBySlug.get(rec.targetDeckSlug);
+    if (!prev || rec.publishedAt > prev) {
+      lastPublishedBySlug.set(rec.targetDeckSlug, rec.publishedAt);
+    }
+  }
+
+  const unposted = decks.find((deck) => !lastPublishedBySlug.has(deck.slug));
+  if (unposted) {
+    return unposted;
+  }
+
+  return [...decks].sort((a, b) => {
+    const timeA = lastPublishedBySlug.get(a.slug) ?? '';
+    const timeB = lastPublishedBySlug.get(b.slug) ?? '';
     return timeA.localeCompare(timeB);
   })[0];
 }

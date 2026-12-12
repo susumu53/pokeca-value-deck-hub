@@ -248,6 +248,72 @@ export const ECOSYSTEM_SOURCES: EcosystemSource[] = [
     url: 'https://arush.jp/media/pokeca-environment/',
     summary: '入賞シェア統計とデッキ予算帯（5千円未満〜1.5万円超）分析の参考メディア。',
   },
+
+  // --- 追加連携中の公式・専門メディアRSS ---
+  {
+    id: 'pokemon-card-official',
+    name: 'ポケモンカードゲーム公式 (お知らせRSS)',
+    category: 'jp_deck',
+    integrationMode: 'live_rss',
+    url: 'https://www.pokemon-card.com/info/',
+    summary: 'GoogleニュースRSS経由で公式サイトの新弾発表・公式大会・イベントお知らせを自動追跡。',
+  },
+  {
+    id: 'pokecardlab',
+    name: 'ポケカードラボ',
+    category: 'jp_deck',
+    integrationMode: 'live_rss',
+    url: 'https://pokecardlab.com/',
+    summary: 'WordPress公式RSSからシティリーグ・ジムバトルの最新優勝デッキレシピ見出しを自動取得。',
+  },
+  {
+    id: 'hareruya2',
+    name: '晴れる屋2 (ハレツーメディア)',
+    category: 'jp_market',
+    integrationMode: 'live_rss',
+    url: 'https://www.hareruya2.com/blogs/news',
+    summary: 'Shopify公式Atomフィードからポケカ専門店のデッキ解説・注目カード企画を自動取得。',
+  },
+  {
+    id: '4gamer-pokeca',
+    name: '4Gamer.net (ポケカ専用)',
+    category: 'jp_deck',
+    integrationMode: 'live_rss',
+    url: 'https://www.4gamer.net/games/256/G025620/index_news.html',
+    summary: 'アナログ版ポケカ専用XMLフィードから新弾情報・抽選販売・業界ニュースを取得。',
+  },
+  {
+    id: 'inside-games',
+    name: 'インサイド (ポケカ抽出)',
+    category: 'jp_deck',
+    integrationMode: 'live_rss',
+    url: 'https://www.inside-games.jp/rss/',
+    summary: 'RDFフィードから「ポケカ／ポケモンカード」関連記事のみを抽出（ポケポケ除外）。',
+  },
+  {
+    id: 'gamewatch',
+    name: 'GAME Watch (ポケカ抽出)',
+    category: 'jp_deck',
+    integrationMode: 'live_rss',
+    url: 'https://game.watch.impress.co.jp/',
+    summary: 'RDFフィードから新製品・ポケセン関連ニュースをキーワード抽出して連携。',
+  },
+  {
+    id: 'note-pokeka',
+    name: 'note (#ポケカ考察)',
+    category: 'jp_deck',
+    integrationMode: 'live_rss',
+    url: 'https://note.com/hashtag/%E3%83%9D%E3%82%B1%E3%82%AB',
+    summary: 'note公式ハッシュタグRSSからプレイヤーの大会レポート・環境考察・相場記録を厳選抽出。',
+  },
+  {
+    id: 'pokebeach',
+    name: 'PokéBeach (海外速報)',
+    category: 'global_market',
+    integrationMode: 'live_rss',
+    url: 'https://www.pokebeach.com/',
+    summary: '海外最大のポケモンTCGニュースメディアから英語圏の新弾・プロモ・製品情報を自動取得。',
+  },
 ];
 
 export function buildCardCrossCheckLinks(
