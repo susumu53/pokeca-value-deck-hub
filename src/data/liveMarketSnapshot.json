@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T22:45:35.992Z",
+  "updatedAt": "2026-12-13T09:56:51.075Z",
   "cards": {
     "sv8a-217-umbreon-sar": {
       "sourceType": "yahoo_api",
@@ -1016,6 +1016,146 @@
       ],
       "fetchedAt": "2026-12-12T22:45:34.111Z",
       "note": "Yahoo!ショッピング「[trc-95496] 【中古】 ポケモンカードゲーム ヨノワール SV6A S」より取得"
+    },
+    "sv1s-040-hawlucha-u": {
+      "sourceType": "yahoo_api",
+      "shopMinPrice": 18,
+      "shopMedianPrice": 85,
+      "shopMaxPrice": 170,
+      "stockCount": 18,
+      "shopName": "お宝島",
+      "evidenceUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fotakarajima%2Ftrc-01kd27ynxyc6y8x68tnp8kpn48.html",
+      "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/otakarajima_trc-01kd27ynxyc6y8x68tnp8kpn48",
+      "shopListings": [
+        {
+          "shopName": "お宝島",
+          "price": 18,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fotakarajima%2Ftrc-01kd27ynxyc6y8x68tnp8kpn48.html",
+          "matchedItemName": "[trc-59856] 【中古】 ポケモンカードゲーム ルチャブル SV8A SV8A 084/187 R"
+        },
+        {
+          "shopName": "フリーアイYK",
+          "price": 20,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Ffuriiaiyk%2Fpk681.html",
+          "matchedItemName": "ポケモンカード かくとう ルチャブル 084/187 SV8a"
+        },
+        {
+          "shopName": "トレカ道",
+          "price": 50,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Ftorekado0822%2Fpmsv8a-084.html",
+          "matchedItemName": "ルチャブル (-) テラスタルフェスex 084/187 ポケモンカードゲーム スカーレット&amp;バイオレット"
+        },
+        {
+          "shopName": "GAME38JAPAN",
+          "price": 50,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgame38japan%2F188338928.html",
+          "matchedItemName": "ルチャブル  sv8a 084/187"
+        },
+        {
+          "shopName": "カードミュージアム Yahoo!店",
+          "price": 80,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fcard-museum%2Fpmsv8a-084.html",
+          "matchedItemName": "ポケモンカードゲームSV sv8a ハイクラスパック テラスタルフェスex ルチャブル (084/187) | ポケカ "
+        }
+      ],
+      "fetchedAt": "2026-12-13T09:56:44.133Z",
+      "note": "Yahoo!ショッピング「[trc-59856] 【中古】 ポケモンカードゲーム ルチャブル SV8A S」より取得"
+    },
+    "sv4a-154-squawkabilly-rr": {
+      "sourceType": "yahoo_api",
+      "shopMinPrice": 75,
+      "shopMedianPrice": 79,
+      "shopMaxPrice": 260,
+      "stockCount": 12,
+      "shopName": "お宝島",
+      "evidenceUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fotakarajima%2Ftrc-01kg451hnf6x1hkqhjk5mj4phr.html",
+      "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/otakarajima_trc-01kg451hnf6x1hkqhjk5mj4phr",
+      "shopListings": [
+        {
+          "shopName": "お宝島",
+          "price": 75,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fotakarajima%2Ftrc-01kg451hnf6x1hkqhjk5mj4phr.html",
+          "matchedItemName": "[trc-70781] 【中古】 ポケモンカードゲーム イキリンコex SV4A SV4A 154/190 RR"
+        },
+        {
+          "shopName": "GAME38JAPAN",
+          "price": 130,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgame38japan%2F188336960.html",
+          "matchedItemName": "イキリンコex RR sv4a 154/190"
+        },
+        {
+          "shopName": "駿河屋Yahoo!店",
+          "price": 180,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fsuruga-ya%2Fgn285329.html",
+          "matchedItemName": "中古ポケモンカードゲーム 154/190[RR]：(キラ)イキリンコex"
+        },
+        {
+          "shopName": "カードミュージアム Yahoo!店",
+          "price": 250,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fcard-museum%2Fpmsv4a-154-rr.html",
+          "matchedItemName": "ポケモンカードゲームSV sv4a ハイクラスパック シャイニートレジャーex  イキリンコex RR  (154/19"
+        },
+        {
+          "shopName": "トレードラボジャパン",
+          "price": 260,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Ftrade-lab-japan%2Fpmsv4a-154-rr.html",
+          "matchedItemName": "ポケモンカード sv4a ハイクラスパック シャイニートレジャーex  イキリンコex RR  (154/190)  ポ"
+        }
+      ],
+      "fetchedAt": "2026-12-13T09:56:45.483Z",
+      "note": "Yahoo!ショッピング「[trc-70781] 【中古】 ポケモンカードゲーム イキリンコex SV4A」より取得"
+    },
+    "sv2a-151-mew-rr": {
+      "sourceType": "yahoo_api",
+      "shopMinPrice": 160,
+      "shopMedianPrice": 245,
+      "shopMaxPrice": 330,
+      "stockCount": 2,
+      "shopName": "お宝島",
+      "evidenceUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fotakarajima%2Ftrc-01m8x5y0xz7yvhf8gkptd8anh4.html",
+      "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/otakarajima_trc-01m8x5y0xz7yvhf8gkptd8anh4",
+      "shopListings": [
+        {
+          "shopName": "お宝島",
+          "price": 160,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fotakarajima%2Ftrc-01m8x5y0xz7yvhf8gkptd8anh4.html",
+          "matchedItemName": "[trc-122452] 【中古】 ポケモンカードゲーム ミュウex SV4A SV4A 076/190 RR"
+        },
+        {
+          "shopName": "GAME38JAPAN",
+          "price": 330,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgame38japan%2F188336882.html",
+          "matchedItemName": "ミュウex RR sv4a 076/190"
+        }
+      ],
+      "fetchedAt": "2026-12-13T09:56:46.820Z",
+      "note": "Yahoo!ショッピング「[trc-122452] 【中古】 ポケモンカードゲーム ミュウex SV4A 」より取得"
+    },
+    "sv6-055-munkidori-r": {
+      "sourceType": "yahoo_api",
+      "shopMinPrice": 70,
+      "shopMedianPrice": 185,
+      "shopMaxPrice": 300,
+      "stockCount": 2,
+      "shopName": "GAME38JAPAN",
+      "evidenceUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgame38japan%2F188337922.html",
+      "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/game38japan_188337922",
+      "shopListings": [
+        {
+          "shopName": "GAME38JAPAN",
+          "price": 70,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgame38japan%2F188337922.html",
+          "matchedItemName": "マシマシラ R sv6 055/101"
+        },
+        {
+          "shopName": "トレカ道",
+          "price": 300,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Ftorekado0822%2Fpmsv6-055.html",
+          "matchedItemName": "マシマシラ (R) 変幻の仮面 055/101 ポケモンカードゲーム スカーレット&amp;バイオレット"
+        }
+      ],
+      "fetchedAt": "2026-12-13T09:56:48.136Z",
+      "note": "Yahoo!ショッピング「マシマシラ R sv6 055/101」より取得"
     }
   }
 }

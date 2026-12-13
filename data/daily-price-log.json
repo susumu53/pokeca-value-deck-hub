@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T22:45:36.560Z",
+  "updatedAt": "2026-12-13T09:56:51.534Z",
   "cards": {
     "sv8a-217-umbreon-sar": [
       {
@@ -667,10 +667,10 @@
       },
       {
         "date": "2026-12-13",
-        "shopMinPrice": null,
-        "stockCount": null,
+        "shopMinPrice": 18,
+        "stockCount": 18,
         "cardmarketTrendEur": 0.02,
-        "sourceType": "tcgdex"
+        "sourceType": "yahoo_api"
       }
     ],
     "sv2a-151-mew-rr": [
@@ -683,10 +683,10 @@
       },
       {
         "date": "2026-12-13",
-        "shopMinPrice": null,
-        "stockCount": null,
+        "shopMinPrice": 160,
+        "stockCount": 2,
         "cardmarketTrendEur": 0.76,
-        "sourceType": "tcgdex"
+        "sourceType": "yahoo_api"
       }
     ],
     "sv6-055-munkidori-r": [
@@ -699,10 +699,10 @@
       },
       {
         "date": "2026-12-13",
-        "shopMinPrice": null,
-        "stockCount": null,
+        "shopMinPrice": 70,
+        "stockCount": 2,
         "cardmarketTrendEur": 0.18,
-        "sourceType": "tcgdex"
+        "sourceType": "yahoo_api"
       }
     ],
     "sv4k-041-slither-wing-u": [
@@ -1524,10 +1524,10 @@
     "sv4a-154-squawkabilly-rr": [
       {
         "date": "2026-12-13",
-        "shopMinPrice": null,
-        "stockCount": null,
+        "shopMinPrice": 75,
+        "stockCount": 12,
         "cardmarketTrendEur": 0.2,
-        "sourceType": "tcgdex"
+        "sourceType": "yahoo_api"
       }
     ]
   }
