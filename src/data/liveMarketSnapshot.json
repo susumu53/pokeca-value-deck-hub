@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T09:56:51.075Z",
+  "updatedAt": "2026-12-14T10:34:26.773Z",
   "cards": {
     "sv8a-217-umbreon-sar": {
       "sourceType": "yahoo_api",
@@ -1156,6 +1156,50 @@
       ],
       "fetchedAt": "2026-12-13T09:56:48.136Z",
       "note": "Yahoo!ショッピング「マシマシラ R sv6 055/101」より取得"
+    },
+    "sv4k-041-slither-wing-u": {
+      "sourceType": "yahoo_api",
+      "shopMinPrice": 10,
+      "shopMedianPrice": 39,
+      "shopMaxPrice": 70,
+      "stockCount": 11,
+      "shopName": "フリーアイYK",
+      "evidenceUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Ffuriiaiyk%2Fpk823.html",
+      "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/furiiaiyk_pk823",
+      "shopListings": [
+        {
+          "shopName": "フリーアイYK",
+          "price": 10,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Ffuriiaiyk%2Fpk823.html",
+          "matchedItemName": "ポケモンカード かくとう チヲハウハネ 041/066 SV4K U"
+        },
+        {
+          "shopName": "メモリーオンラインショップ",
+          "price": 20,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fm-onlineshop%2F041066sv4k.html",
+          "matchedItemName": "チヲハウハネ 041/066"
+        },
+        {
+          "shopName": "トレカ道",
+          "price": 30,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Ftorekado0822%2Fpmsv4k-041.html",
+          "matchedItemName": "チヲハウハネ (U) 古代の咆哮 041/066 ポケモンカードゲーム スカーレット&amp;バイオレット"
+        },
+        {
+          "shopName": "お宝島",
+          "price": 37,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fotakarajima%2Ftrc-01jp1ze2n822zzxck8xhp7pzbv.html",
+          "matchedItemName": "[trc-19700] 【中古】 ポケモンカードゲーム チヲハウハネ SV4K SV4K 041/066 U"
+        },
+        {
+          "shopName": "トレードラボジャパン",
+          "price": 40,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Ftrade-lab-japan%2Fpmsv4k-041-u.html",
+          "matchedItemName": "ポケモンカード sv4K 拡張パック 古代の咆哮 チヲハウハネ U (041/066) ポケカ 闘 たねポケモン"
+        }
+      ],
+      "fetchedAt": "2026-12-14T10:34:19.793Z",
+      "note": "Yahoo!ショッピング「ポケモンカード かくとう チヲハウハネ 041/066 SV4K U」より取得"
     }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T09:56:07.095Z",
+  "updatedAt": "2026-12-14T10:33:41.998Z",
   "sources": [
     {
       "sourceId": "official-gnews",
@@ -96,28 +96,94 @@
       "sourceId": "note-pokeka",
       "sourceName": "note (#ポケカ)",
       "sourceCategory": "community",
-      "title": "残り1枚に理由を｜参謀術・第4回 構築の詰め",
-      "link": "https://note.com/pokeka_suzuki/n/n21da3ccc96e8",
-      "publishedAt": "2026-12-13T09:21:08.000Z",
-      "summary": "こんにちは、参謀すずきです。参謀術シリーズの第4回です。第3回では要素2「デッキ選択」を深掘りしました。今日は要素3「構築の詰め」です。 先に結論を言います。 構築の詰めとは、60枚のうち最後の数枚に「なぜその枚数なのか」を言えるようにすることです。 残り1枚の理由が言えないカ…"
+      "title": "買取2,500円→1円表示のメガガブリアスZexと、差が−1,180円→+1,666円に戻ったミュウex。数字が壊れて見えた日の読み方",
+      "link": "https://note.com/jfvr1/n/n63981545c8e7",
+      "publishedAt": "2026-12-14T10:31:51.000Z",
+      "summary": "「昨日2,500円だった買取が、今日は1円になってる」 そんな表示を見たら、相場が崩れたのかと不安になりますよね。でも、1つの店の1つの数字だけで判断すると、だいたい間違えます。今日（12月14日）の観測で、実際に起きていたことを見てみます。 続きをみる"
+    },
+    {
+      "sourceId": "pokekameshi",
+      "sourceName": "ポケカ飯",
+      "sourceCategory": "deck",
+      "title": "【シティリーグ】2026/12/14(月)開催分 優勝＆入賞デッキまとめ",
+      "link": "https://pokekameshi.com/cityleague20261214/",
+      "publishedAt": "2026-12-14T10:23:49.000Z",
+      "category": "シティリーグ",
+      "summary": "入賞デッキ一覧 2026/12/14 オープン1大会・16入賞 左右にスクロールしてベスト16まで確認できます 会場 優勝 準優勝 ベスト4 ベスト8 ベスト16 東京都秋葉原チェルモ バシャドラパ おまつりおんど ルカ […]"
     },
     {
       "sourceId": "note-pokeka",
       "sourceName": "note (#ポケカ)",
       "sourceCategory": "community",
-      "title": "【デッキ研究】わるクロカメックス",
-      "link": "https://note.com/sudowoodo_poke/n/nab1ea160da1c",
-      "publishedAt": "2026-12-13T09:00:30.000Z",
-      "summary": "ご無沙汰しています。 うっどです。 今日はこの1年くらい遊び続けていたわるクロカメックス（フリーザー）が一定の完成を迎えたのでご紹介します。 続きをみる"
+      "title": "今日はカードバトル三昧！トレリ・ジムバトル・自主トレの結果",
+      "link": "https://note.com/ssmar/n/n4b1b9defae48",
+      "publishedAt": "2026-12-14T10:23:12.000Z",
+      "summary": "家にある白紙のノートを手に取り、「これ使っていい？」と聞いてきた小学生の息子。 何に使うかと思ったら、ひたすら何かを書いていました。 以下は、その書いたものを文字起こししたものです。 続きをみる"
     },
     {
       "sourceId": "note-pokeka",
       "sourceName": "note (#ポケカ)",
       "sourceCategory": "community",
-      "title": "【12/13実測】ポケカ主要4BOX「定価 vs スニダン vs 買取店」比較！年末商戦の値動き3パターンと立ち回り",
-      "link": "https://note.com/safe_ixia7206/n/nd7e14aa8229a",
-      "publishedAt": "2026-12-13T09:00:06.000Z",
-      "summary": "こんにちは、コンだよ🦊 今日は12月13日の夕方時点で、ポケカの主要4BOXを「公式定価・スニダン最安値・買取店の買取価格」の3つで並べて実測してみたよ🤘 続きをみる"
+      "title": "コンビニ30店舗を回って気づいた。ポケカが1BOX買えた店の「次の1軒」",
+      "link": "https://note.com/cardseeknexus/n/n8626a5bef540",
+      "publishedAt": "2026-12-14T10:17:39.000Z",
+      "summary": "地元でポケカを探して、コンビニを30店舗くらい回ったことがあります。次も見に行こうと思ったのは、そのうち2店舗くらいでした。 今なら、もう10店舗回る前に、1BOX買えた店で一つ考えます。 「この店のBOX販売、ここだけのルールなのか？」 ここが分かると、次に見る店が変わります…"
+    },
+    {
+      "sourceId": "note-pokeka",
+      "sourceName": "note (#ポケカ)",
+      "sourceCategory": "community",
+      "title": "【ポケカAdvent Calendar2026 14日目】 ～ポケカおじがPTCGLを始める話～",
+      "link": "https://note.com/kork81761/n/n3074e56a8de8",
+      "publishedAt": "2026-12-14T10:03:47.000Z",
+      "summary": "こんばんは。コルクです この記事はともぽんくん主催、ポケカAdvent Calendar2026 の14日目の記事となります。 アドカレ企画の概要についてはこちらから。 続きをみる"
+    },
+    {
+      "sourceId": "hareruya2",
+      "sourceName": "晴れる屋2",
+      "sourceCategory": "shop",
+      "title": "メガルカリオZデッキ 回し方＆テクニック",
+      "link": "https://www.hareruya2.com/blogs/news/deckguide-hij-0016",
+      "publishedAt": "2026-12-14T09:56:15.000Z",
+      "summary": "高速！安定！万能！【メガルカリオZex】のデッキ紹介です。 「ハドウシーカー」は、いつ何のサポートを手札に加えればいいの？そんな疑問にお答えします！！ さらに"
+    },
+    {
+      "sourceId": "note-pokeka",
+      "sourceName": "note (#ポケカ)",
+      "sourceCategory": "community",
+      "title": "ついに絵画はカードサイズになった――ポケモンカードから考える、アートの最先端",
+      "link": "https://note.com/archie_archiee/n/n8600a530655e",
+      "publishedAt": "2026-12-14T09:30:52.000Z",
+      "summary": "最近、ポケモンカードを見ながら、ふと思った。 もしかすると、現代における絵画の最先端は、ポケモンカードなのではないか。 続きをみる"
+    },
+    {
+      "sourceId": "pokecabook",
+      "sourceName": "ポケカブック",
+      "sourceCategory": "deck",
+      "title": "シティリーグ12/14【月】～12/18【金】ベスト16デッキまとめ",
+      "link": "https://pokecabook.com/archives/359613",
+      "publishedAt": "2026-12-14T07:55:01.000Z",
+      "category": "Tournament results",
+      "summary": "シティリーグ12/14【月】 秋葉原チェルモ（東京） BOOKOFF 307号枚方池之宮店（大阪） シティリーグ12/15【火】 青馬堂矢向店（神奈川） バトロコ 柏駅前（千葉） 竜のしっぽ 布施店（大阪） シティリーグ […]"
+    },
+    {
+      "sourceId": "pokecabook",
+      "sourceName": "ポケカブック",
+      "sourceCategory": "deck",
+      "title": "【2026年12月最新】ポケカ環境デッキランキング【Tier表】",
+      "link": "https://pokecabook.com/archives/26148",
+      "publishedAt": "2026-12-14T00:08:58.000Z",
+      "category": "ポケカコラム",
+      "summary": "ポケカブックはチャンピオンズリーグ入賞や世界大会の権利獲得等の実績を持つプレイヤーたちによって運営されています。 更新日：2026/12/14【月】 現在【R8/12/14】では、『ドラパルトex＋バシャーモex』が環境 […]"
+    },
+    {
+      "sourceId": "hareruya2",
+      "sourceName": "晴れる屋2",
+      "sourceCategory": "shop",
+      "title": "【12月14日更新】ポケカデッキ紹介まとめ【回し方&テクニック】",
+      "link": "https://www.hareruya2.com/blogs/news/deck-archive-top",
+      "publishedAt": "2026-12-13T15:00:00.000Z",
+      "summary": "ハレツーメディアで取り扱った、「デッキの回し方＆テクニック」記事をまとめました！ この記事で、話題のデッキを探してみてはいかがですか？ さらに"
     },
     {
       "sourceId": "pokekameshi",
@@ -127,25 +193,7 @@
       "link": "https://pokekameshi.com/cityleague20261213j/",
       "publishedAt": "2026-12-13T08:30:47.000Z",
       "category": "シティリーグ",
-      "summary": "同日開催のオープンリーグ：優勝・入賞デッキまとめはこちら 東京都：ドラゴンスター 池袋店 開催：ドラゴンスター 池袋店 入賞デッキのシェア 8入賞 ルカリオ2件25.0% ガルーラバレット1件12.5% レックウザ1件1 […]"
-    },
-    {
-      "sourceId": "note-pokeka",
-      "sourceName": "note (#ポケカ)",
-      "sourceCategory": "community",
-      "title": "【ポケカ】シティリーグ環境考察＆対戦分析：メガルカリオZの圧倒的シェアと会場メタの偏り",
-      "link": "https://note.com/deep_stilt2128/n/n216077b2be98",
-      "publishedAt": "2026-12-13T08:25:49.000Z",
-      "summary": "12月13日、ポケモンカードゲームのシティリーグに フーディンデッキ を使用して参戦しました。 結果は 3勝3敗 。 目標の決勝トーナメント進出には一歩届きませんでしたが、現環境のリアルな勢力図や、フーディン視点での構築・プレイングの課題が明確になったため、記録として残します。…"
-    },
-    {
-      "sourceId": "note-pokeka",
-      "sourceName": "note (#ポケカ)",
-      "sourceCategory": "community",
-      "title": "30th全176種が2日連続0変動、週間-6.1%の94.7%はRGBミュウ3種だった",
-      "link": "https://note.com/fond_ixora5318/n/n26a97ca72865",
-      "publishedAt": "2026-12-13T08:20:43.000Z",
-      "summary": "このアカウントは、30th CELEBRATION全176種の価格を毎日記録し、出典5つを突き合わせて検証しています。PSA取得率は45種分を集計し、実際にPSAへ50枚を提出済みです。 結論から書きます。 2026年12月12日と13日、カードラッシュ状態Aで価格が動いたカー…"
+      "summary": "同日開催のオープンリーグ：優勝・入賞デッキまとめはこちら 入賞デッキ一覧 2026/12/13 ジュニア1大会・8入賞 左右にスクロールしてベスト16まで確認できます 会場 優勝 準優勝 ベスト4 ベスト8 ベスト16 […]"
     },
     {
       "sourceId": "pokekameshi",
@@ -155,7 +203,7 @@
       "link": "https://pokekameshi.com/cityleague20261213/",
       "publishedAt": "2026-12-13T07:37:35.000Z",
       "category": "シティリーグ",
-      "summary": "ページガイド 1ページ北海道・宮城県・茨城県 2ページ群馬県・千葉県・東京都› 3ページ神奈川県・長野県・静岡県› 4ページ愛知県・三重県・大阪府・奈良県・島根県› 5ページ岡山県・徳島県・愛媛県・福岡県・熊本県・大分県 […]"
+      "summary": "ページガイド 1ページ北海道・青森県・宮城県・山形県 2ページ茨城県・群馬県・埼玉県› 3ページ千葉県› 4ページ東京都› 5ページ神奈川県› 6ページ長野県・静岡県・愛知県・三重県› 7ページ京都府・大阪府・奈良県・島 […]"
     },
     {
       "sourceId": "pokekameshi",
@@ -165,7 +213,7 @@
       "link": "https://pokekameshi.com/cityleague20261213s/",
       "publishedAt": "2026-12-13T06:35:26.000Z",
       "category": "シティリーグ",
-      "summary": "ページガイド 1ページ北海道・宮城県・千葉県・東京都 2ページ神奈川県・大阪府・広島県・香川県・福岡県・沖縄県› 同日開催のオープンリーグ：優勝・入賞デッキまとめはこちら 北海道：ポケモンセンターサッポロ 開催：ポケモン […]"
+      "summary": "ページガイド 1ページ北海道・宮城県・千葉県・東京都 2ページ神奈川県・石川県・愛知県・大阪府・広島県・香川県› 3ページ福岡県・沖縄県› 同日開催のオープンリーグ：優勝・入賞デッキまとめはこちら 入賞デッキ一覧 202 […]"
     },
     {
       "sourceId": "pokecabook",
@@ -175,7 +223,7 @@
       "link": "https://pokecabook.com/archives/358051",
       "publishedAt": "2026-12-12T17:47:06.000Z",
       "category": "Tournament results",
-      "summary": "ゲームアーク 西条中央店（広島） ビデオ100（徳島） 大会結果 シーガル 泉中央店（宮城） 大会結果 フルコンプ札幌駅前店（北海道） 大会結果 バトロコ 札幌狸小路（北海道） 大会結果 ブックオフららぽーとTOKYO- […]"
+      "summary": "ゲームアーク 西条中央店（広島） 大会結果 ビデオ100（徳島） 大会結果 シーガル 泉中央店（宮城） 大会結果 フルコンプ札幌駅前店（北海道） 大会結果 バトロコ 札幌狸小路（北海道） 大会結果 ブックオフららぽーとT […]"
     },
     {
       "sourceId": "pokekameshi",
@@ -212,7 +260,7 @@
       "sourceName": "ポケカ総合ニュース",
       "sourceCategory": "news",
       "title": "ポケモンカードが“闇の通貨”に? 1枚1600万円、精巧な偽物も横行する過熱市場の裏側【THE TIME,】【追っかけTIME】 - Yahoo!ニュース",
-      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQNEFVb2FIMk01V0M4cDNIazZHMlRBZUNOZVdvWnZaLVJhZ3UzZ012aExpZmo5YWVHZnp5cGg4N3hpVjBJUjdnLWFONFBFNS1JYi1PVm12UEZoTjh1Qzc1dElkekwxRXpDU3ZHc0stRjZmNk9SZTg5am1IbUxGUTNtbndvd3k1RFRI?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9ua19WYlRvdTl4N2hvWGtlWU4tTTMxaV9VV3RFNFJ3TFNtTXRwMXRRQmY2QVY5bnJnNXJqUVloeEdiMFFLMk1Ea0hKNV9rQXZUVFJJNU1xRHFFV0NmeVU5REpSZWF2dUszcHU0bE1OeENCNkZJc1V4QWtlNU9DaVk?oc=5",
       "publishedAt": "2026-12-11T21:00:34.000Z",
       "summary": "ポケモンカードが“闇の通貨”に? 1枚1600万円、精巧な偽物も横行する過熱市場の裏側【THE TIME,】【追っかけTIME】 &nbsp;&nbsp; Yahoo!ニュース"
     },
@@ -224,25 +272,6 @@
       "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1mUGx1MnpRMGxORWVaMHhsakRzWWYwWmYwTndJOXVCZlNfTDNabkZGRjVIdUY1dWM3TlNSM1VabTFHYThBTlItcEU1VXBhNFFmbjhXallWbw?oc=5",
       "publishedAt": "2026-12-11T21:00:00.000Z",
       "summary": "ポケモンカードが“闇の通貨”に？ 1枚1600万円、精巧な偽物も横行する過熱市場の裏側【THE TIME,】【追っかけTIME】 &nbsp;&nbsp; TBS NEWS DIG"
-    },
-    {
-      "sourceId": "pokekameshi",
-      "sourceName": "ポケカ飯",
-      "sourceCategory": "deck",
-      "title": "【シニア】シティリーグ2026/12/12(土)開催分 優勝＆入賞デッキまとめ",
-      "link": "https://pokekameshi.com/cityleague20261212s/",
-      "publishedAt": "2026-12-11T19:41:00.000Z",
-      "category": "シティリーグ",
-      "summary": "同日開催のオープンリーグ：優勝・入賞デッキまとめはこちら 入賞デッキ一覧 2026/12/12 シニア1大会・8入賞 左右にスクロールしてベスト16まで確認できます 会場 優勝 準優勝 ベスト4 ベスト8 ベスト16 滋 […]"
-    },
-    {
-      "sourceId": "gnews-pokeca",
-      "sourceName": "ポケカ総合ニュース",
-      "sourceCategory": "news",
-      "title": "路上でポケモンカードの受け渡し中に「約500万円分のカードを奪われた」と通報 東京・葛飾区（2026年12月11日掲載） - 日テレNEWS NNN",
-      "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9IdmN3MnJOVnlyd0JDcm9Kd2JmZmtOMHJvazcxb1dlUlR2UWxWUV82MjY2S01RZEdvVE9JbmdFTjFZcXdKV1M0dHlCaHFqZlhaeU1pUVowdVVXTXZ2QWJrN1dPN3F6RW5iZ040andRU3pFSnY0eG5IVXdiMWw?oc=5",
-      "publishedAt": "2026-12-11T09:48:00.000Z",
-      "summary": "路上でポケモンカードの受け渡し中に「約500万円分のカードを奪われた」と通報 東京・葛飾区（2026年12月11日掲載） &nbsp;&nbsp; 日テレNEWS NNN"
     },
     {
       "sourceId": "official-gnews",
@@ -289,27 +318,7 @@
       "link": "https://pokecabook.com/archives/27265",
       "publishedAt": "2026-12-08T08:49:23.000Z",
       "category": "デッキレシピ",
-      "summary": "12/12【土】ジムバトル優勝 メガピクシーex メガバクーダex チラチーノex メガアブソルZex ナンジャモのハラバリーex メガサーナイトex ブリジュラスex スピアーex ボムファイアローex ロケット団のド […]"
-    },
-    {
-      "sourceId": "pokecabook",
-      "sourceName": "ポケカブック",
-      "sourceCategory": "deck",
-      "title": "【11/27(金)～12/6(日)】ジムバトル優勝デッキまとめ【ハドウシーカー環境】",
-      "link": "https://pokecabook.com/archives/356655",
-      "publishedAt": "2026-12-08T08:49:18.000Z",
-      "category": "ジムバトル",
-      "summary": "12/6【日】ジムバトル優勝 ガッツファイト ジュカインex ゲンガーex メガバクーダex メガリザードンXex メガスターミーex＋カメックス ヒビキのバクフーン ヒビキのバクフーン メガゲッコウガex メガゲッコウ […]"
-    },
-    {
-      "sourceId": "pokecabook",
-      "sourceName": "ポケカブック",
-      "sourceCategory": "deck",
-      "title": "【2026年12月最新】ポケカ環境デッキランキング【Tier表】",
-      "link": "https://pokecabook.com/archives/26148",
-      "publishedAt": "2026-12-07T08:18:47.000Z",
-      "category": "ポケカコラム",
-      "summary": "ポケカブックはチャンピオンズリーグ入賞や世界大会の権利獲得等の実績を持つプレイヤーたちによって運営されています。 更新日：2026/12/12【土】 現在【R8/12/12】では、『ドラパルトex＋クラッシュハンマー(ハ […]"
+      "summary": "12/13【日】ジムバトル優勝 メガガブリアスZex メガアブソルZex ネコにこばん ネコにこばん メガリザードンXex ダイゴのメタグロスex ダイゴのメタグロスex サザンドラex ヒビキのバクフーン ヒビキのバク […]"
     },
     {
       "sourceId": "gnews-pokeca",
@@ -330,12 +339,21 @@
       "summary": "China Enters the MEGA Era with \"Soaring Above the Rest\" Set Featuring Exclusive Mega Mawile ex! &nbsp;&nbsp; PokeBeach"
     },
     {
+      "sourceId": "gnews-pokeca",
+      "sourceName": "ポケカ総合ニュース",
+      "sourceCategory": "news",
+      "title": "もう応募した？激レアな『ポケカ』30周年記念商品がポケセンオンラインで抽選販売 - インサイド",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1kYVIzV1hZM1VFanJCdUwzbElHUTd3Q2hqeDVTYUtCSzB5SHJaMGtGR1ZrSFJydzBieHJGWDJicjNSRTl5OERBYUprQXJhSEVQMFdJTlVKMndLR3FxbkZRaHI0UlRyb3FzVVE?oc=5",
+      "publishedAt": "2026-12-05T08:00:00.000Z",
+      "summary": "もう応募した？激レアな『ポケカ』30周年記念商品がポケセンオンラインで抽選販売 &nbsp;&nbsp; インサイド"
+    },
+    {
       "sourceId": "pokebeach",
       "sourceName": "PokéBeach (海外)",
       "sourceCategory": "global",
       "title": "Pokemon Center TCG Merchandise Revealed for December!",
       "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQM25Wcno1eG9sOXhjSURTX3dTdFBJS0Fqd2lERnNiQkoxaXk4eUxRYXZKUm5lU0NUaWlacl85dUkwcFYxSkIxaExWbFRoLVdRQUlHaGdkREkxQXduOC1qTDdaUEo2OXA0bGdCZmx5SGJTbGo5bWdvNE4tS0hHZGxxMnR3QlpsOUxnRW1kQzdWSQ?oc=5",
-      "publishedAt": "2026-12-05T21:20:06.000Z",
+      "publishedAt": "2026-12-05T08:00:00.000Z",
       "summary": "Pokemon Center TCG Merchandise Revealed for December! &nbsp;&nbsp; PokeBeach"
     },
     {
@@ -346,15 +364,6 @@
       "link": "https://www.hareruya2.com/blogs/news/deckguide-hij-hydrapple",
       "publishedAt": "2026-12-04T09:57:49.000Z",
       "summary": "草エネルギーがテーブルいっぱいに！！大草原を生み出す【カミツオロチex】を紹介します！ 《むしとりセット》を使う順番の小テク は必見！？ さらに"
-    },
-    {
-      "sourceId": "hareruya2",
-      "sourceName": "晴れる屋2",
-      "sourceCategory": "shop",
-      "title": "【12月4日更新】ポケカデッキ紹介まとめ【回し方&テクニック】",
-      "link": "https://www.hareruya2.com/blogs/news/deck-archive-top",
-      "publishedAt": "2026-12-03T15:00:00.000Z",
-      "summary": "ハレツーメディアで取り扱った、「デッキの回し方＆テクニック」記事をまとめました！ この記事で、話題のデッキを探してみてはいかがですか？ さらに"
     },
     {
       "sourceId": "hareruya2",
@@ -391,15 +400,6 @@
       "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9Ua0oxNjc4b2RhVkNKU3VsZUcydF9TOVVPXzlvbjl3Rzl5TzM3RWVBb0g2bFNPVXRtOGY3V2w2TkdxMmg1bFZwcHdIeFJXUVpVRkh0cnFiSTQ?oc=5",
       "publishedAt": "2026-11-27T08:00:00.000Z",
       "summary": "「チャンピオンズリーグ2027 千葉」優勝者インタビューニュース詳細 | ポケカ公式 &nbsp;&nbsp; ポケモンカードゲーム トレーナーズウェブサイト"
-    },
-    {
-      "sourceId": "hareruya2",
-      "sourceName": "晴れる屋2",
-      "sourceCategory": "shop",
-      "title": "「ハドウシーカー」デッキ10選！",
-      "link": "https://www.hareruya2.com/blogs/news/hadouseekerdecks",
-      "publishedAt": "2026-11-26T11:21:02.000Z",
-      "summary": "『ハドウシーカー』のカードで、どんなデッキを組めばいい？ 最新デッキをハレツーチャンネルメンバーが紹介！お気に入りデッキを探そう！ さらに"
     },
     {
       "sourceId": "pokebeach",
