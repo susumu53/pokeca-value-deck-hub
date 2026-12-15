@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T10:33:19.878Z",
+  "updatedAt": "2026-12-15T16:28:50.773Z",
   "latestSets": [
     {
       "id": "S12a",
@@ -178,15 +178,15 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.799Z",
+        "updated": "2026-12-15T12:23:52.552Z",
         "unit": "EUR",
         "avg": 304.11,
         "low": 129.99,
-        "trend": 196.97,
-        "avg7": 263.8,
-        "avg30": 299.86
+        "trend": 204.45,
+        "avg7": 274.65,
+        "avg30": 300.97
       },
-      "fetchedAt": "2026-12-14T10:33:11.764Z"
+      "fetchedAt": "2026-12-15T16:28:40.513Z"
     },
     "sv8-132-pikachu-sar": {
       "tcgdexId": "SV8-132",
@@ -220,7 +220,7 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.811Z",
+        "updated": "2026-12-15T12:23:52.527Z",
         "unit": "EUR",
         "avg": 194.8,
         "low": 99,
@@ -228,7 +228,7 @@
         "avg7": 199.97,
         "avg30": 228.11
       },
-      "fetchedAt": "2026-12-14T10:33:11.843Z"
+      "fetchedAt": "2026-12-15T16:28:40.607Z"
     },
     "m2-116-mega-charizard-mur": {
       "tcgdexId": "M2-116",
@@ -255,7 +255,7 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.799Z",
+        "updated": "2026-12-15T12:23:52.527Z",
         "unit": "EUR",
         "avg": 479.2,
         "low": 144.95,
@@ -263,7 +263,7 @@
         "avg7": 437.5,
         "avg30": 502.96
       },
-      "fetchedAt": "2026-12-14T10:33:11.941Z"
+      "fetchedAt": "2026-12-15T16:28:40.706Z"
     },
     "sv9-126-lillies-clefairy-sar": {
       "tcgdexId": "SV9-126",
@@ -296,7 +296,7 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.811Z",
+        "updated": "2026-12-15T12:23:52.527Z",
         "unit": "EUR",
         "avg": 71.33,
         "low": 64.99,
@@ -304,7 +304,7 @@
         "avg7": 92.24,
         "avg30": 103.95
       },
-      "fetchedAt": "2026-12-14T10:33:12.020Z"
+      "fetchedAt": "2026-12-15T16:28:40.800Z"
     },
     "sv2a-094-gengar-masterball": {
       "tcgdexId": "SV2a-094",
@@ -339,15 +339,15 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.799Z",
+        "updated": "2026-12-15T12:23:52.552Z",
         "unit": "EUR",
         "avg": 2.1,
         "low": 0.05,
-        "trend": 1.91,
-        "avg7": 2.23,
-        "avg30": 2.07
+        "trend": 1.82,
+        "avg7": 1.82,
+        "avg30": 2.09
       },
-      "fetchedAt": "2026-12-14T10:33:12.104Z"
+      "fetchedAt": "2026-12-15T16:28:40.895Z"
     },
     "m1l-091-lillie-determination-sar": {
       "tcgdexId": "M1L-091",
@@ -362,15 +362,15 @@
       "abilities": [],
       "attacks": [],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.811Z",
+        "updated": "2026-12-15T12:23:52.527Z",
         "unit": "EUR",
         "avg": 43.12,
-        "low": 20,
-        "trend": 24.12,
-        "avg7": 37.29,
-        "avg30": 54.83
+        "low": 25,
+        "trend": 26.9,
+        "avg7": 41.19,
+        "avg30": 53.04
       },
-      "fetchedAt": "2026-12-14T10:33:12.183Z"
+      "fetchedAt": "2026-12-15T16:28:40.991Z"
     },
     "sv2d-096-iono-sar": {
       "tcgdexId": "SV4a-350",
@@ -385,7 +385,7 @@
       "abilities": [],
       "attacks": [],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.811Z",
+        "updated": "2026-12-15T12:23:52.527Z",
         "unit": "EUR",
         "avg": 31.35,
         "low": 23,
@@ -393,7 +393,7 @@
         "avg7": 31.55,
         "avg30": 41.31
       },
-      "fetchedAt": "2026-12-14T10:33:12.261Z"
+      "fetchedAt": "2026-12-15T16:28:41.111Z"
     },
     "sv6-081-dragapult-rr": {
       "tcgdexId": "SV6-081",
@@ -427,15 +427,15 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.811Z",
+        "updated": "2026-12-15T12:23:52.549Z",
         "unit": "EUR",
         "avg": 0.43,
-        "low": 0.09,
+        "low": 0.05,
         "trend": 0.41,
         "avg7": 0.44,
         "avg30": 0.37
       },
-      "fetchedAt": "2026-12-14T10:33:12.341Z"
+      "fetchedAt": "2026-12-15T16:28:41.205Z"
     },
     "sv8a-221-dragapult-sar": {
       "tcgdexId": "SV8a-221",
@@ -469,15 +469,15 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.799Z",
+        "updated": "2026-12-15T12:23:52.527Z",
         "unit": "EUR",
         "avg": 11.55,
-        "low": 7.89,
-        "trend": 10.91,
-        "avg7": 11.2,
-        "avg30": 11.57
+        "low": 7.97,
+        "trend": 10.95,
+        "avg7": 9.85,
+        "avg30": 11.56
       },
-      "fetchedAt": "2026-12-14T10:33:12.428Z"
+      "fetchedAt": "2026-12-15T16:28:41.300Z"
     },
     "sv6a-038-fezandipiti-rr": {
       "tcgdexId": "SV6a-038",
@@ -510,15 +510,15 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.799Z",
+        "updated": "2026-12-15T12:23:52.527Z",
         "unit": "EUR",
-        "avg": 0.21,
+        "avg": 0.19,
         "low": 0.02,
         "trend": 0.19,
         "avg7": 0.14,
         "avg30": 0.22
       },
-      "fetchedAt": "2026-12-14T10:33:12.507Z"
+      "fetchedAt": "2026-12-15T16:28:41.394Z"
     },
     "sv6a-087-fezandipiti-sar": {
       "tcgdexId": "SV6a-087",
@@ -553,15 +553,15 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.811Z",
+        "updated": "2026-12-15T12:23:52.552Z",
         "unit": "EUR",
-        "avg": 7.84,
-        "low": 4.99,
+        "avg": 7.27,
+        "low": 5,
         "trend": 6.79,
         "avg7": 7.61,
         "avg30": 8.56
       },
-      "fetchedAt": "2026-12-14T10:33:12.585Z"
+      "fetchedAt": "2026-12-15T16:28:41.490Z"
     },
     "sv7a-019-latias-rr": {
       "tcgdexId": "SV7a-019",
@@ -595,15 +595,15 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.811Z",
+        "updated": "2026-12-15T12:23:52.527Z",
         "unit": "EUR",
-        "avg": 0.51,
+        "avg": 0.48,
         "low": 0.15,
         "trend": 0.37,
-        "avg7": 0.37,
-        "avg30": 0.46
+        "avg7": 0.44,
+        "avg30": 0.47
       },
-      "fetchedAt": "2026-12-14T10:33:12.662Z"
+      "fetchedAt": "2026-12-15T16:28:41.584Z"
     },
     "sv7a-087-latias-sar": {
       "tcgdexId": "SV7a-087",
@@ -637,15 +637,15 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.811Z",
+        "updated": "2026-12-15T12:23:52.527Z",
         "unit": "EUR",
-        "avg": 125.89,
+        "avg": 144.23,
         "low": 90,
         "trend": 138.67,
         "avg7": 146.23,
         "avg30": 141.12
       },
-      "fetchedAt": "2026-12-14T10:33:12.741Z"
+      "fetchedAt": "2026-12-15T16:28:41.679Z"
     },
     "sv6-016-ogerpon-teal-rr": {
       "tcgdexId": "SV6-016",
@@ -679,15 +679,15 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.805Z",
+        "updated": "2026-12-15T12:23:52.553Z",
         "unit": "EUR",
         "avg": 0.35,
         "low": 0.15,
-        "trend": 0.35,
-        "avg7": 0.38,
-        "avg30": 0.38
+        "trend": 0.37,
+        "avg7": 0.36,
+        "avg30": 0.37
       },
-      "fetchedAt": "2026-12-14T10:33:12.826Z"
+      "fetchedAt": "2026-12-15T16:28:41.774Z"
     },
     "sv6-125-ogerpon-teal-sar": {
       "tcgdexId": "SV6-125",
@@ -721,7 +721,7 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.799Z",
+        "updated": "2026-12-15T12:23:52.553Z",
         "unit": "EUR",
         "avg": 16.65,
         "low": 9.9,
@@ -729,7 +729,7 @@
         "avg7": 16.14,
         "avg30": 16.4
       },
-      "fetchedAt": "2026-12-14T10:33:12.921Z"
+      "fetchedAt": "2026-12-15T16:28:41.882Z"
     },
     "sv5k-053-raging-bolt-rr": {
       "tcgdexId": "SV5K-053",
@@ -763,7 +763,7 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.805Z",
+        "updated": "2026-12-15T12:23:52.527Z",
         "unit": "EUR",
         "avg": 0.26,
         "low": 0.05,
@@ -771,7 +771,7 @@
         "avg7": 0.33,
         "avg30": 0.27
       },
-      "fetchedAt": "2026-12-14T10:33:12.999Z"
+      "fetchedAt": "2026-12-15T16:28:41.976Z"
     },
     "sv5k-095-raging-bolt-sar": {
       "tcgdexId": "SV5K-095",
@@ -805,15 +805,15 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.811Z",
+        "updated": "2026-12-15T12:23:52.576Z",
         "unit": "EUR",
         "avg": 33.68,
-        "low": 30,
+        "low": 29.99,
         "trend": 30.81,
         "avg7": 33.22,
         "avg30": 34.94
       },
-      "fetchedAt": "2026-12-14T10:33:13.079Z"
+      "fetchedAt": "2026-12-15T16:28:42.069Z"
     },
     "m1l-032-mega-lucario-rr": {
       "tcgdexId": "M1L-032",
@@ -840,7 +840,7 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.811Z",
+        "updated": "2026-12-15T12:23:52.576Z",
         "unit": "EUR",
         "avg": 0.03,
         "low": 0.02,
@@ -848,7 +848,7 @@
         "avg7": 0.03,
         "avg30": 0.02
       },
-      "fetchedAt": "2026-12-14T10:33:13.165Z"
+      "fetchedAt": "2026-12-15T16:28:42.164Z"
     },
     "m1l-088-mega-lucario-sar": {
       "tcgdexId": "M1L-088",
@@ -883,15 +883,15 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.811Z",
+        "updated": "2026-12-15T12:23:52.527Z",
         "unit": "EUR",
         "avg": 46.58,
-        "low": 38.95,
-        "trend": 43.22,
-        "avg7": 47.76,
-        "avg30": 47.12
+        "low": 39.95,
+        "trend": 43.39,
+        "avg7": 47.82,
+        "avg30": 46.43
       },
-      "fetchedAt": "2026-12-14T10:33:13.245Z"
+      "fetchedAt": "2026-12-15T16:28:42.258Z"
     },
     "m1s-045-mega-kangaskhan-rr": {
       "tcgdexId": "M1S-045",
@@ -924,15 +924,15 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.811Z",
+        "updated": "2026-12-15T12:23:52.576Z",
         "unit": "EUR",
         "avg": 0.03,
         "low": 0.02,
         "trend": 0.03,
-        "avg7": 0.04,
+        "avg7": 0.03,
         "avg30": 0.03
       },
-      "fetchedAt": "2026-12-14T10:33:13.325Z"
+      "fetchedAt": "2026-12-15T16:28:42.351Z"
     },
     "m1s-085-mega-kangaskhan-sar": {
       "tcgdexId": "M1S-085",
@@ -947,15 +947,15 @@
       "abilities": [],
       "attacks": [],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.799Z",
+        "updated": "2026-12-15T12:23:52.527Z",
         "unit": "EUR",
         "avg": 1.25,
         "low": 0.45,
-        "trend": 1.46,
-        "avg7": 1.37,
-        "avg30": 1.26
+        "trend": 1.36,
+        "avg7": 1.26,
+        "avg30": 1.25
       },
-      "fetchedAt": "2026-12-14T10:33:13.436Z"
+      "fetchedAt": "2026-12-15T16:28:42.458Z"
     },
     "sv9-061-ns-zoroark-rr": {
       "tcgdexId": "SV9-061",
@@ -987,15 +987,15 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.811Z",
+        "updated": "2026-12-15T12:23:52.527Z",
         "unit": "EUR",
         "avg": 0.24,
         "low": 0.04,
-        "trend": 0.26,
+        "trend": 0.25,
         "avg7": 0.24,
         "avg30": 0.26
       },
-      "fetchedAt": "2026-12-14T10:33:13.528Z"
+      "fetchedAt": "2026-12-15T16:28:42.553Z"
     },
     "sv9-127-ns-zoroark-sar": {
       "tcgdexId": "SV9-127",
@@ -1027,7 +1027,7 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.811Z",
+        "updated": "2026-12-15T12:23:52.553Z",
         "unit": "EUR",
         "avg": 34.58,
         "low": 26.95,
@@ -1035,7 +1035,7 @@
         "avg7": 34.63,
         "avg30": 38.23
       },
-      "fetchedAt": "2026-12-14T10:33:13.613Z"
+      "fetchedAt": "2026-12-15T16:28:42.647Z"
     },
     "sv5m-052-prime-catcher-ace": {
       "tcgdexId": "SV5M-052",
@@ -1070,7 +1070,7 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.811Z",
+        "updated": "2026-12-15T12:23:52.553Z",
         "unit": "EUR",
         "avg": 0.25,
         "low": 0.02,
@@ -1078,7 +1078,7 @@
         "avg7": 0.08,
         "avg30": 0.09
       },
-      "fetchedAt": "2026-12-14T10:33:13.695Z"
+      "fetchedAt": "2026-12-15T16:28:42.741Z"
     },
     "sv7-093-sparkling-crystal-ace": {
       "tcgdexId": "SV7-093",
@@ -1093,7 +1093,7 @@
       "abilities": [],
       "attacks": [],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.824Z",
+        "updated": "2026-12-15T12:23:52.527Z",
         "unit": "EUR",
         "avg": 0.04,
         "low": 0.02,
@@ -1101,7 +1101,7 @@
         "avg7": 0.03,
         "avg30": 0.03
       },
-      "fetchedAt": "2026-12-14T10:33:13.773Z"
+      "fetchedAt": "2026-12-15T16:28:42.835Z"
     },
     "sv5a-056-hyper-aroma-ace": {
       "tcgdexId": "SV5a-056",
@@ -1116,7 +1116,7 @@
       "abilities": [],
       "attacks": [],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.805Z",
+        "updated": "2026-12-15T12:23:52.527Z",
         "unit": "EUR",
         "avg": 0.1,
         "low": 0.02,
@@ -1124,7 +1124,7 @@
         "avg7": 0.05,
         "avg30": 0.03
       },
-      "fetchedAt": "2026-12-14T10:33:13.851Z"
+      "fetchedAt": "2026-12-15T16:28:42.929Z"
     },
     "sv5m-053-maximum-belt-ace": {
       "tcgdexId": "SV5M-053",
@@ -1158,7 +1158,7 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.805Z",
+        "updated": "2026-12-15T12:23:52.527Z",
         "unit": "EUR",
         "avg": 0.03,
         "low": 0.02,
@@ -1166,7 +1166,7 @@
         "avg7": 0.03,
         "avg30": 0.03
       },
-      "fetchedAt": "2026-12-14T10:33:13.930Z"
+      "fetchedAt": "2026-12-15T16:28:43.033Z"
     },
     "sv8-092-secret-box-ace": {
       "tcgdexId": "SV6-092",
@@ -1181,15 +1181,15 @@
       "abilities": [],
       "attacks": [],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.811Z",
+        "updated": "2026-12-15T12:23:52.576Z",
         "unit": "EUR",
         "avg": 1.82,
         "low": 1,
-        "trend": 1.79,
-        "avg7": 1.9,
-        "avg30": 1.91
+        "trend": 1.7,
+        "avg7": 1.84,
+        "avg30": 1.9
       },
-      "fetchedAt": "2026-12-14T10:33:14.008Z"
+      "fetchedAt": "2026-12-15T16:28:43.128Z"
     },
     "sv5k-063-poffin-u": {
       "tcgdexId": "SV5K-063",
@@ -1204,15 +1204,15 @@
       "abilities": [],
       "attacks": [],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.799Z",
+        "updated": "2026-12-15T12:23:52.576Z",
         "unit": "EUR",
-        "avg": 0.04,
+        "avg": 0.1,
         "low": 0.02,
         "trend": 0.09,
         "avg7": 0.05,
         "avg30": 0.11
       },
-      "fetchedAt": "2026-12-14T10:33:14.087Z"
+      "fetchedAt": "2026-12-15T16:28:43.224Z"
     },
     "sv6-130-poffin-ur": {
       "tcgdexId": "SV6-130",
@@ -1227,7 +1227,7 @@
       "abilities": [],
       "attacks": [],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.805Z",
+        "updated": "2026-12-15T12:23:52.527Z",
         "unit": "EUR",
         "avg": 78.48,
         "low": 43,
@@ -1235,7 +1235,7 @@
         "avg7": 115.69,
         "avg30": 125.96
       },
-      "fetchedAt": "2026-12-14T10:33:14.165Z"
+      "fetchedAt": "2026-12-15T16:28:43.324Z"
     },
     "sv6a-056-night-stretcher-u": {
       "tcgdexId": "SV6a-056",
@@ -1250,15 +1250,15 @@
       "abilities": [],
       "attacks": [],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.819Z",
+        "updated": "2026-12-15T12:23:52.527Z",
         "unit": "EUR",
-        "avg": 0.02,
+        "avg": 0.03,
         "low": 0.02,
         "trend": 0.06,
         "avg7": 0.05,
         "avg30": 0.06
       },
-      "fetchedAt": "2026-12-14T10:33:14.243Z"
+      "fetchedAt": "2026-12-15T16:28:43.446Z"
     },
     "sv8-137-night-stretcher-ur": {
       "tcgdexId": "SV8-137",
@@ -1273,7 +1273,7 @@
       "abilities": [],
       "attacks": [],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.811Z",
+        "updated": "2026-12-15T12:23:52.527Z",
         "unit": "EUR",
         "avg": 3.34,
         "low": 2.2,
@@ -1281,7 +1281,7 @@
         "avg7": 3.57,
         "avg30": 4.3
       },
-      "fetchedAt": "2026-12-14T10:33:14.320Z"
+      "fetchedAt": "2026-12-15T16:28:43.578Z"
     },
     "sv4k-060-earthen-vessel-u": {
       "tcgdexId": "SV4K-060",
@@ -1296,7 +1296,7 @@
       "abilities": [],
       "attacks": [],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.857Z",
+        "updated": "2026-12-15T12:23:52.552Z",
         "unit": "EUR",
         "avg": 0.02,
         "low": 0.02,
@@ -1304,7 +1304,7 @@
         "avg7": 0.05,
         "avg30": 0.09
       },
-      "fetchedAt": "2026-12-14T10:33:14.398Z"
+      "fetchedAt": "2026-12-15T16:28:43.674Z"
     },
     "sv8a-150-iono-c": {
       "tcgdexId": "SV8a-150",
@@ -1319,7 +1319,7 @@
       "abilities": [],
       "attacks": [],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.857Z",
+        "updated": "2026-12-15T12:23:52.552Z",
         "unit": "EUR",
         "avg": 0.03,
         "low": 0.02,
@@ -1327,7 +1327,7 @@
         "avg7": 0.03,
         "avg30": 0.03
       },
-      "fetchedAt": "2026-12-14T10:33:14.477Z"
+      "fetchedAt": "2026-12-15T16:28:43.768Z"
     },
     "m1l-061-lillie-determination-u": {
       "tcgdexId": "M1L-061",
@@ -1342,7 +1342,7 @@
       "abilities": [],
       "attacks": [],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.811Z",
+        "updated": "2026-12-15T12:23:52.527Z",
         "unit": "EUR",
         "avg": 0.03,
         "low": 0.02,
@@ -1350,7 +1350,7 @@
         "avg7": 0.02,
         "avg30": 0.03
       },
-      "fetchedAt": "2026-12-14T10:33:14.554Z"
+      "fetchedAt": "2026-12-15T16:28:43.882Z"
     },
     "sv6-079-dorameshiya-c": {
       "tcgdexId": "SV6-079",
@@ -1383,7 +1383,7 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.805Z",
+        "updated": "2026-12-15T12:23:52.527Z",
         "unit": "EUR",
         "avg": 0.06,
         "low": 0.02,
@@ -1391,7 +1391,7 @@
         "avg7": 0.04,
         "avg30": 0.04
       },
-      "fetchedAt": "2026-12-14T10:33:14.632Z"
+      "fetchedAt": "2026-12-15T16:28:43.976Z"
     },
     "sv6-080-doronchi-u": {
       "tcgdexId": "SV6-080",
@@ -1423,7 +1423,7 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.811Z",
+        "updated": "2026-12-15T12:23:52.527Z",
         "unit": "EUR",
         "avg": 0.02,
         "low": 0.02,
@@ -1431,7 +1431,7 @@
         "avg7": 0.07,
         "avg30": 0.06
       },
-      "fetchedAt": "2026-12-14T10:33:14.711Z"
+      "fetchedAt": "2026-12-15T16:28:44.069Z"
     },
     "sv6a-018-yomawaru-c": {
       "tcgdexId": "SV6a-018",
@@ -1464,15 +1464,15 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.799Z",
+        "updated": "2026-12-15T12:23:52.527Z",
         "unit": "EUR",
-        "avg": 0.06,
+        "avg": 0.05,
         "low": 0.02,
         "trend": 0.07,
         "avg7": 0.04,
         "avg30": 0.05
       },
-      "fetchedAt": "2026-12-14T10:33:14.799Z"
+      "fetchedAt": "2026-12-15T16:28:44.172Z"
     },
     "sv6a-019-samayouru-u": {
       "tcgdexId": "SV6a-019",
@@ -1504,15 +1504,15 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.811Z",
+        "updated": "2026-12-15T12:23:52.527Z",
         "unit": "EUR",
         "avg": 0.03,
         "low": 0.02,
         "trend": 0.03,
         "avg7": 0.02,
-        "avg30": 0.05
+        "avg30": 0.04
       },
-      "fetchedAt": "2026-12-14T10:33:14.880Z"
+      "fetchedAt": "2026-12-15T16:28:44.272Z"
     },
     "sv6a-020-yonoir-r": {
       "tcgdexId": "SV6a-020",
@@ -1546,7 +1546,7 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.811Z",
+        "updated": "2026-12-15T12:23:52.527Z",
         "unit": "EUR",
         "avg": 0.09,
         "low": 0.02,
@@ -1554,7 +1554,7 @@
         "avg7": 0.07,
         "avg30": 0.07
       },
-      "fetchedAt": "2026-12-14T10:33:14.958Z"
+      "fetchedAt": "2026-12-15T16:28:44.367Z"
     },
     "sv8a-002-budew-c": {
       "tcgdexId": "SV8a-002",
@@ -1587,15 +1587,15 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.811Z",
+        "updated": "2026-12-15T12:23:52.527Z",
         "unit": "EUR",
         "avg": 0.15,
         "low": 0.02,
-        "trend": 0.17,
+        "trend": 0.14,
         "avg7": 0.16,
-        "avg30": 0.14
+        "avg30": 0.15
       },
-      "fetchedAt": "2026-12-14T10:33:15.036Z"
+      "fetchedAt": "2026-12-15T16:28:44.462Z"
     },
     "sv1s-040-hawlucha-u": {
       "tcgdexId": "SV8a-084",
@@ -1628,7 +1628,7 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.811Z",
+        "updated": "2026-12-15T12:23:52.527Z",
         "unit": "EUR",
         "avg": 0.03,
         "low": 0.02,
@@ -1636,7 +1636,7 @@
         "avg7": 0.05,
         "avg30": 0.07
       },
-      "fetchedAt": "2026-12-14T10:33:15.114Z"
+      "fetchedAt": "2026-12-15T16:28:44.556Z"
     },
     "sv2a-151-mew-rr": {
       "tcgdexId": "SV4a-076",
@@ -1669,15 +1669,15 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.811Z",
+        "updated": "2026-12-15T12:23:52.527Z",
         "unit": "EUR",
         "avg": 0.82,
         "low": 0.25,
-        "trend": 0.76,
-        "avg7": 0.62,
-        "avg30": 0.76
+        "trend": 0.78,
+        "avg7": 0.66,
+        "avg30": 0.78
       },
-      "fetchedAt": "2026-12-14T10:33:15.272Z"
+      "fetchedAt": "2026-12-15T16:28:44.744Z"
     },
     "sv6-055-munkidori-r": {
       "tcgdexId": "SV6-055",
@@ -1710,7 +1710,7 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.799Z",
+        "updated": "2026-12-15T12:23:52.552Z",
         "unit": "EUR",
         "avg": 0.5,
         "low": 0.04,
@@ -1718,7 +1718,7 @@
         "avg7": 0.18,
         "avg30": 0.26
       },
-      "fetchedAt": "2026-12-14T10:33:15.351Z"
+      "fetchedAt": "2026-12-15T16:28:44.839Z"
     },
     "sv4k-041-slither-wing-u": {
       "tcgdexId": "SV4K-041",
@@ -1752,7 +1752,7 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.811Z",
+        "updated": "2026-12-15T12:23:52.527Z",
         "unit": "EUR",
         "avg": 0.03,
         "low": 0.02,
@@ -1760,7 +1760,7 @@
         "avg7": 0.03,
         "avg30": 0.04
       },
-      "fetchedAt": "2026-12-14T10:33:15.431Z"
+      "fetchedAt": "2026-12-15T16:28:44.934Z"
     },
     "sv7-075-hoothoot-c": {
       "tcgdexId": "SV7-075",
@@ -1795,15 +1795,15 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.857Z",
+        "updated": "2026-12-15T12:23:52.527Z",
         "unit": "EUR",
-        "avg": 0.13,
+        "avg": 0.21,
         "low": 0.02,
         "trend": 0.23,
         "avg7": 0.19,
         "avg30": 0.18
       },
-      "fetchedAt": "2026-12-14T10:33:15.509Z"
+      "fetchedAt": "2026-12-15T16:28:45.028Z"
     },
     "sv7-076-noctowl-r": {
       "tcgdexId": "SV7-076",
@@ -1829,15 +1829,15 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.824Z",
+        "updated": "2026-12-15T12:23:52.527Z",
         "unit": "EUR",
-        "avg": 0.03,
+        "avg": 0.04,
         "low": 0.02,
-        "trend": 0.02,
-        "avg7": 0.02,
+        "trend": 0.03,
+        "avg7": 0.03,
         "avg30": 0.04
       },
-      "fetchedAt": "2026-12-14T10:33:15.593Z"
+      "fetchedAt": "2026-12-15T16:28:45.121Z"
     },
     "sv5a-052-bloodmoon-ursaluna-rr": {
       "tcgdexId": "SV5a-052",
@@ -1873,7 +1873,7 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.799Z",
+        "updated": "2026-12-15T12:23:52.527Z",
         "unit": "EUR",
         "avg": 0.27,
         "low": 0.02,
@@ -1881,7 +1881,7 @@
         "avg7": 0.26,
         "avg30": 0.27
       },
-      "fetchedAt": "2026-12-14T10:33:15.685Z"
+      "fetchedAt": "2026-12-15T16:28:45.216Z"
     },
     "m1l-031-riolu-c": {
       "tcgdexId": "M1L-031",
@@ -1907,15 +1907,15 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.819Z",
+        "updated": "2026-12-15T12:23:52.527Z",
         "unit": "EUR",
         "avg": 0.02,
         "low": 0.02,
-        "trend": 0.02,
-        "avg7": 0.02,
+        "trend": 0.03,
+        "avg7": 0.03,
         "avg30": 0.02
       },
-      "fetchedAt": "2026-12-14T10:33:15.771Z"
+      "fetchedAt": "2026-12-15T16:28:45.310Z"
     },
     "m1l-028-makuhita-c": {
       "tcgdexId": "M1L-028",
@@ -1941,7 +1941,7 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.824Z",
+        "updated": "2026-12-15T12:23:52.527Z",
         "unit": "EUR",
         "avg": 0.04,
         "low": 0.02,
@@ -1949,7 +1949,7 @@
         "avg7": 0.04,
         "avg30": 0.03
       },
-      "fetchedAt": "2026-12-14T10:33:15.849Z"
+      "fetchedAt": "2026-12-15T16:28:45.404Z"
     },
     "m1l-029-hariyama-u": {
       "tcgdexId": "M1L-029",
@@ -1984,15 +1984,15 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.811Z",
+        "updated": "2026-12-15T12:23:52.527Z",
         "unit": "EUR",
         "avg": 0.28,
         "low": 0.04,
-        "trend": 0.44,
-        "avg7": 0.49,
-        "avg30": 0.33
+        "trend": 0.46,
+        "avg7": 0.57,
+        "avg30": 0.35
       },
-      "fetchedAt": "2026-12-14T10:33:15.928Z"
+      "fetchedAt": "2026-12-15T16:28:45.498Z"
     },
     "m1l-034-solrock-c": {
       "tcgdexId": "M1L-034",
@@ -2017,7 +2017,7 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.805Z",
+        "updated": "2026-12-15T12:23:52.527Z",
         "unit": "EUR",
         "avg": 0.03,
         "low": 0.02,
@@ -2025,7 +2025,7 @@
         "avg7": 0.02,
         "avg30": 0.02
       },
-      "fetchedAt": "2026-12-14T10:33:16.006Z"
+      "fetchedAt": "2026-12-15T16:28:45.594Z"
     },
     "m1l-035-lunatone-c": {
       "tcgdexId": "M1L-035",
@@ -2052,15 +2052,15 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.811Z",
+        "updated": "2026-12-15T12:23:52.527Z",
         "unit": "EUR",
         "avg": 0.03,
         "low": 0.02,
-        "trend": 0.03,
+        "trend": 0.02,
         "avg7": 0.03,
         "avg30": 0.02
       },
-      "fetchedAt": "2026-12-14T10:33:16.084Z"
+      "fetchedAt": "2026-12-15T16:28:45.698Z"
     },
     "sv9-060-ns-zorua-c": {
       "tcgdexId": "SV9-060",
@@ -2085,7 +2085,7 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.805Z",
+        "updated": "2026-12-15T12:23:52.552Z",
         "unit": "EUR",
         "avg": 0.02,
         "low": 0.02,
@@ -2093,7 +2093,7 @@
         "avg7": 0.02,
         "avg30": 0.03
       },
-      "fetchedAt": "2026-12-14T10:33:16.163Z"
+      "fetchedAt": "2026-12-15T16:28:45.812Z"
     },
     "sv9-074-ns-reshiram-r": {
       "tcgdexId": "SV9-074",
@@ -2130,15 +2130,15 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.799Z",
+        "updated": "2026-12-15T12:23:52.527Z",
         "unit": "EUR",
         "avg": 0.06,
         "low": 0.02,
-        "trend": 0.09,
-        "avg7": 0.17,
+        "trend": 0.08,
+        "avg7": 0.18,
         "avg30": 0.13
       },
-      "fetchedAt": "2026-12-14T10:33:16.241Z"
+      "fetchedAt": "2026-12-15T16:28:45.945Z"
     },
     "sv9-015-ns-darumaka-c": {
       "tcgdexId": "SV9-015",
@@ -2173,7 +2173,7 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.811Z",
+        "updated": "2026-12-15T12:23:52.527Z",
         "unit": "EUR",
         "avg": 0.04,
         "low": 0.02,
@@ -2181,7 +2181,7 @@
         "avg7": 0.03,
         "avg30": 0.04
       },
-      "fetchedAt": "2026-12-14T10:33:16.338Z"
+      "fetchedAt": "2026-12-15T16:28:46.041Z"
     },
     "sv9-016-ns-darmanitan-u": {
       "tcgdexId": "SV9-016",
@@ -2218,7 +2218,7 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.811Z",
+        "updated": "2026-12-15T12:23:52.527Z",
         "unit": "EUR",
         "avg": 0.02,
         "low": 0.02,
@@ -2226,7 +2226,7 @@
         "avg7": 0.03,
         "avg30": 0.04
       },
-      "fetchedAt": "2026-12-14T10:33:16.416Z"
+      "fetchedAt": "2026-12-15T16:28:46.186Z"
     },
     "sv6a-039-pecharunt-rr": {
       "tcgdexId": "SV6a-039",
@@ -2259,15 +2259,15 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.819Z",
+        "updated": "2026-12-15T12:23:52.572Z",
         "unit": "EUR",
-        "avg": 0.18,
+        "avg": 0.23,
         "low": 0.03,
-        "trend": 0.25,
-        "avg7": 0.31,
-        "avg30": 0.19
+        "trend": 0.3,
+        "avg7": 0.38,
+        "avg30": 0.2
       },
-      "fetchedAt": "2026-12-14T10:33:16.494Z"
+      "fetchedAt": "2026-12-15T16:28:46.612Z"
     },
     "sv6-009-grookey-c": {
       "tcgdexId": "SV6-009",
@@ -2299,7 +2299,7 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.819Z",
+        "updated": "2026-12-15T12:23:52.553Z",
         "unit": "EUR",
         "avg": 0.04,
         "low": 0.02,
@@ -2307,7 +2307,7 @@
         "avg7": 0.04,
         "avg30": 0.06
       },
-      "fetchedAt": "2026-12-14T10:33:16.572Z"
+      "fetchedAt": "2026-12-15T16:28:46.706Z"
     },
     "sv6-010-thwackey-u": {
       "tcgdexId": "SV6-010",
@@ -2342,15 +2342,15 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.805Z",
+        "updated": "2026-12-15T12:23:52.553Z",
         "unit": "EUR",
         "avg": 0.04,
         "low": 0.02,
         "trend": 0.07,
-        "avg7": 0.08,
+        "avg7": 0.07,
         "avg30": 0.06
       },
-      "fetchedAt": "2026-12-14T10:33:16.651Z"
+      "fetchedAt": "2026-12-15T16:28:46.800Z"
     },
     "sv6-026-goldeen-c": {
       "tcgdexId": "SV6-026",
@@ -2383,7 +2383,7 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.811Z",
+        "updated": "2026-12-15T12:23:52.553Z",
         "unit": "EUR",
         "avg": 0.04,
         "low": 0.02,
@@ -2391,7 +2391,7 @@
         "avg7": 0.04,
         "avg30": 0.05
       },
-      "fetchedAt": "2026-12-14T10:33:16.729Z"
+      "fetchedAt": "2026-12-15T16:28:46.895Z"
     },
     "sv6-027-seaking-u": {
       "tcgdexId": "SV6-027",
@@ -2426,7 +2426,7 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.811Z",
+        "updated": "2026-12-15T12:23:52.553Z",
         "unit": "EUR",
         "avg": 0.04,
         "low": 0.02,
@@ -2434,7 +2434,7 @@
         "avg7": 0.04,
         "avg30": 0.04
       },
-      "fetchedAt": "2026-12-14T10:33:16.807Z"
+      "fetchedAt": "2026-12-15T16:28:46.989Z"
     },
     "sv6-011-applin-c": {
       "tcgdexId": "SV6-011",
@@ -2460,15 +2460,15 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.805Z",
+        "updated": "2026-12-15T12:23:52.553Z",
         "unit": "EUR",
-        "avg": 0.04,
+        "avg": 0.05,
         "low": 0.02,
         "trend": 0.05,
         "avg7": 0.06,
         "avg30": 0.04
       },
-      "fetchedAt": "2026-12-14T10:33:16.885Z"
+      "fetchedAt": "2026-12-15T16:28:47.084Z"
     },
     "sv6-012-dipplin-u": {
       "tcgdexId": "SV6-012",
@@ -2500,15 +2500,15 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.805Z",
+        "updated": "2026-12-15T12:23:52.527Z",
         "unit": "EUR",
-        "avg": 0.04,
+        "avg": 0.05,
         "low": 0.02,
         "trend": 0.05,
         "avg7": 0.04,
         "avg30": 0.05
       },
-      "fetchedAt": "2026-12-14T10:33:16.967Z"
+      "fetchedAt": "2026-12-15T16:28:47.179Z"
     },
     "sv5m-009-rellor-c": {
       "tcgdexId": "SV5M-009",
@@ -2541,7 +2541,7 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.819Z",
+        "updated": "2026-12-15T12:23:52.553Z",
         "unit": "EUR",
         "avg": 0.03,
         "low": 0.02,
@@ -2549,7 +2549,7 @@
         "avg7": 0.03,
         "avg30": 0.05
       },
-      "fetchedAt": "2026-12-14T10:33:17.046Z"
+      "fetchedAt": "2026-12-15T16:28:47.273Z"
     },
     "sv5m-010-rabsca-u": {
       "tcgdexId": "SV5M-010",
@@ -2582,7 +2582,7 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.824Z",
+        "updated": "2026-12-15T12:23:52.553Z",
         "unit": "EUR",
         "avg": 0.02,
         "low": 0.02,
@@ -2590,7 +2590,7 @@
         "avg7": 0.03,
         "avg30": 0.03
       },
-      "fetchedAt": "2026-12-14T10:33:17.128Z"
+      "fetchedAt": "2026-12-15T16:28:47.370Z"
     },
     "sv1v-069-nest-ball-u": {
       "tcgdexId": "SV8a-139",
@@ -2605,7 +2605,7 @@
       "abilities": [],
       "attacks": [],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.811Z",
+        "updated": "2026-12-15T12:23:52.553Z",
         "unit": "EUR",
         "avg": 0.19,
         "low": 0.02,
@@ -2613,7 +2613,7 @@
         "avg7": 0.17,
         "avg30": 0.06
       },
-      "fetchedAt": "2026-12-14T10:33:17.214Z"
+      "fetchedAt": "2026-12-15T16:28:47.466Z"
     },
     "sv4a-169-ultra-ball-c": {
       "tcgdexId": "SV8a-140",
@@ -2628,7 +2628,7 @@
       "abilities": [],
       "attacks": [],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.811Z",
+        "updated": "2026-12-15T12:23:52.553Z",
         "unit": "EUR",
         "avg": 0.02,
         "low": 0.02,
@@ -2636,7 +2636,7 @@
         "avg7": 0.02,
         "avg30": 0.02
       },
-      "fetchedAt": "2026-12-14T10:33:17.334Z"
+      "fetchedAt": "2026-12-15T16:28:47.560Z"
     },
     "sv4m-058-counter-catcher-u": {
       "tcgdexId": "SV4M-058",
@@ -2675,15 +2675,15 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.819Z",
+        "updated": "2026-12-15T12:23:52.553Z",
         "unit": "EUR",
-        "avg": 0.09,
+        "avg": 0.19,
         "low": 0.02,
         "trend": 0.12,
         "avg7": 0.12,
         "avg30": 0.14
       },
-      "fetchedAt": "2026-12-14T10:33:17.416Z"
+      "fetchedAt": "2026-12-15T16:28:47.655Z"
     },
     "sv1s-070-rare-candy-c": {
       "tcgdexId": "SV8a-142",
@@ -2698,7 +2698,7 @@
       "abilities": [],
       "attacks": [],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.819Z",
+        "updated": "2026-12-15T12:23:52.553Z",
         "unit": "EUR",
         "avg": 0.23,
         "low": 0.02,
@@ -2706,7 +2706,7 @@
         "avg7": 0.23,
         "avg30": 0.23
       },
-      "fetchedAt": "2026-12-14T10:33:17.493Z"
+      "fetchedAt": "2026-12-15T16:28:47.748Z"
     },
     "sv1s-067-energy-retrieval-c": {
       "tcgdexId": "SV1S-067",
@@ -2734,7 +2734,7 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.811Z",
+        "updated": "2026-12-15T12:23:52.553Z",
         "unit": "EUR",
         "avg": 0.03,
         "low": 0.02,
@@ -2742,7 +2742,7 @@
         "avg7": 0.03,
         "avg30": 0.04
       },
-      "fetchedAt": "2026-12-14T10:33:17.571Z"
+      "fetchedAt": "2026-12-15T16:28:47.842Z"
     },
     "sv1v-066-energy-switch-c": {
       "tcgdexId": "SV8a-135",
@@ -2781,7 +2781,7 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.824Z",
+        "updated": "2026-12-15T12:23:52.553Z",
         "unit": "EUR",
         "avg": 0.08,
         "low": 0.02,
@@ -2789,7 +2789,7 @@
         "avg7": 0.11,
         "avg30": 0.08
       },
-      "fetchedAt": "2026-12-14T10:33:17.651Z"
+      "fetchedAt": "2026-12-15T16:28:47.967Z"
     },
     "sv1s-069-pokemon-catcher-c": {
       "tcgdexId": "SV1S-069",
@@ -2804,7 +2804,7 @@
       "abilities": [],
       "attacks": [],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.819Z",
+        "updated": "2026-12-15T12:23:52.553Z",
         "unit": "EUR",
         "avg": 0.04,
         "low": 0.02,
@@ -2812,7 +2812,7 @@
         "avg7": 0.05,
         "avg30": 0.08
       },
-      "fetchedAt": "2026-12-14T10:33:17.728Z"
+      "fetchedAt": "2026-12-15T16:28:48.061Z"
     },
     "sv1s-068-switch-c": {
       "tcgdexId": "SV8a-138",
@@ -2827,7 +2827,7 @@
       "abilities": [],
       "attacks": [],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.799Z",
+        "updated": "2026-12-15T12:23:52.553Z",
         "unit": "EUR",
         "avg": 0.03,
         "low": 0.02,
@@ -2835,7 +2835,7 @@
         "avg7": 0.02,
         "avg30": 0.03
       },
-      "fetchedAt": "2026-12-14T10:33:17.807Z"
+      "fetchedAt": "2026-12-15T16:28:48.156Z"
     },
     "sv2p-064-super-rod-u": {
       "tcgdexId": "SV2P-064",
@@ -2870,7 +2870,7 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.805Z",
+        "updated": "2026-12-15T12:23:52.553Z",
         "unit": "EUR",
         "avg": 0.02,
         "low": 0.02,
@@ -2878,7 +2878,7 @@
         "avg7": 0.03,
         "avg30": 0.04
       },
-      "fetchedAt": "2026-12-14T10:33:17.886Z"
+      "fetchedAt": "2026-12-15T16:28:48.251Z"
     },
     "sv6-089-bug-catching-set-u": {
       "tcgdexId": "SV6-089",
@@ -2912,7 +2912,7 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.803Z",
+        "updated": "2026-12-15T12:23:52.553Z",
         "unit": "EUR",
         "avg": 0.03,
         "low": 0.02,
@@ -2920,7 +2920,7 @@
         "avg7": 0.04,
         "avg30": 0.04
       },
-      "fetchedAt": "2026-12-14T10:33:17.965Z"
+      "fetchedAt": "2026-12-15T16:28:48.386Z"
     },
     "m1l-056-fighting-gong-u": {
       "tcgdexId": "M1L-056",
@@ -2952,7 +2952,7 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.819Z",
+        "updated": "2026-12-15T12:23:52.553Z",
         "unit": "EUR",
         "avg": 0.03,
         "low": 0.02,
@@ -2960,7 +2960,7 @@
         "avg7": 0.03,
         "avg30": 0.03
       },
-      "fetchedAt": "2026-12-14T10:33:18.042Z"
+      "fetchedAt": "2026-12-15T16:28:48.507Z"
     },
     "sv9-090-ns-pp-up-u": {
       "tcgdexId": "SV9-090",
@@ -2975,7 +2975,7 @@
       "abilities": [],
       "attacks": [],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.803Z",
+        "updated": "2026-12-15T12:23:52.553Z",
         "unit": "EUR",
         "avg": 0.03,
         "low": 0.02,
@@ -2983,7 +2983,7 @@
         "avg7": 0.03,
         "avg30": 0.03
       },
-      "fetchedAt": "2026-12-14T10:33:18.121Z"
+      "fetchedAt": "2026-12-15T16:28:48.601Z"
     },
     "sv5k-066-rescue-board-u": {
       "tcgdexId": "SV5K-066",
@@ -2998,7 +2998,7 @@
       "abilities": [],
       "attacks": [],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.799Z",
+        "updated": "2026-12-15T12:23:52.553Z",
         "unit": "EUR",
         "avg": 0.28,
         "low": 0.05,
@@ -3006,7 +3006,7 @@
         "avg7": 0.47,
         "avg30": 0.33
       },
-      "fetchedAt": "2026-12-14T10:33:18.199Z"
+      "fetchedAt": "2026-12-15T16:28:48.698Z"
     },
     "sv2p-066-bravery-charm-u": {
       "tcgdexId": "SV8a-146",
@@ -3021,7 +3021,7 @@
       "abilities": [],
       "attacks": [],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.803Z",
+        "updated": "2026-12-15T12:23:52.553Z",
         "unit": "EUR",
         "avg": 0.18,
         "low": 0.02,
@@ -3029,7 +3029,7 @@
         "avg7": 0.2,
         "avg30": 0.18
       },
-      "fetchedAt": "2026-12-14T10:33:18.278Z"
+      "fetchedAt": "2026-12-15T16:28:48.804Z"
     },
     "sv1s-071-vitality-band-u": {
       "tcgdexId": "SV1S-071",
@@ -3044,7 +3044,7 @@
       "abilities": [],
       "attacks": [],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.799Z",
+        "updated": "2026-12-15T12:23:52.553Z",
         "unit": "EUR",
         "avg": 0.06,
         "low": 0.02,
@@ -3052,7 +3052,7 @@
         "avg7": 0.04,
         "avg30": 0.04
       },
-      "fetchedAt": "2026-12-14T10:33:18.356Z"
+      "fetchedAt": "2026-12-15T16:28:48.909Z"
     },
     "sv6a-059-binding-mochi-u": {
       "tcgdexId": "SV6a-059",
@@ -3067,15 +3067,15 @@
       "abilities": [],
       "attacks": [],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.799Z",
+        "updated": "2026-12-15T12:23:52.553Z",
         "unit": "EUR",
-        "avg": 0.1,
+        "avg": 0.08,
         "low": 0.02,
         "trend": 0.05,
         "avg7": 0.04,
         "avg30": 0.03
       },
-      "fetchedAt": "2026-12-14T10:33:18.434Z"
+      "fetchedAt": "2026-12-15T16:28:49.004Z"
     },
     "sv1v-074-arven-u": {
       "tcgdexId": "SV8a-154",
@@ -3090,7 +3090,7 @@
       "abilities": [],
       "attacks": [],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.857Z",
+        "updated": "2026-12-15T12:23:52.553Z",
         "unit": "EUR",
         "avg": 0.02,
         "low": 0.02,
@@ -3098,7 +3098,7 @@
         "avg7": 0.02,
         "avg30": 0.03
       },
-      "fetchedAt": "2026-12-14T10:33:18.513Z"
+      "fetchedAt": "2026-12-15T16:28:49.101Z"
     },
     "sv2-070-boss-orders-r": {
       "tcgdexId": "SV8a-158",
@@ -3113,7 +3113,7 @@
       "abilities": [],
       "attacks": [],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.805Z",
+        "updated": "2026-12-15T12:23:52.553Z",
         "unit": "EUR",
         "avg": 0.03,
         "low": 0.02,
@@ -3121,7 +3121,7 @@
         "avg7": 0.03,
         "avg30": 0.03
       },
-      "fetchedAt": "2026-12-14T10:33:18.591Z"
+      "fetchedAt": "2026-12-15T16:28:49.235Z"
     },
     "sv7-099-crispin-u": {
       "tcgdexId": "SV7-099",
@@ -3136,15 +3136,15 @@
       "abilities": [],
       "attacks": [],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.799Z",
+        "updated": "2026-12-15T12:23:52.553Z",
         "unit": "EUR",
-        "avg": 0.03,
+        "avg": 0.04,
         "low": 0.02,
-        "trend": 0.04,
-        "avg7": 0.03,
+        "trend": 0.05,
+        "avg7": 0.04,
         "avg30": 0.04
       },
-      "fetchedAt": "2026-12-14T10:33:18.670Z"
+      "fetchedAt": "2026-12-15T16:28:49.339Z"
     },
     "sv4k-065-sada-vitality-u": {
       "tcgdexId": "SV4K-065",
@@ -3159,7 +3159,7 @@
       "abilities": [],
       "attacks": [],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.805Z",
+        "updated": "2026-12-15T12:23:52.553Z",
         "unit": "EUR",
         "avg": 0.04,
         "low": 0.02,
@@ -3167,7 +3167,7 @@
         "avg7": 0.04,
         "avg30": 0.04
       },
-      "fetchedAt": "2026-12-14T10:33:18.748Z"
+      "fetchedAt": "2026-12-15T16:28:49.434Z"
     },
     "sv1s-075-professors-research-c": {
       "tcgdexId": "SV8a-155",
@@ -3182,7 +3182,7 @@
       "abilities": [],
       "attacks": [],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.824Z",
+        "updated": "2026-12-15T12:23:52.553Z",
         "unit": "EUR",
         "avg": 0.02,
         "low": 0.02,
@@ -3190,7 +3190,7 @@
         "avg7": 0.02,
         "avg30": 0.03
       },
-      "fetchedAt": "2026-12-14T10:33:18.826Z"
+      "fetchedAt": "2026-12-15T16:28:49.529Z"
     },
     "sv6-098-kieran-u": {
       "tcgdexId": "SV6-098",
@@ -3205,7 +3205,7 @@
       "abilities": [],
       "attacks": [],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.799Z",
+        "updated": "2026-12-15T12:23:52.553Z",
         "unit": "EUR",
         "avg": 0.08,
         "low": 0.02,
@@ -3213,7 +3213,7 @@
         "avg7": 0.07,
         "avg30": 0.05
       },
-      "fetchedAt": "2026-12-14T10:33:18.903Z"
+      "fetchedAt": "2026-12-15T16:28:49.629Z"
     },
     "sv6-100-jamming-tower-u": {
       "tcgdexId": "SV6-100",
@@ -3228,7 +3228,7 @@
       "abilities": [],
       "attacks": [],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.857Z",
+        "updated": "2026-12-15T12:23:52.553Z",
         "unit": "EUR",
         "avg": 0.02,
         "low": 0.02,
@@ -3236,7 +3236,7 @@
         "avg7": 0.05,
         "avg30": 0.05
       },
-      "fetchedAt": "2026-12-14T10:33:18.981Z"
+      "fetchedAt": "2026-12-15T16:28:49.723Z"
     },
     "sv7-102-area-zero-u": {
       "tcgdexId": "SV7-102",
@@ -3251,15 +3251,15 @@
       "abilities": [],
       "attacks": [],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.811Z",
+        "updated": "2026-12-15T12:23:52.553Z",
         "unit": "EUR",
-        "avg": 0.02,
+        "avg": 0.04,
         "low": 0.02,
         "trend": 0.03,
-        "avg7": 0.03,
+        "avg7": 0.04,
         "avg30": 0.04
       },
-      "fetchedAt": "2026-12-14T10:33:19.059Z"
+      "fetchedAt": "2026-12-15T16:28:49.819Z"
     },
     "sv3-107-town-store-u": {
       "tcgdexId": "SV3-107",
@@ -3274,7 +3274,7 @@
       "abilities": [],
       "attacks": [],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.857Z",
+        "updated": "2026-12-15T12:23:52.572Z",
         "unit": "EUR",
         "avg": null,
         "low": 0.02,
@@ -3282,7 +3282,7 @@
         "avg7": 0.04,
         "avg30": 0.03
       },
-      "fetchedAt": "2026-12-14T10:33:19.137Z"
+      "fetchedAt": "2026-12-15T16:28:49.913Z"
     },
     "sv9-098-ns-castle-u": {
       "tcgdexId": "SV9-098",
@@ -3297,15 +3297,15 @@
       "abilities": [],
       "attacks": [],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.799Z",
+        "updated": "2026-12-15T12:23:53.559Z",
         "unit": "EUR",
-        "avg": 0.05,
+        "avg": 0.04,
         "low": 0.02,
         "trend": 0.05,
         "avg7": 0.02,
         "avg30": 0.04
       },
-      "fetchedAt": "2026-12-14T10:33:19.216Z"
+      "fetchedAt": "2026-12-15T16:28:50.007Z"
     },
     "sv2d-071-artazon-u": {
       "tcgdexId": "SV8a-164",
@@ -3320,7 +3320,7 @@
       "abilities": [],
       "attacks": [],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.803Z",
+        "updated": "2026-12-15T12:23:53.559Z",
         "unit": "EUR",
         "avg": 0.02,
         "low": 0.02,
@@ -3328,7 +3328,7 @@
         "avg7": 0.02,
         "avg30": 0.05
       },
-      "fetchedAt": "2026-12-14T10:33:19.298Z"
+      "fetchedAt": "2026-12-15T16:28:50.147Z"
     },
     "sv6-101-festival-grounds-u": {
       "tcgdexId": "SV6-101",
@@ -3343,7 +3343,7 @@
       "abilities": [],
       "attacks": [],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.805Z",
+        "updated": "2026-12-15T12:23:52.572Z",
         "unit": "EUR",
         "avg": 0.29,
         "low": 0.07,
@@ -3351,7 +3351,7 @@
         "avg7": 0.29,
         "avg30": 0.36
       },
-      "fetchedAt": "2026-12-14T10:33:19.376Z"
+      "fetchedAt": "2026-12-15T16:28:50.242Z"
     },
     "sv2-071-luminous-energy-u": {
       "tcgdexId": "SV2D-071",
@@ -3366,7 +3366,7 @@
       "abilities": [],
       "attacks": [],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.811Z",
+        "updated": "2026-12-15T12:23:52.572Z",
         "unit": "EUR",
         "avg": 0.02,
         "low": 0.02,
@@ -3374,7 +3374,7 @@
         "avg7": 0.06,
         "avg30": 0.05
       },
-      "fetchedAt": "2026-12-14T10:33:19.455Z"
+      "fetchedAt": "2026-12-15T16:28:50.341Z"
     },
     "sv4a-154-squawkabilly-rr": {
       "tcgdexId": "SV4a-154",
@@ -3406,15 +3406,15 @@
         }
       ],
       "cardmarket": {
-        "updated": "2026-12-13T12:23:52.805Z",
+        "updated": "2026-12-15T12:23:52.527Z",
         "unit": "EUR",
         "avg": 0.2,
         "low": 0.02,
-        "trend": 0.2,
-        "avg7": 0.23,
+        "trend": 0.22,
+        "avg7": 0.25,
         "avg30": 0.21
       },
-      "fetchedAt": "2026-12-14T10:33:15.193Z"
+      "fetchedAt": "2026-12-15T16:28:44.650Z"
     }
   }
 }
