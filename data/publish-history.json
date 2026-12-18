@@ -1,6 +1,17 @@
 {
   "records": [
     {
+      "publishedAt": "2026-12-18T02:00:06.567Z",
+      "asOfDateJst": "2026-12-18",
+      "articleType": "deck-cost-analysis",
+      "dedupeKey": "deck-cost-analysis:2026-12-18",
+      "title": "【デッキ構築予算比較】環境最強6デッキの最新作成費用｜最安パーツ＆直近大会メタ",
+      "categoryName": "デッキ構築コスト",
+      "postId": "18447049",
+      "postUrl": "https://pokmon.doorblog.jp/archives/18447049.html",
+      "publishMode": "publish"
+    },
+    {
       "publishedAt": "2026-12-17T03:06:16.858Z",
       "asOfDateJst": "2026-12-17",
       "articleType": "catalyst-watchlist",
