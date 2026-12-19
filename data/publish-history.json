@@ -1,6 +1,18 @@
 {
   "records": [
     {
+      "publishedAt": "2026-12-19T01:57:24.032Z",
+      "asOfDateJst": "2026-12-19",
+      "articleType": "card-valuation",
+      "dedupeKey": "card-valuation:sv8-132-pikachu-sar:2026-12-19",
+      "title": "【銘柄分析】ピカチュウex（SV8 SAR）の複数ショップ価格・鑑定倍率・売り方比較",
+      "categoryName": "個別銘柄分析",
+      "postId": "18461670",
+      "postUrl": "https://pokmon.doorblog.jp/archives/18461670.html",
+      "publishMode": "publish",
+      "targetCardId": "sv8-132-pikachu-sar"
+    },
+    {
       "publishedAt": "2026-12-18T02:00:06.567Z",
       "asOfDateJst": "2026-12-18",
       "articleType": "deck-cost-analysis",
