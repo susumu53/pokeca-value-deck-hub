@@ -1,6 +1,17 @@
 {
   "records": [
     {
+      "publishedAt": "2026-12-22T03:45:13.402Z",
+      "asOfDateJst": "2026-12-22",
+      "articleType": "spread-exit",
+      "dedupeKey": "spread-exit:2026-12-22",
+      "title": "【売値と買値ギャップ分析】平均換金率35.2%・目減りしにくい銘柄と手取り比較",
+      "categoryName": "スプレッド・出口戦略",
+      "postId": "18493918",
+      "postUrl": "https://pokmon.doorblog.jp/archives/18493918.html",
+      "publishMode": "publish"
+    },
+    {
       "publishedAt": "2026-12-21T01:54:22.183Z",
       "asOfDateJst": "2026-12-21",
       "articleType": "high-value-ranking",
