@@ -1,6 +1,17 @@
 {
   "records": [
     {
+      "publishedAt": "2026-12-23T03:10:52.484Z",
+      "asOfDateJst": "2026-12-23",
+      "articleType": "grading-spread",
+      "dedupeKey": "grading-spread:2026-12-23",
+      "title": "【鑑定プレミアム分析】PSA10とARS10+の価格倍率TOP7＆コスト控除後の実質値差",
+      "categoryName": "鑑定・プレミアム分析",
+      "postId": "18503652",
+      "postUrl": "https://pokmon.doorblog.jp/archives/18503652.html",
+      "publishMode": "publish"
+    },
+    {
       "publishedAt": "2026-12-22T03:45:13.402Z",
       "asOfDateJst": "2026-12-22",
       "articleType": "spread-exit",

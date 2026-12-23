@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T03:44:21.966Z",
+  "updatedAt": "2026-12-23T03:10:04.860Z",
   "sources": [
     {
       "sourceId": "official-gnews",
@@ -53,10 +53,9 @@
       "sourceId": "inside-games",
       "sourceName": "インサイド",
       "sourceCategory": "news",
-      "status": "error",
+      "status": "empty",
       "itemCount": 0,
-      "httpStatus": 502,
-      "note": "HTTP 502"
+      "httpStatus": 200
     },
     {
       "sourceId": "gamewatch",
@@ -94,6 +93,90 @@
   ],
   "items": [
     {
+      "sourceId": "note-pokeka",
+      "sourceName": "note (#ポケカ)",
+      "sourceCategory": "community",
+      "title": "【12/27福岡】上位12人にBOX！ポケカWinDecksの自主大会を紹介させてください！！！",
+      "link": "https://note.com/pokeka_ryo/n/nc02a2af3a8ed",
+      "publishedAt": "2026-12-23T03:07:02.000Z",
+      "summary": "こんにちは。 福岡でポケモンカードをしている「 ひど 」です。 今回は12/27に福岡で開催する 「WinDecksChallengeLeague」 について紹介させてください！！！ 続きをみる"
+    },
+    {
+      "sourceId": "note-pokeka",
+      "sourceName": "note (#ポケカ)",
+      "sourceCategory": "community",
+      "title": "同じ「025/165」のピカチュウが、750円と42,000円。ポケカ151の3種類を見分ける方法",
+      "link": "https://note.com/pokekatracker/n/n755409e3fdf3",
+      "publishedAt": "2026-12-23T03:04:33.000Z",
+      "summary": "ピカチュウの名前も、イラストも、左下にある「025/165」も同じ。レアリティの「C」まで同じです。 それでも、相場を調べると750円、1,111円、42,000円。いちばん高いものと安いものでは、56倍の差がありました。 続きをみる"
+    },
+    {
+      "sourceId": "pokekameshi",
+      "sourceName": "ポケカ飯",
+      "sourceCategory": "deck",
+      "title": "【ポケカ】2026/12/22 ジムバトル優勝・注目デッキまとめ【ハドウシーカー環境】",
+      "link": "https://pokekameshi.com/pokemontaikaiwin20261222/",
+      "publishedAt": "2026-12-23T02:35:25.000Z",
+      "category": "優勝デッキまとめ",
+      "summary": "ドラパルトex ドラパルト（優勝・かねこ選手） デッキコード Ffkkkk-ayGilk-VVfbkw コードを選択して手動でコピーできます。 デッキを作成 ひとりまわし1面2面 ボムドラパルト（優勝・とも選手） デッキ […]"
+    },
+    {
+      "sourceId": "note-pokeka",
+      "sourceName": "note (#ポケカ)",
+      "sourceCategory": "community",
+      "title": "12/23週トレカ抽選締切まとめ｜ポケカ・ワンピカ",
+      "link": "https://note.com/grand_flax8327/n/nffea4f77c8c8",
+      "publishedAt": "2026-12-23T02:24:38.000Z",
+      "summary": "今週は「締切ラッシュ」と「当選後の購入期間」が重なる週です 12月23日（水）朝の時点で、受付中のポケモンカード抽選は85件、そのうち30th CELEBRATIONが41件という集計があります（抽選まとめサイトの12月23日8時台更新分）。今週は締切が今日・明日・明後日に集中…"
+    },
+    {
+      "sourceId": "note-pokeka",
+      "sourceName": "note (#ポケカ)",
+      "sourceCategory": "community",
+      "title": "シティリーグ前に見直すデッキ周辺グッズ｜当日に困らないための最終チェック",
+      "link": "https://note.com/cute_daphne308/n/n852405ddc9b4",
+      "publishedAt": "2026-12-23T02:24:20.000Z",
+      "summary": "シティリーグのような大きな大会では、対戦そのもの以外で困ることが意外と多いです。スリーブが破れた、ダメカンが足りない、デッキケースが開いた。そんなトラブルを防ぐために、大会前に見直したいデッキ周辺グッズをまとめます。大会のルールや持ち物は、公式の最新案内も確認してください。 1…"
+    },
+    {
+      "sourceId": "note-pokeka",
+      "sourceName": "note (#ポケカ)",
+      "sourceCategory": "community",
+      "title": "ストレージボックスの整理術｜増えたポケカを迷わず見つける収納の仕方",
+      "link": "https://note.com/cute_daphne308/n/nd91687c5873e",
+      "publishedAt": "2026-12-23T02:23:11.000Z",
+      "summary": "ポケモンカードを続けていると、カードはどんどん増えます。「あのカード、どこに入れたっけ？」と探す時間が増えてきたら、収納を見直すサインです。ストレージボックスを使った整理術をまとめます。 整理の基本は「分け方」を決めること 続きをみる"
+    },
+    {
+      "sourceId": "pokekameshi",
+      "sourceName": "ポケカ飯",
+      "sourceCategory": "deck",
+      "title": "【シティリーグ】2026/12/22(火)開催分 優勝＆入賞デッキまとめ",
+      "link": "https://pokekameshi.com/cityleague20261222/",
+      "publishedAt": "2026-12-22T10:03:16.000Z",
+      "category": "シティリーグ",
+      "summary": "入賞デッキ一覧 2026/12/22 オープン5大会・80入賞 左右にスクロールしてベスト16まで確認できます 会場 優勝 準優勝 ベスト4 ベスト8 ベスト16 千葉県TCバトロコ 柏駅前 ガブリアス おまつりおんど […]"
+    },
+    {
+      "sourceId": "gnews-pokeca",
+      "sourceName": "ポケカ総合ニュース",
+      "sourceCategory": "news",
+      "title": "イオンモール白山にポケモンカードストア 1月29日から期間限定オープン 無料教室でイーブイのプロモカード配布 - 北國新聞",
+      "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5xN25xTW43alc1TldUblhEZlkydkdRLWVjOGF3bV9lSDhVU19qNWFwOTQyelJhUjFiTERxSXZidEdUQnhFa3VDLW1oSzhaRHpwcXdVN2Y3UQ?oc=5",
+      "publishedAt": "2026-12-22T06:00:00.000Z",
+      "summary": "イオンモール白山にポケモンカードストア 1月29日から期間限定オープン 無料教室でイーブイのプロモカード配布 &nbsp;&nbsp; 北國新聞"
+    },
+    {
+      "sourceId": "pokecabook",
+      "sourceName": "ポケカブック",
+      "sourceCategory": "deck",
+      "title": "【ハドウシーカー環境】エクストラ優勝デッキまとめ",
+      "link": "https://pokecabook.com/archives/183915",
+      "publishedAt": "2026-12-22T03:55:56.000Z",
+      "category": "Tournament results",
+      "summary": "公式イベント「エクストラバトルの日」優勝デッキを掲載。 ▼エクストラ環境デッキレシピまとめ▼ レジドラゴVSTAR ルギアVSTAR メガアブソルex メガアブソルZex テツノイバラex サーナイトex メガゼラオラe […]"
+    },
+    {
       "sourceId": "pokekameshi",
       "sourceName": "ポケカ飯",
       "sourceCategory": "deck",
@@ -114,24 +197,6 @@
       "summary": "ポケカブックはチャンピオンズリーグ入賞や世界大会の権利獲得等の実績を持つプレイヤーたちによって運営されています。 更新日：2026/12/22【火】 現在【R8/12/22】では、『ドラパルトex＋バシャーモex.ハンマ […]"
     },
     {
-      "sourceId": "note-pokeka",
-      "sourceName": "note (#ポケカ)",
-      "sourceCategory": "community",
-      "title": "予約転売察知速報 Air Jordan 4 Bin 23・五条悟＆夏油傑フィギュア・インフェルノX｜atmos・プレミアムバンダイ・TCG SUCH抽選【12/22】",
-      "link": "https://note.com/dailyyoyakuten/n/n3363995802d1",
-      "publishedAt": "2026-12-22T03:28:22.000Z",
-      "summary": "Nike Air Jordan 4 Retro OG PRM「Bin 23」（JA3588-200） atmosは52,030円、送料無料。無料の会員登録が必要で、日本国内に住んでいる方が対象です。応募後の辞退やサイズ変更はできません。サイズによって相場が変わります。 続きをみる"
-    },
-    {
-      "sourceId": "note-pokeka",
-      "sourceName": "note (#ポケカ)",
-      "sourceCategory": "community",
-      "title": "【ポケカでeBay輸出】知らないと損する7つのリサーチ術｜初心者でも海外で売れるカードを見つける相場調査と店舗仕入れの方法",
-      "link": "https://note.com/mgane/n/n05fc021143ec",
-      "publishedAt": "2026-12-22T03:24:55.000Z",
-      "summary": "ポケカを安く仕入れて、海外で高く売る。 続きをみる"
-    },
-    {
       "sourceId": "hareruya2",
       "sourceName": "晴れる屋2",
       "sourceCategory": "shop",
@@ -141,39 +206,12 @@
       "summary": ".cyrillic-text { font-family: 'Roboto', sans-serif; } そろそろ来年のデッキが気になる時期ですね！ I･Jのカードで来年も強そうなデッキ を、ハレツーチャンネルの Каiто がまとめてみました！！ さらに"
     },
     {
-      "sourceId": "note-pokeka",
-      "sourceName": "note (#ポケカ)",
-      "sourceCategory": "community",
-      "title": "ポケカ抽選に毎週応募する人へ｜締切と買取の判断シート",
-      "link": "https://note.com/grand_flax8327/n/n967fe7bb51e7",
-      "publishedAt": "2026-12-22T02:33:04.000Z",
-      "summary": "※抽選情報は2026年12月22日10時台に確認した受付中情報、買取価格は2026年12月21日14時台に公開買取表で確認した例です。締切・条件・価格は変わることがあるので、応募・売却の前に各店の公式案内を必ず確認してください。 ポケモンカードの抽選に応募していると、困るのは「…"
-    },
-    {
-      "sourceId": "note-pokeka",
-      "sourceName": "note (#ポケカ)",
-      "sourceCategory": "community",
-      "title": "ポケカ鑑定に出す前の状態チェックを1枚に。見落としを減らす記録シートの作り方",
-      "link": "https://note.com/grand_koala8043/n/n6b80666e8f3f",
-      "publishedAt": "2026-12-22T01:40:24.000Z",
-      "summary": "見落としがちな確認が1つあります。カードを鑑定に出す前に全体を眺めて「きれいそうだ」と感じても、光の当て方を変えたときや裏面を確かめたときに、初めて気づく状態の変化があるからです。出す前の確認をその場の印象だけで済ませると、あとから「あのとき、もう少し見ておけばよかった」と思う…"
-    },
-    {
-      "sourceId": "note-pokeka",
-      "sourceName": "note (#ポケカ)",
-      "sourceCategory": "community",
-      "title": "シーズン2のタケルライコ入りガルーラBOX｜ラティアスexの次にきょくらいごう。エネルギー5枚で2匹倒す",
-      "link": "https://note.com/iichiko_pokeca/n/ne70eb24a674b",
-      "publishedAt": "2026-12-22T01:38:30.000Z",
-      "summary": "シティリーグ シーズン2の12/5〜21に、上位へ入ったガルーラBOXは195件ありました。優勝は18件で、そのうち16件にタケルライコexが入っています。 タケルライコexのきょくらいごうは、場の基本エネルギーをトラッシュした枚数×70ダメージです。5枚で350になり、ドラパ…"
-    },
-    {
       "sourceId": "pokebeach",
       "sourceName": "PokéBeach (海外)",
       "sourceCategory": "global",
       "title": "This Crazy Deck Only Plays One Basic Pokemon!",
       "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQRE80LVdHdVBPX2p5bHFTUkxMSFRSMnVsUEhOY3djam9CNS1pWmpyMTJSU2xKNkhjRXFfOEZ3dksxSUVRSmQyZ2pIcjI3RWstNE9zMmw4ckRlYngxUVE1TE90SXdMMUdHU1kyLXBoSDZRanI0S0xJTGVxcjh4U295OFZmR0M?oc=5",
-      "publishedAt": "2026-12-21T19:40:39.000Z",
+      "publishedAt": "2026-12-22T02:02:57.000Z",
       "summary": "This Crazy Deck Only Plays One Basic Pokemon! &nbsp;&nbsp; PokeBeach"
     },
     {
@@ -224,26 +262,6 @@
       "publishedAt": "2026-12-21T09:02:40.000Z",
       "category": "Tournament results",
       "summary": "シティリーグ12/21【月】 秋葉原チェルモ（東京） 大会結果 BOOKOFF 307号枚方池之宮店（大阪） 大会結果 トレカショップVOW（滋賀） 大会結果 バトロコ 川越駅前（埼玉） 大会結果 ドラゴンスター秋葉原駅 […]"
-    },
-    {
-      "sourceId": "pokekameshi",
-      "sourceName": "ポケカ飯",
-      "sourceCategory": "deck",
-      "title": "【シティリーグ】2026/12/20(日)開催分 優勝＆入賞デッキまとめ",
-      "link": "https://pokekameshi.com/cityleague20261220/",
-      "publishedAt": "2026-12-20T13:43:00.000Z",
-      "category": "シティリーグ",
-      "summary": "ページガイド 1ページ北海道・秋田県 2ページ埼玉県› 3ページ千葉県› 4ページ東京都› 5ページ神奈川県› 6ページ新潟県・福井県・岐阜県・静岡県・愛知県› 7ページ三重県・兵庫県・奈良県・岡山県・香川県› 8ページ […]"
-    },
-    {
-      "sourceId": "pokekameshi",
-      "sourceName": "ポケカ飯",
-      "sourceCategory": "deck",
-      "title": "【ジュニア】シティリーグ2026/12/20(日)開催分 優勝＆入賞デッキまとめ",
-      "link": "https://pokekameshi.com/cityleague20261220j/",
-      "publishedAt": "2026-12-20T08:17:16.000Z",
-      "category": "シティリーグ",
-      "summary": "同日開催のオープンリーグ：優勝・入賞デッキまとめはこちら 入賞デッキ一覧 2026/12/20 ジュニア1大会・8入賞 左右にスクロールしてベスト16まで確認できます 会場 優勝 準優勝 ベスト4 ベスト8 ベスト16 […]"
     },
     {
       "sourceId": "pokecabook",
@@ -314,15 +332,6 @@
       "sourceId": "pokebeach",
       "sourceName": "PokéBeach (海外)",
       "sourceCategory": "global",
-      "title": "\"Prize Pack Series Ten\" to Release in January, Full Set List Revealed!",
-      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNYUNyeVlsT3FnNVJfNkV1MjNhTVhidmtTRG4xQXlhajkxQktObmhXVkt3TTNHcGhXRnQxMWxJVnpncWI0YldHSXRweHBjWWxNTHFlWDlzTHh5emsyZkt2Rk9QRTNyMVJDZFp2X2FZaDVXUGlSbGpBMlc0NU11dVJyWU9xNlZWbFp0ZTh1MnlBZEVuWFAtdGdFanMtYXlwZ2tEQ3c?oc=5",
-      "publishedAt": "2026-12-17T19:23:04.000Z",
-      "summary": "\"Prize Pack Series Ten\" to Release in January, Full Set List Revealed! &nbsp;&nbsp; PokeBeach"
-    },
-    {
-      "sourceId": "pokebeach",
-      "sourceName": "PokéBeach (海外)",
-      "sourceCategory": "global",
       "title": "\"Mega Lucario Z ex Premium Collection\" Revealed for March!",
       "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNSy1EMDNZTzJHeWJ4cjdHUEZSZ3BRYUdSVVpleUtVSTRqUUdpT3JPU2RJRXpoNDdiR1VXQzh0RkFNNEprTHVaeEtBelRIUkNJYkcxQUFXbGEyWEFzbnNTYzZMMW9ad0ptNzNOM2Z4b2VqQ1Z6RTIzM3ZoSGhpUDBOM2NMUnhJTHotUGJPakYwX05LMHc?oc=5",
       "publishedAt": "2026-12-17T19:23:04.000Z",
@@ -338,6 +347,15 @@
       "summary": "Mega Evolution TCG Stacking Tins Revealed for March! &nbsp;&nbsp; PokeBeach"
     },
     {
+      "sourceId": "pokebeach",
+      "sourceName": "PokéBeach (海外)",
+      "sourceCategory": "global",
+      "title": "\"Prize Pack Series Ten\" to Release in January, Full Set List Revealed!",
+      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNYUNyeVlsT3FnNVJfNkV1MjNhTVhidmtTRG4xQXlhajkxQktObmhXVkt3TTNHcGhXRnQxMWxJVnpncWI0YldHSXRweHBjWWxNTHFlWDlzTHh5emsyZkt2Rk9QRTNyMVJDZFp2X2FZaDVXUGlSbGpBMlc0NU11dVJyWU9xNlZWbFp0ZTh1MnlBZEVuWFAtdGdFanMtYXlwZ2tEQ3c?oc=5",
+      "publishedAt": "2026-12-17T19:23:04.000Z",
+      "summary": "\"Prize Pack Series Ten\" to Release in January, Full Set List Revealed! &nbsp;&nbsp; PokeBeach"
+    },
+    {
       "sourceId": "hareruya2",
       "sourceName": "晴れる屋2",
       "sourceCategory": "shop",
@@ -345,15 +363,6 @@
       "link": "https://www.hareruya2.com/blogs/news/highlevel-0014",
       "publishedAt": "2026-12-17T07:14:28.000Z",
       "summary": "《ドロンチ》《ノココッチ》《メタング》をまとめて完封！？ そんな《メガアブソルZex》に注目して、解説します！ さらに"
-    },
-    {
-      "sourceId": "gnews-pokeca",
-      "sourceName": "ポケカ総合ニュース",
-      "sourceCategory": "news",
-      "title": "事故物件から見つかった9箱の未開封「ポケカ」 黎明期の「お宝」1箱900万円で落札 - 産経ニュース",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9oNmJ1NXhkeTlkTXg3SkhyTjhncTVuM05xWHNDajdibzN3R2RydU1hVUVrSDNQQk95c3NzNnZpalZLSXg1SzlsOHo4OG5yRkpOdkpXbU9QUWpqb2tFSG14bEwyNnViNDBMT09tOGVWeXpHQXFBZFE?oc=5",
-      "publishedAt": "2026-12-16T22:00:00.000Z",
-      "summary": "事故物件から見つかった9箱の未開封「ポケカ」 黎明期の「お宝」1箱900万円で落札 &nbsp;&nbsp; 産経ニュース"
     },
     {
       "sourceId": "pokecabook",
@@ -364,16 +373,6 @@
       "publishedAt": "2026-12-16T13:36:18.000Z",
       "category": "デッキレシピ",
       "summary": "12/20【日】ジムバトル優勝 ネコにこばん ネコにこばん メガリザードンXex サザンドラex ヒビキのバクフーン ボムディアンシー ドデカバシ メガユキノオーex ピカチュウex マリィのオーロンゲex メガスターミ […]"
-    },
-    {
-      "sourceId": "pokecabook",
-      "sourceName": "ポケカブック",
-      "sourceCategory": "deck",
-      "title": "【12/7(月)～12/13(日)】ジムバトル優勝デッキまとめ【ハドウシーカー環境】",
-      "link": "https://pokecabook.com/archives/360032",
-      "publishedAt": "2026-12-16T13:36:12.000Z",
-      "category": "ジムバトル",
-      "summary": "12/13【日】ジムバトル優勝 メガガブリアスZex メガアブソルZex ネコにこばん ネコにこばん メガリザードンXex ダイゴのメタグロスex ダイゴのメタグロスex サザンドラex ヒビキのバクフーン ヒビキのバク […]"
     },
     {
       "sourceId": "hareruya2",
@@ -412,6 +411,15 @@
       "summary": "ハレツーメディアで取り扱った、「デッキの回し方＆テクニック」記事をまとめました！ この記事で、話題のデッキを探してみてはいかがですか？ さらに"
     },
     {
+      "sourceId": "gnews-pokeca",
+      "sourceName": "ポケカ総合ニュース",
+      "sourceCategory": "news",
+      "title": "ポケモンカードが“闇の通貨”に？ 1枚1600万円、精巧な偽物も横行する過熱市場の裏側【THE TIME,】【追っかけTIME】 - TBS NEWS DIG",
+      "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1mUGx1MnpRMGxORWVaMHhsakRzWWYwWmYwTndJOXVCZlNfTDNabkZGRjVIdUY1dWM3TlNSM1VabTFHYThBTlItcEU1VXBhNFFmbjhXallWbw?oc=5",
+      "publishedAt": "2026-12-12T08:00:00.000Z",
+      "summary": "ポケモンカードが“闇の通貨”に？ 1枚1600万円、精巧な偽物も横行する過熱市場の裏側【THE TIME,】【追っかけTIME】 &nbsp;&nbsp; TBS NEWS DIG"
+    },
+    {
       "sourceId": "official-gnews",
       "sourceName": "ポケカ公式",
       "sourceCategory": "official",
@@ -428,15 +436,6 @@
       "link": "https://www.hareruya2.com/blogs/news/beginnerguide-0001",
       "publishedAt": "2026-12-08T09:42:34.000Z",
       "summary": "🤗「ようやくたねポケモンを引いた！」 😱「ってあれ、ベンチが埋まってる！？」 こうならないために、ベンチの枠を残すコツを覚えよう！ さらに"
-    },
-    {
-      "sourceId": "gnews-pokeca",
-      "sourceName": "ポケカ総合ニュース",
-      "sourceCategory": "news",
-      "title": "『ポケモン』新作映画、2027年夏に公開決定 7年ぶり新作でポケカ題材「夏はポケモン」復活!舞台は初の現実世界で日本 - オリコンニュース",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1wajVBbjFnVXRnTkY1S1FNTGt0Y1VDRHI1Z003R2xxNnZtd0VMXzFObkF5ZjZnSFlyLWRtenhIUUVEb1I2bGVLdXlWSlphdFJZSFRfbDhn?oc=5",
-      "publishedAt": "2026-12-08T08:00:00.000Z",
-      "summary": "『ポケモン』新作映画、2027年夏に公開決定 7年ぶり新作でポケカ題材「夏はポケモン」復活!舞台は初の現実世界で日本 &nbsp;&nbsp; オリコンニュース"
     },
     {
       "sourceId": "official-gnews",
