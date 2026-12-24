@@ -1,30 +1,54 @@
 {
-  "fetchedAt": "2026-12-24T11:48:51.056Z",
+  "fetchedAt": "2026-12-24T12:03:56.063Z",
   "status": "ok",
   "animeItems": [
     {
+      "id": "anime-trend-1",
+      "pillar": "anime",
+      "badge": "放送中・原作",
+      "query": "Re:ゼロから始める異世界生活 コミック",
+      "title": "新品 / ライトノベル / リゼロ Re:ゼロから始める異世界生活 (全47冊) 全巻セット",
+      "priceYen": 38456,
+      "shopName": "漫画全巻ドットコム Yahoo!ショッピング店",
+      "imageUrl": "https://item-shopping.c.yimg.jp/i/l/mangazenkan_n6040489036",
+      "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fmangazenkan%2Fn6040489036.html",
+      "amazonKeyword": "Re:ゼロから始める異世界生活 コミック"
+    },
+    {
       "id": "anime-trend-2",
       "pillar": "anime",
-      "badge": "話題作・原作",
-      "query": "HONEY TRAP Blu-ray",
-      "title": "秦基博／Hata Motohiro 15th Anniversary LIVE Philharmonic Night 【Blu…",
-      "priceYen": 5657,
-      "shopName": "ハピネット・オンラインYahoo!ショッピング店",
-      "imageUrl": "https://item-shopping.c.yimg.jp/i/l/esdigital_10898740",
-      "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fesdigital%2F10898740.html",
-      "amazonKeyword": "HONEY TRAP Blu-ray"
+      "badge": "放送中・原作",
+      "query": "違国日記 アニメ Blu-ray",
+      "title": "TVアニメ『違国日記』Blu-ray 第2巻/アニメーション[Blu-ray]【返品種別A】",
+      "priceYen": 13557,
+      "shopName": "Joshin web CDDVD Yahoo!店",
+      "imageUrl": "https://item-shopping.c.yimg.jp/i/l/joshin-cddvd_4524135288578",
+      "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fjoshin-cddvd%2F4524135288578.html",
+      "amazonKeyword": "違国日記 アニメ Blu-ray"
+    },
+    {
+      "id": "anime-trend-3",
+      "pillar": "anime",
+      "badge": "放送中・原作",
+      "query": "お気楽領主の楽しい領地防衛 コミック",
+      "title": "[1月中旬より発送予定]新品 / お気楽領主の楽しい領地防衛 (1-9巻 最新刊) 全巻セット[入荷予約]",
+      "priceYen": 7018,
+      "shopName": "漫画全巻ドットコム Yahoo!ショッピング店",
+      "imageUrl": "https://item-shopping.c.yimg.jp/i/l/mangazenkan_m0428477110",
+      "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fmangazenkan%2Fm0428477110.html",
+      "amazonKeyword": "お気楽領主の楽しい領地防衛 コミック"
     },
     {
       "id": "anime-trend-4",
       "pillar": "anime",
-      "badge": "話題作・原作",
-      "query": "Bad Day Blu-ray",
-      "title": "BLANKEY JET CITY／LAST DANCE COMPLETE BOX《完全生産限定盤》 (初回限定) 【Blu-r…",
-      "priceYen": 16582,
-      "shopName": "ハピネット・オンラインYahoo!ショッピング店",
-      "imageUrl": "https://item-shopping.c.yimg.jp/i/l/esdigital_11003615",
-      "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fesdigital%2F11003615.html",
-      "amazonKeyword": "Bad Day Blu-ray"
+      "badge": "放送中・原作",
+      "query": "黒岩メダカに私の可愛いが通じない アニメ Blu-ray",
+      "title": "黒岩メダカに私の可愛いが通じない Blu-ray Vol.3 [Blu-ray]",
+      "priceYen": 12197,
+      "shopName": "ぐるぐる王国DS ヤフー店",
+      "imageUrl": "https://item-shopping.c.yimg.jp/i/l/dss_dmpxa-407",
+      "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fdss%2Fdmpxa-407.html",
+      "amazonKeyword": "黒岩メダカに私の可愛いが通じない アニメ Blu-ray"
     },
     {
       "id": "anime-comic-set",
@@ -61,18 +85,6 @@
       "imageUrl": "https://item-shopping.c.yimg.jp/i/l/esdigital_11060489",
       "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fesdigital%2F11060489.html",
       "amazonKeyword": "アニメ スケールフィギュア"
-    },
-    {
-      "id": "anime-jump-comic",
-      "pillar": "anime",
-      "badge": "最新コミック",
-      "query": "ジャンプ コミック 新刊",
-      "title": "中古マグネット・磁石 29.麦わらの一味(鳥と龍) プレミアムギャラリーマグネット 「ワンピース FILM Z」 書店で",
-      "priceYen": 400,
-      "shopName": "駿河屋Yahoo!店",
-      "imageUrl": "https://item-shopping.c.yimg.jp/i/l/suruga-ya_608484832001",
-      "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fsuruga-ya%2F608484832001.html",
-      "amazonKeyword": "ジャンプ コミック 新刊"
     }
   ],
   "gameItems": [
