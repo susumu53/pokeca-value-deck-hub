@@ -1,6 +1,17 @@
 {
   "records": [
     {
+      "publishedAt": "2026-12-24T11:09:41.399Z",
+      "asOfDateJst": "2026-12-24",
+      "articleType": "anime-composite-ranking",
+      "dedupeKey": "2026-12-24:morning:anime-composite-ranking",
+      "title": "【2026-12-24】独自アニメ総合ランキングTOP10｜ベイズ平均×Zスコア統合",
+      "categoryName": "今期アニメランキング",
+      "postId": "18519211",
+      "postUrl": "https://pokmon.doorblog.jp/archives/18519211.html",
+      "publishMode": "publish"
+    },
+    {
       "publishedAt": "2026-12-24T10:06:38.149Z",
       "asOfDateJst": "2026-12-24",
       "articleType": "game-streamer-popular",

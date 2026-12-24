@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-24T10:05:04.783Z",
+  "fetchedAt": "2026-12-24T11:07:57.139Z",
   "annict": {
     "status": "skipped-no-token",
     "season": "2026-autumn",
@@ -7,7 +7,7 @@
   },
   "syoboi": {
     "status": "ok",
-    "fetchedAt": "2026-12-24T10:05:04.783Z",
+    "fetchedAt": "2026-12-24T11:07:57.139Z",
     "todayTomorrow": [
       {
         "title": "BLEACH",
@@ -26,15 +26,6 @@
         "endAtIso": "1798115400+09:00",
         "flagLabel": "注意",
         "url": "http://re-zero-anime.jp/tv/"
-      },
-      {
-        "title": "名探偵コナン",
-        "subTitle": "#770 ギスギスしたお茶会(前編) / #771 ギスギスしたお茶会(後編) / #772 工藤新一水族館事件(前編) / #773 工藤新一水族館事件(後編) / #774 消えたムンクの叫び / #775 あやつられた名探偵(前編) / #776 あやつられた名探偵(後編) / #777 少年探偵団VS老人(シルバー)探偵団 / #778 天使が消えた蜃気楼 / #779 緋色の序章 / #780 緋色の追求 / #781 緋色の交錯",
-        "channelName": "ABEMA特設その他",
-        "startAtIso": "1798088400+09:00",
-        "endAtIso": "1798110000+09:00",
-        "flagLabel": "注意",
-        "url": "http://www.ytv.co.jp/conan/"
       },
       {
         "title": "違国日記",
@@ -109,41 +100,12 @@
         "url": "http://www.maql.co.jp/special/schooldays-anime/index.html"
       },
       {
-        "title": "アイカツオンパレード！",
-        "subTitle": "踊る♪バレンタインスイーツ",
-        "channelName": "TOKYO MX",
-        "startAtIso": "1798105980+09:00",
-        "endAtIso": "1798107540+09:00",
-        "episodeNumber": "19",
-        "flagLabel": "再放送",
-        "url": "https://www.aikatsu.net/aikatsuonparade/"
-      },
-      {
         "title": "ポッピンQ",
         "channelName": "YouTube",
         "startAtIso": "1798106400+09:00",
         "endAtIso": "1798112220+09:00",
         "flagLabel": "注意",
         "url": "http://www.toei-anim.co.jp/sp/popin-q/"
-      },
-      {
-        "title": "無職転生Ⅲ ～異世界行ったら本気だす～",
-        "subTitle": "^『無職転生 〜異世界行ったら本気だす〜 クロニクル・オブ・エコーズ』生配信番組『クロエコ情報局 Vol.05 〜クリスマス特大号〜』",
-        "channelName": "YouTube",
-        "startAtIso": "1798106400+09:00",
-        "endAtIso": "1798110000+09:00",
-        "flagLabel": "注意",
-        "url": "https://mushokutensei.jp/"
-      },
-      {
-        "title": "魔法つかいプリキュア！",
-        "subTitle": "魔法のほうきでGO! ペガサス親子を救え！",
-        "channelName": "TOKYO MX",
-        "startAtIso": "1798108260+09:00",
-        "endAtIso": "1798109820+09:00",
-        "episodeNumber": "8",
-        "flagLabel": "再放送",
-        "url": "http://asahi.co.jp/precure/maho/"
       },
       {
         "title": "うちの弟どもがすみません",
@@ -162,15 +124,6 @@
         "endAtIso": "1798137000+09:00",
         "flagLabel": "注意",
         "url": "http://www.monogatari-series.com/bakemonogatari/"
-      },
-      {
-        "title": "機動戦士ガンダムSEED",
-        "subTitle": "AFTER-PHASE『星のはざまで』",
-        "channelName": "YouTube",
-        "startAtIso": "1798110000+09:00",
-        "endAtIso": "1798110360+09:00",
-        "flagLabel": "注意",
-        "url": "http://www.gundam-seed.net/"
       },
       {
         "title": "赤毛のアン",
@@ -334,6 +287,49 @@
         "episodeNumber": "12",
         "flagLabel": "最終回",
         "url": "https://sasapi-anime.com/"
+      },
+      {
+        "title": "凶乱令嬢ニア・リストン 病弱令嬢に転生した神殺しの武人の華麗なる無双録",
+        "subTitle": "冒険家デビュー",
+        "channelName": "AT-X",
+        "startAtIso": "1798120800+09:00",
+        "endAtIso": "1798122600+09:00",
+        "episodeNumber": "12",
+        "url": "https://kyoranreijo-pr.com/"
+      },
+      {
+        "title": "宇宙兄弟",
+        "subTitle": "#51 生きた石コロ / #52 兄とは常に / #53 生きて二人で月に立とう / #54 俺には運がある？ / #55 遠すぎるゴール / #56 酒の約束 / #57 技術者のスイッチ / #58 本気の失敗 / #59 誓いのサイン / #60 海人(うみんちゅ)と宇宙人(うちゅんちゅ) / #61 日々人を待つ人々 / #62 遥か遠くを望む人 / #63 若き日のドキドキ / #64 一切れのケーキ / #65 車椅子のパイロット / #66 二つのノート / #67 デニール化 / #68 二つの鍵盤 / #69 日々人に並ぶ / #70 諦めのような覚悟 / #71 リハーサル / #72 日々人の障害 / #73 道なき月に道を / #74 魔法の裏技 / #75 わたしの両手",
+        "channelName": "ABEMA特設その他",
+        "startAtIso": "1798120800+09:00",
+        "endAtIso": "1798165800+09:00",
+        "flagLabel": "注意",
+        "url": "http://www.ytv.co.jp/uchukyodai/"
+      },
+      {
+        "title": "映画 えんとつ町のプペル",
+        "channelName": "Abemaアニメ",
+        "startAtIso": "1798120800+09:00",
+        "endAtIso": "1798127100+09:00",
+        "flagLabel": "注意",
+        "url": "https://poupelle.com/movie1/"
+      },
+      {
+        "title": "青春ブタ野郎はゆめみる少女の夢を見ない",
+        "channelName": "ラブコメアニメ",
+        "startAtIso": "1798120800+09:00",
+        "endAtIso": "1798127400+09:00",
+        "flagLabel": "注意",
+        "url": "https://ao-buta.com/yumemiru/"
+      },
+      {
+        "title": "魔法科高校の劣等生 第3シーズン",
+        "subTitle": "#1 ダブルセブン編Ⅰ / #2 ダブルセブン編Ⅱ / #3 ダブルセブン編Ⅲ / #4 ダブルセブン編Ⅳ / #5 スティープルチェース編Ⅰ / #6 スティープルチェース編Ⅱ  / #7 スティープルチェース編Ⅲ / #8 スティープルチェース編Ⅳ / #9 古都内乱編Ⅰ / #10 古都内乱編Ⅱ / #11 古都内乱編Ⅲ / #12 古都内乱編Ⅳ / #13 古都内乱編Ⅴ",
+        "channelName": "ABEMA特設その他",
+        "startAtIso": "1798120800+09:00",
+        "endAtIso": "1798144200+09:00",
+        "flagLabel": "注意",
+        "url": "https://mahouka.jp/3rd/"
       }
     ],
     "highlights7Days": []

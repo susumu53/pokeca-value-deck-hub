@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-24T10:05:04.287Z",
+  "fetchedAt": "2026-12-24T11:07:56.815Z",
   "sourceCount": 11,
   "statuses": [
     {
@@ -78,10 +78,65 @@
       "sourceName": "GIGAZINE",
       "sourceCategory": "mixed",
       "ok": true,
-      "itemCount": 2
+      "itemCount": 3
     }
   ],
   "animeItems": [
+    {
+      "sourceId": "animeanime",
+      "sourceName": "アニメ！アニメ！",
+      "sourceCategory": "anime",
+      "title": "二次利用をしてなにが悪い!!!「刃牙」あの貌、台詞、奥義も使用（つか）えるッ!!! 名シーンをYouTubeなどで収益化可能に",
+      "link": "https://animeanime.jp/article/2026/12/24/105941.html",
+      "publishedAt": "2026-12-24T11:00:03.000Z",
+      "summary": "格闘マンガの金字塔『刃牙』シリーズが2026年12月24日、KADOKAWAが提供する二次利用の管理・収益分配サービス「CSP（クリエイターサポートプログラム）」を利用し、二次利用ガイドラインを発表した。これにより、同ガイドラインに沿って「YouTube」や「ニコニコ」などでの…"
+    },
+    {
+      "sourceId": "animeanime",
+      "sourceName": "アニメ！アニメ！",
+      "sourceCategory": "anime",
+      "title": "「ゴジラ×モスラ×メカゴジラ 東京SOS」より「3式機龍」がポスターアート付きで再登場！重武装型、高機動型をパーツ付け替えで再現",
+      "link": "https://animeanime.jp/article/2026/12/24/105940.html",
+      "publishedAt": "2026-12-24T10:45:03.000Z",
+      "summary": "「S.H.MonsterArts 3式機龍（重武装型／高機動型）『ゴジラ×モスラ×メカゴジラ 東京SOS』 -Movie Graphic Plus-」の発売日が2027年1月23日に決定！"
+    },
+    {
+      "sourceId": "animeanime",
+      "sourceName": "アニメ！アニメ！",
+      "sourceCategory": "anime",
+      "title": "「マリッジトキシン」第2期の配信はいつから？放送日と第1期を見放題で見る方法",
+      "link": "https://animeanime.jp/article/2026/12/24/105939.html",
+      "publishedAt": "2026-12-24T10:33:03.000Z",
+      "summary": "TVアニメ『マリッジトキシン』第2期の配信はいつから始まるのか、公式サイトで告知された放送日と配信予定を表で整理しました。放送前に第1期を見放題で見られるサービスの比較、期間限定の無料配信、あらすじや声優、主題歌もまとめて紹介します。"
+    },
+    {
+      "sourceId": "animeanime",
+      "sourceName": "アニメ！アニメ！",
+      "sourceCategory": "anime",
+      "title": "後ろ姿は丸見え…！「To LOVEる」より「古手川唯」がミニスカサンタ衣装でフィギュア化",
+      "link": "https://animeanime.jp/article/2026/12/24/105938.html",
+      "publishedAt": "2026-12-24T10:30:03.000Z",
+      "summary": "「To LOVEる－とらぶる－ダークネス」より、矢吹健太郎先生による「古手川唯」のサンタクロース姿がフィギュア化！"
+    },
+    {
+      "sourceId": "gigazine-mixed",
+      "sourceName": "GIGAZINE",
+      "sourceCategory": "mixed",
+      "title": "2026年12月24日のヘッドラインニュース",
+      "link": "https://gigazine.net/news/20261224-headline/",
+      "publishedAt": "2026-12-24T10:18:00.000Z",
+      "category": "ヘッドライン,",
+      "summary": "TVアニメ『魔のものたちは企てる』のティザーPVが公開されました。本作は魔のものたちによる「癖(シチュエーション)」探求アニメで、さっそくその片鱗が映像に現れています。 続きを読む..."
+    },
+    {
+      "sourceId": "animeanime",
+      "sourceName": "アニメ！アニメ！",
+      "sourceCategory": "anime",
+      "title": "『ポケモン』30周年一番くじ第2弾が再販！イッシュ～パルデア地方の御三家が集まったカレンダー、ぬいぐるみなど記念グッズ盛りだくさん",
+      "link": "https://animeanime.jp/article/2026/12/24/105937.html",
+      "publishedAt": "2026-12-24T10:15:02.000Z",
+      "summary": "「一番くじ Pokémon 30th ANNIVERSARY vol.2」が2026年12月25日より再販！"
+    },
     {
       "sourceId": "animeanime",
       "sourceName": "アニメ！アニメ！",
@@ -173,15 +228,6 @@
       "summary": "先行発売していたTVアニメ『魔法少女にあこがれて』の新作グッズが、12月18日より通販サイト「eeo Store online」にて販売中！ &nbsp;&nbsp; eeo"
     },
     {
-      "sourceId": "animeanime",
-      "sourceName": "アニメ！アニメ！",
-      "sourceCategory": "anime",
-      "title": "クリスマスを一緒に過ごしたい“男性”キャラは？ 3位「名探偵コナン」工藤新一、2位「呪術廻戦」五条悟、1位は…「雪降る街でプレゼントを贈り合いたい！」＜26年版＞",
-      "link": "https://animeanime.jp/article/2026/12/24/105929.html",
-      "publishedAt": "2026-12-24T08:45:03.000Z",
-      "summary": "アニメ！アニメ！では毎年恒例の「クリスマスを一緒に過ごしたいキャラは？」と題した読者アンケートを実施しました。本記事では男性キャラクターの結果を発表します。"
-    },
-    {
       "sourceId": "gnews-anime-season",
       "sourceName": "Googleニュース（今期・映画アニメ）",
       "sourceCategory": "anime",
@@ -189,15 +235,6 @@
       "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5zNEFXdWdaaWtSaDRoUzVKOGxralRhU3kzelNaOUFTMUlPalhUVFU0OUFmaFdZbldEU2o1V0NJOUJMOU1VbTl6R3NvTllTRHBIbXhoTXp3VldGZw?oc=5",
       "publishedAt": "2026-12-24T08:33:00.000Z",
       "summary": "シリーズ始まりの物語をアニメ化！ 『一騎当千 Archetype Advent』2027年放送決定！ &nbsp;&nbsp; 電撃オンライン"
-    },
-    {
-      "sourceId": "animeanime",
-      "sourceName": "アニメ！アニメ！",
-      "sourceCategory": "anime",
-      "title": "“地上最強”を履けッ!!!!!「刃牙道」刃牙、勇次郎、宮本武蔵ら12人の闘士がボクサーパンツに！12月24日発売",
-      "link": "https://animeanime.jp/article/2026/12/24/105928.html",
-      "publishedAt": "2026-12-24T08:30:03.000Z",
-      "summary": "アニメ『刃牙道』より、アンダーウェアブランド「HIPSHOP」とのコラボレーションアイテム「BAKIDOU Series」が登場。範馬刃牙や範馬勇次郎、宮本武蔵ら全12キャラクターをデザインしたボクサーパンツが、2026年12月24日より発売される。"
     },
     {
       "sourceId": "gnews-anime-new",
@@ -209,15 +246,6 @@
       "summary": "『SAO』川原礫の新作アニメ『デモンズ・クレスト』、主演・白石晴香と語る小学生たちの極限サバイバル「ヒリヒリした空気を感じてほしい」 &nbsp;&nbsp; オリコンニュース"
     },
     {
-      "sourceId": "animeanime",
-      "sourceName": "アニメ！アニメ！",
-      "sourceCategory": "anime",
-      "title": "ハローキティがヤマト運輸をお手伝い♪ 新作コラボグッズ登場！ 実用性高いアイテムがズラリ",
-      "link": "https://animeanime.jp/article/2026/12/24/105927.html",
-      "publishedAt": "2026-12-24T08:15:03.000Z",
-      "summary": "ハローキティとヤマト運輸がコラボした、エコバッグやゴルフ用ヘッドカバーなどの新作グッズが登場。2026年12月24日（木）より販売中だ。"
-    },
-    {
       "sourceId": "gnews-anime-new",
       "sourceName": "Googleニュース（アニメ新作）",
       "sourceCategory": "anime",
@@ -225,15 +253,6 @@
       "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE45N2kzMUY2UG1xWm1WTG1oQ1BzYmk4alZCQ1B1NmFON05ESy1MSkdWU2xyWV84VnYtVXBTMFExVm8tcTlCT3RJUk1rNmFRQ3JhMHk2c252a043a0NtSFZmS0dR?oc=5",
       "publishedAt": "2026-12-24T08:15:03.000Z",
       "summary": "ハローキティがヤマト運輸をお手伝い♪ 新作コラボグッズ登場！ 実用性高いアイテムがズラリ &nbsp;&nbsp; アニメ！アニメ！"
-    },
-    {
-      "sourceId": "animeanime",
-      "sourceName": "アニメ！アニメ！",
-      "sourceCategory": "anime",
-      "title": "戦慄再び…「School Days」伊藤誠と今年も“刺激的な聖夜”を！クリスマスイブに無料一挙放送【ABEMA／18時50分より】",
-      "link": "https://animeanime.jp/article/2026/12/24/105926.html",
-      "publishedAt": "2026-12-24T08:00:03.000Z",
-      "summary": "クリスマスの特別企画として、ABEMAにて衝撃の恋愛アニメ『School Days』の無料一挙放送が決定。2026年12月24日（木）夜6時50分より、深夜アニメチャンネルにて放送される。"
     },
     {
       "sourceId": "gigazine-mixed",
@@ -244,15 +263,6 @@
       "publishedAt": "2026-12-24T07:50:00.000Z",
       "category": "ソフトウェア, レビュー,",
       "summary": "GIFアニメの画質を維持しながらファイルサイズを削減できるというGIFエンコーダー「Supergif」が公開されました。既存のGIF規格との互換性を維持したまま圧縮効率を高められるとのことで、実際にSupergifとFFmpegで同じ動画を変換し、ファイルサイズや画質、変換時間…"
-    },
-    {
-      "sourceId": "animeanime",
-      "sourceName": "アニメ！アニメ！",
-      "sourceCategory": "anime",
-      "title": "「ゴールデンカムイ」初の大規模アニメ展覧会が開催決定ッ！ 杉元やアシㇼパら10人の描き下ろしビジュお披露目ッ!!",
-      "link": "https://animeanime.jp/article/2026/12/24/105925.html",
-      "publishedAt": "2026-12-24T07:30:04.000Z",
-      "summary": "アニメ『ゴールデンカムイ』より、シリーズ完結を記念した初の大規模展覧会「完結記念ッ!!アニメ『ゴールデンカムイ』展」が登場。劇場先行版「暴走列車編」の公開と同日の2027年3月26日より、東京・池袋のサンシャインシティ 展示ホールAにて開催される。"
     },
     {
       "sourceId": "gnews-anime-season",
@@ -383,11 +393,134 @@
   ],
   "gameItems": [
     {
+      "sourceId": "automaton-jp",
+      "sourceName": "AUTOMATON",
+      "sourceCategory": "game",
+      "title": "『Slay the Spire 2』、通常アセンション10で「絶対に勝てないシード」が報告される。何をしても敗北待ったなし、強制“ほぼ無強化”一本道",
+      "link": "https://automaton-media.com/articles/newsjp/20261224-486977/",
+      "publishedAt": "2026-12-24T11:02:48.000Z",
+      "category": "ニュース",
+      "summary": "『Slay the Spire 2』 のアセンション10で「絶対に勝てないシード」が発見されたとして話題になっている。"
+    },
+    {
+      "sourceId": "inside-games-all",
+      "sourceName": "インサイド",
+      "sourceCategory": "game",
+      "title": "【コスプレ】美脚が際立つ黒ストッキング×艶やかな和装が映える！『NIKKE』ブランの美女レイヤーの雅な紅葉フォトをお届け【写真12枚】",
+      "link": "http://www.inside-games.jp/article/2026/12/24/193304.html",
+      "publishedAt": "2026-12-24T11:00:03.000Z"
+    },
+    {
+      "sourceId": "4gamer-all",
+      "sourceName": "4Gamer.net",
+      "sourceCategory": "game",
+      "title": "わしゃがなTVの最新動画では，レジェンドの安彦良和氏がゲスト出演。新マンガ誌「ON THE CORNER」の新作連載や「ガンダム」について語る",
+      "link": "https://www.4gamer.net/games/991/G999103/20261224010/",
+      "publishedAt": "2026-12-24T11:00:00.000Z",
+      "summary": "本日（2026年12月24日），声優の中村悠一さんと，フリーライターのマフィア梶田さんによるWeb番組「わしゃがなTV」の最新動画が公開された。今回は，ゲストに安彦良和氏を招いて，新マンガ誌「ONTHECORNER」でスタートする新連載について語ってもらう。"
+    },
+    {
+      "sourceId": "4gamer-all",
+      "sourceName": "4Gamer.net",
+      "sourceCategory": "game",
+      "title": "「PUKEY GODDESS SHOT TRICK」，酒の悪魔「ファム・スール」1/7スケールフィギュアのデコマスを12月26日から開催のPOP UP STOREで展示",
+      "link": "https://www.4gamer.net/games/002/G100266/20261224033/",
+      "publishedAt": "2026-12-24T10:48:09.000Z",
+      "summary": "飲みサバイバルゲーム「PUKEYGODDESSSHOTTRICK」の「ファム・スール」1/7スケールフィギュアが，フリューのホビーブランド「F:NEX」で企画進行中だ。そのデコマスを神奈川・横浜スカイビルで2026年12月26日から開催の「PUKEYGODDESSSHOTTRI…"
+    },
+    {
+      "sourceId": "inside-games-all",
+      "sourceName": "インサイド",
+      "sourceCategory": "game",
+      "title": "『ブルーアーカイブ』より「カリン」が制服姿でフィギュア化！「……こ、この服装、大丈夫そうか？」大型銃器やスクールバッグも精巧に再現",
+      "link": "http://www.inside-games.jp/article/2026/12/24/193303.html",
+      "publishedAt": "2026-12-24T10:45:03.000Z"
+    },
+    {
+      "sourceId": "4gamer-all",
+      "sourceName": "4Gamer.net",
+      "sourceCategory": "game",
+      "title": "迷宮を作り，シナリオを達成して得点を競う「ソーサリアン・ザ・ボードゲーム」，2027年1月発売。「ソーサリアン」生誕40周年記念作品",
+      "link": "https://www.4gamer.net/games/999/G999905/20261224034/",
+      "publishedAt": "2026-12-24T10:37:03.000Z",
+      "summary": "日本ファルコムは本日，アクションRPG「ソーサリアン」の生誕40周年を記念した対戦型ボードゲーム「ソーサリアン・ザ・ボードゲーム」を2027年1月に発売すると発表した。迷宮タイルを並べてシナリオの達成を目指し，得点を競う作品で，秘蔵アレンジ曲を収録した音楽CDが付属する。"
+    },
+    {
+      "sourceId": "4gamer-all",
+      "sourceName": "4Gamer.net",
+      "sourceCategory": "game",
+      "title": "「プロセカ」，「HAPPY ANNIVERSARY 鏡音リン・鏡音レン 2026」を開催",
+      "link": "https://www.4gamer.net/games/476/G047609/20261224035/",
+      "publishedAt": "2026-12-24T10:37:03.000Z"
+    },
+    {
+      "sourceId": "inside-games-all",
+      "sourceName": "インサイド",
+      "sourceCategory": "game",
+      "title": "しまむら・アベイルで「ふたりはプリキュア」グッズが1月1日発売！キュアブラック、キュアホワイトをイメージしたバッグやポーチ類も",
+      "link": "http://www.inside-games.jp/article/2026/12/24/193302.html",
+      "publishedAt": "2026-12-24T10:30:03.000Z"
+    },
+    {
+      "sourceId": "automaton-jp",
+      "sourceName": "AUTOMATON",
+      "sourceCategory": "game",
+      "title": "『白銀の城』新アプデで、「ロード演出」がキャラ画面からも撤廃。マップに続いてサクサク化進む",
+      "link": "https://automaton-media.com/articles/newsjp/20261224-486962/",
+      "publishedAt": "2026-12-24T10:29:29.000Z",
+      "category": "ニュース",
+      "summary": "Elementaは12月24日、『白銀の城』のアップデートを実施した。"
+    },
+    {
+      "sourceId": "4gamer-all",
+      "sourceName": "4Gamer.net",
+      "sourceCategory": "game",
+      "title": "パーティ構築型ローグライク「Vivid World」，Switch2/Switch版を本日発売。宝石になった仲間を集め，オートバトルで冥界のダンジョンに挑む",
+      "link": "https://www.4gamer.net/games/070/G107002/20261224032/",
+      "publishedAt": "2026-12-24T10:28:15.000Z",
+      "summary": "アソビズムは本日，「VividWorld」のSwitch2/Switch版を発売した。本作は，「ビビッドナイト」の続編にあたるパーティ構築型ローグライクで，PC版は2025年11月に発売されている。プレイヤーは，宝石になった仲間を売り買いし，合体させて強化しながら，入るたびに構…"
+    },
+    {
+      "sourceId": "denfaminicogamer",
+      "sourceName": "電ファミニコゲーマー",
+      "sourceCategory": "game",
+      "title": "『まのさば』Acaciaの新作『魔法少女ノ因習村』『配信少女ノ裏垢迷宮』の配信・二次創作ガイドラインが公開",
+      "link": "https://news.denfaminicogamer.jp/news/2612242j",
+      "publishedAt": "2026-12-24T10:22:12.000Z",
+      "summary": "両作とも発売日からエンディングまで実況・配信でき、収益化も可能。『はのうら』では架空の“裏アカ”や告発文を模した二次創作も歓迎"
+    },
+    {
+      "sourceId": "inside-games-all",
+      "sourceName": "インサイド",
+      "sourceCategory": "game",
+      "title": "あの有名な「捕らわれた宇宙人」が立体化！ 写真に写る両脇の男と合わせてプラモデルに",
+      "link": "http://www.inside-games.jp/article/2026/12/24/193301.html",
+      "publishedAt": "2026-12-24T10:20:02.000Z"
+    },
+    {
+      "sourceId": "inside-games-all",
+      "sourceName": "インサイド",
+      "sourceCategory": "game",
+      "title": "「銀魂」20周年記念展の一番くじが再販決定！目玉は坂田銀時や桂小太郎ら5人のフィギュア、ラストワン賞には“モノクロ銀さん”も",
+      "link": "http://www.inside-games.jp/article/2026/12/24/193300.html",
+      "publishedAt": "2026-12-24T10:15:02.000Z"
+    },
+    {
+      "sourceId": "automaton-jp",
+      "sourceName": "AUTOMATON",
+      "sourceCategory": "game",
+      "title": "Steam協力マルチ対応“絡まりケーブル”解消ゲーム『Untangle The Internet』来年1月14日配信へ。なんでここまで絡まった、地獄の現場で追求する配線美",
+      "link": "https://automaton-media.com/articles/newsjp/20261224-486952/",
+      "publishedAt": "2026-12-24T10:10:10.000Z",
+      "category": "ニュース",
+      "summary": "Loudboxは12月24日、ケーブル配線インクリメンタルゲーム『Untangle The Internet』を2027年1月13日に配信すると発表した。"
+    },
+    {
       "sourceId": "inside-games-all",
       "sourceName": "インサイド",
       "sourceCategory": "game",
       "title": "しまむら・アベイルで「名探偵プリキュア！」グッズが1月1日発売！キュアアンサーやアルカナたち4人のバッグ、収納アイテムがずらり",
-      "link": "https://www.inside-games.jp/article/2026/12/24/193299.html",
+      "link": "http://www.inside-games.jp/article/2026/12/24/193299.html",
       "publishedAt": "2026-12-24T10:00:03.000Z"
     },
     {
@@ -431,7 +564,7 @@
       "sourceName": "インサイド",
       "sourceCategory": "game",
       "title": "任天堂、3DSやWii Uにも技術採用実績のあるPUXを子会社化へ―ゲーム開発基盤のさらなる強化図る",
-      "link": "https://www.inside-games.jp/article/2026/12/24/193298.html",
+      "link": "http://www.inside-games.jp/article/2026/12/24/193298.html",
       "publishedAt": "2026-12-24T09:40:03.000Z"
     },
     {
@@ -467,7 +600,7 @@
       "sourceName": "インサイド",
       "sourceCategory": "game",
       "title": "なんというハイレグ！宝多六花たちを「ウルトラ怪獣」モチーフに描き下ろした、「グリッドマン ユニバース」POP UP開催",
-      "link": "https://www.inside-games.jp/article/2026/12/24/193297.html",
+      "link": "http://www.inside-games.jp/article/2026/12/24/193297.html",
       "publishedAt": "2026-12-24T09:30:03.000Z"
     },
     {
@@ -475,7 +608,7 @@
       "sourceName": "インサイド",
       "sourceCategory": "game",
       "title": "バンナム、ゲーム開発環境への不正アクセスを発表ー『アイマス ミリシタ』最大約50万アカウントの情報が漏えい",
-      "link": "https://www.inside-games.jp/article/2026/12/24/193296.html",
+      "link": "http://www.inside-games.jp/article/2026/12/24/193296.html",
       "publishedAt": "2026-12-24T09:20:03.000Z"
     },
     {
@@ -501,7 +634,7 @@
       "sourceName": "インサイド",
       "sourceCategory": "game",
       "title": "「BORUTO-ボルト-」新作一番くじが発売決定！火影になったナルトやサスケ、ラストワン賞には「重粒子モード」フィギュアも",
-      "link": "https://www.inside-games.jp/article/2026/12/24/193295.html",
+      "link": "http://www.inside-games.jp/article/2026/12/24/193295.html",
       "publishedAt": "2026-12-24T09:10:03.000Z"
     },
     {
@@ -530,14 +663,6 @@
       "link": "https://news.denfaminicogamer.jp/news/2612242b",
       "publishedAt": "2026-12-24T09:05:30.000Z",
       "summary": "ピーター・パーカー以外が主人公のスパイダーマンも実質的に本作が最初とされる。日本出身と言えば地獄からの使者（東映版）が有名だが、本作も見逃せない"
-    },
-    {
-      "sourceId": "inside-games-all",
-      "sourceName": "インサイド",
-      "sourceCategory": "game",
-      "title": "「ゴジラ×モスラ×メカゴジラ 東京SOS」より「3式機龍」がポスターアート付きで再登場！重武装型、高機動型をパーツ付け替えで再現",
-      "link": "https://www.inside-games.jp/article/2026/12/24/193294.html",
-      "publishedAt": "2026-12-24T09:00:03.000Z"
     },
     {
       "sourceId": "denfaminicogamer",
@@ -586,23 +711,6 @@
       "summary": "魅力的なキャラや可愛いピクセルアートなどで「非常に好評」を得た人気作。80ページにおよぶ設定資料集やサントラCDを同梱したコレクターズBOXも同時発売"
     },
     {
-      "sourceId": "inside-games-all",
-      "sourceName": "インサイド",
-      "sourceCategory": "game",
-      "title": "後ろ姿は丸見え…！「To LOVEる」より「古手川唯」がミニスカサンタ衣装でフィギュア化",
-      "link": "https://www.inside-games.jp/article/2026/12/24/193293.html",
-      "publishedAt": "2026-12-24T08:50:02.000Z"
-    },
-    {
-      "sourceId": "4gamer-all",
-      "sourceName": "4Gamer.net",
-      "sourceCategory": "game",
-      "title": "ホロライブ「一伊那尓栖」コラボデザインのピラーレスPCケースやキーキャップ＆マウスパッドの第2次予約受付がスタート",
-      "link": "https://www.4gamer.net/games/999/G999902/20261224022/",
-      "publishedAt": "2026-12-24T08:42:48.000Z",
-      "summary": "2026年12月24日，リンクスインターナショナルは，「ホロライブ」所属の一伊那尓栖さんと，PC周辺機器メーカーのHYTEがコラボしたPCケース「HYTEY70TINinomaeIna'nis」および，キーキャップ＆マウスパッドのセットの第2次予約受付を開始した。"
-    },
-    {
       "sourceId": "gnews-game-new",
       "sourceName": "Googleニュース（新作ゲーム）",
       "sourceCategory": "game",
@@ -610,39 +718,6 @@
       "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE56LVZqaUxuZFIyYzVBQ1BOMm1Ld1JZdUgyN3RKU2Zpeks3TXBsclNYNHFGNnM0dHRNZGROdTB0WDFlNHg4bE16eFZidzh0NlRHLTJqWC0tcVBxWUE?oc=5",
       "publishedAt": "2026-12-24T08:40:53.000Z",
       "summary": "Switch/Switch2版『Vivid World（ビビッドワールド）』2026年12月24日（木）発売！宝石となった仲間たちとともにランダム生成ダンジョンを攻略するパーティ構築型ローグライク &nbsp;&nbsp; GameWith"
-    },
-    {
-      "sourceId": "inside-games-all",
-      "sourceName": "インサイド",
-      "sourceCategory": "game",
-      "title": "不良漫画の金字塔「クローズ」グッズが、しまむらでオンライン販売！「T.F.O.A」デザインなどメンズTシャツ2種",
-      "link": "https://www.inside-games.jp/article/2026/12/24/193292.html",
-      "publishedAt": "2026-12-24T08:40:02.000Z"
-    },
-    {
-      "sourceId": "inside-games-all",
-      "sourceName": "インサイド",
-      "sourceCategory": "game",
-      "title": "「ボトムズ」「ダンバイン」などサンライズ作品の男性キャラを集めた「推しキャラフェア！Vol.1」開催決定！イプシロン、ルルーシュ、スパイクたち全10名が選出",
-      "link": "https://www.inside-games.jp/article/2026/12/24/193291.html",
-      "publishedAt": "2026-12-24T08:30:03.000Z"
-    },
-    {
-      "sourceId": "inside-games-all",
-      "sourceName": "インサイド",
-      "sourceCategory": "game",
-      "title": "『ポケモン』30周年一番くじ第2弾が再販！イッシュ～パルデア地方の御三家が集まったカレンダー、ぬいぐるみなど記念グッズ盛りだくさん",
-      "link": "https://www.inside-games.jp/article/2026/12/24/193290.html",
-      "publishedAt": "2026-12-24T08:20:02.000Z"
-    },
-    {
-      "sourceId": "4gamer-all",
-      "sourceName": "4Gamer.net",
-      "sourceCategory": "game",
-      "title": "「ウルトラワイドディスプレイ」って実際どうなの？ PCゲーマーなら一度は抱く疑問を「INNOCN 49Q1R」で確かめてみた",
-      "link": "https://www.4gamer.net/games/999/G999902/20261222044/",
-      "publishedAt": "2026-12-24T08:00:00.000Z",
-      "summary": "「一度使うとやめられない」という話をよく耳にするウルトラワイドディスプレイ。49インチサイズで解像度5120×1440ドット，横幅120cmを超える湾曲型ディスプレイ「INNOCN49Q1R」で確かめてみた。"
     },
     {
       "sourceId": "automaton-jp",
@@ -653,15 +728,6 @@
       "publishedAt": "2026-12-24T07:55:48.000Z",
       "category": "ニュース",
       "summary": "ニンテンドーeショップにて12月24日、Nintendo Switch 2/Nintendo Switch向けタイトルの新たなセールが開始された。対象タイトルは約730本。"
-    },
-    {
-      "sourceId": "4gamer-all",
-      "sourceName": "4Gamer.net",
-      "sourceCategory": "game",
-      "title": "「みんなで探せ！マドリカ不動産の出口」，Switch2向けに本日発売。画面を見る1人の言葉を頼りに，紙のタイルで間取り図を作る協力パズル",
-      "link": "https://www.4gamer.net/games/069/G106995/20261224021/",
-      "publishedAt": "2026-12-24T07:45:48.000Z",
-      "summary": "ギフトテンインダストリは本日，Switch2向けソフト「みんなで探せ！マドリカ不動産の出口」を発売した。本作は，2人から4人でテーブルを囲んで遊ぶ協力パズルゲームだ。迷宮になったオフィスから友人を助け出すため，画面を見る1人は中の様子を言葉で伝え，ほかの人は印刷した紙のタイルで…"
     },
     {
       "sourceId": "automaton-jp",
@@ -691,33 +757,6 @@
       "publishedAt": "2026-12-24T07:16:33.000Z",
       "category": "ニュース",
       "summary": "2026年にSteamでリリースされたゲームは3万5000本超のうち、10本に1本はインクリメンタルゲームだ。"
-    },
-    {
-      "sourceId": "gnews-game-new",
-      "sourceName": "Googleニュース（新作ゲーム）",
-      "sourceCategory": "game",
-      "title": "今年Steamでリリースされた新作ゲーム3万5000本のうち、“10本に1本”がインクリメンタルの模様。「数を増やすゲーム」の数も増えまくる - AUTOMATON",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE95ZWpIT2NCX05jTXREUktwUk5HSEFfRzZDVXhHNllmbWpmQnRJekxTZjJpTENCYTE1anVQZFVFbHV3dk9zTUtHdHZYTnFDUFM0M09lY3dhMS1yR0w2dGVsQndFdG1fRnB2SDRFUw?oc=5",
-      "publishedAt": "2026-12-24T07:16:33.000Z",
-      "summary": "今年Steamでリリースされた新作ゲーム3万5000本のうち、“10本に1本”がインクリメンタルの模様。「数を増やすゲーム」の数も増えまくる &nbsp;&nbsp; AUTOMATON"
-    },
-    {
-      "sourceId": "4gamer-all",
-      "sourceName": "4Gamer.net",
-      "sourceCategory": "game",
-      "title": "「銀魂 すまほ ばとるくろにくる」，2027年2月24日12：00にサービス終了。最終日まで復刻ガチャや覚醒イベントを開催予定",
-      "link": "https://www.4gamer.net/games/960/G096075/20261224019/",
-      "publishedAt": "2026-12-24T07:06:16.000Z",
-      "summary": "セガは2026年12月23日，スマートフォン向けコマンドバトルRPG「銀魂すまほばとるくろにくる」のサービスを2027年2月24日12：00に終了すると発表した。2026年2月4日のサービス開始から約1年での終了となる。残りの期間は復刻ガチャや覚醒イベントが開催される予定だ。"
-    },
-    {
-      "sourceId": "4gamer-all",
-      "sourceName": "4Gamer.net",
-      "sourceCategory": "game",
-      "title": "「明日こそダイエットだ」を137回繰り返したら，親切な悪魔が減量プランを用意してくれた。デッキ構築型ストラテジー「食与罪 Feast&Sin」発表，Steamストアページを公開",
-      "link": "https://www.4gamer.net/games/069/G106990/20261224017/",
-      "publishedAt": "2026-12-24T06:52:14.000Z",
-      "summary": "BigDaeHwaeLabは本日，PC向け新作「食与罪Feast&Sin」を発表した。悪魔と28日間のダイエット契約を結んだ主人公が，摂取カロリーに気を配りながら，料理カードでポーカーの役を作り，食欲を満たしていく。"
     },
     {
       "sourceId": "automaton-jp",
@@ -767,15 +806,6 @@
       "summary": "『グランド・セフト・オートVI（GTA6）』のPS5パッケージ版が、フリマサイトにて早くも通常価格よりも高額で出品されていることが話題となっている。"
     },
     {
-      "sourceId": "denfaminicogamer",
-      "sourceName": "電ファミニコゲーマー",
-      "sourceCategory": "game",
-      "title": "『日清のどん兵衛』の「おあげ」が特大クッションになって発売。ブランケットやミニおふとんとして使える、おあげ“約100枚”の大満足サイズ",
-      "link": "https://news.denfaminicogamer.jp/news/261224w",
-      "publishedAt": "2026-12-24T05:27:57.000Z",
-      "summary": "12月24日、株式会社ワニブックスは、『日清のどん兵衛 特大おあげのふっくらクッションBOOK』を発売した。 同書籍は、″超特大＆本物そっくり″な「日清のどん兵衛 きつねうどん」のおあげクッションと「日清のどん兵衛」のおいしさの秘密やアレンジレシピを掲載した小冊子がセットになっ…"
-    },
-    {
       "sourceId": "gamewatch-all",
       "sourceName": "GAME Watch",
       "sourceCategory": "game",
@@ -785,26 +815,6 @@
       "summary": "AmazonにてLogicool Gのワイヤレスゲーミングヘッドセット「ASTRO A20 X LIGHTSPEED」が特別価格で販売されている。セール価格は参考価格13%オフの23,627円。"
     },
     {
-      "sourceId": "automaton-jp",
-      "sourceName": "AUTOMATON",
-      "sourceCategory": "game",
-      "title": "NVIDIAグラボの“SSD酷使”不具合、今度は「NVIDIA アプリ」で発生中とのユーザー報告。知らぬ間に消耗してるかも",
-      "link": "https://automaton-media.com/articles/newsjp/20261224-486873/",
-      "publishedAt": "2026-12-24T04:41:51.000Z",
-      "category": "ニュース",
-      "summary": "「NVIDIA Overlay」を起動するたびに、SSDに大量のデータが書き込まれる不具合が生じている可能性があると、ユーザーから報告されている。"
-    },
-    {
-      "sourceId": "automaton-jp",
-      "sourceName": "AUTOMATON",
-      "sourceCategory": "game",
-      "title": "NURO 光が“ラグを抑える”新サービス「ゲーミングルーター」提供開始。家庭内の通信“渋滞”を緩和しつつ、ボイチャや対戦の接続トラブルも低減",
-      "link": "https://automaton-media.com/articles/newsjp/20261224-486867/",
-      "publishedAt": "2026-12-24T04:31:03.000Z",
-      "category": "ニュース",
-      "summary": "ソニーネットワークコミュニケーションズは12月22日、同社が提供する光回線サービス「NURO光」のオプションサービスとして「ゲーミングルーター」の提供を開始した。"
-    },
-    {
       "sourceId": "gnews-game-new",
       "sourceName": "Googleニュース（新作ゲーム）",
       "sourceCategory": "game",
@@ -812,16 +822,6 @@
       "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1DYl92bW9ibHNaZFQyQzdPZ1lLMUlXSE12MDFnbEpqazBFaEFlNEE4SGx2ZFJ6QU1zSnBvbGE4Rmo1allSZl9tWG5qRkRTZEhtTWY1SGVGSEVJeUFITkplb1NPUmRBdw?oc=5",
       "publishedAt": "2026-12-24T04:10:36.000Z",
       "summary": "『ヘレの海底都市計画』Nintendo Switch版が2027年1月7日発売 &nbsp;&nbsp; アプリゲット"
-    },
-    {
-      "sourceId": "automaton-jp",
-      "sourceName": "AUTOMATON",
-      "sourceCategory": "game",
-      "title": "人気ケモミミパン屋アクション『アルタ』Switch/PS5パッケージ版発売。レースや“温泉”も実装された充実もふもふ生活、リアルで愛でれる特典付き豪華版も",
-      "link": "https://automaton-media.com/articles/newsjp/20261224-486858/",
-      "publishedAt": "2026-12-24T04:02:17.000Z",
-      "category": "ニュース",
-      "summary": "グラビティゲームアライズ株式会社は12月24日、FromDawn Gamesが手がける『Aeruta（アルタ）』のNintendo Switch/PS5向けパッケージ版を発売した。"
     },
     {
       "sourceId": "gamewatch-all",
@@ -949,6 +949,15 @@
       "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE4zZnFNN05FdnBoaWxjbjJMUXh3Nlk4Q3pRSC1FS2t2MEcxaWRKN1RBRzJFcHFpaWlDSjRIaEZ1akk5SDNkalVURV9sY0YtcWJPTDlGUWhUM0x5QQ?oc=5",
       "publishedAt": "2026-12-23T15:00:00.000Z",
       "summary": "チラーズアート『例外配達』Switch/Switch2版が発売。新エンディング追加も &nbsp;&nbsp; 電撃オンライン"
+    },
+    {
+      "sourceId": "gnews-game-new",
+      "sourceName": "Googleニュース（新作ゲーム）",
+      "sourceCategory": "game",
+      "title": "『スーパーダンガンロンパ２×２』新規描き下ろキャラクタートレーラー公開。新ストーリーに登場する“東 才空太郎”の姿も - ファミ通",
+      "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5veFRSa1hkUl9UNThPMW9FT0cyQ0xhcFdqdVVQMkp4V0ZrSzVwUmxRbEczYTJmTEo4dEdjLU14UTVPNWN0UlVYM2xDb2h1Q2VvNW95bUxUNA?oc=5",
+      "publishedAt": "2026-12-23T03:13:00.000Z",
+      "summary": "『スーパーダンガンロンパ２×２』新規描き下ろキャラクタートレーラー公開。新ストーリーに登場する“東 才空太郎”の姿も &nbsp;&nbsp; ファミ通"
     },
     {
       "sourceId": "gnews-game-new",
