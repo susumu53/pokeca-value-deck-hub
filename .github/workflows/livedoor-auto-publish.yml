@@ -78,6 +78,16 @@ on:
         required: false
         default: false
         type: boolean
+      thumbnail_url:
+        description: 'カスタムサムネイル（HTTPS画像URL または リポジトリ内 assets/... パス。空欄で種別デフォルトを自動適用）'
+        required: false
+        default: ''
+        type: string
+      backfill_media_thumbnails:
+        description: '既存のアニメ・ゲーム公開記事にサムネイルを一括反映（新規投稿はスキップ）'
+        required: false
+        default: false
+        type: boolean
 
 concurrency:
   group: livedoor-auto-publish
@@ -148,6 +158,24 @@ jobs:
           npm test
           npm run lint
 
+      - name: Sync Missing Thumbnails to Livedoor
+        if: ${{ inputs.publish_mode != 'dry-run' }}
+        env:
+          LIVEDOOR_ID: ${{ secrets.LIVEDOOR_ID }}
+          LIVEDOOR_API_KEY: ${{ secrets.LIVEDOOR_API_KEY }}
+          LIVEDOOR_BLOG_ID: ${{ secrets.LIVEDOOR_BLOG_ID }}
+          LIVEDOOR_BLOG_URL: ${{ secrets.LIVEDOOR_BLOG_URL }}
+          LIVEDOOR_ATOMPUB_BASE: ${{ secrets.LIVEDOOR_ATOMPUB_BASE }}
+        run: |
+          export LIVEDOOR_BLOG_ID="${LIVEDOOR_BLOG_ID:-ranking000-kmxqorh8}"
+          export LIVEDOOR_BLOG_URL="${LIVEDOOR_BLOG_URL:-https://pokmon.doorblog.jp/}"
+          export LIVEDOOR_ATOMPUB_BASE="${LIVEDOOR_ATOMPUB_BASE:-https://livedoor.blogcms.jp/atompub}"
+          if [ -n "$LIVEDOOR_ID" ] && [ -n "$LIVEDOOR_API_KEY" ]; then
+            npm run livedoor:thumbnails
+          else
+            echo "LIVEDOOR_ID or LIVEDOOR_API_KEY is not set. Skipping thumbnail sync."
+          fi
+
       - name: Generate & Publish Article to Livedoor
         env:
           LIVEDOOR_ID: ${{ secrets.LIVEDOOR_ID }}
@@ -182,12 +210,19 @@ jobs:
           INPUT_CARD_ID: ${{ inputs.card_id }}
           INPUT_DECK_SLUG: ${{ inputs.deck_slug }}
           INPUT_FORCE: ${{ inputs.force }}
+          INPUT_THUMBNAIL_URL: ${{ inputs.thumbnail_url }}
+          INPUT_BACKFILL_MEDIA_THUMBNAILS: ${{ inputs.backfill_media_thumbnails }}
           EVENT_SCHEDULE: ${{ github.event.schedule }}
         run: |
           export LIVEDOOR_BLOG_ID="${LIVEDOOR_BLOG_ID:-ranking000-kmxqorh8}"
           export LIVEDOOR_BLOG_URL="${LIVEDOOR_BLOG_URL:-https://pokmon.doorblog.jp/}"
           export LIVEDOOR_ATOMPUB_BASE="${LIVEDOOR_ATOMPUB_BASE:-https://livedoor.blogcms.jp/atompub}"
           export GEMINI_MODEL="${GEMINI_MODEL:-gemini-2.5-flash}"
+
+          if [ "$INPUT_BACKFILL_MEDIA_THUMBNAILS" = "true" ]; then
+            npx tsx scripts/backfill-thumbnails.ts --only-media
+            exit 0
+          fi
 
           if [ "$EVENT_SCHEDULE" = "0 23 * * *" ]; then
             SLOT="morning"
@@ -200,28 +235,31 @@ jobs:
           ARTICLE_TYPE="${INPUT_ARTICLE_TYPE:-auto}"
           PUBLISH_MODE="${INPUT_PUBLISH_MODE:-publish}"
 
-          ARGS="--slot=${SLOT} --type=${ARTICLE_TYPE}"
+          ARGS=("--slot=${SLOT}" "--type=${ARTICLE_TYPE}")
           if [ "$PUBLISH_MODE" = "dry-run" ]; then
-            ARGS="$ARGS --dry-run"
+            ARGS+=("--dry-run")
           elif [ "$PUBLISH_MODE" = "draft" ]; then
-            ARGS="$ARGS --draft"
+            ARGS+=("--draft")
           fi
           if [ -n "$INPUT_CARD_ID" ]; then
-            ARGS="$ARGS --card=${INPUT_CARD_ID}"
+            ARGS+=("--card=${INPUT_CARD_ID}")
           fi
           if [ -n "$INPUT_DECK_SLUG" ]; then
-            ARGS="$ARGS --deck=${INPUT_DECK_SLUG}"
+            ARGS+=("--deck=${INPUT_DECK_SLUG}")
           fi
           if [ "$INPUT_FORCE" = "true" ]; then
-            ARGS="$ARGS --force"
+            ARGS+=("--force")
           fi
-          npx tsx scripts/blog-publish.ts $ARGS
+          if [ -n "$INPUT_THUMBNAIL_URL" ]; then
+            ARGS+=("--thumbnail=${INPUT_THUMBNAIL_URL}")
+          fi
+          npx tsx scripts/blog-publish.ts "${ARGS[@]}"
 
       - name: Commit Updated Snapshots & Publish History
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/publish-history.json data/daily-price-log.json src/data/live*.json
+          git add data/publish-history.json data/daily-price-log.json data/livedoor-thumbnails.json src/data/live*.json
           if ! git diff --cached --quiet; then
             git commit -m "chore: auto-publish livedoor article and sync snapshots"
             git pull --rebase origin main

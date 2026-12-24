@@ -12,6 +12,7 @@ import {
   renderAnimeRankingCards,
   renderBroadcastScheduleTable,
   renderGamingGearAffiliateBox,
+  renderMediaEyecatchBanner,
   renderMediaHeroBanner,
   renderNetflixTable,
   renderNewsLinkList,
@@ -159,6 +160,7 @@ export async function generateAnimeGameArticle(params: {
   geminiOptions?: GeminiEnhanceOptions;
   bundle?: AnimeGameDataBundle;
   pokecaHighlightSummary?: string;
+  eyecatchUrl?: string | null;
 }): Promise<Omit<GeneratedArticle, 'compliance'>> {
   const { articleType, asOfDateJst, affiliateConfig, geminiOptions } = params;
   const bundle = params.bundle ?? loadLiveAnimeGameBundle();
@@ -601,8 +603,19 @@ export async function generateAnimeGameArticle(params: {
   };
   const commentary = await generateEditorialCommentary(context, geminiOptions);
 
+  const eyecatchHtml =
+    typeof params.eyecatchUrl === 'string' && params.eyecatchUrl.trim()
+      ? renderMediaEyecatchBanner(
+          params.eyecatchUrl.trim(),
+          title,
+          `${domain.toUpperCase()} // ${categoryName}`,
+          accentHex,
+        )
+      : '';
+
   const htmlBody = [
     buildPrDisclosureHtml(),
+    eyecatchHtml,
     renderMediaHeroBanner(
       `${domain.toUpperCase()} // ${categoryName}`,
       heroTitle,

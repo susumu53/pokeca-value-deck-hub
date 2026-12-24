@@ -8,6 +8,7 @@ import {
   LivedoorAtomPubClient,
 } from '@/blog/livedoorAtomPub';
 import {
+  findLocalThumbnailFile,
   readThumbnailStore,
   THUMBNAIL_ARTICLE_TYPES,
   writeThumbnailStore,
@@ -51,29 +52,15 @@ async function main(): Promise<void> {
   const assetsDir = path.join(process.cwd(), 'assets', 'thumbnails');
   let uploadedCount = 0;
 
-  const candidates: Array<{ ext: string; contentType: 'image/jpeg' | 'image/png' }> = [
-    { ext: '.jpg', contentType: 'image/jpeg' },
-    { ext: '.jpeg', contentType: 'image/jpeg' },
-    { ext: '.png', contentType: 'image/png' },
-  ];
-
   for (const articleType of THUMBNAIL_ARTICLE_TYPES) {
     if (!forceReupload && store.urls[articleType]) {
       console.log(`⏭ [${articleType}] 既にアップロード済み: ${store.urls[articleType]}`);
       continue;
     }
 
-    let matched: { filePath: string; contentType: 'image/jpeg' | 'image/png' } | null = null;
-    for (const candidate of candidates) {
-      const candidatePath = path.join(assetsDir, `${articleType}${candidate.ext}`);
-      if (fs.existsSync(candidatePath)) {
-        matched = { filePath: candidatePath, contentType: candidate.contentType };
-        break;
-      }
-    }
-
+    const matched = findLocalThumbnailFile(articleType);
     if (!matched) {
-      console.warn(`⚠ [${articleType}] 画像ファイルが見つかりません: ${assetsDir}/${articleType}.(jpg|jpeg|png)`);
+      console.warn(`⚠ [${articleType}] 画像ファイルが見つかりません: ${assetsDir}/${articleType}.(jpg|jpeg|png|webp)`);
       continue;
     }
 

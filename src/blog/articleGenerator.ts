@@ -2806,11 +2806,16 @@ export async function generateBlogArticle(
   };
 
   if (ANIME_GAME_TYPES.has(requestedType)) {
+    const eyecatchUrl =
+      options.eyecatchUrl !== undefined
+        ? options.eyecatchUrl
+        : getThumbnailUrlForArticleType(requestedType);
     let mediaDraft = await generateAnimeGameArticle({
       articleType: requestedType as AnimeGameArticleType,
       asOfDateJst,
       affiliateConfig,
       geminiOptions: options.geminiOptions,
+      eyecatchUrl,
     });
     if (affiliateConfig.valueCommerceSid && affiliateConfig.valueCommercePid) {
       const vcBeacon = `<img src="https://ad.jp.ap.valuecommerce.com/servlet/gifbanner?sid=${encodeURIComponent(affiliateConfig.valueCommerceSid)}&amp;pid=${encodeURIComponent(affiliateConfig.valueCommercePid)}" width="1" height="1" alt="" style="width:1px;height:1px;border:0;display:inline;" />`;

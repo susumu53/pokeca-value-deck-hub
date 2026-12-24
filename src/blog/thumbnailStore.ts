@@ -22,7 +22,54 @@ export const THUMBNAIL_ARTICLE_TYPES: readonly BlogArticleType[] = [
   'card-valuation',
   'asset-history',
   'daily-market',
+  'anime-morning-digest',
+  'anime-composite-ranking',
+  'anime-vod-broadcast-guide',
+  'upcoming-anime-watchlist',
+  'anime-niconico-netflix-trend',
+  'game-streamer-popular',
+  'game-hidden-gems-and-sales',
+  'game-want-to-play-radar',
+  'game-streamer-buzz-digest',
+  'weekly-anime-game-wrapup',
 ] as const;
+
+export const LOCAL_THUMBNAIL_CANDIDATES: ReadonlyArray<{
+  ext: string;
+  contentType: 'image/jpeg' | 'image/png' | 'image/webp';
+}> = [
+  { ext: '.jpg', contentType: 'image/jpeg' },
+  { ext: '.jpeg', contentType: 'image/jpeg' },
+  { ext: '.png', contentType: 'image/png' },
+  { ext: '.webp', contentType: 'image/webp' },
+];
+
+export function findLocalThumbnailFile(
+  articleType: BlogArticleType,
+  rootDir: string = process.cwd(),
+): { filePath: string; contentType: 'image/jpeg' | 'image/png' | 'image/webp' } | null {
+  const assetsDir = path.join(rootDir, 'assets', 'thumbnails');
+  for (const candidate of LOCAL_THUMBNAIL_CANDIDATES) {
+    const candidatePath = path.join(assetsDir, `${articleType}${candidate.ext}`);
+    if (fs.existsSync(candidatePath)) {
+      return { filePath: candidatePath, contentType: candidate.contentType };
+    }
+  }
+  return null;
+}
+
+function isAnimeArticleType(articleType: BlogArticleType): boolean {
+  return articleType.startsWith('anime-') || articleType === 'upcoming-anime-watchlist';
+}
+
+function isStreamerGameArticleType(articleType: BlogArticleType): boolean {
+  return (
+    articleType === 'game-streamer-popular' ||
+    articleType === 'game-hidden-gems-and-sales' ||
+    articleType === 'game-want-to-play-radar' ||
+    articleType === 'game-streamer-buzz-digest'
+  );
+}
 
 export function readThumbnailStore(
   filePath: string = DEFAULT_THUMBNAILS_PATH,
@@ -62,6 +109,27 @@ export function getThumbnailUrlForArticleType(
   }
   if (articleType === 'exit-strategy' && store.urls['spread-exit']) {
     return store.urls['spread-exit'] ?? null;
+  }
+  if (isAnimeArticleType(articleType)) {
+    return (
+      store.urls['anime-composite-ranking'] ??
+      store.urls['anime-morning-digest'] ??
+      null
+    );
+  }
+  if (isStreamerGameArticleType(articleType)) {
+    return (
+      store.urls['game-streamer-popular'] ??
+      store.urls['game-hidden-gems-and-sales'] ??
+      null
+    );
+  }
+  if (articleType === 'weekly-anime-game-wrapup') {
+    return (
+      store.urls['anime-composite-ranking'] ??
+      store.urls['game-streamer-popular'] ??
+      null
+    );
   }
   return store.urls['daily-market'] ?? null;
 }

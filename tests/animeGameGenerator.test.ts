@@ -123,4 +123,45 @@ describe('animeGameGenerator and integrated routing', () => {
     expect(deckWrapper.categoryName).toBe('ポケモン');
     expect(deckWrapper.compliance.valid).toBe(true);
   });
+
+  it('renders eyecatchUrl as the very first <img> before any ValueCommerce beacon and rejects forbidden URLs', async () => {
+    const thumbUrl = 'https://livedoor.blogimg.jp/ranking000-kmxqorh8/imgs/a/b/anime-test.png';
+    const withThumb = await generateBlogArticle({
+      articleType: 'anime-composite-ranking',
+      asOfDateJst: '2026-12-24',
+      eyecatchUrl: thumbUrl,
+      affiliateConfig: {
+        ...EMPTY_AFFILIATE_CONFIG,
+        valueCommerceSid: '3791170',
+        valueCommercePid: '999999999',
+      },
+      geminiOptions: { enableAi: false },
+    });
+
+    expect(withThumb.compliance.valid).toBe(true);
+    const firstImgMatch = withThumb.htmlBody.match(/<img\b[^>]*>/i);
+    expect(firstImgMatch).not.toBeNull();
+    expect(firstImgMatch![0]).toContain('ag-eyecatch-img');
+    expect(firstImgMatch![0]).toContain(`src="${thumbUrl}"`);
+    expect(withThumb.htmlBody.indexOf(thumbUrl)).toBeLessThan(
+      withThumb.htmlBody.indexOf('valuecommerce.com/servlet/gifbanner'),
+    );
+
+    const withoutThumb = await generateBlogArticle({
+      articleType: 'anime-composite-ranking',
+      asOfDateJst: '2026-12-24',
+      eyecatchUrl: null,
+      geminiOptions: { enableAi: false },
+    });
+    expect(withoutThumb.compliance.valid).toBe(true);
+    expect(withoutThumb.htmlBody).not.toContain('ag-eyecatch-img');
+
+    const withForbiddenThumb = await generateBlogArticle({
+      articleType: 'anime-composite-ranking',
+      asOfDateJst: '2026-12-24',
+      eyecatchUrl: 'https://cdn.annict.com/works/999.jpg',
+      geminiOptions: { enableAi: false },
+    });
+    expect(withForbiddenThumb.compliance.valid).toBe(false);
+  });
 });

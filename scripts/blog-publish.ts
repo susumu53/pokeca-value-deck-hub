@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { generateBlogArticle } from '@/blog/articleGenerator';
+import { generateBlogArticle, resolveAutoArticleType } from '@/blog/articleGenerator';
 import { getArgValue, loadEnvLocal } from '@/blog/envLoader';
 import { renderPreviewDocument } from '@/blog/htmlTemplates';
 import {
@@ -16,7 +16,13 @@ import {
   readPublishHistory,
   writePublishHistory,
 } from '@/blog/publishHistory';
+import {
+  resolveEffectiveSlot,
+  resolveScheduledArticleType,
+} from '@/blog/scheduleRouter';
+import { resolveThumbnailInput } from '@/blog/thumbnailUploader';
 import { BlogArticleType, PublishSlot } from '@/blog/types';
+import { getJstDateString } from '@/lib/financialMetrics';
 
 loadEnvLocal(process.cwd());
 
@@ -31,6 +37,7 @@ const slotArg = getArgValue(args, '--slot=') as PublishSlot | undefined;
 const cardArg = getArgValue(args, '--card=');
 const deckArg = getArgValue(args, '--deck=');
 const dateArg = getArgValue(args, '--date=');
+const thumbnailArg = getArgValue(args, '--thumbnail=');
 
 async function main(): Promise<void> {
   if (shouldSync) {
@@ -38,13 +45,64 @@ async function main(): Promise<void> {
     execFileSync('node', ['scripts/sync-all.mjs'], { stdio: 'inherit' });
   }
 
+  const livedoorId = (process.env.LIVEDOOR_ID ?? '').trim();
+  const apiKey = (process.env.LIVEDOOR_API_KEY ?? '').trim();
+  const blogId =
+    (process.env.LIVEDOOR_BLOG_ID ?? DEFAULT_LIVEDOOR_BLOG_ID).trim() ||
+    DEFAULT_LIVEDOOR_BLOG_ID;
+  const blogUrl =
+    (process.env.LIVEDOOR_BLOG_URL ?? DEFAULT_LIVEDOOR_BLOG_URL).trim() ||
+    DEFAULT_LIVEDOOR_BLOG_URL;
+  const atomPubBaseUrl =
+    (process.env.LIVEDOOR_ATOMPUB_BASE ?? DEFAULT_LIVEDOOR_ATOMPUB_BASE).trim() ||
+    DEFAULT_LIVEDOOR_ATOMPUB_BASE;
+
+  if (!isDryRun && (!livedoorId || !apiKey)) {
+    console.error('');
+    console.error('❌ LIVEDOOR_ID または LIVEDOOR_API_KEY が未設定のため自動投稿できません。');
+    console.error('   .env.local（ローカル実行）または GitHub Secrets（定期実行）に以下を設定してください:');
+    console.error('     LIVEDOOR_ID=あなたのlivedoor ID');
+    console.error('     LIVEDOOR_API_KEY=AtomPub用APIキー');
+    console.error(`     LIVEDOOR_BLOG_ID=${blogId}`);
+    console.error(`     LIVEDOOR_BLOG_URL=${blogUrl}`);
+    process.exit(1);
+  }
+
+  const client =
+    !isDryRun && livedoorId && apiKey
+      ? new LivedoorAtomPubClient({
+          livedoorId,
+          apiKey,
+          blogId,
+          blogUrl,
+          atomPubBaseUrl,
+        })
+      : undefined;
+
+  const targetDateJst = dateArg ?? getJstDateString();
+  const effectiveSlot = slotArg ? resolveEffectiveSlot(slotArg) : undefined;
+  const targetArticleType: BlogArticleType =
+    typeArg === 'auto'
+      ? effectiveSlot
+        ? resolveScheduledArticleType(targetDateJst, effectiveSlot)
+        : resolveAutoArticleType(targetDateJst)
+      : typeArg;
+
+  const resolvedThumb = await resolveThumbnailInput({
+    thumbnailArg,
+    articleType: targetArticleType,
+    client,
+    isDryRun,
+  });
+
   const history = readPublishHistory();
   const article = await generateBlogArticle({
     articleType: typeArg,
     slot: slotArg,
     targetCardId: cardArg,
     targetDeckSlug: deckArg,
-    asOfDateJst: dateArg,
+    asOfDateJst: targetDateJst,
+    eyecatchUrl: resolvedThumb.eyecatchUrl ?? undefined,
     history,
     geminiOptions: {
       enableAi: !noAi,
@@ -71,6 +129,7 @@ async function main(): Promise<void> {
   console.log(`  タイトル   : ${article.title}`);
   console.log(`  カテゴリ   : ${article.categoryName}`);
   console.log(`  種別       : ${article.articleType}`);
+  console.log(`  サムネイル : ${resolvedThumb.eyecatchUrl ?? 'なし'} (${resolvedThumb.note})`);
   console.log(`  解説生成   : ${article.generatedBy}${article.model ? ` (${article.model})` : ''}`);
   console.log(`  公開モード : ${isDryRun ? 'DRY-RUN (送信なし)' : isDraft ? '下書き (draft)' : '即時公開 (publish)'}`);
   console.log(`  重複キー   : ${article.dedupeKey}`);
@@ -81,43 +140,13 @@ async function main(): Promise<void> {
     return;
   }
 
-  if (isDryRun) {
+  if (isDryRun || !client) {
     console.log('✅ DRY-RUN 完了: コンプライアンス検証・重複チェックともに正常です（Livedoorへの送信はスキップしました）。');
     return;
   }
 
-  const livedoorId = (process.env.LIVEDOOR_ID ?? '').trim();
-  const apiKey = (process.env.LIVEDOOR_API_KEY ?? '').trim();
-  const blogId =
-    (process.env.LIVEDOOR_BLOG_ID ?? DEFAULT_LIVEDOOR_BLOG_ID).trim() ||
-    DEFAULT_LIVEDOOR_BLOG_ID;
-  const blogUrl =
-    (process.env.LIVEDOOR_BLOG_URL ?? DEFAULT_LIVEDOOR_BLOG_URL).trim() ||
-    DEFAULT_LIVEDOOR_BLOG_URL;
-  const atomPubBaseUrl =
-    (process.env.LIVEDOOR_ATOMPUB_BASE ?? DEFAULT_LIVEDOOR_ATOMPUB_BASE).trim() ||
-    DEFAULT_LIVEDOOR_ATOMPUB_BASE;
-
-  if (!livedoorId || !apiKey) {
-    console.error('');
-    console.error('❌ LIVEDOOR_ID または LIVEDOOR_API_KEY が未設定のため自動投稿できません。');
-    console.error('   .env.local（ローカル実行）または GitHub Secrets（定期実行）に以下を設定してください:');
-    console.error('     LIVEDOOR_ID=あなたのlivedoor ID');
-    console.error('     LIVEDOOR_API_KEY=AtomPub用APIキー');
-    console.error(`     LIVEDOOR_BLOG_ID=${blogId}`);
-    console.error(`     LIVEDOOR_BLOG_URL=${blogUrl}`);
-    process.exit(1);
-  }
-
   console.log('');
   console.log(`=== Step 3: Livedoor AtomPub 投稿 (${blogUrl} / ID: ${blogId}) ===`);
-  const client = new LivedoorAtomPubClient({
-    livedoorId,
-    apiKey,
-    blogId,
-    blogUrl,
-    atomPubBaseUrl,
-  });
 
   const publishFlag = !isDraft;
   const result = await client.publishArticle({

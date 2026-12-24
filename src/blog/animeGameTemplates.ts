@@ -23,6 +23,18 @@ import {
   YoutubeStreamerVideoItem,
 } from '@/types/animeGame';
 
+export function renderMediaEyecatchBanner(
+  imageUrl: string,
+  altText: string,
+  eyebrow: string,
+  accentHex = '#6366f1',
+): string {
+  return `<div class="ag-eyecatch" style="margin:0 0 16px 0;border-radius:12px;overflow:hidden;border:2px solid ${escapeHtml(accentHex)};background:#0f172a;box-shadow:0 6px 20px rgba(15,23,42,0.22);">
+  <img class="ag-eyecatch-img" src="${escapeHtml(imageUrl)}" alt="${escapeHtml(altText)}" width="1280" height="720" style="display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;" />
+  <div style="padding:7px 14px;background:#0f172a;color:#e2e8f0;font-size:11px;font-weight:700;letter-spacing:0.06em;">${escapeHtml(eyebrow)}</div>
+</div>`;
+}
+
 export function renderMediaHeroBanner(
   eyebrow: string,
   title: string,

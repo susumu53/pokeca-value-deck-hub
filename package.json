@@ -23,6 +23,8 @@
     "sync:all": "node scripts/sync-all.mjs",
     "livedoor:check": "tsx scripts/livedoor-check.ts",
     "livedoor:thumbnails": "tsx scripts/sync-livedoor-thumbnails.ts",
+    "livedoor:backfill-media": "tsx scripts/backfill-thumbnails.ts --only-media",
+    "thumbnails:generate": "node scripts/generate-local-thumbnails.mjs --only-missing",
     "blog:generate": "tsx scripts/blog-generate.ts",
     "blog:publish": "tsx scripts/blog-publish.ts",
     "blog:morning": "tsx scripts/blog-publish.ts --slot=morning",
