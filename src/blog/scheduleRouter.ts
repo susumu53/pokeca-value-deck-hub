@@ -38,17 +38,18 @@ export function getIsoWeekNumber(dateJst: string): number {
   return Math.ceil(((target.getTime() - yearStart.getTime()) / 86400000 + 1) / 7);
 }
 
+export const UNIFIED_POKEMON_CATEGORY = 'ポケモン';
+
 const POKECA_MARKET_ROTATION: readonly PokecaLegacyArticleType[] = [
   'high-value-ranking',
   'catalyst-watchlist',
-  'grading-spread',
-  'spread-exit',
+  'intel-digest',
 ];
 
 const POKECA_DECK_ROTATION: readonly PokecaLegacyArticleType[] = [
-  'deck-cost-analysis',
   'deck-guide',
-  'intel-digest',
+  'deck-cost-analysis',
+  'card-valuation',
 ];
 
 const POKECA_SPOTLIGHT_ROTATION: readonly PokecaLegacyArticleType[] = [
@@ -112,17 +113,17 @@ export function resolveScheduledArticleType(
       return 'game-streamer-popular';
     case 2: // Tue
       return 'game-hidden-gems-and-sales';
-    case 3: // Wed
+    case 3: // Wed — ポケモン統合枠①（相場・注目・環境ニュース）
       return 'game-pokeca-market';
     case 4: // Thu
       return 'game-want-to-play-radar';
     case 5: // Fri
       return 'game-streamer-buzz-digest';
-    case 6: // Sat
-      return 'game-pokeca-deck';
-    case 0: // Sun
+    case 6: // Sat — 週末の配信人気ゲーム特集
+      return 'game-streamer-popular';
+    case 0: // Sun — ポケモン統合枠②（デッキ構築・解説・注目カード）
     default:
-      return 'game-pokeca-spotlight';
+      return 'game-pokeca-deck';
   }
 }
 

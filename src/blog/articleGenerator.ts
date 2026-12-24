@@ -19,6 +19,7 @@ import {
   resolveEffectiveSlot,
   resolvePokecaRotationType,
   resolveScheduledArticleType,
+  UNIFIED_POKEMON_CATEGORY,
 } from '@/blog/scheduleRouter';
 import {
   renderBookoffBuybackSection,
@@ -135,9 +136,9 @@ export const ARTICLE_CATEGORY_MAP: Record<BlogArticleType, string> = {
   'game-want-to-play-radar': 'やってみたい新作・体験版',
   'game-streamer-buzz-digest': '隠れた名作・面白いゲーム',
   'weekly-anime-game-wrapup': '週次トレンドまとめ',
-  'game-pokeca-market': '高額ランキング',
-  'game-pokeca-deck': 'デッキ構築コスト',
-  'game-pokeca-spotlight': '個別銘柄分析',
+  'game-pokeca-market': UNIFIED_POKEMON_CATEGORY,
+  'game-pokeca-deck': UNIFIED_POKEMON_CATEGORY,
+  'game-pokeca-spotlight': UNIFIED_POKEMON_CATEGORY,
 };
 
 export const DEFAULT_LEAD_CARD_BY_TYPE: Partial<Record<BlogArticleType, string>> = {
@@ -3066,6 +3067,7 @@ export async function generateBlogArticle(
     const slotLabel = effectiveSlot ?? 'evening';
     draftArticle = {
       ...draftArticle,
+      categoryName: UNIFIED_POKEMON_CATEGORY,
       slot: slotLabel,
       domain: 'pokeca',
       dedupeKey: buildSlotDedupeKey(

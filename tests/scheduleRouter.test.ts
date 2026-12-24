@@ -29,33 +29,32 @@ describe('scheduleRouter', () => {
     expect(resolveScheduledArticleType('2026-12-27', 'morning')).toBe('weekly-anime-game-wrapup');
   });
 
-  it('routes Mon-Sun evening slot to streamer-driven games and integrated pokeca slots', () => {
+  it('routes Mon-Sun evening slot to 5 streamer-driven games and 2 curated pokemon slots', () => {
     expect(resolveScheduledArticleType('2026-12-21', 'evening')).toBe('game-streamer-popular');
     expect(resolveScheduledArticleType('2026-12-22', 'evening')).toBe('game-hidden-gems-and-sales');
     expect(resolveScheduledArticleType('2026-12-23', 'evening')).toBe('game-pokeca-market');
     expect(resolveScheduledArticleType('2026-12-24', 'evening')).toBe('game-want-to-play-radar');
     expect(resolveScheduledArticleType('2026-12-25', 'evening')).toBe('game-streamer-buzz-digest');
-    expect(resolveScheduledArticleType('2026-12-26', 'evening')).toBe('game-pokeca-deck');
-    expect(resolveScheduledArticleType('2026-12-27', 'evening')).toBe('game-pokeca-spotlight');
+    expect(resolveScheduledArticleType('2026-12-26', 'evening')).toBe('game-streamer-popular');
+    expect(resolveScheduledArticleType('2026-12-27', 'evening')).toBe('game-pokeca-deck');
   });
 
   it('rotates integrated pokeca wrapper types deterministically by ISO week', () => {
     const marketTypes = new Set([
-      resolvePokecaRotationType('game-pokeca-market', '2026-12-02'),
       resolvePokecaRotationType('game-pokeca-market', '2026-12-09'),
       resolvePokecaRotationType('game-pokeca-market', '2026-12-16'),
       resolvePokecaRotationType('game-pokeca-market', '2026-12-23'),
     ]);
     expect(marketTypes).toEqual(
-      new Set(['high-value-ranking', 'catalyst-watchlist', 'grading-spread', 'spread-exit']),
+      new Set(['high-value-ranking', 'catalyst-watchlist', 'intel-digest']),
     );
 
     const deckTypes = new Set([
-      resolvePokecaRotationType('game-pokeca-deck', '2026-12-05'),
-      resolvePokecaRotationType('game-pokeca-deck', '2026-12-12'),
-      resolvePokecaRotationType('game-pokeca-deck', '2026-12-19'),
+      resolvePokecaRotationType('game-pokeca-deck', '2026-12-06'),
+      resolvePokecaRotationType('game-pokeca-deck', '2026-12-13'),
+      resolvePokecaRotationType('game-pokeca-deck', '2026-12-20'),
     ]);
-    expect(deckTypes).toEqual(new Set(['deck-cost-analysis', 'deck-guide', 'intel-digest']));
+    expect(deckTypes).toEqual(new Set(['deck-guide', 'deck-cost-analysis', 'card-valuation']));
 
     const spotlightTypes = new Set([
       resolvePokecaRotationType('game-pokeca-spotlight', '2026-12-06'),

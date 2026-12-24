@@ -12,16 +12,15 @@
 - 土：`anime-niconico-netflix-trend`（`アニメ話題・トレンド` — ニコニコ熱量×Netflix週間Top 10）
 - 日：`weekly-anime-game-wrapup`（`週次トレンドまとめ` — アニメ×ゲーム×ポケカ横断）
 
-### 夜便（JST 20:00 / UTC `0 11 * * *` / `--slot=evening`）— ゲーム統合軸（配信者起点＋ポケカ統合）
-- 月：`game-streamer-popular`（`配信人気ゲーム` — 案件ノイズ除去×Steam実同接＋YouTube独立枠）
+### 夜便（JST 20:00 / UTC `0 11 * * *` / `--slot=evening`）— ゲーム統合軸（一般ゲーム週5＋ポケモン統合週2）
+- 月・土：`game-streamer-popular`（`配信人気ゲーム` — 案件ノイズ除去×Steam実同接＋YouTube独立枠）
 - 火：`game-hidden-gems-and-sales`（`隠れた名作・面白いゲーム` — Steam `appreviewhistogram` 好評率×セール）
-- 水：`game-pokeca-market`（**ポケカ統合枠①**：`high-value-ranking` → `catalyst-watchlist` → `grading-spread` → `spread-exit`）
+- 水：`game-pokeca-market`（カテゴリ **`ポケモン`** 統一 — 週替わりで `high-value-ranking` → `catalyst-watchlist` → `intel-digest`）
 - 木：`game-want-to-play-radar`（`やってみたい新作・体験版` — 体験版・近日登場・メディア初報）
 - 金：`game-streamer-buzz-digest`（`隠れた名作・面白いゲーム` — 週末プレイ向け配信・ニコニコ実況・セール）
-- 土：`game-pokeca-deck`（**ポケカ統合枠②**：`deck-cost-analysis` → `deck-guide` → `intel-digest`）
-- 日：`game-pokeca-spotlight`（**ポケカ統合枠③**：`card-valuation` → `asset-history` → `high-value-report`）
+- 日：`game-pokeca-deck`（カテゴリ **`ポケモン`** 統一 — 週替わりで `deck-guide` → `deck-cost-analysis` → `card-valuation`）
 
-従来のポケカ12種も `--type=<旧種別>` 指定で引き続き個別実行できます。
+従来のポケカ12種も `--type=<旧種別>` 指定で引き続き個別実行できます（`--slot` 指定時はカテゴリが `ポケモン` に統一されます）。
 
 ## 2026年API規約・著作権ガードレール
 - **YouTube Data API v3 / 無料RSS**：`search.list` 不使用、無料RSS（0ユニット）＋任意 `videos.list` 50件一括照会。配信者間合算・他プラットフォーム合算スコアを禁止し、`data-youtube-section="standalone"` で独立表示（30暦日TTL管理）。

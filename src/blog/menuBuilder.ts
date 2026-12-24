@@ -4,7 +4,6 @@ import {
   EMPTY_AFFILIATE_CONFIG,
   getBuybackAffiliateOffers,
   getGamingGearOffers,
-  getProtectionGearOffers,
   getVodAffiliateOffers,
   wrapYahooAffiliateUrl,
 } from '@/blog/affiliate';
@@ -91,7 +90,7 @@ export const FEATURED_MENU_ITEMS: readonly NavMenuItem[] = [
     id: 'pokemon',
     label: 'ポケモン',
     icon: '🃏',
-    categoryName: '高額ランキング',
+    categoryName: 'ポケモン',
     badge: 'POKE',
     pillar: 'pokeca',
   },
@@ -104,11 +103,15 @@ export function extractLivedoorCategoryMap(html: string): Record<string, string>
 
   const map: Record<string, string> = {};
   const regex =
-    /<a\b[^>]*href=["'](https?:\/\/[^"']*\/archives\/cat_\d+\.html)["'][^>]*>([\s\S]*?)<\/a>/gi;
+    /<a\b([^>]*)href=["'](https?:\/\/[^"']*\/archives\/cat_\d+\.html)["']([^>]*)>([\s\S]*?)<\/a>/gi;
 
   for (const match of sanitizedHtml.matchAll(regex)) {
-    const url = match[1].trim();
-    const rawText = match[2].replace(/<[^>]+>/g, '').trim();
+    const attrs = `${match[1]} ${match[3]}`;
+    if (/pk-gnav-(?:link|sublink)/i.test(attrs) || /data-pillar=/i.test(attrs)) {
+      continue;
+    }
+    const url = match[2].trim();
+    const rawText = match[4].replace(/<[^>]+>/g, '').trim();
     const cleanName = rawText.replace(/\s*\(\d+\)\s*$/, '').trim();
     if (cleanName && !map[cleanName]) {
       map[cleanName] = url;
@@ -715,7 +718,6 @@ export function buildAffiliateSidebarWidgetHtml(
   const vodOffers = getVodAffiliateOffers(config);
   const gameGearOffers = getGamingGearOffers(config);
   const buybackOffers = getBuybackAffiliateOffers(config);
-  const gearOffers = getProtectionGearOffers(config, 'collectible');
   const cardSearchYahoo = wrapYahooAffiliateUrl(
     'https://shopping.yahoo.co.jp/search?p=' + encodeURIComponent('ポケモンカード シングル'),
     config,
@@ -746,28 +748,18 @@ export function buildAffiliateSidebarWidgetHtml(
     })
     .join('\n  ');
 
-  const gearItemsHtml = gearOffers
-    .map(
-      (gear) =>
-        `<div style="padding:7px 9px;margin-bottom:6px;background:#ffffff;border:1px solid #e2e8f0;border-radius:6px;"><div style="font-size:11.5px;font-weight:700;color:#0f172a;margin-bottom:4px;">${escapeHtml(gear.name)}</div><div style="display:flex;gap:5px;"><a href="${escapeHtml(gear.amazonUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="flex:1;text-align:center;padding:3px 0;background:#fffbeb;color:#b45309;border:1px solid #fcd34d;border-radius:4px;font-size:10.5px;font-weight:700;text-decoration:none;">Amazon</a><a href="${escapeHtml(gear.yahooUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="flex:1;text-align:center;padding:3px 0;background:#fef2f2;color:#b91c1c;border:1px solid #fca5a5;border-radius:4px;font-size:10.5px;font-weight:700;text-decoration:none;">Yahoo!</a></div></div>`,
-    )
-    .join('\n  ');
-
   return `<div class="pk-affiliate-widget" style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:12px;font-family:sans-serif;">
   <div style="font-size:10px;color:#64748b;margin-bottom:6px;">※PR（アフィリエイト広告を含みます）</div>
   <div style="font-size:13px;font-weight:800;color:#0f172a;border-left:4px solid #6366f1;padding-left:8px;margin-bottom:8px;">📺 アニメ配信VOD（見逃し視聴）</div>
   ${vodItemsHtml}
   <div style="font-size:13px;font-weight:800;color:#0f172a;border-left:4px solid #0284c7;padding-left:8px;margin:12px 0 8px 0;">🎮 ゲーム・配信向け周辺機器</div>
   ${gameGearHtml}
-  <div style="font-size:13px;font-weight:800;color:#0f172a;border-left:4px solid #f59e0b;padding-left:8px;margin:12px 0 8px 0;">💰 ポケカ宅配買取（ゲーム統合）</div>
+  <div style="font-size:13px;font-weight:800;color:#0f172a;border-left:4px solid #f59e0b;padding-left:8px;margin:12px 0 8px 0;">🃏 ポケモン・トレカ関連</div>
   ${buybackItemsHtml}
-  <div style="font-size:13px;font-weight:800;color:#0f172a;border-left:4px solid #2563eb;padding-left:8px;margin:12px 0 8px 0;">🛒 ECモールで最安カードを探す</div>
-  <div style="display:flex;gap:6px;margin-bottom:12px;">
-    <a href="${escapeHtml(cardSearchYahoo)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="flex:1;text-align:center;padding:7px 4px;background:#fef2f2;color:#b91c1c;border:1px solid #fca5a5;border-radius:5px;font-size:11.5px;font-weight:700;text-decoration:none;">Yahoo!</a>
-    <a href="${escapeHtml(cardSearchAmazon)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="flex:1;text-align:center;padding:7px 4px;background:#fffbeb;color:#b45309;border:1px solid #fcd34d;border-radius:5px;font-size:11.5px;font-weight:700;text-decoration:none;">Amazon</a>
+  <div style="display:flex;gap:6px;margin-top:8px;">
+    <a href="${escapeHtml(cardSearchYahoo)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="flex:1;text-align:center;padding:6px 4px;background:#fef2f2;color:#b91c1c;border:1px solid #fca5a5;border-radius:5px;font-size:11px;font-weight:700;text-decoration:none;">Yahoo!で探す</a>
+    <a href="${escapeHtml(cardSearchAmazon)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="flex:1;text-align:center;padding:6px 4px;background:#fffbeb;color:#b45309;border:1px solid #fcd34d;border-radius:5px;font-size:11px;font-weight:700;text-decoration:none;">Amazonで探す</a>
   </div>
-  <div style="font-size:13px;font-weight:800;color:#0f172a;border-left:4px solid #059669;padding-left:8px;margin:0 0 8px 0;">🛡️ カード傷・反り防止グッズ</div>
-  ${gearItemsHtml}
   <div style="margin-top:12px;padding-top:8px;border-top:1px solid #e2e8f0;font-size:10.5px;line-height:1.5;color:#64748b;">
     当ブログは非公式ファンメディアです。出典表記・プライバシーポリシー・削除要請窓口は各記事末尾およびブログ案内をご参照ください。
   </div>

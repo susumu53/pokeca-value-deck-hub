@@ -84,7 +84,18 @@ describe('animeGameGenerator and integrated routing', () => {
     });
     expect(marketWrapper.slot).toBe('evening');
     expect(marketWrapper.domain).toBe('pokeca');
+    expect(marketWrapper.categoryName).toBe('ポケモン');
     expect(marketWrapper.compliance.valid).toBe(true);
     expect(marketWrapper.dedupeKey).toContain('2026-12-23:evening:');
+
+    const deckWrapper = await generateBlogArticle({
+      articleType: 'game-pokeca-deck',
+      asOfDateJst: '2026-12-27',
+      geminiOptions: { enableAi: false },
+    });
+    expect(deckWrapper.slot).toBe('evening');
+    expect(deckWrapper.domain).toBe('pokeca');
+    expect(deckWrapper.categoryName).toBe('ポケモン');
+    expect(deckWrapper.compliance.valid).toBe(true);
   });
 });

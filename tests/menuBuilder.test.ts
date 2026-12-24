@@ -48,14 +48,14 @@ describe('menuBuilder', () => {
     const html = buildGlobalNavMenuHtml(
       {
         今期アニメランキング: 'https://pokmon.doorblog.jp/archives/cat_290001.html',
-        高額ランキング: 'https://pokmon.doorblog.jp/archives/cat_281295.html',
+        ポケモン: 'https://pokmon.doorblog.jp/archives/cat_290002.html',
       },
       'https://pokmon.doorblog.jp/',
     );
 
     expect(html).toContain('href="https://pokmon.doorblog.jp/"');
     expect(html).toContain('href="https://pokmon.doorblog.jp/archives/cat_290001.html"');
-    expect(html).toContain('href="https://pokmon.doorblog.jp/archives/cat_281295.html"');
+    expect(html).toContain('href="https://pokmon.doorblog.jp/archives/cat_290002.html"');
     expect(html).toContain(
       `href="https://pokmon.doorblog.jp/search?q=${encodeURIComponent('配信人気ゲーム')}"`,
     );
@@ -78,6 +78,7 @@ describe('menuBuilder', () => {
     expect(html).toContain('flex-wrap: wrap');
     const navOnly = html.match(/<nav[\s\S]*?<\/nav>/)?.[0] ?? '';
     expect(navOnly.match(/data-pillar="pokeca"/g)?.length).toBe(1);
+    expect(navOnly).toContain('data-cat="ポケモン"');
     expect(html).not.toContain('ポケカ高額TOP');
     expect(html).not.toContain('デッキ構築費');
     expect(html).not.toContain('注目・高騰予兆');
@@ -111,7 +112,9 @@ describe('menuBuilder', () => {
     expect(widget).toContain('pk-affiliate-widget');
     expect(widget).toContain('アニメ配信VOD');
     expect(widget).toContain('ゲーム・配信向け周辺機器');
+    expect(widget).toContain('ポケモン・トレカ関連');
     expect(widget).toContain('トレトク');
+    expect(widget).not.toContain('カード傷・反り防止グッズ');
     expect(widget).toContain('非公式ファンメディア');
     expect(widget).toContain('rel="sponsored nofollow noopener noreferrer"');
   });
