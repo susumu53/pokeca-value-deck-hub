@@ -1,6 +1,17 @@
 {
   "records": [
     {
+      "publishedAt": "2026-12-24T10:06:38.149Z",
+      "asOfDateJst": "2026-12-24",
+      "articleType": "game-streamer-popular",
+      "dedupeKey": "2026-12-24:evening:game-streamer-popular",
+      "title": "【2026-12-24】ゲーム配信で今人気のタイトルTOP10｜案件ノイズ除去×Steam実同接比較",
+      "categoryName": "配信人気ゲーム",
+      "postId": "18518766",
+      "postUrl": "https://pokmon.doorblog.jp/archives/18518766.html",
+      "publishMode": "draft"
+    },
+    {
       "publishedAt": "2026-12-24T10:04:16.589Z",
       "asOfDateJst": "2026-12-24",
       "articleType": "anime-composite-ranking",

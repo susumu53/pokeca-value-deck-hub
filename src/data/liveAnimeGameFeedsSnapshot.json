@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-24T10:02:05.547Z",
+  "fetchedAt": "2026-12-24T10:05:04.287Z",
   "sourceCount": 11,
   "statuses": [
     {
@@ -28,9 +28,8 @@
       "sourceId": "gnews-anime-season",
       "sourceName": "Googleニュース（今期・映画アニメ）",
       "sourceCategory": "anime",
-      "ok": false,
-      "itemCount": 0,
-      "error": "HTTP 429"
+      "ok": true,
+      "itemCount": 10
     },
     {
       "sourceId": "4gamer-all",
@@ -83,6 +82,24 @@
     }
   ],
   "animeItems": [
+    {
+      "sourceId": "animeanime",
+      "sourceName": "アニメ！アニメ！",
+      "sourceCategory": "anime",
+      "title": "2026年も米津玄師は強かった！「IRIS OUT」年間19冠、『薬屋のひとりごと』主題歌はオリコン史上初の10年連続1位 締めくりは特番で？",
+      "link": "https://animeanime.jp/article/2026/12/24/105936.html",
+      "publishedAt": "2026-12-24T10:02:32.000Z",
+      "summary": "米津玄師の『チェンソーマン レゼ篇』主題歌「IRIS OUT」が、2026年の年間チャートで19冠を獲得。『薬屋のひとりごと』劇場版の主題歌「春が灯り」も初週4冠を達成した。"
+    },
+    {
+      "sourceId": "animeanime",
+      "sourceName": "アニメ！アニメ！",
+      "sourceCategory": "anime",
+      "title": "金曜ロードショー、4週連続『ハリー・ポッター』放送！ 1月29日“原点”からスタート",
+      "link": "https://animeanime.jp/article/2026/12/24/105935.html",
+      "publishedAt": "2026-12-24T10:00:03.000Z",
+      "summary": "日本テレビ系金曜ロードショーでは、来年1月29日（金）から4週連続で『ハリー・ポッター』シリーズを放送することが決定した。"
+    },
     {
       "sourceId": "animeanime",
       "sourceName": "アニメ！アニメ！",
@@ -165,6 +182,15 @@
       "summary": "アニメ！アニメ！では毎年恒例の「クリスマスを一緒に過ごしたいキャラは？」と題した読者アンケートを実施しました。本記事では男性キャラクターの結果を発表します。"
     },
     {
+      "sourceId": "gnews-anime-season",
+      "sourceName": "Googleニュース（今期・映画アニメ）",
+      "sourceCategory": "anime",
+      "title": "シリーズ始まりの物語をアニメ化！ 『一騎当千 Archetype Advent』2027年放送決定！ - 電撃オンライン",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5zNEFXdWdaaWtSaDRoUzVKOGxralRhU3kzelNaOUFTMUlPalhUVFU0OUFmaFdZbldEU2o1V0NJOUJMOU1VbTl6R3NvTllTRHBIbXhoTXp3VldGZw?oc=5",
+      "publishedAt": "2026-12-24T08:33:00.000Z",
+      "summary": "シリーズ始まりの物語をアニメ化！ 『一騎当千 Archetype Advent』2027年放送決定！ &nbsp;&nbsp; 電撃オンライン"
+    },
+    {
       "sourceId": "animeanime",
       "sourceName": "アニメ！アニメ！",
       "sourceCategory": "anime",
@@ -229,22 +255,22 @@
       "summary": "アニメ『ゴールデンカムイ』より、シリーズ完結を記念した初の大規模展覧会「完結記念ッ!!アニメ『ゴールデンカムイ』展」が登場。劇場先行版「暴走列車編」の公開と同日の2027年3月26日より、東京・池袋のサンシャインシティ 展示ホールAにて開催される。"
     },
     {
-      "sourceId": "animeanime",
-      "sourceName": "アニメ！アニメ！",
+      "sourceId": "gnews-anime-season",
+      "sourceName": "Googleニュース（今期・映画アニメ）",
       "sourceCategory": "anime",
-      "title": "クリスマスは「青ブタ」イッキ見で決まり！ シリーズ5作がABEMAで無料♪「サンタクロースの夢を見ない」は12月25日",
-      "link": "https://animeanime.jp/article/2026/12/24/105924.html",
-      "publishedAt": "2026-12-24T07:00:03.000Z",
-      "summary": "「青春ブタ野郎」シリーズより、TVアニメ『青春ブタ野郎はバニーガール先輩の夢を見ない』や『青春ブタ野郎はサンタクロースの夢を見ない』など5作品がABEMAにて2026年12月24日（木）午後4時30分より無料一挙放送される。"
+      "title": "ライトノベル「隻眼・隻腕・隻脚の魔術師」アニメ化企画が進行中（映画.com） - Yahoo!ニュース",
+      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9VejFvZGVXcEVWeEpRQm15M1JqdC1qNFlKMHhELUtaY3dKU0xtNFpUMHBmTk1hRlRiRmtSOXNwbDc0by1qeWFWRU1yS2FBR1h4WEhGRHV6YTJiTXE2UzdORWxBVHpoWXR3dHlrdkl4R19wc1luR2NHaW9JREo3VkU?oc=5",
+      "publishedAt": "2026-12-24T07:00:00.000Z",
+      "summary": "ライトノベル「隻眼・隻腕・隻脚の魔術師」アニメ化企画が進行中（映画.com） &nbsp;&nbsp; Yahoo!ニュース"
     },
     {
-      "sourceId": "animeanime",
-      "sourceName": "アニメ！アニメ！",
+      "sourceId": "gnews-anime-season",
+      "sourceName": "Googleニュース（今期・映画アニメ）",
       "sourceCategory": "anime",
-      "title": "「コードギアス」ルルーシュなど人気男性キャラ10名が描き下ろし♪サンライズワールドで「推しキャラフェア」開催【1月22日～】",
-      "link": "https://animeanime.jp/article/2026/12/24/105923.html",
-      "publishedAt": "2026-12-24T05:00:04.000Z",
-      "summary": "サンライズアニメを見て知って楽しめる施設「サンライズワールド」の6店舗(TOKYO、YOKOHAMA、HAKATA、KYOTO、SENDAI、KOSHIGAYA)にて、2027年1月22日より「推しキャラフェア！vol.1」の開催が決定した。人気男性キャラクター10名の描き下ろ…"
+      "title": "ライトノベル「隻眼・隻腕・隻脚の魔術師」アニメ化企画が進行中 - 映画.com",
+      "link": "https://news.google.com/rss/articles/CBMiPEFVX3lxTE5PZmxGbXhjd3hfak9UNjNDYUZNbEpwd1U3WEhPUmFDSjg4X3lfOXFvZ05ycklhVXpOWklBYQ?oc=5",
+      "publishedAt": "2026-12-24T07:00:00.000Z",
+      "summary": "ライトノベル「隻眼・隻腕・隻脚の魔術師」アニメ化企画が進行中 &nbsp;&nbsp; 映画.com"
     },
     {
       "sourceId": "gnews-anime-new",
@@ -265,6 +291,33 @@
       "summary": "「家庭教師ヒットマンREBORN!」新作アニメはリメイクか続編か…声優陣は続投か一新か…!? 注目すべき3つのポイント &nbsp;&nbsp; アニメ！アニメ！"
     },
     {
+      "sourceId": "gnews-anime-season",
+      "sourceName": "Googleニュース（今期・映画アニメ）",
+      "sourceCategory": "anime",
+      "title": "人気WEBTOON作品『死神さんは余命半年』が2027年4月よりカンテレにてTVアニメ化決定！ - AnimationID",
+      "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE4xcWxzenNiMWV3R3ZIZmtpa3F6bWEzUTVqQ25adGF3RTVEMGF3YmpoT0RJU3IwSGtCNjlEb0dfNTJLd2NVbGZ1QmR3?oc=5",
+      "publishedAt": "2026-12-24T03:03:22.000Z",
+      "summary": "人気WEBTOON作品『死神さんは余命半年』が2027年4月よりカンテレにてTVアニメ化決定！ &nbsp;&nbsp; AnimationID"
+    },
+    {
+      "sourceId": "gnews-anime-season",
+      "sourceName": "Googleニュース（今期・映画アニメ）",
+      "sourceCategory": "anime",
+      "title": "栗みや「死神さんは余命半年」TVアニメ化、2027年4月よりカンテレで放送（コメントあり） - ナタリー",
+      "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1DcWhReTJSS1dFSWcwN2hOYjhidWt5OXdETm93R1RKNl9IUURMQXV1MWFDOUJLRC1RZ1VOcFN2Z3UyOF9TR19TS3c1WUE?oc=5",
+      "publishedAt": "2026-12-24T03:00:00.000Z",
+      "summary": "栗みや「死神さんは余命半年」TVアニメ化、2027年4月よりカンテレで放送（コメントあり） &nbsp;&nbsp; ナタリー"
+    },
+    {
+      "sourceId": "gnews-anime-season",
+      "sourceName": "Googleニュース（今期・映画アニメ）",
+      "sourceCategory": "anime",
+      "title": "『よくある令嬢転生だと思ったのに』TVアニメ化―破滅の筋書きに抗う悪役令嬢 - 財経新聞",
+      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1tVmZzOWwxNjl4emZnU19YZmFjYWJXXzNJSTd6c2JmUDRMaktNQnhueTVuaVBaM1MzYWV3R0RUVFVUTWhKR1lFUFBWMzdjTGJKTVFnbUlacEhLbnJIQnlRckFKa9IBaEFVX3lxTE9PV0cwQjBfbUlTdEpoWVdjTUVVNk1nSjIzLWRQTDdna3RUSzhzSVR0TXlxMzlYOWhIa0IydVdINkxQNGFzR2ZyOUtZVUdZYnY2RUhHbG4wYXVycHd5aGVSNWtMMnIxWllQ?oc=5",
+      "publishedAt": "2026-12-24T02:52:58.000Z",
+      "summary": "『よくある令嬢転生だと思ったのに』TVアニメ化―破滅の筋書きに抗う悪役令嬢 &nbsp;&nbsp; 財経新聞"
+    },
+    {
       "sourceId": "gnews-anime-new",
       "sourceName": "Googleニュース（アニメ新作）",
       "sourceCategory": "anime",
@@ -274,6 +327,33 @@
       "summary": "イルミネーション最新作『ノット・アローン』カラフルな宇宙人たちがクリスマスを満喫する特別映像到着 &nbsp;&nbsp; anemo（アネモ）"
     },
     {
+      "sourceId": "gnews-anime-season",
+      "sourceName": "Googleニュース（今期・映画アニメ）",
+      "sourceCategory": "anime",
+      "title": "ショートアニメ『私立パラの丸高校』、地上波ショートアニメ化決定！ - PR TIMES",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBBeXlVMTRCUzZ2U3V2S0xZLTNVUHJBb1ZwZFctY1dYb2dhaHRLdjI4RkJoMEptYldkVUN3ZUdaaGcwVnZ2cE9OSUhYM2xRV2Z5U3BkUldFcW9JdVJzWWJjNGxnTGhhUU40amVj?oc=5",
+      "publishedAt": "2026-12-24T02:00:02.000Z",
+      "summary": "ショートアニメ『私立パラの丸高校』、地上波ショートアニメ化決定！ &nbsp;&nbsp; PR TIMES"
+    },
+    {
+      "sourceId": "gnews-anime-season",
+      "sourceName": "Googleニュース（今期・映画アニメ）",
+      "sourceCategory": "anime",
+      "title": "『来る日もねこめ～わく』2027年春にTVアニメ化が決定！ 直立ネコたちに召喚された百合子と、個性豊かなネコたちによるSFコメディ - eeo",
+      "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE90cERsT0xQRkdSRU1UREM2ZnoxMHQ4bjQ5Q1NCQUtrT01XUGVWZzRyVWJFaGdkSFE4RU5iUi16Wl9Ja09UNUtSSEh4QU5aUEl4WkJvZg?oc=5",
+      "publishedAt": "2026-12-23T09:04:42.000Z",
+      "summary": "『来る日もねこめ～わく』2027年春にTVアニメ化が決定！ 直立ネコたちに召喚された百合子と、個性豊かなネコたちによるSFコメディ &nbsp;&nbsp; eeo"
+    },
+    {
+      "sourceId": "gnews-anime-season",
+      "sourceName": "Googleニュース（今期・映画アニメ）",
+      "sourceCategory": "anime",
+      "title": "『よくある令嬢転生だと思ったのに』アニメ化 スタッフ情報解禁 - オリコンニュース",
+      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9MU2ZfUDdDZWNfUjB4eTYzWFBqc096aWFJdzgyd1NDZGxvZG5Scm9nd1pfbWpJa0ptbzZUWFVTUVNwa1VzcTV0cVYwVEhFQWRvMzBuRTJR?oc=5",
+      "publishedAt": "2026-12-22T09:00:00.000Z",
+      "summary": "『よくある令嬢転生だと思ったのに』アニメ化 スタッフ情報解禁 &nbsp;&nbsp; オリコンニュース"
+    },
+    {
       "sourceId": "gnews-anime-new",
       "sourceName": "Googleニュース（アニメ新作）",
       "sourceCategory": "anime",
@@ -281,6 +361,15 @@
       "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5TSTh0cGdrdUdQZ2NydTBFYzBYc0QxOXY0Tm5BUFpPdmtmUk00NXpfaHhMWHBtbHF0dXJjSHJsYmVxNWI0aG9SU1BHTEJjVkI1NkZ4YQ?oc=5",
       "publishedAt": "2026-12-22T08:04:06.000Z",
       "summary": "MyGO!!!!!＆Ave Mujica 新作アニメ直前 バンドリ！お正月特番！｜年末年始特番 2026～2027 &nbsp;&nbsp; TOKYO MX"
+    },
+    {
+      "sourceId": "gnews-anime-season",
+      "sourceName": "Googleニュース（今期・映画アニメ）",
+      "sourceCategory": "anime",
+      "title": "【ニコニコ漫画 年間ランキング2026】「アニメ化部門」など全5部門の結果を発表『バスタード・ソードマン』『異世界おじさん』が「おじさん部門」TOP3入り～受賞35作品の全話無料＆無料話増量も実施～ | 商品・サービストピックス - KADOKAWAグループ ポータルサイト",
+      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNTERldlQyak1OWThBRXBVeWM3bDBKOEZCbEhmZVZacUo5djJUU0M3dXBlMXgtZnFMS2NHSWFDNVhaRXJPWFdFYnV4WGNuRFd6ZU1pbnZGUFdMQlJiOFROWVhkbGNVUWJVZzFqdUVKcnlvMkFBaHBlYlFzNDRZVkZTcm9uV18?oc=5",
+      "publishedAt": "2026-12-22T05:24:33.000Z",
+      "summary": "【ニコニコ漫画 年間ランキング2026】「アニメ化部門」など全5部門の結果を発表『バスタード・ソードマン』『異世界おじさん』が「おじさん部門」TOP3入り～受賞35作品の全話無料＆無料話増量も実施～ | 商品・サービストピックス &nbsp;&nbsp; KADOKAWAグルー…"
     },
     {
       "sourceId": "gnews-anime-new",

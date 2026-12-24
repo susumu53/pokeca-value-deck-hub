@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T10:04:09.023Z",
+  "updatedAt": "2026-12-24T10:06:26.587Z",
   "cards": {
     "sv8a-217-umbreon-sar": [
       {
@@ -599,7 +599,7 @@
         "date": "2026-12-24",
         "shopMinPrice": 1760,
         "stockCount": 3,
-        "cardmarketTrendEur": 10.19,
+        "cardmarketTrendEur": 10.41,
         "sourceType": "yahoo_api"
       }
     ],
@@ -771,7 +771,7 @@
         "date": "2026-12-24",
         "shopMinPrice": 150,
         "stockCount": 4,
-        "cardmarketTrendEur": 0.32,
+        "cardmarketTrendEur": 0.31,
         "sourceType": "yahoo_api"
       }
     ],
@@ -1029,7 +1029,7 @@
         "date": "2026-12-24",
         "shopMinPrice": 1780,
         "stockCount": 4,
-        "cardmarketTrendEur": 14.79,
+        "cardmarketTrendEur": 15,
         "sourceType": "yahoo_api"
       }
     ],
@@ -1287,7 +1287,7 @@
         "date": "2026-12-24",
         "shopMinPrice": 119,
         "stockCount": 4,
-        "cardmarketTrendEur": 0.27,
+        "cardmarketTrendEur": 0.24,
         "sourceType": "yahoo_api"
       }
     ],
@@ -2405,7 +2405,7 @@
         "date": "2026-12-24",
         "shopMinPrice": null,
         "stockCount": null,
-        "cardmarketTrendEur": 1.38,
+        "cardmarketTrendEur": 1.27,
         "sourceType": "tcgdex"
       }
     ],
@@ -3523,7 +3523,7 @@
         "date": "2026-12-24",
         "shopMinPrice": null,
         "stockCount": null,
-        "cardmarketTrendEur": 0.19,
+        "cardmarketTrendEur": 0.23,
         "sourceType": "tcgdex"
       }
     ],
@@ -6017,7 +6017,7 @@
         "date": "2026-12-24",
         "shopMinPrice": null,
         "stockCount": null,
-        "cardmarketTrendEur": 0.29,
+        "cardmarketTrendEur": 0.26,
         "sourceType": "tcgdex"
       }
     ],
