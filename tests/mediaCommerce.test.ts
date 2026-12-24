@@ -7,6 +7,68 @@ import {
 } from '@/lib/mediaCommerceCore.mjs';
 
 describe('mediaCommerceCore and media buyback affiliate helpers', () => {
+  it('prioritizes Japanese anime titles over ASCII-only English Netflix titles and rejects concert/junk hits', () => {
+    const queries = buildAnimeCommerceQueries(
+      {
+        syoboi: {
+          todayTomorrow: [
+            { title: 'Re:ゼロから始める異世界生活 2nd season' },
+            { title: '違国日記' },
+            { title: 'BLEACH' }, // ASCII-only skipped so JP anime prioritized
+          ],
+        },
+        netflix: {
+          japanTop10: [
+            { showTitle: 'HONEY TRAP' },
+            { showTitle: 'Bad Day' },
+            { showTitle: 'ダンダダン: Season 2' },
+          ],
+        },
+      },
+      {},
+      8,
+    );
+
+    expect(queries.length).toBe(8);
+    expect(queries[0].query).toContain('Re:ゼロ');
+    expect(queries[1].query).toContain('違国日記');
+    expect(queries[2].query).toContain('ダンダダン');
+    expect(queries.some((q) => q.query.includes('HONEY TRAP'))).toBe(false);
+    expect(queries.some((q) => q.query.includes('Bad Day'))).toBe(false);
+
+    const picked = selectBestCommerceHit(
+      [
+        {
+          name: 'Hata Motohiro LIVE Philharmonic Night 【Blu-ray】',
+          url: 'https://store.shopping.yahoo.co.jp/shop/live.html',
+          price: 5657,
+          exImage: { url: 'https://item-shopping.c.yimg.jp/i/l/shop_live' },
+        },
+        {
+          name: '中古マグネット・磁石 ワンピース',
+          url: 'https://store.shopping.yahoo.co.jp/shop/mag.html',
+          price: 400,
+          exImage: { url: 'https://item-shopping.c.yimg.jp/i/l/shop_mag' },
+        },
+        {
+          name: '違国日記 コミック 全11巻セット',
+          url: 'https://store.shopping.yahoo.co.jp/shop/ikoku.html',
+          price: 8250,
+          exImage: { url: 'https://item-shopping.c.yimg.jp/i/l/shop_ikoku' },
+        },
+      ],
+      {
+        id: 'anime-trend-1',
+        pillar: 'anime',
+        badge: '放送中・原作',
+        query: '違国日記 コミック',
+        amazonKeyword: '違国日記 コミック',
+      },
+    );
+    expect(picked?.title).toContain('違国日記');
+    expect(picked?.priceYen).toBe(8250);
+  });
+
   it('builds up to 8 unique anime commerce queries seeded from Netflix/Syoboi plus evergreen specs', () => {
     const queries = buildAnimeCommerceQueries(
       {
@@ -29,8 +91,10 @@ describe('mediaCommerceCore and media buyback affiliate helpers', () => {
 
     expect(queries.length).toBe(8);
     expect(queries.every((q) => q.pillar === 'anime')).toBe(true);
-    expect(queries[0].query).toContain('ダンダダン');
-    expect(queries[1].query).toContain('葬送のフリーレン');
+    expect(queries[0].query).toContain('機動戦士Gundam GQuuuuuuX');
+    expect(queries[1].query).toContain('ダンダダン');
+    expect(queries[2].query).toContain('葬送のフリーレン');
+    expect(queries.some((q) => q.query.includes('特別編成'))).toBe(false);
     expect(GAME_COMMERCE_SPECS.length).toBe(8);
   });
 

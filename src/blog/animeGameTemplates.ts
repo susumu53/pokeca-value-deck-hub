@@ -60,15 +60,88 @@ export function renderScoreBarHtml(score: number, max = 100, color = '#6366f1'):
   </div>`;
 }
 
+function formatSyoboiStartJst(raw: string): string {
+  const trimmed = (raw ?? '').trim();
+  if (!trimmed) return '-';
+  const epochMatch = trimmed.match(/^(\d{9,11})(?:[+-]\d{2}:\d{2}|Z)?$/);
+  if (epochMatch) {
+    const jstDate = new Date(Number(epochMatch[1]) * 1000 + 9 * 60 * 60 * 1000);
+    const mm = String(jstDate.getUTCMonth() + 1).padStart(2, '0');
+    const dd = String(jstDate.getUTCDate()).padStart(2, '0');
+    const hh = String(jstDate.getUTCHours()).padStart(2, '0');
+    const mi = String(jstDate.getUTCMinutes()).padStart(2, '0');
+    return `${mm}/${dd} ${hh}:${mi}`;
+  }
+  const isoMatch = trimmed.match(/^\d{4}-(\d{2})-(\d{2})T(\d{2}:\d{2})/);
+  if (isoMatch) {
+    return `${isoMatch[1]}/${isoMatch[2]} ${isoMatch[3]}`;
+  }
+  return trimmed.slice(5, 16).replace('T', ' ');
+}
+
+function cleanTitleForAffiliateQuery(title: string): string {
+  const cleaned = title
+    .normalize('NFKC')
+    .replace(/【[^】]*】/g, ' ')
+    .replace(/\[[^\]]*\]/g, ' ')
+    .replace(/[#＃第]\d+[話期章幕回]?.*$/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const base = cleaned || title.trim();
+  return base.length > 30 ? base.slice(0, 30).trim() : base;
+}
+
+function renderInlineAffiliateButtons(
+  keyword: string,
+  config?: AffiliateConfig,
+  variant: 'compact' | 'prominent' = 'compact',
+): string {
+  if (!config) return '';
+  const showAmazon = hasAmazonAffiliate(config);
+  const showYahoo = hasYahooAffiliate(config);
+  if (!showAmazon && !showYahoo) return '';
+
+  const yahooUrl = wrapYahooAffiliateUrl(
+    `https://shopping.yahoo.co.jp/search?p=${encodeURIComponent(keyword)}`,
+    config,
+  );
+  const amazonUrl = buildAffiliateAmazonUrl(keyword, config);
+
+  if (variant === 'prominent') {
+    const btns = [
+      showAmazon
+        ? `<a href="${escapeHtml(amazonUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="flex:1;min-width:130px;text-align:center;padding:7px 10px;background:#fffbeb;color:#92400e;border:1px solid #f59e0b;border-radius:6px;font-size:11.5px;font-weight:800;text-decoration:none;">Amazonで原作・円盤を見る →</a>`
+        : '',
+      showYahoo
+        ? `<a href="${escapeHtml(yahooUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="flex:1;min-width:130px;text-align:center;padding:7px 10px;background:#fef2f2;color:#b91c1c;border:1px solid #f87171;border-radius:6px;font-size:11.5px;font-weight:800;text-decoration:none;">Yahoo!で関連商品を見る →</a>`
+        : '',
+    ]
+      .filter(Boolean)
+      .join('');
+    return `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;padding-top:8px;border-top:1px dashed #e2e8f0;align-items:center;"><span style="font-size:10px;color:#64748b;font-weight:700;">[PR]</span>${btns}</div>`;
+  }
+
+  return [
+    showAmazon
+      ? `<a href="${escapeHtml(amazonUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="display:inline-block;padding:2px 7px;background:#fffbeb;color:#b45309;border:1px solid #fcd34d;border-radius:4px;font-size:10px;font-weight:700;text-decoration:none;white-space:nowrap;">Amazon</a>`
+      : '',
+    showYahoo
+      ? `<a href="${escapeHtml(yahooUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="display:inline-block;padding:2px 7px;background:#fef2f2;color:#b91c1c;border:1px solid #fca5a5;border-radius:4px;font-size:10px;font-weight:700;text-decoration:none;white-space:nowrap;">Yahoo!</a>`
+      : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+}
+
 export function renderAnimeRankingCards(
   entries: AnimeRankingEntry[],
   config?: AffiliateConfig,
+  options?: { hideExternalLinks?: boolean },
 ): string {
   if (entries.length === 0) {
     return `<p style="padding:14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;color:#475569;font-size:13px;">現在集計可能なアニメランキングデータを準備中です。</p>`;
   }
-  const showAmazon = config ? hasAmazonAffiliate(config) : false;
-  const showYahoo = config ? hasYahooAffiliate(config) : false;
+  const hideExternalLinks = options?.hideExternalLinks === true;
   return entries
     .map((entry) => {
       const badges = entry.sourceBadges
@@ -81,25 +154,14 @@ export function renderAnimeRankingCards(
       if (entry.watchersCount !== null) metaBits.push(`Annict視聴者: ${entry.watchersCount.toLocaleString('ja-JP')}人`);
       if (entry.netflixRank !== null) metaBits.push(`Netflix最高${entry.netflixRank}位（累計${entry.netflixWeeks ?? 1}週）`);
       if (entry.niconicoViews !== null) metaBits.push(`ニコニコ再生: ${entry.niconicoViews.toLocaleString('ja-JP')}`);
-      if (entry.rssMentions > 0) metaBits.push(`RSS言及: ${entry.rssMentions}件`);
+      if (entry.rssMentions > 0) metaBits.push(`メディア話題度: ${entry.rssMentions}件`);
       if (entry.bayesianScore !== null) metaBits.push(`ベイズ評価: ${entry.bayesianScore}`);
-      const officialLink = entry.officialSiteUrl
-        ? `<a href="${escapeHtml(entry.officialSiteUrl)}" target="_blank" rel="noopener noreferrer" style="font-size:11.5px;color:#4338ca;font-weight:700;text-decoration:none;">公式サイトへ →</a>`
-        : '';
-      const kw = `${entry.displayTitle} 原作 コミック`;
-      const affLinks = [
-        showAmazon && config
-          ? `<a href="${escapeHtml(buildAffiliateAmazonUrl(kw, config))}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="display:inline-block;padding:2px 8px;background:#fffbeb;color:#b45309;border:1px solid #fcd34d;border-radius:4px;font-size:10.5px;font-weight:700;text-decoration:none;">Amazon</a>`
-          : '',
-        showYahoo && config
-          ? `<a href="${escapeHtml(wrapYahooAffiliateUrl(`https://shopping.yahoo.co.jp/search?p=${encodeURIComponent(kw)}`, config))}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="display:inline-block;padding:2px 8px;background:#fef2f2;color:#b91c1c;border:1px solid #fca5a5;border-radius:4px;font-size:10.5px;font-weight:700;text-decoration:none;">Yahoo!</a>`
-          : '',
-      ]
-        .filter(Boolean)
-        .join('');
-      const affRow = affLinks
-        ? `<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><span style="font-size:10px;color:#64748b;">[PR] 原作・関連:</span>${affLinks}</div>`
-        : '';
+      const officialLink =
+        !hideExternalLinks && entry.officialSiteUrl
+          ? `<a href="${escapeHtml(entry.officialSiteUrl)}" target="_blank" rel="noopener noreferrer" style="font-size:11.5px;color:#4338ca;font-weight:700;text-decoration:none;">公式サイトへ →</a>`
+          : '';
+      const kw = `${cleanTitleForAffiliateQuery(entry.displayTitle)} 原作 コミック`;
+      const affBar = renderInlineAffiliateButtons(kw, config, 'prominent');
 
       return `<div style="margin:0 0 12px 0;padding:14px 16px;background:#ffffff;border:1px solid #cbd5e1;border-left:4px solid ${entry.rank <= 3 ? '#f59e0b' : '#6366f1'};border-radius:10px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;">
@@ -111,68 +173,133 @@ export function renderAnimeRankingCards(
   </div>
   <div style="margin-bottom:6px;">${badges}</div>
   ${renderScoreBarHtml(entry.compositeScore, 100, entry.rank <= 3 ? '#f59e0b' : '#6366f1')}
-  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-top:6px;">
-    <div style="font-size:12px;color:#475569;">${escapeHtml(metaBits.join(' ／ ') || 'マルチソース集計対象')}</div>
-    ${affRow}
-  </div>
+  <div style="margin-top:6px;font-size:12px;color:#475569;">${escapeHtml(metaBits.join(' ／ ') || 'マルチソース集計対象')}</div>
+  ${affBar}
 </div>`;
     })
     .join('');
 }
 
-export function renderBroadcastScheduleTable(items: SyoboiBroadcastItem[], limit = 15): string {
+export function renderAnimeSpotlightCards(
+  items: SyoboiBroadcastItem[],
+  config?: AffiliateConfig,
+  limit = 6,
+): string {
+  const unique: SyoboiBroadcastItem[] = [];
+  const seen = new Set<string>();
+  for (const item of items) {
+    const key = cleanTitleForAffiliateQuery(item.title).toLowerCase();
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    unique.push(item);
+    if (unique.length >= limit) break;
+  }
+  if (unique.length === 0) {
+    return `<p style="padding:12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:13px;color:#475569;">注目アニメ作品を準備中です。</p>`;
+  }
+
+  return unique
+    .map((item, idx) => {
+      const timeLabel = formatSyoboiStartJst(item.startAtIso);
+      const epCount = item.subTitle
+        ? item.subTitle.split('/').filter((s) => s.trim().startsWith('#')).length
+        : 0;
+      const highlightText =
+        epCount >= 2
+          ? `直近で計${epCount}話分の放送・一挙配信枠あり。イッキ見や原作チェックに最適。`
+          : item.episodeNumber
+            ? `最新エピソード #${item.episodeNumber} 放送予定。見逃し前に原作・関連商品もチェック。`
+            : `${item.channelName} にて放送予定。気になったら原作コミックやBlu-rayもあわせてチェック。`;
+      const kw = `${cleanTitleForAffiliateQuery(item.title)} 原作 コミック`;
+      const affBar = renderInlineAffiliateButtons(kw, config, 'prominent');
+      return `<div data-anime-spotlight="1" style="margin:0 0 11px 0;padding:13px 15px;background:#ffffff;border:1px solid #cbd5e1;border-left:4px solid #6366f1;border-radius:10px;box-shadow:0 2px 6px rgba(15,23,42,0.04);">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px;">
+          <div style="font-size:15px;font-weight:900;color:#0f172a;">
+            <span style="display:inline-block;padding:1px 7px;margin-right:6px;border-radius:999px;background:#eef2ff;color:#4338ca;font-size:10.5px;font-weight:800;">注目${idx + 1}</span>
+            ${escapeHtml(item.title)}
+          </div>
+          <span style="font-size:11px;font-weight:700;color:#475569;background:#f1f5f9;padding:2px 8px;border-radius:999px;">${escapeHtml(timeLabel)} ／ ${escapeHtml(item.channelName)}</span>
+        </div>
+        <div style="font-size:12.5px;color:#334155;line-height:1.55;">${escapeHtml(highlightText)}</div>
+        ${affBar}
+      </div>`;
+    })
+    .join('');
+}
+
+export function renderBroadcastScheduleTable(
+  items: SyoboiBroadcastItem[],
+  limit = 15,
+  config?: AffiliateConfig,
+): string {
   const rows = items.slice(0, limit);
   if (rows.length === 0) {
     return `<p style="padding:12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:13px;color:#475569;">直近の放送予定キャッシュを取得中です。</p>`;
   }
+  const hasAff = Boolean(config && (hasAmazonAffiliate(config) || hasYahooAffiliate(config)));
   const trs = rows
     .map((item) => {
-      const timeLabel = item.startAtIso.slice(5, 16).replace('T', ' ');
+      const timeLabel = formatSyoboiStartJst(item.startAtIso);
       const flagBadge = item.flagLabel
         ? `<span style="display:inline-block;padding:1px 6px;margin-left:5px;border-radius:4px;background:#fee2e2;color:#b91c1c;font-size:10px;font-weight:700;">${escapeHtml(item.flagLabel)}</span>`
         : '';
       const ep = item.episodeNumber ? ` #${escapeHtml(item.episodeNumber)}` : '';
+      const affCell = hasAff
+        ? `<td style="padding:7px 8px;text-align:center;white-space:nowrap;">${renderInlineAffiliateButtons(`${cleanTitleForAffiliateQuery(item.title)} コミック`, config, 'compact')}</td>`
+        : '';
       return `<tr style="border-bottom:1px solid #e2e8f0;">
         <td style="padding:8px 10px;font-size:12px;color:#334155;white-space:nowrap;">${escapeHtml(timeLabel)}</td>
         <td style="padding:8px 10px;font-size:12px;color:#475569;white-space:nowrap;">${escapeHtml(item.channelName)}</td>
         <td style="padding:8px 10px;font-size:12.5px;color:#0f172a;font-weight:700;">${escapeHtml(item.title)}${ep}${flagBadge}</td>
+        ${affCell}
       </tr>`;
     })
     .join('');
   return `<div style="overflow-x:auto;margin:12px 0 18px 0;border:1px solid #cbd5e1;border-radius:8px;">
-    <table style="width:100%;border-collapse:collapse;background:#ffffff;min-width:460px;">
+    <table style="width:100%;border-collapse:collapse;background:#ffffff;min-width:480px;">
       <thead><tr style="background:#0f172a;color:#f8fafc;text-align:left;">
         <th style="padding:8px 10px;font-size:12px;">放送日時(JST)</th>
         <th style="padding:8px 10px;font-size:12px;">放送局</th>
         <th style="padding:8px 10px;font-size:12px;">番組タイトル</th>
+        ${hasAff ? '<th style="padding:8px 8px;font-size:11px;text-align:center;white-space:nowrap;">原作・関連(PR)</th>' : ''}
       </tr></thead>
       <tbody>${trs}</tbody>
     </table>
   </div>`;
 }
 
-export function renderNetflixTable(entries: NetflixTop10Entry[], heading: string): string {
+export function renderNetflixTable(
+  entries: NetflixTop10Entry[],
+  heading: string,
+  config?: AffiliateConfig,
+): string {
   if (entries.length === 0) return '';
+  const hasAff = Boolean(config && (hasAmazonAffiliate(config) || hasYahooAffiliate(config)));
   const trs = entries
     .slice(0, 10)
-    .map(
-      (e) => `<tr style="border-bottom:1px solid #e2e8f0;">
+    .map((e) => {
+      const affCell = hasAff
+        ? `<td style="padding:7px 8px;text-align:center;white-space:nowrap;">${renderInlineAffiliateButtons(`${cleanTitleForAffiliateQuery(e.showTitle)} グッズ`, config, 'compact')}</td>`
+        : '';
+      return `<tr style="border-bottom:1px solid #e2e8f0;">
         <td style="padding:7px 10px;text-align:center;font-weight:800;color:#b91c1c;font-size:12.5px;">${e.weeklyRank}位</td>
         <td style="padding:7px 10px;font-size:12.5px;font-weight:700;color:#0f172a;">${escapeHtml(e.showTitle)}${e.seasonTitle ? ` <span style="font-weight:400;color:#64748b;">(${escapeHtml(e.seasonTitle)})</span>` : ''}</td>
         <td style="padding:7px 10px;font-size:11.5px;color:#475569;">${escapeHtml(e.category)}</td>
         <td style="padding:7px 10px;text-align:right;font-size:12px;color:#334155;">${e.cumulativeWeeksInTop10}週</td>
-      </tr>`,
-    )
+        ${affCell}
+      </tr>`;
+    })
     .join('');
   return `<div style="margin:12px 0 18px 0;">
     <div style="font-size:13.5px;font-weight:800;color:#0f172a;margin-bottom:6px;">${escapeHtml(heading)}</div>
     <div style="overflow-x:auto;border:1px solid #cbd5e1;border-radius:8px;">
-      <table style="width:100%;border-collapse:collapse;background:#ffffff;min-width:420px;">
+      <table style="width:100%;border-collapse:collapse;background:#ffffff;min-width:440px;">
         <thead><tr style="background:#7f1d1d;color:#ffffff;text-align:left;">
           <th style="padding:7px 10px;font-size:11.5px;text-align:center;">順位</th>
           <th style="padding:7px 10px;font-size:11.5px;">作品名</th>
           <th style="padding:7px 10px;font-size:11.5px;">区分</th>
           <th style="padding:7px 10px;font-size:11.5px;text-align:right;">連続/累計</th>
+          ${hasAff ? '<th style="padding:7px 8px;font-size:11px;text-align:center;white-space:nowrap;">関連商品(PR)</th>' : ''}
         </tr></thead>
         <tbody>${trs}</tbody>
       </table>
@@ -180,26 +307,36 @@ export function renderNetflixTable(entries: NetflixTop10Entry[], heading: string
   </div>`;
 }
 
-export function renderNiconicoTable(items: NiconicoVideoMetric[], heading: string): string {
+export function renderNiconicoTable(
+  items: NiconicoVideoMetric[],
+  heading: string,
+  config?: AffiliateConfig,
+): string {
   if (items.length === 0) return '';
+  const hasAff = Boolean(config && (hasAmazonAffiliate(config) || hasYahooAffiliate(config)));
   const trs = items
     .slice(0, 10)
-    .map(
-      (v) => `<tr style="border-bottom:1px solid #e2e8f0;">
+    .map((v) => {
+      const affCell = hasAff
+        ? `<td style="padding:7px 8px;text-align:center;white-space:nowrap;">${renderInlineAffiliateButtons(cleanTitleForAffiliateQuery(v.title), config, 'compact')}</td>`
+        : '';
+      return `<tr style="border-bottom:1px solid #e2e8f0;">
         <td style="padding:7px 10px;font-size:12.5px;"><a href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer" style="color:#1e293b;font-weight:700;text-decoration:none;">${escapeHtml(v.title)}</a></td>
         <td style="padding:7px 10px;text-align:right;font-size:12px;color:#334155;white-space:nowrap;">${v.viewCounter.toLocaleString('ja-JP')}</td>
         <td style="padding:7px 10px;text-align:right;font-size:12px;color:#0f172a;font-weight:700;white-space:nowrap;">${v.commentCounter.toLocaleString('ja-JP')} (${v.commentRatioPct}%)</td>
-      </tr>`,
-    )
+        ${affCell}
+      </tr>`;
+    })
     .join('');
   return `<div style="margin:12px 0 18px 0;">
     <div style="font-size:13.5px;font-weight:800;color:#0f172a;margin-bottom:6px;">${escapeHtml(heading)}</div>
     <div style="overflow-x:auto;border:1px solid #cbd5e1;border-radius:8px;">
-      <table style="width:100%;border-collapse:collapse;background:#ffffff;min-width:440px;">
+      <table style="width:100%;border-collapse:collapse;background:#ffffff;min-width:460px;">
         <thead><tr style="background:#1e293b;color:#ffffff;text-align:left;">
           <th style="padding:7px 10px;font-size:11.5px;">動画タイトル（公式リンク）</th>
           <th style="padding:7px 10px;font-size:11.5px;text-align:right;">再生数</th>
           <th style="padding:7px 10px;font-size:11.5px;text-align:right;">コメント数(率)</th>
+          ${hasAff ? '<th style="padding:7px 8px;font-size:11px;text-align:center;white-space:nowrap;">関連(PR)</th>' : ''}
         </tr></thead>
         <tbody>${trs}</tbody>
       </table>
@@ -379,6 +516,7 @@ export function renderSteamSaleTable(
 ): string {
   if (items.length === 0) return '';
   const showAmazon = config ? hasAmazonAffiliate(config) : false;
+  const showYahoo = config ? hasYahooAffiliate(config) : false;
   const trs = items
     .slice(0, 10)
     .map((s) => {
@@ -386,15 +524,15 @@ export function renderSteamSaleTable(
       const thumbHtml = thumbSrc
         ? `<img src="${escapeHtml(thumbSrc)}" alt="${escapeHtml(s.name)}" width="96" height="44" loading="lazy" style="width:92px;height:42px;object-fit:cover;border-radius:5px;flex-shrink:0;border:1px solid #e2e8f0;background:#0f172a;" />`
         : '';
-      const amzBtn =
-        showAmazon && config
-          ? ` <a href="${escapeHtml(buildAffiliateAmazonUrl(`${s.name} ゲーム`, config))}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="display:inline-block;margin-left:6px;padding:1px 6px;background:#fffbeb;color:#b45309;border:1px solid #fcd34d;border-radius:4px;font-size:10px;font-weight:700;text-decoration:none;">Amazon</a>`
+      const saleAff =
+        showAmazon || showYahoo
+          ? `<div style="margin-top:3px;">${renderInlineAffiliateButtons(`${s.name} ゲーム`, config, 'compact')}</div>`
           : '';
       return `<tr style="border-bottom:1px solid #e2e8f0;">
         <td style="padding:7px 10px;font-size:12.5px;font-weight:700;">
           <div style="display:flex;align-items:center;gap:9px;">
             ${thumbHtml}
-            <div><a href="${escapeHtml(s.storeUrl)}" target="_blank" rel="noopener noreferrer" style="color:#0f172a;text-decoration:none;">${escapeHtml(s.name)}</a>${amzBtn}</div>
+            <div><a href="${escapeHtml(s.storeUrl)}" target="_blank" rel="noopener noreferrer" style="color:#0f172a;text-decoration:none;">${escapeHtml(s.name)}</a>${saleAff}</div>
           </div>
         </td>
         <td style="padding:7px 10px;text-align:center;"><span style="padding:2px 7px;border-radius:4px;background:#dcfce7;color:#166534;font-weight:800;font-size:11.5px;">-${s.discountPercent}%</span></td>

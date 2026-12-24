@@ -250,4 +250,41 @@ describe('animeGameGenerator and integrated routing', () => {
     expect(gamePopular.htmlBody).toContain('tag=blogseesaa090-22');
     expect(gamePopular.htmlBody).toContain('px.a8.net');
   });
+
+  it('makes anime-morning-digest 100% original (zero third-party news links) with affiliates on rankings, spotlights, and broadcast table', async () => {
+    const aff = loadAffiliateConfig();
+    const morning = await generateBlogArticle({
+      articleType: 'anime-morning-digest',
+      asOfDateJst: '2026-12-24',
+      affiliateConfig: aff,
+      geminiOptions: { enableAi: false },
+    });
+
+    expect(morning.compliance.valid).toBe(true);
+    // Zero third-party news-site links
+    expect(morning.htmlBody).not.toContain('animeanime.jp');
+    expect(morning.htmlBody).not.toContain('natalie.mu');
+    expect(morning.htmlBody).not.toContain('gigazine.net');
+    expect(morning.htmlBody).not.toContain('news.google.com');
+    // Zero official external links in morning ranking cards
+    expect(morning.htmlBody).not.toContain('公式サイトへ →');
+    // Original spotlight cards & formatted JST broadcast dates
+    expect(morning.htmlBody).toContain('data-anime-spotlight="1"');
+    expect(morning.htmlBody).not.toMatch(/179\d{7}/);
+    // Affiliates present on ranking, spotlight, and schedule table
+    expect((morning.htmlBody.match(/tag=blogseesaa090-22/g) ?? []).length).toBeGreaterThanOrEqual(15);
+    expect((morning.htmlBody.match(/ck\.jp\.ap\.valuecommerce\.com/g) ?? []).length).toBeGreaterThanOrEqual(15);
+    expect(Buffer.byteLength(morning.htmlBody, 'utf8')).toBeLessThan(145000);
+
+    // Ranking & Netflix/Niconico tables also carry affiliate buttons
+    const ranking = await generateBlogArticle({
+      articleType: 'anime-composite-ranking',
+      asOfDateJst: '2026-12-24',
+      affiliateConfig: aff,
+      geminiOptions: { enableAi: false },
+    });
+    expect(ranking.compliance.valid).toBe(true);
+    expect(ranking.htmlBody).toContain('関連商品(PR)');
+    expect((ranking.htmlBody.match(/tag=blogseesaa090-22/g) ?? []).length).toBeGreaterThanOrEqual(18);
+  });
 });

@@ -13,6 +13,7 @@ import {
   PokecaHighlightCard,
   renderAnimeGoodsAffiliateBox,
   renderAnimeRankingCards,
+  renderAnimeSpotlightCards,
   renderBroadcastScheduleTable,
   renderCommerceProductGallery,
   renderGamingGearAffiliateBox,
@@ -317,32 +318,36 @@ export async function generateAnimeGameArticle(params: {
     '画像出典: 独自制作インフォグラフィック / Yahoo!ショッピング商品検索API V3（公式ECサムネイル） / Steam Storefront API（公式ストアリンク付き）';
 
   if (articleType === 'anime-morning-digest') {
-    title = `【${asOfDateJst}】朝のアニメニュースまとめ｜新作速報＆今日・明日の放送予定`;
-    keywords = ['アニメニュース', '今期アニメ', '放送予定', 'アニメ速報'];
-    heroTitle = '朝のアニメニュース＆放送チェック';
-    heroSubtitle = '国内外RSSの最新見出しと、しょぼいカレンダーによる直近の国内TV放送予定を整理';
+    title = `【${asOfDateJst}】朝のアニメ注目特集＆放送チェック｜独自ランキング・放送予定まとめ`;
+    keywords = ['アニメ特集', '今期アニメ', 'アニメランキング', '放送予定'];
+    heroTitle = '朝のアニメ注目特集＆放送チェック';
+    heroSubtitle = '独自集計ランキングと直近の国内TV放送予定から、今日チェックしたい話題作をピックアップ';
     summaryPoints = [
-      `最新アニメニュースを ${bundle.feeds.animeItems.length} 件収集（重複除去済み）`,
-      `直近の国内TV放送予定を ${bundle.animeSources.syoboi.todayTomorrow.length} 枠ピックアップ`,
-      '各ニュースは著作権配慮のため見出し・短文要約・元記事リンク形式で紹介',
+      `独自の朝アニメ総合TOP5を掲載（総合1位: 「${animeRanking.entries[0]?.displayTitle ?? '集計中'}」）`,
+      `直近の国内TV放送予定から注目 ${Math.min(6, bundle.animeSources.syoboi.todayTomorrow.length)} 作品を独自解説でピックアップ`,
+      '他社ニュースサイトへの外部リンクは置かず、当サイト独自のランキング・放送予定・関連商品案内のみで構成',
     ];
     tocItems = [
-      { id: 'sec-news', label: '最新アニメニュース一覧' },
-      { id: 'sec-broadcast', label: '今日・明日の国内TV放送ピックアップ' },
+      { id: 'sec-morning-ranking', label: '今朝の独自アニメランキングTOP5（PRリンク付）' },
+      { id: 'sec-spotlight', label: '今日・明日の注目アニメ作品ピックアップ' },
+      { id: 'sec-broadcast', label: '今日・明日の国内TV放送スケジュール' },
       ...(hasGoodsAffiliate ? [{ id: 'sec-anime-goods', label: '原作コミック・関連グッズ（PR）' }] : []),
       ...(hasActiveBuyback ? [{ id: 'sec-buyback', label: '漫画・円盤・フィギュア宅配買取（PR）' }] : []),
       ...(hasActiveVod ? [{ id: 'sec-vod', label: '見逃し視聴におすすめのVOD比較（PR）' }] : []),
     ];
     kpis = [
-      { label: '収録ニュース', value: `${bundle.feeds.animeItems.length}件`, accentColor: '#6366f1' },
-      { label: '直近放送予定', value: `${bundle.animeSources.syoboi.todayTomorrow.length}枠`, accentColor: '#0f172a' },
       { label: '独自TOP1位', value: animeRanking.entries[0]?.displayTitle ?? '集計中', accentColor: '#d97706' },
+      { label: '直近放送予定', value: `${bundle.animeSources.syoboi.todayTomorrow.length}枠`, accentColor: '#0f172a' },
+      { label: '注目特集数', value: `${Math.min(6, bundle.animeSources.syoboi.todayTomorrow.length)}作`, accentColor: '#6366f1' },
     ];
     sectionsHtml = [
-      renderSectionHeading('最新アニメニュース一覧', '主要アニメ・漫画メディアの速報を整理', 'sec-news'),
-      renderNewsLinkList(bundle.feeds.animeItems, 12),
-      renderSectionHeading('今日・明日の国内TV放送ピックアップ', '出典: しょぼいカレンダー（直列取得・独自UA準拠）', 'sec-broadcast'),
-      renderBroadcastScheduleTable(bundle.animeSources.syoboi.todayTomorrow, 12),
+      renderSectionVisualBanner(banners.animeRanking, '今朝の独自アニメランキングTOP5', 'MORNING ANIME TOP 5'),
+      renderSectionHeading('今朝の独自アニメランキング TOP5', '各作品の原作・Blu-ray・関連グッズもすぐチェック可能', 'sec-morning-ranking'),
+      renderAnimeRankingCards(animeRanking.entries.slice(0, 5), affiliateConfig, { hideExternalLinks: true }),
+      renderSectionHeading('今日・明日の注目アニメ作品ピックアップ', '直近の放送予定から注目作を独自整理', 'sec-spotlight'),
+      renderAnimeSpotlightCards(bundle.animeSources.syoboi.todayTomorrow, affiliateConfig, 6),
+      renderSectionHeading('今日・明日の国内TV放送スケジュール', '出典: しょぼいカレンダー（放送データのみ整理）', 'sec-broadcast'),
+      renderBroadcastScheduleTable(bundle.animeSources.syoboi.todayTomorrow, 12, affiliateConfig),
       ...animeCommerceBlock(6),
       ...(hasActiveBuyback
         ? [`<div id="sec-buyback"></div>`, renderMediaBuybackAffiliateBox('anime', affiliateConfig, banners.buybackGuide)]
@@ -355,8 +360,7 @@ export async function generateAnimeGameArticle(params: {
         : []),
     ];
     sourceNotes = [
-      'RSS出典: アニメ！アニメ！ / コミックナタリー / Googleニュース / GIGAZINE（要約・リンクのみ）',
-      '放送予定出典: しょぼいカレンダー (cal.syoboi.jp) — 公式botルール準拠',
+      'データ集計元: Netflix Tudum TSV / ニコニコ動画API v2 / Kitsu / しょぼいカレンダー（独自編集・他社ニュースサイトへの外部リンク非掲載）',
       imageAttrNote,
     ];
   } else if (articleType === 'anime-composite-ranking') {
@@ -389,7 +393,7 @@ export async function generateAnimeGameArticle(params: {
       renderSectionHeading('独自アニメ総合ランキング TOP10', 'マルチソース標準化＋小標本バイアス対策', 'sec-ranking'),
       renderAnimeRankingCards(animeRanking.entries, affiliateConfig),
       renderSectionHeading('参考: Netflix Tudum 週間Top 10', '公式TSV一次データより抜粋', 'sec-netflix'),
-      renderNetflixTable(bundle.animeSources.netflix.japanTop10, `日本週間Top 10（${bundle.animeSources.netflix.latestWeek ?? '最新'}）`),
+      renderNetflixTable(bundle.animeSources.netflix.japanTop10, `日本週間Top 10（${bundle.animeSources.netflix.latestWeek ?? '最新'}）`, affiliateConfig),
       ...(hasActiveVod ? [renderVodComparisonBox(affiliateConfig)] : []),
       ...animeCommerceBlock(6, '人気アニメの原作コミック・Blu-ray・フィギュア', topName === '集計中' ? '今期アニメ 原作コミック' : `${topName} 原作`),
       ...(hasActiveBuyback
@@ -445,9 +449,9 @@ export async function generateAnimeGameArticle(params: {
         : []),
       renderSectionVisualBanner(banners.animeRanking, 'アニメ放送・配信データガイド', 'TV & STREAMING GUIDE'),
       renderSectionHeading('直近の国内TV放送スケジュール', '出典: しょぼいカレンダー', 'sec-broadcast'),
-      renderBroadcastScheduleTable(bundle.animeSources.syoboi.todayTomorrow, 15),
+      renderBroadcastScheduleTable(bundle.animeSources.syoboi.todayTomorrow, 15, affiliateConfig),
       renderSectionHeading('Netflix Tudum 週間Top 10', '配信で人気持続中のタイトル', 'sec-netflix'),
-      renderNetflixTable(bundle.animeSources.netflix.japanTop10, '日本 週間Top 10'),
+      renderNetflixTable(bundle.animeSources.netflix.japanTop10, '日本 週間Top 10', affiliateConfig),
       ...animeCommerceBlock(6, '放送中＆話題アニメの原作コミック・Blu-ray', '今期アニメ 原作コミック Blu-ray'),
       ...(hasActiveBuyback
         ? [`<div id="sec-buyback"></div>`, renderMediaBuybackAffiliateBox('anime', affiliateConfig, banners.buybackGuide)]
@@ -486,9 +490,9 @@ export async function generateAnimeGameArticle(params: {
     sectionsHtml = [
       renderSectionVisualBanner(banners.animeRanking, '新番組・次期アニメ注目ウォッチ', 'UPCOMING ANIME RADAR'),
       renderSectionHeading('今後チェックしたいTV放送枠', '新番組・最終回・注目エピソード（しょぼいカレンダー）', 'sec-schedule'),
-      renderBroadcastScheduleTable(highlights, 15),
-      renderSectionHeading('新作・アニメ化・続編ニュース', '主要アニメ・漫画メディア最新記事', 'sec-news'),
-      renderNewsLinkList(bundle.feeds.animeItems, 10),
+      renderBroadcastScheduleTable(highlights, 15, affiliateConfig),
+      renderSectionHeading('注目アニメ作品ピックアップ', '当サイト独自編集・関連商品チェック付き', 'sec-news'),
+      renderAnimeSpotlightCards(highlights, affiliateConfig, 8),
       ...(hasActiveVod ? [renderVodComparisonBox(affiliateConfig)] : []),
       ...animeCommerceBlock(6, '新作・アニメ化作品の原作コミック＆関連商品', '新作アニメ 原作コミック'),
       ...(hasActiveBuyback
@@ -524,12 +528,12 @@ export async function generateAnimeGameArticle(params: {
     sectionsHtml = [
       renderSectionVisualBanner(banners.animeRanking, 'ニコニコ熱量×Netflix分析', 'ANIME TREND ANALYSIS'),
       renderSectionHeading('ニコニコ動画 アニメ熱量ランキング', 'コメント数・コメント率に注目（API v2公式）', 'sec-nico'),
-      renderNiconicoTable(bundle.animeSources.niconico.byComments, 'コメント数上位（直近30日）'),
-      renderNiconicoTable(bundle.animeSources.niconico.byViews, '再生数上位（直近30日）'),
+      renderNiconicoTable(bundle.animeSources.niconico.byComments, 'コメント数上位（直近30日）', affiliateConfig),
+      renderNiconicoTable(bundle.animeSources.niconico.byViews, '再生数上位（直近30日）', affiliateConfig),
       renderSectionHeading('Netflix 週間Top 10（日本・世界）', '公式Tudum TSV一次データ', 'sec-netflix-jp'),
-      renderNetflixTable(bundle.animeSources.netflix.japanTop10, '日本 週間Top 10'),
+      renderNetflixTable(bundle.animeSources.netflix.japanTop10, '日本 週間Top 10', affiliateConfig),
       `<div id="sec-netflix-gl"></div>`,
-      renderNetflixTable(bundle.animeSources.netflix.globalNonEnglishTop10, '世界（非英語）Top 10'),
+      renderNetflixTable(bundle.animeSources.netflix.globalNonEnglishTop10, '世界（非英語）Top 10', affiliateConfig),
       ...(hasActiveVod ? [renderVodComparisonBox(affiliateConfig)] : []),
       ...animeCommerceBlock(6, 'トレンド上位アニメの原作コミック・Blu-ray・グッズ'),
       ...(hasActiveBuyback
@@ -684,7 +688,7 @@ export async function generateAnimeGameArticle(params: {
       `<div id="sec-yt"></div>`,
       renderYoutubeStandaloneSection(gameDiscovery.youtubeStandaloneHighlights),
       renderSectionHeading('ニコニコ動画 実況プレイ動画トレンド', '直近30日投稿・再生数＆コメント数上位', 'sec-nico-game'),
-      renderNiconicoTable(bundle.gameStreamers.niconicoGameVideos.byComments, '実況動画 コメント数上位'),
+      renderNiconicoTable(bundle.gameStreamers.niconicoGameVideos.byComments, '実況動画 コメント数上位', affiliateConfig),
       renderSectionHeading('週末お買い得 Steamセール', '日本ストアAPI実測・割引率順（画像付き）', 'sec-sales'),
       renderSteamSaleTable(gameDiscovery.saleHighlights, affiliateConfig),
       renderSectionHeading('最新ゲームニュースピックアップ', '主要メディア見出し・リンクまとめ', 'sec-news'),

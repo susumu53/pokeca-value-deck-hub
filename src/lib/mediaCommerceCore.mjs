@@ -79,8 +79,8 @@ const EVERGREEN_ANIME_SPECS = [
   {
     id: 'anime-jump-comic',
     badge: '最新コミック',
-    query: 'ジャンプ コミック 新刊',
-    amazonKeyword: 'ジャンプ コミック 新刊',
+    query: '人気アニメ コミック 新刊 セット',
+    amazonKeyword: '人気アニメ コミック 新刊 セット',
   },
   {
     id: 'anime-artbook',
@@ -98,20 +98,29 @@ const EVERGREEN_ANIME_SPECS = [
 
 function cleanAnimeTitleForQuery(rawTitle) {
   if (typeof rawTitle !== 'string') return '';
+  if (/特別編成|特番|放送休止/.test(rawTitle)) return '';
   const cleaned = rawTitle
     .normalize('NFKC')
     .replace(/【[^】]*】/g, ' ')
     .replace(/\[[^\]]*\]/g, ' ')
     .replace(/「([^」]*)」/g, ' $1 ')
     .replace(/第\d+[話期章幕回].*$/g, '')
-    .replace(/(Season|シーズン)\s*\d+.*$/i, '')
-    .replace(/[:：].*$/g, '')
+    .replace(/\b\d+(st|nd|rd|th)\s+season\b.*$/i, '')
+    .replace(/[:：]?\s*(Season|シーズン)\s*\d+.*$/i, '')
+    .replace(/[～~][^～~]*[～~]\s*$/g, '')
     .replace(/\s+/g, ' ')
     .trim();
-  if (cleaned.length < 2 || cleaned.length > 26) return '';
-  if (/^(アニメ|新作|特番|放送|公式|ニュース|配信)/.test(cleaned)) return '';
+  if (cleaned.length < 2 || cleaned.length > 28) return '';
+  if (/^(アニメ|新作|特番|放送|公式|ニュース|配信|特別)/.test(cleaned)) return '';
   return cleaned;
 }
+
+function hasJapaneseChars(text) {
+  return typeof text === 'string' && /[\u3040-\u30ff\u3400-\u9fff]/.test(text);
+}
+
+const EXCLUDED_ANIME_HIT_PATTERN =
+  /Philharmonic|LIVE\s+TOUR|CONCERT|マグネット・磁石|缶バッジ中古|ステッカー/i;
 
 export function buildAnimeCommerceQueries(animeSources = {}, _feeds = {}, maxCount = 8) {
   const specs = [];
@@ -124,21 +133,40 @@ export function buildAnimeCommerceQueries(animeSources = {}, _feeds = {}, maxCou
     specs.push({ ...spec, pillar: 'anime' });
   };
 
-  // Seed up to 4 trending titles from Netflix Japan Top 10 & Syoboi Calendar
+  // Prioritize genuine Japanese anime titles: Syoboi -> Annict -> Kitsu (JP) -> Netflix (JP only)
   const titleCandidates = [];
-  for (const entry of animeSources?.netflix?.japanTop10 ?? []) {
-    if (entry?.showTitle) titleCandidates.push({ title: entry.showTitle, badge: '話題作・原作' });
-  }
   for (const entry of animeSources?.syoboi?.todayTomorrow ?? []) {
-    if (entry?.title) titleCandidates.push({ title: entry.title, badge: '放送中・関連' });
+    if (entry?.title && hasJapaneseChars(entry.title)) {
+      titleCandidates.push({ title: entry.title, badge: '放送中・原作' });
+    }
+  }
+  for (const work of animeSources?.annict?.works ?? []) {
+    if (work?.title && hasJapaneseChars(work.title)) {
+      titleCandidates.push({ title: work.title, badge: '今期注目・原作' });
+    }
+  }
+  for (const k of animeSources?.kitsu?.trending ?? []) {
+    if (k?.japaneseTitle && hasJapaneseChars(k.japaneseTitle)) {
+      titleCandidates.push({ title: k.japaneseTitle, badge: '話題作・関連' });
+    }
+  }
+  for (const entry of animeSources?.netflix?.japanTop10 ?? []) {
+    if (entry?.showTitle && hasJapaneseChars(entry.showTitle)) {
+      titleCandidates.push({ title: entry.showTitle, badge: '配信人気・原作' });
+    }
   }
 
   let dynamicCount = 0;
+  const seenTitles = new Set();
   for (const candidate of titleCandidates) {
     if (dynamicCount >= 4) break;
     const clean = cleanAnimeTitleForQuery(candidate.title);
     if (!clean) continue;
-    const suffix = dynamicCount % 2 === 0 ? 'コミック' : 'Blu-ray';
+    const titleKey = clean.toLowerCase().replace(/\s+/g, '');
+    if (seenTitles.has(titleKey)) continue;
+    seenTitles.add(titleKey);
+    const isComic = dynamicCount % 2 === 0;
+    const suffix = isComic ? 'コミック' : 'アニメ Blu-ray';
     pushUnique({
       id: `anime-trend-${dynamicCount + 1}`,
       badge: candidate.badge,
@@ -187,7 +215,13 @@ export function selectBestCommerceHit(hits, spec, wrapYahooUrl = (u) => u) {
     const shopName = typeof hit?.seller?.name === 'string' ? hit.seller.name.trim() : 'Yahoo!ショッピング';
     if (!title || !rawUrl || priceYen <= 0 || !imageUrl) continue;
     if (!/^https?:\/\/[a-z0-9.-]*yahoo\.co\.jp\//i.test(rawUrl)) continue;
-    // Skip ultra-cheap sticker/junk accessories when querying main categories
+    // Skip ultra-cheap sticker/junk accessories & non-anime concert discs
+    if (spec.pillar === 'anime') {
+      if (EXCLUDED_ANIME_HIT_PATTERN.test(title)) continue;
+      if (spec.id === 'anime-figure' && priceYen < 1500) continue;
+      if (spec.id === 'anime-bluray' && priceYen < 1500) continue;
+      if (spec.id !== 'anime-goods-acrylic' && priceYen < 450) continue;
+    }
     if (spec.id === 'nvme-ssd' && priceYen < 5000) continue;
     if (spec.id === 'gaming-monitor' && priceYen < 8000) continue;
     if ((spec.id === 'switch-software' || spec.id === 'ps5-software') && priceYen < 1500) continue;
