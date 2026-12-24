@@ -1,6 +1,17 @@
 {
   "records": [
     {
+      "publishedAt": "2026-12-24T11:10:19.250Z",
+      "asOfDateJst": "2026-12-24",
+      "articleType": "anime-morning-digest",
+      "dedupeKey": "2026-12-24:morning:anime-morning-digest",
+      "title": "【2026-12-24】朝のアニメニュースまとめ｜新作速報＆今日・明日の放送予定",
+      "categoryName": "アニメ最新ニュース",
+      "postId": "18519214",
+      "postUrl": "https://pokmon.doorblog.jp/archives/18519214.html",
+      "publishMode": "publish"
+    },
+    {
       "publishedAt": "2026-12-24T11:09:41.399Z",
       "asOfDateJst": "2026-12-24",
       "articleType": "anime-composite-ranking",
