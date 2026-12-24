@@ -1165,7 +1165,7 @@ export async function generateAnimeGameArticle(params: {
   return {
     articleType,
     asOfDateJst,
-    dedupeKey: buildSlotDedupeKey(asOfDateJst, slot, articleType),
+    dedupeKey: buildSlotDedupeKey(asOfDateJst, slot, articleType, targetAnimeKey),
     title,
     categoryName,
     keywords,

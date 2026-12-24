@@ -335,6 +335,7 @@ describe('animeGameGenerator and integrated routing', () => {
     });
     expect(second.compliance.valid).toBe(true);
     expect(second.targetAnimeKey).not.toBe(first.targetAnimeKey);
+    expect(second.dedupeKey).not.toBe(first.dedupeKey);
 
     // Compliance rejects untrusted iframe hosts
     const badIframeCheck = validateArticleCompliance({
