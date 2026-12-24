@@ -41,3 +41,8 @@ next-env.d.ts
 
 # local agent config
 .agent/
+
+# local research reference docs (large embedded images)
+アニメランキングの情報ソース調査.md
+ゲーム配信データ情報源の調査.md
+
