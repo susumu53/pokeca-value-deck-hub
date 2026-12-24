@@ -111,9 +111,22 @@ export const ARTICLE_CATEGORY_MAP: Record<BlogArticleType, string> = {
   'intel-digest': 'ニュース・環境まとめ',
   'deck-guide': 'デッキ解説・構築ガイド',
   'high-value-report': '高額ランキング',
+  'anime-morning-digest': 'アニメ最新ニュース',
+  'anime-composite-ranking': '今期アニメランキング',
+  'anime-vod-broadcast-guide': 'アニメ配信・放送ガイド',
+  'upcoming-anime-watchlist': 'アニメ最新ニュース',
+  'anime-niconico-netflix-trend': 'アニメ話題・トレンド',
+  'game-streamer-popular': '配信人気ゲーム',
+  'game-hidden-gems-and-sales': '隠れた名作・面白いゲーム',
+  'game-want-to-play-radar': 'やってみたい新作・体験版',
+  'game-streamer-buzz-digest': '隠れた名作・面白いゲーム',
+  'weekly-anime-game-wrapup': '週次トレンドまとめ',
+  'game-pokeca-market': '高額ランキング',
+  'game-pokeca-deck': 'デッキ構築コスト',
+  'game-pokeca-spotlight': '個別銘柄分析',
 };
 
-export const DEFAULT_LEAD_CARD_BY_TYPE: Record<BlogArticleType, string> = {
+export const DEFAULT_LEAD_CARD_BY_TYPE: Partial<Record<BlogArticleType, string>> = {
   'card-valuation': 'm2-116-mega-charizard-mur',
   'asset-history': 'sv8a-217-umbreon-sar',
   'high-value-ranking': 'sv8-132-pikachu-sar',
@@ -2911,6 +2924,8 @@ export async function generateBlogArticle(
         affiliateConfig,
       );
       break;
+    default:
+      throw new Error(`未実装の記事種別です: ${resolvedType}`);
   }
 
   let preferredProfiles: CardFinancialProfile[] = [];

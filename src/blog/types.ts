@@ -1,4 +1,8 @@
-export type BlogArticleType =
+import { ContentDomain } from '@/types/animeGame';
+
+export type PublishSlot = 'morning' | 'evening' | 'auto';
+
+export type PokecaLegacyArticleType =
   | 'high-value-ranking'
   | 'spread-exit'
   | 'grading-spread'
@@ -11,6 +15,28 @@ export type BlogArticleType =
   | 'intel-digest'
   | 'deck-guide'
   | 'high-value-report';
+
+export type AnimeGameArticleType =
+  | 'anime-morning-digest'
+  | 'anime-composite-ranking'
+  | 'anime-vod-broadcast-guide'
+  | 'upcoming-anime-watchlist'
+  | 'anime-niconico-netflix-trend'
+  | 'game-streamer-popular'
+  | 'game-hidden-gems-and-sales'
+  | 'game-want-to-play-radar'
+  | 'game-streamer-buzz-digest'
+  | 'weekly-anime-game-wrapup';
+
+export type PokecaWrapperArticleType =
+  | 'game-pokeca-market'
+  | 'game-pokeca-deck'
+  | 'game-pokeca-spotlight';
+
+export type BlogArticleType =
+  | PokecaLegacyArticleType
+  | AnimeGameArticleType
+  | PokecaWrapperArticleType;
 
 export interface ArticleComplianceResult {
   valid: boolean;
@@ -27,6 +53,8 @@ export interface GeneratedArticle {
   htmlBody: string;
   generatedBy: 'gemini' | 'rule-based';
   model?: string;
+  slot?: 'morning' | 'evening';
+  domain?: ContentDomain;
   targetCardId?: string;
   targetHistoryId?: string;
   targetDeckSlug?: string;
@@ -48,4 +76,5 @@ export interface EditorialContext {
   metricsSummary: Record<string, string | number | null>;
   highlights: string[];
   riskFactors: string[];
+  domain?: ContentDomain;
 }
