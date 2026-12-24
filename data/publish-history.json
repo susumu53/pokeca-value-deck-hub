@@ -1,6 +1,17 @@
 {
   "records": [
     {
+      "publishedAt": "2026-12-24T17:39:18.690Z",
+      "asOfDateJst": "2026-12-25",
+      "articleType": "game-streamer-buzz-digest",
+      "dedupeKey": "2026-12-25:evening:game-streamer-buzz-digest",
+      "title": "【2026-12-25】週末に遊ぶ！ゲーム配信・実況トレンド＆セール総まとめ",
+      "categoryName": "隠れた名作・面白いゲーム",
+      "postId": "18521798",
+      "postUrl": "https://pokmon.doorblog.jp/archives/18521798.html",
+      "publishMode": "publish"
+    },
+    {
       "publishedAt": "2026-12-24T12:21:21.025Z",
       "asOfDateJst": "2026-12-24",
       "articleType": "anime-work-spotlight",

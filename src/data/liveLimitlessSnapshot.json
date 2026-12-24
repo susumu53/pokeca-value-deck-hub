@@ -1,8 +1,24 @@
 {
-  "updatedAt": "2026-12-24T11:08:39.457Z",
+  "updatedAt": "2026-12-24T17:36:55.050Z",
   "sampleTournaments": 8,
-  "samplePlayers": 564,
+  "samplePlayers": 477,
   "tournaments": [
+    {
+      "id": "6b2d08be5f0cd3586df62d00",
+      "name": "Merry Christmas TCG Tour 🎄",
+      "date": "2026-12-24T13:00:00.000Z",
+      "players": 14,
+      "winnerDeck": "Basic Box",
+      "url": "https://play.limitlesstcg.com/tournament/6b2d08be5f0cd3586df62d00/standings"
+    },
+    {
+      "id": "6b27b3a9688eccc4e903e175",
+      "name": "SEASAC League Challenge #12 (SEASON 7) [50 CODES]",
+      "date": "2026-12-24T11:30:00.000Z",
+      "players": 125,
+      "winnerDeck": "Dragapult",
+      "url": "https://play.limitlesstcg.com/tournament/6b27b3a9688eccc4e903e175/standings"
+    },
     {
       "id": "6b2b94155f0cd3586df61c54",
       "name": "🪎Vault Of Games | 🤯💥Midweek MAYHEM #10 | CODES",
@@ -50,132 +66,116 @@
       "players": 16,
       "winnerDeck": null,
       "url": "https://play.limitlesstcg.com/tournament/6b2c3296ef9304f9b97acbc3/standings"
-    },
-    {
-      "id": "6b258371d5f70d6bd1a1b6c4",
-      "name": "TAVERNA LEAGUE - OFFSEASON #3",
-      "date": "2026-12-23T20:00:00.000Z",
-      "players": 77,
-      "winnerDeck": "Talonflame Dusknoir",
-      "url": "https://play.limitlesstcg.com/tournament/6b258371d5f70d6bd1a1b6c4/standings"
-    },
-    {
-      "id": "6b2339890b0fde77631dfb59",
-      "name": "Amyverse PTCG Live Weekly #27 💛 Cash Prize!",
-      "date": "2026-12-23T19:00:00.000Z",
-      "players": 149,
-      "winnerDeck": "Flareon",
-      "url": "https://play.limitlesstcg.com/tournament/6b2339890b0fde77631dfb59/standings"
     }
   ],
   "topDecks": [
     {
       "deckId": "dragapult-ex",
       "deckName": "Dragapult",
-      "count": 38,
-      "wins": 1,
-      "top8": 3,
+      "count": 35,
+      "wins": 2,
+      "top8": 4,
       "url": "https://play.limitlesstcg.com/decks/dragapult-ex",
-      "sharePct": 6.7
-    },
-    {
-      "deckId": "mega-rayquaza-ex",
-      "deckName": "Mega Rayquaza",
-      "count": 29,
-      "wins": 0,
-      "top8": 1,
-      "url": "https://play.limitlesstcg.com/decks/mega-rayquaza-ex",
-      "sharePct": 5.1
+      "sharePct": 7.3
     },
     {
       "deckId": "basic-box-m",
       "deckName": "Basic Box",
-      "count": 28,
-      "wins": 0,
+      "count": 25,
+      "wins": 1,
       "top8": 3,
       "url": "https://play.limitlesstcg.com/decks/basic-box-m",
-      "sharePct": 5
+      "sharePct": 5.2
     },
     {
       "deckId": "slowking-scr",
       "deckName": "Slowking",
-      "count": 27,
+      "count": 22,
       "wins": 0,
-      "top8": 0,
+      "top8": 1,
       "url": "https://play.limitlesstcg.com/decks/slowking-scr",
-      "sharePct": 4.8
-    },
-    {
-      "deckId": "n-zoroark",
-      "deckName": "N's Zoroark",
-      "count": 26,
-      "wins": 0,
-      "top8": 4,
-      "url": "https://play.limitlesstcg.com/decks/n-zoroark",
       "sharePct": 4.6
     },
     {
-      "deckId": "mega-venusaur-ex",
-      "deckName": "Mega Venusaur",
-      "count": 25,
-      "wins": 1,
-      "top8": 3,
-      "url": "https://play.limitlesstcg.com/decks/mega-venusaur-ex",
+      "deckId": "mega-rayquaza-ex",
+      "deckName": "Mega Rayquaza",
+      "count": 21,
+      "wins": 0,
+      "top8": 2,
+      "url": "https://play.limitlesstcg.com/decks/mega-rayquaza-ex",
       "sharePct": 4.4
-    },
-    {
-      "deckId": "lucario-hariyama",
-      "deckName": "Lucario Hariyama",
-      "count": 23,
-      "wins": 0,
-      "top8": 2,
-      "url": "https://play.limitlesstcg.com/decks/lucario-hariyama",
-      "sharePct": 4.1
-    },
-    {
-      "deckId": "ogerpon-meganium-hydrapple",
-      "deckName": "Ogerpon Meganium Hydrapple",
-      "count": 19,
-      "wins": 1,
-      "top8": 2,
-      "url": "https://play.limitlesstcg.com/decks/ogerpon-meganium-hydrapple",
-      "sharePct": 3.4
-    },
-    {
-      "deckId": "alakazam-dudunsparce",
-      "deckName": "Alakazam Dudunsparce",
-      "count": 19,
-      "wins": 0,
-      "top8": 3,
-      "url": "https://play.limitlesstcg.com/decks/alakazam-dudunsparce",
-      "sharePct": 3.4
     },
     {
       "deckId": "mega-excadrill-ex",
       "deckName": "Mega Excadrill",
-      "count": 18,
+      "count": 20,
+      "wins": 0,
+      "top8": 2,
+      "url": "https://play.limitlesstcg.com/decks/mega-excadrill-ex",
+      "sharePct": 4.2
+    },
+    {
+      "deckId": "n-zoroark",
+      "deckName": "N's Zoroark",
+      "count": 20,
+      "wins": 0,
+      "top8": 4,
+      "url": "https://play.limitlesstcg.com/decks/n-zoroark",
+      "sharePct": 4.2
+    },
+    {
+      "deckId": "ogerpon-meganium-hydrapple",
+      "deckName": "Ogerpon Meganium Hydrapple",
+      "count": 17,
+      "wins": 1,
+      "top8": 2,
+      "url": "https://play.limitlesstcg.com/decks/ogerpon-meganium-hydrapple",
+      "sharePct": 3.6
+    },
+    {
+      "deckId": "lucario-hariyama",
+      "deckName": "Lucario Hariyama",
+      "count": 17,
+      "wins": 0,
+      "top8": 0,
+      "url": "https://play.limitlesstcg.com/decks/lucario-hariyama",
+      "sharePct": 3.6
+    },
+    {
+      "deckId": "mega-lucario-ex",
+      "deckName": "Mega Lucario",
+      "count": 16,
       "wins": 0,
       "top8": 1,
-      "url": "https://play.limitlesstcg.com/decks/mega-excadrill-ex",
-      "sharePct": 3.2
+      "url": "https://play.limitlesstcg.com/decks/mega-lucario-ex",
+      "sharePct": 3.4
     },
     {
       "deckId": "talonflame-dusknoir",
       "deckName": "Talonflame Dusknoir",
       "count": 16,
-      "wins": 1,
-      "top8": 4,
+      "wins": 0,
+      "top8": 3,
       "url": "https://play.limitlesstcg.com/decks/talonflame-dusknoir",
-      "sharePct": 2.8
+      "sharePct": 3.4
     },
     {
-      "deckId": "festival-lead",
-      "deckName": "Festival Lead",
-      "count": 16,
-      "wins": 0,
+      "deckId": "mega-venusaur-ex",
+      "deckName": "Mega Venusaur",
+      "count": 15,
+      "wins": 1,
       "top8": 2,
-      "url": "https://play.limitlesstcg.com/decks/festival-lead",
-      "sharePct": 2.8
+      "url": "https://play.limitlesstcg.com/decks/mega-venusaur-ex",
+      "sharePct": 3.1
+    },
+    {
+      "deckId": "dragapult-blaziken",
+      "deckName": "Dragapult Blaziken",
+      "count": 14,
+      "wins": 0,
+      "top8": 1,
+      "url": "https://play.limitlesstcg.com/decks/dragapult-blaziken",
+      "sharePct": 2.9
     }
   ]
 }
