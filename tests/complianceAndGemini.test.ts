@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   buildFinancialDisclaimerHtml,
+  buildMediaDisclaimerHtml,
   buildPrDisclosureHtml,
   containsForbiddenClaims,
   validateArticleCompliance,
@@ -114,5 +115,42 @@ describe('compliance and geminiEnhancer', () => {
       fetchImpl: unsafeAiFetch,
     });
     expect(safeFallback.generatedBy).toBe('rule-based');
+  });
+
+  it('validates media-domain articles, blocks Annict image hotlinks, and enforces standalone YouTube sections', () => {
+    const pr = buildPrDisclosureHtml();
+    const mediaDisclaimer = buildMediaDisclaimerHtml({
+      asOfDateJst: '2026-12-24',
+      domain: 'game',
+      sourceNotes: ['Steam公式API', 'Twitch Helix匿名集計'],
+      generatedBy: 'rule-based',
+      includesYoutubeStandalone: true,
+    });
+
+    const ok = validateArticleCompliance({
+      title: '【2026-12-24】配信者で人気のゲームTOP10まとめ',
+      categoryName: '配信人気ゲーム',
+      domain: 'game',
+      htmlBody: `${pr}<div data-youtube-section="standalone" data-youtube-items="1">YouTube枠</div>${mediaDisclaimer}`,
+    });
+    expect(ok.valid).toBe(true);
+
+    const annictHotlink = validateArticleCompliance({
+      title: '【2026-12-24】今期アニメランキングTOP10',
+      categoryName: '今期アニメランキング',
+      domain: 'anime',
+      htmlBody: `${pr}<img src="https://cdn.annict.com/test.jpg" />${mediaDisclaimer}`,
+    });
+    expect(annictHotlink.valid).toBe(false);
+    expect(annictHotlink.errors.some((e) => e.includes('Annict'))).toBe(true);
+
+    const mixedYoutube = validateArticleCompliance({
+      title: '【2026-12-24】配信人気ゲームまとめ',
+      categoryName: '配信人気ゲーム',
+      domain: 'game',
+      htmlBody: `${pr}<div data-youtube-items="1">混在</div>${mediaDisclaimer}`,
+    });
+    expect(mixedYoutube.valid).toBe(false);
+    expect(mixedYoutube.errors.some((e) => e.includes('standalone'))).toBe(true);
   });
 });

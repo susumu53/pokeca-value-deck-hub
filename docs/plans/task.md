@@ -8,9 +8,9 @@
 | Phase 2 | Task 4: 商用安全アニメAPI同期（Annict/しょぼい/Netflix/ニコニコ/Kitsu/YT TTL） | done | Kitsu15/ニコ15/しょぼい35/Netflix日本&世界15・7テストPASS |
 | Phase 2 | Task 5: 独自アニメランキング統計エンジン（ベイズ平均/Zスコア） | done | `src/lib/animeRanking.ts` / 4テスト＆tsc PASS |
 | Phase 3 | Task 6: ゲーム配信データ同期（Twitch匿名集計/YouTube RSS/辞書推定/ニコニコ実況） | done | YouTube 10/10ch (0ユニット)・ニコニコ実況15/15・3テスト＆tsc PASS |
-| Phase 3 | Task 7: Steam公式API群同期＆ゲーム3軸発掘エンジン（`appreviewhistogram`採用） | in_progress | `src/lib/gameDiscovery.ts` |
-| Phase 4 | Task 8: VODアフィリエイト・楽天分離・ドメイン/API別コンプライアンス | pending | YouTube合算禁止・30日TTL・無断画像禁止 |
-| Phase 4 | Task 9: アニメ5種・配信者起点ゲーム4種・横断1種・ポケカ統合3種の記事生成 | pending | `src/blog/animeGameGenerator.ts` |
+| Phase 3 | Task 7: Steam公式API群同期＆ゲーム3軸発掘エンジン（`appreviewhistogram`採用） | done | specials=9/top=10/new=15/mostPlayed=25/details=14・4テストPASS |
+| Phase 4 | Task 8: VODアフィリエイト・楽天分離・ドメイン/API別コンプライアンス | done | VOD4社・楽天第10条分離・Annict画像＆YT合算禁止検証PASS |
+| Phase 4 | Task 9: アニメ5種・配信者起点ゲーム4種・横断1種・ポケカ統合3種の記事生成 | in_progress | `src/blog/animeGameGenerator.ts` |
 | Phase 5 | Task 10: 2段グローバルナビ・サイドバー刷新 | pending | `src/blog/menuBuilder.ts`, `templates/*` |
 | Phase 5 | Task 11: GitHub Actions 1日2回化・`--slot` 対応・ドキュメント更新 | pending | `.github/workflows/livedoor-auto-publish.yml` |
 | Phase 6 | 総合検証（テスト/型/プレビュー/下書き投稿テスト/プライバシーポリシー設置） | pending | `feat/anime-game-rebuild` push完了まで実施（`main`切替は承認待ち） |

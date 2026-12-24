@@ -5,9 +5,12 @@ import { describe, expect, it } from 'vitest';
 import {
   buildAffiliateAmazonUrl,
   buildCardAffiliateLinks,
+  buildIsolatedRakutenSectionHtml,
   EMPTY_AFFILIATE_CONFIG,
   getBuybackAffiliateOffers,
+  getGamingGearOffers,
   getProtectionGearOffers,
+  getVodAffiliateOffers,
   loadAffiliateConfig,
   wrapRakutenAffiliateUrl,
   wrapYahooAffiliateUrl,
@@ -139,5 +142,33 @@ describe('affiliate module', () => {
     } finally {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }
+  });
+
+  it('builds VOD offers, gaming gear offers, and isolated Rakuten blocks without mixing ECs', () => {
+    const cfg = {
+      ...EMPTY_AFFILIATE_CONFIG,
+      amazonAssociateTag: 'ag-22',
+      rakutenAffiliateId: 'rk-01',
+      vod: {
+        dmmTvUrl: 'https://example.com/dmmtv',
+        uNextUrl: '',
+        dAnimeUrl: '',
+        primeVideoUrl: '',
+      },
+    };
+    const vods = getVodAffiliateOffers(cfg);
+    expect(vods).toHaveLength(4);
+    expect(vods.find((v) => v.id === 'dmmtv')?.isAffiliateActive).toBe(true);
+    expect(vods.find((v) => v.id === 'unext')?.isAffiliateActive).toBe(false);
+
+    const gear = getGamingGearOffers(cfg);
+    expect(gear).toHaveLength(3);
+    expect(gear[0].amazonUrl).toContain('tag=ag-22');
+
+    const isolated = buildIsolatedRakutenSectionHtml('原作コミックを探す', 'アニメ コミック', cfg);
+    expect(isolated).toContain('data-affiliate-isolated="rakuten"');
+    expect(isolated).toContain('hb.afl.rakuten.co.jp');
+    expect(isolated).not.toContain('amazon.co.jp');
+    expect(isolated).not.toContain('shopping.yahoo.co.jp');
   });
 });
