@@ -10,10 +10,13 @@ import {
   hasYahooAffiliate,
 } from '@/blog/affiliate';
 import {
+  AnimeVisualFeatureCard,
+  OfficialVideoEmbedItem,
   PokecaHighlightCard,
   renderAnimeGoodsAffiliateBox,
   renderAnimeRankingCards,
   renderAnimeSpotlightCards,
+  renderAnimeVisualFeatureCards,
   renderBroadcastScheduleTable,
   renderCommerceProductGallery,
   renderGamingGearAffiliateBox,
@@ -23,6 +26,7 @@ import {
   renderNetflixTable,
   renderNewsLinkList,
   renderNiconicoTable,
+  renderOfficialVideoGallery,
   renderPokecaPhotoGallery,
   renderSectionVisualBanner,
   renderSteamDiscoveryCards,
@@ -43,19 +47,29 @@ import {
   renderSectionHeading,
   renderTableOfContents,
 } from '@/blog/htmlTemplates';
+import {
+  PublishHistory,
+  selectNextAnimeForSpotlight,
+} from '@/blog/publishHistory';
 import { buildSlotDedupeKey } from '@/blog/scheduleRouter';
 import { getSectionBannerUrl } from '@/blog/thumbnailStore';
 import { AnimeGameArticleType, EditorialContext, GeneratedArticle } from '@/blog/types';
 import { buildCompositeAnimeRanking } from '@/lib/animeRanking';
 import { buildGameDiscoveryReport } from '@/lib/gameDiscovery';
+import {
+  extractCleanDisplayTitle,
+  normalizeAnimeWorkKey,
+} from '@/lib/mediaCommerceCore.mjs';
 import { getLogicalCards, getPhysicalCards } from '@/lib/repository';
 import {
   AnimeGameFeedsSnapshot,
   AnimeSourcesSnapshot,
   ContentDomain,
   GameStreamersSnapshot,
+  MediaCommerceItem,
   MediaCommerceSnapshot,
   SteamStoreSnapshot,
+  SyoboiBroadcastItem,
 } from '@/types/animeGame';
 
 export interface SectionBannerUrls {
@@ -220,6 +234,7 @@ export function loadLiveAnimeGameBundle(
 }
 
 const CATEGORY_MAP: Record<AnimeGameArticleType, string> = {
+  'anime-work-spotlight': 'アニメ話題・トレンド',
   'anime-morning-digest': 'アニメ最新ニュース',
   'anime-composite-ranking': '今期アニメランキング',
   'anime-vod-broadcast-guide': 'アニメ配信・放送ガイド',
@@ -243,6 +258,189 @@ function resolveSlot(articleType: AnimeGameArticleType): 'morning' | 'evening' {
   return domain === 'anime' || domain === 'cross' ? 'morning' : 'evening';
 }
 
+interface SpotlightAnimeProfile {
+  workKey: string;
+  displayTitle: string;
+  badge: string;
+  broadcastInfo: string;
+  appealText: string;
+  episodeCountHint: number;
+  ratingHint: number | null;
+  products: MediaCommerceItem[];
+  youtubeVideos: OfficialVideoEmbedItem[];
+  niconicoVideos: OfficialVideoEmbedItem[];
+  scheduleItems: SyoboiBroadcastItem[];
+}
+
+function buildSpotlightAnimeProfiles(bundle: AnimeGameDataBundle): SpotlightAnimeProfile[] {
+  const map = new Map<string, SpotlightAnimeProfile>();
+  const galleries = bundle.mediaCommerce?.workGalleries ?? {};
+  const fallbackAnimeItems = bundle.mediaCommerce?.animeItems ?? [];
+
+  const ensureProfile = (rawTitle: string, badge = '注目アニメ'): SpotlightAnimeProfile | null => {
+    if (!rawTitle || !/[\u3040-\u30ff\u3400-\u9fff]/.test(rawTitle)) return null;
+    if (/特別編成|特番|放送休止|声優と夜あそび|関連特番/.test(rawTitle)) return null;
+    const displayTitle = extractCleanDisplayTitle(rawTitle);
+    const workKey = normalizeAnimeWorkKey(displayTitle);
+    if (!displayTitle || displayTitle.length < 2 || displayTitle.length > 34 || !workKey) return null;
+    const existing = map.get(workKey);
+    if (existing) return existing;
+
+    const matchedProducts: MediaCommerceItem[] = [...(galleries[workKey] ?? [])];
+    if (matchedProducts.length === 0) {
+      for (const item of fallbackAnimeItems) {
+        const hay = normalizeAnimeWorkKey(item.title);
+        if (workKey.length >= 3 && hay.includes(workKey)) {
+          matchedProducts.push(item);
+        }
+      }
+    }
+
+    const created: SpotlightAnimeProfile = {
+      workKey,
+      displayTitle,
+      badge,
+      broadcastInfo: '放送・配信スケジュール随時更新',
+      appealText: `いま注目を集めている『${displayTitle}』。作品の世界観や最新エピソード、公式動画や原作コミックから気軽に楽しめます。`,
+      episodeCountHint: 0,
+      ratingHint: null,
+      products: matchedProducts,
+      youtubeVideos: [],
+      niconicoVideos: [],
+      scheduleItems: [],
+    };
+    map.set(workKey, created);
+    return created;
+  };
+
+  // Seed from Syoboi broadcasts
+  for (const b of [...bundle.animeSources.syoboi.todayTomorrow, ...bundle.animeSources.syoboi.highlights7Days]) {
+    const profile = ensureProfile(b.title, b.flagLabel || '放送中・注目');
+    if (!profile) continue;
+    profile.scheduleItems.push(b);
+    const epCount = b.subTitle
+      ? b.subTitle.split('/').filter((s) => s.trim().startsWith('#')).length
+      : 0;
+    if (epCount > profile.episodeCountHint) profile.episodeCountHint = epCount;
+    if (profile.broadcastInfo === '放送・配信スケジュール随時更新') {
+      const startLabel = /^\d{9,11}/.test(b.startAtIso)
+        ? (() => {
+            const d = new Date(Number(b.startAtIso.match(/^(\d{9,11})/)![1]) * 1000 + 9 * 3600 * 1000);
+            return `${String(d.getUTCMonth() + 1).padStart(2, '0')}/${String(d.getUTCDate()).padStart(2, '0')} ${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')}`;
+          })()
+        : b.startAtIso.slice(5, 16).replace('T', ' ');
+      profile.broadcastInfo = `${b.channelName} ／ ${startLabel} JST`;
+    }
+  }
+
+  // Attach Niconico official so... videos
+  for (const v of [...bundle.animeSources.niconico.byViews, ...bundle.animeSources.niconico.byComments]) {
+    if (!/^so\d+$/.test(v.contentId)) continue;
+    const profile = ensureProfile(v.title, 'ニコニコ配信人気');
+    if (!profile) continue;
+    if (!profile.niconicoVideos.some((ev) => ev.id === v.contentId)) {
+      profile.niconicoVideos.push({
+        platform: 'niconico',
+        id: v.contentId,
+        title: v.title,
+      });
+    }
+  }
+
+  // Attach YouTube official PV videos
+  for (const entry of bundle.animeSources.youtubePvCache.entries) {
+    if (!entry.matchedTitle) continue;
+    const profile = ensureProfile(entry.matchedTitle, '公式PV公開中');
+    if (!profile) continue;
+    if (!profile.youtubeVideos.some((ev) => ev.id === entry.videoId)) {
+      profile.youtubeVideos.push({
+        platform: 'youtube',
+        id: entry.videoId,
+        title: entry.title,
+        channelName: entry.channelTitle,
+      });
+    }
+  }
+
+  // Attach Kitsu trending Japanese titles
+  for (const k of bundle.animeSources.kitsu.trending) {
+    if (!k.japaneseTitle) continue;
+    const profile = ensureProfile(k.japaneseTitle, '海外でも高評価');
+    if (!profile) continue;
+    if (k.averageRating) profile.ratingHint = k.averageRating;
+  }
+
+  // Enrich appeal copy based on available signals (non-ranking editorial prose)
+  const profiles = Array.from(map.values()).map((p) => {
+    const bits: string[] = [];
+    if (p.episodeCountHint >= 2) {
+      bits.push(`直近で計${p.episodeCountHint}話分の一挙放送・配信枠が組まれており、今から一気に追いかけやすいタイミングです。`);
+    } else if (p.scheduleItems.length > 0) {
+      bits.push(`${p.broadcastInfo} に放送枠あり。最新話チェックとあわせて原作コミックや円盤から世界観を深掘りできます。`);
+    }
+    if (p.youtubeVideos.length > 0) {
+      bits.push(`公式YouTubeチャンネルで最新PV・切り抜き動画も公開中。まずは映像で雰囲気を確認してみてください。`);
+    }
+    if (p.niconicoVideos.length > 0) {
+      bits.push(`ニコニコ動画の公式配信枠でも視聴・コメントが盛り上がっている注目作です。`);
+    }
+    if (p.ratingHint !== null) {
+      bits.push(`海外ファンコミュニティ（Kitsu）でも平均 ${p.ratingHint.toFixed(1)} 点と安定した支持を得ています。`);
+    }
+    if (bits.length > 0) {
+      p.appealText = bits.join(' ');
+    }
+    return p;
+  });
+
+  // Sort so works with real cover images + embedded videos come FIRST
+  return profiles.sort((a, b) => {
+    const scoreA =
+      (a.products.length > 0 ? 50 + a.products.length * 10 : 0) +
+      (a.youtubeVideos.length > 0 ? 30 : 0) +
+      (a.niconicoVideos.length > 0 ? 30 : 0) +
+      (a.scheduleItems.length > 0 ? 15 : 0);
+    const scoreB =
+      (b.products.length > 0 ? 50 + b.products.length * 10 : 0) +
+      (b.youtubeVideos.length > 0 ? 30 : 0) +
+      (b.niconicoVideos.length > 0 ? 30 : 0) +
+      (b.scheduleItems.length > 0 ? 15 : 0);
+    return scoreB - scoreA;
+  });
+}
+
+function toVisualFeatureCards(profiles: SpotlightAnimeProfile[]): AnimeVisualFeatureCard[] {
+  return profiles.map((p) => ({
+    title: p.displayTitle,
+    subtitle: p.broadcastInfo,
+    appealText: p.appealText,
+    badge: p.badge,
+    imageUrl: p.products[0]?.imageUrl ?? null,
+    priceYen: p.products[0]?.priceYen ?? null,
+    yahooProductUrl: p.products[0]?.yahooUrl ?? null,
+  }));
+}
+
+function pickFallbackOfficialYoutubeVideos(
+  bundle: AnimeGameDataBundle,
+  limit = 2,
+  excludeIds: Set<string> = new Set(),
+): OfficialVideoEmbedItem[] {
+  const result: OfficialVideoEmbedItem[] = [];
+  for (const e of bundle.animeSources.youtubePvCache.entries) {
+    if (!e?.videoId || excludeIds.has(e.videoId)) continue;
+    // Prefer PV/trailer/anime videos first
+    result.push({
+      platform: 'youtube',
+      id: e.videoId,
+      title: e.title,
+      channelName: e.channelTitle,
+    });
+    if (result.length >= limit) break;
+  }
+  return result;
+}
+
 export async function generateAnimeGameArticle(params: {
   articleType: AnimeGameArticleType;
   asOfDateJst: string;
@@ -252,6 +450,8 @@ export async function generateAnimeGameArticle(params: {
   pokecaHighlightSummary?: string;
   eyecatchUrl?: string | null;
   sectionBanners?: SectionBannerUrls;
+  targetAnime?: string;
+  history?: PublishHistory;
 }): Promise<Omit<GeneratedArticle, 'compliance'>> {
   const { articleType, asOfDateJst, affiliateConfig, geminiOptions } = params;
   const bundle = params.bundle ?? loadLiveAnimeGameBundle(process.cwd(), affiliateConfig);
@@ -269,12 +469,28 @@ export async function generateAnimeGameArticle(params: {
   const categoryName = CATEGORY_MAP[articleType];
 
   const animeRanking = buildCompositeAnimeRanking(bundle.animeSources, bundle.feeds, asOfDateJst, 10);
+  const spotlightProfiles = buildSpotlightAnimeProfiles(bundle);
+  const imageByNormalizedTitle: Record<string, { imageUrl: string; yahooUrl?: string }> = {};
+  for (const p of spotlightProfiles) {
+    if (p.products[0]?.imageUrl) {
+      imageByNormalizedTitle[p.workKey] = {
+        imageUrl: p.products[0].imageUrl,
+        yahooUrl: p.products[0].yahooUrl,
+      };
+      imageByNormalizedTitle[p.displayTitle.toLowerCase()] = {
+        imageUrl: p.products[0].imageUrl,
+        yahooUrl: p.products[0].yahooUrl,
+      };
+    }
+  }
   const gameDiscovery = buildGameDiscoveryReport(
     bundle.gameStreamers,
     bundle.steam,
     bundle.feeds,
     asOfDateJst,
   );
+
+  let targetAnimeKey: string | undefined;
 
   let title = '';
   let keywords: string[] = [];
@@ -317,35 +533,153 @@ export async function generateAnimeGameArticle(params: {
   const imageAttrNote =
     '画像出典: 独自制作インフォグラフィック / Yahoo!ショッピング商品検索API V3（公式ECサムネイル） / Steam Storefront API（公式ストアリンク付き）';
 
-  if (articleType === 'anime-morning-digest') {
-    title = `【${asOfDateJst}】朝のアニメ注目特集＆放送チェック｜独自ランキング・放送予定まとめ`;
-    keywords = ['アニメ特集', '今期アニメ', 'アニメランキング', '放送予定'];
-    heroTitle = '朝のアニメ注目特集＆放送チェック';
-    heroSubtitle = '独自集計ランキングと直近の国内TV放送予定から、今日チェックしたい話題作をピックアップ';
+  if (articleType === 'anime-work-spotlight') {
+    const emptyHistory: PublishHistory = params.history ?? { records: [] };
+    const picked =
+      selectNextAnimeForSpotlight(spotlightProfiles, emptyHistory, params.targetAnime) ?? {
+        workKey: 'featured-anime',
+        displayTitle: animeRanking.entries[0]?.displayTitle ?? '今期注目アニメ',
+        badge: '注目アニメ',
+        broadcastInfo: '放送・配信スケジュール随時更新',
+        appealText: '公式動画とあわせてチェックしたい注目アニメ作品です。',
+        episodeCountHint: 0,
+        ratingHint: null,
+        products: animeCommerce.slice(0, 3),
+        youtubeVideos: [],
+        niconicoVideos: [],
+        scheduleItems: [],
+      };
+    targetAnimeKey = picked.workKey;
+    accentHex = '#f43f5e';
+    title = `【アニメ紹介】『${picked.displayTitle}』の見どころ・公式動画＆原作・関連グッズまとめ`;
+    keywords = [picked.displayTitle, 'アニメ紹介', '公式PV', '原作コミック', 'Blu-ray'];
+    heroTitle = `『${picked.displayTitle}』注目アニメ深掘り特集`;
+    heroSubtitle = '順位ではなく1作品の魅力にフォーカス｜公式動画・放送枠・原作＆関連商品を一挙紹介';
     summaryPoints = [
-      `独自の朝アニメ総合TOP5を掲載（総合1位: 「${animeRanking.entries[0]?.displayTitle ?? '集計中'}」）`,
-      `直近の国内TV放送予定から注目 ${Math.min(6, bundle.animeSources.syoboi.todayTomorrow.length)} 作品を独自解説でピックアップ`,
-      '他社ニュースサイトへの外部リンクは置かず、当サイト独自のランキング・放送予定・関連商品案内のみで構成',
+      `今回紹介する作品は『${picked.displayTitle}』（${picked.broadcastInfo}）`,
+      `関連商品・ビジュアル画像 ${picked.products.length > 0 ? picked.products.length : animeCommerce.slice(0, 3).length} 点＋公式動画埋め込み付き`,
+      '他社ニュースサイトへのリンクを排除し、公式動画と購入導線を1記事に凝縮',
+    ];
+    const directVideos: OfficialVideoEmbedItem[] = [
+      ...picked.youtubeVideos.slice(0, 1),
+      ...picked.niconicoVideos.slice(0, 1),
+    ];
+    const videosToEmbed =
+      directVideos.length > 0
+        ? directVideos
+        : pickFallbackOfficialYoutubeVideos(bundle, 2);
+    const videoHeading =
+      directVideos.length > 0
+        ? `🎬 『${picked.displayTitle}』公式動画で世界観をチェック`
+        : '🎬 あわせてチェックしたい公式アニメ最新PV（スタジオ公式チャンネル）';
+
+    const spotlightGalleryItems =
+      picked.products.length > 0
+        ? [
+            ...picked.products,
+            ...animeCommerce.filter((a) => !picked.products.some((p) => p.imageUrl === a.imageUrl)),
+          ].slice(0, 6)
+        : animeCommerce.slice(0, 6);
+
+    const otherWorks = spotlightProfiles
+      .filter((p) => p.workKey !== picked.workKey)
+      .slice(0, 3);
+
+    tocItems = [
+      { id: 'sec-profile', label: `『${picked.displayTitle}』作品紹介＆ビジュアル` },
+      ...(videosToEmbed.length > 0 ? [{ id: 'sec-video', label: '公式動画・PVを視聴' }] : []),
+      { id: 'sec-points', label: '今から楽しむ3つのポイント' },
+      ...(hasGoodsAffiliate ? [{ id: 'sec-anime-goods', label: '原作コミック・Blu-ray・関連商品（PR）' }] : []),
+      ...(otherWorks.length > 0 ? [{ id: 'sec-more', label: 'あわせて観たい注目アニメ3選' }] : []),
+      ...(hasActiveBuyback ? [{ id: 'sec-buyback', label: '漫画・円盤・フィギュア宅配買取（PR）' }] : []),
+    ];
+    kpis = [
+      { label: '特集作品', value: picked.displayTitle, accentColor: '#f43f5e' },
+      { label: '公式動画', value: `${videosToEmbed.length}本埋込`, accentColor: '#6366f1' },
+      { label: '関連商品画像', value: `${spotlightGalleryItems.length}枚`, accentColor: '#d97706' },
+    ];
+    sectionsHtml = [
+      renderSectionHeading(`『${picked.displayTitle}』作品ビジュアル＆紹介`, picked.broadcastInfo, 'sec-profile'),
+      renderAnimeVisualFeatureCards(toVisualFeatureCards([picked]), affiliateConfig),
+      ...(videosToEmbed.length > 0
+        ? [
+            renderSectionHeading('公式動画・PVで雰囲気をチェック', 'YouTube / ニコニコ動画 公式プレーヤー埋め込み', 'sec-video'),
+            renderOfficialVideoGallery(videosToEmbed, videoHeading),
+          ]
+        : []),
+      renderSectionHeading('今から楽しむ3つのポイント', '当サイト独自の視聴・原作チェックガイド', 'sec-points'),
+      `<div style="margin:10px 0 18px 0;padding:15px 18px;background:#fff1f2;border:1px solid #fecdd3;border-left:5px solid #f43f5e;border-radius:10px;font-size:13.5px;line-height:1.85;color:#1e293b;">
+        <ol style="margin:0;padding-left:20px;">
+          <li><strong>まずは映像でテンポ・作画を確認：</strong>上の公式動画（または放送枠）でキャラクターの掛け合いと空気感をチェックするのがおすすめです。</li>
+          <li><strong>放送・配信タイミングで追従：</strong>${escapeHtml(picked.broadcastInfo)}${picked.episodeCountHint >= 2 ? `（直近で計${picked.episodeCountHint}話分の放送・配信枠あり）` : ''}。見逃さないようスケジュールを控えておくと安心です。</li>
+          <li><strong>原作コミック・Blu-rayでさらに深掘り：</strong>気になったら映像では描かれない細かな描写や特典付きの限定版を下の商品ギャラリーから比較してみてください。</li>
+        </ol>
+      </div>`,
+      ...(picked.scheduleItems.length > 0
+        ? [renderBroadcastScheduleTable(picked.scheduleItems, 4, affiliateConfig)]
+        : []),
+      ...animeCommerceBlock(6, `『${picked.displayTitle}』関連＆人気アニメ商品（画像付き）`, `${picked.displayTitle} 原作 コミック`),
+      ...(otherWorks.length > 0
+        ? [
+            renderSectionHeading('あわせてチェックしたい注目アニメ3選', 'ランキングではなく作品単位でピックアップ', 'sec-more'),
+            renderAnimeVisualFeatureCards(toVisualFeatureCards(otherWorks), affiliateConfig),
+          ]
+        : []),
+      ...(hasActiveBuyback
+        ? [`<div id="sec-buyback"></div>`, renderMediaBuybackAffiliateBox('anime', affiliateConfig, banners.buybackGuide)]
+        : []),
+      ...(hasActiveVod ? [renderVodComparisonBox(affiliateConfig)] : []),
+    ];
+    // Swap gallery items explicitly to prioritize this work's own products first
+    if (hasGoodsAffiliate && spotlightGalleryItems.length > 0) {
+      const idx = sectionsHtml.findIndex((s) => s.includes('data-affiliate-gallery="yahoo-commerce"'));
+      if (idx >= 0) {
+        sectionsHtml[idx] = renderCommerceProductGallery(
+          spotlightGalleryItems,
+          `『${picked.displayTitle}』の原作コミック・Blu-ray・関連商品`,
+          affiliateConfig,
+          '#f43f5e',
+        );
+      }
+    }
+    sourceNotes = [
+      '情報整理: しょぼいカレンダー / ニコニコ動画API v2 / 公式YouTubeチャンネルRSS（独自編集・他社ニュースサイトへの外部リンク非掲載）',
+      imageAttrNote,
+    ];
+  } else if (articleType === 'anime-morning-digest') {
+    const featuredWorks = spotlightProfiles.slice(0, 6);
+    const pvVideos = pickFallbackOfficialYoutubeVideos(bundle, 2);
+    title = `【${asOfDateJst}】注目アニメ作品特集＆公式PV動画｜画像付きで1作ずつ紹介`;
+    keywords = ['アニメ紹介', '注目アニメ', '公式PV', '放送予定'];
+    heroTitle = '注目アニメ作品特集＆公式PV動画';
+    heroSubtitle = 'ランキング形式ではなく、今チェックしたいアニメを1作品ずつビジュアル・公式動画・原作付きで紹介';
+    summaryPoints = [
+      `注目アニメ ${featuredWorks.length} 作品を画像・紹介文・アフィリエイトリンク付きで1作ずつ掲載`,
+      `スタジオ公式YouTubeチャンネルの最新PV動画 ${pvVideos.length} 本をそのまま記事内に埋め込み`,
+      '他社ニュースサイトへの外部リンクは非掲載の完全独自特集',
     ];
     tocItems = [
-      { id: 'sec-morning-ranking', label: '今朝の独自アニメランキングTOP5（PRリンク付）' },
-      { id: 'sec-spotlight', label: '今日・明日の注目アニメ作品ピックアップ' },
+      { id: 'sec-features', label: '今日チェックしたい注目アニメ1作ずつ紹介' },
+      ...(pvVideos.length > 0 ? [{ id: 'sec-video', label: '公式アニメPV動画（埋め込み再生）' }] : []),
       { id: 'sec-broadcast', label: '今日・明日の国内TV放送スケジュール' },
       ...(hasGoodsAffiliate ? [{ id: 'sec-anime-goods', label: '原作コミック・関連グッズ（PR）' }] : []),
       ...(hasActiveBuyback ? [{ id: 'sec-buyback', label: '漫画・円盤・フィギュア宅配買取（PR）' }] : []),
       ...(hasActiveVod ? [{ id: 'sec-vod', label: '見逃し視聴におすすめのVOD比較（PR）' }] : []),
     ];
     kpis = [
-      { label: '独自TOP1位', value: animeRanking.entries[0]?.displayTitle ?? '集計中', accentColor: '#d97706' },
+      { label: '作品個別紹介', value: `${featuredWorks.length}作`, accentColor: '#6366f1' },
+      { label: '公式PV埋込', value: `${pvVideos.length}本`, accentColor: '#f43f5e' },
       { label: '直近放送予定', value: `${bundle.animeSources.syoboi.todayTomorrow.length}枠`, accentColor: '#0f172a' },
-      { label: '注目特集数', value: `${Math.min(6, bundle.animeSources.syoboi.todayTomorrow.length)}作`, accentColor: '#6366f1' },
     ];
     sectionsHtml = [
-      renderSectionVisualBanner(banners.animeRanking, '今朝の独自アニメランキングTOP5', 'MORNING ANIME TOP 5'),
-      renderSectionHeading('今朝の独自アニメランキング TOP5', '各作品の原作・Blu-ray・関連グッズもすぐチェック可能', 'sec-morning-ranking'),
-      renderAnimeRankingCards(animeRanking.entries.slice(0, 5), affiliateConfig, { hideExternalLinks: true }),
-      renderSectionHeading('今日・明日の注目アニメ作品ピックアップ', '直近の放送予定から注目作を独自整理', 'sec-spotlight'),
-      renderAnimeSpotlightCards(bundle.animeSources.syoboi.todayTomorrow, affiliateConfig, 6),
+      renderSectionHeading('今日チェックしたい注目アニメ作品特集', '1作品ずつビジュアル＆見どころで紹介（ランキングなし）', 'sec-features'),
+      renderAnimeVisualFeatureCards(toVisualFeatureCards(featuredWorks), affiliateConfig),
+      ...(pvVideos.length > 0
+        ? [
+            renderSectionHeading('公式アニメPV・最新映像ピックアップ', '公式チャンネル埋め込みプレーヤー', 'sec-video'),
+            renderOfficialVideoGallery(pvVideos, '🎬 いま観たい公式アニメ最新PV'),
+          ]
+        : []),
       renderSectionHeading('今日・明日の国内TV放送スケジュール', '出典: しょぼいカレンダー（放送データのみ整理）', 'sec-broadcast'),
       renderBroadcastScheduleTable(bundle.animeSources.syoboi.todayTomorrow, 12, affiliateConfig),
       ...animeCommerceBlock(6),
@@ -360,7 +694,7 @@ export async function generateAnimeGameArticle(params: {
         : []),
     ];
     sourceNotes = [
-      'データ集計元: Netflix Tudum TSV / ニコニコ動画API v2 / Kitsu / しょぼいカレンダー（独自編集・他社ニュースサイトへの外部リンク非掲載）',
+      'データ集計元: しょぼいカレンダー / ニコニコ動画API v2 / 公式YouTubeチャンネルRSS（独自編集・他社ニュースサイトへの外部リンク非掲載）',
       imageAttrNote,
     ];
   } else if (articleType === 'anime-composite-ranking') {
@@ -391,7 +725,8 @@ export async function generateAnimeGameArticle(params: {
         : '',
       renderSectionVisualBanner(banners.animeRanking, '独自アニメランキング集計ロジック', 'ANIME DATA ANALYTICS'),
       renderSectionHeading('独自アニメ総合ランキング TOP10', 'マルチソース標準化＋小標本バイアス対策', 'sec-ranking'),
-      renderAnimeRankingCards(animeRanking.entries, affiliateConfig),
+      renderAnimeRankingCards(animeRanking.entries, affiliateConfig, { imageByNormalizedTitle }),
+      renderOfficialVideoGallery(pickFallbackOfficialYoutubeVideos(bundle, 1), '🎬 今チェックしたい公式アニメ最新PV'),
       renderSectionHeading('参考: Netflix Tudum 週間Top 10', '公式TSV一次データより抜粋', 'sec-netflix'),
       renderNetflixTable(bundle.animeSources.netflix.japanTop10, `日本週間Top 10（${bundle.animeSources.netflix.latestWeek ?? '最新'}）`, affiliateConfig),
       ...(hasActiveVod ? [renderVodComparisonBox(affiliateConfig)] : []),
@@ -448,6 +783,9 @@ export async function generateAnimeGameArticle(params: {
           ]
         : []),
       renderSectionVisualBanner(banners.animeRanking, 'アニメ放送・配信データガイド', 'TV & STREAMING GUIDE'),
+      renderSectionHeading('注目アニメ作品ビジュアルガイド', '放送中の人気作を1作ずつチェック', 'sec-vod-picks'),
+      renderAnimeVisualFeatureCards(toVisualFeatureCards(spotlightProfiles.slice(0, 4)), affiliateConfig),
+      renderOfficialVideoGallery(pickFallbackOfficialYoutubeVideos(bundle, 2), '🎬 公式アニメPV・予告ピックアップ'),
       renderSectionHeading('直近の国内TV放送スケジュール', '出典: しょぼいカレンダー', 'sec-broadcast'),
       renderBroadcastScheduleTable(bundle.animeSources.syoboi.todayTomorrow, 15, affiliateConfig),
       renderSectionHeading('Netflix Tudum 週間Top 10', '配信で人気持続中のタイトル', 'sec-netflix'),
@@ -527,6 +865,16 @@ export async function generateAnimeGameArticle(params: {
     ];
     sectionsHtml = [
       renderSectionVisualBanner(banners.animeRanking, 'ニコニコ熱量×Netflix分析', 'ANIME TREND ANALYSIS'),
+      renderOfficialVideoGallery(
+        [
+          ...bundle.animeSources.niconico.byViews
+            .filter((v) => /^so\d+$/.test(v.contentId))
+            .slice(0, 2)
+            .map((v) => ({ platform: 'niconico' as const, id: v.contentId, title: v.title })),
+          ...pickFallbackOfficialYoutubeVideos(bundle, 1),
+        ],
+        '🎬 ニコニコ公式配信＆YouTube公式PVピックアップ',
+      ),
       renderSectionHeading('ニコニコ動画 アニメ熱量ランキング', 'コメント数・コメント率に注目（API v2公式）', 'sec-nico'),
       renderNiconicoTable(bundle.animeSources.niconico.byComments, 'コメント数上位（直近30日）', affiliateConfig),
       renderNiconicoTable(bundle.animeSources.niconico.byViews, '再生数上位（直近30日）', affiliateConfig),
@@ -826,5 +1174,6 @@ export async function generateAnimeGameArticle(params: {
     model: commentary.model,
     slot,
     domain,
+    ...(targetAnimeKey ? { targetAnimeKey } : {}),
   };
 }

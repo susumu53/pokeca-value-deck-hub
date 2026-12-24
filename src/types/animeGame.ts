@@ -333,6 +333,8 @@ export interface MediaCommerceItem {
   imageUrl: string;
   yahooUrl: string;
   amazonKeyword: string;
+  workTitle?: string;
+  workKey?: string;
 }
 
 export interface MediaCommerceSnapshot {
@@ -340,6 +342,7 @@ export interface MediaCommerceSnapshot {
   status: 'ok' | 'partial' | 'skipped-no-appid' | 'error';
   animeItems: MediaCommerceItem[];
   gameItems: MediaCommerceItem[];
+  workGalleries?: Record<string, MediaCommerceItem[]>;
   error?: string;
 }
 

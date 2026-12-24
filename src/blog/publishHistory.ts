@@ -18,6 +18,7 @@ export interface PublishRecord {
   targetCardId?: string;
   targetHistoryId?: string;
   targetDeckSlug?: string;
+  targetAnimeKey?: string;
 }
 
 export interface PublishHistory {
@@ -160,6 +161,45 @@ export function selectNextDeckForGuide(
   return [...decks].sort((a, b) => {
     const timeA = lastPublishedBySlug.get(a.slug) ?? '';
     const timeB = lastPublishedBySlug.get(b.slug) ?? '';
+    return timeA.localeCompare(timeB);
+  })[0];
+}
+
+export function selectNextAnimeForSpotlight<
+  T extends { workKey: string; displayTitle: string },
+>(
+  candidates: T[],
+  history: PublishHistory,
+  explicitQuery?: string,
+): T | null {
+  if (candidates.length === 0) return null;
+
+  const trimmed = explicitQuery?.trim() ?? '';
+  if (trimmed) {
+    const qLower = trimmed.normalize('NFKC').toLowerCase();
+    const exact = candidates.find((c) => c.workKey.toLowerCase() === qLower);
+    if (exact) return exact;
+    const partial = candidates.find((c) =>
+      c.displayTitle.normalize('NFKC').toLowerCase().includes(qLower),
+    );
+    if (partial) return partial;
+  }
+
+  const lastPublishedByKey = new Map<string, string>();
+  for (const rec of history.records) {
+    if (rec.articleType !== 'anime-work-spotlight' || !rec.targetAnimeKey) continue;
+    const prev = lastPublishedByKey.get(rec.targetAnimeKey);
+    if (!prev || rec.publishedAt > prev) {
+      lastPublishedByKey.set(rec.targetAnimeKey, rec.publishedAt);
+    }
+  }
+
+  const unposted = candidates.find((c) => !lastPublishedByKey.has(c.workKey));
+  if (unposted) return unposted;
+
+  return [...candidates].sort((a, b) => {
+    const timeA = lastPublishedByKey.get(a.workKey) ?? '';
+    const timeB = lastPublishedByKey.get(b.workKey) ?? '';
     return timeA.localeCompare(timeB);
   })[0];
 }

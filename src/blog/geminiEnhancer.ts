@@ -93,10 +93,15 @@ export function buildRuleBasedCommentary(context: EditorialContext): EditorialCo
         '現行市場は隠しシークレット枠（RGBミュウや金のNo.001）が30万〜90万円台のTier Sを形成する一方、通常BOXの高レアは「未開封BOX相場＞開封期待値」の逆転構造が定着しています。PSA10取得率の差や2026年後半の偽造対策まで含めて見極めることが重要です。';
       break;
     }
-    case 'anime-morning-digest':
-      leadParagraph = `${context.asOfDateJst}朝の最新アニメニュースと直近の国内TV放送予定を横断整理しました。${highlightText}`;
+    case 'anime-work-spotlight':
+      leadParagraph = `${context.headline}。作品ごとの魅力・放送情報・公式動画（PV／本編）・原作コミック＆関連商品を一本にまとめて紹介します。${highlightText}`;
       analystInsight =
-        '新作発表・第2期決定・劇場版続報など見逃しやすいトピックを見出しと要点リンクで素早く把握できます。気になる作品は放送局スケジュールやVOD配信先とあわせてチェックしておくのが効率的です。';
+        'ランキング順位ではなく「1作品をじっくり知る」構成にしているため、初めて知った方でも公式動画や原作・Blu-rayからすぐに作品の世界観に触れやすくなっています。';
+      break;
+    case 'anime-morning-digest':
+      leadParagraph = `${context.asOfDateJst}の注目アニメ作品を1本ずつビジュアル＆公式PV動画付きでピックアップしました。${highlightText}`;
+      analystInsight =
+        '順位表に頼らず「いま観たい・読みたい1作」を作品単位で紹介しています。気になるタイトルは埋め込み公式PVや原作コミック・Blu-rayからそのままチェックしてみてください。';
       break;
     case 'anime-composite-ranking':
       leadParagraph = `${context.asOfDateJst}時点の「いま観られているアニメ」を、ベイズ平均およびマルチソースZスコア統合で独自ランキング化しました。${highlightText}`;

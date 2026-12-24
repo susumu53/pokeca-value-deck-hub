@@ -36,6 +36,7 @@ const typeArg = (getArgValue(args, '--type=') ?? 'auto') as BlogArticleType | 'a
 const slotArg = getArgValue(args, '--slot=') as PublishSlot | undefined;
 const cardArg = getArgValue(args, '--card=');
 const deckArg = getArgValue(args, '--deck=');
+const animeArg = getArgValue(args, '--anime=');
 const dateArg = getArgValue(args, '--date=');
 const thumbnailArg = getArgValue(args, '--thumbnail=');
 
@@ -101,6 +102,7 @@ async function main(): Promise<void> {
     slot: slotArg,
     targetCardId: cardArg,
     targetDeckSlug: deckArg,
+    targetAnime: animeArg,
     asOfDateJst: targetDateJst,
     eyecatchUrl: resolvedThumb.eyecatchUrl ?? undefined,
     history,
@@ -169,6 +171,7 @@ async function main(): Promise<void> {
     targetCardId: article.targetCardId,
     targetHistoryId: article.targetHistoryId,
     targetDeckSlug: article.targetDeckSlug,
+    targetAnimeKey: article.targetAnimeKey,
   });
   writePublishHistory(nextHistory);
 

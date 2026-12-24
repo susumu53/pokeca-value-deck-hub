@@ -205,6 +205,139 @@ function extractImageUrl(hit) {
   return null;
 }
 
+export function normalizeAnimeWorkKey(rawTitle) {
+  if (typeof rawTitle !== 'string') return '';
+  return rawTitle
+    .normalize('NFKC')
+    .toLowerCase()
+    .replace(/【[^】]*】/g, '')
+    .replace(/\[[^\]]*\]/g, '')
+    .replace(/第\d+[話期章幕回].*$/g, '')
+    .replace(/\b\d+(st|nd|rd|th)\s+season\b.*$/i, '')
+    .replace(/[:：]?\s*(season|シーズン)\s*\d+.*$/i, '')
+    .replace(/[～~][^～~]*[～~]\s*$/g, '')
+    .replace(/[\s\u3000・:：\-ー_!！?？「」『』()（）.,/／]+/g, '')
+    .trim();
+}
+
+export function extractCleanDisplayTitle(rawTitle) {
+  if (typeof rawTitle !== 'string') return '';
+  return rawTitle
+    .normalize('NFKC')
+    .replace(/【[^】]*】/g, ' ')
+    .replace(/\[[^\]]*\]/g, ' ')
+    .replace(/第\d+[話期章幕回].*$/g, '')
+    .replace(/\b\d+(st|nd|rd|th)\s+season\b.*$/i, '')
+    .replace(/[:：]?\s*(season|シーズン)\s*\d+.*$/i, '')
+    .replace(/[～~][^～~]*[～~]\s*$/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function buildSpotlightWorkTargets(animeSources = {}, maxWorks = 8) {
+  const candidates = [];
+  const seenKeys = new Set();
+
+  const pushCandidate = (rawTitle, priority = 0) => {
+    if (!hasJapaneseChars(rawTitle)) return;
+    if (/特別編成|特番|放送休止|声優と夜あそび|関連特番/.test(rawTitle)) return;
+    const displayTitle = extractCleanDisplayTitle(rawTitle);
+    const workKey = normalizeAnimeWorkKey(displayTitle);
+    if (!displayTitle || displayTitle.length < 2 || displayTitle.length > 34 || !workKey) return;
+    if (seenKeys.has(workKey)) return;
+    seenKeys.add(workKey);
+    candidates.push({ workKey, displayTitle, priority });
+  };
+
+  // Pre-build video sets to boost works with official video embeds
+  const ytKeys = new Set(
+    (animeSources?.youtubePvCache?.entries ?? [])
+      .map((e) => normalizeAnimeWorkKey(e?.matchedTitle ?? ''))
+      .filter((k) => k.length >= 2),
+  );
+  const nicoKeys = new Set(
+    (animeSources?.niconico?.byViews ?? [])
+      .filter((v) => /^so\d+$/.test(v?.contentId ?? ''))
+      .map((v) => normalizeAnimeWorkKey(extractCleanDisplayTitle(v?.title ?? '')))
+      .filter((k) => k.length >= 2),
+  );
+
+  // 1. Official Niconico anime channel videos (have real embeddable so... player!)
+  for (const v of animeSources?.niconico?.byViews ?? []) {
+    if (!/^so\d+$/.test(v?.contentId ?? '')) continue;
+    const cleaned = extractCleanDisplayTitle(v.title);
+    if (cleaned) pushCandidate(cleaned, 90);
+  }
+  // 2. Official YouTube PV titles (have real embeddable YouTube PV player!)
+  for (const entry of animeSources?.youtubePvCache?.entries ?? []) {
+    if (entry?.matchedTitle) pushCandidate(entry.matchedTitle, 85);
+  }
+  // 3. Syoboi Calendar JP anime broadcasts
+  for (const b of [...(animeSources?.syoboi?.todayTomorrow ?? []), ...(animeSources?.syoboi?.highlights7Days ?? [])]) {
+    if (!b?.title) continue;
+    const key = normalizeAnimeWorkKey(b.title);
+    const bonus = (ytKeys.has(key) ? 40 : 0) + (nicoKeys.has(key) ? 40 : 0);
+    pushCandidate(b.title, 70 + bonus);
+  }
+  // 4. Kitsu JP trending
+  for (const k of animeSources?.kitsu?.trending ?? []) {
+    if (k?.japaneseTitle) pushCandidate(k.japaneseTitle, 50);
+  }
+
+  candidates.sort((a, b) => b.priority - a.priority);
+  return candidates.slice(0, maxWorks).map(({ workKey, displayTitle }) => ({
+    workKey,
+    displayTitle,
+  }));
+}
+
+export function selectMultipleCommerceHits(
+  hits,
+  spec,
+  wrapYahooUrl = (u) => u,
+  maxItems = 3,
+) {
+  if (!Array.isArray(hits)) return [];
+  const results = [];
+  const seenImages = new Set();
+  const seenTitles = new Set();
+
+  for (const hit of hits) {
+    const title = typeof hit?.name === 'string' ? hit.name.trim() : '';
+    const rawUrl = typeof hit?.url === 'string' ? hit.url.trim() : '';
+    const priceYen = Math.round(Number(hit?.price) || 0);
+    const imageUrl = extractImageUrl(hit);
+    const shopName = typeof hit?.seller?.name === 'string' ? hit.seller.name.trim() : 'Yahoo!ショッピング';
+    if (!title || !rawUrl || priceYen <= 0 || !imageUrl) continue;
+    if (!/^https?:\/\/[a-z0-9.-]*yahoo\.co\.jp\//i.test(rawUrl)) continue;
+    if (spec.pillar === 'anime') {
+      if (EXCLUDED_ANIME_HIT_PATTERN.test(title)) continue;
+      if (priceYen < 450) continue;
+    }
+    const shortTitleKey = title.slice(0, 22).toLowerCase();
+    if (seenImages.has(imageUrl) || seenTitles.has(shortTitleKey)) continue;
+    seenImages.add(imageUrl);
+    seenTitles.add(shortTitleKey);
+
+    results.push({
+      id: `${spec.id}-${results.length + 1}`,
+      pillar: spec.pillar,
+      badge: spec.badge,
+      query: spec.query,
+      title: title.length > 64 ? `${title.slice(0, 63)}…` : title,
+      priceYen,
+      shopName,
+      imageUrl,
+      yahooUrl: wrapYahooUrl(rawUrl),
+      amazonKeyword: spec.amazonKeyword,
+      ...(spec.workTitle ? { workTitle: spec.workTitle } : {}),
+      ...(spec.workKey ? { workKey: spec.workKey } : {}),
+    });
+    if (results.length >= maxItems) break;
+  }
+  return results;
+}
+
 export function selectBestCommerceHit(hits, spec, wrapYahooUrl = (u) => u) {
   if (!Array.isArray(hits)) return null;
   for (const hit of hits) {

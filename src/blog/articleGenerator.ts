@@ -126,6 +126,7 @@ export const ARTICLE_CATEGORY_MAP: Record<BlogArticleType, string> = {
   'intel-digest': 'ニュース・環境まとめ',
   'deck-guide': 'デッキ解説・構築ガイド',
   'high-value-report': '高額ランキング',
+  'anime-work-spotlight': 'アニメ話題・トレンド',
   'anime-morning-digest': 'アニメ最新ニュース',
   'anime-composite-ranking': '今期アニメランキング',
   'anime-vod-broadcast-guide': 'アニメ配信・放送ガイド',
@@ -207,6 +208,7 @@ export interface GenerateBlogArticleOptions {
   targetCardId?: string;
   targetHistoryId?: string;
   targetDeckSlug?: string;
+  targetAnime?: string;
   eyecatchUrl?: string | null;
   history?: PublishHistory;
   amazonTag?: string;
@@ -2773,6 +2775,7 @@ async function generateHighValueReportArticle(
 }
 
 const ANIME_GAME_TYPES: ReadonlySet<BlogArticleType> = new Set<AnimeGameArticleType>([
+  'anime-work-spotlight',
   'anime-morning-digest',
   'anime-composite-ranking',
   'anime-vod-broadcast-guide',
@@ -2816,6 +2819,8 @@ export async function generateBlogArticle(
       affiliateConfig,
       geminiOptions: options.geminiOptions,
       eyecatchUrl,
+      targetAnime: options.targetAnime,
+      history: options.history,
     });
     if (affiliateConfig.valueCommerceSid && affiliateConfig.valueCommercePid) {
       const vcBeacon = `<img src="https://ad.jp.ap.valuecommerce.com/servlet/gifbanner?sid=${encodeURIComponent(affiliateConfig.valueCommerceSid)}&amp;pid=${encodeURIComponent(affiliateConfig.valueCommercePid)}" width="1" height="1" alt="" style="width:1px;height:1px;border:0;display:inline;" />`;

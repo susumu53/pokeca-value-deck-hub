@@ -1,9 +1,11 @@
+import fs from 'node:fs';
 import path from 'node:path';
 import { readSnapshot, writeSnapshot } from './lib/syncHelpers.mjs';
 import {
   ANIME_BOT_USER_AGENT,
   fetchWithRetryBackoff,
   filterNetflixJapanRows,
+  parseAnimeYoutubePvRss,
   parseKitsuTrending,
   parseNetflixTsv,
   parseNiconicoSnapshot,
@@ -191,11 +193,52 @@ async function syncKitsu() {
 
 async function syncYoutubePvCache() {
   const purged = purgeExpiredYoutubeCache(prev.youtubePvCache?.entries ?? [], Date.now(), 30);
-  const apiKey = (process.env.YOUTUBE_API_KEY ?? '').trim();
-  if (!apiKey) {
+  const cfgPath = path.join(process.cwd(), 'config', 'anime-pv-channels.json');
+  let channels = [];
+  try {
+    if (fs.existsSync(cfgPath)) {
+      const parsed = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
+      channels = Array.isArray(parsed?.channels)
+        ? parsed.channels.filter((c) => c?.enabled && c?.channelId)
+        : [];
+    }
+  } catch {
+    channels = [];
+  }
+
+  if (channels.length === 0) {
     return { status: 'skipped-no-key', entries: purged };
   }
-  return { status: 'ok', entries: purged };
+
+  const fetchedEntries = [];
+  let okCount = 0;
+  for (const ch of channels) {
+    try {
+      const url = `https://www.youtube.com/feeds/videos.xml?channel_id=${encodeURIComponent(ch.channelId)}`;
+      const res = await fetchWithRetryBackoff(url, { timeoutMs: 9000, maxRetries: 1 });
+      if (!res.ok) continue;
+      const xml = await res.text();
+      const parsed = parseAnimeYoutubePvRss(xml, ch.name, nowIso, 6);
+      fetchedEntries.push(...parsed);
+      okCount += 1;
+    } catch {
+      // Skip individual channel errors cleanly
+    }
+  }
+
+  const byId = new Map();
+  for (const entry of [...fetchedEntries, ...purged]) {
+    if (!entry?.videoId || byId.has(entry.videoId)) continue;
+    byId.set(entry.videoId, entry);
+  }
+  const merged = Array.from(byId.values())
+    .sort((a, b) => String(b.publishedAt ?? '').localeCompare(String(a.publishedAt ?? '')))
+    .slice(0, 60);
+
+  const status =
+    okCount === channels.length ? 'ok' : okCount > 0 ? 'partial' : merged.length > 0 ? 'cached' : 'error';
+  console.log(`✓ 公式アニメYouTube PV RSS (${status}): ${okCount}/${channels.length}ch / 合計${merged.length}動画`);
+  return { status, entries: merged };
 }
 
 console.log(`商用安全アニメデータ同期開始 (UA: ${ANIME_BOT_USER_AGENT})`);

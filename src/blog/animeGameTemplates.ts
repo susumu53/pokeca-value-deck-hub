@@ -136,12 +136,16 @@ function renderInlineAffiliateButtons(
 export function renderAnimeRankingCards(
   entries: AnimeRankingEntry[],
   config?: AffiliateConfig,
-  options?: { hideExternalLinks?: boolean },
+  options?: {
+    hideExternalLinks?: boolean;
+    imageByNormalizedTitle?: Record<string, { imageUrl: string; yahooUrl?: string }>;
+  },
 ): string {
   if (entries.length === 0) {
     return `<p style="padding:14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;color:#475569;font-size:13px;">現在集計可能なアニメランキングデータを準備中です。</p>`;
   }
   const hideExternalLinks = options?.hideExternalLinks === true;
+  const imageMap = options?.imageByNormalizedTitle ?? {};
   return entries
     .map((entry) => {
       const badges = entry.sourceBadges
@@ -162,18 +166,36 @@ export function renderAnimeRankingCards(
           : '';
       const kw = `${cleanTitleForAffiliateQuery(entry.displayTitle)} 原作 コミック`;
       const affBar = renderInlineAffiliateButtons(kw, config, 'prominent');
+      const matchedMedia =
+        imageMap[entry.normalizedTitle] ??
+        imageMap[cleanTitleForAffiliateQuery(entry.displayTitle).toLowerCase()];
+      const coverHref = matchedMedia?.yahooUrl
+        ? config
+          ? wrapYahooAffiliateUrl(matchedMedia.yahooUrl, config)
+          : matchedMedia.yahooUrl
+        : config
+          ? buildAffiliateAmazonUrl(kw, config)
+          : '#';
+      const coverHtml = matchedMedia?.imageUrl
+        ? `<a href="${escapeHtml(coverHref)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="display:block;flex-shrink:0;background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:4px;"><img src="${escapeHtml(matchedMedia.imageUrl)}" alt="${escapeHtml(entry.displayTitle)}" width="96" height="128" loading="lazy" style="width:92px;height:122px;object-fit:contain;display:block;" /></a>`
+        : '';
 
       return `<div style="margin:0 0 12px 0;padding:14px 16px;background:#ffffff;border:1px solid #cbd5e1;border-left:4px solid ${entry.rank <= 3 ? '#f59e0b' : '#6366f1'};border-radius:10px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;">
-    <div style="font-size:15.5px;font-weight:900;color:#0f172a;">
-      <span style="display:inline-block;padding:2px 8px;margin-right:6px;border-radius:6px;background:${entry.rank <= 3 ? '#f59e0b' : '#0f172a'};color:${entry.rank <= 3 ? '#0f172a' : '#f8fafc'};font-size:12px;">${entry.rank}位</span>
-      ${escapeHtml(entry.displayTitle)}
+  <div style="display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;">
+    ${coverHtml}
+    <div style="flex:1;min-width:200px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;">
+        <div style="font-size:15.5px;font-weight:900;color:#0f172a;">
+          <span style="display:inline-block;padding:2px 8px;margin-right:6px;border-radius:6px;background:${entry.rank <= 3 ? '#f59e0b' : '#0f172a'};color:${entry.rank <= 3 ? '#0f172a' : '#f8fafc'};font-size:12px;">${entry.rank}位</span>
+          ${escapeHtml(entry.displayTitle)}
+        </div>
+        ${officialLink}
+      </div>
+      <div style="margin-bottom:6px;">${badges}</div>
+      ${renderScoreBarHtml(entry.compositeScore, 100, entry.rank <= 3 ? '#f59e0b' : '#6366f1')}
+      <div style="margin-top:6px;font-size:12px;color:#475569;">${escapeHtml(metaBits.join(' ／ ') || 'マルチソース集計対象')}</div>
     </div>
-    ${officialLink}
   </div>
-  <div style="margin-bottom:6px;">${badges}</div>
-  ${renderScoreBarHtml(entry.compositeScore, 100, entry.rank <= 3 ? '#f59e0b' : '#6366f1')}
-  <div style="margin-top:6px;font-size:12px;color:#475569;">${escapeHtml(metaBits.join(' ／ ') || 'マルチソース集計対象')}</div>
   ${affBar}
 </div>`;
     })
@@ -634,11 +656,112 @@ export function renderAnimeGoodsAffiliateBox(keyword: string, config: AffiliateC
   return `<div style="margin:14px 0;">${ecBlock}${rakutenIsolated}</div>`;
 }
 
-export function renderYoutubeOfficialEmbed(videoId: string, title: string): string {
+export function renderYoutubeOfficialEmbed(
+  videoId: string,
+  title: string,
+  channelName?: string,
+): string {
   if (!/^[a-zA-Z0-9_-]{11}$/.test(videoId)) return '';
-  return `<div style="margin:12px 0;position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;background:#000;">
-    <iframe src="https://www.youtube-nocookie.com/embed/${escapeHtml(videoId)}" title="${escapeHtml(title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"></iframe>
+  const caption = channelName
+    ? `${channelName}（公式YouTube）｜${title}`
+    : `${title}（公式YouTube）`;
+  return `<div data-video-embed="youtube" style="margin:14px 0;background:#0f172a;border:1px solid #334155;border-radius:10px;overflow:hidden;box-shadow:0 4px 14px rgba(15,23,42,0.18);">
+  <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;background:#000;">
+    <iframe src="https://www.youtube.com/embed/${escapeHtml(videoId)}?rel=0" title="${escapeHtml(title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"></iframe>
+  </div>
+  <div style="padding:8px 12px;font-size:11.5px;color:#e2e8f0;font-weight:700;line-height:1.45;">🎬 ${escapeHtml(caption)}</div>
+</div>`;
+}
+
+export function renderNiconicoOfficialEmbed(
+  contentId: string,
+  title: string,
+): string {
+  if (!/^(so|sm)\d+$/.test(contentId)) return '';
+  return `<div data-video-embed="niconico" style="margin:14px 0;background:#0f172a;border:1px solid #334155;border-radius:10px;overflow:hidden;box-shadow:0 4px 14px rgba(15,23,42,0.18);">
+  <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;background:#000;">
+    <iframe src="https://embed.nicovideo.jp/watch/${escapeHtml(contentId)}" title="${escapeHtml(title)}" loading="lazy" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"></iframe>
+  </div>
+  <div style="padding:8px 12px;font-size:11.5px;color:#e2e8f0;font-weight:700;line-height:1.45;">▶ ニコニコ動画公式プレーヤー｜${escapeHtml(title)}</div>
+</div>`;
+}
+
+export interface OfficialVideoEmbedItem {
+  platform: 'youtube' | 'niconico';
+  id: string;
+  title: string;
+  channelName?: string;
+}
+
+export function renderOfficialVideoGallery(
+  videos: OfficialVideoEmbedItem[],
+  heading = '公式動画・PVでチェック',
+): string {
+  const rendered = videos
+    .slice(0, 3)
+    .map((v) =>
+      v.platform === 'youtube'
+        ? renderYoutubeOfficialEmbed(v.id, v.title, v.channelName)
+        : renderNiconicoOfficialEmbed(v.id, v.title),
+    )
+    .filter(Boolean)
+    .join('');
+  if (!rendered) return '';
+  return `<div data-video-gallery="official" style="margin:14px 0 18px 0;">
+    <div style="font-size:12.5px;font-weight:800;color:#1e293b;margin-bottom:4px;">${escapeHtml(heading)}</div>
+    ${rendered}
   </div>`;
+}
+
+export interface AnimeVisualFeatureCard {
+  title: string;
+  subtitle: string;
+  appealText: string;
+  badge: string;
+  imageUrl?: string | null;
+  priceYen?: number | null;
+  yahooProductUrl?: string | null;
+}
+
+export function renderAnimeVisualFeatureCards(
+  cards: AnimeVisualFeatureCard[],
+  config: AffiliateConfig,
+): string {
+  if (cards.length === 0) {
+    return `<p style="padding:12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:13px;color:#475569;">注目アニメ特集を準備中です。</p>`;
+  }
+
+  return cards
+    .map((card) => {
+      const kw = `${cleanTitleForAffiliateQuery(card.title)} 原作 コミック`;
+      const productHref = card.yahooProductUrl
+        ? wrapYahooAffiliateUrl(card.yahooProductUrl, config)
+        : hasYahooAffiliate(config)
+          ? wrapYahooAffiliateUrl(`https://shopping.yahoo.co.jp/search?p=${encodeURIComponent(kw)}`, config)
+          : buildAffiliateAmazonUrl(kw, config);
+
+      const imageHtml = card.imageUrl
+        ? `<a href="${escapeHtml(productHref)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="display:block;flex-shrink:0;width:136px;background:#ffffff;border:1px solid #cbd5e1;border-radius:8px;padding:6px;text-align:center;">
+            <img src="${escapeHtml(card.imageUrl)}" alt="${escapeHtml(card.title)}" width="124" height="168" loading="lazy" style="width:124px;height:164px;object-fit:contain;display:block;margin:0 auto;" />
+            ${card.priceYen ? `<div style="font-size:11px;font-weight:900;color:#b91c1c;margin-top:4px;">参考 ¥${card.priceYen.toLocaleString('ja-JP')}</div>` : ''}
+          </a>`
+        : '';
+
+      const affBar = renderInlineAffiliateButtons(kw, config, 'prominent');
+      return `<div data-anime-feature-card="1" style="margin:0 0 14px 0;padding:15px 16px;background:#ffffff;border:1px solid #cbd5e1;border-left:5px solid #6366f1;border-radius:12px;box-shadow:0 3px 10px rgba(15,23,42,0.06);">
+        <div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;">
+          ${imageHtml}
+          <div style="flex:1;min-width:210px;">
+            <span style="display:inline-block;padding:2px 9px;margin-bottom:6px;border-radius:999px;background:#eef2ff;color:#4338ca;border:1px solid #c7d2fe;font-size:10.5px;font-weight:800;">${escapeHtml(card.badge)}</span>
+            <div style="font-size:17px;font-weight:900;color:#0f172a;line-height:1.35;margin-bottom:4px;">『${escapeHtml(card.title)}』</div>
+            <div style="font-size:11.5px;font-weight:700;color:#64748b;margin-bottom:8px;">${escapeHtml(card.subtitle)}</div>
+            <div style="font-size:13px;color:#334155;line-height:1.7;">${escapeHtml(card.appealText)}</div>
+          </div>
+        </div>
+        ${affBar}
+      </div>`;
+    })
+    .join('');
 }
 
 export function renderSectionVisualBanner(

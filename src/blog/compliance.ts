@@ -111,6 +111,18 @@ export function validateArticleCompliance(
     errors.push('セキュリティ・ブログ互換性のため <script> タグは使用禁止です');
   }
 
+  const allowedIframePrefixes = [
+    'https://www.youtube.com/embed/',
+    'https://www.youtube-nocookie.com/embed/',
+    'https://embed.nicovideo.jp/watch/',
+  ];
+  for (const match of article.htmlBody.matchAll(/<iframe\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi)) {
+    const src = match[1].trim();
+    if (!allowedIframePrefixes.some((prefix) => src.startsWith(prefix))) {
+      errors.push(`未許可のiframe埋め込みURLが検出されました: ${src}`);
+    }
+  }
+
   if (/pokemon-card\.com\/assets\/images\/card_images/i.test(article.htmlBody)) {
     errors.push('公式サイトのカード画像URLへの直リンクが検出されました');
   }

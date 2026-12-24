@@ -494,7 +494,40 @@ const THUMBNAIL_SPECS = [
       </svg>
     `,
   },
-  // ===== ANIME PILLAR (5 types, copyright-safe vector editorial artwork) =====
+  // ===== ANIME PILLAR (6 types, copyright-safe vector editorial artwork) =====
+  {
+    name: 'anime-work-spotlight',
+    badge: 'ANIME SPOTLIGHT',
+    rightTag: 'ANIME DATA HUB',
+    subtitle: '注目アニメ1作品深掘り紹介',
+    accent: '#f43f5e',
+    accentSoft: '#fbbf24',
+    glow: 'rgba(244, 63, 94, 0.34)',
+    secondaryGlow: 'rgba(99, 102, 241, 0.30)',
+    svgArtwork: `
+      <svg viewBox="0 0 1280 720" width="1280" height="720" xmlns="http://www.w3.org/2000/svg">
+        <!-- Spotlight Cone -->
+        <polygon points="330,100 140,600 560,600" fill="rgba(251,191,36,0.10)"/>
+        <!-- Featured Cover Card Placeholder -->
+        <rect x="155" y="160" width="320" height="410" rx="22" fill="rgba(15,23,42,0.92)" stroke="#f43f5e" stroke-width="4"/>
+        <rect x="183" y="188" width="264" height="235" rx="14" fill="rgba(99,102,241,0.22)" stroke="#818cf8" stroke-width="2"/>
+        <circle cx="315" cy="305" r="56" fill="rgba(244,63,94,0.32)" stroke="#fde68a" stroke-width="3.5"/>
+        <polygon points="299,276 348,305 299,334" fill="#ffffff"/>
+        <rect x="185" y="450" width="220" height="20" rx="8" fill="#f8fafc" opacity="0.9"/>
+        <rect x="185" y="486" width="160" height="14" rx="6" fill="#94a3b8" opacity="0.7"/>
+        <rect x="185" y="518" width="110" height="28" rx="14" fill="#fbbf24"/>
+        <!-- Video + Highlights Panel (Right) -->
+        <rect x="545" y="160" width="625" height="410" rx="24" fill="rgba(15,23,42,0.88)" stroke="rgba(129,140,248,0.5)" stroke-width="2.5"/>
+        <rect x="585" y="200" width="545" height="215" rx="16" fill="rgba(30,41,59,0.9)" stroke="#f43f5e" stroke-width="2.5"/>
+        <circle cx="857" cy="307" r="46" fill="rgba(244,63,94,0.88)"/>
+        <polygon points="843,283 886,307 843,331" fill="#ffffff"/>
+        <text x="595" y="468" fill="#fda4af" font-size="18" font-weight="800" letter-spacing="2">PV &amp; STORY &amp; COMICS</text>
+        <rect x="595" y="490" width="160" height="36" rx="10" fill="rgba(244,63,94,0.3)" stroke="#fb7185"/>
+        <rect x="772" y="490" width="160" height="36" rx="10" fill="rgba(99,102,241,0.3)" stroke="#818cf8"/>
+        <rect x="949" y="490" width="160" height="36" rx="10" fill="rgba(251,191,36,0.28)" stroke="#fbbf24"/>
+      </svg>
+    `,
+  },
   {
     name: 'anime-composite-ranking',
     badge: 'ANIME TOP 10',

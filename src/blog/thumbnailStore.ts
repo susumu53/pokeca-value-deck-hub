@@ -32,6 +32,7 @@ export const THUMBNAIL_ARTICLE_TYPES: readonly BlogArticleType[] = [
   'card-valuation',
   'asset-history',
   'daily-market',
+  'anime-work-spotlight',
   'anime-morning-digest',
   'anime-composite-ranking',
   'anime-vod-broadcast-guide',

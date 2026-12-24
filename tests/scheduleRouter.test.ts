@@ -18,14 +18,14 @@ describe('scheduleRouter', () => {
     expect(resolveSlotForJstHour(3)).toBe('evening');
   });
 
-  it('routes Mon-Sun morning slot to anime and cross-topic articles', () => {
+  it('routes Mon-Sun morning slot to individual anime spotlights, visual features, and weekly ranking', () => {
     // 2026-12-21 is Monday
-    expect(resolveScheduledArticleType('2026-12-21', 'morning')).toBe('anime-morning-digest');
+    expect(resolveScheduledArticleType('2026-12-21', 'morning')).toBe('anime-work-spotlight');
     expect(resolveScheduledArticleType('2026-12-22', 'morning')).toBe('anime-composite-ranking');
-    expect(resolveScheduledArticleType('2026-12-23', 'morning')).toBe('anime-morning-digest');
+    expect(resolveScheduledArticleType('2026-12-23', 'morning')).toBe('anime-work-spotlight');
     expect(resolveScheduledArticleType('2026-12-24', 'morning')).toBe('anime-vod-broadcast-guide');
-    expect(resolveScheduledArticleType('2026-12-25', 'morning')).toBe('upcoming-anime-watchlist');
-    expect(resolveScheduledArticleType('2026-12-26', 'morning')).toBe('anime-niconico-netflix-trend');
+    expect(resolveScheduledArticleType('2026-12-25', 'morning')).toBe('anime-work-spotlight');
+    expect(resolveScheduledArticleType('2026-12-26', 'morning')).toBe('anime-morning-digest');
     expect(resolveScheduledArticleType('2026-12-27', 'morning')).toBe('weekly-anime-game-wrapup');
   });
 

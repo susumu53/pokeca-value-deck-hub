@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-24T11:07:57.139Z",
+  "fetchedAt": "2026-12-24T12:14:20.091Z",
   "annict": {
     "status": "skipped-no-token",
     "season": "2026-autumn",
@@ -7,7 +7,7 @@
   },
   "syoboi": {
     "status": "ok",
-    "fetchedAt": "2026-12-24T11:07:57.139Z",
+    "fetchedAt": "2026-12-24T12:14:20.091Z",
     "todayTomorrow": [
       {
         "title": "BLEACH",
@@ -26,42 +26,6 @@
         "endAtIso": "1798115400+09:00",
         "flagLabel": "注意",
         "url": "http://re-zero-anime.jp/tv/"
-      },
-      {
-        "title": "違国日記",
-        "subTitle": "#1 溢れる / #2 包む / #3 捨てる / #4 竦む / #5 選ぶ / #6 重なる / #7 書き残す / #8 彷徨う / #9 交わる / #10 縛る / #11 解き放つ / #12 見つける / #13 朝(あした)が来る",
-        "channelName": "アニメLIVE2",
-        "startAtIso": "1798088400+09:00",
-        "endAtIso": "1798111800+09:00",
-        "flagLabel": "注意",
-        "url": "https://ikoku-anime.com/"
-      },
-      {
-        "title": "お気楽領主の楽しい領地防衛～生産系魔術で名もなき村を最強の城塞都市に～",
-        "subTitle": "#1 天才少年の厳しい故郷左遷 / #2 軟弱魔術の正しい使用方法 / #3 貧困僻地の素晴らしい大改造 / #4 ドタバタ接待と忙しい使者迎賓 / #5 希少種族の熱い新婚勝負 / #6 大型弩砲の危ない森竜討伐 / #7 お真面目商人と誇らしい爵位授与 / #8 超世紀末のうるさい迷宮探索 / #9 臆病少女の美しい傀儡舞踊 / #10 秘密兵器の悪どい母国襲撃 / #11 最強部隊の気高い形勢逆転 / #12 お気楽領主と楽しい領地防衛",
-        "channelName": "異世界ファンタジー",
-        "startAtIso": "1798090200+09:00",
-        "endAtIso": "1798111800+09:00",
-        "flagLabel": "注意",
-        "url": "https://okiraku-ryousyu-anime.jp/"
-      },
-      {
-        "title": "黒岩メダカに私の可愛いが通じない",
-        "subTitle": "#1 オチないアイツ / #2 アイツと〝好き〟 / #3 アイツと文化祭 / #4 アイツと伝説 / #5 アイツとバスケ女子 / #6 アイツを看病 / #7 アイツと待ち受け / #8 アイツとハロウィン / #9 アイツと親友 / #10 アイツと遊園地 / #11 アイツと二人きり / #12 アイツに初恋",
-        "channelName": "アニメLIVE",
-        "startAtIso": "1798090200+09:00",
-        "endAtIso": "1798111800+09:00",
-        "flagLabel": "注意",
-        "url": "https://monaxmedaka.com/1st/"
-      },
-      {
-        "title": "ホタルの嫁入り",
-        "subTitle": "#1 望まぬ恩返し / #2 天女島 / #3 見守るネズミ / #4 自由にしてあげる / #5 痛み / #6 正直な気持ち / #7 鬼と心臓 / #8 用心棒 / #9 邪魔者の殺し方 / #10 確信 / #11 「進平さんへ。」",
-        "channelName": "Abemaアニメ",
-        "startAtIso": "1798093800+09:00",
-        "endAtIso": "1798113600+09:00",
-        "flagLabel": "注意",
-        "url": "https://hotaru-anime.com/"
       },
       {
         "title": "とある魔術の禁書目録",
@@ -98,23 +62,6 @@
         "endAtIso": "1798125000+09:00",
         "flagLabel": "注意",
         "url": "http://www.maql.co.jp/special/schooldays-anime/index.html"
-      },
-      {
-        "title": "ポッピンQ",
-        "channelName": "YouTube",
-        "startAtIso": "1798106400+09:00",
-        "endAtIso": "1798112220+09:00",
-        "flagLabel": "注意",
-        "url": "http://www.toei-anim.co.jp/sp/popin-q/"
-      },
-      {
-        "title": "うちの弟どもがすみません",
-        "subTitle": "広島尾道湯けむり事件",
-        "channelName": "AT-X",
-        "startAtIso": "1798110000+09:00",
-        "endAtIso": "1798111800+09:00",
-        "episodeNumber": "11",
-        "url": "https://uchioto-anime.com/"
       },
       {
         "title": "化物語",
@@ -160,16 +107,6 @@
         "endAtIso": "1798120800+09:00",
         "flagLabel": "注意",
         "url": "https://sayyoutoyoasobi.com/"
-      },
-      {
-        "title": "魔法の姉妹ルルットリリィ(第2クール)",
-        "subTitle": "ファイナル・ステージ",
-        "channelName": "AT-X",
-        "startAtIso": "1798111800+09:00",
-        "endAtIso": "1798113600+09:00",
-        "episodeNumber": "24",
-        "flagLabel": "最終回",
-        "url": "https://www.luluttolilly.com/"
       },
       {
         "title": "おじさんはカワイイものがお好き。",
@@ -330,6 +267,73 @@
         "endAtIso": "1798144200+09:00",
         "flagLabel": "注意",
         "url": "https://mahouka.jp/3rd/"
+      },
+      {
+        "title": "ガールズ＆パンツァー もっとらぶらぶ作戦です！",
+        "subTitle": "じみじみ作戦です！／家元大戦です！／五十鈴生徒会です！／あの日の戦車戦です！",
+        "channelName": "TOKYO MX",
+        "startAtIso": "1798122600+09:00",
+        "endAtIso": "1798124400+09:00",
+        "episodeNumber": "12",
+        "flagLabel": "最終回",
+        "url": "https://gup-mottolovelove.jp/"
+      },
+      {
+        "title": "ゴールデンカムイ(第四期)",
+        "subTitle": "消えたカムイ",
+        "channelName": "BS11イレブン",
+        "startAtIso": "1798122600+09:00",
+        "endAtIso": "1798124400+09:00",
+        "episodeNumber": "49",
+        "flagLabel": "最終回",
+        "url": "https://www.kamuy-anime.com/"
+      },
+      {
+        "title": "真・侍伝 YAIBA",
+        "subTitle": "巨大決戦",
+        "channelName": "BS日テレ",
+        "startAtIso": "1798122600+09:00",
+        "endAtIso": "1798124400+09:00",
+        "episodeNumber": "16",
+        "flagLabel": "再放送",
+        "url": "https://www.yaiba-pr.com/"
+      },
+      {
+        "title": "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。～俺は武器だけじゃなく、あらゆるものに『強化ポイント』を付与できるし、俺の意思でいつでも効果を解除できるけど、残った人たち大丈夫？～",
+        "subTitle": "ゆっくり時間をかけて丁寧に、そうすれば危険なモンスターだって何とかできるし、終わりそうになった友情だってもちろん元通り！そう俺の強化付与ならね！！",
+        "channelName": "AT-X",
+        "startAtIso": "1798122600+09:00",
+        "endAtIso": "1798124400+09:00",
+        "episodeNumber": "12",
+        "flagLabel": "最終回",
+        "url": "https://sh-anime.shochiku.co.jp/chiifuyo-anime/"
+      },
+      {
+        "title": "*おたく関連特番*",
+        "subTitle": "^初音ミク「マジカルミライ2026」LIVE&MAKING",
+        "channelName": "tvk",
+        "startAtIso": "1798124400+09:00",
+        "endAtIso": "1798127700+09:00",
+        "flagLabel": "注意"
+      },
+      {
+        "title": "FX戦士くるみちゃん",
+        "subTitle": "FXって、なぁに？",
+        "channelName": "BS11イレブン",
+        "startAtIso": "1798124400+09:00",
+        "endAtIso": "1798126200+09:00",
+        "episodeNumber": "1",
+        "flagLabel": "注意",
+        "url": "https://fxkurumi-info.com/"
+      },
+      {
+        "title": "てつりょー！ meet with 鉄道むすめ",
+        "channelName": "BSフジ",
+        "startAtIso": "1798124400+09:00",
+        "endAtIso": "1798126200+09:00",
+        "episodeNumber": "12",
+        "flagLabel": "最終回",
+        "url": "https://tetsuryo-anime.com/"
       }
     ],
     "highlights7Days": []
@@ -1033,7 +1037,7 @@
         "id": "50743",
         "canonicalTitle": "Temppal: Item no Chikara",
         "japaneseTitle": "テムパル～アイテムの力～",
-        "averageRating": 79.73,
+        "averageRating": 79.71,
         "userCount": 1044,
         "subtype": "TV",
         "slug": "temppal-item-no-chikara"
@@ -1104,7 +1108,425 @@
     ]
   },
   "youtubePvCache": {
-    "status": "skipped-no-key",
-    "entries": []
+    "status": "ok",
+    "entries": [
+      {
+        "videoId": "skv8M_usx5Q",
+        "title": "アニメ『こちら葛飾区亀有公園前派出所』の発見",
+        "channelTitle": "ジャンプチャンネル",
+        "viewCount": null,
+        "publishedAt": "2026-12-24T11:30:33+00:00",
+        "fetchedAt": "2026-12-24T12:14:20.091Z",
+        "matchedTitle": "こちら葛飾区亀有公園前派出所"
+      },
+      {
+        "videoId": "Bpu1EkNG-FU",
+        "title": "【てつりょー！】てつりょー会 活動日誌 Vol.9 松浦鉄道 聖地巡礼編 後編",
+        "channelTitle": "ぽにきゃん-Anime PONY CANYON",
+        "viewCount": null,
+        "publishedAt": "2026-12-24T11:00:23+00:00",
+        "fetchedAt": "2026-12-24T12:14:20.091Z"
+      },
+      {
+        "videoId": "OKB123ZWfiI",
+        "title": "「もう一つお願いが……」『惚れ魔女』第12話 #惚れ魔女 #小松未可子 #阿座上洋平",
+        "channelTitle": "KADOKAWAanime",
+        "viewCount": null,
+        "publishedAt": "2026-12-24T11:00:14+00:00",
+        "fetchedAt": "2026-12-24T12:14:20.091Z",
+        "matchedTitle": "惚れ魔女"
+      },
+      {
+        "videoId": "H7oJ10jXKgg",
+        "title": "【公式アニメ】『アイシールド２１』第51話～55話イッキ見！",
+        "channelTitle": "ジャンプチャンネル",
+        "viewCount": null,
+        "publishedAt": "2026-12-24T11:00:09+00:00",
+        "fetchedAt": "2026-12-24T12:14:20.091Z",
+        "matchedTitle": "アイシールド21"
+      },
+      {
+        "videoId": "JLumuzr5sZc",
+        "title": "JUMP MV /『呪術廻戦』×『よあけのうた』jo0ji",
+        "channelTitle": "ジャンプチャンネル",
+        "viewCount": null,
+        "publishedAt": "2026-12-24T11:00:07+00:00",
+        "fetchedAt": "2026-12-24T12:14:20.091Z",
+        "matchedTitle": "呪術廻戦"
+      },
+      {
+        "videoId": "mLEGjxgBSgc",
+        "title": "TVアニメ「骨ドラゴンのマナ娘」イブの日記念動画｜2027年放送決定！",
+        "channelTitle": "KADOKAWAanime",
+        "viewCount": null,
+        "publishedAt": "2026-12-24T10:14:27+00:00",
+        "fetchedAt": "2026-12-24T12:14:20.091Z",
+        "matchedTitle": "骨ドラゴンのマナ娘"
+      },
+      {
+        "videoId": "lwF-D_dmdv8",
+        "title": "あきらめちゃダメだよ！僕たちはまだ生きてるじゃないか！｜TVアニメ「バーテックスフォース」第12話 究極の力（バーテックスフォース）｜#バーテックスフォース #VF  #アニメ #anime",
+        "channelTitle": "アニプレックス チャンネル",
+        "viewCount": null,
+        "publishedAt": "2026-12-24T10:00:33+00:00",
+        "fetchedAt": "2026-12-24T12:14:20.091Z",
+        "matchedTitle": "バーテックスフォース"
+      },
+      {
+        "videoId": "1-hNQM-L45k",
+        "title": "『千歳くんはラムネ瓶のなか』第24話アフレコアフタートーク｜坂田将吾×大久保瑠美",
+        "channelTitle": "KADOKAWAanime",
+        "viewCount": null,
+        "publishedAt": "2026-12-24T10:00:28+00:00",
+        "fetchedAt": "2026-12-24T12:14:20.091Z",
+        "matchedTitle": "千歳くんはラムネ瓶のなか"
+      },
+      {
+        "videoId": "4yucQSsr39k",
+        "title": "〈物語〉シリーズ 回顧録／『偽物語』つきひフェニックス 其ノ貳③ 2012年3月3日初回放送",
+        "channelTitle": "アニプレックス チャンネル",
+        "viewCount": null,
+        "publishedAt": "2026-12-24T10:00:09+00:00",
+        "fetchedAt": "2026-12-24T12:14:20.091Z",
+        "matchedTitle": "偽物語"
+      },
+      {
+        "videoId": "WcE_FRyLuhk",
+        "title": "第11回「生徒会にも穴はある！ラジオ～Perfect Tan on Air～」",
+        "channelTitle": "アニプレックス チャンネル",
+        "viewCount": null,
+        "publishedAt": "2026-12-24T09:00:41+00:00",
+        "fetchedAt": "2026-12-24T12:14:20.091Z"
+      },
+      {
+        "videoId": "6YFTcrZqAVU",
+        "title": "『ファントムバスターズ』キャラクター解禁PV【コレシキ（CV.花江夏樹）】TVアニメ2027年放送開始！",
+        "channelTitle": "TOHO animation チャンネル",
+        "viewCount": null,
+        "publishedAt": "2026-12-24T09:00:39+00:00",
+        "fetchedAt": "2026-12-24T12:14:20.091Z",
+        "matchedTitle": "ファントムバスターズ"
+      },
+      {
+        "videoId": "K04icDLNPpk",
+        "title": "TVアニメ『紫禁・御猫房〜紫禁城猫警備室〜』第16話予告 | 毎週水曜23：30より放送・配信中",
+        "channelTitle": "KADOKAWAanime",
+        "viewCount": null,
+        "publishedAt": "2026-12-24T09:00:38+00:00",
+        "fetchedAt": "2026-12-24T12:14:20.091Z",
+        "matchedTitle": "紫禁・御猫房〜紫禁城猫警備室〜"
+      },
+      {
+        "videoId": "u5j7UQaaRWI",
+        "title": "【結界師の一輪華】季節の華ビジュアル「冬のクリスマスパーティー」ボイスドラマ【2027年1月6日(水)放送開始】",
+        "channelTitle": "KADOKAWAanime",
+        "viewCount": null,
+        "publishedAt": "2026-12-24T09:00:26+00:00",
+        "fetchedAt": "2026-12-24T12:14:20.091Z",
+        "matchedTitle": "冬のクリスマスパーティー"
+      },
+      {
+        "videoId": "u24vUsDmulw",
+        "title": "【第24話】「あらあらまあまあ♪」｜TVアニメ「帰還者の魔法は特別です」第二期",
+        "channelTitle": "アニプレックス チャンネル",
+        "viewCount": null,
+        "publishedAt": "2026-12-24T09:00:25+00:00",
+        "fetchedAt": "2026-12-24T12:14:20.091Z",
+        "matchedTitle": "あらあらまあまあ♪"
+      },
+      {
+        "videoId": "wlnm9zvo09s",
+        "title": "『#薬屋のひとりごと』第3期好評放送＆配信中✨",
+        "channelTitle": "TOHO animation チャンネル",
+        "viewCount": null,
+        "publishedAt": "2026-12-24T09:00:17+00:00",
+        "fetchedAt": "2026-12-24T12:14:20.091Z",
+        "matchedTitle": "#薬屋のひとりごと"
+      },
+      {
+        "videoId": "FgJeCTCq8CA",
+        "title": "【たんもし】第12話「正義の天秤」アフレコアフタートーク／TVアニメ『探偵はもう、死んでいる。Season2』",
+        "channelTitle": "KADOKAWAanime",
+        "viewCount": null,
+        "publishedAt": "2026-12-24T09:00:12+00:00",
+        "fetchedAt": "2026-12-24T12:14:20.091Z",
+        "matchedTitle": "正義の天秤"
+      },
+      {
+        "videoId": "u26Yf21KFUU",
+        "title": "[CHARACTER-03] 紅林奏一朗（CV.杉田智和）｜TVアニメ『電撃デイジー』2027年1月9日より連続2クールにて放送開始",
+        "channelTitle": "アニプレックス チャンネル",
+        "viewCount": null,
+        "publishedAt": "2026-12-24T09:00:00+00:00",
+        "fetchedAt": "2026-12-24T12:14:20.091Z",
+        "matchedTitle": "電撃デイジー"
+      },
+      {
+        "videoId": "qlWsBPy2BVo",
+        "title": "【受けてみよ！】ぜんまいざむらいの必笑だんご剣!!!",
+        "channelTitle": "アニプレックス チャンネル",
+        "viewCount": null,
+        "publishedAt": "2026-12-24T08:04:25+00:00",
+        "fetchedAt": "2026-12-24T12:14:20.091Z"
+      },
+      {
+        "videoId": "mx6V4yBmjHI",
+        "title": "【てつりょー！】TVアニメ「てつりょー！ meet with 鉄道むすめ」課外活動～島原鉄道編～",
+        "channelTitle": "ぽにきゃん-Anime PONY CANYON",
+        "viewCount": null,
+        "publishedAt": "2026-12-24T08:00:39+00:00",
+        "fetchedAt": "2026-12-24T12:14:20.091Z",
+        "matchedTitle": "てつりょー! meet with 鉄道むすめ"
+      },
+      {
+        "videoId": "WRXriGWOhfM",
+        "title": "「アミュレットダイヤ」初「スターライトナビゲーション」/ TVアニメ『しゅごキャラ！』名場面集",
+        "channelTitle": "ぽにきゃん-Anime PONY CANYON",
+        "viewCount": null,
+        "publishedAt": "2026-12-24T06:00:28+00:00",
+        "fetchedAt": "2026-12-24T12:14:20.091Z",
+        "matchedTitle": "しゅごキャラ!"
+      },
+      {
+        "videoId": "dv1eVo8lufw",
+        "title": "「あむ」&「ダイヤ」②/ TVアニメ『しゅごキャラ！』名場面集",
+        "channelTitle": "ぽにきゃん-Anime PONY CANYON",
+        "viewCount": null,
+        "publishedAt": "2026-12-24T06:00:15+00:00",
+        "fetchedAt": "2026-12-24T12:14:20.091Z",
+        "matchedTitle": "しゅごキャラ!"
+      },
+      {
+        "videoId": "aGo84tIqiKs",
+        "title": "「ひと月に一度…！！」／TVアニメ『テムパル～アイテムの力～』第12話「サティスファイ」 #shorts  #anime",
+        "channelTitle": "ぽにきゃん-Anime PONY CANYON",
+        "viewCount": null,
+        "publishedAt": "2026-12-24T03:00:25+00:00",
+        "fetchedAt": "2026-12-24T12:14:20.091Z",
+        "matchedTitle": "テムパル~アイテムの力~"
+      },
+      {
+        "videoId": "SmWGwqmvsa0",
+        "title": "「ポップパップポルターズ」第11話メイキング風景紹介",
+        "channelTitle": "TOHO animation チャンネル",
+        "viewCount": null,
+        "publishedAt": "2026-12-24T03:00:18+00:00",
+        "fetchedAt": "2026-12-24T12:14:20.091Z",
+        "matchedTitle": "ポップパップポルターズ"
+      },
+      {
+        "videoId": "0i3llQw4KFM",
+        "title": "ミニチュアアニメ「ポップパップポルターズ」スタッフオーディオコメンタリー第9話",
+        "channelTitle": "TOHO animation チャンネル",
+        "viewCount": null,
+        "publishedAt": "2026-12-24T01:00:15+00:00",
+        "fetchedAt": "2026-12-24T12:14:20.091Z",
+        "matchedTitle": "ポップパップポルターズ"
+      },
+      {
+        "videoId": "56gyyj9tOZY",
+        "title": "MAPPA WORKS 2026",
+        "channelTitle": "MAPPA CHANNEL",
+        "viewCount": null,
+        "publishedAt": "2026-12-23T23:00:17+00:00",
+        "fetchedAt": "2026-12-24T12:14:20.091Z"
+      },
+      {
+        "videoId": "yUtCzbFMTBc",
+        "title": "【#てつりょー 】第11話おまけボイスドラマ｜TVアニメ「てつりょー！meet with 鉄道むすめ」",
+        "channelTitle": "ぽにきゃん-Anime PONY CANYON",
+        "viewCount": null,
+        "publishedAt": "2026-12-23T12:00:15+00:00",
+        "fetchedAt": "2026-12-24T12:14:20.091Z",
+        "matchedTitle": "てつりょー!meet with 鉄道むすめ"
+      },
+      {
+        "videoId": "S-VOnqy46PY",
+        "title": "『ファントムバスターズ』キャラクター解禁PV【モガリ（CV.岡本信彦）】TVアニメ2027年放送開始！",
+        "channelTitle": "TOHO animation チャンネル",
+        "viewCount": null,
+        "publishedAt": "2026-12-23T09:00:33+00:00",
+        "fetchedAt": "2026-12-24T12:14:20.091Z",
+        "matchedTitle": "ファントムバスターズ"
+      },
+      {
+        "videoId": "G5Z6kM11uXQ",
+        "title": "『#薬屋のひとりごと』第3期好評放送＆配信中✨",
+        "channelTitle": "TOHO animation チャンネル",
+        "viewCount": null,
+        "publishedAt": "2026-12-23T09:00:19+00:00",
+        "fetchedAt": "2026-12-24T12:14:20.091Z",
+        "matchedTitle": "#薬屋のひとりごと"
+      },
+      {
+        "videoId": "mXQ63u--ucI",
+        "title": "\"Yuri!!! on ICE\" 10th Anniversary Special [English Subtitles]",
+        "channelTitle": "avex pictures",
+        "viewCount": null,
+        "publishedAt": "2026-12-23T09:00:10+00:00",
+        "fetchedAt": "2026-12-24T12:14:20.091Z"
+      },
+      {
+        "videoId": "c3EV1UVuquY",
+        "title": "2027.01.16(土)開催『NCT WISH 2nd CONCERT TOUR 'INTO THE WISH : Face Our WISH' IN SEOUL』ライブビューイング｜コメント映像",
+        "channelTitle": "avex pictures",
+        "viewCount": null,
+        "publishedAt": "2026-12-23T05:00:12+00:00",
+        "fetchedAt": "2026-12-24T12:14:20.091Z"
+      },
+      {
+        "videoId": "uWVbZDcS7RU",
+        "title": "【ジャンプ部】 #7 祝アニメ化『悪祓士のキヨシくん』作者登場！『ONE PIECE』アシスタント時代の貴重な話も…？",
+        "channelTitle": "ジャンプチャンネル",
+        "viewCount": null,
+        "publishedAt": "2026-12-22T11:00:21+00:00",
+        "fetchedAt": "2026-12-24T12:14:20.091Z",
+        "matchedTitle": "悪祓士のキヨシくん"
+      },
+      {
+        "videoId": "ge9gmUZ5HRI",
+        "title": "神出鬼没だな〜 #アニメ地原さん #地原舞 #anime",
+        "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
+        "viewCount": null,
+        "publishedAt": "2026-12-22T11:00:08+00:00",
+        "fetchedAt": "2026-12-24T12:14:20.091Z"
+      },
+      {
+        "videoId": "FG5xVPcuOhc",
+        "title": "映画「おそ松さん 人類クズ化計画!!!!!?」Blu-ray＆DVD発売まであと１日✨ #末澤誠也 さんよりコメント❘ 【12月23日(水)発売＆予約受付中】",
+        "channelTitle": "avex pictures",
+        "viewCount": null,
+        "publishedAt": "2026-12-22T09:00:31+00:00",
+        "fetchedAt": "2026-12-24T12:14:20.091Z"
+      },
+      {
+        "videoId": "UcdGtXsa6vg",
+        "title": "「ride the storm」 #牛尾憲輔 劇場版『チェンソーマン レゼ篇』-CINEMA LIVE 2027-2/13(土)・14(日)パシフィコ横浜 国立大ホール開催#chainsawman",
+        "channelTitle": "MAPPA CHANNEL",
+        "viewCount": null,
+        "publishedAt": "2026-12-22T03:02:24+00:00",
+        "fetchedAt": "2026-12-24T12:14:20.091Z",
+        "matchedTitle": "チェンソーマン レゼ篇"
+      },
+      {
+        "videoId": "ZAaVDYAvi34",
+        "title": "【TVアニメ化記念】『カグラバチ』スペシャルボイス付PV",
+        "channelTitle": "ジャンプチャンネル",
+        "viewCount": null,
+        "publishedAt": "2026-12-21T11:00:23+00:00",
+        "fetchedAt": "2026-12-24T12:14:20.091Z",
+        "matchedTitle": "カグラバチ"
+      },
+      {
+        "videoId": "cQYEPF82AbU",
+        "title": "TV アニメ「らんま 1/2」第3期　メイキング映像㊱／ \"Ranma1/2\" Season3 vol36  #らんまアニメ #ranma   #anime   #shorts",
+        "channelTitle": "MAPPA CHANNEL",
+        "viewCount": null,
+        "publishedAt": "2026-12-21T11:00:17+00:00",
+        "fetchedAt": "2026-12-24T12:14:20.091Z",
+        "matchedTitle": "らんま 1/2"
+      },
+      {
+        "videoId": "iWQBhPWwObU",
+        "title": "【TVアニメ化記念】『カグラバチ』スペシャルボイス付PV",
+        "channelTitle": "ジャンプチャンネル",
+        "viewCount": null,
+        "publishedAt": "2026-12-21T11:00:07+00:00",
+        "fetchedAt": "2026-12-24T12:14:20.091Z",
+        "matchedTitle": "カグラバチ"
+      },
+      {
+        "videoId": "JNUFgu0Sc3s",
+        "title": "「in the pool」牛尾憲輔 | 劇場版『チェンソーマン レゼ篇』-CINEMA LIVE 2027-2/13(土)・14(日)パシフィコ横浜 国立大ホール開催 #chainsawman",
+        "channelTitle": "MAPPA CHANNEL",
+        "viewCount": null,
+        "publishedAt": "2026-12-21T09:07:12+00:00",
+        "fetchedAt": "2026-12-24T12:14:20.091Z",
+        "matchedTitle": "チェンソーマン レゼ篇"
+      },
+      {
+        "videoId": "5EiN0ECdZ8A",
+        "title": "映画「おそ松さん 人類クズ化計画!!!!!?」Blu-ray＆DVD発売まであと２日✨ #正門良規 さんよりコメント❘ 【12月23日(水)発売＆予約受付中】",
+        "channelTitle": "avex pictures",
+        "viewCount": null,
+        "publishedAt": "2026-12-21T09:00:21+00:00",
+        "fetchedAt": "2026-12-24T12:14:20.091Z"
+      },
+      {
+        "videoId": "O-4uuj9tYrs",
+        "title": "2027.01.16(土)開催『NCT WISH 2nd CONCERT TOUR 'INTO THE WISH : Face Our WISH' IN SEOUL』ライブビューイング｜予告映像",
+        "channelTitle": "avex pictures",
+        "viewCount": null,
+        "publishedAt": "2026-12-21T05:00:39+00:00",
+        "fetchedAt": "2026-12-24T12:14:20.091Z"
+      },
+      {
+        "videoId": "j5lFDlo8v5M",
+        "title": "映画「おそ松さん 人類クズ化計画!!!!!?」Blu-ray＆DVD発売まであと３日✨ #佐野晶哉 さんよりコメント❘ 【12月23日(水)発売＆予約受付中】",
+        "channelTitle": "avex pictures",
+        "viewCount": null,
+        "publishedAt": "2026-12-20T09:00:08+00:00",
+        "fetchedAt": "2026-12-24T12:14:20.091Z"
+      },
+      {
+        "videoId": "FN42T38Ok4k",
+        "title": "『チェンソーマン 刺客篇』ティザーPV③／Chainsaw Man –  Assassins Arc Official Trailer 3",
+        "channelTitle": "MAPPA CHANNEL",
+        "viewCount": null,
+        "publishedAt": "2026-12-20T03:29:35+00:00",
+        "fetchedAt": "2026-12-24T12:14:20.091Z",
+        "matchedTitle": "チェンソーマン 刺客篇"
+      },
+      {
+        "videoId": "yz_xsYddJH8",
+        "title": "「待てっつってんだろーーーーっ」from「らんま1/2」第3期 #らんまアニメ #ranma #anime #shorts",
+        "channelTitle": "MAPPA CHANNEL",
+        "viewCount": null,
+        "publishedAt": "2026-12-20T03:00:34+00:00",
+        "fetchedAt": "2026-12-24T12:14:20.091Z",
+        "matchedTitle": "待てっつってんだろーーーーっ"
+      },
+      {
+        "videoId": "RtDHDy-Fue4",
+        "title": "これっきりはさみしい #アニメ地原さん #地原舞 #anime",
+        "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
+        "viewCount": null,
+        "publishedAt": "2026-12-19T11:00:04+00:00",
+        "fetchedAt": "2026-12-24T12:14:20.091Z"
+      },
+      {
+        "videoId": "C3T5z46et54",
+        "title": "松澤由実「機動戦艦ナデシコ 30th Anniversary Cover Selection」｜2026.12.25 Degital Release",
+        "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
+        "viewCount": null,
+        "publishedAt": "2026-12-19T10:25:09+00:00",
+        "fetchedAt": "2026-12-24T12:14:20.091Z"
+      },
+      {
+        "videoId": "YG8ND3gj6x0",
+        "title": "もう一回聞くな #アニメ地原さん #地原舞 #anime",
+        "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
+        "viewCount": null,
+        "publishedAt": "2026-12-17T11:00:06+00:00",
+        "fetchedAt": "2026-12-24T12:14:20.091Z"
+      },
+      {
+        "videoId": "ANUvpJKWtis",
+        "title": "【期間限定無料】「鬼灯の冷徹 」24/7 ステーション配信！",
+        "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
+        "viewCount": null,
+        "publishedAt": "2026-12-15T08:49:57+00:00",
+        "fetchedAt": "2026-12-24T12:14:20.091Z",
+        "matchedTitle": "鬼灯の冷徹"
+      },
+      {
+        "videoId": "ZtVQFfLIk9s",
+        "title": "近〜〜〜〜〜〜〜〜〜〜〜い #アニメ地原さん #アニメ #鈴代紗弓 #anime",
+        "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
+        "viewCount": null,
+        "publishedAt": "2026-12-12T11:00:07+00:00",
+        "fetchedAt": "2026-12-24T12:14:20.091Z"
+      }
+    ]
   }
 }

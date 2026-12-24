@@ -1,0 +1,13 @@
+{
+  "channels": [
+    { "channelId": "UCY5fcqgSrQItPAX_Z5Frmwg", "name": "KADOKAWAanime", "enabled": true },
+    { "channelId": "UC14Yc2Qv92DMuyNRlHvpo2Q", "name": "TOHO animation チャンネル", "enabled": true },
+    { "channelId": "UC14QT5j2nQI8lKBCGtrrBQA", "name": "アニプレックス チャンネル", "enabled": true },
+    { "channelId": "UCb-ekPowbBlQhyt7ZXPiu5Q", "name": "ぽにきゃん-Anime PONY CANYON", "enabled": true },
+    { "channelId": "UCKlXiCjg_VI0eZ9kKBeNJgw", "name": "avex pictures", "enabled": true },
+    { "channelId": "UC-QsChDqs8LvV6LMJXlkv0w", "name": "NBCUniversal Anime×Music", "enabled": true },
+    { "channelId": "UCR61XV4ROXhkcfLO31hTGuw", "name": "KING AMUSEMENT CREATIVE", "enabled": true },
+    { "channelId": "UCjfAEJZdfbIjVHdo5yODfyQ", "name": "MAPPA CHANNEL", "enabled": true },
+    { "channelId": "UC47AYUs8AVU1QsT5LhpXjaw", "name": "ジャンプチャンネル", "enabled": true }
+  ]
+}

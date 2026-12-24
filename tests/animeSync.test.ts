@@ -1,8 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
   ANIME_BOT_USER_AGENT,
+  extractAnimeTitleFromVideoTitle,
   fetchWithRetryBackoff,
   filterNetflixJapanRows,
+  parseAnimeYoutubePvRss,
   parseKitsuTrending,
   parseNetflixTsv,
   parseNiconicoSnapshot,
@@ -194,5 +196,34 @@ describe('animeSyncCore (compliant anime sources)', () => {
       30,
     );
     expect(kept.map((e) => e.videoId)).toEqual(['new12345678']);
+  });
+
+  it('parses official anime YouTube PV RSS entries and extracts work titles', () => {
+    expect(
+      extractAnimeTitleFromVideoTitle('『ファントムバスターズ』キャラクター解禁PV【CV.花江夏樹】'),
+    ).toBe('ファントムバスターズ');
+    expect(
+      extractAnimeTitleFromVideoTitle('「もう一つお願いが……」『惚れ魔女』第12話'),
+    ).toBe('惚れ魔女');
+
+    const sampleXml = `<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns:yt="http://www.youtube.com/xml/schemas/2015">
+  <author><name>TOHO animation チャンネル</name></author>
+  <entry>
+    <yt:videoId>6YFTcrZqAVU</yt:videoId>
+    <title>『ファントムバスターズ』キャラクター解禁PV</title>
+    <published>2026-12-23T09:00:00+00:00</published>
+  </entry>
+  <entry>
+    <yt:videoId>Ft_GOnQVrCY</yt:videoId>
+    <title>NBCUniversal のライブ配信</title>
+    <published>2026-12-22T09:00:00+00:00</published>
+  </entry>
+</feed>`;
+    const parsed = parseAnimeYoutubePvRss(sampleXml, 'Fallback', '2026-12-24T12:00:00Z');
+    expect(parsed).toHaveLength(1);
+    expect(parsed[0].videoId).toBe('6YFTcrZqAVU');
+    expect(parsed[0].matchedTitle).toBe('ファントムバスターズ');
+    expect(parsed[0].channelTitle).toBe('TOHO animation チャンネル');
   });
 });

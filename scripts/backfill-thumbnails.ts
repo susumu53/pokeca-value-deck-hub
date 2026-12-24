@@ -28,6 +28,7 @@ const postIdFilter = postIdsArg
   : null;
 
 const MEDIA_TYPES: ReadonlySet<BlogArticleType> = new Set<AnimeGameArticleType>([
+  'anime-work-spotlight',
   'anime-morning-digest',
   'anime-composite-ranking',
   'anime-vod-broadcast-guide',
@@ -116,6 +117,7 @@ async function main(): Promise<void> {
       targetCardId: rec.targetCardId,
       targetHistoryId: rec.targetHistoryId,
       targetDeckSlug: rec.targetDeckSlug,
+      targetAnime: rec.targetAnimeKey,
       geminiOptions: { enableAi: !noAi },
     });
 

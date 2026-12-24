@@ -3,8 +3,10 @@ import path from 'node:path';
 import { loadEnvLocal, readSnapshot, writeSnapshot } from './lib/syncHelpers.mjs';
 import {
   buildAnimeCommerceQueries,
+  buildSpotlightWorkTargets,
   GAME_COMMERCE_SPECS,
   selectBestCommerceHit,
+  selectMultipleCommerceHits,
 } from '../src/lib/mediaCommerceCore.mjs';
 
 const rootDir = process.cwd();
@@ -88,6 +90,7 @@ console.log(`Yahoo!ショッピング API V3 メディア物販同期開始 (ani
 
 const animeItems = [];
 const gameItems = [];
+const workGalleries = { ...(prev.workGalleries ?? {}) };
 let errorCount = 0;
 
 for (const spec of [...animeSpecs, ...GAME_COMMERCE_SPECS]) {
@@ -108,6 +111,52 @@ for (const spec of [...animeSpecs, ...GAME_COMMERCE_SPECS]) {
   await sleep(350);
 }
 
+// Per-anime image galleries for individual spotlight articles
+const spotlightTargets = buildSpotlightWorkTargets(animeSources, 8);
+console.log(`作品別ギャラリー同期開始 (${spotlightTargets.length}作品)...`);
+let galleryCount = 0;
+for (const target of spotlightTargets) {
+  const workItems = [];
+  const subQueries = [
+    { q: `${target.displayTitle} コミック`, badge: '原作コミック' },
+    { q: `${target.displayTitle} アニメ Blu-ray`, badge: 'Blu-ray・関連' },
+  ];
+  for (const sq of subQueries) {
+    if (workItems.length >= 3) break;
+    try {
+      const hits = await fetchYahooHits(sq.q);
+      const picked = selectMultipleCommerceHits(
+        hits,
+        {
+          id: `work-${target.workKey}`,
+          pillar: 'anime',
+          badge: sq.badge,
+          query: sq.q,
+          amazonKeyword: sq.q,
+          workTitle: target.displayTitle,
+          workKey: target.workKey,
+        },
+        wrapYahooUrl,
+        3 - workItems.length,
+      );
+      for (const item of picked) {
+        if (!workItems.some((w) => w.imageUrl === item.imageUrl)) {
+          workItems.push(item);
+        }
+      }
+    } catch (err) {
+      errorCount += 1;
+      console.warn(`  ❌ [gallery/${target.displayTitle}] ${err instanceof Error ? err.message : err}`);
+    }
+    await sleep(350);
+  }
+  if (workItems.length > 0) {
+    workGalleries[target.workKey] = workItems;
+    galleryCount += 1;
+    console.log(`  ✅ [gallery/${target.displayTitle}] ${workItems.length}枚取得`);
+  }
+}
+
 const finalAnime = animeItems.length > 0 ? animeItems : prev.animeItems ?? [];
 const finalGame = gameItems.length > 0 ? gameItems : prev.gameItems ?? [];
 const status =
@@ -122,7 +171,8 @@ writeSnapshot(snapshotPath, {
   status,
   animeItems: finalAnime,
   gameItems: finalGame,
+  workGalleries,
   ...(errorCount > 0 ? { error: `${errorCount} queries failed` } : {}),
 });
 
-console.log(`完了: status=${status}, animeItems=${finalAnime.length}, gameItems=${finalGame.length}`);
+console.log(`完了: status=${status}, animeItems=${finalAnime.length}, gameItems=${finalGame.length}, workGalleries=${galleryCount}作品(累計${Object.keys(workGalleries).length})`);

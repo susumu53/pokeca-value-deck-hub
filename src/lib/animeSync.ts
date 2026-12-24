@@ -8,8 +8,10 @@ import {
 } from '@/types/animeGame';
 import {
   ANIME_BOT_USER_AGENT,
+  extractAnimeTitleFromVideoTitle as extractAnimeTitleCore,
   fetchWithRetryBackoff as fetchRetryCore,
   filterNetflixJapanRows as filterJpCore,
+  parseAnimeYoutubePvRss as parseAnimeYtRssCore,
   parseKitsuTrending as parseKitsuCore,
   parseNetflixTsv as parseNetflixCore,
   parseNiconicoSnapshot as parseNicoCore,
@@ -90,4 +92,22 @@ export function purgeExpiredYoutubeCache<T extends Pick<YoutubePvCacheEntry, 'fe
 
 export function resolveCurrentAnnictSeason(now: Date = new Date()): string {
   return resolveSeasonCore(now) as string;
+}
+
+export function extractAnimeTitleFromVideoTitle(videoTitle: string): string | undefined {
+  return extractAnimeTitleCore(videoTitle) as string | undefined;
+}
+
+export function parseAnimeYoutubePvRss(
+  xmlText: string,
+  fallbackChannelName = '公式チャンネル',
+  fetchedAtIso: string = new Date().toISOString(),
+  maxEntries = 8,
+): YoutubePvCacheEntry[] {
+  return parseAnimeYtRssCore(
+    xmlText,
+    fallbackChannelName,
+    fetchedAtIso,
+    maxEntries,
+  ) as YoutubePvCacheEntry[];
 }

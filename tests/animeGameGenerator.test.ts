@@ -7,6 +7,7 @@ import { validateArticleCompliance } from '@/blog/compliance';
 import { AnimeGameArticleType } from '@/blog/types';
 
 const ALL_NEW_TYPES: AnimeGameArticleType[] = [
+  'anime-work-spotlight',
   'anime-morning-digest',
   'anime-composite-ranking',
   'anime-vod-broadcast-guide',
@@ -268,10 +269,12 @@ describe('animeGameGenerator and integrated routing', () => {
     expect(morning.htmlBody).not.toContain('news.google.com');
     // Zero official external links in morning ranking cards
     expect(morning.htmlBody).not.toContain('公式サイトへ →');
-    // Original spotlight cards & formatted JST broadcast dates
-    expect(morning.htmlBody).toContain('data-anime-spotlight="1"');
+    // Original visual feature cards & embedded official PV videos (no ranking table)
+    expect(morning.htmlBody).toContain('data-anime-feature-card="1"');
+    expect(morning.htmlBody).toContain('data-video-embed="youtube"');
+    expect(morning.htmlBody).not.toContain('独自アニメ総合ランキング TOP10');
     expect(morning.htmlBody).not.toMatch(/179\d{7}/);
-    // Affiliates present on ranking, spotlight, and schedule table
+    // Affiliates present on feature cards and schedule table
     expect((morning.htmlBody.match(/tag=blogseesaa090-22/g) ?? []).length).toBeGreaterThanOrEqual(15);
     expect((morning.htmlBody.match(/ck\.jp\.ap\.valuecommerce\.com/g) ?? []).length).toBeGreaterThanOrEqual(15);
     expect(Buffer.byteLength(morning.htmlBody, 'utf8')).toBeLessThan(145000);
@@ -286,5 +289,62 @@ describe('animeGameGenerator and integrated routing', () => {
     expect(ranking.compliance.valid).toBe(true);
     expect(ranking.htmlBody).toContain('関連商品(PR)');
     expect((ranking.htmlBody.match(/tag=blogseesaa090-22/g) ?? []).length).toBeGreaterThanOrEqual(18);
+  });
+
+  it('generates individual anime-work-spotlight articles with rotation, official videos, per-anime gallery, and rejects untrusted iframes', async () => {
+    const aff = loadAffiliateConfig();
+    const first = await generateBlogArticle({
+      articleType: 'anime-work-spotlight',
+      asOfDateJst: '2026-12-24',
+      affiliateConfig: aff,
+      geminiOptions: { enableAi: false },
+      history: { records: [] },
+    });
+    expect(first.compliance.valid).toBe(true);
+    expect(first.title).toContain('【アニメ紹介】');
+    expect(first.targetAnimeKey).toBeTruthy();
+    expect(first.htmlBody).toContain('data-anime-feature-card="1"');
+    expect(first.htmlBody).toMatch(/<iframe[^>]+src="https:\/\/(www\.youtube\.com\/embed\/|embed\.nicovideo\.jp\/watch\/)/);
+    expect(first.htmlBody).not.toContain('独自アニメ総合ランキング TOP10');
+    expect(first.htmlBody).not.toContain('animeanime.jp');
+    expect(first.htmlBody).toContain('tag=blogseesaa090-22');
+    expect(first.htmlBody).toContain('ck.jp.ap.valuecommerce.com');
+
+    // Second run rotates to a DIFFERENT anime when first is in publish history
+    const second = await generateBlogArticle({
+      articleType: 'anime-work-spotlight',
+      asOfDateJst: '2026-12-25',
+      affiliateConfig: aff,
+      geminiOptions: { enableAi: false },
+      history: {
+        records: [
+          {
+            publishedAt: '2026-12-24T12:00:00Z',
+            asOfDateJst: '2026-12-24',
+            articleType: 'anime-work-spotlight',
+            dedupeKey: first.dedupeKey,
+            title: first.title,
+            categoryName: first.categoryName,
+            postId: '99999999',
+            postUrl: 'https://pokmon.doorblog.jp/archives/99999999.html',
+            publishMode: 'publish',
+            targetAnimeKey: first.targetAnimeKey,
+          },
+        ],
+      },
+    });
+    expect(second.compliance.valid).toBe(true);
+    expect(second.targetAnimeKey).not.toBe(first.targetAnimeKey);
+
+    // Compliance rejects untrusted iframe hosts
+    const badIframeCheck = validateArticleCompliance({
+      title: 'テスト記事タイトル検証用',
+      categoryName: 'アニメ話題・トレンド',
+      domain: 'anime',
+      htmlBody:
+        '<div data-compliance="pr-disclosure"></div><iframe src="https://evil.example.com/embed"></iframe><div data-compliance="media-disclaimer"></div>',
+    });
+    expect(badIframeCheck.valid).toBe(false);
+    expect(badIframeCheck.errors.some((e) => e.includes('iframe'))).toBe(true);
   });
 });

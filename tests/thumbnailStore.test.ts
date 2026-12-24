@@ -20,6 +20,7 @@ import {
 import { AnimeGameArticleType } from '@/blog/types';
 
 const ALL_ANIME_GAME_TYPES: AnimeGameArticleType[] = [
+  'anime-work-spotlight',
   'anime-morning-digest',
   'anime-composite-ranking',
   'anime-vod-broadcast-guide',

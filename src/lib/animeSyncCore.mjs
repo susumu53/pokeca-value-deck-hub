@@ -284,3 +284,74 @@ export function resolveCurrentAnnictSeason(now = new Date()) {
   if (month <= 9) return `${year}-summer`;
   return `${year}-autumn`;
 }
+
+function decodeBasicXmlEntities(text) {
+  return String(text ?? '')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&apos;/g, "'");
+}
+
+export function extractAnimeTitleFromVideoTitle(videoTitle) {
+  if (typeof videoTitle !== 'string') return undefined;
+  const normalized = videoTitle.normalize('NFKC');
+  const ignorePattern = /^(公式|公式アニメ|PV|CM|予告|本予告|特報|TVアニメ|劇場版|アニメ|第\d+話|ノンクレジット)/i;
+
+  // Prefer 『...』 first (studio convention for anime titles), then 「...」
+  const bracketPatterns = [/『([^』]{2,30})』/g, /「([^」]{2,30})」/g];
+  for (const pat of bracketPatterns) {
+    for (const match of normalized.matchAll(pat)) {
+      const candidate = match[1].trim();
+      if (candidate.length < 2 || candidate.length > 28) continue;
+      if (ignorePattern.test(candidate)) continue;
+      // Skip dialogue lines containing sentence punctuation
+      if (/[。、!?！？…]{2,}/.test(candidate) || /[。…]/.test(candidate)) continue;
+      return candidate;
+    }
+  }
+  return undefined;
+}
+
+export function parseAnimeYoutubePvRss(
+  xmlText,
+  fallbackChannelName = '公式チャンネル',
+  fetchedAtIso = new Date().toISOString(),
+  maxEntries = 8,
+) {
+  if (typeof xmlText !== 'string' || !xmlText.includes('<entry>')) return [];
+  const feedAuthorMatch = xmlText.match(/<author>\s*<name>([^<]+)<\/name>/i);
+  const defaultChannel = feedAuthorMatch
+    ? decodeBasicXmlEntities(feedAuthorMatch[1].trim())
+    : fallbackChannelName;
+
+  const entries = [];
+  const entryBlocks = xmlText.match(/<entry>[\s\S]*?<\/entry>/gi) ?? [];
+  for (const block of entryBlocks) {
+    const idMatch = block.match(/<yt:videoId>([^<]+)<\/yt:videoId>/i);
+    const titleMatch = block.match(/<title>([^<]+)<\/title>/i);
+    const pubMatch = block.match(/<published>([^<]+)<\/published>/i);
+    const authorMatch = block.match(/<author>\s*<name>([^<]+)<\/name>/i);
+    const videoId = idMatch?.[1]?.trim() ?? '';
+    const title = titleMatch ? decodeBasicXmlEntities(titleMatch[1].trim()) : '';
+    if (!/^[A-Za-z0-9_-]{11}$/.test(videoId) || !title) continue;
+    if (/ライブ配信|生配信|生放送/.test(title)) continue;
+    const channelTitle = authorMatch
+      ? decodeBasicXmlEntities(authorMatch[1].trim())
+      : defaultChannel;
+    const matchedTitle = extractAnimeTitleFromVideoTitle(title);
+    entries.push({
+      videoId,
+      title,
+      channelTitle,
+      viewCount: null,
+      publishedAt: pubMatch?.[1]?.trim() ?? fetchedAtIso,
+      fetchedAt: fetchedAtIso,
+      ...(matchedTitle ? { matchedTitle } : {}),
+    });
+    if (entries.length >= maxEntries) break;
+  }
+  return entries;
+}

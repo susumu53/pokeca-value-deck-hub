@@ -17,6 +17,7 @@ export type PokecaLegacyArticleType =
   | 'high-value-report';
 
 export type AnimeGameArticleType =
+  | 'anime-work-spotlight'
   | 'anime-morning-digest'
   | 'anime-composite-ranking'
   | 'anime-vod-broadcast-guide'
@@ -58,6 +59,7 @@ export interface GeneratedArticle {
   targetCardId?: string;
   targetHistoryId?: string;
   targetDeckSlug?: string;
+  targetAnimeKey?: string;
   compliance: ArticleComplianceResult;
 }
 
