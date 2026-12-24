@@ -1,6 +1,176 @@
 {
-  "fetchedAt": "2026-12-24T11:45:00.000Z",
-  "status": "skipped-no-appid",
-  "animeItems": [],
-  "gameItems": []
+  "fetchedAt": "2026-12-24T11:48:51.056Z",
+  "status": "ok",
+  "animeItems": [
+    {
+      "id": "anime-trend-2",
+      "pillar": "anime",
+      "badge": "話題作・原作",
+      "query": "HONEY TRAP Blu-ray",
+      "title": "秦基博／Hata Motohiro 15th Anniversary LIVE Philharmonic Night 【Blu…",
+      "priceYen": 5657,
+      "shopName": "ハピネット・オンラインYahoo!ショッピング店",
+      "imageUrl": "https://item-shopping.c.yimg.jp/i/l/esdigital_10898740",
+      "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fesdigital%2F10898740.html",
+      "amazonKeyword": "HONEY TRAP Blu-ray"
+    },
+    {
+      "id": "anime-trend-4",
+      "pillar": "anime",
+      "badge": "話題作・原作",
+      "query": "Bad Day Blu-ray",
+      "title": "BLANKEY JET CITY／LAST DANCE COMPLETE BOX《完全生産限定盤》 (初回限定) 【Blu-r…",
+      "priceYen": 16582,
+      "shopName": "ハピネット・オンラインYahoo!ショッピング店",
+      "imageUrl": "https://item-shopping.c.yimg.jp/i/l/esdigital_11003615",
+      "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fesdigital%2F11003615.html",
+      "amazonKeyword": "Bad Day Blu-ray"
+    },
+    {
+      "id": "anime-comic-set",
+      "pillar": "anime",
+      "badge": "原作コミック",
+      "query": "人気アニメ 原作コミック セット",
+      "title": "アラフォー賢者の異世界生活日記〜気ままな異世界教師ライフ〜 1巻〜18巻（最新）コミック全巻セット（新品）",
+      "priceYen": 14256,
+      "shopName": "三省堂書店 Yahoo!ショッピング店",
+      "imageUrl": "https://item-shopping.c.yimg.jp/i/l/books-sanseido_9784757560420-set",
+      "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fbooks-sanseido%2F9784757560420-set.html",
+      "amazonKeyword": "人気アニメ 原作コミック 全巻セット"
+    },
+    {
+      "id": "anime-bluray",
+      "pillar": "anime",
+      "badge": "Blu-ray・円盤",
+      "query": "アニメ Blu-ray 完全生産限定版",
+      "title": "[枚数限定][限定版][Joshinオリジナル特典+早期予約特典+先着特典付]劇場版「魔法科高校の劣等生 四葉継承編」 (完全…",
+      "priceYen": 8610,
+      "shopName": "Joshin web CDDVD Yahoo!店",
+      "imageUrl": "https://item-shopping.c.yimg.jp/i/l/joshin-cddvd_4534530167170",
+      "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fjoshin-cddvd%2F4534530167170.html",
+      "amazonKeyword": "アニメ Blu-ray 限定版"
+    },
+    {
+      "id": "anime-figure",
+      "pillar": "anime",
+      "badge": "フィギュア",
+      "query": "アニメ スケールフィギュア",
+      "title": "イレイナ ブルームver. 1／7スケールフィギュア 【AMU-FNX1217】 (塗装済み完成品フィギュア)",
+      "priceYen": 25300,
+      "shopName": "ハピネット・オンラインYahoo!ショッピング店",
+      "imageUrl": "https://item-shopping.c.yimg.jp/i/l/esdigital_11060489",
+      "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fesdigital%2F11060489.html",
+      "amazonKeyword": "アニメ スケールフィギュア"
+    },
+    {
+      "id": "anime-jump-comic",
+      "pillar": "anime",
+      "badge": "最新コミック",
+      "query": "ジャンプ コミック 新刊",
+      "title": "中古マグネット・磁石 29.麦わらの一味(鳥と龍) プレミアムギャラリーマグネット 「ワンピース FILM Z」 書店で",
+      "priceYen": 400,
+      "shopName": "駿河屋Yahoo!店",
+      "imageUrl": "https://item-shopping.c.yimg.jp/i/l/suruga-ya_608484832001",
+      "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fsuruga-ya%2F608484832001.html",
+      "amazonKeyword": "ジャンプ コミック 新刊"
+    }
+  ],
+  "gameItems": [
+    {
+      "id": "gaming-headset",
+      "pillar": "game",
+      "badge": "FPS・配信視聴",
+      "query": "ゲーミングヘッドセット 軽量 FPS",
+      "title": "ゲーミングヘッドセット Logicool G G733 ワイヤレス 無線 LIGHTSPEED 7.1ch BLUE VO!C…",
+      "priceYen": 18910,
+      "shopName": "ロジクール公式ストア",
+      "imageUrl": "https://item-shopping.c.yimg.jp/i/l/logicool_g733-bknda",
+      "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Flogicool%2Fg733-bknda.html",
+      "amazonKeyword": "ゲーミングヘッドセット 軽量 FPS"
+    },
+    {
+      "id": "pc-controller",
+      "pillar": "game",
+      "badge": "Steam・Switch",
+      "query": "PC Switch ワイヤレスコントローラー",
+      "title": "【2個セット】HELEC Nintendo Switch ワイヤレス コントローラー 連射 ホールド 自動連射 ジャイロ プロ…",
+      "priceYen": 4580,
+      "shopName": "Manjiro",
+      "imageUrl": "https://item-shopping.c.yimg.jp/i/l/manjiro_hel-103-22-2p",
+      "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fmanjiro%2Fhel-103-22-2p.html",
+      "amazonKeyword": "Steam コントローラー ワイヤレス"
+    },
+    {
+      "id": "nvme-ssd",
+      "pillar": "game",
+      "badge": "ロード高速化",
+      "query": "NVMe M.2 SSD 2TB ヒートシンク",
+      "title": "期間限定セール！NVMe SSD 1TB 3D NAND TLC ヒートシンク搭載 PCIe Gen 4x4 R:7400MB…",
+      "priceYen": 25888,
+      "shopName": "嘉年華",
+      "imageUrl": "https://item-shopping.c.yimg.jp/i/l/jnh_re4-p2a001tb-hs",
+      "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fjnh%2Fre4-p2a001tb-hs.html",
+      "amazonKeyword": "NVMe SSD 2TB ヒートシンク ゲーム"
+    },
+    {
+      "id": "usb-mic",
+      "pillar": "game",
+      "badge": "実況・ボイチャ",
+      "query": "USB コンデンサーマイク 配信 ゲーミング",
+      "title": "コンデンサーマイク Logicool G Blue Yeti BM400 USB接続 高音質 ストリーミング 配信 ゲーミング…",
+      "priceYen": 23400,
+      "shopName": "ロジクール公式ストア",
+      "imageUrl": "https://item-shopping.c.yimg.jp/i/l/logicool_4943765050186",
+      "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Flogicool%2F4943765050186.html",
+      "amazonKeyword": "USB コンデンサーマイク 配信 ゲーミング"
+    },
+    {
+      "id": "gaming-mouse",
+      "pillar": "game",
+      "badge": "精密操作",
+      "query": "ゲーミングマウス 軽量 ワイヤレス",
+      "title": "ゲーミングマウス Logicool G G304 ワイヤレス 無線 軽量 99g HEROセンサー LIGHTSPEED G3…",
+      "priceYen": 5410,
+      "shopName": "ロジクール公式ストア",
+      "imageUrl": "https://item-shopping.c.yimg.jp/i/l/logicool_4943765047360",
+      "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Flogicool%2F4943765047360.html",
+      "amazonKeyword": "ゲーミングマウス 軽量 ワイヤレス"
+    },
+    {
+      "id": "gaming-monitor",
+      "pillar": "game",
+      "badge": "高リフレッシュ",
+      "query": "ゲーミングモニター 24インチ 144Hz",
+      "title": "新品 モニター FHDモニター ディスプレイ パソコンモニター ゲーミングモニター ホワイト ピンク ブルー 24インチ pc…",
+      "priceYen": 24980,
+      "shopName": "VETESA",
+      "imageUrl": "https://item-shopping.c.yimg.jp/i/l/sowa-shop_om-19",
+      "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fsowa-shop%2Fom-19.html",
+      "amazonKeyword": "ゲーミングモニター 24インチ 144Hz"
+    },
+    {
+      "id": "switch-software",
+      "pillar": "game",
+      "badge": "Switch注目作",
+      "query": "Nintendo Switch ゲームソフト 人気",
+      "title": "【新品・在庫あり】Nintendo Switch 2 日本語・国内専用 BEE-S-KB6CA 本体 任天堂 スイッチ2 平日…",
+      "priceYen": 59806,
+      "shopName": "らいぶshop",
+      "imageUrl": "https://item-shopping.c.yimg.jp/i/l/light-hikari_4902370553024",
+      "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Flight-hikari%2F4902370553024.html",
+      "amazonKeyword": "Nintendo Switch ゲームソフト 人気"
+    },
+    {
+      "id": "ps5-software",
+      "pillar": "game",
+      "badge": "PS5注目作",
+      "query": "PS5 ゲームソフト 人気",
+      "title": "鬼武者 Way of the Sword PS5用ソフト（パッケージ版）",
+      "priceYen": 7719,
+      "shopName": "らいぶshop",
+      "imageUrl": "https://item-shopping.c.yimg.jp/i/l/light-hikari_4976219137751",
+      "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Flight-hikari%2F4976219137751.html",
+      "amazonKeyword": "PS5 ゲームソフト 人気"
+    }
+  ]
 }
