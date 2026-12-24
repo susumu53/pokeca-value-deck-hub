@@ -12,5 +12,5 @@
 | Phase 4 | Task 8: VODアフィリエイト・楽天分離・ドメイン/API別コンプライアンス | done | VOD4社・楽天第10条分離・Annict画像＆YT合算禁止検証PASS |
 | Phase 4 | Task 9: アニメ5種・配信者起点ゲーム4種・横断1種・ポケカ統合3種の記事生成 | done | 全24テストファイル(88テスト)＆tsc PASS |
 | Phase 5 | Task 10: 2段グローバルナビ・サイドバー刷新 | done | 既存10カテゴリ自動検出・5テスト＆templates生成PASS |
-| Phase 5 | Task 11: GitHub Actions 1日2回化・`--slot` 対応・ドキュメント更新 | in_progress | `.github/workflows/livedoor-auto-publish.yml` |
-| Phase 6 | 総合検証（テスト/型/プレビュー/下書き投稿テスト/プライバシーポリシー設置） | pending | `feat/anime-game-rebuild` push完了まで実施（`main`切替は承認待ち） |
+| Phase 5 | Task 11: GitHub Actions 1日2回化・`--slot` 対応・ドキュメント更新 | done | 朝/夜dry-run・全24ファイル88テスト・tsc・7プレビュー全PASS |
+| Phase 6 | 総合検証（テスト/型/プレビュー/下書き投稿テスト/プライバシーポリシー設置） | in_progress | `feat/anime-game-rebuild` push完了（`main`マージ・本番切替はユーザー承認待ち） |

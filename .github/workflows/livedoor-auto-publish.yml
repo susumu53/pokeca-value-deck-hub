@@ -1,18 +1,42 @@
-name: Livedoor Auto Publish Pokeca Financial Blog
+name: Livedoor Auto Publish Anime & Game (Pokeca Integrated) Blog
 
 on:
   schedule:
-    # 毎日 日本時間 08:00 (UTC 23:00) に自動実行
+    # 朝便: 毎日 日本時間 08:00 (UTC 23:00) — アニメ＆総合
     - cron: '0 23 * * *'
+    # 夜便: 毎日 日本時間 20:00 (UTC 11:00) — ゲーム（配信者話題起点＋ポケカ統合）
+    - cron: '0 11 * * *'
   workflow_dispatch:
     inputs:
-      article_type:
-        description: '記事種別 (auto で曜日別7種自動ローテーション)'
+      slot:
+        description: '投稿スロット (morning=アニメ＆総合 / evening=ゲーム＆ポケカ統合)'
         required: false
         default: 'auto'
         type: choice
         options:
           - auto
+          - morning
+          - evening
+      article_type:
+        description: '記事種別 (auto でスロット×曜日自動ローテーション)'
+        required: false
+        default: 'auto'
+        type: choice
+        options:
+          - auto
+          - anime-morning-digest
+          - anime-composite-ranking
+          - anime-vod-broadcast-guide
+          - upcoming-anime-watchlist
+          - anime-niconico-netflix-trend
+          - game-streamer-popular
+          - game-hidden-gems-and-sales
+          - game-want-to-play-radar
+          - game-streamer-buzz-digest
+          - weekly-anime-game-wrapup
+          - game-pokeca-market
+          - game-pokeca-deck
+          - game-pokeca-spotlight
           - high-value-ranking
           - spread-exit
           - grading-spread
@@ -35,12 +59,12 @@ on:
           - draft
           - dry-run
       card_id:
-        description: '個別銘柄分析の対象カードID（任意・空欄で自動ローテーション）'
+        description: 'ポケカ個別銘柄分析の対象カードID（任意）'
         required: false
         default: ''
         type: string
       deck_slug:
-        description: 'デッキ解説の対象デッキslug（任意・空欄で自動ローテーション）'
+        description: 'ポケカデッキ解説の対象slug（任意）'
         required: false
         default: ''
         type: string
@@ -66,7 +90,23 @@ jobs:
 
       - run: npm ci
 
-      - name: Sync TCGdex, Limitless TCG, RSS Feeds & BOOKOFF Buyback
+      - name: Sync Anime, Game Streamers & Steam Sources
+        env:
+          ANNICT_ACCESS_TOKEN: ${{ secrets.ANNICT_ACCESS_TOKEN }}
+          TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
+          TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          KICK_CLIENT_ID: ${{ secrets.KICK_CLIENT_ID }}
+          KICK_CLIENT_SECRET: ${{ secrets.KICK_CLIENT_SECRET }}
+          ENABLE_ANILIST: ${{ vars.ENABLE_ANILIST }}
+          ENABLE_IGDB: ${{ vars.ENABLE_IGDB }}
+        run: |
+          npm run sync:anime-game-feeds || echo "Anime/Game RSS sync skipped on error."
+          npm run sync:anime || echo "Anime API sync skipped on error."
+          npm run sync:steam || echo "Steam API sync skipped on error."
+          npm run sync:game-streamers || echo "Game streamer sync skipped on error."
+
+      - name: Sync TCGdex, Limitless TCG, Pokeca RSS & BOOKOFF Buyback
         run: |
           npm run sync:tcgdex || echo "TCGdex sync skipped on error."
           npm run sync:limitless || echo "Limitless sync skipped on error."
@@ -108,6 +148,7 @@ jobs:
           NEXT_PUBLIC_AMAZON_ASSOCIATE_TAG: ${{ secrets.NEXT_PUBLIC_AMAZON_ASSOCIATE_TAG }}
           VALUECOMMERCE_SID: ${{ secrets.VALUECOMMERCE_SID }}
           VALUECOMMERCE_PID: ${{ secrets.VALUECOMMERCE_PID }}
+          RAKUTEN_APP_ID: ${{ secrets.RAKUTEN_APP_ID }}
           RAKUTEN_AFFILIATE_ID: ${{ secrets.RAKUTEN_AFFILIATE_ID }}
           MOSHIMO_AMAZON_A_ID: ${{ secrets.MOSHIMO_AMAZON_A_ID }}
           MOSHIMO_RAKUTEN_A_ID: ${{ secrets.MOSHIMO_RAKUTEN_A_ID }}
@@ -118,21 +159,35 @@ jobs:
           AFFILIATE_BUYBACK_SURUGAYA_URL: ${{ secrets.AFFILIATE_BUYBACK_SURUGAYA_URL }}
           AFFILIATE_BUYBACK_YUYUTEI_URL: ${{ secrets.AFFILIATE_BUYBACK_YUYUTEI_URL }}
           AFFILIATE_SHOP_CARDBELL_URL: ${{ secrets.AFFILIATE_SHOP_CARDBELL_URL }}
+          AFFILIATE_VOD_DMMTV_URL: ${{ secrets.AFFILIATE_VOD_DMMTV_URL }}
+          AFFILIATE_VOD_UNEXT_URL: ${{ secrets.AFFILIATE_VOD_UNEXT_URL }}
+          AFFILIATE_VOD_DANIME_URL: ${{ secrets.AFFILIATE_VOD_DANIME_URL }}
+          AFFILIATE_VOD_PRIME_URL: ${{ secrets.AFFILIATE_VOD_PRIME_URL }}
+          INPUT_SLOT: ${{ inputs.slot }}
           INPUT_ARTICLE_TYPE: ${{ inputs.article_type }}
           INPUT_PUBLISH_MODE: ${{ inputs.publish_mode }}
           INPUT_CARD_ID: ${{ inputs.card_id }}
           INPUT_DECK_SLUG: ${{ inputs.deck_slug }}
           INPUT_FORCE: ${{ inputs.force }}
+          EVENT_SCHEDULE: ${{ github.event.schedule }}
         run: |
           export LIVEDOOR_BLOG_ID="${LIVEDOOR_BLOG_ID:-ranking000-kmxqorh8}"
           export LIVEDOOR_BLOG_URL="${LIVEDOOR_BLOG_URL:-https://pokmon.doorblog.jp/}"
           export LIVEDOOR_ATOMPUB_BASE="${LIVEDOOR_ATOMPUB_BASE:-https://livedoor.blogcms.jp/atompub}"
           export GEMINI_MODEL="${GEMINI_MODEL:-gemini-2.5-flash}"
 
+          if [ "$EVENT_SCHEDULE" = "0 23 * * *" ]; then
+            SLOT="morning"
+          elif [ "$EVENT_SCHEDULE" = "0 11 * * *" ]; then
+            SLOT="evening"
+          else
+            SLOT="${INPUT_SLOT:-auto}"
+          fi
+
           ARTICLE_TYPE="${INPUT_ARTICLE_TYPE:-auto}"
           PUBLISH_MODE="${INPUT_PUBLISH_MODE:-publish}"
 
-          ARGS="--type=${ARTICLE_TYPE}"
+          ARGS="--slot=${SLOT} --type=${ARTICLE_TYPE}"
           if [ "$PUBLISH_MODE" = "dry-run" ]; then
             ARGS="$ARGS --dry-run"
           elif [ "$PUBLISH_MODE" = "draft" ]; then
@@ -149,13 +204,13 @@ jobs:
           fi
           npx tsx scripts/blog-publish.ts $ARGS
 
-      - name: Commit Updated Market Snapshots & Publish History
+      - name: Commit Updated Snapshots & Publish History
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/publish-history.json data/daily-price-log.json src/data/live*.json
           if ! git diff --cached --quiet; then
-            git commit -m "chore: auto-publish livedoor article and sync market snapshots"
+            git commit -m "chore: auto-publish livedoor article and sync snapshots"
             git push
           else
             echo "No snapshot or history changes to commit."

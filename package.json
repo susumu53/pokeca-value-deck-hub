@@ -1,6 +1,6 @@
 {
   "name": "pokeca-asset-research-blog",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "scripts": {
     "test": "vitest run",
@@ -11,6 +11,10 @@
     "sync:tcgdex": "node scripts/sync-tcgdex.mjs",
     "sync:limitless": "node scripts/sync-limitless.mjs",
     "sync:feeds": "node scripts/sync-feeds.mjs",
+    "sync:anime-game-feeds": "node scripts/sync-anime-game-feeds.mjs",
+    "sync:anime": "node scripts/sync-anime-sources.mjs",
+    "sync:game-streamers": "node scripts/sync-game-streamers.mjs",
+    "sync:steam": "node scripts/sync-steam-store.mjs",
     "sync:cardbase": "node scripts/sync-cardbase.mjs",
     "sync:csv": "node scripts/sync-csv-prices.mjs",
     "sync:bookoff": "node scripts/sync-bookoff-buyback.mjs",
@@ -21,8 +25,10 @@
     "livedoor:thumbnails": "tsx scripts/sync-livedoor-thumbnails.ts",
     "blog:generate": "tsx scripts/blog-generate.ts",
     "blog:publish": "tsx scripts/blog-publish.ts",
+    "blog:morning": "tsx scripts/blog-publish.ts --slot=morning",
+    "blog:evening": "tsx scripts/blog-publish.ts --slot=evening",
     "blog:menu": "tsx scripts/build-livedoor-menu.ts",
-    "blog:auto": "tsx scripts/blog-publish.ts --sync"
+    "blog:auto": "tsx scripts/blog-publish.ts --sync --slot=auto"
   },
   "devDependencies": {
     "@types/node": "^22.13.0",
