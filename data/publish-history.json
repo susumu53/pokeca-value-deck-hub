@@ -1,6 +1,17 @@
 {
   "records": [
     {
+      "publishedAt": "2026-12-24T11:11:31.755Z",
+      "asOfDateJst": "2026-12-24",
+      "articleType": "anime-niconico-netflix-trend",
+      "dedupeKey": "2026-12-24:morning:anime-niconico-netflix-trend",
+      "title": "【2026-12-24】ニコニコ熱量×Netflix週間Top 10で読むアニメ最新トレンド",
+      "categoryName": "アニメ話題・トレンド",
+      "postId": "18519224",
+      "postUrl": "https://pokmon.doorblog.jp/archives/18519224.html",
+      "publishMode": "publish"
+    },
+    {
       "publishedAt": "2026-12-24T11:10:59.197Z",
       "asOfDateJst": "2026-12-24",
       "articleType": "anime-vod-broadcast-guide",
