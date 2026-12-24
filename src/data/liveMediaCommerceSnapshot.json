@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-24T12:03:56.063Z",
+  "fetchedAt": "2026-12-24T12:16:48.529Z",
   "status": "ok",
   "animeItems": [
     {
@@ -18,37 +18,37 @@
       "id": "anime-trend-2",
       "pillar": "anime",
       "badge": "放送中・原作",
-      "query": "違国日記 アニメ Blu-ray",
-      "title": "TVアニメ『違国日記』Blu-ray 第2巻/アニメーション[Blu-ray]【返品種別A】",
-      "priceYen": 13557,
-      "shopName": "Joshin web CDDVD Yahoo!店",
-      "imageUrl": "https://item-shopping.c.yimg.jp/i/l/joshin-cddvd_4524135288578",
-      "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fjoshin-cddvd%2F4524135288578.html",
-      "amazonKeyword": "違国日記 アニメ Blu-ray"
+      "query": "とある魔術の禁書目録 アニメ Blu-ray",
+      "title": "とある魔術の禁書目録III(第3期) 全26話BOXセット 新盤 ブルーレイ Blu-ray",
+      "priceYen": 9500,
+      "shopName": "ツーアール",
+      "imageUrl": "https://item-shopping.c.yimg.jp/i/l/two-r_two-r-29671",
+      "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Ftwo-r%2Ftwo-r-29671.html",
+      "amazonKeyword": "とある魔術の禁書目録 アニメ Blu-ray"
     },
     {
       "id": "anime-trend-3",
       "pillar": "anime",
       "badge": "放送中・原作",
-      "query": "お気楽領主の楽しい領地防衛 コミック",
-      "title": "[1月中旬より発送予定]新品 / お気楽領主の楽しい領地防衛 (1-9巻 最新刊) 全巻セット[入荷予約]",
-      "priceYen": 7018,
-      "shopName": "漫画全巻ドットコム Yahoo!ショッピング店",
-      "imageUrl": "https://item-shopping.c.yimg.jp/i/l/mangazenkan_m0428477110",
-      "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fmangazenkan%2Fm0428477110.html",
-      "amazonKeyword": "お気楽領主の楽しい領地防衛 コミック"
+      "query": "バジリスク コミック",
+      "title": "バジリスク−甲賀忍法帖− （全5巻セット）／せがわまさき",
+      "priceYen": 1262,
+      "shopName": "ネットオフ ヤフー店",
+      "imageUrl": "https://item-shopping.c.yimg.jp/i/l/netoff_0010125570",
+      "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fnetoff%2F0010125570.html",
+      "amazonKeyword": "バジリスク コミック"
     },
     {
       "id": "anime-trend-4",
       "pillar": "anime",
       "badge": "放送中・原作",
-      "query": "黒岩メダカに私の可愛いが通じない アニメ Blu-ray",
-      "title": "黒岩メダカに私の可愛いが通じない Blu-ray Vol.3 [Blu-ray]",
-      "priceYen": 12197,
-      "shopName": "ぐるぐる王国DS ヤフー店",
-      "imageUrl": "https://item-shopping.c.yimg.jp/i/l/dss_dmpxa-407",
-      "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fdss%2Fdmpxa-407.html",
-      "amazonKeyword": "黒岩メダカに私の可愛いが通じない アニメ Blu-ray"
+      "query": "青春ブタ野郎はバニーガール先輩の夢を見ない アニメ Blu-ray",
+      "title": "[枚数限定][限定版]青春ブタ野郎シリーズ Season1 Blu-ray Disc BOX(完全生産限定版)/アニメーション…",
+      "priceYen": 22000,
+      "shopName": "Joshin web CDDVD Yahoo!店",
+      "imageUrl": "https://item-shopping.c.yimg.jp/i/l/joshin-cddvd_4534530143525",
+      "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fjoshin-cddvd%2F4534530143525.html",
+      "amazonKeyword": "青春ブタ野郎はバニーガール先輩の夢を見ない アニメ Blu-ray"
     },
     {
       "id": "anime-comic-set",
@@ -184,5 +184,271 @@
       "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Flight-hikari%2F4976219137751.html",
       "amazonKeyword": "PS5 ゲームソフト 人気"
     }
-  ]
+  ],
+  "workGalleries": {
+    "生徒会にも穴はある": [
+      {
+        "id": "work-生徒会にも穴はある-1",
+        "pillar": "anime",
+        "badge": "原作コミック",
+        "query": "生徒会にも穴はある! コミック",
+        "title": "新品 / 生徒会にも穴はある! (1-14巻 最新刊) 全巻セット",
+        "priceYen": 11088,
+        "shopName": "漫画全巻ドットコム Yahoo!ショッピング店",
+        "imageUrl": "https://item-shopping.c.yimg.jp/i/l/mangazenkan_m2560466809",
+        "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fmangazenkan%2Fm2560466809.html",
+        "amazonKeyword": "生徒会にも穴はある! コミック",
+        "workTitle": "生徒会にも穴はある!",
+        "workKey": "生徒会にも穴はある"
+      },
+      {
+        "id": "work-生徒会にも穴はある-2",
+        "pillar": "anime",
+        "badge": "原作コミック",
+        "query": "生徒会にも穴はある! コミック",
+        "title": "生徒会にも穴はある！ 1巻〜14巻 コミック全巻セット（新品）",
+        "priceYen": 11088,
+        "shopName": "三省堂書店 Yahoo!ショッピング店",
+        "imageUrl": "https://item-shopping.c.yimg.jp/i/l/books-sanseido_9784065290866-set",
+        "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fbooks-sanseido%2F9784065290866-set.html",
+        "amazonKeyword": "生徒会にも穴はある! コミック",
+        "workTitle": "生徒会にも穴はある!",
+        "workKey": "生徒会にも穴はある"
+      },
+      {
+        "id": "work-生徒会にも穴はある-3",
+        "pillar": "anime",
+        "badge": "原作コミック",
+        "query": "生徒会にも穴はある! コミック",
+        "title": "【予約商品】生徒会にも穴はある！ コミック 全巻セット（1-14巻セット・以下続巻)むちまろ 「透明カバー付」",
+        "priceYen": 14080,
+        "shopName": "コミ直 ヤフー店",
+        "imageUrl": "https://item-shopping.c.yimg.jp/i/l/comi-choku_999-0001-98-s-4065290864u-004739",
+        "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fcomi-choku%2F999-0001-98-s-4065290864u-004739.html",
+        "amazonKeyword": "生徒会にも穴はある! コミック",
+        "workTitle": "生徒会にも穴はある!",
+        "workKey": "生徒会にも穴はある"
+      }
+    ],
+    "追放されたチト付与魔術師は気ままなセカンドライフを謳歌する。": [
+      {
+        "id": "work-追放されたチト付与魔術師は気ままなセカンドライフを謳歌する。-1",
+        "pillar": "anime",
+        "badge": "原作コミック",
+        "query": "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。 コミック",
+        "title": "【新品・全巻セット】追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。 コミック　1-22巻セット　講談社",
+        "priceYen": 17424,
+        "shopName": "京都 大垣書店オンライン",
+        "imageUrl": "https://item-shopping.c.yimg.jp/i/l/books-ogaki_z784065448977",
+        "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fbooks-ogaki%2Fz784065448977.html",
+        "amazonKeyword": "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。 コミック",
+        "workTitle": "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。",
+        "workKey": "追放されたチト付与魔術師は気ままなセカンドライフを謳歌する。"
+      },
+      {
+        "id": "work-追放されたチト付与魔術師は気ままなセカンドライフを謳歌する。-2",
+        "pillar": "anime",
+        "badge": "原作コミック",
+        "query": "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。 コミック",
+        "title": "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。 〜俺は武器だけじゃなく、あらゆるものに『強化ポイント』を付与で…",
+        "priceYen": 31366,
+        "shopName": "VALUE BOOKS Yahoo!店",
+        "imageUrl": "https://item-shopping.c.yimg.jp/i/l/vaboo_va27r9mftb0hu20",
+        "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fvaboo%2Fva27r9mftb0hu20.html",
+        "amazonKeyword": "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。 コミック",
+        "workTitle": "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。",
+        "workKey": "追放されたチト付与魔術師は気ままなセカンドライフを謳歌する。"
+      },
+      {
+        "id": "work-追放されたチト付与魔術師は気ままなセカンドライフを謳歌する。-3",
+        "pillar": "anime",
+        "badge": "原作コミック",
+        "query": "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。 コミック",
+        "title": "[本/雑誌]/追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。 〜俺は武器だけじゃなく、あらゆるものに『強化ポイ…",
+        "priceYen": 792,
+        "shopName": "ネオウィング Yahoo!店",
+        "imageUrl": "https://item-shopping.c.yimg.jp/i/l/neowing_neobk-3229997",
+        "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fneowing%2Fneobk-3229997.html",
+        "amazonKeyword": "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。 コミック",
+        "workTitle": "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。",
+        "workKey": "追放されたチト付与魔術師は気ままなセカンドライフを謳歌する。"
+      }
+    ],
+    "薬屋のひとりごと": [
+      {
+        "id": "work-薬屋のひとりごと-1",
+        "pillar": "anime",
+        "badge": "原作コミック",
+        "query": "薬屋のひとりごと コミック",
+        "title": "[2月上旬より発送予定]新品 / 特典あり / 薬屋のひとりごと (1-17巻 最新刊)[コミッパ2026冬クリアカード8種付…",
+        "priceYen": 13090,
+        "shopName": "漫画全巻ドットコム Yahoo!ショッピング店",
+        "imageUrl": "https://item-shopping.c.yimg.jp/i/l/mangazenkan_m5757449845a",
+        "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fmangazenkan%2Fm5757449845a.html",
+        "amazonKeyword": "薬屋のひとりごと コミック",
+        "workTitle": "薬屋のひとりごと",
+        "workKey": "薬屋のひとりごと"
+      },
+      {
+        "id": "work-薬屋のひとりごと-2",
+        "pillar": "anime",
+        "badge": "原作コミック",
+        "query": "薬屋のひとりごと コミック",
+        "title": "新品 / ライトノベル / 薬屋のひとりごと (全16冊) 全巻セット",
+        "priceYen": 13772,
+        "shopName": "漫画全巻ドットコム Yahoo!ショッピング店",
+        "imageUrl": "https://item-shopping.c.yimg.jp/i/l/mangazenkan_n9270468918",
+        "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fmangazenkan%2Fn9270468918.html",
+        "amazonKeyword": "薬屋のひとりごと コミック",
+        "workTitle": "薬屋のひとりごと",
+        "workKey": "薬屋のひとりごと"
+      },
+      {
+        "id": "work-薬屋のひとりごと-3",
+        "pillar": "anime",
+        "badge": "原作コミック",
+        "query": "薬屋のひとりごと コミック",
+        "title": "薬屋のひとりごと 全巻(1-17)セット 全巻新品",
+        "priceYen": 13090,
+        "shopName": "枚方 蔦屋書店 Yahoo!店",
+        "imageUrl": "https://item-shopping.c.yimg.jp/i/l/hkt-tsutayabooks_cmcm9784757590281j",
+        "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fhkt-tsutayabooks%2Fcmcm9784757590281j.html",
+        "amazonKeyword": "薬屋のひとりごと コミック",
+        "workTitle": "薬屋のひとりごと",
+        "workKey": "薬屋のひとりごと"
+      }
+    ],
+    "こちら葛飾区亀有公園前派出所": [
+      {
+        "id": "work-こちら葛飾区亀有公園前派出所-1",
+        "pillar": "anime",
+        "badge": "原作コミック",
+        "query": "こちら葛飾区亀有公園前派出所 コミック",
+        "title": "新品 / こち亀 こちら葛飾区亀有公園前派出所 (1-50巻) 全巻セット",
+        "priceYen": 24200,
+        "shopName": "漫画全巻ドットコム Yahoo!ショッピング店",
+        "imageUrl": "https://item-shopping.c.yimg.jp/i/l/mangazenkan_ko-08-1",
+        "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fmangazenkan%2Fko-08-1.html",
+        "amazonKeyword": "こちら葛飾区亀有公園前派出所 コミック",
+        "workTitle": "こちら葛飾区亀有公園前派出所",
+        "workKey": "こちら葛飾区亀有公園前派出所"
+      },
+      {
+        "id": "work-こちら葛飾区亀有公園前派出所-2",
+        "pillar": "anime",
+        "badge": "原作コミック",
+        "query": "こちら葛飾区亀有公園前派出所 コミック",
+        "title": "新品 / こちら葛飾区亀有公園前派出所 (1-203巻 全巻) 全巻セット",
+        "priceYen": 99671,
+        "shopName": "漫画全巻ドットコム Yahoo!ショッピング店",
+        "imageUrl": "https://item-shopping.c.yimg.jp/i/l/mangazenkan_ko-08",
+        "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fmangazenkan%2Fko-08.html",
+        "amazonKeyword": "こちら葛飾区亀有公園前派出所 コミック",
+        "workTitle": "こちら葛飾区亀有公園前派出所",
+        "workKey": "こちら葛飾区亀有公園前派出所"
+      },
+      {
+        "id": "work-こちら葛飾区亀有公園前派出所-3",
+        "pillar": "anime",
+        "badge": "原作コミック",
+        "query": "こちら葛飾区亀有公園前派出所 コミック",
+        "title": "[1月中旬より発送予定]新品 / こちら葛飾区亀有公園前派出所 生誕50周年記念 こち亀5o! (1巻 全巻)[入荷予約]",
+        "priceYen": 2420,
+        "shopName": "漫画全巻ドットコム Yahoo!ショッピング店",
+        "imageUrl": "https://item-shopping.c.yimg.jp/i/l/mangazenkan_m9780461362",
+        "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fmangazenkan%2Fm9780461362.html",
+        "amazonKeyword": "こちら葛飾区亀有公園前派出所 コミック",
+        "workTitle": "こちら葛飾区亀有公園前派出所",
+        "workKey": "こちら葛飾区亀有公園前派出所"
+      }
+    ],
+    "惚れ魔女": [
+      {
+        "id": "work-惚れ魔女-1",
+        "pillar": "anime",
+        "badge": "原作コミック",
+        "query": "惚れ魔女 コミック",
+        "title": "【新品・全巻セット】どうも、好きな人に惚れ薬を依頼された魔女です。 コミック　1-6巻セット　KADOKAWA",
+        "priceYen": 5544,
+        "shopName": "京都 大垣書店オンライン",
+        "imageUrl": "https://item-shopping.c.yimg.jp/i/l/books-ogaki_z784046856098",
+        "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fbooks-ogaki%2Fz784046856098.html",
+        "amazonKeyword": "惚れ魔女 コミック",
+        "workTitle": "惚れ魔女",
+        "workKey": "惚れ魔女"
+      },
+      {
+        "id": "work-惚れ魔女-2",
+        "pillar": "anime",
+        "badge": "原作コミック",
+        "query": "惚れ魔女 コミック",
+        "title": "どうも、好きな人に惚れ薬を依頼された魔女です。公式アンソロジーコミック/六つ花えいこ/vientキャラクター原案釜田/・漫画す…",
+        "priceYen": 1045,
+        "shopName": "bookfanプレミアム",
+        "imageUrl": "https://item-shopping.c.yimg.jp/i/l/bookfan_bk-4046607424",
+        "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fbookfan%2Fbk-4046607424.html",
+        "amazonKeyword": "惚れ魔女 コミック",
+        "workTitle": "惚れ魔女",
+        "workKey": "惚れ魔女"
+      },
+      {
+        "id": "work-惚れ魔女-3",
+        "pillar": "anime",
+        "badge": "原作コミック",
+        "query": "惚れ魔女 コミック",
+        "title": "韓国語 まんが『どうも、好きな人に惚れ薬を依頼された魔女です。(6)+アクリルスタンド』著：釜田、六つ花 えいこ、vient（…",
+        "priceYen": 4970,
+        "shopName": "にゃんたろうず NiYANTA-ROSE!",
+        "imageUrl": "https://item-shopping.c.yimg.jp/i/l/niyantarose_jpsjcm93-06as",
+        "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fniyantarose%2Fjpsjcm93-06as.html",
+        "amazonKeyword": "惚れ魔女 コミック",
+        "workTitle": "惚れ魔女",
+        "workKey": "惚れ魔女"
+      }
+    ],
+    "アイシルド21": [
+      {
+        "id": "work-アイシルド21-1",
+        "pillar": "anime",
+        "badge": "原作コミック",
+        "query": "アイシールド21 コミック",
+        "title": "アイシールド２１（全３７巻セット）",
+        "priceYen": 9480,
+        "shopName": "マンガ屋アニメ屋 Yahoo!店",
+        "imageUrl": "https://item-shopping.c.yimg.jp/i/l/mangayaanimeya_1010004",
+        "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fmangayaanimeya%2F1010004.html",
+        "amazonKeyword": "アイシールド21 コミック",
+        "workTitle": "アイシールド21",
+        "workKey": "アイシルド21"
+      },
+      {
+        "id": "work-アイシルド21-2",
+        "pillar": "anime",
+        "badge": "原作コミック",
+        "query": "アイシールド21 コミック",
+        "title": "村田雄介アイシールド21 コミック 全37巻完結全巻セット【中古コミックセット】まんが漫画全巻セット",
+        "priceYen": 13800,
+        "shopName": "SHOPエイチ書籍部Yahoo!店",
+        "imageUrl": "https://item-shopping.c.yimg.jp/i/l/shop-eichi_202611set",
+        "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fshop-eichi%2F202611set.html",
+        "amazonKeyword": "アイシールド21 コミック",
+        "workTitle": "アイシールド21",
+        "workKey": "アイシルド21"
+      },
+      {
+        "id": "work-アイシルド21-3",
+        "pillar": "anime",
+        "badge": "原作コミック",
+        "query": "アイシールド21 コミック",
+        "title": "アイシールド21 コミック 全37巻完結セット　全巻セット",
+        "priceYen": 15500,
+        "shopName": "メルブックヤフー店",
+        "imageUrl": "https://item-shopping.c.yimg.jp/i/l/abc1025cba_0725-2",
+        "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fabc1025cba%2F0725-2.html",
+        "amazonKeyword": "アイシールド21 コミック",
+        "workTitle": "アイシールド21",
+        "workKey": "アイシルド21"
+      }
+    ]
+  }
 }
