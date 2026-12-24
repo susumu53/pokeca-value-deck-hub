@@ -1,6 +1,17 @@
 {
   "records": [
     {
+      "publishedAt": "2026-12-24T11:10:59.197Z",
+      "asOfDateJst": "2026-12-24",
+      "articleType": "anime-vod-broadcast-guide",
+      "dedupeKey": "2026-12-24:morning:anime-vod-broadcast-guide",
+      "title": "【2026-12-24】アニメ配信＆TV放送ガイド｜今期話題作と主要VOD4社比較",
+      "categoryName": "アニメ配信・放送ガイド",
+      "postId": "18519220",
+      "postUrl": "https://pokmon.doorblog.jp/archives/18519220.html",
+      "publishMode": "publish"
+    },
+    {
       "publishedAt": "2026-12-24T11:10:19.250Z",
       "asOfDateJst": "2026-12-24",
       "articleType": "anime-morning-digest",
