@@ -5,6 +5,8 @@ import {
   buildGlobalNavMenuHtml,
   buildMobileHeaderMenuHtml,
   extractLivedoorCategoryMap,
+  FEATURED_MENU_ITEMS,
+  PRIMARY_MENU_ITEMS,
 } from '@/blog/menuBuilder';
 
 describe('menuBuilder', () => {
@@ -57,25 +59,28 @@ describe('menuBuilder', () => {
     expect(html).toContain(
       `href="https://pokmon.doorblog.jp/search?q=${encodeURIComponent('配信人気ゲーム')}"`,
     );
+    expect(PRIMARY_MENU_ITEMS).toHaveLength(6);
+    expect(FEATURED_MENU_ITEMS).toHaveLength(4);
+
     expect(html).toContain('ホーム');
     expect(html).toContain('アニメランキング');
     expect(html).toContain('アニメニュース');
     expect(html).toContain('配信・放送');
-    expect(html).toContain('アニメ話題');
     expect(html).toContain('配信人気ゲーム');
     expect(html).toContain('名作・セール');
+    expect(html).toContain('アニメ話題');
     expect(html).toContain('新作・体験版');
-    expect(html).toContain('ポケカ(ゲーム)');
+    expect(html).toContain('週次まとめ');
+    expect(html).toContain('ポケモン');
     expect(html).toContain('data-pillar="anime"');
     expect(html).toContain('data-pillar="game"');
     expect(html).toContain('data-pillar="pokeca"');
-    expect(html).toContain('週次まとめ');
-    expect(html).toContain('ポケカ高額TOP');
-    expect(html).toContain('デッキ構築費');
-    expect(html).toContain('デッキ解説');
-    expect(html).toContain('注目・高騰予兆');
-    expect(html).toContain('出口・買取');
-    expect(html).toContain('個別カード分析');
+    expect(html).toContain('flex-wrap: wrap');
+    const navOnly = html.match(/<nav[\s\S]*?<\/nav>/)?.[0] ?? '';
+    expect(navOnly.match(/data-pillar="pokeca"/g)?.length).toBe(1);
+    expect(html).not.toContain('ポケカ高額TOP');
+    expect(html).not.toContain('デッキ構築費');
+    expect(html).not.toContain('注目・高騰予兆');
   });
 
   it('builds mobile header menu and Livedoor custom CSS cleanly', () => {
@@ -90,6 +95,8 @@ describe('menuBuilder', () => {
     expect(mobileHtml).toContain('https://pokmon.doorblog.jp/archives/cat_290001.html');
     expect(mobileHtml).toContain('アニメ話題');
     expect(mobileHtml).toContain('新作・体験版');
+    expect(mobileHtml).toContain('ポケモン');
+    expect(mobileHtml.match(/ポケモン/g)?.length).toBe(1);
     expect(mobileHtml.match(/overflow-x:auto/g)?.length).toBe(2);
 
     const css = buildBlogCustomCss();

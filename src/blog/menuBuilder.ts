@@ -47,13 +47,6 @@ export const PRIMARY_MENU_ITEMS: readonly NavMenuItem[] = [
     pillar: 'anime',
   },
   {
-    id: 'anime-trend',
-    label: 'アニメ話題',
-    icon: '🔥',
-    categoryName: 'アニメ話題・トレンド',
-    pillar: 'anime',
-  },
-  {
     id: 'game-popular',
     label: '配信人気ゲーム',
     icon: '🎮',
@@ -67,23 +60,25 @@ export const PRIMARY_MENU_ITEMS: readonly NavMenuItem[] = [
     categoryName: '隠れた名作・面白いゲーム',
     pillar: 'game',
   },
+] as const;
+
+export const FEATURED_MENU_ITEMS: readonly NavMenuItem[] = [
+  {
+    id: 'anime-trend',
+    label: 'アニメ話題',
+    icon: '🔥',
+    categoryName: 'アニメ話題・トレンド',
+    badge: 'ANIME',
+    pillar: 'anime',
+  },
   {
     id: 'game-want',
     label: '新作・体験版',
     icon: '🆕',
     categoryName: 'やってみたい新作・体験版',
+    badge: 'GAME',
     pillar: 'game',
   },
-  {
-    id: 'pokeca-hub',
-    label: 'ポケカ(ゲーム)',
-    icon: '🃏',
-    categoryName: '高額ランキング',
-    pillar: 'pokeca',
-  },
-] as const;
-
-export const FEATURED_MENU_ITEMS: readonly NavMenuItem[] = [
   {
     id: 'weekly-wrapup',
     label: '週次まとめ',
@@ -93,51 +88,11 @@ export const FEATURED_MENU_ITEMS: readonly NavMenuItem[] = [
     pillar: 'cross',
   },
   {
-    id: 'pokeca-ranking',
-    label: 'ポケカ高額TOP',
-    icon: '💎',
+    id: 'pokemon',
+    label: 'ポケモン',
+    icon: '🃏',
     categoryName: '高額ランキング',
-    badge: 'TCG',
-    pillar: 'pokeca',
-  },
-  {
-    id: 'pokeca-deck',
-    label: 'デッキ構築費',
-    icon: '⚔️',
-    categoryName: 'デッキ構築コスト',
-    badge: 'TCG',
-    pillar: 'pokeca',
-  },
-  {
-    id: 'pokeca-guide',
-    label: 'デッキ解説',
-    icon: '📘',
-    categoryName: 'デッキ解説・構築ガイド',
-    badge: 'TCG',
-    pillar: 'pokeca',
-  },
-  {
-    id: 'pokeca-catalyst',
-    label: '注目・高騰予兆',
-    icon: '📈',
-    categoryName: '注目銘柄・高騰予兆',
-    badge: 'TCG',
-    pillar: 'pokeca',
-  },
-  {
-    id: 'pokeca-spread',
-    label: '出口・買取',
-    icon: '⚖️',
-    categoryName: 'スプレッド・出口戦略',
-    badge: 'TCG',
-    pillar: 'pokeca',
-  },
-  {
-    id: 'pokeca-valuation',
-    label: '個別カード分析',
-    icon: '🔍',
-    categoryName: '個別銘柄分析',
-    badge: 'TCG',
+    badge: 'POKE',
     pillar: 'pokeca',
   },
 ] as const;
@@ -206,7 +161,13 @@ export function buildGlobalNavMenuHtml(
     const dataPillar = item.pillar ? ` data-pillar="${escapeHtml(item.pillar)}"` : '';
     const extAttrs = item.external ? ' target="_blank" rel="noopener noreferrer"' : '';
     const pillClass =
-      item.pillar === 'cross' ? 'pk-gnav-pill pk-gnav-pill-cross' : 'pk-gnav-pill';
+      item.pillar === 'anime'
+        ? 'pk-gnav-pill pk-gnav-pill-anime'
+        : item.pillar === 'game'
+          ? 'pk-gnav-pill pk-gnav-pill-game'
+          : item.pillar === 'cross'
+            ? 'pk-gnav-pill pk-gnav-pill-cross'
+            : 'pk-gnav-pill';
     const badgeHtml = item.badge
       ? `\n        <span class="${pillClass}">${escapeHtml(item.badge)}</span>`
       : '';
@@ -222,7 +183,7 @@ ${primaryLinks}
   </div>
   <div class="pk-gnav-subbar">
     <div class="pk-gnav-subbar-inner">
-      <span class="pk-gnav-subbar-label">GAME × TCG</span>
+      <span class="pk-gnav-subbar-label">PICKUP</span>
 ${featuredLinks}
     </div>
   </div>
@@ -244,12 +205,11 @@ ${featuredLinks}
   max-width: 1120px;
   margin: 0 auto;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 2px;
-  padding: 0 8px;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
+  gap: 4px 8px;
+  padding: 0 12px;
 }
 .pk-gnav-inner::-webkit-scrollbar {
   display: none;
@@ -334,6 +294,16 @@ ${featuredLinks}
   font-weight: 600;
   transition: all 0.2s ease;
 }
+.pk-gnav-sublink[data-pillar="anime"]:hover {
+  background: rgba(129, 140, 248, 0.22);
+  border-color: #818cf8;
+  color: #ffffff !important;
+}
+.pk-gnav-sublink[data-pillar="game"]:hover {
+  background: rgba(56, 189, 248, 0.22);
+  border-color: #38bdf8;
+  color: #ffffff !important;
+}
 .pk-gnav-sublink[data-pillar="pokeca"]:hover {
   background: rgba(251, 191, 36, 0.2);
   border-color: #fbbf24;
@@ -352,8 +322,16 @@ ${featuredLinks}
   background: #fbbf24;
   color: #0f172a;
 }
-.pk-gnav-pill-cross {
+.pk-gnav-pill-anime {
   background: #818cf8;
+  color: #0f172a;
+}
+.pk-gnav-pill-game {
+  background: #38bdf8;
+  color: #0f172a;
+}
+.pk-gnav-pill-cross {
+  background: #c4b5fd;
   color: #0f172a;
 }
 .photoEntryBox .listImage {
@@ -377,8 +355,11 @@ ${featuredLinks}
 .photoEntry a:hover .pk-card-thumb img.pk-card-real-thumb {
   transform: scale(1.04) !important;
 }
-@media (max-width: 900px) {
+@media (max-width: 768px) {
   .pk-gnav-inner {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
     justify-content: flex-start;
   }
   .pk-gnav-link {
@@ -481,11 +462,11 @@ export function buildMobileHeaderMenuHtml(
   const cleanBase = `${blogUrl.replace(/\/+$/, '')}/`;
   const row1Items: NavMenuItem[] = [
     ...PRIMARY_MENU_ITEMS.filter((i) => i.pillar === 'home' || i.pillar === 'anime'),
-    ...FEATURED_MENU_ITEMS.filter((i) => i.pillar === 'cross'),
+    ...FEATURED_MENU_ITEMS.filter((i) => i.pillar === 'anime'),
   ];
   const row2Items: NavMenuItem[] = [
-    ...PRIMARY_MENU_ITEMS.filter((i) => i.pillar === 'game' || i.pillar === 'pokeca'),
-    ...FEATURED_MENU_ITEMS.filter((i) => i.id === 'pokeca-deck' || i.id === 'pokeca-catalyst'),
+    ...PRIMARY_MENU_ITEMS.filter((i) => i.pillar === 'game'),
+    ...FEATURED_MENU_ITEMS.filter((i) => i.pillar === 'game' || i.pillar === 'pokeca' || i.pillar === 'cross'),
   ];
 
   const renderPill = (item: NavMenuItem) => {
