@@ -55,12 +55,21 @@ async function fetchCategoryMap(): Promise<Record<string, string>> {
   }
 }
 
+const NON_POKECA_PREFIXES = ['anime-', 'upcoming-anime-', 'game-streamer-', 'game-hidden-', 'game-want-', 'weekly-anime-'];
+
+function isPokecaThumbEligible(articleType: string): boolean {
+  return !NON_POKECA_PREFIXES.some((prefix) => articleType.startsWith(prefix));
+}
+
 function buildPublishedCardThumbMap(): Record<string, string> {
   const history = readPublishHistory();
   const profiles = buildAllFinancialProfiles(getLogicalCards(), getPhysicalCards(), getDecks());
   const map: Record<string, string> = {};
 
   for (const rec of history.records) {
+    if (!isPokecaThumbEligible(rec.articleType)) {
+      continue;
+    }
     const preferredIds = rec.targetHistoryId
       ? HISTORICAL_ASSET_CASE_STUDIES.find((c) => c.id === rec.targetHistoryId)
           ?.relatedPhysicalCardIds ?? []
@@ -115,23 +124,23 @@ async function main(): Promise<void> {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ポケモンカードで金儲け - メニュープレビュー</title>
+  <title>アニメとゲーム　anime　game - メニュープレビュー</title>
   <style>${customCss}</style>
 </head>
 <body style="margin:0;">
   <div id="blog-header">
-    <h1 id="blog-title"><a href="${blogUrl}">ポケモンカードで金儲け</a></h1>
-    <p id="blog-description">ポケモンカードを現物オルタナティブ資産として定量分析するリサーチブログ</p>
+    <h1 id="blog-title"><a href="${blogUrl}">アニメとゲーム　anime　game</a></h1>
+    <p id="blog-description">アニメランキング・ゲーム配信トレンド・ポケモンカード相場＆デッキ構築を横断整理</p>
   </div>
   ${globalNavHtml}
   <main style="max-width:980px;margin:0 auto;padding:0 16px;">
     <article class="article">
-      <div class="article-date">2026-12-03</div>
-      <h2 class="article-title"><a href="#">【サンプル】ホームページ風メニュー＆デザイン適用イメージ</a></h2>
-      <p>管理画面に <code>global_nav_menu.html</code> と <code>blog_custom_style.css</code> を貼り付けると、このように表示されます。</p>
+      <div class="article-date">2026-12-24</div>
+      <h2 class="article-title"><a href="#">【サンプル】ホームページ風2段メニュー＆デザイン適用イメージ</a></h2>
+      <p>管理画面に <code>global_nav_menu.html</code> と <code>blog_custom_style.css</code> を貼り付けると、アニメ（紫）・ゲーム（青）・ポケカ統合（金）のカラーアクセント付きでこのように表示されます。</p>
       <div class="article-continue"><a href="#">記事を読む →</a></div>
     </article>
-    <h3>スマホ版フリーエリア用プレビュー</h3>
+    <h3>スマホ版フリーエリア用プレビュー（2段横スクロール）</h3>
     ${mobileNavHtml}
   </main>
 </body>

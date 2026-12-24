@@ -10,6 +10,8 @@ import {
 } from '@/blog/affiliate';
 import { escapeHtml } from '@/blog/compliance';
 
+export type NavPillar = 'home' | 'anime' | 'game' | 'pokeca' | 'cross';
+
 export interface NavMenuItem {
   id: string;
   label: string;
@@ -18,16 +20,67 @@ export interface NavMenuItem {
   url?: string;
   badge?: string;
   external?: boolean;
+  pillar?: NavPillar;
 }
 
 export const PRIMARY_MENU_ITEMS: readonly NavMenuItem[] = [
-  { id: 'home', label: 'ホーム', icon: '🏠' },
-  { id: 'anime-ranking', label: 'アニメランキング', icon: '👑', categoryName: '今期アニメランキング' },
-  { id: 'anime-news', label: 'アニメニュース', icon: '📺', categoryName: 'アニメ最新ニュース' },
-  { id: 'anime-vod', label: '配信・放送', icon: '🎬', categoryName: 'アニメ配信・放送ガイド' },
-  { id: 'game-popular', label: '配信人気ゲーム', icon: '🎮', categoryName: '配信人気ゲーム' },
-  { id: 'game-gems', label: '隠れた名作・セール', icon: '✨', categoryName: '隠れた名作・面白いゲーム' },
-  { id: 'pokeca-hub', label: 'ポケカ(ゲーム統合)', icon: '🃏', categoryName: '高額ランキング' },
+  { id: 'home', label: 'ホーム', icon: '🏠', pillar: 'home' },
+  {
+    id: 'anime-ranking',
+    label: 'アニメランキング',
+    icon: '👑',
+    categoryName: '今期アニメランキング',
+    pillar: 'anime',
+  },
+  {
+    id: 'anime-news',
+    label: 'アニメニュース',
+    icon: '📺',
+    categoryName: 'アニメ最新ニュース',
+    pillar: 'anime',
+  },
+  {
+    id: 'anime-vod',
+    label: '配信・放送',
+    icon: '🎬',
+    categoryName: 'アニメ配信・放送ガイド',
+    pillar: 'anime',
+  },
+  {
+    id: 'anime-trend',
+    label: 'アニメ話題',
+    icon: '🔥',
+    categoryName: 'アニメ話題・トレンド',
+    pillar: 'anime',
+  },
+  {
+    id: 'game-popular',
+    label: '配信人気ゲーム',
+    icon: '🎮',
+    categoryName: '配信人気ゲーム',
+    pillar: 'game',
+  },
+  {
+    id: 'game-gems',
+    label: '名作・セール',
+    icon: '✨',
+    categoryName: '隠れた名作・面白いゲーム',
+    pillar: 'game',
+  },
+  {
+    id: 'game-want',
+    label: '新作・体験版',
+    icon: '🆕',
+    categoryName: 'やってみたい新作・体験版',
+    pillar: 'game',
+  },
+  {
+    id: 'pokeca-hub',
+    label: 'ポケカ(ゲーム)',
+    icon: '🃏',
+    categoryName: '高額ランキング',
+    pillar: 'pokeca',
+  },
 ] as const;
 
 export const FEATURED_MENU_ITEMS: readonly NavMenuItem[] = [
@@ -37,13 +90,7 @@ export const FEATURED_MENU_ITEMS: readonly NavMenuItem[] = [
     icon: '📊',
     categoryName: '週次トレンドまとめ',
     badge: 'CROSS',
-  },
-  {
-    id: 'game-want',
-    label: '新作・体験版',
-    icon: '🆕',
-    categoryName: 'やってみたい新作・体験版',
-    badge: '注目',
+    pillar: 'cross',
   },
   {
     id: 'pokeca-ranking',
@@ -51,20 +98,47 @@ export const FEATURED_MENU_ITEMS: readonly NavMenuItem[] = [
     icon: '💎',
     categoryName: '高額ランキング',
     badge: 'TCG',
+    pillar: 'pokeca',
   },
   {
     id: 'pokeca-deck',
-    label: 'ポケカデッキ構築',
+    label: 'デッキ構築費',
     icon: '⚔️',
     categoryName: 'デッキ構築コスト',
     badge: 'TCG',
+    pillar: 'pokeca',
+  },
+  {
+    id: 'pokeca-guide',
+    label: 'デッキ解説',
+    icon: '📘',
+    categoryName: 'デッキ解説・構築ガイド',
+    badge: 'TCG',
+    pillar: 'pokeca',
   },
   {
     id: 'pokeca-catalyst',
-    label: 'ポケカ注目予兆',
+    label: '注目・高騰予兆',
     icon: '📈',
     categoryName: '注目銘柄・高騰予兆',
     badge: 'TCG',
+    pillar: 'pokeca',
+  },
+  {
+    id: 'pokeca-spread',
+    label: '出口・買取',
+    icon: '⚖️',
+    categoryName: 'スプレッド・出口戦略',
+    badge: 'TCG',
+    pillar: 'pokeca',
+  },
+  {
+    id: 'pokeca-valuation',
+    label: '個別カード分析',
+    icon: '🔍',
+    categoryName: '個別銘柄分析',
+    badge: 'TCG',
+    pillar: 'pokeca',
   },
 ] as const;
 
@@ -116,8 +190,11 @@ export function buildGlobalNavMenuHtml(
 
   const primaryLinks = PRIMARY_MENU_ITEMS.map((item) => {
     const href = resolveMenuItemHref(item, categoryMap, cleanBase);
-    const dataCat = item.categoryName ? ` data-cat="${escapeHtml(item.categoryName)}"` : ' data-home="1"';
-    return `    <a href="${escapeHtml(href)}" class="pk-gnav-link"${dataCat}>
+    const dataCat = item.categoryName
+      ? ` data-cat="${escapeHtml(item.categoryName)}"`
+      : ' data-home="1"';
+    const dataPillar = item.pillar ? ` data-pillar="${escapeHtml(item.pillar)}"` : '';
+    return `    <a href="${escapeHtml(href)}" class="pk-gnav-link"${dataCat}${dataPillar}>
       <span class="pk-gnav-icon">${item.icon}</span>
       <span class="pk-gnav-text">${escapeHtml(item.label)}</span>
     </a>`;
@@ -126,11 +203,14 @@ export function buildGlobalNavMenuHtml(
   const featuredLinks = FEATURED_MENU_ITEMS.map((item) => {
     const href = resolveMenuItemHref(item, categoryMap, cleanBase);
     const dataCat = item.categoryName ? ` data-cat="${escapeHtml(item.categoryName)}"` : '';
+    const dataPillar = item.pillar ? ` data-pillar="${escapeHtml(item.pillar)}"` : '';
     const extAttrs = item.external ? ' target="_blank" rel="noopener noreferrer"' : '';
+    const pillClass =
+      item.pillar === 'cross' ? 'pk-gnav-pill pk-gnav-pill-cross' : 'pk-gnav-pill';
     const badgeHtml = item.badge
-      ? `\n        <span class="pk-gnav-pill">${escapeHtml(item.badge)}</span>`
+      ? `\n        <span class="${pillClass}">${escapeHtml(item.badge)}</span>`
       : '';
-    return `      <a href="${escapeHtml(href)}" class="pk-gnav-sublink"${dataCat}${extAttrs}>
+    return `      <a href="${escapeHtml(href)}" class="pk-gnav-sublink"${dataCat}${dataPillar}${extAttrs}>
         <span class="pk-gnav-subicon">${item.icon}</span>
         <span class="pk-gnav-subtext">${escapeHtml(item.label)}</span>${badgeHtml}
       </a>`;
@@ -142,7 +222,7 @@ ${primaryLinks}
   </div>
   <div class="pk-gnav-subbar">
     <div class="pk-gnav-subbar-inner">
-      <span class="pk-gnav-subbar-label">FEATURED</span>
+      <span class="pk-gnav-subbar-label">GAME × TCG</span>
 ${featuredLinks}
     </div>
   </div>
@@ -152,19 +232,21 @@ ${featuredLinks}
 .pk-gnav-container {
   width: 100%;
   background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-  border-top: 2px solid #f59e0b;
-  border-bottom: 2px solid rgba(245, 158, 11, 0.35);
-  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.22);
+  border-top: 3px solid transparent;
+  border-image: linear-gradient(90deg, #818cf8 0%, #38bdf8 50%, #fbbf24 100%) 1;
+  border-bottom: 2px solid rgba(56, 189, 248, 0.32);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.24);
   margin: 0 0 24px 0;
   position: relative;
   z-index: 99;
 }
 .pk-gnav-inner {
-  max-width: 1040px;
+  max-width: 1120px;
   margin: 0 auto;
   display: flex;
   align-items: center;
-  justify-content: space-around;
+  justify-content: center;
+  gap: 2px;
   padding: 0 8px;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
@@ -176,11 +258,11 @@ ${featuredLinks}
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 6px;
-  padding: 12px 12px;
+  gap: 5px;
+  padding: 12px 10px;
   color: #f8fafc !important;
   text-decoration: none !important;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 700;
   white-space: nowrap;
   border-bottom: 3px solid transparent;
@@ -191,60 +273,87 @@ ${featuredLinks}
 .pk-gnav-link.is-active {
   color: #fbbf24 !important;
   background: rgba(255, 255, 255, 0.08);
-  border-bottom: 3px solid #f59e0b;
+  border-bottom: 3px solid #fbbf24;
+}
+.pk-gnav-link[data-pillar="anime"]:hover,
+.pk-gnav-link[data-pillar="anime"].is-active {
+  color: #a5b4fc !important;
+  background: rgba(129, 140, 248, 0.14);
+  border-bottom: 3px solid #818cf8;
+}
+.pk-gnav-link[data-pillar="game"]:hover,
+.pk-gnav-link[data-pillar="game"].is-active {
+  color: #7dd3fc !important;
+  background: rgba(56, 189, 248, 0.14);
+  border-bottom: 3px solid #38bdf8;
+}
+.pk-gnav-link[data-pillar="pokeca"]:hover,
+.pk-gnav-link[data-pillar="pokeca"].is-active {
+  color: #fcd34d !important;
+  background: rgba(251, 191, 36, 0.14);
+  border-bottom: 3px solid #fbbf24;
 }
 .pk-gnav-icon {
-  font-size: 15px;
+  font-size: 14px;
 }
 .pk-gnav-subbar {
-  background: rgba(2, 6, 23, 0.65);
+  background: rgba(2, 6, 23, 0.72);
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   padding: 8px 10px;
 }
 .pk-gnav-subbar-inner {
-  max-width: 1040px;
+  max-width: 1120px;
   margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 .pk-gnav-subbar-label {
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.08em;
-  color: #fbbf24;
-  background: rgba(245, 158, 11, 0.16);
-  border: 1px solid rgba(245, 158, 11, 0.45);
-  padding: 2px 8px;
+  color: #7dd3fc;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  padding: 2px 9px;
   border-radius: 999px;
 }
 .pk-gnav-sublink {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 4px 11px;
+  gap: 4px;
+  padding: 4px 10px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.07);
   border: 1px solid rgba(255, 255, 255, 0.14);
   color: #e2e8f0 !important;
   text-decoration: none !important;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
   transition: all 0.2s ease;
 }
-.pk-gnav-sublink:hover {
-  background: rgba(245, 158, 11, 0.2);
-  border-color: #f59e0b;
+.pk-gnav-sublink[data-pillar="pokeca"]:hover {
+  background: rgba(251, 191, 36, 0.2);
+  border-color: #fbbf24;
+  color: #ffffff !important;
+}
+.pk-gnav-sublink[data-pillar="cross"]:hover {
+  background: rgba(129, 140, 248, 0.24);
+  border-color: #818cf8;
   color: #ffffff !important;
 }
 .pk-gnav-pill {
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 800;
   padding: 1px 6px;
   border-radius: 999px;
-  background: #f59e0b;
+  background: #fbbf24;
+  color: #0f172a;
+}
+.pk-gnav-pill-cross {
+  background: #818cf8;
   color: #0f172a;
 }
 .photoEntryBox .listImage {
@@ -268,13 +377,13 @@ ${featuredLinks}
 .photoEntry a:hover .pk-card-thumb img.pk-card-real-thumb {
   transform: scale(1.04) !important;
 }
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .pk-gnav-inner {
     justify-content: flex-start;
   }
   .pk-gnav-link {
-    padding: 10px 11px;
-    font-size: 13px;
+    padding: 10px 10px;
+    font-size: 12.5px;
   }
 }
 </style>
@@ -285,6 +394,7 @@ document.addEventListener("DOMContentLoaded", function () {
   if (!nav) return;
 
   // サイドバーのカテゴリ一覧から最新の cat_XXXXXX.html URL を自動取得してリンクを昇格
+  // （新規アニメ・ゲームカテゴリも記事公開後に再貼付なしで自動切替されます）
   var sidebarLinks = document.querySelectorAll('#sidebar a[href*="cat_"], [id^="plugin-categorize"] a[href*="cat_"]');
   var catMap = {};
   sidebarLinks.forEach(function (a) {
@@ -307,7 +417,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 
-  // トップ・カテゴリ一覧 (.photoEntryBox) のサムネイルを各記事のポケモンカード実測画像へ自動切替
+  // ポケカ記事のみカード実測サムネイルへ自動切替（アニメ・ゲーム記事には適用しない）
   var cardThumbMap = ${safeCardThumbJson};
   function applyCardThumb(photoBox, imgSrc) {
     if (!photoBox || !imgSrc) return;
@@ -351,9 +461,7 @@ document.addEventListener("DOMContentLoaded", function () {
         var targetImg =
           doc.querySelector("img.pk-lead-card-thumb") ||
           doc.querySelector("img.pk-card-hero") ||
-          doc.querySelector('img[src*="item-shopping.c.yimg.jp"]') ||
-          doc.querySelector(".pk-eyecatch img") ||
-          doc.querySelector(".article-body img");
+          doc.querySelector('img[src*="item-shopping.c.yimg.jp"]');
         if (!targetImg) return;
         var imgSrc = targetImg.getAttribute("src");
         if (imgSrc) {
@@ -371,21 +479,44 @@ export function buildMobileHeaderMenuHtml(
   blogUrl: string = 'https://pokmon.doorblog.jp/',
 ): string {
   const cleanBase = `${blogUrl.replace(/\/+$/, '')}/`;
-  const allItems = [...PRIMARY_MENU_ITEMS, ...FEATURED_MENU_ITEMS.slice(0, 2)];
+  const row1Items: NavMenuItem[] = [
+    ...PRIMARY_MENU_ITEMS.filter((i) => i.pillar === 'home' || i.pillar === 'anime'),
+    ...FEATURED_MENU_ITEMS.filter((i) => i.pillar === 'cross'),
+  ];
+  const row2Items: NavMenuItem[] = [
+    ...PRIMARY_MENU_ITEMS.filter((i) => i.pillar === 'game' || i.pillar === 'pokeca'),
+    ...FEATURED_MENU_ITEMS.filter((i) => i.id === 'pokeca-deck' || i.id === 'pokeca-catalyst'),
+  ];
 
-  const linksHtml = allItems
-    .map((item) => {
-      const href = resolveMenuItemHref(item, categoryMap, cleanBase);
-      return `<a href="${escapeHtml(href)}" style="display:inline-block;padding:7px 11px;margin-right:6px;background:rgba(255,255,255,0.1);border:1px solid rgba(245,158,11,0.45);border-radius:999px;color:#f8fafc;text-decoration:none;font-size:12px;font-weight:700;white-space:nowrap;">${item.icon} ${escapeHtml(item.label)}</a>`;
-    })
-    .join('');
+  const renderPill = (item: NavMenuItem) => {
+    const href = resolveMenuItemHref(item, categoryMap, cleanBase);
+    const borderColor =
+      item.pillar === 'anime'
+        ? '#818cf8'
+        : item.pillar === 'game'
+          ? '#38bdf8'
+          : '#fbbf24';
+    const bgColor =
+      item.pillar === 'anime'
+        ? 'rgba(129,140,248,0.16)'
+        : item.pillar === 'game'
+          ? 'rgba(56,189,248,0.16)'
+          : 'rgba(251,191,36,0.14)';
+    return `<a href="${escapeHtml(href)}" style="display:inline-block;padding:6px 11px;margin-right:6px;background:${bgColor};border:1px solid ${borderColor};border-radius:999px;color:#f8fafc;text-decoration:none;font-size:12px;font-weight:700;white-space:nowrap;">${item.icon} ${escapeHtml(item.label)}</a>`;
+  };
 
-  return `<nav aria-label="スマホメニュー" style="background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);border-top:2px solid #f59e0b;border-bottom:2px solid #f59e0b;padding:10px 8px;margin:0 0 12px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap;">${linksHtml}</nav>`;
+  const row1Html = row1Items.map(renderPill).join('');
+  const row2Html = row2Items.map(renderPill).join('');
+
+  return `<nav aria-label="スマホメニュー" style="background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);border-top:2px solid #818cf8;border-bottom:2px solid #38bdf8;padding:8px 8px 6px 8px;margin:0 0 12px 0;">
+  <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap;padding-bottom:6px;">${row1Html}</div>
+  <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap;">${row2Html}</div>
+</nav>`;
 }
 
 export function buildBlogCustomCss(): string {
   return `/* ========================================================
-   【ポケカ資産リサーチ】ホームページ風カスタムCSS
+   【アニメとゲーム anime game】ホームページ風カスタムCSS
    ライブドアブログ管理画面:
    「デザイン/PC」>「カスタマイズ」>「スタイルシート(CSS)」
    の最下部に追記してください。
@@ -397,31 +528,31 @@ body {
   background-color: #f1f5f9 !important;
 }
 
-/* ヘッダーの金融リサーチメディア風モダン化 */
+/* ヘッダー（アニメ×ゲーム×ポケカ統合メディア風） */
 #blog-header {
-  background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #334155 100%) !important;
-  padding: 32px 20px !important;
+  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 48%, #0c4a6e 100%) !important;
+  padding: 34px 20px !important;
   text-align: center !important;
   margin-bottom: 0 !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
 }
 
 #blog-title a {
   font-size: 28px !important;
   font-weight: 900 !important;
-  letter-spacing: 0.06em !important;
+  letter-spacing: 0.05em !important;
   color: #f8fafc !important;
   text-decoration: none !important;
   display: inline-block;
-  text-shadow: 0 2px 10px rgba(15, 23, 42, 0.5);
+  text-shadow: 0 2px 12px rgba(15, 23, 42, 0.55);
 }
 
 #blog-title a:hover {
-  color: #fbbf24 !important;
+  color: #7dd3fc !important;
 }
 
 #blog-description {
-  color: #cbd5e1 !important;
+  color: #e2e8f0 !important;
   font-size: 13.5px !important;
   margin-top: 8px !important;
   font-weight: 500;
@@ -435,13 +566,13 @@ body {
   border: 1px solid #e2e8f0 !important;
   margin-bottom: 26px !important;
   padding: 24px !important;
-  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease !important;
 }
 
 .article:hover {
   transform: translateY(-2px) !important;
   box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08) !important;
-  border-color: #f59e0b !important;
+  border-color: #818cf8 !important;
 }
 
 /* サムネイル・アイキャッチ画像（写真グリッド対応） */
@@ -512,7 +643,7 @@ body {
 
 .pk-toc a:hover {
   text-decoration: underline !important;
-  color: #b45309 !important;
+  color: #4338ca !important;
 }
 
 @media (max-width: 640px) {
@@ -533,7 +664,7 @@ body {
 }
 
 .article-title a:hover {
-  color: #b45309 !important;
+  color: #4338ca !important;
 }
 
 .article-date {
@@ -544,9 +675,9 @@ body {
 
 .article-continue a {
   display: inline-block !important;
-  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%) !important;
-  color: #fbbf24 !important;
-  border: 1px solid #f59e0b !important;
+  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%) !important;
+  color: #7dd3fc !important;
+  border: 1px solid #38bdf8 !important;
   padding: 8px 20px !important;
   border-radius: 999px !important;
   font-size: 13px !important;
@@ -556,7 +687,7 @@ body {
 }
 
 .article-continue a:hover {
-  background: #f59e0b !important;
+  background: #38bdf8 !important;
   color: #0f172a !important;
 }
 
@@ -574,7 +705,7 @@ body {
   font-size: 14px !important;
   font-weight: 800 !important;
   color: #0f172a !important;
-  border-left: 4px solid #f59e0b !important;
+  border-left: 4px solid #818cf8 !important;
   padding-left: 10px !important;
   margin-bottom: 12px !important;
 }
@@ -656,5 +787,8 @@ export function buildAffiliateSidebarWidgetHtml(
   </div>
   <div style="font-size:13px;font-weight:800;color:#0f172a;border-left:4px solid #059669;padding-left:8px;margin:0 0 8px 0;">🛡️ カード傷・反り防止グッズ</div>
   ${gearItemsHtml}
+  <div style="margin-top:12px;padding-top:8px;border-top:1px solid #e2e8f0;font-size:10.5px;line-height:1.5;color:#64748b;">
+    当ブログは非公式ファンメディアです。出典表記・プライバシーポリシー・削除要請窓口は各記事末尾およびブログ案内をご参照ください。
+  </div>
 </div>`;
 }
