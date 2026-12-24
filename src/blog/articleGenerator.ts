@@ -11,7 +11,15 @@ import {
   escapeHtml,
   validateArticleCompliance,
 } from '@/blog/compliance';
+import { generateAnimeGameArticle } from '@/blog/animeGameGenerator';
 import { GeminiEnhanceOptions, generateEditorialCommentary } from '@/blog/geminiEnhancer';
+import {
+  buildSlotDedupeKey,
+  isPokecaWrapperType,
+  resolveEffectiveSlot,
+  resolvePokecaRotationType,
+  resolveScheduledArticleType,
+} from '@/blog/scheduleRouter';
 import {
   renderBookoffBuybackSection,
   renderBuybackAffiliateBox,
@@ -49,7 +57,13 @@ import {
   selectNextHistoricalAsset,
 } from '@/blog/publishHistory';
 import { getThumbnailUrlForArticleType } from '@/blog/thumbnailStore';
-import { BlogArticleType, EditorialContext, GeneratedArticle } from '@/blog/types';
+import {
+  AnimeGameArticleType,
+  BlogArticleType,
+  EditorialContext,
+  GeneratedArticle,
+  PublishSlot,
+} from '@/blog/types';
 import {
   CURRENT_BOX_MARKET_LIST,
   CURRENT_HIGH_VALUE_TOP20,
@@ -187,6 +201,7 @@ export function selectLeadCardProfile(
 
 export interface GenerateBlogArticleOptions {
   articleType?: BlogArticleType | 'auto';
+  slot?: PublishSlot;
   asOfDateJst?: string;
   targetCardId?: string;
   targetHistoryId?: string;
@@ -2756,13 +2771,29 @@ async function generateHighValueReportArticle(
   };
 }
 
+const ANIME_GAME_TYPES: ReadonlySet<BlogArticleType> = new Set<AnimeGameArticleType>([
+  'anime-morning-digest',
+  'anime-composite-ranking',
+  'anime-vod-broadcast-guide',
+  'upcoming-anime-watchlist',
+  'anime-niconico-netflix-trend',
+  'game-streamer-popular',
+  'game-hidden-gems-and-sales',
+  'game-want-to-play-radar',
+  'game-streamer-buzz-digest',
+  'weekly-anime-game-wrapup',
+]);
+
 export async function generateBlogArticle(
   options: GenerateBlogArticleOptions = {},
 ): Promise<GeneratedArticle> {
   const asOfDateJst = options.asOfDateJst ?? getJstDateString();
-  const resolvedType: BlogArticleType =
+  const effectiveSlot = options.slot ? resolveEffectiveSlot(options.slot) : undefined;
+  const requestedType: BlogArticleType =
     !options.articleType || options.articleType === 'auto'
-      ? resolveAutoArticleType(asOfDateJst)
+      ? effectiveSlot
+        ? resolveScheduledArticleType(asOfDateJst, effectiveSlot)
+        : resolveAutoArticleType(asOfDateJst)
       : options.articleType;
 
   const baseAffiliate = options.affiliateConfig ?? loadAffiliateConfig();
@@ -2772,6 +2803,31 @@ export async function generateBlogArticle(
     ...baseAffiliate,
     amazonAssociateTag: amazonOverride,
   };
+
+  if (ANIME_GAME_TYPES.has(requestedType)) {
+    let mediaDraft = await generateAnimeGameArticle({
+      articleType: requestedType as AnimeGameArticleType,
+      asOfDateJst,
+      affiliateConfig,
+      geminiOptions: options.geminiOptions,
+    });
+    if (affiliateConfig.valueCommerceSid && affiliateConfig.valueCommercePid) {
+      const vcBeacon = `<img src="https://ad.jp.ap.valuecommerce.com/servlet/gifbanner?sid=${encodeURIComponent(affiliateConfig.valueCommerceSid)}&amp;pid=${encodeURIComponent(affiliateConfig.valueCommercePid)}" width="1" height="1" alt="" style="width:1px;height:1px;border:0;display:inline;" />`;
+      mediaDraft = {
+        ...mediaDraft,
+        htmlBody: `${mediaDraft.htmlBody}${vcBeacon}`,
+      };
+    }
+    const compliance = validateArticleCompliance(mediaDraft);
+    return {
+      ...mediaDraft,
+      compliance,
+    };
+  }
+
+  const resolvedType: BlogArticleType = isPokecaWrapperType(requestedType)
+    ? resolvePokecaRotationType(requestedType, asOfDateJst)
+    : requestedType;
 
   const logicalCards = getLogicalCards();
   const physicalCards = getPhysicalCards();
@@ -3003,6 +3059,21 @@ export async function generateBlogArticle(
     draftArticle = {
       ...draftArticle,
       htmlBody: `${draftArticle.htmlBody}${vcBeacon}`,
+    };
+  }
+
+  if (options.slot || isPokecaWrapperType(requestedType)) {
+    const slotLabel = effectiveSlot ?? 'evening';
+    draftArticle = {
+      ...draftArticle,
+      slot: slotLabel,
+      domain: 'pokeca',
+      dedupeKey: buildSlotDedupeKey(
+        asOfDateJst,
+        slotLabel,
+        resolvedType,
+        draftArticle.targetCardId ?? draftArticle.targetDeckSlug ?? draftArticle.targetHistoryId,
+      ),
     };
   }
 

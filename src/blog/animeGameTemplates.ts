@@ -1,0 +1,405 @@
+import {
+  buildAffiliateAmazonUrl,
+  AffiliateConfig,
+  buildIsolatedRakutenSectionHtml,
+  getGamingGearOffers,
+  getVodAffiliateOffers,
+  wrapYahooAffiliateUrl,
+} from '@/blog/affiliate';
+import { escapeHtml } from '@/blog/compliance';
+import {
+  AnimeGameFeedItem,
+  AnimeRankingEntry,
+  GameDiscoveryItem,
+  NetflixTop10Entry,
+  NiconicoVideoMetric,
+  SteamFeaturedItem,
+  SyoboiBroadcastItem,
+  TwitchClipSummary,
+  TwitchGameAggregate,
+  YoutubeStreamerVideoItem,
+} from '@/types/animeGame';
+
+export function renderMediaHeroBanner(
+  eyebrow: string,
+  title: string,
+  subtitle: string,
+  accentHex = '#6366f1',
+): string {
+  return `<div style="margin:0 0 18px 0;padding:18px 20px;border-radius:12px;background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);border:2px solid ${escapeHtml(accentHex)};color:#f8fafc;box-shadow:0 6px 20px rgba(15,23,42,0.22);">
+  <div style="display:inline-block;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,0.1);border:1px solid ${escapeHtml(accentHex)};color:#e0e7ff;font-size:11px;font-weight:800;letter-spacing:0.06em;margin-bottom:8px;">${escapeHtml(eyebrow)}</div>
+  <div style="font-size:20px;font-weight:900;line-height:1.4;margin-bottom:6px;color:#ffffff;">${escapeHtml(title)}</div>
+  <div style="font-size:13px;line-height:1.6;color:#cbd5e1;">${escapeHtml(subtitle)}</div>
+</div>`;
+}
+
+export function renderScoreBarHtml(score: number, max = 100, color = '#6366f1'): string {
+  const pct = Math.max(0, Math.min(100, Math.round((score / Math.max(1, max)) * 100)));
+  return `<div style="display:flex;align-items:center;gap:8px;">
+    <div style="flex:1;height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden;">
+      <div style="width:${pct}%;height:100%;background:${escapeHtml(color)};border-radius:999px;"></div>
+    </div>
+    <span style="font-size:12px;font-weight:800;color:#0f172a;min-width:36px;text-align:right;">${score.toFixed(1)}</span>
+  </div>`;
+}
+
+export function renderAnimeRankingCards(entries: AnimeRankingEntry[]): string {
+  if (entries.length === 0) {
+    return `<p style="padding:14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;color:#475569;font-size:13px;">現在集計可能なアニメランキングデータを準備中です。</p>`;
+  }
+  return entries
+    .map((entry) => {
+      const badges = entry.sourceBadges
+        .map(
+          (b) =>
+            `<span style="display:inline-block;padding:2px 7px;margin:0 4px 4px 0;background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe;border-radius:999px;font-size:10.5px;font-weight:700;">${escapeHtml(b)}</span>`,
+        )
+        .join('');
+      const metaBits: string[] = [];
+      if (entry.watchersCount !== null) metaBits.push(`Annict視聴者: ${entry.watchersCount.toLocaleString('ja-JP')}人`);
+      if (entry.netflixRank !== null) metaBits.push(`Netflix最高${entry.netflixRank}位（累計${entry.netflixWeeks ?? 1}週）`);
+      if (entry.niconicoViews !== null) metaBits.push(`ニコニコ再生: ${entry.niconicoViews.toLocaleString('ja-JP')}`);
+      if (entry.rssMentions > 0) metaBits.push(`RSS言及: ${entry.rssMentions}件`);
+      if (entry.bayesianScore !== null) metaBits.push(`ベイズ評価: ${entry.bayesianScore}`);
+      const officialLink = entry.officialSiteUrl
+        ? `<a href="${escapeHtml(entry.officialSiteUrl)}" target="_blank" rel="noopener noreferrer" style="font-size:11.5px;color:#4338ca;font-weight:700;text-decoration:none;">公式サイトへ →</a>`
+        : '';
+
+      return `<div style="margin:0 0 12px 0;padding:14px 16px;background:#ffffff;border:1px solid #cbd5e1;border-left:4px solid ${entry.rank <= 3 ? '#f59e0b' : '#6366f1'};border-radius:10px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;">
+    <div style="font-size:15.5px;font-weight:900;color:#0f172a;">
+      <span style="display:inline-block;padding:2px 8px;margin-right:6px;border-radius:6px;background:${entry.rank <= 3 ? '#f59e0b' : '#0f172a'};color:${entry.rank <= 3 ? '#0f172a' : '#f8fafc'};font-size:12px;">${entry.rank}位</span>
+      ${escapeHtml(entry.displayTitle)}
+    </div>
+    ${officialLink}
+  </div>
+  <div style="margin-bottom:6px;">${badges}</div>
+  ${renderScoreBarHtml(entry.compositeScore, 100, entry.rank <= 3 ? '#f59e0b' : '#6366f1')}
+  <div style="margin-top:6px;font-size:12px;color:#475569;">${escapeHtml(metaBits.join(' ／ ') || 'マルチソース集計対象')}</div>
+</div>`;
+    })
+    .join('');
+}
+
+export function renderBroadcastScheduleTable(items: SyoboiBroadcastItem[], limit = 15): string {
+  const rows = items.slice(0, limit);
+  if (rows.length === 0) {
+    return `<p style="padding:12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:13px;color:#475569;">直近の放送予定キャッシュを取得中です。</p>`;
+  }
+  const trs = rows
+    .map((item) => {
+      const timeLabel = item.startAtIso.slice(5, 16).replace('T', ' ');
+      const flagBadge = item.flagLabel
+        ? `<span style="display:inline-block;padding:1px 6px;margin-left:5px;border-radius:4px;background:#fee2e2;color:#b91c1c;font-size:10px;font-weight:700;">${escapeHtml(item.flagLabel)}</span>`
+        : '';
+      const ep = item.episodeNumber ? ` #${escapeHtml(item.episodeNumber)}` : '';
+      return `<tr style="border-bottom:1px solid #e2e8f0;">
+        <td style="padding:8px 10px;font-size:12px;color:#334155;white-space:nowrap;">${escapeHtml(timeLabel)}</td>
+        <td style="padding:8px 10px;font-size:12px;color:#475569;white-space:nowrap;">${escapeHtml(item.channelName)}</td>
+        <td style="padding:8px 10px;font-size:12.5px;color:#0f172a;font-weight:700;">${escapeHtml(item.title)}${ep}${flagBadge}</td>
+      </tr>`;
+    })
+    .join('');
+  return `<div style="overflow-x:auto;margin:12px 0 18px 0;border:1px solid #cbd5e1;border-radius:8px;">
+    <table style="width:100%;border-collapse:collapse;background:#ffffff;min-width:460px;">
+      <thead><tr style="background:#0f172a;color:#f8fafc;text-align:left;">
+        <th style="padding:8px 10px;font-size:12px;">放送日時(JST)</th>
+        <th style="padding:8px 10px;font-size:12px;">放送局</th>
+        <th style="padding:8px 10px;font-size:12px;">番組タイトル</th>
+      </tr></thead>
+      <tbody>${trs}</tbody>
+    </table>
+  </div>`;
+}
+
+export function renderNetflixTable(entries: NetflixTop10Entry[], heading: string): string {
+  if (entries.length === 0) return '';
+  const trs = entries
+    .slice(0, 10)
+    .map(
+      (e) => `<tr style="border-bottom:1px solid #e2e8f0;">
+        <td style="padding:7px 10px;text-align:center;font-weight:800;color:#b91c1c;font-size:12.5px;">${e.weeklyRank}位</td>
+        <td style="padding:7px 10px;font-size:12.5px;font-weight:700;color:#0f172a;">${escapeHtml(e.showTitle)}${e.seasonTitle ? ` <span style="font-weight:400;color:#64748b;">(${escapeHtml(e.seasonTitle)})</span>` : ''}</td>
+        <td style="padding:7px 10px;font-size:11.5px;color:#475569;">${escapeHtml(e.category)}</td>
+        <td style="padding:7px 10px;text-align:right;font-size:12px;color:#334155;">${e.cumulativeWeeksInTop10}週</td>
+      </tr>`,
+    )
+    .join('');
+  return `<div style="margin:12px 0 18px 0;">
+    <div style="font-size:13.5px;font-weight:800;color:#0f172a;margin-bottom:6px;">${escapeHtml(heading)}</div>
+    <div style="overflow-x:auto;border:1px solid #cbd5e1;border-radius:8px;">
+      <table style="width:100%;border-collapse:collapse;background:#ffffff;min-width:420px;">
+        <thead><tr style="background:#7f1d1d;color:#ffffff;text-align:left;">
+          <th style="padding:7px 10px;font-size:11.5px;text-align:center;">順位</th>
+          <th style="padding:7px 10px;font-size:11.5px;">作品名</th>
+          <th style="padding:7px 10px;font-size:11.5px;">区分</th>
+          <th style="padding:7px 10px;font-size:11.5px;text-align:right;">連続/累計</th>
+        </tr></thead>
+        <tbody>${trs}</tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+export function renderNiconicoTable(items: NiconicoVideoMetric[], heading: string): string {
+  if (items.length === 0) return '';
+  const trs = items
+    .slice(0, 10)
+    .map(
+      (v) => `<tr style="border-bottom:1px solid #e2e8f0;">
+        <td style="padding:7px 10px;font-size:12.5px;"><a href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer" style="color:#1e293b;font-weight:700;text-decoration:none;">${escapeHtml(v.title)}</a></td>
+        <td style="padding:7px 10px;text-align:right;font-size:12px;color:#334155;white-space:nowrap;">${v.viewCounter.toLocaleString('ja-JP')}</td>
+        <td style="padding:7px 10px;text-align:right;font-size:12px;color:#0f172a;font-weight:700;white-space:nowrap;">${v.commentCounter.toLocaleString('ja-JP')} (${v.commentRatioPct}%)</td>
+      </tr>`,
+    )
+    .join('');
+  return `<div style="margin:12px 0 18px 0;">
+    <div style="font-size:13.5px;font-weight:800;color:#0f172a;margin-bottom:6px;">${escapeHtml(heading)}</div>
+    <div style="overflow-x:auto;border:1px solid #cbd5e1;border-radius:8px;">
+      <table style="width:100%;border-collapse:collapse;background:#ffffff;min-width:440px;">
+        <thead><tr style="background:#1e293b;color:#ffffff;text-align:left;">
+          <th style="padding:7px 10px;font-size:11.5px;">動画タイトル（公式リンク）</th>
+          <th style="padding:7px 10px;font-size:11.5px;text-align:right;">再生数</th>
+          <th style="padding:7px 10px;font-size:11.5px;text-align:right;">コメント数(率)</th>
+        </tr></thead>
+        <tbody>${trs}</tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+export function renderVodComparisonBox(config: AffiliateConfig): string {
+  const offers = getVodAffiliateOffers(config);
+  const cards = offers
+    .map(
+      (v) => `<div style="padding:12px 14px;background:#ffffff;border:1px solid #c7d2fe;border-radius:8px;margin-bottom:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+          <span style="font-size:14px;font-weight:900;color:#1e293b;">${escapeHtml(v.name)}</span>
+          <span style="font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:#eef2ff;color:#4338ca;">${escapeHtml(v.badge)}</span>
+        </div>
+        <div style="font-size:12px;color:#475569;line-height:1.55;margin-bottom:8px;">${escapeHtml(v.strength)}</div>
+        <a href="${escapeHtml(v.url)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="display:inline-block;padding:6px 14px;background:#4338ca;color:#ffffff;border-radius:6px;font-size:12px;font-weight:700;text-decoration:none;">${escapeHtml(v.ctaLabel)} →</a>
+      </div>`,
+    )
+    .join('');
+  return `<div style="margin:16px 0;padding:14px;background:#f5f3ff;border:1px solid #c7d2fe;border-radius:10px;">
+    <div style="font-size:11px;color:#64748b;margin-bottom:6px;">[PR] 今期アニメを見逃し視聴できる主要動画配信サービス</div>
+    ${cards}
+  </div>`;
+}
+
+export function renderTwitchGameTable(
+  games: TwitchGameAggregate[],
+  clips: TwitchClipSummary[] = [],
+): string {
+  if (games.length === 0) {
+    return `<div style="margin:12px 0;padding:12px 14px;background:#f5f3ff;border:1px solid #ddd6fe;border-radius:8px;font-size:12.5px;color:#5b21b6;">Twitch Helix 匿名集計は現在未連携（<code>TWITCH_CLIENT_ID</code> / <code>TWITCH_CLIENT_SECRET</code> 未設定）のため、Steam実測・YouTube独立枠・ニコニコ実況・ゲームメディアRSSで集計しています。</div>`;
+  }
+  const trs = games
+    .slice(0, 10)
+    .map(
+      (g, i) => `<tr style="border-bottom:1px solid #e2e8f0;">
+        <td style="padding:7px 10px;text-align:center;font-weight:800;">${i + 1}位</td>
+        <td style="padding:7px 10px;font-weight:700;color:#0f172a;">${escapeHtml(g.gameName)}</td>
+        <td style="padding:7px 10px;text-align:right;">${g.channelCount}ch</td>
+        <td style="padding:7px 10px;text-align:right;">${g.medianViewers.toLocaleString('ja-JP')}</td>
+        <td style="padding:7px 10px;text-align:right;">${g.totalViewers.toLocaleString('ja-JP')}</td>
+        <td style="padding:7px 10px;text-align:right;">${g.continuityDays7d}日/7日</td>
+      </tr>`,
+    )
+    .join('');
+  const clipsHtml =
+    clips.length > 0
+      ? `<div style="margin-top:10px;font-size:12px;color:#334155;"><strong>人気クリップTOP3:</strong> ${clips
+          .slice(0, 3)
+          .map(
+            (c) =>
+              `<a href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer" style="color:#6d28d9;text-decoration:none;margin-right:10px;">[${escapeHtml(c.gameName)}] ${escapeHtml(c.title)} (${c.viewCount.toLocaleString('ja-JP')}再生)</a>`,
+          )
+          .join('')}</div>`
+      : '';
+  return `<div style="overflow-x:auto;margin:12px 0 18px 0;border:1px solid #ddd6fe;border-radius:8px;padding:8px;background:#faf5ff;">
+    <table style="width:100%;border-collapse:collapse;background:#ffffff;min-width:480px;">
+      <thead><tr style="background:#4c1d95;color:#ffffff;text-align:left;">
+        <th style="padding:7px 10px;font-size:11.5px;text-align:center;">順位</th>
+        <th style="padding:7px 10px;font-size:11.5px;">ゲームカテゴリ</th>
+        <th style="padding:7px 10px;font-size:11.5px;text-align:right;">配信ch数</th>
+        <th style="padding:7px 10px;font-size:11.5px;text-align:right;">中央値CCU</th>
+        <th style="padding:7px 10px;font-size:11.5px;text-align:right;">総CCU</th>
+        <th style="padding:7px 10px;font-size:11.5px;text-align:right;">継続</th>
+      </tr></thead>
+      <tbody>${trs}</tbody>
+    </table>
+    ${clipsHtml}
+  </div>`;
+}
+
+/**
+ * Strictly standalone YouTube section obeying YouTube API Policies III.E.2 / III.E.4.h:
+ * Never combined with Twitch or Steam into a single cross-platform numeric score.
+ */
+export function renderYoutubeStandaloneSection(items: YoutubeStreamerVideoItem[]): string {
+  if (items.length === 0) return '';
+  const rows = items
+    .slice(0, 10)
+    .map((item) => {
+      const gamePill = item.matchedGame
+        ? `<span style="display:inline-block;padding:1px 7px;margin-right:6px;border-radius:999px;background:#fee2e2;color:#b91c1c;font-size:10.5px;font-weight:700;">推定: ${escapeHtml(item.matchedGame.canonicalTitle)}</span>`
+        : '';
+      const dateStr = item.publishedAt.slice(0, 10);
+      return `<div style="padding:9px 11px;border-bottom:1px solid #fee2e2;background:#ffffff;">
+        <div style="font-size:11px;color:#64748b;margin-bottom:3px;">${escapeHtml(dateStr)} ／ <strong>${escapeHtml(item.channelName)}</strong> ${gamePill}</div>
+        <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" style="font-size:13px;font-weight:700;color:#0f172a;text-decoration:none;line-height:1.45;">${escapeHtml(item.title)}</a>
+      </div>`;
+    })
+    .join('');
+
+  return `<div data-youtube-section="standalone" data-youtube-items="1" style="margin:16px 0;border:1px solid #fecaca;border-left:4px solid #dc2626;border-radius:10px;overflow:hidden;background:#fef2f2;">
+    <div style="padding:10px 14px;background:#991b1b;color:#ffffff;">
+      <div style="font-size:13.5px;font-weight:800;">📺 YouTube 国内注目配信ピックアップ（規約準拠・独立表示枠）</div>
+      <div style="font-size:11px;color:#fecaca;margin-top:2px;">※YouTube APIポリシーに従い、他配信者・Twitch/Steamデータとの合算スコアには使用せず個別掲載しています（30暦日TTL）。</div>
+    </div>
+    ${rows}
+  </div>`;
+}
+
+export function renderSteamDiscoveryCards(items: GameDiscoveryItem[]): string {
+  if (items.length === 0) {
+    return `<p style="padding:12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:13px;color:#475569;">該当タイトルを集計中です。</p>`;
+  }
+  return items
+    .map((item, idx) => {
+      const hiddenBadge = item.isHiddenGem
+        ? `<span style="display:inline-block;padding:2px 8px;margin-left:6px;border-radius:999px;background:#d1fae5;color:#065f46;font-size:10.5px;font-weight:800;">隠れた良ゲー</span>`
+        : '';
+      const demoBadge = item.steamHasDemo
+        ? `<span style="display:inline-block;padding:2px 8px;margin-left:6px;border-radius:999px;background:#dbeafe;color:#1e40af;font-size:10.5px;font-weight:800;">無料体験版あり</span>`
+        : '';
+      const priceLabel =
+        item.steamPriceYen === 0
+          ? '無料'
+          : item.steamPriceYen !== null
+            ? `${item.steamPriceYen.toLocaleString('ja-JP')}円${item.steamDiscountPercent ? ` (-${item.steamDiscountPercent}%)` : ''}`
+            : '-';
+      const stats: string[] = [];
+      if (item.steamRank !== null) stats.push(`Steam週間${item.steamRank}位`);
+      if (item.steamCurrentPlayers !== null) stats.push(`実同接 ${item.steamCurrentPlayers.toLocaleString('ja-JP')}人`);
+      if (item.steamPositiveRatioPct !== null) {
+        stats.push(`好評率 ${item.steamPositiveRatioPct}% (${(item.steamTotalReviews ?? 0).toLocaleString('ja-JP')}件)`);
+      }
+      if (item.rssMentions > 0) stats.push(`メディア言及 ${item.rssMentions}件`);
+      if (item.twitchChannels !== null) stats.push(`Twitch ${item.twitchChannels}ch`);
+
+      const linkHtml = item.storeUrl
+        ? `<a href="${escapeHtml(item.storeUrl)}" target="_blank" rel="noopener noreferrer" style="font-size:12px;font-weight:700;color:#0284c7;text-decoration:none;">Steamストアを見る →</a>`
+        : '';
+
+      return `<div style="margin:0 0 11px 0;padding:13px 15px;background:#ffffff;border:1px solid #cbd5e1;border-left:4px solid ${item.isHiddenGem ? '#10b981' : '#0284c7'};border-radius:10px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px;">
+          <div style="font-size:14.5px;font-weight:900;color:#0f172a;">${idx + 1}. ${escapeHtml(item.title)} ${hiddenBadge}${demoBadge}</div>
+          <span style="padding:2px 8px;border-radius:999px;background:#f1f5f9;color:#334155;font-size:10.5px;font-weight:700;">${escapeHtml(item.playVsWatchLabel)}</span>
+        </div>
+        ${renderScoreBarHtml(item.score, 100, item.isHiddenGem ? '#10b981' : '#0284c7')}
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-top:6px;font-size:12px;color:#475569;">
+          <span>価格: <strong>${escapeHtml(priceLabel)}</strong> ／ ${escapeHtml(stats.join(' ／ ') || '集計中')}</span>
+          ${linkHtml}
+        </div>
+      </div>`;
+    })
+    .join('');
+}
+
+export function renderSteamSaleTable(items: SteamFeaturedItem[]): string {
+  if (items.length === 0) return '';
+  const trs = items
+    .slice(0, 10)
+    .map(
+      (s) => `<tr style="border-bottom:1px solid #e2e8f0;">
+        <td style="padding:7px 10px;font-size:12.5px;font-weight:700;"><a href="${escapeHtml(s.storeUrl)}" target="_blank" rel="noopener noreferrer" style="color:#0f172a;text-decoration:none;">${escapeHtml(s.name)}</a></td>
+        <td style="padding:7px 10px;text-align:center;"><span style="padding:2px 7px;border-radius:4px;background:#dcfce7;color:#166534;font-weight:800;font-size:11.5px;">-${s.discountPercent}%</span></td>
+        <td style="padding:7px 10px;text-align:right;font-size:11.5px;color:#64748b;text-decoration:line-through;">${s.originalPriceYen.toLocaleString('ja-JP')}円</td>
+        <td style="padding:7px 10px;text-align:right;font-size:12.5px;font-weight:800;color:#b91c1c;">${s.finalPriceYen === 0 ? '無料' : `${s.finalPriceYen.toLocaleString('ja-JP')}円`}</td>
+      </tr>`,
+    )
+    .join('');
+  return `<div style="overflow-x:auto;margin:12px 0 18px 0;border:1px solid #cbd5e1;border-radius:8px;">
+    <table style="width:100%;border-collapse:collapse;background:#ffffff;min-width:440px;">
+      <thead><tr style="background:#0f172a;color:#f8fafc;text-align:left;">
+        <th style="padding:8px 10px;font-size:12px;">タイトル（Steam公式リンク）</th>
+        <th style="padding:8px 10px;font-size:12px;text-align:center;">割引</th>
+        <th style="padding:8px 10px;font-size:12px;text-align:right;">通常価格</th>
+        <th style="padding:8px 10px;font-size:12px;text-align:right;">セール価格</th>
+      </tr></thead>
+      <tbody>${trs}</tbody>
+    </table>
+  </div>`;
+}
+
+export function renderNewsLinkList(items: AnimeGameFeedItem[], limit = 12): string {
+  const slice = items.slice(0, limit);
+  if (slice.length === 0) {
+    return `<p style="padding:12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:13px;color:#475569;">最新ニュース記事を収集中です。</p>`;
+  }
+  return slice
+    .map(
+      (item) => `<div style="padding:10px 12px;margin-bottom:8px;background:#ffffff;border:1px solid #e2e8f0;border-left:3px solid #3b82f6;border-radius:6px;">
+        <div style="font-size:11px;color:#64748b;margin-bottom:3px;"><strong>${escapeHtml(item.sourceName)}</strong> ／ ${escapeHtml(item.publishedAt.slice(0, 10))}</div>
+        <a href="${escapeHtml(item.link)}" target="_blank" rel="noopener noreferrer" style="font-size:13.5px;font-weight:700;color:#0f172a;text-decoration:none;line-height:1.45;">${escapeHtml(item.title)}</a>
+        ${item.summary ? `<div style="font-size:12px;color:#475569;margin-top:4px;line-height:1.55;">${escapeHtml(item.summary)}</div>` : ''}
+      </div>`,
+    )
+    .join('');
+}
+
+export function renderGamingGearAffiliateBox(config: AffiliateConfig): string {
+  const offers = getGamingGearOffers(config);
+  const cards = offers
+    .map(
+      (gear) => `<div style="padding:10px 12px;background:#ffffff;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
+          <span style="font-size:13px;font-weight:800;color:#0f172a;">${escapeHtml(gear.name)}</span>
+          <span style="font-size:10px;font-weight:700;padding:1px 7px;border-radius:999px;background:#e0f2fe;color:#0369a1;">${escapeHtml(gear.badge)}</span>
+        </div>
+        <div style="font-size:11.5px;color:#475569;margin-bottom:6px;">${escapeHtml(gear.description)}</div>
+        <div style="display:flex;gap:8px;">
+          <a href="${escapeHtml(gear.amazonUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="flex:1;text-align:center;padding:5px 0;background:#fffbeb;color:#b45309;border:1px solid #fcd34d;border-radius:5px;font-size:11.5px;font-weight:700;text-decoration:none;">Amazon</a>
+          <a href="${escapeHtml(gear.yahooUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="flex:1;text-align:center;padding:5px 0;background:#fef2f2;color:#b91c1c;border:1px solid #fca5a5;border-radius:5px;font-size:11.5px;font-weight:700;text-decoration:none;">Yahoo!</a>
+        </div>
+      </div>`,
+    )
+    .join('');
+  return `<div style="margin:16px 0;padding:12px 14px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:10px;">
+    <div style="font-size:11px;color:#64748b;margin-bottom:6px;">[PR] 快適なゲームプレイ＆配信視聴向けおすすめ周辺機器</div>
+    ${cards}
+  </div>`;
+}
+
+export function renderAnimeGoodsAffiliateBox(keyword: string, config: AffiliateConfig): string {
+  const amazon = buildAffiliateAmazonUrl(keyword, config);
+  const yahoo = wrapYahooAffiliateUrl(
+    `https://shopping.yahoo.co.jp/search?p=${encodeURIComponent(keyword)}`,
+    config,
+  );
+  const rakutenIsolated = buildIsolatedRakutenSectionHtml(
+    '原作コミック・Blu-ray関連グッズを楽天市場で探す',
+    keyword,
+    config,
+  );
+  return `<div style="margin:14px 0;">
+    <div style="padding:12px 14px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:8px;">
+      <div style="font-size:11px;color:#64748b;margin-bottom:6px;">[PR] 原作コミック・Blu-ray・関連グッズ検索</div>
+      <div style="display:flex;gap:8px;">
+        <a href="${escapeHtml(amazon)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="flex:1;text-align:center;padding:7px 0;background:#fffbeb;color:#b45309;border:1px solid #fcd34d;border-radius:6px;font-size:12px;font-weight:700;text-decoration:none;">Amazonで探す</a>
+        <a href="${escapeHtml(yahoo)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="flex:1;text-align:center;padding:7px 0;background:#fef2f2;color:#b91c1c;border:1px solid #fca5a5;border-radius:6px;font-size:12px;font-weight:700;text-decoration:none;">Yahoo!で探す</a>
+      </div>
+    </div>
+    ${rakutenIsolated}
+  </div>`;
+}
+
+export function renderYoutubeOfficialEmbed(videoId: string, title: string): string {
+  if (!/^[a-zA-Z0-9_-]{11}$/.test(videoId)) return '';
+  return `<div style="margin:12px 0;position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;background:#000;">
+    <iframe src="https://www.youtube-nocookie.com/embed/${escapeHtml(videoId)}" title="${escapeHtml(title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"></iframe>
+  </div>`;
+}
