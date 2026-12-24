@@ -4,8 +4,8 @@
 | Phase 0 | 実装計画書作成 (`2026-12-24-pokmon-anime-game-rebuild-plan.md`) | done | 全6 Phase / 11 TDD Task 定義済み |
 | Phase 1 | Task 1: `pokeca-value-deck-hub` 取り込み・作業ブランチ作成 | done | `feat/anime-game-rebuild` / 既存57テスト＆tsc全PASS |
 | Phase 1 | Task 2: 型定義・朝/夜スロット判定＆ポケカ統合ローテーション | done | `src/blog/scheduleRouter.ts` / 5テスト＆tsc PASS |
-| Phase 2 | Task 3: アニメ・ゲーム多系統RSS/Atom収集 | in_progress | `src/lib/animeGameFeedsCore.mjs` |
-| Phase 2 | Task 4: 商用安全アニメAPI同期（Annict/しょぼい/Netflix/ニコニコ/Kitsu/YT TTL） | pending | `src/lib/animeSyncCore.mjs` |
+| Phase 2 | Task 3: アニメ・ゲーム多系統RSS/Atom収集 | done | 11ソース全成功 (`anime=45`, `game=65`)・3テスト＆tsc PASS |
+| Phase 2 | Task 4: 商用安全アニメAPI同期（Annict/しょぼい/Netflix/ニコニコ/Kitsu/YT TTL） | in_progress | `src/lib/animeSyncCore.mjs` |
 | Phase 2 | Task 5: 独自アニメランキング統計エンジン（ベイズ平均/Zスコア） | pending | `src/lib/animeRanking.ts` |
 | Phase 3 | Task 6: ゲーム配信データ同期（Twitch匿名集計/YouTube RSS/辞書推定/ニコニコ実況） | pending | `src/lib/gameStreamerSyncCore.mjs` |
 | Phase 3 | Task 7: Steam公式API群同期＆ゲーム3軸発掘エンジン（`appreviewhistogram`採用） | pending | `src/lib/gameDiscovery.ts` |
