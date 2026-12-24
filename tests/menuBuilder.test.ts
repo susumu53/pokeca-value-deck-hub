@@ -45,38 +45,42 @@ describe('menuBuilder', () => {
   it('uses resolved category URLs when present and falls back to search URLs otherwise', () => {
     const html = buildGlobalNavMenuHtml(
       {
-        市況レポート: 'https://pokmon.doorblog.jp/archives/cat_281281.html',
+        今期アニメランキング: 'https://pokmon.doorblog.jp/archives/cat_290001.html',
+        高額ランキング: 'https://pokmon.doorblog.jp/archives/cat_281295.html',
       },
       'https://pokmon.doorblog.jp/',
     );
 
     expect(html).toContain('href="https://pokmon.doorblog.jp/"');
-    expect(html).toContain('href="https://pokmon.doorblog.jp/archives/cat_281281.html"');
+    expect(html).toContain('href="https://pokmon.doorblog.jp/archives/cat_290001.html"');
+    expect(html).toContain('href="https://pokmon.doorblog.jp/archives/cat_281295.html"');
     expect(html).toContain(
-      `href="https://pokmon.doorblog.jp/search?q=${encodeURIComponent('高額ランキング')}"`,
+      `href="https://pokmon.doorblog.jp/search?q=${encodeURIComponent('配信人気ゲーム')}"`,
     );
     expect(html).toContain('ホーム');
-    expect(html).toContain('高額ランキング');
-    expect(html).toContain('スプレッド・出口');
-    expect(html).toContain('鑑定プレミアム');
-    expect(html).toContain('注目・高騰予兆');
-    expect(html).toContain('デッキ構築費');
-    expect(html).toContain('個別銘柄分析');
-    expect(html).toContain('高額カード史');
-    expect(html).toContain('市況レポート');
-    expect(html).toContain('https://www.pokemon-card.com/card-search/');
+    expect(html).toContain('アニメランキング');
+    expect(html).toContain('アニメニュース');
+    expect(html).toContain('配信・放送');
+    expect(html).toContain('配信人気ゲーム');
+    expect(html).toContain('隠れた名作・セール');
+    expect(html).toContain('ポケカ(ゲーム統合)');
+    expect(html).toContain('週次まとめ');
+    expect(html).toContain('新作・体験版');
+    expect(html).toContain('ポケカ高額TOP');
+    expect(html).toContain('ポケカデッキ構築');
+    expect(html).toContain('ポケカ注目予兆');
   });
 
   it('builds mobile header menu and Livedoor custom CSS cleanly', () => {
     const mobileHtml = buildMobileHeaderMenuHtml(
       {
-        市況レポート: 'https://pokmon.doorblog.jp/archives/cat_281281.html',
+        今期アニメランキング: 'https://pokmon.doorblog.jp/archives/cat_290001.html',
       },
       'https://pokmon.doorblog.jp/',
     );
     expect(mobileHtml).toContain('<nav');
     expect(mobileHtml).toContain('overflow-x:auto');
-    expect(mobileHtml).toContain('https://pokmon.doorblog.jp/archives/cat_281281.html');
+    expect(mobileHtml).toContain('https://pokmon.doorblog.jp/archives/cat_290001.html');
 
     const css = buildBlogCustomCss();
     expect(css).toContain('#blog-header');
@@ -88,6 +92,8 @@ describe('menuBuilder', () => {
 
     const widget = buildAffiliateSidebarWidgetHtml();
     expect(widget).toContain('pk-affiliate-widget');
+    expect(widget).toContain('アニメ配信VOD');
+    expect(widget).toContain('ゲーム・配信向け周辺機器');
     expect(widget).toContain('トレトク');
     expect(widget).toContain('rel="sponsored nofollow noopener noreferrer"');
   });

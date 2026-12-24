@@ -4,12 +4,13 @@ import { generateBlogArticle } from '@/blog/articleGenerator';
 import { getArgValue, loadEnvLocal } from '@/blog/envLoader';
 import { renderPreviewDocument } from '@/blog/htmlTemplates';
 import { readPublishHistory } from '@/blog/publishHistory';
-import { BlogArticleType } from '@/blog/types';
+import { BlogArticleType, PublishSlot } from '@/blog/types';
 
 loadEnvLocal(process.cwd());
 
 const args = process.argv.slice(2);
 const typeArg = (getArgValue(args, '--type=') ?? 'auto') as BlogArticleType | 'auto';
+const slotArg = getArgValue(args, '--slot=') as PublishSlot | undefined;
 const cardArg = getArgValue(args, '--card=');
 const deckArg = getArgValue(args, '--deck=');
 const dateArg = getArgValue(args, '--date=');
@@ -20,6 +21,7 @@ async function main(): Promise<void> {
   const history = readPublishHistory();
   const article = await generateBlogArticle({
     articleType: typeArg,
+    slot: slotArg,
     targetCardId: cardArg,
     targetDeckSlug: deckArg,
     asOfDateJst: dateArg,

@@ -3,7 +3,9 @@ import {
   buildAffiliateAmazonUrl,
   EMPTY_AFFILIATE_CONFIG,
   getBuybackAffiliateOffers,
+  getGamingGearOffers,
   getProtectionGearOffers,
+  getVodAffiliateOffers,
   wrapYahooAffiliateUrl,
 } from '@/blog/affiliate';
 import { escapeHtml } from '@/blog/compliance';
@@ -20,36 +22,49 @@ export interface NavMenuItem {
 
 export const PRIMARY_MENU_ITEMS: readonly NavMenuItem[] = [
   { id: 'home', label: 'ホーム', icon: '🏠' },
-  { id: 'ranking', label: '高額ランキング', icon: '👑', categoryName: '高額ランキング' },
-  { id: 'spread', label: 'スプレッド・出口', icon: '⚖️', categoryName: 'スプレッド・出口戦略' },
-  { id: 'grading', label: '鑑定プレミアム', icon: '💎', categoryName: '鑑定・プレミアム分析' },
-  { id: 'catalyst', label: '注目・高騰予兆', icon: '📈', categoryName: '注目銘柄・高騰予兆' },
-  { id: 'deck', label: 'デッキ構築費', icon: '🃏', categoryName: 'デッキ構築コスト' },
-  { id: 'valuation', label: '個別銘柄分析', icon: '🔍', categoryName: '個別銘柄分析' },
+  { id: 'anime-ranking', label: 'アニメランキング', icon: '👑', categoryName: '今期アニメランキング' },
+  { id: 'anime-news', label: 'アニメニュース', icon: '📺', categoryName: 'アニメ最新ニュース' },
+  { id: 'anime-vod', label: '配信・放送', icon: '🎬', categoryName: 'アニメ配信・放送ガイド' },
+  { id: 'game-popular', label: '配信人気ゲーム', icon: '🎮', categoryName: '配信人気ゲーム' },
+  { id: 'game-gems', label: '隠れた名作・セール', icon: '✨', categoryName: '隠れた名作・面白いゲーム' },
+  { id: 'pokeca-hub', label: 'ポケカ(ゲーム統合)', icon: '🃏', categoryName: '高額ランキング' },
 ] as const;
 
 export const FEATURED_MENU_ITEMS: readonly NavMenuItem[] = [
   {
-    id: 'history',
-    label: '高額カード史',
-    icon: '📜',
-    categoryName: '高額カード史・解説',
-    badge: '特集',
-  },
-  {
-    id: 'daily',
-    label: '市況レポート',
+    id: 'weekly-wrapup',
+    label: '週次まとめ',
     icon: '📊',
-    categoryName: '市況レポート',
-    badge: 'DATA',
+    categoryName: '週次トレンドまとめ',
+    badge: 'CROSS',
   },
   {
-    id: 'official',
-    label: '公式カード検索(テキスト)',
-    icon: '🔗',
-    url: 'https://www.pokemon-card.com/card-search/',
-    badge: '公式',
-    external: true,
+    id: 'game-want',
+    label: '新作・体験版',
+    icon: '🆕',
+    categoryName: 'やってみたい新作・体験版',
+    badge: '注目',
+  },
+  {
+    id: 'pokeca-ranking',
+    label: 'ポケカ高額TOP',
+    icon: '💎',
+    categoryName: '高額ランキング',
+    badge: 'TCG',
+  },
+  {
+    id: 'pokeca-deck',
+    label: 'ポケカデッキ構築',
+    icon: '⚔️',
+    categoryName: 'デッキ構築コスト',
+    badge: 'TCG',
+  },
+  {
+    id: 'pokeca-catalyst',
+    label: 'ポケカ注目予兆',
+    icon: '📈',
+    categoryName: '注目銘柄・高騰予兆',
+    badge: 'TCG',
   },
 ] as const;
 
@@ -585,6 +600,8 @@ body {
 export function buildAffiliateSidebarWidgetHtml(
   config: AffiliateConfig = EMPTY_AFFILIATE_CONFIG,
 ): string {
+  const vodOffers = getVodAffiliateOffers(config);
+  const gameGearOffers = getGamingGearOffers(config);
   const buybackOffers = getBuybackAffiliateOffers(config);
   const gearOffers = getProtectionGearOffers(config, 'collectible');
   const cardSearchYahoo = wrapYahooAffiliateUrl(
@@ -592,6 +609,21 @@ export function buildAffiliateSidebarWidgetHtml(
     config,
   );
   const cardSearchAmazon = buildAffiliateAmazonUrl('ポケモンカード シングル 高額', config);
+
+  const vodItemsHtml = vodOffers
+    .map(
+      (vod) =>
+        `<a href="${escapeHtml(vod.url)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="display:block;padding:7px 9px;margin-bottom:6px;background:#ffffff;border:1px solid #c7d2fe;border-radius:6px;text-decoration:none;color:#0f172a;"><div style="font-size:12px;font-weight:800;color:#4338ca;">▶ ${escapeHtml(vod.name)}</div><div style="font-size:10.5px;color:#475569;margin-top:2px;">${escapeHtml(vod.badge)}</div></a>`,
+    )
+    .join('\n  ');
+
+  const gameGearHtml = gameGearOffers
+    .slice(0, 2)
+    .map(
+      (gear) =>
+        `<div style="padding:7px 9px;margin-bottom:6px;background:#ffffff;border:1px solid #bae6fd;border-radius:6px;"><div style="font-size:11.5px;font-weight:700;color:#0f172a;margin-bottom:4px;">${escapeHtml(gear.name)}</div><div style="display:flex;gap:5px;"><a href="${escapeHtml(gear.amazonUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="flex:1;text-align:center;padding:3px 0;background:#fffbeb;color:#b45309;border:1px solid #fcd34d;border-radius:4px;font-size:10.5px;font-weight:700;text-decoration:none;">Amazon</a><a href="${escapeHtml(gear.yahooUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="flex:1;text-align:center;padding:3px 0;background:#fef2f2;color:#b91c1c;border:1px solid #fca5a5;border-radius:4px;font-size:10.5px;font-weight:700;text-decoration:none;">Yahoo!</a></div></div>`,
+    )
+    .join('\n  ');
 
   const buybackItemsHtml = buybackOffers
     .map((offer) => {
@@ -611,7 +643,11 @@ export function buildAffiliateSidebarWidgetHtml(
 
   return `<div class="pk-affiliate-widget" style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:12px;font-family:sans-serif;">
   <div style="font-size:10px;color:#64748b;margin-bottom:6px;">※PR（アフィリエイト広告を含みます）</div>
-  <div style="font-size:13px;font-weight:800;color:#0f172a;border-left:4px solid #f59e0b;padding-left:8px;margin-bottom:8px;">💰 おすすめポケカ宅配買取</div>
+  <div style="font-size:13px;font-weight:800;color:#0f172a;border-left:4px solid #6366f1;padding-left:8px;margin-bottom:8px;">📺 アニメ配信VOD（見逃し視聴）</div>
+  ${vodItemsHtml}
+  <div style="font-size:13px;font-weight:800;color:#0f172a;border-left:4px solid #0284c7;padding-left:8px;margin:12px 0 8px 0;">🎮 ゲーム・配信向け周辺機器</div>
+  ${gameGearHtml}
+  <div style="font-size:13px;font-weight:800;color:#0f172a;border-left:4px solid #f59e0b;padding-left:8px;margin:12px 0 8px 0;">💰 ポケカ宅配買取（ゲーム統合）</div>
   ${buybackItemsHtml}
   <div style="font-size:13px;font-weight:800;color:#0f172a;border-left:4px solid #2563eb;padding-left:8px;margin:12px 0 8px 0;">🛒 ECモールで最安カードを探す</div>
   <div style="display:flex;gap:6px;margin-bottom:12px;">

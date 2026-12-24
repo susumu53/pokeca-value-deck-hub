@@ -27,6 +27,31 @@ export interface AffiliateConfig {
     cardbellUrl: string;
     cardbellBeaconUrl?: string;
   };
+  vod?: {
+    dmmTvUrl: string;
+    uNextUrl: string;
+    dAnimeUrl: string;
+    primeVideoUrl: string;
+  };
+}
+
+export interface VodAffiliateOffer {
+  id: 'dmmtv' | 'unext' | 'danime' | 'prime';
+  name: string;
+  badge: string;
+  strength: string;
+  ctaLabel: string;
+  url: string;
+  isAffiliateActive: boolean;
+}
+
+export interface GamingGearOffer {
+  id: string;
+  name: string;
+  badge: string;
+  description: string;
+  amazonUrl: string;
+  yahooUrl: string;
 }
 
 export interface CardAffiliateLinks {
@@ -79,6 +104,12 @@ export const EMPTY_AFFILIATE_CONFIG: AffiliateConfig = {
   shops: {
     cardbellUrl: '',
     cardbellBeaconUrl: '',
+  },
+  vod: {
+    dmmTvUrl: '',
+    uNextUrl: '',
+    dAnimeUrl: '',
+    primeVideoUrl: '',
   },
 };
 
@@ -145,6 +176,16 @@ export function loadAffiliateConfig(
       cardbellBeaconUrl:
         cleanStr(env.AFFILIATE_SHOP_CARDBELL_BEACON_URL) ||
         cleanStr(fileCfg.shops?.cardbellBeaconUrl),
+    },
+    vod: {
+      dmmTvUrl:
+        cleanStr(env.AFFILIATE_VOD_DMMTV_URL) || cleanStr(fileCfg.vod?.dmmTvUrl),
+      uNextUrl:
+        cleanStr(env.AFFILIATE_VOD_UNEXT_URL) || cleanStr(fileCfg.vod?.uNextUrl),
+      dAnimeUrl:
+        cleanStr(env.AFFILIATE_VOD_DANIME_URL) || cleanStr(fileCfg.vod?.dAnimeUrl),
+      primeVideoUrl:
+        cleanStr(env.AFFILIATE_VOD_PRIME_URL) || cleanStr(fileCfg.vod?.primeVideoUrl),
     },
   };
 }
@@ -411,4 +452,111 @@ export function getProtectionGearOffers(
       config,
     ),
   }));
+}
+
+export function getVodAffiliateOffers(config: AffiliateConfig): VodAffiliateOffer[] {
+  const vod = config.vod ?? { dmmTvUrl: '', uNextUrl: '', dAnimeUrl: '', primeVideoUrl: '' };
+  return [
+    {
+      id: 'unext',
+      name: 'U-NEXT',
+      badge: '見放題作品数トップ級',
+      strength: '最新アニメから劇場版・過去名作まで幅広くカバーし、原作コミックの同時購入にも対応。',
+      ctaLabel: 'U-NEXTで配信を確認',
+      url: vod.uNextUrl || 'https://video.unext.jp/',
+      isAffiliateActive: Boolean(vod.uNextUrl),
+    },
+    {
+      id: 'danime',
+      name: 'dアニメストア',
+      badge: 'アニメ特化・コスパ',
+      strength: '地上波同時・最速先行配信に強く、今期アニメの追いかけ視聴をコスパ良く楽しみたい方向け。',
+      ctaLabel: 'dアニメストアで確認',
+      url: vod.dAnimeUrl || 'https://animestore.docomo.ne.jp/',
+      isAffiliateActive: Boolean(vod.dAnimeUrl),
+    },
+    {
+      id: 'dmmtv',
+      name: 'DMM TV',
+      badge: '新作アニメ網羅・低価格',
+      strength: '新作テレビアニメの見放題網羅性が高く、声優番組や2.5次元作品もまとめて視聴可能。',
+      ctaLabel: 'DMM TVで配信を確認',
+      url: vod.dmmTvUrl || 'https://tv.dmm.com/vod/',
+      isAffiliateActive: Boolean(vod.dmmTvUrl),
+    },
+    {
+      id: 'prime',
+      name: 'Amazon Prime Video',
+      badge: '独占配信あり',
+      strength: '独占見放題タイトルや劇場アニメが充実し、Prime会員特典とあわせて手軽に利用可能。',
+      ctaLabel: 'Prime Videoで確認',
+      url: vod.primeVideoUrl || 'https://www.amazon.co.jp/Prime-Video/',
+      isAffiliateActive: Boolean(vod.primeVideoUrl),
+    },
+  ];
+}
+
+export function getGamingGearOffers(config: AffiliateConfig): GamingGearOffer[] {
+  const specs = [
+    {
+      id: 'gaming-headset',
+      name: 'ゲーミングヘッドセット（定位感・軽量）',
+      badge: 'FPS・配信視聴',
+      description: '足音や演出音をクリアに聴き取れる定番ヘッドセット。長時間プレイでも疲れにくいモデルを比較。',
+      keyword: 'ゲーミングヘッドセット 軽量 FPS',
+    },
+    {
+      id: 'pc-controller',
+      name: 'PC / Switch対応 ワイヤレスコントローラー',
+      badge: 'Steam推奨',
+      description: 'アクション・RPG・インディー名作を快適に遊ぶための定番ゲームパッド。',
+      keyword: 'Steam コントローラー ワイヤレス',
+    },
+    {
+      id: 'nvme-ssd',
+      name: 'NVMe M.2 SSD（ゲーム容量拡張）',
+      badge: 'ロード高速化',
+      description: '大型新作・体験版のインストール容量不足と読み込み時間を一気に改善する高速SSD。',
+      keyword: 'NVMe SSD 2TB ヒートシンク ゲーム',
+    },
+  ];
+
+  return specs.map((item) => ({
+    id: item.id,
+    name: item.name,
+    badge: item.badge,
+    description: item.description,
+    amazonUrl: buildAffiliateAmazonUrl(item.keyword, config),
+    yahooUrl: wrapYahooAffiliateUrl(
+      `https://shopping.yahoo.co.jp/search?p=${encodeURIComponent(item.keyword)}`,
+      config,
+    ),
+  }));
+}
+
+/**
+ * Rakuten Web Service Terms Art. 10 compliant isolated product block:
+ * Contains ONLY Rakuten affiliate link — NEVER mixes Amazon/Yahoo links in the same card.
+ */
+export function buildIsolatedRakutenSectionHtml(
+  title: string,
+  keyword: string,
+  config: AffiliateConfig,
+): string {
+  const escape = (s: string) =>
+    s
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  const rakutenUrl = wrapRakutenAffiliateUrl(
+    `https://search.rakuten.co.jp/search/mall/${encodeURIComponent(keyword)}/`,
+    config,
+  );
+  return `<div data-affiliate-isolated="rakuten" style="margin:16px 0;padding:12px 14px;background:#fff5f5;border:1px solid #fecaca;border-left:4px solid #bf0000;border-radius:8px;">
+  <div style="font-size:11px;font-weight:700;color:#991b1b;margin-bottom:4px;">PR / 楽天市場 専用検索枠（他社EC非混載）</div>
+  <div style="font-size:13.5px;font-weight:800;color:#1e293b;margin-bottom:8px;">${escape(title)}</div>
+  <a href="${escape(rakutenUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="display:inline-block;padding:7px 16px;background:#bf0000;color:#ffffff;border-radius:6px;font-size:12.5px;font-weight:700;text-decoration:none;">楽天市場で「${escape(keyword)}」を探す</a>
+</div>`;
 }

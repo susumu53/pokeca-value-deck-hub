@@ -19,5 +19,11 @@
   "shops": {
     "cardbellUrl": "https://px.a8.net/svt/ejp?a8mat=4BIINW+9K4S5E+49YI+BZGEQ",
     "cardbellBeaconUrl": "https://www10.a8.net/0.gif?a8mat=4BIINW+9K4S5E+49YI+BZGEQ"
+  },
+  "vod": {
+    "dmmTvUrl": "",
+    "uNextUrl": "",
+    "dAnimeUrl": "",
+    "primeVideoUrl": ""
   }
 }

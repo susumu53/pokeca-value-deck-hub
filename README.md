@@ -1,119 +1,57 @@
-# Pokeca Asset Research & Livedoor Auto-Publisher
+# アニメ × ゲーム（配信トレンド・ポケカ統合）Livedoor 自動投稿エンジン
 
-ポケモンカードを**「現物オルタナティブ資産」**として定量評価（Bid/Askスプレッド、実質換金率、ボラティリティ、最大下落率、鑑定プレミアム倍率、出口別手取り差）し、**Livedoor ブログ（[`https://pokmon.doorblog.jp/`](https://pokmon.doorblog.jp/) / BlogID: `ranking000-kmxqorh8`）へ AtomPub API 経由で自動投稿**するためのリサーチ＆公開エンジンです。
+[`https://pokmon.doorblog.jp/`](https://pokmon.doorblog.jp/)（BlogID: `ranking000-kmxqorh8`）を、既存ポケカURL・10カテゴリ・Secretsを保全したまま **「アニメ × ゲーム（配信者話題起点＋ポケカ・TCG統合）」総合エンタメブログ** へ再構築・自動運用するリポジトリです。
 
-## 主な特徴
+## 投稿スケジュール（1日2回・GitHub Actions）
 
-- **金融指標エンジン (`src/lib/financialMetrics.ts`)**
-  - ショップ売値（Ask）・フリマ中央値（Mid）・店舗最高買取額（Bid）の3軸から、**Bid/Askスプレッド率**・**実質換金率（Bid/Ask）**・**30日ボラティリティ**・**最大下落率（MDD）**を算出。
-  - PSA10 / ARS10 / ARS10+ / BGS10 の鑑定プレミアム倍率と想定鑑定コスト控除後の理論裁定余地を評価。
-  - Limitless TCG の大会メタ採用シェアとレギュレーション残存期間（`H / I / J`）による償還リスク分類。
-- **7種の金融記事ラインナップ（曜日自動ローテーション）＋ 総合情報ダイジェスト**
-  - 月: `high-value-ranking`（`高額ランキング`）— 未鑑定・PSA10・ARS10+・欧州Cardmarket比較TOP10
-  - 火: `spread-exit`（`スプレッド・出口戦略`）— 売値と買値ギャップ・換金率＆フリマ6社手取り比較
-  - 水: `grading-spread`（`鑑定・プレミアム分析`）— PSA10 / ARS10+ 倍率＆鑑定コスト損益分岐点
-  - 木: `catalyst-watchlist`（`注目銘柄・高騰予兆`）— 大会シェア×在庫薄×欧州価格差×多系統RSSの4重シグナル
-  - 金: `deck-cost-analysis`（`デッキ構築コスト`）— 環境上位デッキの最安通常版 vs フルレート予算比較
-  - 土: `card-valuation`（`個別銘柄分析`）— 単一カードの徹底バリュエーション（`data/publish-history.json` 自動巡回）
-  - 日: `asset-history`（`高額カード史・解説`）— 過去高額化した銘柄の5大要因と現行相場への教訓
-  - 随時（手動/CLI指定）: `intel-digest`（`ニュース・環境まとめ`）— 国内外11媒体RSS/Atom・公式お知らせ・海外メタ・注目相場を1記事に集約
-  - 随時（手動/CLI指定）: `deck-guide`（`デッキ解説・構築ガイド`）— 5段階構成（結論→構築意図・超幾何分布確率・不採用理由→初手妥協ライン→サイドプラン・リソース・負け筋ケア→構造別対面）＋全60枚配置学順＆優先度別カード購入リンクを自動生成（`--deck=<slug>` で指定または自動巡回）
-- **国内外11媒体 多系統RSS/Atomインテリジェンス (`scripts/sync-feeds.mjs` / `src/lib/feedParserCore.mjs`)**
-  - RSS 2.0 / RDF (RSS 1.0) / Shopify Atom / GoogleニュースRSSを統合し、ポケカ公式・ポケカ飯・ポケカブック・ポケカードラボ・晴れる屋2・4Gamer・インサイド・GAME Watch・ポケカ総合ニュース・note・PokéBeach（Cloudflare 403時自動フォールバック）を巡回。
-  - 「ポケポケ」・競艇等スパム・法務NG語句を自動除外し、URL/タイトル重複排除後に `src/data/liveFeedsSnapshot.json` へ蓄積。
-- **独自の日次価格ログ蓄積 (`data/daily-price-log.json`)**
-  - `npm.cmd run sync:log`（または `sync:all`）で Yahoo!実測価格・在庫数・TCGdex欧州相場を日次蓄積（最大90日）。
-- **ハイブリッド記事生成 (`src/blog/geminiEnhancer.ts`)**
-  - 価格・表・チャート・PR表記・免責はTypeScriptで100%厳密生成。
-  - `GEMINI_API_KEY` が設定されている場合のみ市況解説コラムを Gemini API で補強し、未設定またはAPI異常時は費用0円のルールベース解説へ自動フォールバックします。
-- **法務・コンプライアンス自動検証 (`src/blog/compliance.ts`)**
-  - 景品表示法（ステマ規制）PR表記・金商法配慮免責・公式画像非転載・断定煽り表現ブロックを投稿前に自動検証します。
+### 朝便（JST 08:00 / UTC `0 23 * * *` / `--slot=morning`）— アニメ＆総合軸
+- 月・水：`anime-morning-digest`（`アニメ最新ニュース`）
+- 火：`anime-composite-ranking`（`今期アニメランキング` — ベイズ平均×Zスコア統合TOP10）
+- 木：`anime-vod-broadcast-guide`（`アニメ配信・放送ガイド` — しょぼいカレンダー×VOD4社比較）
+- 金：`upcoming-anime-watchlist`（`アニメ最新ニュース` — 新番組・最終回＆次期注目作）
+- 土：`anime-niconico-netflix-trend`（`アニメ話題・トレンド` — ニコニコ熱量×Netflix週間Top 10）
+- 日：`weekly-anime-game-wrapup`（`週次トレンドまとめ` — アニメ×ゲーム×ポケカ横断）
 
----
+### 夜便（JST 20:00 / UTC `0 11 * * *` / `--slot=evening`）— ゲーム統合軸（配信者起点＋ポケカ統合）
+- 月：`game-streamer-popular`（`配信人気ゲーム` — 案件ノイズ除去×Steam実同接＋YouTube独立枠）
+- 火：`game-hidden-gems-and-sales`（`隠れた名作・面白いゲーム` — Steam `appreviewhistogram` 好評率×セール）
+- 水：`game-pokeca-market`（**ポケカ統合枠①**：`high-value-ranking` → `catalyst-watchlist` → `grading-spread` → `spread-exit`）
+- 木：`game-want-to-play-radar`（`やってみたい新作・体験版` — 体験版・近日登場・メディア初報）
+- 金：`game-streamer-buzz-digest`（`隠れた名作・面白いゲーム` — 週末プレイ向け配信・ニコニコ実況・セール）
+- 土：`game-pokeca-deck`（**ポケカ統合枠②**：`deck-cost-analysis` → `deck-guide` → `intel-digest`）
+- 日：`game-pokeca-spotlight`（**ポケカ統合枠③**：`card-valuation` → `asset-history` → `high-value-report`）
 
-## GitHub Actions による毎日自動投稿（JST 08:00・推奨）
+従来のポケカ12種も `--type=<旧種別>` 指定で引き続き個別実行できます。
 
-Livedoor AtomPub API は海外クラウドIP制限がないため、GitHub Actions（`.github/workflows/livedoor-auto-publish.yml`）から PC の電源状態に関係なく毎日自動投稿できます。
+## 2026年API規約・著作権ガードレール
+- **YouTube Data API v3 / 無料RSS**：`search.list` 不使用、無料RSS（0ユニット）＋任意 `videos.list` 50件一括照会。配信者間合算・他プラットフォーム合算スコアを禁止し、`data-youtube-section="standalone"` で独立表示（30暦日TTL管理）。
+- **Twitch Helix API**：個別配信生データを24時間超保持せず、ゲーム単位の匿名集計サマリーのみ保存。
+- **Annict API**：画像URLを保存・転載せず統計データのみ利用（2026年10月規約改定準拠）。
+- **しょぼいカレンダー**：並列禁止・直列1.25秒以上待機・独自UA（`AnimeGameBlogBot/1.0 (+https://pokmon.doorblog.jp/)`）・障害時キャッシュ保持。
+- **Steam公式API群**：`appreviews?json=1`（HTML返却）を避け、クリーンなJSON `appreviewhistogram` を採用。価格は1/100円単位を正確換算。
+- **楽天規約第10条**：楽天商品検索枠は他社ECリンク非混載の独立ブロック（`data-affiliate-isolated="rakuten"`）。
 
-GitHub リポジトリの `Settings > Secrets and variables > Actions` に以下を登録してください：
+## GitHub Secrets / Variables
+- **既存必須**：`LIVEDOOR_ID`, `LIVEDOOR_API_KEY`
+- **既存任意**：`LIVEDOOR_BLOG_ID`, `LIVEDOOR_BLOG_URL`, `GEMINI_API_KEY`, `YAHOO_APP_ID`, `VALUECOMMERCE_SID`, `VALUECOMMERCE_PID`, `RAKUTEN_AFFILIATE_ID`, `AMAZON_ASSOCIATE_TAG`, `AFFILIATE_BUYBACK_*`, `AFFILIATE_SHOP_*`
+- **新規任意（未設定でも稼働可）**：`ANNICT_ACCESS_TOKEN`, `TWITCH_CLIENT_ID`, `TWITCH_CLIENT_SECRET`, `YOUTUBE_API_KEY`, `KICK_CLIENT_ID`, `KICK_CLIENT_SECRET`, `AFFILIATE_VOD_DMMTV_URL`, `AFFILIATE_VOD_UNEXT_URL`, `AFFILIATE_VOD_DANIME_URL`, `AFFILIATE_VOD_PRIME_URL`, `RAKUTEN_APP_ID`, Variables `ENABLE_ANILIST` / `ENABLE_IGDB`（既定 `false`）
 
-- **必須**: `LIVEDOOR_ID`（ライブドアID）, `LIVEDOOR_API_KEY`（管理画面で発行した AtomPub APIキー）
-- **設定済み/任意**: `LIVEDOOR_BLOG_ID`（既定 `ranking000-kmxqorh8`）, `LIVEDOOR_BLOG_URL`（既定 `https://pokmon.doorblog.jp/`）, `GEMINI_API_KEY`, `YAHOO_APP_ID`, `YAHOO_REFERER`, `VALUECOMMERCE_SID`, `VALUECOMMERCE_PID`, `NEXT_PUBLIC_AMAZON_ASSOCIATE_TAG`
-
-Actions タブの `Livedoor Auto Publish Pokeca Financial Blog` → `Run workflow` から手動で記事種別や `dry-run` / `draft` / `publish` を指定してテスト実行も可能です。
-
----
-
-## ローカル PC セットアップ＆実行手順（Windows PowerShell / `.bat`）
-
-### 1. 依存パッケージのインストール
-```powershell
-npm.cmd install
-```
-
-### 2. `.env.local` の設定
-`.env.example` を参考に、`.env.local` へ Livedoor 認証情報を追記してください（既存の `YAHOO_APP_ID` 等がある場合は消さずに追記してください）。
-
-```env
-LIVEDOOR_BLOG_ID=ranking000-kmxqorh8
-LIVEDOOR_BLOG_URL=https://pokmon.doorblog.jp/
-LIVEDOOR_ID=あなたのlivedoor ID
-LIVEDOOR_API_KEY=あなたのAtomPub用APIキー
-
-# 任意（未設定でも0円ルールベース解説で動作します）
-GEMINI_API_KEY=
-```
-
-### 3. AtomPub 接続テスト
-```powershell
-npm.cmd run livedoor:check
-```
-またはプロジェクト直下の `ポケカ接続テスト.bat` をダブルクリックします。
-
-### 4. ローカルHTMLプレビュー生成（投稿なし）
-```powershell
-npm.cmd run blog:generate -- --type=auto
-npm.cmd run blog:generate -- --type=intel-digest --no-ai
-npm.cmd run blog:generate -- --type=deck-guide --deck=dragapult-ex --no-ai
-npm.cmd run blog:generate -- --type=card-valuation --card=sv8a-217-umbreon-sar
-```
-`--no-ai` を付与すると Gemini API を呼ばず、トークン消費ゼロのルールベース解説のみで高速生成します。
-生成されたHTMLは `preview/latest-article.html` に保存され、ブラウザで確認できます。
-
-### 5. Livedoor への手動投稿・ローカル定時実行
-```powershell
-# 送信直前までの完全シミュレーション（投稿しない）
-npm.cmd run blog:publish -- --dry-run
-
-# 下書き保存（draft）として送信
-npm.cmd run blog:publish -- --draft
-
-# 即時公開（デフォルト publish=true）
-npm.cmd run blog:publish
-
-# 最新データの同期を実行してから即時公開
-npm.cmd run blog:auto
-```
-ローカルからワンクリックで投稿したい場合は `ポケカブログ自動投稿.bat`、PC側でも毎日 08:00 に実行したい場合は `毎日自動投稿を登録.bat` を使用できます。
-
----
-
-## ホームページ風メニュー・デザイン適用 (`templates/`)
-
-```powershell
-# 最新カテゴリURLを取得してメニュータグ・CSSを再生成
-npm.cmd run blog:menu
-```
-
-生成されたファイルをライブドアブログ管理画面へ貼り付けると、ホームページ風の2段グローバルメニューが有効になります：
-1. **PC用CSS**: `デザイン/PC` > `カスタマイズ` > `スタイルシート(CSS)` の最下部に `templates/blog_custom_style.css` を追記
-2. **PC用メニューHTML**: `デザイン/PC` > `カスタマイズ` の「トップページ」「個別記事ページ」「カテゴリアーカイブ」にあるブログタイトル直下へ `templates/global_nav_menu.html` を貼付
-3. **スマホ用メニューHTML**: `デザイン/スマホ` > `レイアウト` > 上部フリーエリアへ `templates/mobile_header_menu.html` を貼付
-
----
-
-## テスト・検証コマンド
+## ローカル実行コマンド
 ```powershell
 npm.cmd test
 npm.cmd run lint
+npm.cmd run sync:all
+npm.cmd run blog:generate -- --type=anime-composite-ranking --no-ai
+npm.cmd run blog:generate -- --type=game-streamer-popular --no-ai
+npm.cmd run blog:publish -- --slot=morning --no-ai --dry-run
+npm.cmd run blog:publish -- --slot=evening --no-ai --dry-run
+npm.cmd run blog:menu
 ```
+
+## Livedoor 管理画面リブランディング チェックリスト
+1. ブログタイトル・説明文を「アニメ × ゲーム（配信トレンド・ポケカ統合）」向けに更新。
+2. `templates/blog_custom_style.css` / `global_nav_menu.html` / `mobile_header_menu.html` / `affiliate_sidebar_widget.html` を反映。
+3. **プライバシーポリシー・外部API出典表記・権利者削除要請窓口** の固定案内ページを設置。
+4. 新規カテゴリ初回投稿後に `npm.cmd run blog:menu` を再実行し、`cat_*.html` リンクを確定させる。
+
+設計書・実装計画書は `docs/plans/2026-12-24-pokmon-anime-game-rebuild-*.md` を参照してください。
