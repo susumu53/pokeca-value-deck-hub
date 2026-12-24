@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T03:10:42.909Z",
+  "updatedAt": "2026-12-24T03:03:25.743Z",
   "cards": {
     "sv8a-217-umbreon-sar": [
       {
@@ -78,6 +78,13 @@
         "stockCount": 4,
         "cardmarketTrendEur": 226.84,
         "sourceType": "yahoo_api"
+      },
+      {
+        "date": "2026-12-24",
+        "shopMinPrice": 44000,
+        "stockCount": 4,
+        "cardmarketTrendEur": 225.52,
+        "sourceType": "yahoo_api"
       }
     ],
     "sv8-132-pikachu-sar": [
@@ -153,6 +160,13 @@
       },
       {
         "date": "2026-12-23",
+        "shopMinPrice": 64600,
+        "stockCount": 3,
+        "cardmarketTrendEur": 240.8,
+        "sourceType": "yahoo_api"
+      },
+      {
+        "date": "2026-12-24",
         "shopMinPrice": 64600,
         "stockCount": 3,
         "cardmarketTrendEur": 240.8,
@@ -236,6 +250,13 @@
         "stockCount": 2,
         "cardmarketTrendEur": 680.55,
         "sourceType": "yahoo_api"
+      },
+      {
+        "date": "2026-12-24",
+        "shopMinPrice": 235200,
+        "stockCount": 2,
+        "cardmarketTrendEur": 680.55,
+        "sourceType": "yahoo_api"
       }
     ],
     "sv9-126-lillies-clefairy-sar": [
@@ -311,6 +332,13 @@
       },
       {
         "date": "2026-12-23",
+        "shopMinPrice": 20000,
+        "stockCount": 7,
+        "cardmarketTrendEur": 94.63,
+        "sourceType": "yahoo_api"
+      },
+      {
+        "date": "2026-12-24",
         "shopMinPrice": 20000,
         "stockCount": 7,
         "cardmarketTrendEur": 94.63,
@@ -394,6 +422,13 @@
         "stockCount": 6,
         "cardmarketTrendEur": 27.28,
         "sourceType": "yahoo_api"
+      },
+      {
+        "date": "2026-12-24",
+        "shopMinPrice": 12001,
+        "stockCount": 6,
+        "cardmarketTrendEur": 27.28,
+        "sourceType": "yahoo_api"
       }
     ],
     "sv6-081-dragapult-rr": [
@@ -469,6 +504,13 @@
       },
       {
         "date": "2026-12-23",
+        "shopMinPrice": 90,
+        "stockCount": 6,
+        "cardmarketTrendEur": 0.38,
+        "sourceType": "yahoo_api"
+      },
+      {
+        "date": "2026-12-24",
         "shopMinPrice": 90,
         "stockCount": 6,
         "cardmarketTrendEur": 0.38,
@@ -552,6 +594,13 @@
         "stockCount": 3,
         "cardmarketTrendEur": 11.44,
         "sourceType": "yahoo_api"
+      },
+      {
+        "date": "2026-12-24",
+        "shopMinPrice": 1760,
+        "stockCount": 3,
+        "cardmarketTrendEur": 10.41,
+        "sourceType": "yahoo_api"
       }
     ],
     "sv6a-038-fezandipiti-rr": [
@@ -630,6 +679,13 @@
         "shopMinPrice": 90,
         "stockCount": 8,
         "cardmarketTrendEur": 0.18,
+        "sourceType": "yahoo_api"
+      },
+      {
+        "date": "2026-12-24",
+        "shopMinPrice": 90,
+        "stockCount": 8,
+        "cardmarketTrendEur": 0.21,
         "sourceType": "yahoo_api"
       }
     ],
@@ -710,6 +766,13 @@
         "stockCount": 4,
         "cardmarketTrendEur": 0.35,
         "sourceType": "yahoo_api"
+      },
+      {
+        "date": "2026-12-24",
+        "shopMinPrice": 150,
+        "stockCount": 4,
+        "cardmarketTrendEur": 0.32,
+        "sourceType": "yahoo_api"
       }
     ],
     "sv7a-087-latias-sar": [
@@ -785,6 +848,13 @@
       },
       {
         "date": "2026-12-23",
+        "shopMinPrice": 27600,
+        "stockCount": 1,
+        "cardmarketTrendEur": 134.28,
+        "sourceType": "yahoo_api"
+      },
+      {
+        "date": "2026-12-24",
         "shopMinPrice": 27600,
         "stockCount": 1,
         "cardmarketTrendEur": 134.28,
@@ -868,6 +938,13 @@
         "stockCount": 3,
         "cardmarketTrendEur": 0.42,
         "sourceType": "yahoo_api"
+      },
+      {
+        "date": "2026-12-24",
+        "shopMinPrice": 90,
+        "stockCount": 3,
+        "cardmarketTrendEur": 0.42,
+        "sourceType": "yahoo_api"
       }
     ],
     "sv6-125-ogerpon-teal-sar": [
@@ -947,6 +1024,13 @@
         "stockCount": 4,
         "cardmarketTrendEur": 14.45,
         "sourceType": "yahoo_api"
+      },
+      {
+        "date": "2026-12-24",
+        "shopMinPrice": 1780,
+        "stockCount": 4,
+        "cardmarketTrendEur": 14.79,
+        "sourceType": "yahoo_api"
       }
     ],
     "sv5k-053-raging-bolt-rr": [
@@ -1022,6 +1106,13 @@
       },
       {
         "date": "2026-12-23",
+        "shopMinPrice": 90,
+        "stockCount": 3,
+        "cardmarketTrendEur": 0.3,
+        "sourceType": "yahoo_api"
+      },
+      {
+        "date": "2026-12-24",
         "shopMinPrice": 90,
         "stockCount": 3,
         "cardmarketTrendEur": 0.3,
@@ -1105,6 +1196,13 @@
         "stockCount": 10,
         "cardmarketTrendEur": 42.08,
         "sourceType": "yahoo_api"
+      },
+      {
+        "date": "2026-12-24",
+        "shopMinPrice": 5580,
+        "stockCount": 10,
+        "cardmarketTrendEur": 43.35,
+        "sourceType": "yahoo_api"
       }
     ],
     "sv9-061-ns-zoroark-rr": [
@@ -1180,6 +1278,13 @@
       },
       {
         "date": "2026-12-23",
+        "shopMinPrice": 119,
+        "stockCount": 4,
+        "cardmarketTrendEur": 0.24,
+        "sourceType": "yahoo_api"
+      },
+      {
+        "date": "2026-12-24",
         "shopMinPrice": 119,
         "stockCount": 4,
         "cardmarketTrendEur": 0.24,
@@ -1263,6 +1368,13 @@
         "stockCount": 5,
         "cardmarketTrendEur": 34.65,
         "sourceType": "yahoo_api"
+      },
+      {
+        "date": "2026-12-24",
+        "shopMinPrice": 6000,
+        "stockCount": 5,
+        "cardmarketTrendEur": 34.65,
+        "sourceType": "yahoo_api"
       }
     ],
     "sv2d-096-iono-sar": [
@@ -1342,6 +1454,13 @@
         "stockCount": 9,
         "cardmarketTrendEur": 35.37,
         "sourceType": "yahoo_api"
+      },
+      {
+        "date": "2026-12-24",
+        "shopMinPrice": 5780,
+        "stockCount": 9,
+        "cardmarketTrendEur": 31.83,
+        "sourceType": "yahoo_api"
       }
     ],
     "sv5k-095-raging-bolt-sar": [
@@ -1417,6 +1536,13 @@
       },
       {
         "date": "2026-12-23",
+        "shopMinPrice": 5090,
+        "stockCount": 2,
+        "cardmarketTrendEur": 30.42,
+        "sourceType": "yahoo_api"
+      },
+      {
+        "date": "2026-12-24",
         "shopMinPrice": 5090,
         "stockCount": 2,
         "cardmarketTrendEur": 30.42,
@@ -1500,6 +1626,13 @@
         "stockCount": 6,
         "cardmarketTrendEur": 2.08,
         "sourceType": "yahoo_api"
+      },
+      {
+        "date": "2026-12-24",
+        "shopMinPrice": 540,
+        "stockCount": 6,
+        "cardmarketTrendEur": 2.08,
+        "sourceType": "yahoo_api"
       }
     ],
     "sv5k-063-poffin-u": [
@@ -1575,6 +1708,13 @@
       },
       {
         "date": "2026-12-23",
+        "shopMinPrice": 130,
+        "stockCount": 3,
+        "cardmarketTrendEur": 0.05,
+        "sourceType": "yahoo_api"
+      },
+      {
+        "date": "2026-12-24",
         "shopMinPrice": 130,
         "stockCount": 3,
         "cardmarketTrendEur": 0.05,
@@ -1658,6 +1798,13 @@
         "stockCount": 2,
         "cardmarketTrendEur": 0.05,
         "sourceType": "yahoo_api"
+      },
+      {
+        "date": "2026-12-24",
+        "shopMinPrice": 390,
+        "stockCount": 2,
+        "cardmarketTrendEur": 0.05,
+        "sourceType": "yahoo_api"
       }
     ],
     "sv8-137-night-stretcher-ur": [
@@ -1737,6 +1884,13 @@
         "stockCount": 2,
         "cardmarketTrendEur": 3.58,
         "sourceType": "yahoo_api"
+      },
+      {
+        "date": "2026-12-24",
+        "shopMinPrice": 1250,
+        "stockCount": 2,
+        "cardmarketTrendEur": 3.7,
+        "sourceType": "yahoo_api"
       }
     ],
     "sv4k-060-earthen-vessel-u": [
@@ -1812,6 +1966,13 @@
       },
       {
         "date": "2026-12-23",
+        "shopMinPrice": 50,
+        "stockCount": 2,
+        "cardmarketTrendEur": 0.06,
+        "sourceType": "yahoo_api"
+      },
+      {
+        "date": "2026-12-24",
         "shopMinPrice": 50,
         "stockCount": 2,
         "cardmarketTrendEur": 0.06,
@@ -1895,6 +2056,13 @@
         "stockCount": null,
         "cardmarketTrendEur": 2.1,
         "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 2.1,
+        "sourceType": "tcgdex"
       }
     ],
     "sv6a-087-fezandipiti-sar": [
@@ -1970,6 +2138,13 @@
       },
       {
         "date": "2026-12-23",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 6.04,
+        "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
         "shopMinPrice": null,
         "stockCount": null,
         "cardmarketTrendEur": 6.04,
@@ -2053,6 +2228,13 @@
         "stockCount": null,
         "cardmarketTrendEur": 0.03,
         "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.03,
+        "sourceType": "tcgdex"
       }
     ],
     "m1s-045-mega-kangaskhan-rr": [
@@ -2128,6 +2310,13 @@
       },
       {
         "date": "2026-12-23",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.03,
+        "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
         "shopMinPrice": null,
         "stockCount": null,
         "cardmarketTrendEur": 0.03,
@@ -2211,6 +2400,13 @@
         "stockCount": null,
         "cardmarketTrendEur": 1.27,
         "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 1.27,
+        "sourceType": "tcgdex"
       }
     ],
     "sv5m-052-prime-catcher-ace": [
@@ -2286,6 +2482,13 @@
       },
       {
         "date": "2026-12-23",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.13,
+        "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
         "shopMinPrice": null,
         "stockCount": null,
         "cardmarketTrendEur": 0.13,
@@ -2369,6 +2572,13 @@
         "stockCount": null,
         "cardmarketTrendEur": 0.04,
         "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.04,
+        "sourceType": "tcgdex"
       }
     ],
     "sv5a-056-hyper-aroma-ace": [
@@ -2444,6 +2654,13 @@
       },
       {
         "date": "2026-12-23",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.05,
+        "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
         "shopMinPrice": null,
         "stockCount": null,
         "cardmarketTrendEur": 0.05,
@@ -2527,6 +2744,13 @@
         "stockCount": null,
         "cardmarketTrendEur": 0.03,
         "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.03,
+        "sourceType": "tcgdex"
       }
     ],
     "sv6-130-poffin-ur": [
@@ -2602,6 +2826,13 @@
       },
       {
         "date": "2026-12-23",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 105.29,
+        "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
         "shopMinPrice": null,
         "stockCount": null,
         "cardmarketTrendEur": 105.29,
@@ -2685,6 +2916,13 @@
         "stockCount": null,
         "cardmarketTrendEur": 0.1,
         "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.1,
+        "sourceType": "tcgdex"
       }
     ],
     "m1l-061-lillie-determination-u": [
@@ -2760,6 +2998,13 @@
       },
       {
         "date": "2026-12-23",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.04,
+        "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
         "shopMinPrice": null,
         "stockCount": null,
         "cardmarketTrendEur": 0.04,
@@ -2843,6 +3088,13 @@
         "stockCount": 7,
         "cardmarketTrendEur": 0.07,
         "sourceType": "yahoo_api"
+      },
+      {
+        "date": "2026-12-24",
+        "shopMinPrice": 30,
+        "stockCount": 7,
+        "cardmarketTrendEur": 0.07,
+        "sourceType": "yahoo_api"
       }
     ],
     "sv6-080-doronchi-u": [
@@ -2918,6 +3170,13 @@
       },
       {
         "date": "2026-12-23",
+        "shopMinPrice": 10,
+        "stockCount": 6,
+        "cardmarketTrendEur": 0.06,
+        "sourceType": "yahoo_api"
+      },
+      {
+        "date": "2026-12-24",
         "shopMinPrice": 10,
         "stockCount": 6,
         "cardmarketTrendEur": 0.06,
@@ -3001,6 +3260,13 @@
         "stockCount": 7,
         "cardmarketTrendEur": 0.06,
         "sourceType": "yahoo_api"
+      },
+      {
+        "date": "2026-12-24",
+        "shopMinPrice": 30,
+        "stockCount": 7,
+        "cardmarketTrendEur": 0.06,
+        "sourceType": "yahoo_api"
       }
     ],
     "sv6a-019-samayouru-u": [
@@ -3076,6 +3342,13 @@
       },
       {
         "date": "2026-12-23",
+        "shopMinPrice": 10,
+        "stockCount": 8,
+        "cardmarketTrendEur": 0.03,
+        "sourceType": "yahoo_api"
+      },
+      {
+        "date": "2026-12-24",
         "shopMinPrice": 10,
         "stockCount": 8,
         "cardmarketTrendEur": 0.03,
@@ -3159,6 +3432,13 @@
         "stockCount": 6,
         "cardmarketTrendEur": 0.12,
         "sourceType": "yahoo_api"
+      },
+      {
+        "date": "2026-12-24",
+        "shopMinPrice": 139,
+        "stockCount": 6,
+        "cardmarketTrendEur": 0.12,
+        "sourceType": "yahoo_api"
       }
     ],
     "sv8a-002-budew-c": [
@@ -3238,6 +3518,13 @@
         "stockCount": null,
         "cardmarketTrendEur": 0.13,
         "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.23,
+        "sourceType": "tcgdex"
       }
     ],
     "sv1s-040-hawlucha-u": [
@@ -3313,6 +3600,13 @@
       },
       {
         "date": "2026-12-23",
+        "shopMinPrice": 18,
+        "stockCount": 18,
+        "cardmarketTrendEur": 0.02,
+        "sourceType": "yahoo_api"
+      },
+      {
+        "date": "2026-12-24",
         "shopMinPrice": 18,
         "stockCount": 18,
         "cardmarketTrendEur": 0.02,
@@ -3396,6 +3690,13 @@
         "stockCount": 2,
         "cardmarketTrendEur": 0.74,
         "sourceType": "yahoo_api"
+      },
+      {
+        "date": "2026-12-24",
+        "shopMinPrice": 160,
+        "stockCount": 2,
+        "cardmarketTrendEur": 0.68,
+        "sourceType": "yahoo_api"
       }
     ],
     "sv6-055-munkidori-r": [
@@ -3471,6 +3772,13 @@
       },
       {
         "date": "2026-12-23",
+        "shopMinPrice": 70,
+        "stockCount": 2,
+        "cardmarketTrendEur": 0.21,
+        "sourceType": "yahoo_api"
+      },
+      {
+        "date": "2026-12-24",
         "shopMinPrice": 70,
         "stockCount": 2,
         "cardmarketTrendEur": 0.21,
@@ -3554,6 +3862,13 @@
         "stockCount": 11,
         "cardmarketTrendEur": 0.03,
         "sourceType": "yahoo_api"
+      },
+      {
+        "date": "2026-12-24",
+        "shopMinPrice": 10,
+        "stockCount": 11,
+        "cardmarketTrendEur": 0.03,
+        "sourceType": "yahoo_api"
       }
     ],
     "sv7-075-hoothoot-c": [
@@ -3629,6 +3944,13 @@
       },
       {
         "date": "2026-12-23",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.24,
+        "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
         "shopMinPrice": null,
         "stockCount": null,
         "cardmarketTrendEur": 0.24,
@@ -3712,6 +4034,13 @@
         "stockCount": null,
         "cardmarketTrendEur": 0.03,
         "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.03,
+        "sourceType": "tcgdex"
       }
     ],
     "sv5a-052-bloodmoon-ursaluna-rr": [
@@ -3791,6 +4120,13 @@
         "stockCount": null,
         "cardmarketTrendEur": 0.32,
         "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.3,
+        "sourceType": "tcgdex"
       }
     ],
     "m1l-031-riolu-c": [
@@ -3866,6 +4202,13 @@
       },
       {
         "date": "2026-12-23",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.04,
+        "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
         "shopMinPrice": null,
         "stockCount": null,
         "cardmarketTrendEur": 0.04,
@@ -3949,6 +4292,13 @@
         "stockCount": null,
         "cardmarketTrendEur": 0.04,
         "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.04,
+        "sourceType": "tcgdex"
       }
     ],
     "m1l-029-hariyama-u": [
@@ -4024,6 +4374,13 @@
       },
       {
         "date": "2026-12-23",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.4,
+        "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
         "shopMinPrice": null,
         "stockCount": null,
         "cardmarketTrendEur": 0.4,
@@ -4107,6 +4464,13 @@
         "stockCount": null,
         "cardmarketTrendEur": 0.03,
         "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.03,
+        "sourceType": "tcgdex"
       }
     ],
     "m1l-035-lunatone-c": [
@@ -4182,6 +4546,13 @@
       },
       {
         "date": "2026-12-23",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.03,
+        "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
         "shopMinPrice": null,
         "stockCount": null,
         "cardmarketTrendEur": 0.03,
@@ -4265,6 +4636,13 @@
         "stockCount": null,
         "cardmarketTrendEur": 0.05,
         "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.05,
+        "sourceType": "tcgdex"
       }
     ],
     "sv9-074-ns-reshiram-r": [
@@ -4340,6 +4718,13 @@
       },
       {
         "date": "2026-12-23",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.16,
+        "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
         "shopMinPrice": null,
         "stockCount": null,
         "cardmarketTrendEur": 0.16,
@@ -4423,6 +4808,13 @@
         "stockCount": null,
         "cardmarketTrendEur": 0.06,
         "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.06,
+        "sourceType": "tcgdex"
       }
     ],
     "sv9-016-ns-darmanitan-u": [
@@ -4498,6 +4890,13 @@
       },
       {
         "date": "2026-12-23",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.04,
+        "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
         "shopMinPrice": null,
         "stockCount": null,
         "cardmarketTrendEur": 0.04,
@@ -4581,6 +4980,13 @@
         "stockCount": null,
         "cardmarketTrendEur": 0.25,
         "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.25,
+        "sourceType": "tcgdex"
       }
     ],
     "sv6-009-grookey-c": [
@@ -4660,6 +5066,13 @@
         "stockCount": null,
         "cardmarketTrendEur": 0.06,
         "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.08,
+        "sourceType": "tcgdex"
       }
     ],
     "sv6-010-thwackey-u": [
@@ -4735,6 +5148,13 @@
       },
       {
         "date": "2026-12-23",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.07,
+        "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
         "shopMinPrice": null,
         "stockCount": null,
         "cardmarketTrendEur": 0.07,
@@ -4818,6 +5238,13 @@
         "stockCount": null,
         "cardmarketTrendEur": 0.05,
         "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.05,
+        "sourceType": "tcgdex"
       }
     ],
     "sv6-027-seaking-u": [
@@ -4893,6 +5320,13 @@
       },
       {
         "date": "2026-12-23",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.07,
+        "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
         "shopMinPrice": null,
         "stockCount": null,
         "cardmarketTrendEur": 0.07,
@@ -4976,6 +5410,13 @@
         "stockCount": null,
         "cardmarketTrendEur": 0.05,
         "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.05,
+        "sourceType": "tcgdex"
       }
     ],
     "sv6-012-dipplin-u": [
@@ -5051,6 +5492,13 @@
       },
       {
         "date": "2026-12-23",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.07,
+        "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
         "shopMinPrice": null,
         "stockCount": null,
         "cardmarketTrendEur": 0.07,
@@ -5134,6 +5582,13 @@
         "stockCount": null,
         "cardmarketTrendEur": 0.07,
         "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.07,
+        "sourceType": "tcgdex"
       }
     ],
     "sv5m-010-rabsca-u": [
@@ -5209,6 +5664,13 @@
       },
       {
         "date": "2026-12-23",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.04,
+        "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
         "shopMinPrice": null,
         "stockCount": null,
         "cardmarketTrendEur": 0.04,
@@ -5292,6 +5754,13 @@
         "stockCount": null,
         "cardmarketTrendEur": 0.13,
         "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.13,
+        "sourceType": "tcgdex"
       }
     ],
     "sv4a-169-ultra-ball-c": [
@@ -5367,6 +5836,13 @@
       },
       {
         "date": "2026-12-23",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.03,
+        "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
         "shopMinPrice": null,
         "stockCount": null,
         "cardmarketTrendEur": 0.03,
@@ -5450,6 +5926,13 @@
         "stockCount": null,
         "cardmarketTrendEur": 0.15,
         "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.15,
+        "sourceType": "tcgdex"
       }
     ],
     "sv1s-070-rare-candy-c": [
@@ -5529,6 +6012,13 @@
         "stockCount": null,
         "cardmarketTrendEur": 0.26,
         "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.29,
+        "sourceType": "tcgdex"
       }
     ],
     "sv1s-067-energy-retrieval-c": [
@@ -5604,6 +6094,13 @@
       },
       {
         "date": "2026-12-23",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.04,
+        "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
         "shopMinPrice": null,
         "stockCount": null,
         "cardmarketTrendEur": 0.04,
@@ -5687,6 +6184,13 @@
         "stockCount": null,
         "cardmarketTrendEur": 0.11,
         "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.11,
+        "sourceType": "tcgdex"
       }
     ],
     "sv1s-069-pokemon-catcher-c": [
@@ -5762,6 +6266,13 @@
       },
       {
         "date": "2026-12-23",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.03,
+        "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
         "shopMinPrice": null,
         "stockCount": null,
         "cardmarketTrendEur": 0.03,
@@ -5845,6 +6356,13 @@
         "stockCount": null,
         "cardmarketTrendEur": 0.04,
         "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.04,
+        "sourceType": "tcgdex"
       }
     ],
     "sv2p-064-super-rod-u": [
@@ -5920,6 +6438,13 @@
       },
       {
         "date": "2026-12-23",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.03,
+        "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
         "shopMinPrice": null,
         "stockCount": null,
         "cardmarketTrendEur": 0.03,
@@ -6003,6 +6528,13 @@
         "stockCount": null,
         "cardmarketTrendEur": 0.04,
         "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.04,
+        "sourceType": "tcgdex"
       }
     ],
     "m1l-056-fighting-gong-u": [
@@ -6078,6 +6610,13 @@
       },
       {
         "date": "2026-12-23",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.03,
+        "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
         "shopMinPrice": null,
         "stockCount": null,
         "cardmarketTrendEur": 0.03,
@@ -6161,6 +6700,13 @@
         "stockCount": null,
         "cardmarketTrendEur": 0.03,
         "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.03,
+        "sourceType": "tcgdex"
       }
     ],
     "sv5k-066-rescue-board-u": [
@@ -6236,6 +6782,13 @@
       },
       {
         "date": "2026-12-23",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.59,
+        "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
         "shopMinPrice": null,
         "stockCount": null,
         "cardmarketTrendEur": 0.59,
@@ -6319,6 +6872,13 @@
         "stockCount": null,
         "cardmarketTrendEur": 0.2,
         "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.2,
+        "sourceType": "tcgdex"
       }
     ],
     "sv1s-071-vitality-band-u": [
@@ -6394,6 +6954,13 @@
       },
       {
         "date": "2026-12-23",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.04,
+        "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
         "shopMinPrice": null,
         "stockCount": null,
         "cardmarketTrendEur": 0.04,
@@ -6477,6 +7044,13 @@
         "stockCount": null,
         "cardmarketTrendEur": 0.05,
         "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.05,
+        "sourceType": "tcgdex"
       }
     ],
     "sv1v-074-arven-u": [
@@ -6552,6 +7126,13 @@
       },
       {
         "date": "2026-12-23",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.03,
+        "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
         "shopMinPrice": null,
         "stockCount": null,
         "cardmarketTrendEur": 0.03,
@@ -6635,6 +7216,13 @@
         "stockCount": null,
         "cardmarketTrendEur": 0.04,
         "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.04,
+        "sourceType": "tcgdex"
       }
     ],
     "sv7-099-crispin-u": [
@@ -6710,6 +7298,13 @@
       },
       {
         "date": "2026-12-23",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.05,
+        "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
         "shopMinPrice": null,
         "stockCount": null,
         "cardmarketTrendEur": 0.05,
@@ -6793,6 +7388,13 @@
         "stockCount": null,
         "cardmarketTrendEur": 0.03,
         "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.03,
+        "sourceType": "tcgdex"
       }
     ],
     "sv1s-075-professors-research-c": [
@@ -6868,6 +7470,13 @@
       },
       {
         "date": "2026-12-23",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.03,
+        "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
         "shopMinPrice": null,
         "stockCount": null,
         "cardmarketTrendEur": 0.03,
@@ -6951,6 +7560,13 @@
         "stockCount": null,
         "cardmarketTrendEur": 0.07,
         "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.07,
+        "sourceType": "tcgdex"
       }
     ],
     "sv6-100-jamming-tower-u": [
@@ -7030,6 +7646,13 @@
         "stockCount": null,
         "cardmarketTrendEur": 0.05,
         "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.06,
+        "sourceType": "tcgdex"
       }
     ],
     "sv7-102-area-zero-u": [
@@ -7105,6 +7728,13 @@
       },
       {
         "date": "2026-12-23",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.03,
+        "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
         "shopMinPrice": null,
         "stockCount": null,
         "cardmarketTrendEur": 0.03,
@@ -7188,6 +7818,13 @@
         "stockCount": null,
         "cardmarketTrendEur": 0.03,
         "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.03,
+        "sourceType": "tcgdex"
       }
     ],
     "sv9-098-ns-castle-u": [
@@ -7263,6 +7900,13 @@
       },
       {
         "date": "2026-12-23",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.05,
+        "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
         "shopMinPrice": null,
         "stockCount": null,
         "cardmarketTrendEur": 0.05,
@@ -7346,6 +7990,13 @@
         "stockCount": null,
         "cardmarketTrendEur": 0.03,
         "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.03,
+        "sourceType": "tcgdex"
       }
     ],
     "sv6-101-festival-grounds-u": [
@@ -7421,6 +8072,13 @@
       },
       {
         "date": "2026-12-23",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.41,
+        "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
         "shopMinPrice": null,
         "stockCount": null,
         "cardmarketTrendEur": 0.41,
@@ -7504,6 +8162,13 @@
         "stockCount": null,
         "cardmarketTrendEur": 0.06,
         "sourceType": "tcgdex"
+      },
+      {
+        "date": "2026-12-24",
+        "shopMinPrice": null,
+        "stockCount": null,
+        "cardmarketTrendEur": 0.06,
+        "sourceType": "tcgdex"
       }
     ],
     "sv4a-154-squawkabilly-rr": [
@@ -7572,6 +8237,13 @@
       },
       {
         "date": "2026-12-23",
+        "shopMinPrice": 75,
+        "stockCount": 12,
+        "cardmarketTrendEur": 0.24,
+        "sourceType": "yahoo_api"
+      },
+      {
+        "date": "2026-12-24",
         "shopMinPrice": 75,
         "stockCount": 12,
         "cardmarketTrendEur": 0.24,
