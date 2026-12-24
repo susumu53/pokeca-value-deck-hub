@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T03:03:25.142Z",
+  "updatedAt": "2026-12-24T10:04:08.629Z",
   "cards": {
     "sv8a-217-umbreon-sar": {
       "sourceType": "yahoo_api",
@@ -1200,6 +1200,38 @@
       ],
       "fetchedAt": "2026-12-14T10:34:19.793Z",
       "note": "Yahoo!ショッピング「ポケモンカード かくとう チヲハウハネ 041/066 SV4K U」より取得"
+    },
+    "sv5a-052-bloodmoon-ursaluna-rr": {
+      "sourceType": "yahoo_api",
+      "shopMinPrice": 40,
+      "shopMedianPrice": 200,
+      "shopMaxPrice": 250,
+      "stockCount": 3,
+      "shopName": "お宝島",
+      "evidenceUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fotakarajima%2Ftrc-01m2pmpbzvz55qtt6qq9d4qss4.html",
+      "thumbnailUrl": "https://item-shopping.c.yimg.jp/i/l/otakarajima_trc-01m2pmpbzvz55qtt6qq9d4qss4",
+      "shopListings": [
+        {
+          "shopName": "お宝島",
+          "price": 40,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fotakarajima%2Ftrc-01m2pmpbzvz55qtt6qq9d4qss4.html",
+          "matchedItemName": "[trc-114347] 【中古】 ポケモンカードゲーム ガチグマ アカツキex SV5A SV5A 052/066 R"
+        },
+        {
+          "shopName": "駿河屋Yahoo!店",
+          "price": 200,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fsuruga-ya%2Fgn446038.html",
+          "matchedItemName": "中古ポケモンカードゲーム 052/066[RR]：(キラ)ガチグマ アカツキex"
+        },
+        {
+          "shopName": "トレカショップ竜のしっぽ Yahoo!店",
+          "price": 250,
+          "url": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fryuunoshippo%2F240808077.html",
+          "matchedItemName": "ガチグマ アカツキex(052/066 RR) ポケモンカード"
+        }
+      ],
+      "fetchedAt": "2026-12-24T10:04:05.770Z",
+      "note": "Yahoo!ショッピング「[trc-114347] 【中古】 ポケモンカードゲーム ガチグマ アカツキex」より取得"
     }
   }
 }

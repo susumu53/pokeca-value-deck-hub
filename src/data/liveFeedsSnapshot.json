@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T03:02:47.201Z",
+  "updatedAt": "2026-12-24T10:03:27.435Z",
   "sources": [
     {
       "sourceId": "official-gnews",
@@ -96,46 +96,83 @@
       "sourceId": "note-pokeka",
       "sourceName": "note (#ポケカ)",
       "sourceCategory": "community",
-      "title": "シティリーグs2備忘録〜ツインルカリオ〜",
-      "link": "https://note.com/noble_hyena1266/n/n49d904ae6e58",
-      "publishedAt": "2026-12-24T02:12:17.000Z",
-      "summary": "どうもこんにちは。初めましての方は初めまして。 イッキと申します。 今回はシティリーグs2の感想や使用したデッキの解説を書いてます。 続きをみる"
+      "title": "【ポケカ 2027 シティS2】シティで過去最高の13位。メノコドラパルトに決めるまで（約10000字）",
+      "link": "https://note.com/96inuwan_gs/n/n0f42ae51c647",
+      "publishedAt": "2026-12-24T09:10:58.000Z",
+      "summary": "【はじめに】 続きをみる"
     },
     {
       "sourceId": "note-pokeka",
       "sourceName": "note (#ポケカ)",
       "sourceCategory": "community",
-      "title": "ポケカ30th抽選、差額8,800円でも応募前に確認したいこと",
-      "link": "https://note.com/worklab/n/n37f76bb282c1",
-      "publishedAt": "2026-12-24T01:29:01.000Z",
-      "summary": "ポケカ30thの抽選、買取価格との差額を見ると応募したくなります。 ただ、今回のBOXはシュリンクなし。付きの価格で計算すると、判断を誤ります。 僕なら、本人が受け取りに行けるかと、相場が下がっても耐えられるかを確認してから応募します。 応募は両店可能、受け取りは本人の来店が必…"
+      "title": "【棚が消えた】在庫なし25→31種、ルギアとRGB3色まで——上がった5種は全部「買えない値段」",
+      "link": "https://note.com/fond_ixora5318/n/n5d04971d4da7",
+      "publishedAt": "2026-12-24T08:01:05.000Z",
+      "summary": "このアカウントは、30th CELEBRATION全176種の価格を毎日記録し、出典5つを突き合わせて検証しています。PSA取得率は45種分を集計し、実際にPSAへ128枚（1回目50枚＋2回目78枚）を提出済みです。 結論から書きます。 今日、値段が動いたのは5種だけです。で…"
     },
     {
       "sourceId": "note-pokeka",
       "sourceName": "note (#ポケカ)",
       "sourceCategory": "community",
-      "title": "DMMマイカ「本人確認枠」って何？通常の定価抽選と何が違うのか、実際に応募して分かったこと",
-      "link": "https://note.com/dandy_squid3792/n/nd782cac4554c",
-      "publishedAt": "2026-12-24T01:00:40.000Z",
-      "summary": "ポケモンカード30th CELEBRATION BOXの定価抽選、また新しい枠が出ていました。 DMMマイカの「本人確認枠」です。2026年12月23日17:00から12月29日23:59まで受付で、1BOX 7,200円。私も12月23日の夜に実際に応募して、「応募済みです」…"
+      "title": "【シティs2ベスト4】溶岩洞ルカリオZ",
+      "link": "https://note.com/hashiru_1222/n/n98c62e28c0dc",
+      "publishedAt": "2026-12-24T07:50:22.000Z",
+      "summary": "こんにちは、走ると申します。 Gレギュが落ちてから全然やる気がなくてほとんどポケカしてませんでした。 今回はシティでトナメに行くことができたので、記事を書こうかと思います。 溶岩洞ルカリオZ 続きをみる"
+    },
+    {
+      "sourceId": "pokecabook",
+      "sourceName": "ポケカブック",
+      "sourceCategory": "deck",
+      "title": "デュエマブック始動に向けて、2週間でデュエプレを500戦プレイしてみた",
+      "link": "https://pokecabook.com/archives/362734",
+      "publishedAt": "2026-12-24T07:46:14.000Z",
+      "category": "ポケカコラム",
+      "summary": "こんにちは。ポケカブック管理人です。Xの方ではそれとなく告知したのですが、現在、ポケカブックのデュエル・マスターズ版、「デュエマブック」の開発に着手しています。 運営メンバーにはデュエル・マスターズに詳しいプレイヤーたち […]"
+    },
+    {
+      "sourceId": "pokekameshi",
+      "sourceName": "ポケカ飯",
+      "sourceCategory": "deck",
+      "title": "【シティリーグ】2026/12/24(木)開催分 優勝＆入賞デッキまとめ",
+      "link": "https://pokekameshi.com/cityleague20261224/",
+      "publishedAt": "2026-12-24T06:36:51.000Z",
+      "category": "シティリーグ",
+      "summary": "入賞デッキ一覧 2026/12/24 オープン2大会・24入賞 左右にスクロールしてベスト16まで確認できます 会場 優勝 準優勝 ベスト4 ベスト8 ベスト16 大阪府ドラゴンスター 日本橋3号店 ブリジュラス レック […]"
     },
     {
       "sourceId": "note-pokeka",
       "sourceName": "note (#ポケカ)",
       "sourceCategory": "community",
-      "title": "【ポケモンカード】トレカの地図が12/23に更新——メガガブリアスZex SARの買取は3,650円から3,150円（−500円）、メガアブソルZex SARは3,900円から3,500円（−400円）。BOXは12/23がシュリンクあり5,540円で、表の5行の中でいちばん低い値",
-      "link": "https://note.com/hyouga_2000/n/n28f8e9123b17",
-      "publishedAt": "2026-12-24T00:51:17.000Z",
-      "summary": "2026年12月24日（木）の記事です。 ハドウシーカーの発売から28日目の確認記録です。販売・買取は相場サイトの参考掲載値で、実際の取引額や査定額を保証するものではありません。 続きをみる"
+      "title": "【明日12/25発表】ポケカ30th、ドラスタ当選確認はここ｜1BOX7,200円と購入12/27〜29の動き方",
+      "link": "https://note.com/deft_egret4611/n/n757a99bc6a92",
+      "publishedAt": "2026-12-24T06:17:54.000Z",
+      "summary": "明日2026年12月25日（金）は、ポケモンカード「30th CELEBRATION」店舗抽選の結果が集中する日です。締切は終わっており、今やることは確認方法と当選後の動きを間違えないことです。ドラゴンスター店舗抽選は発表が12月25日予定、購入期間は12月27日（日）〜29日…"
     },
     {
       "sourceId": "note-pokeka",
       "sourceName": "note (#ポケカ)",
       "sourceCategory": "community",
-      "title": "【ポケモンカード】ハドウシーカーの抽選は受付中13件——新しく1件、KoDuckYa 大須店（コダック屋・名古屋）が年をまたいで1/1（金）23:59締切の「SNS応募」。亀戸店は12/23で締め切られました",
-      "link": "https://note.com/hyouga_2000/n/nddd83066a2ae",
-      "publishedAt": "2026-12-24T00:51:16.000Z",
-      "summary": "2026年12月24日（木）の記事です。 ハドウシーカーの発売から28日目です。 続きをみる"
+      "title": "なぜ今、PSA提出で「日本版」が熱いのか？2026年公式レポートを読み解く",
+      "link": "https://note.com/real_gibbon6663/n/n4d1ff100850e",
+      "publishedAt": "2026-12-24T05:51:56.000Z"
+    },
+    {
+      "sourceId": "hareruya2",
+      "sourceName": "晴れる屋2",
+      "sourceCategory": "shop",
+      "title": "《ミュウex》軸【超バレット】の回し方とアタッカーの使い分け！",
+      "link": "https://www.hareruya2.com/blogs/news/highlevel-0015",
+      "publishedAt": "2026-12-24T04:00:25.000Z",
+      "summary": "《ミュウex》が状況に応じて自由自在にワザを使い分け！ 《メガアブソルZex》《アンノーン》など相手に劇的に効くポケモンで「銀の弾丸」を撃ちこもう！！ さらに"
+    },
+    {
+      "sourceId": "gnews-pokeca",
+      "sourceName": "ポケカ総合ニュース",
+      "sourceCategory": "news",
+      "title": "３０周年の「ポケモンカードゲーム」が世代を超えて愛される理由 デッキの組み方、試合運び…ＡＩ活用し練習するトッププレーヤー親子 - 沖縄タイムス社",
+      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5Hd3BTUEVNMXQ2aUhNTm9tOTM5enJtY3Y1d2RncWxXcnBxR20zZ3pKOXZTcVZkaEdmSFlpLWM5RXVzZjdjM2NpbHdWZmlVODNhZGZpdnp6V3BUMnZKa1E?oc=5",
+      "publishedAt": "2026-12-24T04:00:01.000Z",
+      "summary": "３０周年の「ポケモンカードゲーム」が世代を超えて愛される理由 デッキの組み方、試合運び…ＡＩ活用し練習するトッププレーヤー親子 &nbsp;&nbsp; 沖縄タイムス社"
     },
     {
       "sourceId": "pokekameshi",
@@ -195,15 +232,6 @@
       "publishedAt": "2026-12-22T10:03:16.000Z",
       "category": "シティリーグ",
       "summary": "入賞デッキ一覧 2026/12/22 オープン5大会・80入賞 左右にスクロールしてベスト16まで確認できます 会場 優勝 準優勝 ベスト4 ベスト8 ベスト16 千葉県TCバトロコ 柏駅前 ガブリアス おまつりおんど […]"
-    },
-    {
-      "sourceId": "gnews-pokeca",
-      "sourceName": "ポケカ総合ニュース",
-      "sourceCategory": "news",
-      "title": "宮古島「Ocean Fun Fest 2026」にポケモンカード体験ブースを出展 - PR TIMES",
-      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9sNXhDZ1UzaEpwMWhyY21ya1B4YlNmaHdBSFFscy1KN25LNWx6aUpnTzJiMFhSVEpSN3Q2bU01enNOdVozb0ZkdFkyNWFJdDVaeE1hNWVpWkJWbG9MVUVGNUVCa0pJMHhJc0dv?oc=5",
-      "publishedAt": "2026-12-22T09:00:01.000Z",
-      "summary": "宮古島「Ocean Fun Fest 2026」にポケモンカード体験ブースを出展 &nbsp;&nbsp; PR TIMES"
     },
     {
       "sourceId": "gnews-pokeca",
@@ -282,16 +310,6 @@
       "summary": "【ポケモンカードゲーム】『30thセレブレーション』再販抽選販売のお知らせ / 小倉店の店舗ブログ &nbsp;&nbsp; カードラボ"
     },
     {
-      "sourceId": "pokekameshi",
-      "sourceName": "ポケカ飯",
-      "sourceCategory": "deck",
-      "title": "トレカキャンプ横浜店のレセプションに行ってきた！",
-      "link": "https://pokekameshi.com/torecacamp-yokohama-reception/",
-      "publishedAt": "2026-12-21T10:28:10.000Z",
-      "category": "ポケカお役立ち",
-      "summary": "こんにちは、ポケカ飯です。 日頃からポケカ飯をスポンサードしてくださっているトレカキャンプさんから、横浜店のレセプションにご招待いただきました。 愛知のお店に「行きます、行きます」詐欺してたら、私が愛知に行くより先にトレ […]"
-    },
-    {
       "sourceId": "pokecabook",
       "sourceName": "ポケカブック",
       "sourceCategory": "deck",
@@ -302,23 +320,13 @@
       "summary": "シティリーグ12/21【月】 秋葉原チェルモ（東京） 大会結果 BOOKOFF 307号枚方池之宮店（大阪） 大会結果 トレカショップVOW（滋賀） 大会結果 バトロコ 川越駅前（埼玉） 大会結果 ドラゴンスター秋葉原駅 […]"
     },
     {
-      "sourceId": "pokecabook",
-      "sourceName": "ポケカブック",
-      "sourceCategory": "deck",
-      "title": "シティリーグ12/20【日】ベスト16デッキまとめ",
-      "link": "https://pokecabook.com/archives/361117",
-      "publishedAt": "2026-12-20T07:37:48.000Z",
-      "category": "Tournament results",
-      "summary": "宝島 多治見店（岐阜） 大会結果 ブックオフ 西尾下町店（愛知） 大会結果 フルコンプ札幌駅前店（北海道） 大会結果 TSUTAYAレイクタウン（埼玉） 大会結果 バトロコ 柏駅前（千葉） 大会結果 Wonder GOO […]"
-    },
-    {
       "sourceId": "gnews-pokeca",
       "sourceName": "ポケカ総合ニュース",
       "sourceCategory": "news",
-      "title": "「そんなにもうかるんかい」ノッコン寺田がポケモンカードショップオープン、初日売上１０００万超に騒然「すげーな」「エグい」「利益はいくらやったんやろ」（デイリースポーツ） - Yahoo!ニュース",
-      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBfcEU0SEFRaE5TU1FpQnRvVmpETEpkYWlnTDJIMkxNbW9YV1BfOFdXdXNNZzRSMTVqOWFicmlFUzRyQkNXRmpjTk4zM0lkc1NMTi1pdE5TWlV1T2hMOFhveXhuRjgxblE1V1U3Mmg1Rkk5ZE9VTDZzcGtrYzFBd1k?oc=5",
-      "publishedAt": "2026-12-19T22:23:00.000Z",
-      "summary": "「そんなにもうかるんかい」ノッコン寺田がポケモンカードショップオープン、初日売上１０００万超に騒然「すげーな」「エグい」「利益はいくらやったんやろ」（デイリースポーツ） &nbsp;&nbsp; Yahoo!ニュース"
+      "title": "事故物件から見つかった9箱の未開封「ポケカ」 黎明期の「お宝」1箱900万円で落札（産経新聞） - Yahoo!ニュース",
+      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1nYWtFWnBaZzdRN3dwRjkwbjdVUW9qcGNBWjBYUFpsQ2NCMFU2elJXU3FPa3loanVfazZBY1RfaVBqZDJWczB0YTJ5QnpTc0dBbEpZd1NrNHVsSzVLVEpsZ1Y4Ul9mdWhGbTNGN3VSUlFJVWFpdVhlVEdRNjdmT0E?oc=5",
+      "publishedAt": "2026-12-20T23:00:00.000Z",
+      "summary": "事故物件から見つかった9箱の未開封「ポケカ」 黎明期の「お宝」1箱900万円で落札（産経新聞） &nbsp;&nbsp; Yahoo!ニュース"
     },
     {
       "sourceId": "gnews-pokeca",
@@ -418,15 +426,6 @@
       "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFA4MGR0d3VxN3RuNWZmR1ZnaWxvYWpMaUFJLVZBcURIaDM0WUpsR0ZhZGZBSHlUbkVYS3dOSHpKc01xTVdnUDZRTzhndjdtWHZkTWxwd01IYVU?oc=5",
       "publishedAt": "2026-12-11T08:00:00.000Z",
       "summary": "「シティリーグ2027 シーズン3」がポケモンカードジムでスタート！ニュース詳細 | ポケカ公式 &nbsp;&nbsp; ポケモンカードゲーム トレーナーズウェブサイト"
-    },
-    {
-      "sourceId": "hareruya2",
-      "sourceName": "晴れる屋2",
-      "sourceCategory": "shop",
-      "title": "ベンチの枠は貴重！枠を残すコツ、教えます！【脱・初心者コラム】",
-      "link": "https://www.hareruya2.com/blogs/news/beginnerguide-0001",
-      "publishedAt": "2026-12-08T09:42:34.000Z",
-      "summary": "🤗「ようやくたねポケモンを引いた！」 😱「ってあれ、ベンチが埋まってる！？」 こうならないために、ベンチの枠を残すコツを覚えよう！ さらに"
     },
     {
       "sourceId": "pokebeach",

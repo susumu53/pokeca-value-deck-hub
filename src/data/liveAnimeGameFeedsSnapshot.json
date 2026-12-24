@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-24T09:47:32.469Z",
+  "fetchedAt": "2026-12-24T10:02:05.547Z",
   "sourceCount": 11,
   "statuses": [
     {
@@ -13,8 +13,9 @@
       "sourceId": "comic-natalie",
       "sourceName": "コミックナタリー",
       "sourceCategory": "anime",
-      "ok": true,
-      "itemCount": 12
+      "ok": false,
+      "itemCount": 0,
+      "error": "HTTP 405"
     },
     {
       "sourceId": "gnews-anime-new",
@@ -27,8 +28,9 @@
       "sourceId": "gnews-anime-season",
       "sourceName": "Googleニュース（今期・映画アニメ）",
       "sourceCategory": "anime",
-      "ok": true,
-      "itemCount": 10
+      "ok": false,
+      "itemCount": 0,
+      "error": "HTTP 429"
     },
     {
       "sourceId": "4gamer-all",
@@ -91,15 +93,6 @@
       "summary": "「トムとジェリー」の人気キャラクターをデザインしたアクリルキーホルダー付きスウェットトレーナーが登場。アパレルブランド「AS KNOW AS plus」から、全4色で発売される。"
     },
     {
-      "sourceId": "comic-natalie",
-      "sourceName": "コミックナタリー",
-      "sourceCategory": "anime",
-      "title": "TVアニメ「アルカナディア」天真爛漫なルミティアや戦闘シーンを収めたメインPV",
-      "link": "https://natalie.mu/comic/news/704686",
-      "publishedAt": "2026-12-24T09:36:00.000Z",
-      "summary": "TVアニメ「アルカナディア」のメインPVが公開された。"
-    },
-    {
       "sourceId": "animeanime",
       "sourceName": "アニメ！アニメ！",
       "sourceCategory": "anime",
@@ -107,15 +100,6 @@
       "link": "https://animeanime.jp/article/2026/12/24/105933.html",
       "publishedAt": "2026-12-24T09:30:03.000Z",
       "summary": "「〈物語〉シリーズ」最新作「〈物語〉シリーズ オフ&モンスターシーズン 業物語 かれんオウガ」が、2026年12月31日夜10時よりABEMAで無料放送されるほか、新作の放送を記念して、過去作10作品も12月24日から7日間連続で全話無料一挙放送される。"
-    },
-    {
-      "sourceId": "comic-natalie",
-      "sourceName": "コミックナタリー",
-      "sourceCategory": "anime",
-      "title": "「ぜんまいざむらい」HDリマスター版の制作が進行中 TOKYO MXほかで先行放送",
-      "link": "https://natalie.mu/comic/news/704662",
-      "publishedAt": "2026-12-24T09:27:00.000Z",
-      "summary": "アニメ「ぜんまいざむらい」の放送20周年を記念し、HDリマスター版の制作が進行中であることが明らかに。2027年夏頃に各動画配信サイトで展開されるほか、12月28日からはTOKYO MX、BS11での先行放送がスタートする。"
     },
     {
       "sourceId": "animeanime",
@@ -136,24 +120,6 @@
       "summary": "年末恒例の音楽番組『第77回NHK紅白歌合戦』が、2026年12月31日の19時20分より放送される。このたび本番組に、白組でKing Gnuが出場することが明らかになった。TVアニメ『呪術廻戦』第3期「死滅回游 前編」でオープニングテーマに起用された「AIZO」を披露する。"
     },
     {
-      "sourceId": "comic-natalie",
-      "sourceName": "コミックナタリー",
-      "sourceCategory": "anime",
-      "title": "KADOKAWAの新Webレーベル・ASUKA別冊が本日創刊、多種多様なマンガが集う",
-      "link": "https://natalie.mu/comic/news/704665",
-      "publishedAt": "2026-12-24T09:05:00.000Z",
-      "summary": "KADOKAWAの新たなWebレーベル・ASUKA別冊が、本日12月24日に公開された。"
-    },
-    {
-      "sourceId": "gnews-anime-new",
-      "sourceName": "Googleニュース（アニメ新作）",
-      "sourceCategory": "anime",
-      "title": "モンスト新作アニメ「メラ×デス」PV第3弾 少年と死神の予測不能な恋をOP＆EDが彩る（コミックナタリー） - Yahoo!ニュース",
-      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1qOGdIbWxneTB0LXZOTkhmVVp1M1Q2b2c4bHJsRGlndjlkOGRMNnVzUjJYWnFIT3ZuSm1udlZPZnNlT2l6SEZ1MHBnRjZqYXk3QU5vbTI3cVJjaUhxYzVZU1hNRWQtUThlb3BmS3VPbGsxdmhuVUdvcWkwS2pkYk0?oc=5",
-      "publishedAt": "2026-12-24T09:01:18.000Z",
-      "summary": "モンスト新作アニメ「メラ×デス」PV第3弾 少年と死神の予測不能な恋をOP＆EDが彩る（コミックナタリー） &nbsp;&nbsp; Yahoo!ニュース"
-    },
-    {
       "sourceId": "animeanime",
       "sourceName": "アニメ！アニメ！",
       "sourceCategory": "anime",
@@ -163,31 +129,22 @@
       "summary": "2026年12月17日に「K-Arena Yokohama」で千秋楽を迎えた、米津玄師のアリーナツアー「米津玄師 2026 TOUR / GHOST」。その公演に宇多田ヒカルが登場し、劇場版『チェンソーマン レゼ篇』のED主題歌「JANE DOE」でコラボステージを披露した。"
     },
     {
-      "sourceId": "comic-natalie",
-      "sourceName": "コミックナタリー",
+      "sourceId": "gnews-anime-new",
+      "sourceName": "Googleニュース（アニメ新作）",
       "sourceCategory": "anime",
-      "title": "「魔のものたちは企てる」は来年4月放送 吉野裕行、梅田修一朗、遠野ひかるも出演",
-      "link": "https://natalie.mu/comic/news/704668",
+      "title": "モンスト新作アニメ「メラ×デス」PV第3弾 少年と死神の予測不能な恋をOP＆EDが彩る（動画あり） - ナタリー",
+      "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFB3ZS1KbmI4NjRqcUtRbF9Ud0x1a3dseG1CNENxTDZzMEtONm83Xy02ampCU1VpM0ZoX2YwVEk4Q0FPLXY3WEo3OWtxUHc?oc=5",
       "publishedAt": "2026-12-24T09:00:00.000Z",
-      "summary": "加藤拓弐・ガしガし原作によるTVアニメ「魔のものたちは企てる」が2027年4月に放送スタート。ティザーPVが公開された。"
+      "summary": "モンスト新作アニメ「メラ×デス」PV第3弾 少年と死神の予測不能な恋をOP＆EDが彩る（動画あり） &nbsp;&nbsp; ナタリー"
     },
     {
-      "sourceId": "comic-natalie",
-      "sourceName": "コミックナタリー",
+      "sourceId": "gnews-anime-new",
+      "sourceName": "Googleニュース（アニメ新作）",
       "sourceCategory": "anime",
-      "title": "モンスト新作アニメ「メラ×デス」PV第3弾 少年と死神の予測不能な恋をOP＆EDが彩る",
-      "link": "https://natalie.mu/comic/news/704642",
+      "title": "「一騎当千」新作「Archetype Advent」27年放送決定 物語の原点「董卓編」を新解釈で映像化 浅野真澄らが続投 - アニメハック",
+      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1VUkFrTDNOOHpPVzJZZ1J2MldZUV9fdU1RSXFxQlVPZmZiLTN5VTZFUHNaVXVoeVJFb0VBV09tNk9UY2xLWk1JRVJhTQ?oc=5",
       "publishedAt": "2026-12-24T09:00:00.000Z",
-      "summary": "TVアニメ「メラ×デス 死神と僕の異常な恋」のPV第3弾が公開された。"
-    },
-    {
-      "sourceId": "comic-natalie",
-      "sourceName": "コミックナタリー",
-      "sourceCategory": "anime",
-      "title": "「異世界マンチキン」に青木瑠璃子＆古川慎 オリジナル番組をYouTubeで11夜連続配信",
-      "link": "https://natalie.mu/comic/news/704611",
-      "publishedAt": "2026-12-24T09:00:00.000Z",
-      "summary": "志瑞祐・青桐良によるTVアニメ「異世界マンチキン ―HP1のままで最強最速ダンジョン攻略―」の追加キャストが発表された。セリーナ・シャーウッド役を青木瑠璃子、ラング役を古川慎が演じる。"
+      "summary": "「一騎当千」新作「Archetype Advent」27年放送決定 物語の原点「董卓編」を新解釈で映像化 浅野真澄らが続投 &nbsp;&nbsp; アニメハック"
     },
     {
       "sourceId": "gnews-anime-new",
@@ -199,15 +156,6 @@
       "summary": "先行発売していたTVアニメ『魔法少女にあこがれて』の新作グッズが、12月18日より通販サイト「eeo Store online」にて販売中！ &nbsp;&nbsp; eeo"
     },
     {
-      "sourceId": "comic-natalie",
-      "sourceName": "コミックナタリー",
-      "sourceCategory": "anime",
-      "title": "猟奇殺人犯と事件に隠されたおぞましい真実を描くホラーサスペンス「閲覧厳禁」1巻",
-      "link": "https://natalie.mu/comic/news/704596",
-      "publishedAt": "2026-12-24T08:47:00.000Z",
-      "summary": "知念実希人原作による小松大幹「閲覧厳禁 猟奇殺人犯の精神鑑定報告書」の1巻が、本日12月24日に発売された。"
-    },
-    {
       "sourceId": "animeanime",
       "sourceName": "アニメ！アニメ！",
       "sourceCategory": "anime",
@@ -215,33 +163,6 @@
       "link": "https://animeanime.jp/article/2026/12/24/105929.html",
       "publishedAt": "2026-12-24T08:45:03.000Z",
       "summary": "アニメ！アニメ！では毎年恒例の「クリスマスを一緒に過ごしたいキャラは？」と題した読者アンケートを実施しました。本記事では男性キャラクターの結果を発表します。"
-    },
-    {
-      "sourceId": "comic-natalie",
-      "sourceName": "コミックナタリー",
-      "sourceCategory": "anime",
-      "title": "キラキラした幼なじみに劣等感を抱える男子、そんな彼に届いたヤバげなラブレター",
-      "link": "https://natalie.mu/comic/news/704044",
-      "publishedAt": "2026-12-24T08:39:00.000Z",
-      "summary": "柊木楸「主人公様の妹に愛されているけど、しっかりヤンデレ。」1巻が、本日12月24日にKADOKAWAの電撃コミックスNEXTから発売された。Sakuraの小説を原作としたコミカライズ作品だ。"
-    },
-    {
-      "sourceId": "comic-natalie",
-      "sourceName": "コミックナタリー",
-      "sourceCategory": "anime",
-      "title": "人脈がありすぎて売国奴の容疑者に、商人＆異種族の姫のハーレムライフ新連載",
-      "link": "https://natalie.mu/comic/news/704404",
-      "publishedAt": "2026-12-24T08:33:00.000Z",
-      "summary": "はにゅう原作によるso品の新連載「売国奴として国を追放された商人、実はチートな人脈を持っています ～和解をしようとしているがもう遅い。竜姫、魔王、吸血姫たちが怒って一斉に攻撃を始めてしまいました～」が、本日12月24日発売の月刊Comic REX2027年2月号（一迅社）でスタ…"
-    },
-    {
-      "sourceId": "gnews-anime-season",
-      "sourceName": "Googleニュース（今期・映画アニメ）",
-      "sourceCategory": "anime",
-      "title": "シリーズ始まりの物語をアニメ化！ 『一騎当千 Archetype Advent』2027年放送決定！ - 電撃オンライン",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5zNEFXdWdaaWtSaDRoUzVKOGxralRhU3kzelNaOUFTMUlPalhUVFU0OUFmaFdZbldEU2o1V0NJOUJMOU1VbTl6R3NvTllTRHBIbXhoTXp3VldGZw?oc=5",
-      "publishedAt": "2026-12-24T08:33:00.000Z",
-      "summary": "シリーズ始まりの物語をアニメ化！ 『一騎当千 Archetype Advent』2027年放送決定！ &nbsp;&nbsp; 電撃オンライン"
     },
     {
       "sourceId": "animeanime",
@@ -262,15 +183,6 @@
       "summary": "『SAO』川原礫の新作アニメ『デモンズ・クレスト』、主演・白石晴香と語る小学生たちの極限サバイバル「ヒリヒリした空気を感じてほしい」 &nbsp;&nbsp; オリコンニュース"
     },
     {
-      "sourceId": "comic-natalie",
-      "sourceName": "コミックナタリー",
-      "sourceCategory": "anime",
-      "title": "過労死した社畜、もう働きたくない ラクな将来を夢見る転生者の開拓スローライフ",
-      "link": "https://natalie.mu/comic/news/704593",
-      "publishedAt": "2026-12-24T08:21:00.000Z",
-      "summary": "開会パンダ原作によるらぐのすけ「二度目の人生は『ぐーたらライフ』で。～働きたくないので、今のうちに魔法で開拓しておきます～」1巻が、本日12月24日に発売された。"
-    },
-    {
       "sourceId": "animeanime",
       "sourceName": "アニメ！アニメ！",
       "sourceCategory": "anime",
@@ -280,13 +192,13 @@
       "summary": "ハローキティとヤマト運輸がコラボした、エコバッグやゴルフ用ヘッドカバーなどの新作グッズが登場。2026年12月24日（木）より販売中だ。"
     },
     {
-      "sourceId": "comic-natalie",
-      "sourceName": "コミックナタリー",
+      "sourceId": "gnews-anime-new",
+      "sourceName": "Googleニュース（アニメ新作）",
       "sourceCategory": "anime",
-      "title": "キツネ顔で性悪な関西最強のゲス陰陽師に転生、改心せず生きていく「退魔師転生」1巻",
-      "link": "https://natalie.mu/comic/news/704578",
-      "publishedAt": "2026-12-24T08:11:00.000Z",
-      "summary": "稲重永丸「退魔師転生 ～過酷なエロゲ世界でキツネ顔の関西弁な性悪男はどないすりゃええですか？～ THE COMIC」1巻が、本日12月24日にマイクロマガジン社から発売された。小宮地千々の小説を原作としたコミカライズ作品だ。"
+      "title": "ハローキティがヤマト運輸をお手伝い♪ 新作コラボグッズ登場！ 実用性高いアイテムがズラリ - アニメ！アニメ！",
+      "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE45N2kzMUY2UG1xWm1WTG1oQ1BzYmk4alZCQ1B1NmFON05ESy1MSkdWU2xyWV84VnYtVXBTMFExVm8tcTlCT3RJUk1rNmFRQ3JhMHk2c252a043a0NtSFZmS0dR?oc=5",
+      "publishedAt": "2026-12-24T08:15:03.000Z",
+      "summary": "ハローキティがヤマト運輸をお手伝い♪ 新作コラボグッズ登場！ 実用性高いアイテムがズラリ &nbsp;&nbsp; アニメ！アニメ！"
     },
     {
       "sourceId": "animeanime",
@@ -296,15 +208,6 @@
       "link": "https://animeanime.jp/article/2026/12/24/105926.html",
       "publishedAt": "2026-12-24T08:00:03.000Z",
       "summary": "クリスマスの特別企画として、ABEMAにて衝撃の恋愛アニメ『School Days』の無料一挙放送が決定。2026年12月24日（木）夜6時50分より、深夜アニメチャンネルにて放送される。"
-    },
-    {
-      "sourceId": "comic-natalie",
-      "sourceName": "コミックナタリー",
-      "sourceCategory": "anime",
-      "title": "青木琴美の読切集が発売、加筆修正した「カノ嘘」番外編も収録",
-      "link": "https://natalie.mu/comic/news/704646",
-      "publishedAt": "2026-12-24T07:57:00.000Z",
-      "summary": "青木琴美の単行本「恋の温度～青木琴美よみきり集～」が、本日12月24日に小学館より発売された。"
     },
     {
       "sourceId": "gigazine-mixed",
@@ -335,24 +238,6 @@
       "summary": "「青春ブタ野郎」シリーズより、TVアニメ『青春ブタ野郎はバニーガール先輩の夢を見ない』や『青春ブタ野郎はサンタクロースの夢を見ない』など5作品がABEMAにて2026年12月24日（木）午後4時30分より無料一挙放送される。"
     },
     {
-      "sourceId": "gnews-anime-season",
-      "sourceName": "Googleニュース（今期・映画アニメ）",
-      "sourceCategory": "anime",
-      "title": "ライトノベル「隻眼・隻腕・隻脚の魔術師」アニメ化企画が進行中（映画.com） - Yahoo!ニュース",
-      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9VejFvZGVXcEVWeEpRQm15M1JqdC1qNFlKMHhELUtaY3dKU0xtNFpUMHBmTk1hRlRiRmtSOXNwbDc0by1qeWFWRU1yS2FBR1h4WEhGRHV6YTJiTXE2UzdORWxBVHpoWXR3dHlrdkl4R19wc1luR2NHaW9JREo3VkU?oc=5",
-      "publishedAt": "2026-12-24T07:00:00.000Z",
-      "summary": "ライトノベル「隻眼・隻腕・隻脚の魔術師」アニメ化企画が進行中（映画.com） &nbsp;&nbsp; Yahoo!ニュース"
-    },
-    {
-      "sourceId": "gnews-anime-season",
-      "sourceName": "Googleニュース（今期・映画アニメ）",
-      "sourceCategory": "anime",
-      "title": "ライトノベル「隻眼・隻腕・隻脚の魔術師」アニメ化企画が進行中 - 映画.com",
-      "link": "https://news.google.com/rss/articles/CBMiPEFVX3lxTE5PZmxGbXhjd3hfak9UNjNDYUZNbEpwd1U3WEhPUmFDSjg4X3lfOXFvZ05ycklhVXpOWklBYQ?oc=5",
-      "publishedAt": "2026-12-24T07:00:00.000Z",
-      "summary": "ライトノベル「隻眼・隻腕・隻脚の魔術師」アニメ化企画が進行中 &nbsp;&nbsp; 映画.com"
-    },
-    {
       "sourceId": "animeanime",
       "sourceName": "アニメ！アニメ！",
       "sourceCategory": "anime",
@@ -380,33 +265,6 @@
       "summary": "「家庭教師ヒットマンREBORN!」新作アニメはリメイクか続編か…声優陣は続投か一新か…!? 注目すべき3つのポイント &nbsp;&nbsp; アニメ！アニメ！"
     },
     {
-      "sourceId": "gnews-anime-season",
-      "sourceName": "Googleニュース（今期・映画アニメ）",
-      "sourceCategory": "anime",
-      "title": "人気WEBTOON作品『死神さんは余命半年』が2027年4月よりカンテレにてTVアニメ化決定！ - AnimationID",
-      "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE4xcWxzenNiMWV3R3ZIZmtpa3F6bWEzUTVqQ25adGF3RTVEMGF3YmpoT0RJU3IwSGtCNjlEb0dfNTJLd2NVbGZ1QmR3?oc=5",
-      "publishedAt": "2026-12-24T03:03:22.000Z",
-      "summary": "人気WEBTOON作品『死神さんは余命半年』が2027年4月よりカンテレにてTVアニメ化決定！ &nbsp;&nbsp; AnimationID"
-    },
-    {
-      "sourceId": "gnews-anime-season",
-      "sourceName": "Googleニュース（今期・映画アニメ）",
-      "sourceCategory": "anime",
-      "title": "栗みや「死神さんは余命半年」TVアニメ化、2027年4月よりカンテレで放送（コメントあり） - ナタリー",
-      "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1DcWhReTJSS1dFSWcwN2hOYjhidWt5OXdETm93R1RKNl9IUURMQXV1MWFDOUJLRC1RZ1VOcFN2Z3UyOF9TR19TS3c1WUE?oc=5",
-      "publishedAt": "2026-12-24T03:00:00.000Z",
-      "summary": "栗みや「死神さんは余命半年」TVアニメ化、2027年4月よりカンテレで放送（コメントあり） &nbsp;&nbsp; ナタリー"
-    },
-    {
-      "sourceId": "gnews-anime-season",
-      "sourceName": "Googleニュース（今期・映画アニメ）",
-      "sourceCategory": "anime",
-      "title": "『よくある令嬢転生だと思ったのに』TVアニメ化―破滅の筋書きに抗う悪役令嬢 - 財経新聞",
-      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1tVmZzOWwxNjl4emZnU19YZmFjYWJXXzNJSTd6c2JmUDRMaktNQnhueTVuaVBaM1MzYWV3R0RUVFVUTWhKR1lFUFBWMzdjTGJKTVFnbUlacEhLbnJIQnlRckFKa9IBaEFVX3lxTE9PV0cwQjBfbUlTdEpoWVdjTUVVNk1nSjIzLWRQTDdna3RUSzhzSVR0TXlxMzlYOWhIa0IydVdINkxQNGFzR2ZyOUtZVUdZYnY2RUhHbG4wYXVycHd5aGVSNWtMMnIxWllQ?oc=5",
-      "publishedAt": "2026-12-24T02:52:58.000Z",
-      "summary": "『よくある令嬢転生だと思ったのに』TVアニメ化―破滅の筋書きに抗う悪役令嬢 &nbsp;&nbsp; 財経新聞"
-    },
-    {
       "sourceId": "gnews-anime-new",
       "sourceName": "Googleニュース（アニメ新作）",
       "sourceCategory": "anime",
@@ -416,51 +274,6 @@
       "summary": "イルミネーション最新作『ノット・アローン』カラフルな宇宙人たちがクリスマスを満喫する特別映像到着 &nbsp;&nbsp; anemo（アネモ）"
     },
     {
-      "sourceId": "gnews-anime-season",
-      "sourceName": "Googleニュース（今期・映画アニメ）",
-      "sourceCategory": "anime",
-      "title": "ショートアニメ『私立パラの丸高校』、地上波ショートアニメ化決定！ - PR TIMES",
-      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBBeXlVMTRCUzZ2U3V2S0xZLTNVUHJBb1ZwZFctY1dYb2dhaHRLdjI4RkJoMEptYldkVUN3ZUdaaGcwVnZ2cE9OSUhYM2xRV2Z5U3BkUldFcW9JdVJzWWJjNGxnTGhhUU40amVj?oc=5",
-      "publishedAt": "2026-12-24T02:00:02.000Z",
-      "summary": "ショートアニメ『私立パラの丸高校』、地上波ショートアニメ化決定！ &nbsp;&nbsp; PR TIMES"
-    },
-    {
-      "sourceId": "gnews-anime-season",
-      "sourceName": "Googleニュース（今期・映画アニメ）",
-      "sourceCategory": "anime",
-      "title": "『来る日もねこめ～わく』2027年春にTVアニメ化が決定！ 直立ネコたちに召喚された百合子と、個性豊かなネコたちによるSFコメディ - eeo",
-      "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE90cERsT0xQRkdSRU1UREM2ZnoxMHQ4bjQ5Q1NCQUtrT01XUGVWZzRyVWJFaGdkSFE4RU5iUi16Wl9Ja09UNUtSSEh4QU5aUEl4WkJvZg?oc=5",
-      "publishedAt": "2026-12-23T09:04:42.000Z",
-      "summary": "『来る日もねこめ～わく』2027年春にTVアニメ化が決定！ 直立ネコたちに召喚された百合子と、個性豊かなネコたちによるSFコメディ &nbsp;&nbsp; eeo"
-    },
-    {
-      "sourceId": "gnews-anime-new",
-      "sourceName": "Googleニュース（アニメ新作）",
-      "sourceCategory": "anime",
-      "title": "シリーズ初の学園もの 新作TVアニメ「デジモンアオノアカシ」27年4月放送開始 メインキャストに川島零士、井上麻里奈、若山詩音、早見沙織 - 映画.com",
-      "link": "https://news.google.com/rss/articles/CBMiPEFVX3lxTE1LS3R5VmtCMk0wMm9idGdYanE2dGJVYThHRWViWVE2QmdqMElCX1FLWW9mMGJyaGRSWi1jTw?oc=5",
-      "publishedAt": "2026-12-23T05:00:00.000Z",
-      "summary": "シリーズ初の学園もの 新作TVアニメ「デジモンアオノアカシ」27年4月放送開始 メインキャストに川島零士、井上麻里奈、若山詩音、早見沙織 &nbsp;&nbsp; 映画.com"
-    },
-    {
-      "sourceId": "gnews-anime-new",
-      "sourceName": "Googleニュース（アニメ新作）",
-      "sourceCategory": "anime",
-      "title": "塩崎雄二「真・一騎当千」新作アニメが2027年放送！「董卓編」を全4話で再構成（動画あり / コメントあり） - ナタリー",
-      "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5aY1dXQVVpaG8xSUliRC1NVGQzclAtN0o4OXlIeTFfbkdGMzJ6ZDVUanM4bUlqT1FhZXoyeUhwWGZhb0dBNmdESFd0OVM?oc=5",
-      "publishedAt": "2026-12-23T03:00:00.000Z",
-      "summary": "塩崎雄二「真・一騎当千」新作アニメが2027年放送！「董卓編」を全4話で再構成（動画あり / コメントあり） &nbsp;&nbsp; ナタリー"
-    },
-    {
-      "sourceId": "gnews-anime-season",
-      "sourceName": "Googleニュース（今期・映画アニメ）",
-      "sourceCategory": "anime",
-      "title": "『よくある令嬢転生だと思ったのに』アニメ化 スタッフ情報解禁 - オリコンニュース",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9MU2ZfUDdDZWNfUjB4eTYzWFBqc096aWFJdzgyd1NDZGxvZG5Scm9nd1pfbWpJa0ptbzZUWFVTUVNwa1VzcTV0cVYwVEhFQWRvMzBuRTJR?oc=5",
-      "publishedAt": "2026-12-22T09:00:00.000Z",
-      "summary": "『よくある令嬢転生だと思ったのに』アニメ化 スタッフ情報解禁 &nbsp;&nbsp; オリコンニュース"
-    },
-    {
       "sourceId": "gnews-anime-new",
       "sourceName": "Googleニュース（アニメ新作）",
       "sourceCategory": "anime",
@@ -468,15 +281,6 @@
       "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5TSTh0cGdrdUdQZ2NydTBFYzBYc0QxOXY0Tm5BUFpPdmtmUk00NXpfaHhMWHBtbHF0dXJjSHJsYmVxNWI0aG9SU1BHTEJjVkI1NkZ4YQ?oc=5",
       "publishedAt": "2026-12-22T08:04:06.000Z",
       "summary": "MyGO!!!!!＆Ave Mujica 新作アニメ直前 バンドリ！お正月特番！｜年末年始特番 2026～2027 &nbsp;&nbsp; TOKYO MX"
-    },
-    {
-      "sourceId": "gnews-anime-season",
-      "sourceName": "Googleニュース（今期・映画アニメ）",
-      "sourceCategory": "anime",
-      "title": "【ニコニコ漫画 年間ランキング2026】「アニメ化部門」など全5部門の結果を発表『バスタード・ソードマン』『異世界おじさん』が「おじさん部門」TOP3入り～受賞35作品の全話無料＆無料話増量も実施～ | 商品・サービストピックス - KADOKAWAグループ ポータルサイト",
-      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNTERldlQyak1OWThBRXBVeWM3bDBKOEZCbEhmZVZacUo5djJUU0M3dXBlMXgtZnFMS2NHSWFDNVhaRXJPWFdFYnV4WGNuRFd6ZU1pbnZGUFdMQlJiOFROWVhkbGNVUWJVZzFqdUVKcnlvMkFBaHBlYlFzNDRZVkZTcm9uV18?oc=5",
-      "publishedAt": "2026-12-22T05:24:33.000Z",
-      "summary": "【ニコニコ漫画 年間ランキング2026】「アニメ化部門」など全5部門の結果を発表『バスタード・ソードマン』『異世界おじさん』が「おじさん部門」TOP3入り～受賞35作品の全話無料＆無料話増量も実施～ | 商品・サービストピックス &nbsp;&nbsp; KADOKAWAグルー…"
     },
     {
       "sourceId": "gnews-anime-new",
@@ -489,6 +293,50 @@
     }
   ],
   "gameItems": [
+    {
+      "sourceId": "inside-games-all",
+      "sourceName": "インサイド",
+      "sourceCategory": "game",
+      "title": "しまむら・アベイルで「名探偵プリキュア！」グッズが1月1日発売！キュアアンサーやアルカナたち4人のバッグ、収納アイテムがずらり",
+      "link": "https://www.inside-games.jp/article/2026/12/24/193299.html",
+      "publishedAt": "2026-12-24T10:00:03.000Z"
+    },
+    {
+      "sourceId": "gamewatch-all",
+      "sourceName": "GAME Watch",
+      "sourceCategory": "game",
+      "title": "中古のSwitch2本体が特価！ゲオの「初売り 2027」元日より開催",
+      "link": "https://game.watch.impress.co.jp/docs/news/2167839.html",
+      "publishedAt": "2026-12-24T09:58:21.000Z",
+      "summary": "ゲオストアは、全国のゲオショップ・ゲオモバイルにて「ゲオの初売り 2027」を2027年1月1日より1月3日にかけて開催する。"
+    },
+    {
+      "sourceId": "4gamer-all",
+      "sourceName": "4Gamer.net",
+      "sourceCategory": "game",
+      "title": "10代女性の約85％に「推し」がいる。全国の15〜59歳の男女を対象にNTTドコモが「推し活」に関する調査を実施",
+      "link": "https://www.4gamer.net/games/999/G999905/20261224029/",
+      "publishedAt": "2026-12-24T09:49:10.000Z",
+      "summary": "NTTドコモのモバイル社会研究所は本日（2026年12月24日），「推し活」に関する調査結果を公開した。調査によると，15〜59歳の男女のうち，自分の「推し」がいる人は44.8％だった。年代別では10代が75.8％と最も高く，特に10代女性は84.6％に達している。"
+    },
+    {
+      "sourceId": "4gamer-all",
+      "sourceName": "4Gamer.net",
+      "sourceCategory": "game",
+      "title": "「イントゥ・ザ・デッド：ダーケスト・デイズ」，6組12人の主人公やシェルター運営を紹介。物資が限られた街からの脱出を目指す",
+      "link": "https://www.4gamer.net/games/034/G103463/20261224030/",
+      "publishedAt": "2026-12-24T09:47:54.000Z",
+      "summary": "スパイク・チュンソフトは，2027年3月12日に発売予定の「イントゥ・ザ・デッド：ダーケスト・デイズ」の最新情報を公開した。主人公は，異なる能力や固有の物語を持つ6組12人だ。ゾンビがあふれる街での物資調達や，生存者に仕事を割り当てるシェルター運営といった仕組みが明らかになった。"
+    },
+    {
+      "sourceId": "gamewatch-all",
+      "sourceName": "GAME Watch",
+      "sourceCategory": "game",
+      "title": "ジブリパーク、「風の谷のナウシカ」エリアイメージを公開開園時期は2030年度以降。王蟲の抜け殻、腐海の森、巨神兵などを表現",
+      "link": "https://game.watch.impress.co.jp/docs/news/2167830.html",
+      "publishedAt": "2026-12-24T09:46:45.000Z",
+      "summary": "ジブリパーク第3期構想の新情報として、新エリアの世界観を表現した屋内施設の整備イメージが公開された。"
+    },
     {
       "sourceId": "inside-games-all",
       "sourceName": "インサイド",
@@ -699,14 +547,6 @@
       "publishedAt": "2026-12-24T08:20:02.000Z"
     },
     {
-      "sourceId": "inside-games-all",
-      "sourceName": "インサイド",
-      "sourceCategory": "game",
-      "title": "「野原ひろし 昼メシの流儀」野原ひろしがfigmaに！ 「クレヨンしんちゃん」公式スピンオフ漫画より立体化",
-      "link": "https://www.inside-games.jp/article/2026/12/24/193289.html",
-      "publishedAt": "2026-12-24T08:10:03.000Z"
-    },
-    {
       "sourceId": "4gamer-all",
       "sourceName": "4Gamer.net",
       "sourceCategory": "game",
@@ -819,15 +659,6 @@
       "summary": "画面や操作は当時のままに3D機能を追加した「どどんとふ２」が公開。クラシックモードと、画面を今風に一新したモダンモード「ふに」から選んでプレイ可能"
     },
     {
-      "sourceId": "4gamer-all",
-      "sourceName": "4Gamer.net",
-      "sourceCategory": "game",
-      "title": "巨人警官の監視から逃れる脱出シム「Militsioner」の体験版がアップデート。雪に覆われた街からの脱出に挑め",
-      "link": "https://www.4gamer.net/games/760/G076023/20261224018/",
-      "publishedAt": "2026-12-24T06:04:32.000Z",
-      "summary": "TALLBOYSは，CRITICALREFLEXがパブリッシングを行う一人称視点の脱出シミュレーション「Militsioner」のPC向け体験版をアップデートした。街全体が雪に覆われたほか，巨人警官をひどく失望させると猛吹雪が発生するようになり，1分ごとの自動セーブも実装された。"
-    },
-    {
       "sourceId": "gnews-game-new",
       "sourceName": "Googleニュース（新作ゲーム）",
       "sourceCategory": "game",
@@ -835,15 +666,6 @@
       "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE0tY1RqVF8xbHN5UnotU0I4d2JiVkx6NjVpeUxtQW91WXhHanFGQ2VwVV8zNFA5WHppSm1sY1EwLWkzdFo0cW9kLThZNXBnc3h4R1dESnc2enRLZw?oc=5",
       "publishedAt": "2026-12-24T05:58:00.000Z",
       "summary": "『ゆるキャン△』新作ゲーム『わちゃキャン△』スマホ版＆Switch版を配信開始 &nbsp;&nbsp; 電撃オンライン"
-    },
-    {
-      "sourceId": "4gamer-all",
-      "sourceName": "4Gamer.net",
-      "sourceCategory": "game",
-      "title": "スマホ向け謎解きゲーム「コードギアス 反逆のルルーシュ ゼロからの指令」，本日発売。黒の騎士団の一員として，ゼロが出す謎に挑む",
-      "link": "https://www.4gamer.net/games/069/G106984/20261224016/",
-      "publishedAt": "2026-12-24T05:41:45.000Z",
-      "summary": "TIAMは本日，スマートフォンアプリ「コードギアス反逆のルルーシュゼロからの指令」を発売した。本作は，アニメ「コードギアス反逆のルルーシュ」をもとにした謎解きゲームだ。プレイヤーは，仮面の男・ゼロが出す謎を解き，ゼロの信頼を得ていく。謎は，松丸亮吾氏が率いる「RIDDLER」が…"
     },
     {
       "sourceId": "automaton-jp",
@@ -1029,24 +851,6 @@
       "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNRVE1bkFPLVRYeHZsczl5MnI2R0ZqdE9xXzJ2OFRlWUpHUmlKUHNvdlBVM3RBU2IyeTh6U2pRaThGeUdKdVNST01TVzdTMTlqQ3d1N29FT1lWNTlIXzc4T1kxcHV1RkdlRk9OQzUxLTlJYzRBNEVGZmozbVowbUc3cHFJUHJfUQ?oc=5",
       "publishedAt": "2026-12-24T01:18:32.000Z",
       "summary": "好きなキャラクターのアイコンを作ってみませんか？ これまで配布したアイコンパーツが日替わりで再登場。 &nbsp;&nbsp; Nintendo"
-    },
-    {
-      "sourceId": "gamewatch-all",
-      "sourceName": "GAME Watch",
-      "sourceCategory": "game",
-      "title": "【Amazonセール】ソニー「INZONE」のゲーミングイヤホン・ゲーミングヘッドセットがお買い得。「INZONE H9 II」などがラインナップ",
-      "link": "https://game.watch.impress.co.jp/docs/news/2166777.html",
-      "publishedAt": "2026-12-23T15:05:00.000Z",
-      "summary": "Amazonにて、ソニーのゲーミングギアブランド「INZONE」のゲーミングイヤホン、ゲーミングヘッドセットが特別価格で販売されている。期間は2027年1月6日23時59分まで。"
-    },
-    {
-      "sourceId": "gamewatch-all",
-      "sourceName": "GAME Watch",
-      "sourceCategory": "game",
-      "title": "【Amazonセール】ソニー「INZONE」のゲーミングモニターがお買い得。有機EL「INZONE M10S」、IPS液晶「INZONE M9 II」が対象に",
-      "link": "https://game.watch.impress.co.jp/docs/news/2166745.html",
-      "publishedAt": "2026-12-23T15:05:00.000Z",
-      "summary": "Amazonにて、ソニーのゲーミングギアブランド「INZONE」のゲーミングモニターが特別価格で販売されている。期間は2027年1月6日23時59分まで。"
     },
     {
       "sourceId": "gnews-game-new",
