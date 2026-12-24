@@ -94,6 +94,11 @@ on:
         required: false
         default: false
         type: boolean
+      force_refresh_media_thumbnails:
+        description: 'アニメ・ゲーム用サムネイル11種をLivedoorへ強制再アップロードする'
+        required: false
+        default: false
+        type: boolean
 
 concurrency:
   group: livedoor-auto-publish
@@ -187,12 +192,17 @@ jobs:
           LIVEDOOR_BLOG_ID: ${{ secrets.LIVEDOOR_BLOG_ID }}
           LIVEDOOR_BLOG_URL: ${{ secrets.LIVEDOOR_BLOG_URL }}
           LIVEDOOR_ATOMPUB_BASE: ${{ secrets.LIVEDOOR_ATOMPUB_BASE }}
+          FORCE_REFRESH_MEDIA_THUMBNAILS: ${{ inputs.force_refresh_media_thumbnails }}
         run: |
           export LIVEDOOR_BLOG_ID="${LIVEDOOR_BLOG_ID:-ranking000-kmxqorh8}"
           export LIVEDOOR_BLOG_URL="${LIVEDOOR_BLOG_URL:-https://pokmon.doorblog.jp/}"
           export LIVEDOOR_ATOMPUB_BASE="${LIVEDOOR_ATOMPUB_BASE:-https://livedoor.blogcms.jp/atompub}"
           if [ -n "$LIVEDOOR_ID" ] && [ -n "$LIVEDOOR_API_KEY" ]; then
-            npm run livedoor:thumbnails
+            if [ "$FORCE_REFRESH_MEDIA_THUMBNAILS" = "true" ]; then
+              npx tsx scripts/sync-livedoor-thumbnails.ts --force --only-media
+            else
+              npm run livedoor:thumbnails
+            fi
           else
             echo "LIVEDOOR_ID or LIVEDOOR_API_KEY is not set. Skipping thumbnail sync."
           fi

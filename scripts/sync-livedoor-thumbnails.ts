@@ -19,6 +19,21 @@ import {
 loadEnvLocal(process.cwd());
 
 const forceReupload = process.argv.includes('--force');
+const onlyMedia = process.argv.includes('--only-media');
+
+const MEDIA_THUMBNAIL_TYPES = new Set([
+  'anime-work-spotlight',
+  'anime-morning-digest',
+  'anime-composite-ranking',
+  'anime-vod-broadcast-guide',
+  'upcoming-anime-watchlist',
+  'anime-niconico-netflix-trend',
+  'game-streamer-popular',
+  'game-hidden-gems-and-sales',
+  'game-want-to-play-radar',
+  'game-streamer-buzz-digest',
+  'weekly-anime-game-wrapup',
+]);
 
 const livedoorId = (process.env.LIVEDOOR_ID ?? '').trim();
 const apiKey = (process.env.LIVEDOOR_API_KEY ?? '').trim();
@@ -55,6 +70,9 @@ async function main(): Promise<void> {
   let uploadedCount = 0;
 
   for (const articleType of THUMBNAIL_ARTICLE_TYPES) {
+    if (onlyMedia && !MEDIA_THUMBNAIL_TYPES.has(articleType)) {
+      continue;
+    }
     if (!forceReupload && store.urls[articleType]) {
       console.log(`⏭ [${articleType}] 既にアップロード済み: ${store.urls[articleType]}`);
       continue;
@@ -78,6 +96,9 @@ async function main(): Promise<void> {
 
   store.banners = store.banners ?? {};
   for (const bannerKey of SECTION_BANNER_KEYS) {
+    if (onlyMedia && store.banners[bannerKey]) {
+      continue;
+    }
     if (!forceReupload && store.banners[bannerKey]) {
       console.log(`⏭ [${bannerKey}] 既にアップロード済み: ${store.banners[bannerKey]}`);
       continue;

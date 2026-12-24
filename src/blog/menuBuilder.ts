@@ -426,9 +426,9 @@ document.addEventListener("DOMContentLoaded", function () {
     photoBox.insertBefore(wrap, photoBox.firstChild);
   }
 
-  var entryLinks = document.querySelectorAll(".photoEntry a[href]");
+  var entryLinks = document.querySelectorAll(".photoEntry a[href], .article-img a[href]");
   entryLinks.forEach(function (link) {
-    var photoBox = link.querySelector(".photoEntryBox");
+    var photoBox = link.querySelector(".photoEntryBox") || link;
     if (!photoBox) return;
     var articleUrl = link.getAttribute("href") || "";
     var postMatch = articleUrl.match(/\\/archives\\/(\\d+)\\.html/);
@@ -440,6 +440,8 @@ document.addEventListener("DOMContentLoaded", function () {
     var curImg = photoBox.querySelector(".listImage img, img");
     var curSrc = curImg ? curImg.getAttribute("src") || "" : "";
     if (!articleUrl || curSrc.indexOf("item-shopping.c.yimg.jp") !== -1) return;
+    // Do not overwrite native anime/game livedoor.blogimg.jp eyecatch thumbnails on .article-img
+    if (link.closest(".article-img") && curSrc.indexOf("livedoor.blogimg.jp") !== -1) return;
     fetch(articleUrl)
       .then(function (res) { return res.text(); })
       .then(function (html) {
