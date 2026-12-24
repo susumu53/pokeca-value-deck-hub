@@ -1,0 +1,75 @@
+{
+  "_comment": "YouTube無料RSS (0ユニット) で監視する国内ゲーム配信チャンネル一覧。すべて HTTP 200 疎通確認済み（2026-12-24）。search.list は使用しません。",
+  "channels": [
+    {
+      "channelId": "UC1DCedRgGHBdm81E1llLhOQ",
+      "displayName": "兎田ぺこら (Pekora Ch.)",
+      "platform": "youtube",
+      "genreTag": "RPG・話題作・企画",
+      "enabled": true
+    },
+    {
+      "channelId": "UCSFCh5NL4qXrAy9u-u2lX3g",
+      "displayName": "葛葉 (Kuzuha Channel)",
+      "platform": "youtube",
+      "genreTag": "FPS・格ゲー・対戦",
+      "enabled": true
+    },
+    {
+      "channelId": "UCspv01oxUFf_MTSipURRhkA",
+      "displayName": "叶 (Kanae Channel)",
+      "platform": "youtube",
+      "genreTag": "RPG・FPS・協力",
+      "enabled": true
+    },
+    {
+      "channelId": "UChAnqc_AY5_I3Px5dig3X1Q",
+      "displayName": "戌神ころね (Korone Ch.)",
+      "platform": "youtube",
+      "genreTag": "レトロ・インディー・アクション",
+      "enabled": true
+    },
+    {
+      "channelId": "UCdn5BQ06XqgXoAxIhbqw5Rg",
+      "displayName": "白上フブキ (フブキCh。)",
+      "platform": "youtube",
+      "genreTag": "ホラー・インディー・RPG",
+      "enabled": true
+    },
+    {
+      "channelId": "UCvaTdHTWBGv3MKj3KVqJVCw",
+      "displayName": "猫又おかゆ (Okayu Ch.)",
+      "platform": "youtube",
+      "genreTag": "任天堂・アクション・ホラー",
+      "enabled": true
+    },
+    {
+      "channelId": "UC6wvdADTJ88OfIbJYIpAaDA",
+      "displayName": "不破湊 (Fuwa Minato)",
+      "platform": "youtube",
+      "genreTag": "対戦・話題作・協力",
+      "enabled": true
+    },
+    {
+      "channelId": "UC1uv2Oq6kNxgATlCiez59hw",
+      "displayName": "常闇トワ (Towa Ch.)",
+      "platform": "youtube",
+      "genreTag": "FPS・APEX・VALORANT",
+      "enabled": true
+    },
+    {
+      "channelId": "UCvInZx9h3jC2JzsIzoOebWg",
+      "displayName": "不知火フレア (Flare Ch.)",
+      "platform": "youtube",
+      "genreTag": "クラフト・RPG・探索",
+      "enabled": true
+    },
+    {
+      "channelId": "UCeLzT-7b2PBcunJplmWtoDg",
+      "displayName": "周防パトラ (Patra Channel)",
+      "platform": "youtube",
+      "genreTag": "インディー・レトロ・高難度",
+      "enabled": true
+    }
+  ]
+}
