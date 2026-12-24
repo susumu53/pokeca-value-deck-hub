@@ -1,6 +1,17 @@
 {
   "records": [
     {
+      "publishedAt": "2026-12-24T11:12:28.067Z",
+      "asOfDateJst": "2026-12-24",
+      "articleType": "game-streamer-popular",
+      "dedupeKey": "2026-12-24:evening:game-streamer-popular",
+      "title": "【2026-12-24】ゲーム配信で今人気のタイトルTOP10｜案件ノイズ除去×Steam実同接比較",
+      "categoryName": "配信人気ゲーム",
+      "postId": "18519231",
+      "postUrl": "https://pokmon.doorblog.jp/archives/18519231.html",
+      "publishMode": "publish"
+    },
+    {
       "publishedAt": "2026-12-24T11:11:31.755Z",
       "asOfDateJst": "2026-12-24",
       "articleType": "anime-niconico-netflix-trend",
