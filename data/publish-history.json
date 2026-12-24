@@ -1,6 +1,17 @@
 {
   "records": [
     {
+      "publishedAt": "2026-12-24T11:14:30.235Z",
+      "asOfDateJst": "2026-12-24",
+      "articleType": "weekly-anime-game-wrapup",
+      "dedupeKey": "2026-12-24:morning:weekly-anime-game-wrapup",
+      "title": "【2026-12-24】週次アニメ×ゲーム×ポケカ横断トレンド総まとめ",
+      "categoryName": "週次トレンドまとめ",
+      "postId": "18519243",
+      "postUrl": "https://pokmon.doorblog.jp/archives/18519243.html",
+      "publishMode": "publish"
+    },
+    {
       "publishedAt": "2026-12-24T11:13:35.304Z",
       "asOfDateJst": "2026-12-24",
       "articleType": "game-want-to-play-radar",
