@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { EMPTY_AFFILIATE_CONFIG } from '@/blog/affiliate';
-import { generateAnimeGameArticle, loadEmptyAnimeGameBundle } from '@/blog/animeGameGenerator';
+import { generateAnimeGameArticle, loadEmptyAnimeGameBundle, loadLiveAnimeGameBundle } from '@/blog/animeGameGenerator';
+import { loadAffiliateConfig } from '@/blog/affiliate';
 import { generateBlogArticle } from '@/blog/articleGenerator';
 import { validateArticleCompliance } from '@/blog/compliance';
 import { AnimeGameArticleType } from '@/blog/types';
@@ -163,5 +164,90 @@ describe('animeGameGenerator and integrated routing', () => {
       geminiOptions: { enableAi: false },
     });
     expect(withForbiddenThumb.compliance.valid).toBe(false);
+  });
+
+  it('renders image-rich Steam capsules, Yahoo commerce gallery, Pokeca cards, and active affiliates while keeping ag-eyecatch-img first', async () => {
+    const aff = loadAffiliateConfig();
+    const baseBundle = loadLiveAnimeGameBundle(process.cwd(), aff);
+    const enrichedBundle = {
+      ...baseBundle,
+      mediaCommerce: {
+        fetchedAt: '2026-12-24T12:00:00Z',
+        status: 'ok' as const,
+        animeItems: [
+          {
+            id: 'anime-test-1',
+            pillar: 'anime' as const,
+            badge: '原作コミック',
+            query: 'テストコミック',
+            title: 'テスト人気アニメ原作コミック全巻セット',
+            priceYen: 4980,
+            shopName: 'テスト書店',
+            imageUrl: 'https://item-shopping.c.yimg.jp/i/l/test_anime_comic',
+            yahooUrl: 'https://store.shopping.yahoo.co.jp/test/anime1.html',
+            amazonKeyword: '人気アニメ コミック',
+          },
+        ],
+        gameItems: [
+          {
+            id: 'game-test-1',
+            pillar: 'game' as const,
+            badge: 'FPS・配信視聴',
+            query: 'ゲーミングヘッドセット',
+            title: 'テスト軽量ゲーミングヘッドセット',
+            priceYen: 8900,
+            shopName: 'テストPCショップ',
+            imageUrl: 'https://item-shopping.c.yimg.jp/i/l/test_game_headset',
+            yahooUrl: 'https://store.shopping.yahoo.co.jp/test/game1.html',
+            amazonKeyword: 'ゲーミングヘッドセット',
+          },
+        ],
+      },
+    };
+
+    const eyecatch = 'https://livedoor.blogimg.jp/ranking000-kmxqorh8/imgs/f/6/f6760045.png';
+    const banners = {
+      animeRanking: 'https://livedoor.blogimg.jp/ranking000-kmxqorh8/imgs/a/b/banner-anime.png',
+      animeGoods: 'https://livedoor.blogimg.jp/ranking000-kmxqorh8/imgs/a/b/banner-goods.png',
+      gameRadar: 'https://livedoor.blogimg.jp/ranking000-kmxqorh8/imgs/a/b/banner-game.png',
+      buybackGuide: 'https://livedoor.blogimg.jp/ranking000-kmxqorh8/imgs/a/b/banner-buyback.png',
+    };
+
+    const wrapup = await generateAnimeGameArticle({
+      articleType: 'weekly-anime-game-wrapup',
+      asOfDateJst: '2026-12-24',
+      affiliateConfig: aff,
+      bundle: enrichedBundle,
+      eyecatchUrl: eyecatch,
+      sectionBanners: banners,
+      geminiOptions: { enableAi: false },
+    });
+    expect(validateArticleCompliance(wrapup).valid).toBe(true);
+    const firstImg = wrapup.htmlBody.match(/<img\b[^>]*>/i);
+    expect(firstImg?.[0]).toContain('ag-eyecatch-img');
+    expect(wrapup.htmlBody).toContain('steamstatic.com');
+    expect(wrapup.htmlBody).toContain('item-shopping.c.yimg.jp/i/l/test_anime_comic');
+    expect(wrapup.htmlBody).toContain('item-shopping.c.yimg.jp/i/l/test_game_headset');
+    expect(wrapup.htmlBody).toContain('data-affiliate-gallery="pokeca-highlights"');
+    expect(wrapup.htmlBody).toContain('tag=blogseesaa090-22');
+    expect(wrapup.htmlBody).toContain('ck.jp.ap.valuecommerce.com');
+    expect(wrapup.htmlBody).toContain('px.a8.net');
+    expect(Buffer.byteLength(wrapup.htmlBody, 'utf8')).toBeLessThan(145000);
+
+    const gamePopular = await generateAnimeGameArticle({
+      articleType: 'game-streamer-popular',
+      asOfDateJst: '2026-12-24',
+      affiliateConfig: aff,
+      bundle: enrichedBundle,
+      eyecatchUrl: eyecatch,
+      sectionBanners: banners,
+      geminiOptions: { enableAi: false },
+    });
+    expect(validateArticleCompliance(gamePopular).valid).toBe(true);
+    expect(gamePopular.htmlBody).toContain('steamstatic.com');
+    expect(gamePopular.htmlBody).toContain('data-affiliate-gallery="yahoo-commerce"');
+    expect(gamePopular.htmlBody).toContain('data-affiliate-box="media-buyback"');
+    expect(gamePopular.htmlBody).toContain('tag=blogseesaa090-22');
+    expect(gamePopular.htmlBody).toContain('px.a8.net');
   });
 });

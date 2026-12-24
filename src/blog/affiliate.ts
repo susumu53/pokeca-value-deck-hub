@@ -384,6 +384,80 @@ export function getBuybackAffiliateOffers(config: AffiliateConfig): BuybackAffil
   return offers;
 }
 
+/**
+ * Returns ONLY active (configured) A8.net / affiliate buyback & specialty shop offers
+ * tailored to Anime, Game, or Cross-domain articles.
+ */
+export function getMediaBuybackAffiliateOffers(
+  config: AffiliateConfig,
+  domain: 'anime' | 'game' | 'cross',
+): BuybackAffiliateOffer[] {
+  const result: BuybackAffiliateOffer[] = [];
+
+  if (config.buyback.bookoffUrl) {
+    result.push({
+      id: 'bookoff',
+      name: 'ブックオフ（公式宅配買取）',
+      badge: domain === 'anime' ? '漫画・アニメ円盤OK' : domain === 'game' ? 'ゲームソフト・本体OK' : '漫画・ゲーム・トレカOK',
+      targetUser:
+        domain === 'anime'
+          ? '読み終えた原作コミック・Blu-ray/DVDをまとめて整理したい方'
+          : domain === 'game'
+            ? '遊び終えたSwitch/PS5ソフトやゲーム機を手軽に売りたい方'
+            : 'コミック・円盤・ゲーム・トレカを一括で整理したい方',
+      strength: '送料・手数料無料で自宅集荷に対応。大手ならではの安心感でジャンル横断のまとめ売りに最適。',
+      ctaLabel: 'ブックオフ公式宅配買取を見る',
+      url: config.buyback.bookoffUrl,
+      beaconUrl: config.buyback.bookoffBeaconUrl || undefined,
+      isAffiliateActive: true,
+    });
+  }
+
+  if ((domain === 'anime' || domain === 'cross') && config.buyback.moetakuUrl) {
+    result.push({
+      id: 'moetaku',
+      name: 'もえたく！（フィギュア・アニメ買取）',
+      badge: 'フィギュア・グッズ特化',
+      targetUser: 'アニメフィギュア・抱き枕・一番くじ・トレカを事前査定で売りたい方',
+      strength: '1点からの事前査定＆価格保証に対応。愛情買取・まとめ売りボーナス等のキャンペーンが豊富。',
+      ctaLabel: 'もえたく！公式買取を見る',
+      url: config.buyback.moetakuUrl,
+      beaconUrl: config.buyback.moetakuBeaconUrl || undefined,
+      isAffiliateActive: true,
+    });
+  }
+
+  if (domain === 'cross' && config.buyback.toretokuUrl) {
+    result.push({
+      id: 'toretoku',
+      name: 'トレトク（トレカ宅配買取）',
+      badge: 'トレカまとめ売り向け',
+      targetUser: 'ポケカ等を仕分けせずファイル・スリーブごと整理したい方',
+      strength: '無料宅配キットで一括発送可能。査定明細をマイページで確認できる。',
+      ctaLabel: 'トレトクの宅配買取を見る',
+      url: config.buyback.toretokuUrl,
+      beaconUrl: config.buyback.toretokuBeaconUrl || undefined,
+      isAffiliateActive: true,
+    });
+  }
+
+  if (domain === 'cross' && config.shops.cardbellUrl) {
+    result.push({
+      id: 'cardbell',
+      name: 'カーナベル（トレカ専門通販・買取）',
+      badge: 'トレカ専門店',
+      targetUser: '状態ランク別での購入や専門店での売却・買い替えを行いたい方',
+      strength: '丁寧な状態管理と迅速配送で人気のトレカ専門ショップ。デッキパーツ購入にも最適。',
+      ctaLabel: 'カーナベル公式サイトを見る',
+      url: config.shops.cardbellUrl,
+      beaconUrl: config.shops.cardbellBeaconUrl || undefined,
+      isAffiliateActive: true,
+    });
+  }
+
+  return result;
+}
+
 export function getProtectionGearOffers(
   config: AffiliateConfig,
   variant: 'collectible' | 'deck' = 'collectible',

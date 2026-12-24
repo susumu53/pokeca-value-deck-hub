@@ -15,6 +15,7 @@
     "sync:anime": "node scripts/sync-anime-sources.mjs",
     "sync:game-streamers": "node scripts/sync-game-streamers.mjs",
     "sync:steam": "node scripts/sync-steam-store.mjs",
+    "sync:media-commerce": "node scripts/sync-media-commerce.mjs",
     "sync:cardbase": "node scripts/sync-cardbase.mjs",
     "sync:csv": "node scripts/sync-csv-prices.mjs",
     "sync:bookoff": "node scripts/sync-bookoff-buyback.mjs",

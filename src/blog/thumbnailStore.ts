@@ -2,9 +2,19 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { BlogArticleType } from '@/blog/types';
 
+export const SECTION_BANNER_KEYS = [
+  'banner-anime-ranking',
+  'banner-anime-goods',
+  'banner-game-radar',
+  'banner-buyback-guide',
+] as const;
+
+export type SectionBannerKey = (typeof SECTION_BANNER_KEYS)[number];
+
 export interface LivedoorThumbnailStore {
   updatedAt: string | null;
   urls: Partial<Record<BlogArticleType, string>>;
+  banners?: Partial<Record<SectionBannerKey, string>>;
 }
 
 export const DEFAULT_THUMBNAILS_PATH = path.join(
@@ -44,18 +54,25 @@ export const LOCAL_THUMBNAIL_CANDIDATES: ReadonlyArray<{
   { ext: '.webp', contentType: 'image/webp' },
 ];
 
-export function findLocalThumbnailFile(
-  articleType: BlogArticleType,
+export function findLocalAssetFile(
+  baseName: string,
   rootDir: string = process.cwd(),
 ): { filePath: string; contentType: 'image/jpeg' | 'image/png' | 'image/webp' } | null {
   const assetsDir = path.join(rootDir, 'assets', 'thumbnails');
   for (const candidate of LOCAL_THUMBNAIL_CANDIDATES) {
-    const candidatePath = path.join(assetsDir, `${articleType}${candidate.ext}`);
+    const candidatePath = path.join(assetsDir, `${baseName}${candidate.ext}`);
     if (fs.existsSync(candidatePath)) {
       return { filePath: candidatePath, contentType: candidate.contentType };
     }
   }
   return null;
+}
+
+export function findLocalThumbnailFile(
+  articleType: BlogArticleType,
+  rootDir: string = process.cwd(),
+): { filePath: string; contentType: 'image/jpeg' | 'image/png' | 'image/webp' } | null {
+  return findLocalAssetFile(articleType, rootDir);
 }
 
 function isAnimeArticleType(articleType: BlogArticleType): boolean {
@@ -75,7 +92,7 @@ export function readThumbnailStore(
   filePath: string = DEFAULT_THUMBNAILS_PATH,
 ): LivedoorThumbnailStore {
   if (!fs.existsSync(filePath)) {
-    return { updatedAt: null, urls: {} };
+    return { updatedAt: null, urls: {}, banners: {} };
   }
   try {
     const raw = fs.readFileSync(filePath, 'utf8');
@@ -83,10 +100,18 @@ export function readThumbnailStore(
     return {
       updatedAt: typeof parsed.updatedAt === 'string' ? parsed.updatedAt : null,
       urls: parsed.urls && typeof parsed.urls === 'object' ? parsed.urls : {},
+      banners: parsed.banners && typeof parsed.banners === 'object' ? parsed.banners : {},
     };
   } catch {
-    return { updatedAt: null, urls: {} };
+    return { updatedAt: null, urls: {}, banners: {} };
   }
+}
+
+export function getSectionBannerUrl(
+  bannerKey: SectionBannerKey,
+  store: LivedoorThumbnailStore = readThumbnailStore(),
+): string | null {
+  return store.banners?.[bannerKey] ?? null;
 }
 
 export function writeThumbnailStore(

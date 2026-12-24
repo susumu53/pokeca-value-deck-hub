@@ -18,6 +18,110 @@ function findHeadlessBrowser() {
   throw new Error('Headless browser not found (Edge or Chrome required).');
 }
 
+function buildBannerPageHtml({ accent, accentSoft, glow, badge, title, subtitle, svgArtwork, width = 1280, height = 360 }) {
+  return `<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: ${width}px;
+    height: ${height}px;
+    overflow: hidden;
+    background: #070d19;
+    font-family: "Yu Gothic UI", "Meiryo", "Segoe UI", system-ui, sans-serif;
+  }
+  .banner {
+    position: relative;
+    width: ${width}px;
+    height: ${height}px;
+    background:
+      radial-gradient(circle at 18% 50%, ${glow}, transparent 45%),
+      radial-gradient(circle at 86% 50%, rgba(251, 191, 36, 0.22), transparent 45%),
+      linear-gradient(125deg, #0b1224 0%, #162038 55%, #0f172a 100%);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding: 0 64px;
+  }
+  .grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .border {
+    position: absolute;
+    inset: 14px;
+    border-radius: 16px;
+    border: 1.5px solid rgba(255, 255, 255, 0.16);
+  }
+  .content {
+    position: relative;
+    z-index: 3;
+    max-width: 780px;
+  }
+  .badge {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1.5px solid ${accent};
+    color: ${accentSoft};
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    margin-bottom: 14px;
+  }
+  .title {
+    font-size: 36px;
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.28;
+    margin-bottom: 10px;
+    text-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  }
+  .subtitle {
+    font-size: 18px;
+    font-weight: 600;
+    color: #cbd5e1;
+  }
+  .art {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+  }
+  .bar {
+    position: absolute;
+    left: 64px;
+    right: 64px;
+    bottom: 24px;
+    height: 4px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, ${accent}, #fbbf24, ${accentSoft});
+    z-index: 3;
+  }
+</style>
+</head>
+<body>
+  <div class="banner">
+    <div class="grid"></div>
+    <div class="border"></div>
+    <div class="art">${svgArtwork}</div>
+    <div class="content">
+      <div class="badge">${badge}</div>
+      <div class="title">${title}</div>
+      <div class="subtitle">${subtitle}</div>
+    </div>
+    <div class="bar"></div>
+  </div>
+</body>
+</html>`;
+}
+
 function buildPageHtml({
   accent,
   accentSoft,
@@ -869,6 +973,109 @@ const THUMBNAIL_SPECS = [
       </svg>
     `,
   },
+  // ===== WIDE EDITORIAL SECTION BANNERS (1280x360, copyright-safe) =====
+  {
+    name: 'banner-anime-ranking',
+    isBanner: true,
+    width: 1280,
+    height: 360,
+    badge: 'ANIME DATA ANALYTICS',
+    title: '独自アニメランキング集計ロジック',
+    subtitle: 'Netflix公式Top 10・ニコニコ熱量・国内RSS・Kitsu評価をベイズ平均×Zスコアで統合',
+    accent: '#818cf8',
+    accentSoft: '#c4b5fd',
+    glow: 'rgba(99, 102, 241, 0.36)',
+    svgArtwork: `
+      <svg viewBox="0 0 1280 360" width="1280" height="360" xmlns="http://www.w3.org/2000/svg">
+        <g transform="translate(880, 55)">
+          <rect x="0" y="120" width="58" height="130" rx="10" fill="#6366f1" opacity="0.85"/>
+          <rect x="78" y="45" width="58" height="205" rx="10" fill="#fbbf24"/>
+          <rect x="156" y="95" width="58" height="155" rx="10" fill="#a855f7" opacity="0.85"/>
+          <rect x="234" y="145" width="58" height="105" rx="10" fill="#38bdf8" opacity="0.8"/>
+          <path d="M10 110 L106 32 L185 82 L270 25" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="106" cy="32" r="8" fill="#fbbf24" stroke="#ffffff" stroke-width="3"/>
+          <circle cx="270" cy="25" r="8" fill="#c084fc" stroke="#ffffff" stroke-width="3"/>
+        </g>
+      </svg>
+    `,
+  },
+  {
+    name: 'banner-anime-goods',
+    isBanner: true,
+    width: 1280,
+    height: 360,
+    badge: 'ANIME SHOPPING GUIDE',
+    title: '話題アニメの原作・円盤・フィギュア特集',
+    subtitle: 'Yahoo!ショッピング＆Amazon公式検索で在庫・価格・限定版をまとめて比較',
+    accent: '#c084fc',
+    accentSoft: '#f5d0fe',
+    glow: 'rgba(192, 132, 252, 0.34)',
+    svgArtwork: `
+      <svg viewBox="0 0 1280 360" width="1280" height="360" xmlns="http://www.w3.org/2000/svg">
+        <g transform="translate(885, 70)">
+          <rect x="0" y="25" width="105" height="165" rx="12" fill="rgba(129,140,248,0.28)" stroke="#a5b4fc" stroke-width="3"/>
+          <rect x="16" y="48" width="73" height="68" rx="6" fill="#6366f1"/>
+          <line x1="16" y1="138" x2="89" y2="138" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+          <line x1="16" y1="158" x2="68" y2="158" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="195" cy="108" r="72" fill="rgba(192,132,252,0.25)" stroke="#e879f9" stroke-width="3.5"/>
+          <circle cx="195" cy="108" r="24" fill="#0f172a" stroke="#fbbf24" stroke-width="3"/>
+          <rect x="275" y="42" width="60" height="145" rx="10" fill="rgba(245,158,11,0.32)" stroke="#fbbf24" stroke-width="3"/>
+        </g>
+      </svg>
+    `,
+  },
+  {
+    name: 'banner-game-radar',
+    isBanner: true,
+    width: 1280,
+    height: 360,
+    badge: 'STREAMER × STEAM RADAR',
+    title: '3軸ゲーム発掘｜人気・新作・隠れた良ゲー',
+    subtitle: '配信トレンド × Steam実同接 × レビュー好評率でハズレなしの1本を発見',
+    accent: '#38bdf8',
+    accentSoft: '#7dd3fc',
+    glow: 'rgba(14, 165, 233, 0.36)',
+    svgArtwork: `
+      <svg viewBox="0 0 1280 360" width="1280" height="360" xmlns="http://www.w3.org/2000/svg">
+        <g transform="translate(880, 62)">
+          <circle cx="130" cy="118" r="98" fill="rgba(14,165,233,0.08)" stroke="rgba(56,189,248,0.45)" stroke-width="2.5"/>
+          <circle cx="130" cy="118" r="64" fill="rgba(16,185,129,0.10)" stroke="rgba(52,211,153,0.55)" stroke-width="2.5"/>
+          <circle cx="130" cy="118" r="30" fill="rgba(56,189,248,0.2)" stroke="#38bdf8" stroke-width="2"/>
+          <line x1="130" y1="118" x2="205" y2="52" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="182" cy="76" r="8" fill="#fbbf24"/>
+          <circle cx="88" cy="82" r="7" fill="#34d399"/>
+          <circle cx="165" cy="165" r="7" fill="#38bdf8"/>
+          <rect x="255" y="55" width="76" height="22" rx="11" fill="#38bdf8"/>
+          <rect x="255" y="96" width="58" height="22" rx="11" fill="#34d399"/>
+          <rect x="255" y="137" width="84" height="22" rx="11" fill="#fbbf24"/>
+        </g>
+      </svg>
+    `,
+  },
+  {
+    name: 'banner-buyback-guide',
+    isBanner: true,
+    width: 1280,
+    height: 360,
+    badge: 'BUYBACK & RECYCLE GUIDE',
+    title: '読み終えた漫画・円盤・ゲーム・トレカ宅配買取',
+    subtitle: '送料無料の宅配キット対応サービスを比較してコレクションを賢く整理',
+    accent: '#f59e0b',
+    accentSoft: '#fde68a',
+    glow: 'rgba(245, 158, 11, 0.34)',
+    svgArtwork: `
+      <svg viewBox="0 0 1280 360" width="1280" height="360" xmlns="http://www.w3.org/2000/svg">
+        <g transform="translate(885, 72)">
+          <rect x="18" y="38" width="165" height="145" rx="16" fill="rgba(245,158,11,0.18)" stroke="#fbbf24" stroke-width="3.5"/>
+          <line x1="18" y1="78" x2="183" y2="78" stroke="#fbbf24" stroke-width="3"/>
+          <rect x="75" y="95" width="50" height="30" rx="6" fill="#fbbf24"/>
+          <path d="M210 112 L270 112 M250 86 L276 112 L250 138" fill="none" stroke="#34d399" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="315" cy="112" r="42" fill="rgba(16,185,129,0.22)" stroke="#34d399" stroke-width="3.5"/>
+          <text x="315" y="124" text-anchor="middle" fill="#6ee7b7" font-size="38" font-weight="900">¥</text>
+        </g>
+      </svg>
+    `,
+  },
 ];
 
 function hasExistingAsset(outDir, name) {
@@ -911,7 +1118,10 @@ function main() {
 
       const htmlPath = path.join(tmpDir, `${spec.name}.html`);
       const pngPath = path.join(outDir, `${spec.name}.png`);
-      fs.writeFileSync(htmlPath, buildPageHtml(spec), 'utf8');
+      const width = spec.width ?? 1280;
+      const height = spec.height ?? 720;
+      const htmlContent = spec.isBanner ? buildBannerPageHtml(spec) : buildPageHtml(spec);
+      fs.writeFileSync(htmlPath, htmlContent, 'utf8');
 
       const fileUri = pathToFileURL(htmlPath).href;
       execFileSync(
@@ -920,7 +1130,7 @@ function main() {
           '--headless=new',
           '--disable-gpu',
           '--hide-scrollbars',
-          '--window-size=1280,720',
+          `--window-size=${width},${height}`,
           '--force-device-scale-factor=1',
           `--screenshot=${pngPath}`,
           fileUri,

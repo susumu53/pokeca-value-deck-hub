@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-24T11:08:14.058Z",
+  "fetchedAt": "2026-12-24T11:44:15.732Z",
   "status": "ok",
   "specials": [
     {
@@ -11,17 +11,7 @@
       "isFree": false,
       "storeUrl": "https://store.steampowered.com/app/2909400/?l=japanese",
       "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2909400/61fda2e598f865ba6e985830661b98f3167e4ccc/capsule_184x69.jpg?t=1793774936",
-      "category": "specials"
-    },
-    {
-      "appId": 1462040,
-      "name": "FINAL FANTASY VII REMAKE INTERGRADE",
-      "originalPriceYen": 5478,
-      "finalPriceYen": 986,
-      "discountPercent": 82,
-      "isFree": false,
-      "storeUrl": "https://store.steampowered.com/app/1462040/?l=japanese",
-      "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1462040/ec805ec87558eb40c712c7cca4eabc2e83cb57f7/capsule_184x69.jpg?t=1796384219",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2909400/c4e617a13d511a72b2787c91e0e08fbe57c99191/capsule_616x353.jpg?t=1793774936",
       "category": "specials"
     },
     {
@@ -33,6 +23,7 @@
       "isFree": false,
       "storeUrl": "https://store.steampowered.com/app/1091500/?l=japanese",
       "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/590e0988a2fb79f44d3e31e41fd4949eb76abc41/capsule_184x69.jpg?t=1794474878",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/a757b56d2078be8b09a04e2ad531f1fefafaa129/capsule_616x353.jpg?t=1794474878",
       "category": "specials"
     },
     {
@@ -44,6 +35,7 @@
       "isFree": false,
       "storeUrl": "https://store.steampowered.com/app/814380/?l=japanese",
       "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/814380/capsule_184x69.jpg?t=1762888662",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/814380/capsule_616x353.jpg?t=1762888662",
       "category": "specials"
     },
     {
@@ -55,6 +47,7 @@
       "isFree": false,
       "storeUrl": "https://store.steampowered.com/app/3240220/?l=japanese",
       "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3240220/a318bd9affe8eee32984b18794b273c256e9b2d6/capsule_184x69.jpg?t=1781187782",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3240220/7a6c02b4c33ca267912cb67dfb105534c358233f/capsule_616x353_japanese.jpg?t=1781187782",
       "category": "specials"
     },
     {
@@ -66,6 +59,7 @@
       "isFree": false,
       "storeUrl": "https://store.steampowered.com/app/1245620/?l=japanese",
       "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/capsule_184x69.jpg?t=1790290043",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/capsule_616x353.jpg?t=1790290043",
       "category": "specials"
     },
     {
@@ -77,6 +71,7 @@
       "isFree": false,
       "storeUrl": "https://store.steampowered.com/app/3357650/?l=japanese",
       "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3357650/3e7cf55cf72a980ac94cf45d4212e8f0cb566f7f/capsule_184x69.jpg?t=1797909207",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3357650/341da3fa5338fad44ae87b2d14edfe6be80ff4c3/capsule_616x353.jpg?t=1797909207",
       "category": "specials"
     },
     {
@@ -88,6 +83,7 @@
       "isFree": false,
       "storeUrl": "https://store.steampowered.com/app/2288340/?l=japanese",
       "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2288340/f72b0d0ef7d7beed96998f1ac0bdfb788a01845f/capsule_184x69.jpg?t=1797977575",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2288340/3bd993fa9f94ebd60c1b05dd61a4315cde829830/capsule_616x353.jpg?t=1797977575",
       "category": "specials"
     },
     {
@@ -99,6 +95,19 @@
       "isFree": false,
       "storeUrl": "https://store.steampowered.com/app/2483190/?l=japanese",
       "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2483190/9ebc00142ffce66f708dfdac28cf03959e54ca49/capsule_184x69_alt_assets_7.jpg?t=1797379308",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2483190/0ad3d6fca1aed5dd7bc8a4e133d65a19eabb5668/capsule_616x353_alt_assets_7.jpg?t=1797379308",
+      "category": "specials"
+    },
+    {
+      "appId": 3259780,
+      "name": "ファイナルファンタジー レゾナンス",
+      "originalPriceYen": 7678,
+      "finalPriceYen": 6910,
+      "discountPercent": 10,
+      "isFree": false,
+      "storeUrl": "https://store.steampowered.com/app/3259780/?l=japanese",
+      "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3259780/bd66d608dc41a24e3dcfa8a68fc7872cd0fed964/capsule_184x69_japanese.jpg?t=1796385715",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3259780/84988faf4cd17d9cbb03f645102a045840cd2e23/capsule_616x353_japanese.jpg?t=1796385715",
       "category": "specials"
     }
   ],
@@ -112,6 +121,7 @@
       "isFree": false,
       "storeUrl": "https://store.steampowered.com/app/5560960/?l=japanese",
       "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5560960/2b2c60a0fa71ff662dfb3394ef1d86bd5127e30a/capsule_184x69_japanese.jpg?t=1797984906",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5560960/dc191986156ad98f2cdd590c7e228135dc793719/capsule_616x353_japanese.jpg?t=1797984906",
       "category": "top_sellers"
     },
     {
@@ -123,6 +133,7 @@
       "isFree": false,
       "storeUrl": "https://store.steampowered.com/app/4150720/?l=japanese",
       "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/96c0c85ade0c4ea7236c2613f5520b05f351807f/capsule_184x69_japanese.jpg?t=1797536596",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/8dea87b52417a7c5972ca4293ef8dc2577136373/capsule_616x353_japanese.jpg?t=1797536596",
       "category": "top_sellers"
     },
     {
@@ -134,6 +145,7 @@
       "isFree": false,
       "storeUrl": "https://store.steampowered.com/app/2288340/?l=japanese",
       "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2288340/f72b0d0ef7d7beed96998f1ac0bdfb788a01845f/capsule_184x69.jpg?t=1797977575",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2288340/3bd993fa9f94ebd60c1b05dd61a4315cde829830/capsule_616x353.jpg?t=1797977575",
       "category": "top_sellers"
     },
     {
@@ -145,6 +157,7 @@
       "isFree": false,
       "storeUrl": "https://store.steampowered.com/app/1245620/?l=japanese",
       "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/capsule_184x69.jpg?t=1790290043",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/capsule_616x353.jpg?t=1790290043",
       "category": "top_sellers"
     },
     {
@@ -156,6 +169,7 @@
       "isFree": false,
       "storeUrl": "https://store.steampowered.com/app/5274480/?l=japanese",
       "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5274480/11ff77bf803d9dceab18bb28e5a8d90b033a2997/capsule_184x69_japanese.jpg?t=1798038022",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5274480/18aa556726e0e7dfd278e0aa7f052dc1ee8cf083/capsule_616x353_japanese.jpg?t=1798038022",
       "category": "top_sellers"
     },
     {
@@ -167,6 +181,7 @@
       "isFree": false,
       "storeUrl": "https://store.steampowered.com/app/5207980/?l=japanese",
       "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5207980/8b5ac0c9b2fc075aab81cea0a3a69d525708d966/capsule_184x69.jpg?t=1797848808",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5207980/6e860077d73c274876eda72a54396f015d67d11e/capsule_616x353.jpg?t=1797848808",
       "category": "top_sellers"
     },
     {
@@ -178,6 +193,7 @@
       "isFree": false,
       "storeUrl": "https://store.steampowered.com/app/814380/?l=japanese",
       "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/814380/capsule_184x69.jpg?t=1762888662",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/814380/capsule_616x353.jpg?t=1762888662",
       "category": "top_sellers"
     },
     {
@@ -189,6 +205,7 @@
       "isFree": false,
       "storeUrl": "https://store.steampowered.com/app/2246340/?l=japanese",
       "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2246340/970508d58e4f11f6f9ff3e2921b7eec558a50af8/capsule_184x69.jpg?t=1797310963",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2246340/a1df989a3b439e15171dc7144c1ce13c32abcae6/capsule_616x353.jpg?t=1797310963",
       "category": "top_sellers"
     },
     {
@@ -200,17 +217,19 @@
       "isFree": false,
       "storeUrl": "https://store.steampowered.com/app/5560950/?l=japanese",
       "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5560950/a98792cdb875d250607e55cc0c15e6331ef5297b/capsule_184x69_japanese.jpg?t=1797984856",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5560950/5ba27800af795d7ee65d751929e7db617b84859e/capsule_616x353_japanese.jpg?t=1797984856",
       "category": "top_sellers"
     },
     {
-      "appId": 2868840,
-      "name": "Slay the Spire 2",
-      "originalPriceYen": 2800,
-      "finalPriceYen": 2240,
-      "discountPercent": 20,
+      "appId": 78134,
+      "name": "MONSTER HUNTER SERIES PACK",
+      "originalPriceYen": 11970,
+      "finalPriceYen": 3510,
+      "discountPercent": 56,
       "isFree": false,
-      "storeUrl": "https://store.steampowered.com/app/2868840/?l=japanese",
-      "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2868840/fb0ad136e9eaa4297a1ab3440d88ecb7209f44a2/capsule_184x69.jpg?t=1797608977",
+      "storeUrl": "https://store.steampowered.com/app/78134/?l=japanese",
+      "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/bundles/78134/oxcj0ctncsm5bvfu/1c45c281ac3a66b3bf2580f0dacc3db14436f9bd/capsule_184x69.jpg?t=1782407249",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/bundles/78134/oxcj0ctncsm5bvfu/e34384ec2e4ed25b7dcd157df6a3fc9bad922c4d/capsule_616x353.jpg?t=1782407249",
       "category": "top_sellers"
     }
   ],
@@ -224,6 +243,7 @@
       "isFree": true,
       "storeUrl": "https://store.steampowered.com/app/5740470/?l=japanese",
       "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5740470/3f2526401e2c9f1a30d825defcb6df48101f767f/capsule_184x69.jpg?t=1798109024",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5740470/24da8db7e8c8081a6ca6af8cff6ca3addfd8c077/capsule_616x353.jpg?t=1798109024",
       "category": "new_releases"
     },
     {
@@ -235,6 +255,7 @@
       "isFree": false,
       "storeUrl": "https://store.steampowered.com/app/5484670/?l=japanese",
       "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5484670/e65de6e81c1e05ac3f7bdf991e84a9014fc32a15/capsule_184x69.jpg?t=1798107600",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5484670/f21d2a9843a3a6423b56851be69f0a440f4d9049/capsule_616x353.jpg?t=1798107600",
       "category": "new_releases"
     },
     {
@@ -246,6 +267,7 @@
       "isFree": false,
       "storeUrl": "https://store.steampowered.com/app/3357660/?l=japanese",
       "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3357660/ba32537f278a6c9790563e8a556fc5242a789a54/capsule_184x69_japanese.jpg?t=1798107071",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3357660/3a8da82ba19eb6ee323f1f412ec7d5b5c11103b2/capsule_616x353_japanese.jpg?t=1798107071",
       "category": "new_releases"
     },
     {
@@ -257,6 +279,7 @@
       "isFree": false,
       "storeUrl": "https://store.steampowered.com/app/4725420/?l=japanese",
       "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4725420/115da022f81560aa02c66b22088aa31535195c40/capsule_184x69_japanese.jpg?t=1798106368",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4725420/7c51de0011af38285012173fb9ab3a282f4eb623/capsule_616x353_japanese.jpg?t=1798106368",
       "category": "new_releases"
     },
     {
@@ -268,6 +291,7 @@
       "isFree": false,
       "storeUrl": "https://store.steampowered.com/app/4036510/?l=japanese",
       "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4036510/91bb6027d905dbeedaa7650d6fdb02f54eaa4251/capsule_184x69_japanese.jpg?t=1798104304",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4036510/cd50712296b3dd1e0cebbf16db6e4ec60e75c5f7/capsule_616x353_japanese.jpg?t=1798104304",
       "category": "new_releases"
     },
     {
@@ -279,6 +303,7 @@
       "isFree": true,
       "storeUrl": "https://store.steampowered.com/app/5771150/?l=japanese",
       "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5771150/4e48354c4470362cfb358b810bdc1e995fe0c324/capsule_184x69.jpg?t=1798103751",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5771150/2a4f178721726906fed192a98500e07ab9d5ea85/capsule_616x353.jpg?t=1798103751",
       "category": "new_releases"
     },
     {
@@ -290,6 +315,7 @@
       "isFree": false,
       "storeUrl": "https://store.steampowered.com/app/5696360/?l=japanese",
       "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5696360/cab003ac1cc447de0965b90182ffb26fc8069da2/capsule_184x69.jpg?t=1798102464",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5696360/624103f9c5aabba344d1c89c3281e6f9b614ebd3/capsule_616x353.jpg?t=1798102464",
       "category": "new_releases"
     },
     {
@@ -301,6 +327,7 @@
       "isFree": false,
       "storeUrl": "https://store.steampowered.com/app/5444680/?l=japanese",
       "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5444680/cf1d1780e29e14a69c604610b9d8a76247ae78b6/capsule_184x69.jpg?t=1798102391",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5444680/44b7e102271cac3ea7c0635e97f2050ba16d45ae/capsule_616x353.jpg?t=1798102391",
       "category": "new_releases"
     },
     {
@@ -312,6 +339,7 @@
       "isFree": false,
       "storeUrl": "https://store.steampowered.com/app/5050200/?l=japanese",
       "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5050200/86683cfa67fce9a6dd20218be7c5e4329be1a917/capsule_184x69.jpg?t=1798100605",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5050200/e5a367c219b2422d54143eac5d8944c70841705a/capsule_616x353.jpg?t=1798100605",
       "category": "new_releases"
     },
     {
@@ -323,6 +351,7 @@
       "isFree": false,
       "storeUrl": "https://store.steampowered.com/app/5733600/?l=japanese",
       "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5733600/5a7c77e7a200a21a317745ecd2a83853d43ccd45/capsule_184x69.jpg?t=1798100301",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5733600/c5967c07b4f7033bd286982152f757bc11b59e5b/capsule_616x353.jpg?t=1798100301",
       "category": "new_releases"
     },
     {
@@ -334,6 +363,7 @@
       "isFree": false,
       "storeUrl": "https://store.steampowered.com/app/3789710/?l=japanese",
       "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3789710/8c54ec79d374369f6580da8fb52f42f1dc40fe2a/capsule_184x69.jpg?t=1798100227",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3789710/0560f1d748203bd774566792ee50437c713d12a5/capsule_616x353.jpg?t=1798100227",
       "category": "new_releases"
     },
     {
@@ -345,6 +375,7 @@
       "isFree": false,
       "storeUrl": "https://store.steampowered.com/app/5695160/?l=japanese",
       "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5695160/4df47cfde8a15f5bbd5c9c4fe4e93219f27ded3b/capsule_184x69_japanese.jpg?t=1798099822",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5695160/be95da40669fbfb503dd994bc6162ac8a380d34b/capsule_616x353_japanese.jpg?t=1798099822",
       "category": "new_releases"
     },
     {
@@ -356,6 +387,7 @@
       "isFree": false,
       "storeUrl": "https://store.steampowered.com/app/5633310/?l=japanese",
       "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5633310/fdcf578844c302ba4ad8368a29412c288e9e5134/capsule_184x69.jpg?t=1798099813",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5633310/b64ca6751ea88fc904833356cb8b900039118dfb/capsule_616x353.jpg?t=1798099813",
       "category": "new_releases"
     },
     {
@@ -367,6 +399,7 @@
       "isFree": false,
       "storeUrl": "https://store.steampowered.com/app/5649130/?l=japanese",
       "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5649130/f09e046c5c1ad4b00fd83a924f3e4e131bd09568/capsule_184x69.jpg?t=1798099462",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5649130/7ba0068f6e1001bee2b75f9158776363684027bf/capsule_616x353.jpg?t=1798099462",
       "category": "new_releases"
     },
     {
@@ -378,6 +411,7 @@
       "isFree": false,
       "storeUrl": "https://store.steampowered.com/app/4926900/?l=japanese",
       "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4926900/f5647d0dfd9bdce4b1c5b6c6b7f8b6bfd1c5aed8/capsule_184x69.jpg?t=1798098476",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4926900/bc02db94dd50164e037577bfa1914fc144af02f5/capsule_616x353.jpg?t=1798098476",
       "category": "new_releases"
     }
   ],
@@ -391,6 +425,7 @@
       "isFree": true,
       "storeUrl": "https://store.steampowered.com/app/5776790/?l=japanese",
       "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5776790/935b697dcf73d028aaf244cc5d77f0a48de74591/capsule_184x69_japanese.jpg?t=1797896009",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5776790/0542cd5a5a8675fe6bed161eacfb9ed09c2115ce/capsule_616x353_japanese.jpg?t=1797896009",
       "category": "coming_soon"
     },
     {
@@ -402,6 +437,7 @@
       "isFree": true,
       "storeUrl": "https://store.steampowered.com/app/5776800/?l=japanese",
       "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5776800/cc015339c5f6c62c08d3a6a9d9835a064033ef77/capsule_184x69_japanese.jpg?t=1797930821",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5776800/0f7714e495c4c86af3d930a7a8010664c0f9c323/capsule_616x353_japanese.jpg?t=1797930821",
       "category": "coming_soon"
     },
     {
@@ -413,6 +449,7 @@
       "isFree": true,
       "storeUrl": "https://store.steampowered.com/app/5736650/?l=japanese",
       "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5736650/71b8aa1a3fee40ab682dd7ce68157efb6b3c525e/capsule_184x69_japanese.jpg?t=1797927104",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5736650/5ab422763e972339732b577e2631753262464c1d/capsule_616x353_japanese.jpg?t=1797927104",
       "category": "coming_soon"
     },
     {
@@ -424,6 +461,7 @@
       "isFree": true,
       "storeUrl": "https://store.steampowered.com/app/5888800/?l=japanese",
       "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5888800/068f96a45dfaee3509b3d58f0eee1ca8f5d90a83/capsule_184x69.jpg?t=1797912983",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5888800/8ee179e263c8818b32eed00d6a5166641fadeb08/capsule_616x353.jpg?t=1797912983",
       "category": "coming_soon"
     },
     {
@@ -435,6 +473,7 @@
       "isFree": true,
       "storeUrl": "https://store.steampowered.com/app/5521270/?l=japanese",
       "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5521270/422afc69e9e895ba609789a150480b9d85d3dff5/capsule_184x69_alt_assets_1.jpg?t=1798028149",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5521270/e31d00cd94055a7d73152e36ff9990f455c4e15e/capsule_616x353_alt_assets_1.jpg?t=1798028149",
       "category": "coming_soon"
     },
     {
@@ -446,6 +485,7 @@
       "isFree": true,
       "storeUrl": "https://store.steampowered.com/app/5824630/?l=japanese",
       "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5824630/a921c3fae3ef90c6c2f14edc6f2e88d1a3cde4f7/capsule_184x69.jpg?t=1797522919",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5824630/8343fb0b271a9a1f5fd26fd2694cddfb609641fc/capsule_616x353.jpg?t=1797522919",
       "category": "coming_soon"
     },
     {
@@ -457,6 +497,7 @@
       "isFree": true,
       "storeUrl": "https://store.steampowered.com/app/2607340/?l=japanese",
       "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2607340/2c9960b39881cc541b61efa636a84d86463dcf7a/capsule_184x69.jpg?t=1796849130",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2607340/8af031ec5021ecb8739996e021591fba28014c0b/capsule_616x353.jpg?t=1796849130",
       "category": "coming_soon"
     },
     {
@@ -468,6 +509,7 @@
       "isFree": true,
       "storeUrl": "https://store.steampowered.com/app/4979060/?l=japanese",
       "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4979060/c730da4f15e0f1d24a5aab66fcedb5a6ac80b1d3/capsule_184x69.jpg?t=1797619055",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4979060/d2f3b25a4e130ecb0470ab65d1e3d9b48a7d5249/capsule_616x353.jpg?t=1797619055",
       "category": "coming_soon"
     },
     {
@@ -479,6 +521,7 @@
       "isFree": true,
       "storeUrl": "https://store.steampowered.com/app/5773950/?l=japanese",
       "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5773950/2c6b5341a4cc78f154904e138d757443245537ff/capsule_184x69.jpg?t=1797015088",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5773950/9e1477745ed910a6ca7c228511668d86235bd3c2/capsule_616x353.jpg?t=1797015088",
       "category": "coming_soon"
     },
     {
@@ -490,6 +533,7 @@
       "isFree": true,
       "storeUrl": "https://store.steampowered.com/app/5844230/?l=japanese",
       "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5844230/d1272e071a087b90ce52912d7baf8b02e15b3d21/capsule_184x69.jpg?t=1798018198",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5844230/156b6db0ca4843f6415fbbe44a1a3d2108edb71e/capsule_616x353.jpg?t=1798018198",
       "category": "coming_soon"
     }
   ],
@@ -661,7 +705,7 @@
       ],
       "metacriticScore": null,
       "shortDescription": "20年以上にわたり、Couter-Strikeは世界中の何百万人ものプレイヤーに、最高の対戦エクスペリエンスを提供してきました。そして今、CSの次なるチャプターが幕を開けようとしています。それが『Counter-Strike 2』です。",
-      "currentPlayers": 826258,
+      "currentPlayers": 938060,
       "reviews": {
         "totalUp": 9310130,
         "totalDown": 1514731,
@@ -671,6 +715,7 @@
         "recentDown": 34273,
         "recentPositiveRatioPct": 79.9
       },
+      "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/162664aa5da85f418105350c5d67ca565f6c3713/header.jpg?t=1793054556",
       "storeUrl": "https://store.steampowered.com/app/730/?l=japanese"
     },
     {
@@ -689,7 +734,7 @@
       ],
       "metacriticScore": 90,
       "shortDescription": "毎日、世界中で何百万人ものプレイヤーが100種類以上のヒーローを使ってバトルに参加しています。 Dotaには10時間プレイした人にも、1000時間プレイした人にも、いつも新たな発見があります。 頻繁なアップデートによって、ゲームプレイや機能、ヒーローが常に進化し続けているDot…",
-      "currentPlayers": 542145,
+      "currentPlayers": 577168,
       "reviews": {
         "totalUp": 2443654,
         "totalDown": 631153,
@@ -699,6 +744,7 @@
         "recentDown": 20683,
         "recentPositiveRatioPct": 71.5
       },
+      "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570/header.jpg?t=1796860592",
       "storeUrl": "https://store.steampowered.com/app/570/?l=japanese"
     },
     {
@@ -718,7 +764,7 @@
       ],
       "metacriticScore": null,
       "shortDescription": "バトルロイヤルブームの火付け役となった『PUBG:BATTLEGROUNDS』は無料でプレイすることができます！ マップに降り立ったら武器や物資を獲得し、縮小し続けるセーフゾーンのなかであなただけの生存戦略を駆使して最後まで生き残りましょう。",
-      "currentPlayers": 483817,
+      "currentPlayers": 556524,
       "reviews": {
         "totalUp": 1781590,
         "totalDown": 1209655,
@@ -728,6 +774,7 @@
         "recentDown": 11465,
         "recentPositiveRatioPct": 80.8
       },
+      "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/578080/841ea38bc58cabb70aef65365cf50bc2d79329d9/header.jpg?t=1796284799",
       "storeUrl": "https://store.steampowered.com/app/578080/?l=japanese"
     },
     {
@@ -749,7 +796,7 @@
       ],
       "metacriticScore": null,
       "shortDescription": "美しいライブ壁紙をデスクトップに。自分の画像にアニメーション効果を追加して新しい壁紙を作成したり、動画やウェブサイトをインポートすることが可能。さらに、壁紙はSteamワークショップで共有することもできます！",
-      "currentPlayers": 94046,
+      "currentPlayers": 97039,
       "reviews": {
         "totalUp": 1013729,
         "totalDown": 27157,
@@ -759,6 +806,7 @@
         "recentDown": 782,
         "recentPositiveRatioPct": 96.1
       },
+      "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/431960/header.jpg?t=1796771493",
       "storeUrl": "https://store.steampowered.com/app/431960/?l=japanese"
     },
     {
@@ -779,7 +827,7 @@
       ],
       "metacriticScore": null,
       "shortDescription": "Path of Exile 2はGrinding Gear Gamesによる最大6人までの協力プレイが可能な、しめる次世代のアクションRPGです。オリジナルのPath of Exileから数年後、あなたはダークなレイクラストの世界に戻り、蔓延する穢れを止める術を探すことになりま…",
-      "currentPlayers": 307790,
+      "currentPlayers": 320559,
       "reviews": {
         "totalUp": 194786,
         "totalDown": 75533,
@@ -789,6 +837,7 @@
         "recentDown": 6688,
         "recentPositiveRatioPct": 78.9
       },
+      "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/4de5b38ea6defe96eb537cc99c001075aefd94a3/header.jpg?t=1797984923",
       "storeUrl": "https://store.steampowered.com/app/2694490/?l=japanese"
     },
     {
@@ -810,7 +859,7 @@
       ],
       "metacriticScore": null,
       "shortDescription": "ROB RUN is a brutal crime sandbox featuring thousands of players. Rise above everyone through the grit, the grime, and the struggle. Break …",
-      "currentPlayers": 180305,
+      "currentPlayers": 191940,
       "reviews": {
         "totalUp": 100347,
         "totalDown": 103909,
@@ -820,6 +869,7 @@
         "recentDown": 16395,
         "recentPositiveRatioPct": 45.9
       },
+      "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4262460/db8e0cf43c9475b96fb9446b4908de79fcb9f619/header.jpg?t=1795595062",
       "storeUrl": "https://store.steampowered.com/app/4262460/?l=japanese"
     },
     {
@@ -838,7 +888,7 @@
       ],
       "metacriticScore": null,
       "shortDescription": "魔晄都市ミッドガルを脱出したクラウドたちは広大な世界に旅立つ。 新たに語られるストーリー、広大な世界での自由な冒険、仲間との絆が深まるバトル―― 『FINAL FANTASY VII REMAKE』から、さらに進化したゲーム体験が再誕する。",
-      "currentPlayers": 2787,
+      "currentPlayers": 3043,
       "reviews": {
         "totalUp": 21370,
         "totalDown": 7890,
@@ -848,35 +898,8 @@
         "recentDown": 194,
         "recentPositiveRatioPct": 64.2
       },
+      "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2909400/64a1006a85342c7d3e4b1e1b8e562fee2dc86578/header.jpg?t=1793774936",
       "storeUrl": "https://store.steampowered.com/app/2909400/?l=japanese"
-    },
-    {
-      "appId": 1462040,
-      "name": "FINAL FANTASY VII REMAKE INTERGRADE",
-      "releaseDate": "2022年6月17日",
-      "comingSoon": false,
-      "isFree": false,
-      "priceYen": 986,
-      "discountPercent": 82,
-      "hasDemo": false,
-      "genres": [
-        "アクション",
-        "アドベンチャー",
-        "RPG"
-      ],
-      "metacriticScore": null,
-      "shortDescription": "バスターソードを背負う元ソルジャー・クラウドが魔晄都市ミッドガルに降り立つ。 最先端技術が駆使されたグラフィック映像、戦略性と直感的アクションが融合するバトル―― 不朽の名作『FINAL FANTASY VII』の世界が「新たな物語」として生まれ変わる。",
-      "currentPlayers": 3197,
-      "reviews": {
-        "totalUp": 43057,
-        "totalDown": 7023,
-        "totalReviews": 50080,
-        "positiveRatioPct": 86,
-        "recentUp": 3072,
-        "recentDown": 824,
-        "recentPositiveRatioPct": 78.9
-      },
-      "storeUrl": "https://store.steampowered.com/app/1462040/?l=japanese"
     },
     {
       "appId": 1091500,
@@ -892,7 +915,7 @@
       ],
       "metacriticScore": 86,
       "shortDescription": "『サイバーパンク2077』――未来の巨大都市ナイトシティを舞台にしたオープンワールド・アクションアドベンチャーRPG",
-      "currentPlayers": 39779,
+      "currentPlayers": 43178,
       "reviews": {
         "totalUp": 834899,
         "totalDown": 152612,
@@ -902,6 +925,7 @@
         "recentDown": 2512,
         "recentPositiveRatioPct": 93.7
       },
+      "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/e9047d8ec47ae3d94bb8b464fb0fc9e9972b4ac7/header.jpg?t=1794474878",
       "storeUrl": "https://store.steampowered.com/app/1091500/?l=japanese"
     },
     {
@@ -919,7 +943,7 @@
       ],
       "metacriticScore": 88,
       "shortDescription": "隻腕の狼、戦国に忍ぶ。 史上最も血なまぐさい時代・戦国を舞台に、孤独な忍びの戦いを描くアクション・アドベンチャー。",
-      "currentPlayers": 5383,
+      "currentPlayers": 5831,
       "reviews": {
         "totalUp": 263921,
         "totalDown": 17396,
@@ -929,7 +953,37 @@
         "recentDown": 359,
         "recentPositiveRatioPct": 93.9
       },
+      "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/814380/header.jpg?t=1762888662",
       "storeUrl": "https://store.steampowered.com/app/814380/?l=japanese"
+    },
+    {
+      "appId": 3240220,
+      "name": "グランド・セフト・オートV エンハンスト",
+      "releaseDate": "2025年3月4日",
+      "comingSoon": false,
+      "isFree": false,
+      "priceYen": 2190,
+      "discountPercent": 50,
+      "hasDemo": false,
+      "genres": [
+        "アクション",
+        "アドベンチャー",
+        "レース"
+      ],
+      "metacriticScore": null,
+      "shortDescription": "大ヒットの『グランド・セフト・オートV』と「GTAオンライン」を体験しよう - 新世代用に美麗なグラフィック、短縮されたロード時間、3Dオーディオなどのアップグレード。さらに、「GTAオンライン」プレイヤー用の限定コンテンツなど。",
+      "currentPlayers": 62712,
+      "reviews": {
+        "totalUp": 215930,
+        "totalDown": 42186,
+        "totalReviews": 258116,
+        "positiveRatioPct": 83.7,
+        "recentUp": 4648,
+        "recentDown": 443,
+        "recentPositiveRatioPct": 91.3
+      },
+      "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3240220/header_japanese.jpg?t=1781187782",
+      "storeUrl": "https://store.steampowered.com/app/3240220/?l=japanese"
     },
     {
       "appId": 5740470,
@@ -947,8 +1001,9 @@
       ],
       "metacriticScore": null,
       "shortDescription": "MineAxisは、隠された地雷を見抜き、彫刻を掘り出す3Dパズルゲームです。盤面を回して別の面に続くヒントを読み、ノノグラムを一層ずつ解きましょう。ひとりでじっくり遊ぶことも、記録を競うことも、同じ盤面で対戦することもできます。",
-      "currentPlayers": 2,
+      "currentPlayers": 1,
       "reviews": null,
+      "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5740470/bf28b620162dc218da5d911c7bf65cd3aef84f50/header.jpg?t=1798109024",
       "storeUrl": "https://store.steampowered.com/app/5740470/?l=japanese"
     },
     {
@@ -969,8 +1024,9 @@
       ],
       "metacriticScore": null,
       "shortDescription": "こんな大騒ぎをしてまで、針を探すの？友達と協力して干し草を片付け、自動化工場を建設しよう！干し草から紙、バイオ燃料、バイオプラスチック、織物を生産。機械動力と電力を活用し、過酷な気象に立ち向かいながら、隠された針を見つけ出そう！",
-      "currentPlayers": 13,
+      "currentPlayers": 14,
       "reviews": null,
+      "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5484670/696d259a7f1c170faf6ed507c2403cd7de99da89/header.jpg?t=1798107600",
       "storeUrl": "https://store.steampowered.com/app/5484670/?l=japanese"
     },
     {
@@ -990,6 +1046,7 @@
       "shortDescription": "「クリスマスマーケット - マネージャーシミュレーター」は、クリスマスの市場を運営するリラックスした一人称視点のシミュレーションゲームです。ショップのデザイン、棚の補充、レジ業務、リアルタイムの市場の課題への対応などを行い、ビジネスをクリスマスの夢の国へと成長させましょう。",
       "currentPlayers": 3,
       "reviews": null,
+      "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3357660/header_japanese.jpg?t=1798107071",
       "storeUrl": "https://store.steampowered.com/app/3357660/?l=japanese"
     },
     {
@@ -1009,6 +1066,7 @@
       "shortDescription": "変幻自在な変化球を読み切ってホームランを叩き込もう！！！自分だけのオリジナル変化球を作って対戦できるオンラインモードも完備！！！",
       "currentPlayers": 0,
       "reviews": null,
+      "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4725420/f80fd48efcf7b0d94f73e8587f7d5497f5ebc74c/header_japanese.jpg?t=1798106368",
       "storeUrl": "https://store.steampowered.com/app/4725420/?l=japanese"
     }
   ]

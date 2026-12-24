@@ -76,6 +76,16 @@ export function buildGameDiscoveryReport(
     const existing = itemsByKey.get(key);
     if (existing) {
       if (steamAppId && !existing.steamAppId) existing.steamAppId = steamAppId;
+      if (!existing.capsuleImage && (existing.steamAppId || steamAppId)) {
+        const lookupId = existing.steamAppId ?? steamAppId!;
+        const detail = detailByAppId.get(lookupId);
+        const featured = featuredByAppId.get(lookupId);
+        existing.capsuleImage =
+          detail?.headerImage ??
+          featured?.largeCapsuleImage ??
+          featured?.smallCapsuleImage ??
+          null;
+      }
       return existing;
     }
     const detail = steamAppId ? detailByAppId.get(steamAppId) : undefined;
@@ -85,6 +95,11 @@ export function buildGameDiscoveryReport(
       title: detail?.name || featured?.name || title,
       steamAppId: steamAppId ?? null,
       storeUrl: detail?.storeUrl ?? featured?.storeUrl ?? null,
+      capsuleImage:
+        detail?.headerImage ??
+        featured?.largeCapsuleImage ??
+        featured?.smallCapsuleImage ??
+        null,
       score: 0,
       playVsWatchLabel: '話題上昇中',
       isHiddenGem: false,

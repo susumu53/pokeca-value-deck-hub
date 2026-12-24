@@ -3,10 +3,13 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
+  findLocalAssetFile,
   findLocalThumbnailFile,
+  getSectionBannerUrl,
   getThumbnailUrlForArticleType,
   LivedoorThumbnailStore,
   readThumbnailStore,
+  SECTION_BANNER_KEYS,
   THUMBNAIL_ARTICLE_TYPES,
 } from '@/blog/thumbnailStore';
 import {
@@ -193,5 +196,25 @@ describe('thumbnailStore and thumbnailUploader', () => {
     expect(saved.urls['anime-composite-ranking']).toBe(
       'https://livedoor.blogimg.jp/test/auto-anime.png',
     );
+  });
+
+  it('registers all 4 wide editorial section banners and reads them via getSectionBannerUrl', () => {
+    for (const bannerKey of SECTION_BANNER_KEYS) {
+      const local = findLocalAssetFile(bannerKey);
+      expect(local, `Missing local banner PNG for ${bannerKey}`).not.toBeNull();
+      expect(fs.existsSync(local!.filePath)).toBe(true);
+    }
+
+    const store: LivedoorThumbnailStore = {
+      updatedAt: '2026-12-24T00:00:00Z',
+      urls: {},
+      banners: {
+        'banner-anime-ranking': 'https://livedoor.blogimg.jp/test/banner-anime.png',
+      },
+    };
+    expect(getSectionBannerUrl('banner-anime-ranking', store)).toBe(
+      'https://livedoor.blogimg.jp/test/banner-anime.png',
+    );
+    expect(getSectionBannerUrl('banner-game-radar', store)).toBeNull();
   });
 });

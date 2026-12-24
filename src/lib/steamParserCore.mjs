@@ -30,6 +30,9 @@ function mapFeaturedItems(rawItems, category, limit = 15) {
       ...(typeof item.small_capsule_image === 'string' && /^https:\/\//i.test(item.small_capsule_image)
         ? { smallCapsuleImage: item.small_capsule_image }
         : {}),
+      ...(typeof item.large_capsule_image === 'string' && /^https:\/\//i.test(item.large_capsule_image)
+        ? { largeCapsuleImage: item.large_capsule_image }
+        : {}),
       category,
     });
   }
@@ -135,6 +138,9 @@ export function parseSteamAppDetail(appId, rawPayload, currentPlayers = null, re
     shortDescription,
     currentPlayers: typeof currentPlayers === 'number' && currentPlayers >= 0 ? currentPlayers : null,
     reviews: reviews ?? null,
+    ...(typeof data.header_image === 'string' && /^https:\/\//i.test(data.header_image)
+      ? { headerImage: data.header_image }
+      : {}),
     storeUrl: buildSteamStoreUrl(appId),
   };
 }

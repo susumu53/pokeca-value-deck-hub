@@ -242,6 +242,7 @@ export interface SteamFeaturedItem {
   isFree: boolean;
   storeUrl: string;
   smallCapsuleImage?: string;
+  largeCapsuleImage?: string;
   category: 'specials' | 'top_sellers' | 'new_releases' | 'coming_soon';
 }
 
@@ -276,6 +277,7 @@ export interface SteamAppDetailSummary {
   shortDescription: string;
   currentPlayers: number | null;
   reviews: SteamReviewHistogramSummary | null;
+  headerImage?: string;
   storeUrl: string;
 }
 
@@ -297,6 +299,7 @@ export interface GameDiscoveryItem {
   title: string;
   steamAppId: number | null;
   storeUrl: string | null;
+  capsuleImage?: string | null;
   score: number;
   playVsWatchLabel: PlayVsWatchLabel;
   isHiddenGem: boolean;
@@ -317,6 +320,27 @@ export interface GameDiscoveryItem {
   rssMentions: number;
   genres: string[];
   notes: string[];
+}
+
+export interface MediaCommerceItem {
+  id: string;
+  pillar: 'anime' | 'game';
+  badge: string;
+  query: string;
+  title: string;
+  priceYen: number;
+  shopName: string;
+  imageUrl: string;
+  yahooUrl: string;
+  amazonKeyword: string;
+}
+
+export interface MediaCommerceSnapshot {
+  fetchedAt: string;
+  status: 'ok' | 'partial' | 'skipped-no-appid' | 'error';
+  animeItems: MediaCommerceItem[];
+  gameItems: MediaCommerceItem[];
+  error?: string;
 }
 
 export interface GameDiscoveryResult {

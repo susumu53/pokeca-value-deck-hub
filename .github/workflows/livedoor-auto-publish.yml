@@ -158,6 +158,21 @@ jobs:
           npm test
           npm run lint
 
+      - name: Sync Media Commerce Products (Yahoo! Shopping API)
+        if: ${{ !inputs.skip_sync || inputs.backfill_media_thumbnails }}
+        env:
+          YAHOO_APP_ID: ${{ secrets.YAHOO_APP_ID }}
+          YAHOO_REFERER: ${{ secrets.YAHOO_REFERER }}
+          VALUECOMMERCE_SID: ${{ secrets.VALUECOMMERCE_SID }}
+          VALUECOMMERCE_PID: ${{ secrets.VALUECOMMERCE_PID }}
+        run: |
+          if [ -n "$YAHOO_APP_ID" ]; then
+            export YAHOO_REFERER="${YAHOO_REFERER:-https://pokmon.doorblog.jp/}"
+            npm run sync:media-commerce
+          else
+            echo "YAHOO_APP_ID secret is not set. Skipping media commerce sync."
+          fi
+
       - name: Sync Missing Thumbnails to Livedoor
         if: ${{ inputs.publish_mode != 'dry-run' }}
         env:

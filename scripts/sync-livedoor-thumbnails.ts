@@ -8,8 +8,10 @@ import {
   LivedoorAtomPubClient,
 } from '@/blog/livedoorAtomPub';
 import {
+  findLocalAssetFile,
   findLocalThumbnailFile,
   readThumbnailStore,
+  SECTION_BANNER_KEYS,
   THUMBNAIL_ARTICLE_TYPES,
   writeThumbnailStore,
 } from '@/blog/thumbnailStore';
@@ -74,7 +76,32 @@ async function main(): Promise<void> {
     await sleep(1200);
   }
 
-  console.log(`完了: 新規アップロード ${uploadedCount} 件 / 登録合計 ${Object.keys(store.urls).length} 件`);
+  store.banners = store.banners ?? {};
+  for (const bannerKey of SECTION_BANNER_KEYS) {
+    if (!forceReupload && store.banners[bannerKey]) {
+      console.log(`⏭ [${bannerKey}] 既にアップロード済み: ${store.banners[bannerKey]}`);
+      continue;
+    }
+
+    const matched = findLocalAssetFile(bannerKey);
+    if (!matched) {
+      console.warn(`⚠ [${bannerKey}] バナー画像が見つかりません: ${assetsDir}/${bannerKey}.(jpg|jpeg|png|webp)`);
+      continue;
+    }
+
+    const bytes = fs.readFileSync(matched.filePath);
+    const uploadedUrl = await client.uploadImage(bytes, matched.contentType);
+    store.banners[bannerKey] = uploadedUrl;
+    store.updatedAt = new Date().toISOString();
+    writeThumbnailStore(store);
+    uploadedCount += 1;
+    console.log(`✅ [${bannerKey}] バナーアップロード成功 (${path.basename(matched.filePath)}): ${uploadedUrl}`);
+    await sleep(1200);
+  }
+
+  console.log(
+    `完了: 新規アップロード ${uploadedCount} 件 / サムネイル合計 ${Object.keys(store.urls).length} 件 / バナー合計 ${Object.keys(store.banners).length} 件`,
+  );
 }
 
 main().catch((err) => {
