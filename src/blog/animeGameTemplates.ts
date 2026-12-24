@@ -2,8 +2,11 @@ import {
   buildAffiliateAmazonUrl,
   AffiliateConfig,
   buildIsolatedRakutenSectionHtml,
+  getActiveVodAffiliateOffers,
   getGamingGearOffers,
-  getVodAffiliateOffers,
+  hasAmazonAffiliate,
+  hasRakutenAffiliate,
+  hasYahooAffiliate,
   wrapYahooAffiliateUrl,
 } from '@/blog/affiliate';
 import { escapeHtml } from '@/blog/compliance';
@@ -169,7 +172,8 @@ export function renderNiconicoTable(items: NiconicoVideoMetric[], heading: strin
 }
 
 export function renderVodComparisonBox(config: AffiliateConfig): string {
-  const offers = getVodAffiliateOffers(config);
+  const offers = getActiveVodAffiliateOffers(config);
+  if (offers.length === 0) return '';
   const cards = offers
     .map(
       (v) => `<div style="padding:12px 14px;background:#ffffff;border:1px solid #c7d2fe;border-radius:8px;margin-bottom:8px;">
@@ -183,7 +187,7 @@ export function renderVodComparisonBox(config: AffiliateConfig): string {
     )
     .join('');
   return `<div style="margin:16px 0;padding:14px;background:#f5f3ff;border:1px solid #c7d2fe;border-radius:10px;">
-    <div style="font-size:11px;color:#64748b;margin-bottom:6px;">[PR] 今期アニメを見逃し視聴できる主要動画配信サービス</div>
+    <div style="font-size:11px;color:#64748b;margin-bottom:6px;">[PR] 今期アニメを見逃し視聴できる動画配信サービス</div>
     ${cards}
   </div>`;
 }
@@ -352,21 +356,29 @@ export function renderNewsLinkList(items: AnimeGameFeedItem[], limit = 12): stri
 }
 
 export function renderGamingGearAffiliateBox(config: AffiliateConfig): string {
+  const showAmazon = hasAmazonAffiliate(config);
+  const showYahoo = hasYahooAffiliate(config);
+  if (!showAmazon && !showYahoo) return '';
   const offers = getGamingGearOffers(config);
   const cards = offers
-    .map(
-      (gear) => `<div style="padding:10px 12px;background:#ffffff;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:8px;">
+    .map((gear) => {
+      const buttons = [
+        showAmazon
+          ? `<a href="${escapeHtml(gear.amazonUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="flex:1;text-align:center;padding:5px 0;background:#fffbeb;color:#b45309;border:1px solid #fcd34d;border-radius:5px;font-size:11.5px;font-weight:700;text-decoration:none;">Amazon</a>`
+          : '',
+        showYahoo
+          ? `<a href="${escapeHtml(gear.yahooUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="flex:1;text-align:center;padding:5px 0;background:#fef2f2;color:#b91c1c;border:1px solid #fca5a5;border-radius:5px;font-size:11.5px;font-weight:700;text-decoration:none;">Yahoo!</a>`
+          : '',
+      ].join('');
+      return `<div style="padding:10px 12px;background:#ffffff;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:8px;">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
           <span style="font-size:13px;font-weight:800;color:#0f172a;">${escapeHtml(gear.name)}</span>
           <span style="font-size:10px;font-weight:700;padding:1px 7px;border-radius:999px;background:#e0f2fe;color:#0369a1;">${escapeHtml(gear.badge)}</span>
         </div>
         <div style="font-size:11.5px;color:#475569;margin-bottom:6px;">${escapeHtml(gear.description)}</div>
-        <div style="display:flex;gap:8px;">
-          <a href="${escapeHtml(gear.amazonUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="flex:1;text-align:center;padding:5px 0;background:#fffbeb;color:#b45309;border:1px solid #fcd34d;border-radius:5px;font-size:11.5px;font-weight:700;text-decoration:none;">Amazon</a>
-          <a href="${escapeHtml(gear.yahooUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="flex:1;text-align:center;padding:5px 0;background:#fef2f2;color:#b91c1c;border:1px solid #fca5a5;border-radius:5px;font-size:11.5px;font-weight:700;text-decoration:none;">Yahoo!</a>
-        </div>
-      </div>`,
-    )
+        <div style="display:flex;gap:8px;">${buttons}</div>
+      </div>`;
+    })
     .join('');
   return `<div style="margin:16px 0;padding:12px 14px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:10px;">
     <div style="font-size:11px;color:#64748b;margin-bottom:6px;">[PR] 快適なゲームプレイ＆配信視聴向けおすすめ周辺機器</div>
@@ -375,26 +387,36 @@ export function renderGamingGearAffiliateBox(config: AffiliateConfig): string {
 }
 
 export function renderAnimeGoodsAffiliateBox(keyword: string, config: AffiliateConfig): string {
-  const amazon = buildAffiliateAmazonUrl(keyword, config);
-  const yahoo = wrapYahooAffiliateUrl(
-    `https://shopping.yahoo.co.jp/search?p=${encodeURIComponent(keyword)}`,
-    config,
-  );
-  const rakutenIsolated = buildIsolatedRakutenSectionHtml(
-    '原作コミック・Blu-ray関連グッズを楽天市場で探す',
-    keyword,
-    config,
-  );
-  return `<div style="margin:14px 0;">
-    <div style="padding:12px 14px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:8px;">
+  const showAmazon = hasAmazonAffiliate(config);
+  const showYahoo = hasYahooAffiliate(config);
+  const showRakuten = hasRakutenAffiliate(config);
+  if (!showAmazon && !showYahoo && !showRakuten) return '';
+
+  const ecButtons = [
+    showAmazon
+      ? `<a href="${escapeHtml(buildAffiliateAmazonUrl(keyword, config))}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="flex:1;text-align:center;padding:7px 0;background:#fffbeb;color:#b45309;border:1px solid #fcd34d;border-radius:6px;font-size:12px;font-weight:700;text-decoration:none;">Amazonで探す</a>`
+      : '',
+    showYahoo
+      ? `<a href="${escapeHtml(wrapYahooAffiliateUrl(`https://shopping.yahoo.co.jp/search?p=${encodeURIComponent(keyword)}`, config))}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="flex:1;text-align:center;padding:7px 0;background:#fef2f2;color:#b91c1c;border:1px solid #fca5a5;border-radius:6px;font-size:12px;font-weight:700;text-decoration:none;">Yahoo!で探す</a>`
+      : '',
+  ]
+    .filter(Boolean)
+    .join('');
+
+  const ecBlock = ecButtons
+    ? `<div style="padding:12px 14px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:8px;">
       <div style="font-size:11px;color:#64748b;margin-bottom:6px;">[PR] 原作コミック・Blu-ray・関連グッズ検索</div>
-      <div style="display:flex;gap:8px;">
-        <a href="${escapeHtml(amazon)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="flex:1;text-align:center;padding:7px 0;background:#fffbeb;color:#b45309;border:1px solid #fcd34d;border-radius:6px;font-size:12px;font-weight:700;text-decoration:none;">Amazonで探す</a>
-        <a href="${escapeHtml(yahoo)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="flex:1;text-align:center;padding:7px 0;background:#fef2f2;color:#b91c1c;border:1px solid #fca5a5;border-radius:6px;font-size:12px;font-weight:700;text-decoration:none;">Yahoo!で探す</a>
-      </div>
-    </div>
-    ${rakutenIsolated}
-  </div>`;
+      <div style="display:flex;gap:8px;">${ecButtons}</div>
+    </div>`
+    : '';
+  const rakutenIsolated = showRakuten
+    ? buildIsolatedRakutenSectionHtml(
+        '原作コミック・Blu-ray関連グッズを楽天市場で探す',
+        keyword,
+        config,
+      )
+    : '';
+  return `<div style="margin:14px 0;">${ecBlock}${rakutenIsolated}</div>`;
 }
 
 export function renderYoutubeOfficialEmbed(videoId: string, title: string): string {

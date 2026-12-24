@@ -2,9 +2,11 @@ import {
   AffiliateConfig,
   buildAffiliateAmazonUrl,
   EMPTY_AFFILIATE_CONFIG,
+  getActiveVodAffiliateOffers,
   getBuybackAffiliateOffers,
   getGamingGearOffers,
-  getVodAffiliateOffers,
+  hasAmazonAffiliate,
+  hasYahooAffiliate,
   wrapYahooAffiliateUrl,
 } from '@/blog/affiliate';
 import { escapeHtml } from '@/blog/compliance';
@@ -715,7 +717,9 @@ body {
 export function buildAffiliateSidebarWidgetHtml(
   config: AffiliateConfig = EMPTY_AFFILIATE_CONFIG,
 ): string {
-  const vodOffers = getVodAffiliateOffers(config);
+  const vodOffers = getActiveVodAffiliateOffers(config);
+  const showAmazon = hasAmazonAffiliate(config);
+  const showYahoo = hasYahooAffiliate(config);
   const gameGearOffers = getGamingGearOffers(config);
   const buybackOffers = getBuybackAffiliateOffers(config);
   const cardSearchYahoo = wrapYahooAffiliateUrl(
@@ -724,20 +728,35 @@ export function buildAffiliateSidebarWidgetHtml(
   );
   const cardSearchAmazon = buildAffiliateAmazonUrl('ポケモンカード シングル 高額', config);
 
-  const vodItemsHtml = vodOffers
+  const vodSectionHtml =
+    vodOffers.length > 0
+      ? `<div style="font-size:13px;font-weight:800;color:#0f172a;border-left:4px solid #6366f1;padding-left:8px;margin-bottom:8px;">📺 アニメ配信VOD（見逃し視聴）</div>
+  ${vodOffers
     .map(
       (vod) =>
         `<a href="${escapeHtml(vod.url)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="display:block;padding:7px 9px;margin-bottom:6px;background:#ffffff;border:1px solid #c7d2fe;border-radius:6px;text-decoration:none;color:#0f172a;"><div style="font-size:12px;font-weight:800;color:#4338ca;">▶ ${escapeHtml(vod.name)}</div><div style="font-size:10.5px;color:#475569;margin-top:2px;">${escapeHtml(vod.badge)}</div></a>`,
     )
-    .join('\n  ');
+    .join('\n  ')}`
+      : '';
 
-  const gameGearHtml = gameGearOffers
+  const gameGearSectionHtml =
+    showAmazon || showYahoo
+      ? `<div style="font-size:13px;font-weight:800;color:#0f172a;border-left:4px solid #0284c7;padding-left:8px;margin:${vodSectionHtml ? '12px' : '0'} 0 8px 0;">🎮 ゲーム・配信向け周辺機器</div>
+  ${gameGearOffers
     .slice(0, 2)
-    .map(
-      (gear) =>
-        `<div style="padding:7px 9px;margin-bottom:6px;background:#ffffff;border:1px solid #bae6fd;border-radius:6px;"><div style="font-size:11.5px;font-weight:700;color:#0f172a;margin-bottom:4px;">${escapeHtml(gear.name)}</div><div style="display:flex;gap:5px;"><a href="${escapeHtml(gear.amazonUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="flex:1;text-align:center;padding:3px 0;background:#fffbeb;color:#b45309;border:1px solid #fcd34d;border-radius:4px;font-size:10.5px;font-weight:700;text-decoration:none;">Amazon</a><a href="${escapeHtml(gear.yahooUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="flex:1;text-align:center;padding:3px 0;background:#fef2f2;color:#b91c1c;border:1px solid #fca5a5;border-radius:4px;font-size:10.5px;font-weight:700;text-decoration:none;">Yahoo!</a></div></div>`,
-    )
-    .join('\n  ');
+    .map((gear) => {
+      const btns = [
+        showAmazon
+          ? `<a href="${escapeHtml(gear.amazonUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="flex:1;text-align:center;padding:3px 0;background:#fffbeb;color:#b45309;border:1px solid #fcd34d;border-radius:4px;font-size:10.5px;font-weight:700;text-decoration:none;">Amazon</a>`
+          : '',
+        showYahoo
+          ? `<a href="${escapeHtml(gear.yahooUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="flex:1;text-align:center;padding:3px 0;background:#fef2f2;color:#b91c1c;border:1px solid #fca5a5;border-radius:4px;font-size:10.5px;font-weight:700;text-decoration:none;">Yahoo!</a>`
+          : '',
+      ].join('');
+      return `<div style="padding:7px 9px;margin-bottom:6px;background:#ffffff;border:1px solid #bae6fd;border-radius:6px;"><div style="font-size:11.5px;font-weight:700;color:#0f172a;margin-bottom:4px;">${escapeHtml(gear.name)}</div><div style="display:flex;gap:5px;">${btns}</div></div>`;
+    })
+    .join('\n  ')}`
+      : '';
 
   const buybackItemsHtml = buybackOffers
     .map((offer) => {
@@ -748,18 +767,21 @@ export function buildAffiliateSidebarWidgetHtml(
     })
     .join('\n  ');
 
+  const cardEcRowHtml =
+    showAmazon || showYahoo
+      ? `<div style="display:flex;gap:6px;margin-top:8px;">
+    ${showYahoo ? `<a href="${escapeHtml(cardSearchYahoo)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="flex:1;text-align:center;padding:6px 4px;background:#fef2f2;color:#b91c1c;border:1px solid #fca5a5;border-radius:5px;font-size:11px;font-weight:700;text-decoration:none;">Yahoo!で探す</a>` : ''}
+    ${showAmazon ? `<a href="${escapeHtml(cardSearchAmazon)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="flex:1;text-align:center;padding:6px 4px;background:#fffbeb;color:#b45309;border:1px solid #fcd34d;border-radius:5px;font-size:11px;font-weight:700;text-decoration:none;">Amazonで探す</a>` : ''}
+  </div>`
+      : '';
+
   return `<div class="pk-affiliate-widget" style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:12px;font-family:sans-serif;">
   <div style="font-size:10px;color:#64748b;margin-bottom:6px;">※PR（アフィリエイト広告を含みます）</div>
-  <div style="font-size:13px;font-weight:800;color:#0f172a;border-left:4px solid #6366f1;padding-left:8px;margin-bottom:8px;">📺 アニメ配信VOD（見逃し視聴）</div>
-  ${vodItemsHtml}
-  <div style="font-size:13px;font-weight:800;color:#0f172a;border-left:4px solid #0284c7;padding-left:8px;margin:12px 0 8px 0;">🎮 ゲーム・配信向け周辺機器</div>
-  ${gameGearHtml}
+  ${vodSectionHtml}
+  ${gameGearSectionHtml}
   <div style="font-size:13px;font-weight:800;color:#0f172a;border-left:4px solid #f59e0b;padding-left:8px;margin:12px 0 8px 0;">🃏 ポケモン・トレカ関連</div>
   ${buybackItemsHtml}
-  <div style="display:flex;gap:6px;margin-top:8px;">
-    <a href="${escapeHtml(cardSearchYahoo)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="flex:1;text-align:center;padding:6px 4px;background:#fef2f2;color:#b91c1c;border:1px solid #fca5a5;border-radius:5px;font-size:11px;font-weight:700;text-decoration:none;">Yahoo!で探す</a>
-    <a href="${escapeHtml(cardSearchAmazon)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="flex:1;text-align:center;padding:6px 4px;background:#fffbeb;color:#b45309;border:1px solid #fcd34d;border-radius:5px;font-size:11px;font-weight:700;text-decoration:none;">Amazonで探す</a>
-  </div>
+  ${cardEcRowHtml}
   <div style="margin-top:12px;padding-top:8px;border-top:1px solid #e2e8f0;font-size:10.5px;line-height:1.5;color:#64748b;">
     当ブログは非公式ファンメディアです。出典表記・プライバシーポリシー・削除要請窓口は各記事末尾およびブログ案内をご参照ください。
   </div>

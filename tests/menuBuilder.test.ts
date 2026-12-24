@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { EMPTY_AFFILIATE_CONFIG } from '@/blog/affiliate';
 import {
   buildAffiliateSidebarWidgetHtml,
   buildBlogCustomCss,
@@ -110,13 +111,28 @@ describe('menuBuilder', () => {
 
     const widget = buildAffiliateSidebarWidgetHtml();
     expect(widget).toContain('pk-affiliate-widget');
-    expect(widget).toContain('アニメ配信VOD');
-    expect(widget).toContain('ゲーム・配信向け周辺機器');
+    expect(widget).not.toContain('アニメ配信VOD');
+    expect(widget).not.toContain('ゲーム・配信向け周辺機器');
     expect(widget).toContain('ポケモン・トレカ関連');
     expect(widget).toContain('トレトク');
     expect(widget).not.toContain('カード傷・反り防止グッズ');
     expect(widget).toContain('非公式ファンメディア');
     expect(widget).toContain('rel="sponsored nofollow noopener noreferrer"');
+
+    const withVodAndEc = buildAffiliateSidebarWidgetHtml({
+      ...EMPTY_AFFILIATE_CONFIG,
+      amazonAssociateTag: 'test-22',
+      vod: {
+        dmmTvUrl: 'https://example.com/aff/dmmtv',
+        uNextUrl: '',
+        dAnimeUrl: '',
+        primeVideoUrl: '',
+      },
+    });
+    expect(withVodAndEc).toContain('アニメ配信VOD');
+    expect(withVodAndEc).toContain('https://example.com/aff/dmmtv');
+    expect(withVodAndEc).not.toContain('https://video.unext.jp/');
+    expect(withVodAndEc).toContain('ゲーム・配信向け周辺機器');
   });
 
   it('embeds card thumbnail map and real-card thumbnail CSS/extraction script in global nav HTML', () => {

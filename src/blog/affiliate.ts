@@ -496,6 +496,24 @@ export function getVodAffiliateOffers(config: AffiliateConfig): VodAffiliateOffe
   ];
 }
 
+export function hasAmazonAffiliate(config: AffiliateConfig): boolean {
+  return Boolean(config.amazonAssociateTag || config.moshimoAmazonAId);
+}
+
+export function hasYahooAffiliate(config: AffiliateConfig): boolean {
+  return Boolean(
+    (config.valueCommerceSid && config.valueCommercePid) || config.moshimoYahooAId,
+  );
+}
+
+export function hasRakutenAffiliate(config: AffiliateConfig): boolean {
+  return Boolean(config.rakutenAffiliateId || config.moshimoRakutenAId);
+}
+
+export function getActiveVodAffiliateOffers(config: AffiliateConfig): VodAffiliateOffer[] {
+  return getVodAffiliateOffers(config).filter((offer) => offer.isAffiliateActive);
+}
+
 export function getGamingGearOffers(config: AffiliateConfig): GamingGearOffer[] {
   const specs = [
     {

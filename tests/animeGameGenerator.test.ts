@@ -38,7 +38,32 @@ describe('animeGameGenerator and integrated routing', () => {
       if (article.htmlBody.includes('data-youtube-items="1"')) {
         expect(article.htmlBody).toContain('data-youtube-section="standalone"');
       }
+      // Production config has no active VOD or Rakuten affiliate IDs — must not emit un-monetized links
+      expect(article.htmlBody).not.toContain('https://video.unext.jp/');
+      expect(article.htmlBody).not.toContain('https://animestore.docomo.ne.jp/');
+      expect(article.htmlBody).not.toContain('https://tv.dmm.com/vod/');
+      expect(article.htmlBody).not.toContain('https://www.amazon.co.jp/Prime-Video/');
+      expect(article.htmlBody).not.toContain('search.rakuten.co.jp');
     }
+
+    // When a single VOD affiliate URL IS configured, only that active VOD is rendered
+    const withOneVod = await generateBlogArticle({
+      articleType: 'anime-vod-broadcast-guide',
+      asOfDateJst: '2026-12-24',
+      affiliateConfig: {
+        ...EMPTY_AFFILIATE_CONFIG,
+        vod: {
+          dmmTvUrl: 'https://example.com/aff/dmmtv',
+          uNextUrl: '',
+          dAnimeUrl: '',
+          primeVideoUrl: '',
+        },
+      },
+      geminiOptions: { enableAi: false },
+    });
+    expect(withOneVod.htmlBody).toContain('https://example.com/aff/dmmtv');
+    expect(withOneVod.htmlBody).not.toContain('https://video.unext.jp/');
+    expect(withOneVod.htmlBody).not.toContain('https://animestore.docomo.ne.jp/');
   });
 
   it('handles completely empty snapshots gracefully without crashing', async () => {

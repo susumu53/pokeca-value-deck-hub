@@ -1,6 +1,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { AffiliateConfig } from '@/blog/affiliate';
+import {
+  AffiliateConfig,
+  getActiveVodAffiliateOffers,
+  hasAmazonAffiliate,
+  hasRakutenAffiliate,
+  hasYahooAffiliate,
+} from '@/blog/affiliate';
 import {
   renderAnimeGoodsAffiliateBox,
   renderAnimeRankingCards,
@@ -180,6 +186,10 @@ export async function generateAnimeGameArticle(params: {
   let includesYoutubeStandalone = false;
   let sourceNotes: string[] = [];
 
+  const hasActiveVod = getActiveVodAffiliateOffers(affiliateConfig).length > 0;
+  const hasGearAffiliate = hasAmazonAffiliate(affiliateConfig) || hasYahooAffiliate(affiliateConfig);
+  const hasGoodsAffiliate = hasGearAffiliate || hasRakutenAffiliate(affiliateConfig);
+
   if (articleType === 'anime-morning-digest') {
     title = `【${asOfDateJst}】朝のアニメニュースまとめ｜新作速報＆今日・明日の放送予定`;
     keywords = ['アニメニュース', '今期アニメ', '放送予定', 'アニメ速報'];
@@ -193,7 +203,7 @@ export async function generateAnimeGameArticle(params: {
     tocItems = [
       { id: 'sec-news', label: '最新アニメニュース一覧' },
       { id: 'sec-broadcast', label: '今日・明日の国内TV放送ピックアップ' },
-      { id: 'sec-vod', label: '見逃し視聴におすすめのVOD比較（PR）' },
+      ...(hasActiveVod ? [{ id: 'sec-vod', label: '見逃し視聴におすすめのVOD比較（PR）' }] : []),
     ];
     kpis = [
       { label: '収録ニュース', value: `${bundle.feeds.animeItems.length}件`, accentColor: '#6366f1' },
@@ -205,8 +215,12 @@ export async function generateAnimeGameArticle(params: {
       renderNewsLinkList(bundle.feeds.animeItems, 12),
       renderSectionHeading('今日・明日の国内TV放送ピックアップ', '出典: しょぼいカレンダー（直列取得・独自UA準拠）', 'sec-broadcast'),
       renderBroadcastScheduleTable(bundle.animeSources.syoboi.todayTomorrow, 12),
-      renderSectionHeading('見逃し視聴におすすめのVODサービス', 'PR: 主要4サービスの強みを比較', 'sec-vod'),
-      renderVodComparisonBox(affiliateConfig),
+      ...(hasActiveVod
+        ? [
+            renderSectionHeading('見逃し視聴におすすめのVODサービス', 'PR: 動画配信サービス', 'sec-vod'),
+            renderVodComparisonBox(affiliateConfig),
+          ]
+        : []),
     ];
     sourceNotes = [
       'RSS出典: アニメ！アニメ！ / コミックナタリー / Googleニュース / GIGAZINE（要約・リンクのみ）',
@@ -226,7 +240,7 @@ export async function generateAnimeGameArticle(params: {
     tocItems = [
       { id: 'sec-ranking', label: '独自アニメ総合ランキングTOP10' },
       { id: 'sec-netflix', label: '参考: Netflix Tudum 週間Top 10（日本）' },
-      { id: 'sec-vod', label: '配信サービス・原作チェック（PR）' },
+      ...(hasActiveVod || hasGoodsAffiliate ? [{ id: 'sec-vod', label: '関連コミック・視聴チェック（PR）' }] : []),
     ];
     kpis = [
       { label: '総合1位', value: topName, accentColor: '#f59e0b' },
@@ -241,41 +255,69 @@ export async function generateAnimeGameArticle(params: {
       renderAnimeRankingCards(animeRanking.entries),
       renderSectionHeading('参考: Netflix Tudum 週間Top 10', '公式TSV一次データより抜粋', 'sec-netflix'),
       renderNetflixTable(bundle.animeSources.netflix.japanTop10, `日本週間Top 10（${bundle.animeSources.netflix.latestWeek ?? '最新'}）`),
-      renderSectionHeading('話題作の視聴・原作チェック', 'PR: 主要VOD＆楽天分離検索枠', 'sec-vod'),
-      renderVodComparisonBox(affiliateConfig),
-      renderAnimeGoodsAffiliateBox(topName === '集計中' ? '今期アニメ 原作コミック' : `${topName} 原作`, affiliateConfig),
+      ...(hasActiveVod || hasGoodsAffiliate
+        ? [
+            renderSectionHeading('話題作の関連商品・視聴チェック', 'PR', 'sec-vod'),
+            renderVodComparisonBox(affiliateConfig),
+            renderAnimeGoodsAffiliateBox(topName === '集計中' ? '今期アニメ 原作コミック' : `${topName} 原作`, affiliateConfig),
+          ]
+        : []),
     ];
     sourceNotes = [
       '統計手法: Kitsu評価に対するベイズ平均（m=50）および各ソース指標のZスコア動的重み統合',
       'データ出典: Netflix Tudum Top 10 TSV / ニコニコ動画スナップショット検索API v2 / Kitsu / 国内RSS（Annictはトークン設定時のみ）',
     ];
   } else if (articleType === 'anime-vod-broadcast-guide') {
-    title = `【${asOfDateJst}】アニメ配信＆TV放送ガイド｜今期話題作と主要VOD4社比較`;
-    keywords = ['アニメ配信', 'VOD比較', 'U-NEXT', 'dアニメストア', 'DMM TV'];
-    heroTitle = 'アニメ配信・放送ガイド & VOD比較';
-    heroSubtitle = 'TV放送予定とNetflixヒット動向、見逃し配信に強い主要4サービスの選び方を整理';
+    const activeVodCount = getActiveVodAffiliateOffers(affiliateConfig).length;
+    title = hasActiveVod
+      ? `【${asOfDateJst}】アニメ配信＆TV放送ガイド｜今期話題作と動画配信サービス`
+      : `【${asOfDateJst}】アニメTV放送＆配信ランキングガイド｜直近放送枠とNetflix注目作`;
+    keywords = hasActiveVod
+      ? ['アニメ配信', 'VOD比較', 'アニメ放送予定', 'Netflix']
+      : ['アニメ放送予定', '今期アニメ', 'Netflix', 'アニメ話題作'];
+    heroTitle = hasActiveVod
+      ? 'アニメ配信・放送ガイド & VOD比較'
+      : 'アニメTV放送 & Netflix配信ヒットガイド';
+    heroSubtitle = hasActiveVod
+      ? 'TV放送予定とNetflixヒット動向、見逃し配信に強いサービスの選び方を整理'
+      : 'しょぼいカレンダーの直近TV放送予定と、Netflix Tudum 週間Top 10の話題作をまとめて確認';
     summaryPoints = [
       `直近TV放送枠 ${bundle.animeSources.syoboi.todayTomorrow.length} 件を時間順に掲載`,
       `Netflix日本Top 10 (${bundle.animeSources.netflix.latestWeek ?? '最新'}) の注目作も確認可能`,
-      '見放題重視・最速配信・コスパ別にVOD4社を比較',
+      hasActiveVod
+        ? `提携中の動画配信サービス ${activeVodCount} 件を掲載`
+        : '今週のランキング・放送日時・関連原作チェックを1記事に集約',
     ];
     tocItems = [
-      { id: 'sec-vod', label: '主要アニメVOD 4社比較（PR）' },
+      ...(hasActiveVod ? [{ id: 'sec-vod', label: 'おすすめアニメVOD（PR）' }] : []),
       { id: 'sec-broadcast', label: '直近の国内TV放送スケジュール' },
       { id: 'sec-netflix', label: 'Netflix週間ランキング参考' },
+      ...(hasGoodsAffiliate ? [{ id: 'sec-goods', label: '原作コミック・関連グッズ検索（PR）' }] : []),
     ];
     kpis = [
-      { label: '比較VOD数', value: '4社', accentColor: '#4338ca' },
+      ...(hasActiveVod
+        ? [{ label: '掲載VOD数', value: `${activeVodCount}件`, accentColor: '#4338ca' }]
+        : [{ label: '独自TOP1位', value: animeRanking.entries[0]?.displayTitle ?? '集計中', accentColor: '#4338ca' }]),
       { label: '放送予定件数', value: `${bundle.animeSources.syoboi.todayTomorrow.length}枠`, accentColor: '#0f172a' },
       { label: 'Netflix日本', value: `${bundle.animeSources.netflix.japanTop10.length}件`, accentColor: '#b91c1c' },
     ];
     sectionsHtml = [
-      renderSectionHeading('主要アニメVOD 4社比較', 'PR: 視聴スタイル別のおすすめ配信サービス', 'sec-vod'),
-      renderVodComparisonBox(affiliateConfig),
+      ...(hasActiveVod
+        ? [
+            renderSectionHeading('おすすめアニメVOD', 'PR: 動画配信サービス', 'sec-vod'),
+            renderVodComparisonBox(affiliateConfig),
+          ]
+        : []),
       renderSectionHeading('直近の国内TV放送スケジュール', '出典: しょぼいカレンダー', 'sec-broadcast'),
       renderBroadcastScheduleTable(bundle.animeSources.syoboi.todayTomorrow, 15),
       renderSectionHeading('Netflix Tudum 週間Top 10', '配信で人気持続中のタイトル', 'sec-netflix'),
       renderNetflixTable(bundle.animeSources.netflix.japanTop10, '日本 週間Top 10'),
+      ...(hasGoodsAffiliate
+        ? [
+            renderSectionHeading('原作コミック・関連グッズ検索', 'PR', 'sec-goods'),
+            renderAnimeGoodsAffiliateBox('今期アニメ 原作コミック Blu-ray', affiliateConfig),
+          ]
+        : []),
     ];
     sourceNotes = [
       '放送予定出典: しょぼいカレンダー (cal.syoboi.jp)',
@@ -298,7 +340,7 @@ export async function generateAnimeGameArticle(params: {
     tocItems = [
       { id: 'sec-schedule', label: '今後チェックしたいTV放送枠' },
       { id: 'sec-news', label: '新作・アニメ化・続編ニュース' },
-      { id: 'sec-goods', label: '原作・関連チェック（PR）' },
+      ...(hasActiveVod || hasGoodsAffiliate ? [{ id: 'sec-goods', label: '原作・関連チェック（PR）' }] : []),
     ];
     kpis = [
       { label: '注目放送枠', value: `${highlights.length}件`, accentColor: '#6366f1' },
@@ -310,9 +352,13 @@ export async function generateAnimeGameArticle(params: {
       renderBroadcastScheduleTable(highlights, 15),
       renderSectionHeading('新作・アニメ化・続編ニュース', '主要アニメ・漫画メディア最新記事', 'sec-news'),
       renderNewsLinkList(bundle.feeds.animeItems, 10),
-      renderSectionHeading('原作コミック・VODチェック', 'PR', 'sec-goods'),
-      renderVodComparisonBox(affiliateConfig),
-      renderAnimeGoodsAffiliateBox('新作アニメ 原作コミック', affiliateConfig),
+      ...(hasActiveVod || hasGoodsAffiliate
+        ? [
+            renderSectionHeading('原作コミック・関連グッズ', 'PR', 'sec-goods'),
+            renderVodComparisonBox(affiliateConfig),
+            renderAnimeGoodsAffiliateBox('新作アニメ 原作コミック', affiliateConfig),
+          ]
+        : []),
     ];
     sourceNotes = [
       '放送予定出典: しょぼいカレンダー / ニュース出典: アニメ！アニメ！・コミックナタリー・Googleニュース',
@@ -345,7 +391,7 @@ export async function generateAnimeGameArticle(params: {
       renderNetflixTable(bundle.animeSources.netflix.japanTop10, '日本 週間Top 10'),
       `<div id="sec-netflix-gl"></div>`,
       renderNetflixTable(bundle.animeSources.netflix.globalNonEnglishTop10, '世界（非英語）Top 10'),
-      renderVodComparisonBox(affiliateConfig),
+      ...(hasActiveVod ? [renderVodComparisonBox(affiliateConfig)] : []),
     ];
     sourceNotes = [
       '出典: ニコニコ動画スナップショット検索API v2 / Netflix Tudum Top 10 公式TSV',
@@ -366,7 +412,7 @@ export async function generateAnimeGameArticle(params: {
       { id: 'sec-popular', label: '人気ゲームランキング（「見る専 vs 実プレイ」）' },
       { id: 'sec-twitch', label: 'Twitch 匿名ゲーム集計＆人気クリップ' },
       { id: 'sec-yt', label: 'YouTube 国内注目配信（独立表示枠）' },
-      { id: 'sec-gear', label: '快適プレイ向け周辺機器（PR）' },
+      ...(hasGearAffiliate ? [{ id: 'sec-gear', label: '快適プレイ向け周辺機器（PR）' }] : []),
     ];
     kpis = [
       { label: '注目1位', value: topGame, accentColor: '#0284c7' },
@@ -380,8 +426,12 @@ export async function generateAnimeGameArticle(params: {
       renderTwitchGameTable(bundle.gameStreamers.twitch.topGames, bundle.gameStreamers.twitch.clips),
       `<div id="sec-yt"></div>`,
       renderYoutubeStandaloneSection(gameDiscovery.youtubeStandaloneHighlights),
-      renderSectionHeading('ゲーム・配信視聴のおすすめ周辺機器', 'PR', 'sec-gear'),
-      renderGamingGearAffiliateBox(affiliateConfig),
+      ...(hasGearAffiliate
+        ? [
+            renderSectionHeading('ゲーム・配信視聴のおすすめ周辺機器', 'PR', 'sec-gear'),
+            renderGamingGearAffiliateBox(affiliateConfig),
+          ]
+        : []),
     ];
     sourceNotes = [
       'ゲームデータ出典: Steam Web API (GetMostPlayedGames / GetNumberOfCurrentPlayers) / 4Gamer・GAME Watch・インサイド・電ファミ・AUTOMATON RSS',
@@ -401,7 +451,7 @@ export async function generateAnimeGameArticle(params: {
     tocItems = [
       { id: 'sec-gems', label: '面白いゲーム・隠れた良ゲー発掘リスト' },
       { id: 'sec-sales', label: 'Steam日本ストア セールお買い得一覧' },
-      { id: 'sec-gear', label: 'コントローラー・SSDなど快適環境（PR）' },
+      ...(hasGearAffiliate ? [{ id: 'sec-gear', label: 'コントローラー・SSDなど快適環境（PR）' }] : []),
     ];
     kpis = [
       { label: '良ゲー候補', value: `${gameDiscovery.hiddenGemsAndInteresting.length}作`, accentColor: '#10b981' },
@@ -413,8 +463,12 @@ export async function generateAnimeGameArticle(params: {
       renderSteamDiscoveryCards(gameDiscovery.hiddenGemsAndInteresting),
       renderSectionHeading('Steam日本ストア セールお買い得一覧', '割引率降順・日本円換算価格（API実測）', 'sec-sales'),
       renderSteamSaleTable(gameDiscovery.saleHighlights),
-      renderSectionHeading('快適なプレイ環境を整える周辺機器', 'PR', 'sec-gear'),
-      renderGamingGearAffiliateBox(affiliateConfig),
+      ...(hasGearAffiliate
+        ? [
+            renderSectionHeading('快適なプレイ環境を整える周辺機器', 'PR', 'sec-gear'),
+            renderGamingGearAffiliateBox(affiliateConfig),
+          ]
+        : []),
     ];
     sourceNotes = [
       '出典: Steam公式Storefront API (featuredcategories / appdetails) および appreviewhistogram JSON',
@@ -433,7 +487,7 @@ export async function generateAnimeGameArticle(params: {
     tocItems = [
       { id: 'sec-want', label: 'やってみたい新作・無料体験版注目作' },
       { id: 'sec-news', label: '国内ゲームメディア最新初報' },
-      { id: 'sec-gear', label: '新作向けSSD・コントローラー（PR）' },
+      ...(hasGearAffiliate ? [{ id: 'sec-gear', label: '新作向けSSD・コントローラー（PR）' }] : []),
     ];
     kpis = [
       { label: '注目新作', value: `${gameDiscovery.wantToPlayGames.length}作`, accentColor: '#0d9488' },
@@ -445,8 +499,12 @@ export async function generateAnimeGameArticle(params: {
       renderSteamDiscoveryCards(gameDiscovery.wantToPlayGames),
       renderSectionHeading('国内ゲームメディア最新初報', '4Gamer / GAME Watch / インサイド / 電ファミ / AUTOMATON', 'sec-news'),
       renderNewsLinkList(bundle.feeds.gameItems, 12),
-      renderSectionHeading('大型新作を快適に遊ぶ準備グッズ', 'PR', 'sec-gear'),
-      renderGamingGearAffiliateBox(affiliateConfig),
+      ...(hasGearAffiliate
+        ? [
+            renderSectionHeading('大型新作を快適に遊ぶ準備グッズ', 'PR', 'sec-gear'),
+            renderGamingGearAffiliateBox(affiliateConfig),
+          ]
+        : []),
     ];
     sourceNotes = [
       '出典: Steam公式Storefront API / 4Gamer.net / GAME Watch / インサイド / 電ファミニコゲーマー / AUTOMATON / Googleニュース',
@@ -482,7 +540,7 @@ export async function generateAnimeGameArticle(params: {
       renderSteamSaleTable(gameDiscovery.saleHighlights),
       renderSectionHeading('最新ゲームニュースピックアップ', '主要メディア見出し・リンクまとめ', 'sec-news'),
       renderNewsLinkList(bundle.feeds.gameItems, 8),
-      renderGamingGearAffiliateBox(affiliateConfig),
+      ...(hasGearAffiliate ? [renderGamingGearAffiliateBox(affiliateConfig)] : []),
     ];
     sourceNotes = [
       '出典: YouTube無料RSS (0ユニット・独立表示) / ニコニコ動画スナップショットAPI v2 / Steam公式API / ゲームRSS',
@@ -498,7 +556,7 @@ export async function generateAnimeGameArticle(params: {
     summaryPoints = [
       `アニメ総合1位: 「${animeRanking.entries[0]?.displayTitle ?? '集計中'}」`,
       `ゲーム注目1位: 「${gameDiscovery.popularGames[0]?.title ?? '集計中'}」`,
-      params.pokecaHighlightSummary ?? 'ポケカ（ゲーム統合枠）も毎週水・土・日に更新中',
+      params.pokecaHighlightSummary ?? 'ポケカ（ゲーム統合枠）も毎週水・日にカテゴリ「ポケモン」で更新中',
     ];
     tocItems = [
       { id: 'sec-anime-top', label: '今週のアニメ独自TOP5' },
@@ -518,9 +576,9 @@ export async function generateAnimeGameArticle(params: {
       renderSteamDiscoveryCards(gameDiscovery.popularGames.slice(0, 5)),
       `<div id="sec-yt"></div>`,
       renderYoutubeStandaloneSection(gameDiscovery.youtubeStandaloneHighlights.slice(0, 6)),
-      renderSectionHeading('ポケモンカード（ゲーム統合コーナー）', '毎週 水・土・日の夜便で相場・デッキ構築・個別分析を自動公開', 'sec-pokeca'),
-      `<div style="padding:14px 16px;background:#fffbeb;border:1px solid #fcd34d;border-left:4px solid #f59e0b;border-radius:8px;font-size:13px;line-height:1.7;color:#78350f;">${escapeHtml(params.pokecaHighlightSummary ?? '既存10カテゴリのポケカ資産・大会メタ・デッキ構築記事はすべてゲーム配下へ統合し、URLを維持したまま継続更新しています。')}</div>`,
-      renderVodComparisonBox(affiliateConfig),
+      renderSectionHeading('ポケモンカード（ゲーム統合コーナー）', '毎週 水・日の夜便で相場・デッキ構築・注目カードを自動公開', 'sec-pokeca'),
+      `<div style="padding:14px 16px;background:#fffbeb;border:1px solid #fcd34d;border-left:4px solid #f59e0b;border-radius:8px;font-size:13px;line-height:1.7;color:#78350f;">${escapeHtml(params.pokecaHighlightSummary ?? 'ポケモンカード記事はカテゴリ「ポケモン」に統合し、週2回（水・日）で厳選更新しています。')}</div>`,
+      ...(hasActiveVod ? [renderVodComparisonBox(affiliateConfig)] : []),
     ];
     sourceNotes = [
       '出典: Netflix Tudum TSV / しょぼいカレンダー / ニコニコ動画API v2 / Steam公式API / 国内外RSS / ポケカ統合データベース',

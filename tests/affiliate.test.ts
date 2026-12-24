@@ -7,10 +7,14 @@ import {
   buildCardAffiliateLinks,
   buildIsolatedRakutenSectionHtml,
   EMPTY_AFFILIATE_CONFIG,
+  getActiveVodAffiliateOffers,
   getBuybackAffiliateOffers,
   getGamingGearOffers,
   getProtectionGearOffers,
   getVodAffiliateOffers,
+  hasAmazonAffiliate,
+  hasRakutenAffiliate,
+  hasYahooAffiliate,
   loadAffiliateConfig,
   wrapRakutenAffiliateUrl,
   wrapYahooAffiliateUrl,
@@ -160,6 +164,12 @@ describe('affiliate module', () => {
     expect(vods).toHaveLength(4);
     expect(vods.find((v) => v.id === 'dmmtv')?.isAffiliateActive).toBe(true);
     expect(vods.find((v) => v.id === 'unext')?.isAffiliateActive).toBe(false);
+    expect(getActiveVodAffiliateOffers(cfg).map((v) => v.id)).toEqual(['dmmtv']);
+    expect(getActiveVodAffiliateOffers(EMPTY_AFFILIATE_CONFIG)).toEqual([]);
+    expect(hasAmazonAffiliate(cfg)).toBe(true);
+    expect(hasRakutenAffiliate(cfg)).toBe(true);
+    expect(hasYahooAffiliate(cfg)).toBe(false);
+    expect(hasAmazonAffiliate(EMPTY_AFFILIATE_CONFIG)).toBe(false);
 
     const gear = getGamingGearOffers(cfg);
     expect(gear).toHaveLength(3);
