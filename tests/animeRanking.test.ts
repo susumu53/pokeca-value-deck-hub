@@ -1,0 +1,122 @@
+import { describe, expect, it } from 'vitest';
+import {
+  buildCompositeAnimeRanking,
+  computeBayesianWeightedRank,
+  computeZScores,
+  normalizeAnimeTitle,
+} from '@/lib/animeRanking';
+import { AnimeGameFeedsSnapshot, AnimeSourcesSnapshot } from '@/types/animeGame';
+
+const EMPTY_FEEDS: AnimeGameFeedsSnapshot = {
+  fetchedAt: '2026-12-24T00:00:00Z',
+  sourceCount: 0,
+  statuses: [],
+  animeItems: [],
+  gameItems: [],
+};
+
+describe('animeRanking engine', () => {
+  it('shrinks low-vote scores toward global mean using Bayesian Weighted Rank', () => {
+    const lowVotes = computeBayesianWeightedRank(10, 1, 6.8, 50);
+    const highVotes = computeBayesianWeightedRank(9.0, 500, 6.8, 50);
+    expect(lowVotes).toBeGreaterThan(6.8);
+    expect(lowVotes).toBeLessThan(7.0);
+    expect(highVotes).toBeGreaterThan(8.5);
+  });
+
+  it('computes Z-scores safely without NaN when variance is zero', () => {
+    expect(computeZScores([10, 10, 10])).toEqual([0, 0, 0]);
+    const zs = computeZScores([10, 20, 30]);
+    expect(zs[0]).toBeLessThan(0);
+    expect(zs[1]).toBeCloseTo(0, 5);
+    expect(zs[2]).toBeGreaterThan(0);
+  });
+
+  it('normalizes title variations cleanly for cross-source matching', () => {
+    expect(normalizeAnimeTitle('TVアニメ『ホタルの嫁入り』第2期')).toBe(
+      normalizeAnimeTitle('ホタルの嫁入り Season 2'),
+    );
+  });
+
+  it('renormalizes active weights when Annict token is absent', () => {
+    const sources: AnimeSourcesSnapshot = {
+      fetchedAt: '2026-12-24T00:00:00Z',
+      annict: { status: 'skipped-no-token', works: [] },
+      syoboi: { status: 'ok', todayTomorrow: [], highlights7Days: [] },
+      netflix: {
+        status: 'ok',
+        latestWeek: '2026-12-20',
+        japanTop10: [
+          {
+            scope: 'japan',
+            week: '2026-12-20',
+            category: 'TV',
+            weeklyRank: 1,
+            showTitle: 'ONE PIECE',
+            cumulativeWeeksInTop10: 10,
+          },
+          {
+            scope: 'japan',
+            week: '2026-12-20',
+            category: 'TV',
+            weeklyRank: 5,
+            showTitle: 'ホタルの嫁入り',
+            cumulativeWeeksInTop10: 2,
+          },
+        ],
+        globalNonEnglishTop10: [],
+      },
+      niconico: {
+        status: 'ok',
+        byViews: [
+          {
+            contentId: 'sm1',
+            title: 'ONE PIECE 最新話 感想',
+            viewCounter: 100000,
+            commentCounter: 12000,
+            mylistCounter: 1000,
+            commentRatioPct: 12,
+            startTime: '2026-12-20T00:00:00Z',
+            url: 'https://www.nicovideo.jp/watch/sm1',
+          },
+        ],
+        byComments: [],
+      },
+      kitsu: { status: 'ok', trending: [] },
+      youtubePvCache: { status: 'skipped-no-key', entries: [] },
+    };
+
+    const feeds: AnimeGameFeedsSnapshot = {
+      ...EMPTY_FEEDS,
+      animeItems: [
+        {
+          sourceId: 'animeanime',
+          sourceName: 'アニメ！アニメ！',
+          sourceCategory: 'anime',
+          title: 'ONE PIECE 新章突入で話題沸騰',
+          link: 'https://example.com/1',
+          publishedAt: '2026-12-24T00:00:00Z',
+        },
+        {
+          sourceId: 'comic-natalie',
+          sourceName: 'コミックナタリー',
+          sourceCategory: 'anime',
+          title: '『ONE PIECE』最新PV公開',
+          link: 'https://example.com/2',
+          publishedAt: '2026-12-24T01:00:00Z',
+        },
+      ],
+    };
+
+    const ranking = buildCompositeAnimeRanking(sources, feeds, '2026-12-24');
+    expect(ranking.activeSources).not.toContain('annict');
+    expect(ranking.activeSources).toEqual(['netflix', 'niconico', 'rss']);
+    const weightSum = Object.values(ranking.appliedWeights).reduce((acc, w) => acc + w, 0);
+    expect(weightSum).toBeCloseTo(1.0, 5);
+    expect(ranking.fallbackNote).toContain('Annict');
+    expect(ranking.entries[0].displayTitle).toBe('ONE PIECE');
+    expect(ranking.entries[0].rssMentions).toBe(2);
+    expect(ranking.entries[0].compositeScore).toBeGreaterThanOrEqual(0);
+    expect(ranking.entries[0].compositeScore).toBeLessThanOrEqual(100);
+  });
+});
