@@ -68,6 +68,7 @@ async function main(): Promise<void> {
   console.log(`  種別       : ${article.articleType}`);
   console.log(`  カテゴリ   : ${article.categoryName}`);
   console.log(`  タイトル   : ${article.title}`);
+  console.log(`  サムネイル : ${article.eyecatchUrl ?? 'なし'} (${article.eyecatchSource ?? '-'})`);
   console.log(`  解説生成   : ${article.generatedBy}${article.model ? ` (${article.model})` : ''}`);
   console.log(`  重複キー   : ${article.dedupeKey}`);
   console.log(`  コンプラ   : PASS`);

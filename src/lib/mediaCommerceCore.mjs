@@ -235,7 +235,7 @@ export function extractCleanDisplayTitle(rawTitle) {
     .trim();
 }
 
-export function buildSpotlightWorkTargets(animeSources = {}, maxWorks = 8) {
+export function buildSpotlightWorkTargets(animeSources = {}, maxWorks = 14) {
   const candidates = [];
   const seenKeys = new Set();
 
@@ -263,24 +263,38 @@ export function buildSpotlightWorkTargets(animeSources = {}, maxWorks = 8) {
       .filter((k) => k.length >= 2),
   );
 
-  // 1. Official Niconico anime channel videos (have real embeddable so... player!)
+  // 1. Official Niconico anime channel videos
   for (const v of animeSources?.niconico?.byViews ?? []) {
     if (!/^so\d+$/.test(v?.contentId ?? '')) continue;
     const cleaned = extractCleanDisplayTitle(v.title);
     if (cleaned) pushCandidate(cleaned, 90);
   }
-  // 2. Official YouTube PV titles (have real embeddable YouTube PV player!)
+  // 2. Japanese/localized Netflix JP Top 10 anime works
+  for (const e of animeSources?.netflix?.japanTop10 ?? []) {
+    if (e?.showTitle && hasJapaneseChars(e.showTitle)) {
+      pushCandidate(e.showTitle, 88);
+    }
+    if (/apothecary/i.test(e?.showTitle ?? '')) pushCandidate('薬屋のひとりごと', 92);
+    if (/fool\s*night/i.test(e?.showTitle ?? '')) pushCandidate('フールナイト', 88);
+  }
+  // 3. Official YouTube PV titles (have real embeddable YouTube PV player!)
   for (const entry of animeSources?.youtubePvCache?.entries ?? []) {
     if (entry?.matchedTitle) pushCandidate(entry.matchedTitle, 85);
   }
-  // 3. Syoboi Calendar JP anime broadcasts
+  // 4. Cached anime workProfiles (ranking/trending works with Wikipedia/Kitsu metadata)
+  for (const wp of Object.values(animeSources?.workProfiles ?? {})) {
+    if (wp?.title && hasJapaneseChars(wp.title)) {
+      pushCandidate(wp.title, 75);
+    }
+  }
+  // 5. Syoboi Calendar JP anime broadcasts
   for (const b of [...(animeSources?.syoboi?.todayTomorrow ?? []), ...(animeSources?.syoboi?.highlights7Days ?? [])]) {
     if (!b?.title) continue;
     const key = normalizeAnimeWorkKey(b.title);
     const bonus = (ytKeys.has(key) ? 40 : 0) + (nicoKeys.has(key) ? 40 : 0);
     pushCandidate(b.title, 70 + bonus);
   }
-  // 4. Kitsu JP trending
+  // 6. Kitsu JP trending
   for (const k of animeSources?.kitsu?.trending ?? []) {
     if (k?.japaneseTitle) pushCandidate(k.japaneseTitle, 50);
   }

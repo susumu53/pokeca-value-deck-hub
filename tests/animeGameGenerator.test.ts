@@ -505,4 +505,65 @@ describe('animeGameGenerator and integrated routing', () => {
     expect(popular.htmlBody).not.toContain('ROB RUN is a brutal crime sandbox');
     expect(popular.htmlBody).not.toContain('いま遊ばれている・語られている勢いのあるタイトルです。');
   });
+
+  it('auto-selects featured anime Yahoo cover and Steam game header as ag-eyecatch-img with fallback illustration', async () => {
+    const aff = loadAffiliateConfig();
+    const fallbackUrl = 'https://livedoor.blogimg.jp/ranking000-kmxqorh8/imgs/2/8/fallback-test.jpg';
+
+    const spotlight = await generateBlogArticle({
+      articleType: 'anime-work-spotlight',
+      asOfDateJst: '2026-12-26',
+      affiliateConfig: aff,
+      targetAnime: '薬屋のひとりごと',
+      fallbackEyecatchUrl: fallbackUrl,
+      geminiOptions: { enableAi: false },
+    });
+    expect(spotlight.compliance.valid).toBe(true);
+    expect(spotlight.eyecatchSource).toBe('featured-anime');
+    expect(spotlight.eyecatchUrl).toContain('https://item-shopping.c.yimg.jp/');
+    const firstSpotlightImg = spotlight.htmlBody.match(/<img\b[^>]*>/i);
+    expect(firstSpotlightImg?.[0]).toContain('ag-eyecatch-img');
+    expect(firstSpotlightImg?.[0]).toContain('item-shopping.c.yimg.jp');
+    expect(firstSpotlightImg?.[0]).toContain('object-fit:contain');
+    expect(spotlight.htmlBody).toContain('rel="sponsored nofollow noopener noreferrer"');
+
+    const gamePopular = await generateBlogArticle({
+      articleType: 'game-streamer-popular',
+      asOfDateJst: '2026-12-26',
+      affiliateConfig: aff,
+      fallbackEyecatchUrl: fallbackUrl,
+      geminiOptions: { enableAi: false },
+    });
+    expect(gamePopular.compliance.valid).toBe(true);
+    expect(gamePopular.eyecatchSource).toBe('featured-game');
+    expect(gamePopular.eyecatchUrl).toContain('steamstatic.com');
+    const firstGameImg = gamePopular.htmlBody.match(/<img\b[^>]*>/i);
+    expect(firstGameImg?.[0]).toContain('ag-eyecatch-img');
+    expect(firstGameImg?.[0]).toContain('steamstatic.com');
+    expect(gamePopular.htmlBody.indexOf(gamePopular.eyecatchUrl!)).toBeLessThan(
+      gamePopular.htmlBody.indexOf('valuecommerce.com/servlet/gifbanner'),
+    );
+
+    const emptyBundle = loadEmptyAnimeGameBundle('2026-12-26T00:00:00Z');
+    const fallbackArticle = await generateAnimeGameArticle({
+      articleType: 'anime-work-spotlight',
+      asOfDateJst: '2026-12-26',
+      affiliateConfig: EMPTY_AFFILIATE_CONFIG,
+      bundle: emptyBundle,
+      fallbackEyecatchUrl: fallbackUrl,
+      geminiOptions: { enableAi: false },
+    });
+    expect(fallbackArticle.eyecatchSource).toBe('fallback-illustration');
+    expect(fallbackArticle.eyecatchUrl).toBe(fallbackUrl);
+    expect(fallbackArticle.htmlBody).toContain(fallbackUrl);
+
+    const customOverride = await generateBlogArticle({
+      articleType: 'game-streamer-popular',
+      asOfDateJst: '2026-12-26',
+      eyecatchUrl: fallbackUrl,
+      geminiOptions: { enableAi: false },
+    });
+    expect(customOverride.eyecatchSource).toBe('custom');
+    expect(customOverride.eyecatchUrl).toBe(fallbackUrl);
+  });
 });

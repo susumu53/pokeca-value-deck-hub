@@ -60,6 +60,13 @@ export interface GeneratedArticle {
   targetHistoryId?: string;
   targetDeckSlug?: string;
   targetAnimeKey?: string;
+  eyecatchUrl?: string | null;
+  eyecatchSource?:
+    | 'featured-anime'
+    | 'featured-game'
+    | 'custom'
+    | 'fallback-illustration'
+    | 'none';
   compliance: ArticleComplianceResult;
 }
 

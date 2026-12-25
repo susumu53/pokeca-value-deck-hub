@@ -210,6 +210,7 @@ export interface GenerateBlogArticleOptions {
   targetDeckSlug?: string;
   targetAnime?: string;
   eyecatchUrl?: string | null;
+  fallbackEyecatchUrl?: string | null;
   history?: PublishHistory;
   amazonTag?: string;
   affiliateConfig?: AffiliateConfig;
@@ -2809,16 +2810,17 @@ export async function generateBlogArticle(
   };
 
   if (ANIME_GAME_TYPES.has(requestedType)) {
-    const eyecatchUrl =
-      options.eyecatchUrl !== undefined
-        ? options.eyecatchUrl
+    const fallbackEyecatchUrl =
+      options.fallbackEyecatchUrl !== undefined
+        ? options.fallbackEyecatchUrl
         : getThumbnailUrlForArticleType(requestedType);
     let mediaDraft = await generateAnimeGameArticle({
       articleType: requestedType as AnimeGameArticleType,
       asOfDateJst,
       affiliateConfig,
       geminiOptions: options.geminiOptions,
-      eyecatchUrl,
+      eyecatchUrl: options.eyecatchUrl,
+      fallbackEyecatchUrl,
       targetAnime: options.targetAnime,
       history: options.history,
     });

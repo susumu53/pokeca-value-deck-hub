@@ -8,6 +8,7 @@ import {
   hasAmazonAffiliate,
   hasRakutenAffiliate,
   hasYahooAffiliate,
+  wrapYahooAffiliateUrl,
 } from '@/blog/affiliate';
 import {
   AnimeVisualFeatureCard,
@@ -770,6 +771,7 @@ export async function generateAnimeGameArticle(params: {
   bundle?: AnimeGameDataBundle;
   pokecaHighlightSummary?: string;
   eyecatchUrl?: string | null;
+  fallbackEyecatchUrl?: string | null;
   sectionBanners?: SectionBannerUrls;
   targetAnime?: string;
   history?: PublishHistory;
@@ -839,6 +841,58 @@ export async function generateAnimeGameArticle(params: {
   );
 
   let targetAnimeKey: string | undefined;
+  let featuredEyecatch: {
+    imageUrl: string;
+    linkUrl?: string | null;
+    fit: 'cover' | 'contain';
+    isAffiliateLink: boolean;
+    creditLabel: string;
+    source: 'featured-anime' | 'featured-game';
+  } | null = null;
+
+  const makeAnimeProductEyecatch = (
+    item?: { imageUrl?: string | null; yahooUrl?: string | null } | null,
+  ): typeof featuredEyecatch => {
+    const img = item?.imageUrl?.trim() ?? '';
+    if (!/^https:\/\/item-shopping\.c\.yimg\.jp\//i.test(img)) return null;
+    const rawLink = item?.yahooUrl?.trim() ?? '';
+    const safeLink = rawLink ? wrapYahooAffiliateUrl(rawLink, affiliateConfig) : null;
+    return {
+      imageUrl: img,
+      linkUrl: safeLink,
+      fit: 'contain',
+      isAffiliateLink: Boolean(safeLink),
+      creditLabel: '[PR] 紹介作品アイテム（Yahoo!ショッピング）',
+      source: 'featured-anime',
+    };
+  };
+
+  const makeSteamGameEyecatch = (
+    imageUrl?: string | null,
+    storeUrl?: string | null,
+  ): typeof featuredEyecatch => {
+    const img = imageUrl?.trim() ?? '';
+    if (!/^https:\/\/[a-z0-9.-]*steamstatic\.com\//i.test(img)) return null;
+    return {
+      imageUrl: img,
+      linkUrl: storeUrl?.trim() || null,
+      fit: 'cover',
+      isAffiliateLink: false,
+      creditLabel: '画像: Steam公式ストア',
+      source: 'featured-game',
+    };
+  };
+
+  const findFirstRankingAnimeEyecatch = (): typeof featuredEyecatch => {
+    for (const entry of animeRanking.entries) {
+      const matched =
+        imageByNormalizedTitle[entry.normalizedTitle] ??
+        imageByNormalizedTitle[entry.displayTitle.toLowerCase()];
+      const ec = makeAnimeProductEyecatch(matched);
+      if (ec) return ec;
+    }
+    return null;
+  };
 
   let title = '';
   let keywords: string[] = [];
@@ -956,6 +1010,7 @@ export async function generateAnimeGameArticle(params: {
         scheduleItems: [],
       };
     targetAnimeKey = picked.workKey;
+    featuredEyecatch = makeAnimeProductEyecatch(picked.products[0]);
     accentHex = '#f43f5e';
     title = `【アニメ紹介】『${picked.displayTitle}』の見どころ・無料公式PV＆原作グッズまとめ`;
     keywords = [picked.displayTitle, 'アニメ紹介', '公式PV', '原作コミック', 'Blu-ray'];
@@ -1106,6 +1161,7 @@ export async function generateAnimeGameArticle(params: {
     ];
   } else if (articleType === 'anime-morning-digest') {
     const featuredWorks = spotlightProfiles.slice(0, 6);
+    featuredEyecatch = makeAnimeProductEyecatch(featuredWorks.find((w) => w.products[0])?.products[0]);
     const pvVideos = pickOfficialYoutubeVideos(
       bundle,
       featuredWorks.map((w) => w.workKey),
@@ -1171,6 +1227,7 @@ export async function generateAnimeGameArticle(params: {
     ];
   } else if (articleType === 'anime-composite-ranking') {
     const topName = animeRanking.entries[0]?.displayTitle ?? '集計中';
+    featuredEyecatch = findFirstRankingAnimeEyecatch();
     const topPvVideos = pickOfficialYoutubeVideos(
       bundle,
       animeRanking.entries.slice(0, 5).map((e) => e.normalizedTitle),
@@ -1247,6 +1304,7 @@ export async function generateAnimeGameArticle(params: {
   } else if (articleType === 'anime-vod-broadcast-guide') {
     const activeVodCount = getActiveVodAffiliateOffers(affiliateConfig).length;
     const guideWorks = spotlightProfiles.slice(0, 4);
+    featuredEyecatch = makeAnimeProductEyecatch(guideWorks.find((w) => w.products[0])?.products[0]);
     const pvVideos = pickOfficialYoutubeVideos(
       bundle,
       guideWorks.map((w) => w.workKey),
@@ -1334,6 +1392,7 @@ export async function generateAnimeGameArticle(params: {
   } else if (articleType === 'upcoming-anime-watchlist') {
     const highlights = cleanHighlights7Days.length > 0 ? cleanHighlights7Days : cleanTodayTomorrow;
     const spotlightFeatured = spotlightProfiles.slice(0, 6);
+    featuredEyecatch = makeAnimeProductEyecatch(spotlightFeatured.find((w) => w.products[0])?.products[0]);
     title = `新作アニメ・最終回＆次期注目アニメ放送予定まとめ【${asOfDateJst}】`;
     keywords = ['新作アニメ', 'アニメ最終回', '次期アニメ', '番組表'];
     heroTitle = '新番組・最終回 & 次期アニメ注目リスト';
@@ -1382,6 +1441,7 @@ export async function generateAnimeGameArticle(params: {
       animeRanking.entries.slice(0, 5).map((e) => e.normalizedTitle),
       2,
     );
+    featuredEyecatch = findFirstRankingAnimeEyecatch();
     title = `いま話題のアニメ最新トレンド｜実況コメント熱量×配信人気作【${asOfDateJst}】`;
     keywords = ['ニコニコ動画', 'Netflix', 'アニメトレンド', 'コメント率'];
     heroTitle = '実況コメント熱量 × 配信ヒット分析';
@@ -1448,6 +1508,8 @@ export async function generateAnimeGameArticle(params: {
   } else if (articleType === 'game-streamer-popular') {
     includesYoutubeStandalone = gameDiscovery.youtubeStandaloneHighlights.length > 0;
     const topGame = gameDiscovery.popularGames[0]?.title ?? '集計中';
+    const topGameWithImg = gameDiscovery.popularGames.find((g) => g.capsuleImage);
+    featuredEyecatch = makeSteamGameEyecatch(topGameWithImg?.capsuleImage, topGameWithImg?.storeUrl);
     title = `今人気のゲームランキングTOP10｜『${topGame}』など話題作＆国内配信トレンド【${asOfDateJst}】`;
     keywords = ['人気ゲーム', 'ゲーム配信', 'Steam同接', 'Twitch', 'YouTube'];
     heroTitle = 'いま人気のゲーム TOP10 & 国内配信トレンド';
@@ -1508,6 +1570,16 @@ export async function generateAnimeGameArticle(params: {
     const highRatedCount = gameDiscovery.hiddenGemsAndInteresting.filter(
       (g) => (g.steamPositiveRatioPct ?? 0) >= 80,
     ).length;
+    const topGemWithImg = gameDiscovery.hiddenGemsAndInteresting.find((g) => g.capsuleImage);
+    const topSaleWithImg = gameDiscovery.saleHighlights.find(
+      (s) => s.largeCapsuleImage || s.smallCapsuleImage,
+    );
+    featuredEyecatch =
+      makeSteamGameEyecatch(topGemWithImg?.capsuleImage, topGemWithImg?.storeUrl) ??
+      makeSteamGameEyecatch(
+        topSaleWithImg?.largeCapsuleImage ?? topSaleWithImg?.smallCapsuleImage,
+        topSaleWithImg?.storeUrl,
+      );
     title = `面白いゲーム・隠れた良ゲー＆Steamセールおすすめ特集【${asOfDateJst}】`;
     keywords = ['隠れた良ゲー', 'Steamセール', 'インディーゲーム', '好評率'];
     heroTitle = '面白いゲーム発掘｜高評価作 & Steamセール';
@@ -1555,6 +1627,16 @@ export async function generateAnimeGameArticle(params: {
     ];
   } else if (articleType === 'game-want-to-play-radar') {
     accentHex = '#0d9488';
+    const topWantWithImg = gameDiscovery.wantToPlayGames.find((g) => g.capsuleImage);
+    const topNewWithImg = bundle.steam.newReleases.find(
+      (s) => s.largeCapsuleImage || s.smallCapsuleImage,
+    );
+    featuredEyecatch =
+      makeSteamGameEyecatch(topWantWithImg?.capsuleImage, topWantWithImg?.storeUrl) ??
+      makeSteamGameEyecatch(
+        topNewWithImg?.largeCapsuleImage ?? topNewWithImg?.smallCapsuleImage,
+        topNewWithImg?.storeUrl,
+      );
     title = `やってみたい新作ゲーム・無料体験版まとめ｜Steam＆最新注目作【${asOfDateJst}】`;
     keywords = ['新作ゲーム', '無料体験版', 'Steam新作', '期待作'];
     heroTitle = 'やってみたいゲームレーダー｜新作 & 体験版';
@@ -1601,6 +1683,16 @@ export async function generateAnimeGameArticle(params: {
     ];
   } else if (articleType === 'game-streamer-buzz-digest') {
     includesYoutubeStandalone = gameDiscovery.youtubeStandaloneHighlights.length > 0;
+    const buzzSaleWithImg = gameDiscovery.saleHighlights.find(
+      (s) => s.largeCapsuleImage || s.smallCapsuleImage,
+    );
+    const buzzPopWithImg = gameDiscovery.popularGames.find((g) => g.capsuleImage);
+    featuredEyecatch =
+      makeSteamGameEyecatch(
+        buzzSaleWithImg?.largeCapsuleImage ?? buzzSaleWithImg?.smallCapsuleImage,
+        buzzSaleWithImg?.storeUrl,
+      ) ??
+      makeSteamGameEyecatch(buzzPopWithImg?.capsuleImage, buzzPopWithImg?.storeUrl);
     title = `週末に遊びたい人気ゲーム＆実況トレンド・Steamセールまとめ【${asOfDateJst}】`;
     keywords = ['ゲーム実況', 'ニコニコ実況', 'YouTube配信', '週末ゲーム'];
     heroTitle = '週末向け｜配信話題 & 実況トレンドまとめ';
@@ -1653,6 +1745,10 @@ export async function generateAnimeGameArticle(params: {
   } else {
     // weekly-anime-game-wrapup
     includesYoutubeStandalone = gameDiscovery.youtubeStandaloneHighlights.length > 0;
+    const wrapupGameWithImg = gameDiscovery.popularGames.find((g) => g.capsuleImage);
+    featuredEyecatch =
+      makeSteamGameEyecatch(wrapupGameWithImg?.capsuleImage, wrapupGameWithImg?.storeUrl) ??
+      findFirstRankingAnimeEyecatch();
     accentHex = '#f59e0b';
     title = `今週のアニメ×ゲーム×ポケカ人気トレンド総まとめ【${asOfDateJst}】`;
     keywords = ['週次まとめ', 'アニメランキング', '人気ゲーム', 'ポケカ'];
@@ -1742,22 +1838,70 @@ export async function generateAnimeGameArticle(params: {
   }
 
   const dedupeKey = buildSlotDedupeKey(asOfDateJst, slot, articleType, targetAnimeKey);
-  const hasEyecatch = typeof params.eyecatchUrl === 'string' && params.eyecatchUrl.trim().length > 0;
-  const headerBannerHtml = hasEyecatch
-    ? renderMediaEyecatchBanner(
-        params.eyecatchUrl!.trim(),
+  const explicitEyecatch = params.eyecatchUrl;
+  let resolvedEyecatchUrl: string | null = null;
+  let eyecatchSource: NonNullable<GeneratedArticle['eyecatchSource']> = 'none';
+  let headerBannerHtml = '';
+
+  if (explicitEyecatch !== undefined) {
+    if (typeof explicitEyecatch === 'string' && explicitEyecatch.trim().length > 0) {
+      resolvedEyecatchUrl = explicitEyecatch.trim();
+      eyecatchSource = 'custom';
+      headerBannerHtml = renderMediaEyecatchBanner(
+        resolvedEyecatchUrl,
         title,
         `${domain.toUpperCase()} // ${categoryName}`,
         accentHex,
         heroTitle,
         heroSubtitle,
-      )
-    : renderMediaHeroBanner(
+      );
+    } else {
+      headerBannerHtml = renderMediaHeroBanner(
         `${domain.toUpperCase()} // ${categoryName}`,
         heroTitle,
         heroSubtitle,
         accentHex,
       );
+    }
+  } else if (featuredEyecatch) {
+    resolvedEyecatchUrl = featuredEyecatch.imageUrl;
+    eyecatchSource = featuredEyecatch.source;
+    headerBannerHtml = renderMediaEyecatchBanner(
+      featuredEyecatch.imageUrl,
+      title,
+      `${domain.toUpperCase()} // ${categoryName}`,
+      accentHex,
+      heroTitle,
+      heroSubtitle,
+      {
+        fit: featuredEyecatch.fit,
+        linkUrl: featuredEyecatch.linkUrl,
+        isAffiliateLink: featuredEyecatch.isAffiliateLink,
+        creditLabel: featuredEyecatch.creditLabel,
+      },
+    );
+  } else if (
+    typeof params.fallbackEyecatchUrl === 'string' &&
+    params.fallbackEyecatchUrl.trim().length > 0
+  ) {
+    resolvedEyecatchUrl = params.fallbackEyecatchUrl.trim();
+    eyecatchSource = 'fallback-illustration';
+    headerBannerHtml = renderMediaEyecatchBanner(
+      resolvedEyecatchUrl,
+      title,
+      `${domain.toUpperCase()} // ${categoryName}`,
+      accentHex,
+      heroTitle,
+      heroSubtitle,
+    );
+  } else {
+    headerBannerHtml = renderMediaHeroBanner(
+      `${domain.toUpperCase()} // ${categoryName}`,
+      heroTitle,
+      heroSubtitle,
+      accentHex,
+    );
+  }
 
   const historyForRelated = params.history ?? readPublishHistory();
   const relatedArticlesHtml = renderRelatedArticlesBox(historyForRelated.records, {
@@ -1798,6 +1942,8 @@ export async function generateAnimeGameArticle(params: {
     model: commentary.model,
     slot,
     domain,
+    eyecatchUrl: resolvedEyecatchUrl,
+    eyecatchSource,
     ...(targetAnimeKey ? { targetAnimeKey } : {}),
   };
 }

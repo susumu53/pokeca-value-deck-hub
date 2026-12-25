@@ -112,7 +112,7 @@ for (const spec of [...animeSpecs, ...GAME_COMMERCE_SPECS]) {
 }
 
 // Per-anime image galleries for individual spotlight articles
-const spotlightTargets = buildSpotlightWorkTargets(animeSources, 8);
+const spotlightTargets = buildSpotlightWorkTargets(animeSources, 14);
 console.log(`作品別ギャラリー同期開始 (${spotlightTargets.length}作品)...`);
 let galleryCount = 0;
 for (const target of spotlightTargets) {

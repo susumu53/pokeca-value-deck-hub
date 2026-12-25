@@ -29,6 +29,13 @@ import {
   YoutubeStreamerVideoItem,
 } from '@/types/animeGame';
 
+export interface MediaEyecatchOptions {
+  fit?: 'cover' | 'contain';
+  linkUrl?: string | null;
+  isAffiliateLink?: boolean;
+  creditLabel?: string | null;
+}
+
 export function renderMediaEyecatchBanner(
   imageUrl: string,
   altText: string,
@@ -36,6 +43,7 @@ export function renderMediaEyecatchBanner(
   accentHex = '#6366f1',
   heroTitle?: string,
   heroSubtitle?: string,
+  options?: MediaEyecatchOptions,
 ): string {
   const titleBlock = heroTitle
     ? `<div style="font-size:17px;font-weight:900;line-height:1.4;color:#ffffff;margin-top:4px;">${escapeHtml(heroTitle)}</div>`
@@ -43,12 +51,32 @@ export function renderMediaEyecatchBanner(
   const subtitleBlock = heroSubtitle
     ? `<div style="font-size:12px;line-height:1.55;color:#cbd5e1;margin-top:3px;">${escapeHtml(heroSubtitle)}</div>`
     : '';
+  const creditBlock = options?.creditLabel
+    ? `<div style="font-size:10px;line-height:1.4;color:#94a3b8;margin-top:5px;text-align:right;">${escapeHtml(options.creditLabel)}</div>`
+    : '';
+
+  const imgInner =
+    options?.fit === 'contain'
+      ? `<div style="padding:16px 20px;background:radial-gradient(circle at center,#1e293b 0%,#0f172a 100%);text-align:center;">
+    <img class="ag-eyecatch-img" src="${escapeHtml(imageUrl)}" alt="${escapeHtml(altText)}" width="320" height="320" style="display:block;max-height:300px;width:auto;max-width:100%;margin:0 auto;object-fit:contain;border-radius:8px;background:#ffffff;padding:6px;box-shadow:0 8px 24px rgba(0,0,0,0.45);" />
+  </div>`
+      : `<img class="ag-eyecatch-img" src="${escapeHtml(imageUrl)}" alt="${escapeHtml(altText)}" width="1280" height="720" style="display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;" />`;
+
+  const safeLink =
+    options?.linkUrl && /^https?:\/\//i.test(options.linkUrl.trim())
+      ? options.linkUrl.trim()
+      : null;
+  const mediaBlock = safeLink
+    ? `<a href="${escapeHtml(safeLink)}" target="_blank" rel="${options?.isAffiliateLink ? 'sponsored nofollow noopener noreferrer' : 'noopener noreferrer'}" style="display:block;text-decoration:none;">${imgInner}</a>`
+    : imgInner;
+
   return `<div class="ag-eyecatch" style="margin:0 0 14px 0;border-radius:12px;overflow:hidden;border:2px solid ${escapeHtml(accentHex)};background:#0f172a;box-shadow:0 6px 20px rgba(15,23,42,0.22);">
-  <img class="ag-eyecatch-img" src="${escapeHtml(imageUrl)}" alt="${escapeHtml(altText)}" width="1280" height="720" style="display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;" />
+  ${mediaBlock}
   <div style="padding:10px 14px 12px 14px;background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);">
     <div style="color:#e0e7ff;font-size:10.5px;font-weight:800;letter-spacing:0.06em;">${escapeHtml(eyebrow)}</div>
     ${titleBlock}
     ${subtitleBlock}
+    ${creditBlock}
   </div>
 </div>`;
 }

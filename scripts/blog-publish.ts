@@ -96,6 +96,7 @@ async function main(): Promise<void> {
     isDryRun,
   });
 
+  const hasExplicitThumbnailArg = Boolean(thumbnailArg?.trim());
   const history = readPublishHistory();
   const article = await generateBlogArticle({
     articleType: typeArg,
@@ -104,7 +105,8 @@ async function main(): Promise<void> {
     targetDeckSlug: deckArg,
     targetAnime: animeArg,
     asOfDateJst: targetDateJst,
-    eyecatchUrl: resolvedThumb.eyecatchUrl ?? undefined,
+    eyecatchUrl: hasExplicitThumbnailArg ? (resolvedThumb.eyecatchUrl ?? undefined) : undefined,
+    fallbackEyecatchUrl: hasExplicitThumbnailArg ? undefined : (resolvedThumb.eyecatchUrl ?? undefined),
     history,
     geminiOptions: {
       enableAi: !noAi,
@@ -131,7 +133,7 @@ async function main(): Promise<void> {
   console.log(`  タイトル   : ${article.title}`);
   console.log(`  カテゴリ   : ${article.categoryName}`);
   console.log(`  種別       : ${article.articleType}`);
-  console.log(`  サムネイル : ${resolvedThumb.eyecatchUrl ?? 'なし'} (${resolvedThumb.note})`);
+  console.log(`  サムネイル : ${article.eyecatchUrl ?? resolvedThumb.eyecatchUrl ?? 'なし'} (${article.eyecatchSource ?? resolvedThumb.note})`);
   console.log(`  解説生成   : ${article.generatedBy}${article.model ? ` (${article.model})` : ''}`);
   console.log(`  公開モード : ${isDryRun ? 'DRY-RUN (送信なし)' : isDraft ? '下書き (draft)' : '即時公開 (publish)'}`);
   console.log(`  重複キー   : ${article.dedupeKey}`);
