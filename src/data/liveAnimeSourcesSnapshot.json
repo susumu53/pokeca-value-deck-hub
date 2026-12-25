@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-25T17:32:17.525Z",
+  "fetchedAt": "2026-12-25T22:21:57.190Z",
   "annict": {
     "status": "skipped-no-token",
     "season": "2026-autumn",
@@ -7,17 +7,8 @@
   },
   "syoboi": {
     "status": "ok",
-    "fetchedAt": "2026-12-25T17:32:17.525Z",
+    "fetchedAt": "2026-12-25T22:21:57.190Z",
     "todayTomorrow": [
-      {
-        "title": "BLEACH",
-        "subTitle": "#214 カラクライザー最後の日 / #215 空座町を護れ！死神総登場 / #216 精鋭！四人の死神 / #217 美しき小悪魔シャルロッテ / #218 吉良、絶望の中での戦い / #219 檜佐木始解！その名は… / #220 一角倒れる!?死神の危機 / #221 全面対決! 死神vs十刃 / #222 最凶タッグ!?砕蜂＆大前田 / #223 驚異の肉体！ジオ解放 / #224 3vs1の戦闘！ピンチの乱菊 / #225 副隊長全滅！恐怖の妖獣 / #226 激闘終結？新たなる戦いへ！ / #227 ワンダフル・エラー / #228 夏だ！海だ！水着祭!! / #229 魂の叫び？ヅラ死神誕生！ / #230 新たなる敵！斬魄刀実体化 / #231 白哉、桜と共に消ゆ / #232 袖白雪vsルキア！ 心の惑い / #233 敵となった斬月 / #234 恋次驚愕!? 2人の蛇尾丸 / #235 激突！檜佐木vs風死 / #236 放て！新たなる月牙天衝 / #237 砕蜂、斬魄刀を包囲せよ！ / #238 友情？嫌悪？灰猫＆飛梅 / #239 目覚めよ氷輪丸！日番谷激闘 / #240 裏切りの白哉 / #241 誇りのために！白哉vs恋次 / #242 死神＆斬魄刀、総出撃！ / #243 一騎打ち！一護vs千本桜 / #244 満を持して…剣八登場！ / #245 白哉を追え！混乱の護廷隊 / #246 特務！山本総隊長を救出せよ！ / #247 騙された死神！世界崩壊の危機 / #248 氷の龍と炎の龍！最強対決！ / #249 千本桜卍解！現世の攻防 / #250 その男・朽木家ゆえに… / #251 闇の歴史！最凶の死神、誕生 / #252 白哉、裏切りに隠された真実 / #253 明かされた村正の正体 / #254 白哉と恋次、六番隊再び / #255 終章・斬魄刀異聞篇 / #256 怒りの白哉！朽木家崩壊！ / #257 新たな敵！刀獣の正体！ / #258 迷子の蛇、受難の猿 / #259 恐怖！地下に潜む怪物 / #260 決着!?檜佐木vs風死 / #261 未知なる能力者！狙われた織姫",
-        "channelName": "アニメLIVE3",
-        "startAtIso": "1798138800+09:00",
-        "endAtIso": "1798225200+09:00",
-        "flagLabel": "注意",
-        "url": "http://www.tv-tokyo.co.jp/anime/bleach/"
-      },
       {
         "title": "暗殺教室(第2期)",
         "subTitle": "#1 夏祭りの時間 / #2 カエデの時間 / #3 堀部糸成の時間 / #4 紡ぐ時間 / #5 リーダーの時間 / #6 ビフォーアフターの時間 / #7 死神の時間 前編 / #8 死神の時間 後編 / #9 2周目の時間 / #10 学園祭の時間 / #11 期末の時間 2時間目 / #12 空間の時間 / #13 生かす時間 / #14 正体の時間 / #15 告白の時間 / #16 過去の時間 / #17 分裂の時間 / #18 結果の時間 / #19 宇宙の時間 / #20 バレンタインの時間 / #21 信頼の時間 / #22 ハッピーバースディの時間 / #23 ラスボスの時間 / #24 卒業の時間 / #25 未来の時間",
@@ -26,15 +17,6 @@
         "endAtIso": "1798237800+09:00",
         "flagLabel": "注意",
         "url": "https://www.ansatsu-anime.com/2014-2016/"
-      },
-      {
-        "title": "バジリスク ～桜花忍法帖～",
-        "subTitle": "#13 現、奈落の夢を見る / #14 叢雲、滅すべし / #15 盾眼、謀られたり / #16 巨城、鳴動す / #17 一同、修羅に集う / #18 桜花、散るべし / #19 百目、宿命を見たり / #20 蓮華、倶に見るべし / #21 於母影、失せるべし / #22 魔、黄泉返りたり / #23 桜花、乱れあう / #24 桜花、咲き戻りたり",
-        "channelName": "ABEMA特設その他",
-        "startAtIso": "1798203600+09:00",
-        "endAtIso": "1798225200+09:00",
-        "flagLabel": "最終回",
-        "url": "http://basilisk-ouka.jp/"
       },
       {
         "title": "宇宙兄弟",
@@ -46,34 +28,6 @@
         "url": "http://www.ytv.co.jp/uchukyodai/"
       },
       {
-        "title": "信者ゼロの女神サマと始める異世界攻略",
-        "subTitle": "#1 高月マコト、信者になる / #2 高月マコト、クエストに挑む / #3 高月マコト、仲間ができる / #4 高月マコト、シンクロする / #5 高月マコト、ダンジョン探索する / #6 高月マコト、竜と出会う / #7 高月マコト、リベンジを手伝う / #8 高月マコト、精霊と話す / #9 高月マコト、秘密を明かす / #10 高月マコト、王都に呼ばれる",
-        "channelName": "Abemaアニメ3",
-        "startAtIso": "1798211700+09:00",
-        "endAtIso": "1798228800+09:00",
-        "flagLabel": "注意",
-        "url": "https://zero-believers-anime.com/"
-      },
-      {
-        "title": "彼方から",
-        "subTitle": "企み",
-        "channelName": "Abemaアニメ",
-        "startAtIso": "1798219800+09:00",
-        "endAtIso": "1798221600+09:00",
-        "episodeNumber": "12",
-        "url": "https://kanatakara-anime.com/"
-      },
-      {
-        "title": "東京リベンジャーズ 三天戦争編",
-        "subTitle": "The picaresque／Let you down／One foot in the grave",
-        "channelName": "BS-TBS",
-        "startAtIso": "1798219800+09:00",
-        "endAtIso": "1798221600+09:00",
-        "episodeNumber": "63",
-        "flagLabel": "最終回",
-        "url": "https://tokyo-revengers-anime.com/"
-      },
-      {
         "title": "ポプテピピック",
         "subTitle": "#1 出会い / #2 異次元遊戯ヴァンヴー / #3 ザ・ドキュメント / #4 SWGP2018 / #5 イモ☆ヨバ / #6 第30期電脳戦 / #7 ヘルシェイク矢野 / #8 飯田橋の昇竜 ～復讐のピピ～ / #9 奇跡とダンスを / #10 銀座ホステス探偵 / #11 呪館 JUKAN / #12 THE AGE OF POP TEAM EPIC",
         "channelName": "日常青春アニメ",
@@ -81,15 +35,6 @@
         "endAtIso": "1798243200+09:00",
         "flagLabel": "注意",
         "url": "http://hoshiiro.jp/"
-      },
-      {
-        "title": "アオのハコ Season2",
-        "subTitle": "時間が経てば",
-        "channelName": "BS-TBS",
-        "startAtIso": "1798223400+09:00",
-        "endAtIso": "1798225200+09:00",
-        "episodeNumber": "36",
-        "url": "https://aonohako-anime.com/"
       },
       {
         "title": "月が導く異世界道中 第二幕",
@@ -144,15 +89,6 @@
         "endAtIso": "1798264800+09:00",
         "flagLabel": "注意",
         "url": "https://re-zero-anime.jp/tv/"
-      },
-      {
-        "title": "ぼのぼの(2016)",
-        "subTitle": "アライグマくんはビックリしない",
-        "channelName": "フジテレビ",
-        "startAtIso": "1798230120+09:00",
-        "endAtIso": "1798230600+09:00",
-        "episodeNumber": "544",
-        "url": "http://www.bonoanime.jp/"
       },
       {
         "title": "ダークサモナーとデキている",
@@ -324,6 +260,66 @@
         "startAtIso": "1798254000+09:00",
         "endAtIso": "1798300800+09:00",
         "flagLabel": "注意"
+      },
+      {
+        "title": "宇宙兄弟#0",
+        "channelName": "ABEMA特設その他",
+        "startAtIso": "1798254000+09:00",
+        "endAtIso": "1798260300+09:00",
+        "flagLabel": "注意",
+        "url": "http://wwws.warnerbros.co.jp/uchukyodai-movie/"
+      },
+      {
+        "title": "SKET DANCE",
+        "subTitle": "#61 漫画乙女は荒野を目指して会議する。 / #62 Skip! / #63 修学旅行狂詩曲(スクールトリップラプソディー) 前編 / #64 修学旅行狂詩曲(スクールトリップラプソディー) 後編 / #65 妹の気になるアイツが気になる兄 / #66 さぐりあうツッコミ / #67 椿ダサTオクガフカイ / #68 オペレーション・ラブポーション / #69 ウンは天にあるので、来たれ生徒会 / #70 The last day of president / #71 天才ウンコマン慕情 / #72 影狼を追え！ / #73 覗き…しりそめし頃に… / #74 フードファイターお宅訪問！ / #75 SOLITUDE / #76 より良い学園作りの為に!! / #77 学園のSKET達(その後)",
+        "channelName": "Abemaアニメ2",
+        "startAtIso": "1798261200+09:00",
+        "endAtIso": "1798293480+09:00",
+        "flagLabel": "最終回",
+        "url": "http://sketdance.jp/"
+      },
+      {
+        "title": "ダンジョン飯",
+        "subTitle": "#1 水炊き／タルト / #2 ローストバジリスク／オムレツ／かき揚げ / #3 動く鎧 / #4 キャベツ煮／オーク / #5 おやつ／ソルベ / #6 宮廷料理／塩茹で / #7 水棲馬／雑炊／蒲焼き / #8 木苺／焼き肉 / #9 テンタクルス／シチュー / #10 大ガエル／地上にて / #11 炎竜1 / #12 炎竜2 / #13 炎竜3／良薬 / #14 シーサーペント / #15 ドライアド／コカトリス / #16 掃除屋／みりん干し / #17 ハーピー／キメラ / #18 シェイプシフター / #19 山姥／夢魔 / #20 アイスゴーレム／バロメッツ / #21 卵／黄金郷 / #22 グリフィン／使い魔 / #23 グリフィンのスープ／ダンプリング1 / #24 ダンプリング2／ベーコンエッグ",
+        "channelName": "ABEMA特設その他",
+        "startAtIso": "1798261200+09:00",
+        "endAtIso": "1798304400+09:00",
+        "flagLabel": "注意",
+        "url": "https://delicious-in-dungeon.com/"
+      },
+      {
+        "title": "名探偵コナン",
+        "subTitle": "#798 動く標的 / #799 探偵団の密室推理合戦 / #800 1億円を追いかけろ / #801 鳥取砂丘ミステリーツアー(倉吉編) / #802 鳥取砂丘ミステリーツアー(鳥取編) / #803 火の用心の落とし穴",
+        "channelName": "ABEMA特設その他",
+        "startAtIso": "1798261200+09:00",
+        "endAtIso": "1798273800+09:00",
+        "flagLabel": "注意",
+        "url": "http://www.ytv.co.jp/conan/"
+      },
+      {
+        "title": "薬屋のひとりごと(第3期)",
+        "subTitle": "#49 蝗(いなご) / #50 火鼠の皮衣 / #51 麺麭(パン)がなければ / #52 最後の一冊 / #53 白蛇仙女 / #54 紙の村 / #55 賭け / #56 麻と民間信仰 / #57 積み重なる問題 / #58 西都 / #59 宴 / #60 皇弟と羅の姫",
+        "channelName": "Abemaアニメ",
+        "startAtIso": "1798261200+09:00",
+        "endAtIso": "1798282800+09:00",
+        "flagLabel": "注意",
+        "url": "https://kusuriyanohitorigoto.jp/season3/"
+      },
+      {
+        "title": "Re:ゼロから始める異世界生活 Memory Snow",
+        "channelName": "ABEMA特設その他",
+        "startAtIso": "1798264800+09:00",
+        "endAtIso": "1798270200+09:00",
+        "flagLabel": "注意",
+        "url": "http://re-zero-anime.jp/memorysnow/"
+      },
+      {
+        "title": "しろたん",
+        "channelName": "テレビ朝日",
+        "startAtIso": "1798270140+09:00",
+        "endAtIso": "1798270200+09:00",
+        "episodeNumber": "13",
+        "url": "https://www.tv-asahi.co.jp/sirotan/"
       }
     ],
     "highlights7Days": []
@@ -656,9 +652,9 @@
       {
         "contentId": "so47086756",
         "title": "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。 ～俺は武器だけじゃなく、あらゆるものに『強化ポイント』を付与できるし、俺の意思でいつでも効果を解除できるけど、残った人たち大丈夫？～ 第8話「アヘンだよ！？そりゃ反論されないだろうし強くなれた気がするだろうよ！でもそれはステロイドじゃない…ほんとは1ミリも強くなってないのさ！」",
-        "viewCounter": 190157,
-        "commentCounter": 19729,
-        "mylistCounter": 80,
+        "viewCounter": 190304,
+        "commentCounter": 19730,
+        "mylistCounter": 79,
         "commentRatioPct": 10.4,
         "startTime": "2026-11-28T00:30:00+09:00",
         "url": "https://www.nicovideo.jp/watch/so47086756"
@@ -666,19 +662,19 @@
       {
         "contentId": "so47117207",
         "title": "生徒会にも穴はある！ 第9話「こまろと動物園」「ありすいんノーブラんど」",
-        "viewCounter": 181651,
-        "commentCounter": 29727,
-        "mylistCounter": 106,
-        "commentRatioPct": 16.4,
+        "viewCounter": 181945,
+        "commentCounter": 29739,
+        "mylistCounter": 107,
+        "commentRatioPct": 16.3,
         "startTime": "2026-12-08T12:00:00+09:00",
         "url": "https://www.nicovideo.jp/watch/so47117207"
       },
       {
         "contentId": "so47148543",
         "title": "生徒会にも穴はある！ 第10話「こまろとラーメン」「こまろの初バイト」「寿子のホンネ」",
-        "viewCounter": 167504,
-        "commentCounter": 26954,
-        "mylistCounter": 129,
+        "viewCounter": 168118,
+        "commentCounter": 27074,
+        "mylistCounter": 123,
         "commentRatioPct": 16.1,
         "startTime": "2026-12-15T12:00:00+09:00",
         "url": "https://www.nicovideo.jp/watch/so47148543"
@@ -686,19 +682,19 @@
       {
         "contentId": "so47113428",
         "title": "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。 ～俺は武器だけじゃなく、あらゆるものに『強化ポイント』を付与できるし、俺の意思でいつでも効果を解除できるけど、残った人たち大丈夫？～ 第9話「冗談半分って半分冗談なんだけど半分は本気だからなんとなく冗談色強いけどでも50パー本気で..追放しないでくれ..」",
-        "viewCounter": 150879,
-        "commentCounter": 17279,
-        "mylistCounter": 79,
-        "commentRatioPct": 11.5,
+        "viewCounter": 151057,
+        "commentCounter": 17282,
+        "mylistCounter": 78,
+        "commentRatioPct": 11.4,
         "startTime": "2026-12-05T01:40:00+09:00",
         "url": "https://www.nicovideo.jp/watch/so47113428"
       },
       {
         "contentId": "so47117227",
         "title": "超巡！超条先輩 10話「アイドル巡査長」",
-        "viewCounter": 143208,
-        "commentCounter": 24613,
-        "mylistCounter": 127,
+        "viewCounter": 143438,
+        "commentCounter": 24617,
+        "mylistCounter": 128,
         "commentRatioPct": 17.2,
         "startTime": "2026-12-08T23:30:00+09:00",
         "url": "https://www.nicovideo.jp/watch/so47117227"
@@ -706,9 +702,9 @@
       {
         "contentId": "so47140281",
         "title": "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。 ～俺は武器だけじゃなく、あらゆるものに『強化ポイント』を付与できるし、俺の意思でいつでも効果を解除できるけど、残った人たち大丈夫？～ 第10話「私の剣が真っ赤に燃えるぅ！魔力を喰らえと轟き唸るうぅぅ！ばああっくええんんんん！！ボウッ！　斬竜閃！！！」",
-        "viewCounter": 140328,
-        "commentCounter": 15536,
-        "mylistCounter": 86,
+        "viewCounter": 140667,
+        "commentCounter": 15553,
+        "mylistCounter": 83,
         "commentRatioPct": 11.1,
         "startTime": "2026-12-12T00:30:00+09:00",
         "url": "https://www.nicovideo.jp/watch/so47140281"
@@ -716,17 +712,37 @@
       {
         "contentId": "so47170179",
         "title": "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。 ～俺は武器だけじゃなく、あらゆるものに『強化ポイント』を付与できるし、俺の意思でいつでも効果を解除できるけど、残った人たち大丈夫？～ 第11話「嘘を嘘で重ねてきた日々騙し偽り裏切り役立たずで最低の王選冒険者・・それでもわたくしは誰かに認められたかった。」",
-        "viewCounter": 130672,
-        "commentCounter": 16514,
-        "mylistCounter": 170,
+        "viewCounter": 139842,
+        "commentCounter": 17574,
+        "mylistCounter": 159,
         "commentRatioPct": 12.6,
         "startTime": "2026-12-19T00:30:00+09:00",
         "url": "https://www.nicovideo.jp/watch/so47170179"
       },
       {
+        "contentId": "so47179458",
+        "title": "生徒会にも穴はある！ 第11話「夏の海旅行！」",
+        "viewCounter": 112364,
+        "commentCounter": 18313,
+        "mylistCounter": 169,
+        "commentRatioPct": 16.3,
+        "startTime": "2026-12-22T12:00:00+09:00",
+        "url": "https://www.nicovideo.jp/watch/so47179458"
+      },
+      {
+        "contentId": "so47174317",
+        "title": "薬屋のひとりごと 第3期 第60話「皇弟と羅の姫」",
+        "viewCounter": 104434,
+        "commentCounter": 16357,
+        "mylistCounter": 149,
+        "commentRatioPct": 15.7,
+        "startTime": "2026-12-19T00:00:00+09:00",
+        "url": "https://www.nicovideo.jp/watch/so47174317"
+      },
+      {
         "contentId": "so47090567",
         "title": "薬屋のひとりごと 第3期 第57話「積み重なる問題」",
-        "viewCounter": 103852,
+        "viewCounter": 103923,
         "commentCounter": 13613,
         "mylistCounter": 60,
         "commentRatioPct": 13.1,
@@ -736,17 +752,17 @@
       {
         "contentId": "so47140462",
         "title": "薬屋のひとりごと 第3期 第59話「宴」",
-        "viewCounter": 102243,
+        "viewCounter": 102412,
         "commentCounter": 14993,
-        "mylistCounter": 75,
-        "commentRatioPct": 14.7,
+        "mylistCounter": 69,
+        "commentRatioPct": 14.6,
         "startTime": "2026-12-12T00:00:00+09:00",
         "url": "https://www.nicovideo.jp/watch/so47140462"
       },
       {
         "contentId": "so47117206",
         "title": "薬屋のひとりごと 第3期 第58話「西都」",
-        "viewCounter": 101694,
+        "viewCounter": 101789,
         "commentCounter": 12828,
         "mylistCounter": 60,
         "commentRatioPct": 12.6,
@@ -754,30 +770,10 @@
         "url": "https://www.nicovideo.jp/watch/so47117206"
       },
       {
-        "contentId": "so47174317",
-        "title": "薬屋のひとりごと 第3期 第60話「皇弟と羅の姫」",
-        "viewCounter": 98508,
-        "commentCounter": 15391,
-        "mylistCounter": 152,
-        "commentRatioPct": 15.6,
-        "startTime": "2026-12-19T00:00:00+09:00",
-        "url": "https://www.nicovideo.jp/watch/so47174317"
-      },
-      {
-        "contentId": "so47179458",
-        "title": "生徒会にも穴はある！ 第11話「夏の海旅行！」",
-        "viewCounter": 97701,
-        "commentCounter": 16441,
-        "mylistCounter": 163,
-        "commentRatioPct": 16.8,
-        "startTime": "2026-12-22T12:00:00+09:00",
-        "url": "https://www.nicovideo.jp/watch/so47179458"
-      },
-      {
         "contentId": "so47086825",
         "title": "凶乱令嬢ニア・リストン 病弱令嬢に転生した神殺しの武人の華麗なる無双録 #8「剣鬼の魔剣」",
-        "viewCounter": 95029,
-        "commentCounter": 11937,
+        "viewCounter": 95127,
+        "commentCounter": 11945,
         "mylistCounter": 73,
         "commentRatioPct": 12.6,
         "startTime": "2026-11-30T21:55:00+09:00",
@@ -786,8 +782,8 @@
       {
         "contentId": "so47113504",
         "title": "凶乱令嬢ニア・リストン 病弱令嬢に転生した神殺しの武人の華麗なる無双録 #9「休めない夏休み」",
-        "viewCounter": 92832,
-        "commentCounter": 14195,
+        "viewCounter": 92988,
+        "commentCounter": 14202,
         "mylistCounter": 75,
         "commentRatioPct": 15.3,
         "startTime": "2026-12-07T21:55:00+09:00",
@@ -796,7 +792,7 @@
       {
         "contentId": "so47090377",
         "title": "FX戦士くるみちゃん 第九話「上限金利でお願いね♡」",
-        "viewCounter": 92390,
+        "viewCounter": 92442,
         "commentCounter": 23719,
         "mylistCounter": 67,
         "commentRatioPct": 25.7,
@@ -818,7 +814,7 @@
       {
         "contentId": "so47113439",
         "title": "名探偵プリキュア！ 第43話「私の相棒」",
-        "viewCounter": 84604,
+        "viewCounter": 84605,
         "commentCounter": 30716,
         "mylistCounter": 54,
         "commentRatioPct": 36.3,
@@ -828,19 +824,19 @@
       {
         "contentId": "so47117207",
         "title": "生徒会にも穴はある！ 第9話「こまろと動物園」「ありすいんノーブラんど」",
-        "viewCounter": 181651,
-        "commentCounter": 29727,
-        "mylistCounter": 106,
-        "commentRatioPct": 16.4,
+        "viewCounter": 181945,
+        "commentCounter": 29739,
+        "mylistCounter": 107,
+        "commentRatioPct": 16.3,
         "startTime": "2026-12-08T12:00:00+09:00",
         "url": "https://www.nicovideo.jp/watch/so47117207"
       },
       {
         "contentId": "so47140313",
         "title": "名探偵プリキュア！ 第44話「ショー・マスト・ゴー・オン！」",
-        "viewCounter": 79857,
+        "viewCounter": 79862,
         "commentCounter": 27362,
-        "mylistCounter": 59,
+        "mylistCounter": 56,
         "commentRatioPct": 34.3,
         "startTime": "2026-12-13T09:00:00+09:00",
         "url": "https://www.nicovideo.jp/watch/so47140313"
@@ -848,9 +844,9 @@
       {
         "contentId": "so47148543",
         "title": "生徒会にも穴はある！ 第10話「こまろとラーメン」「こまろの初バイト」「寿子のホンネ」",
-        "viewCounter": 167504,
-        "commentCounter": 26954,
-        "mylistCounter": 129,
+        "viewCounter": 168118,
+        "commentCounter": 27074,
+        "mylistCounter": 123,
         "commentRatioPct": 16.1,
         "startTime": "2026-12-15T12:00:00+09:00",
         "url": "https://www.nicovideo.jp/watch/so47148543"
@@ -858,9 +854,9 @@
       {
         "contentId": "so47117227",
         "title": "超巡！超条先輩 10話「アイドル巡査長」",
-        "viewCounter": 143208,
-        "commentCounter": 24613,
-        "mylistCounter": 127,
+        "viewCounter": 143438,
+        "commentCounter": 24617,
+        "mylistCounter": 128,
         "commentRatioPct": 17.2,
         "startTime": "2026-12-08T23:30:00+09:00",
         "url": "https://www.nicovideo.jp/watch/so47117227"
@@ -868,7 +864,7 @@
       {
         "contentId": "so47090377",
         "title": "FX戦士くるみちゃん 第九話「上限金利でお願いね♡」",
-        "viewCounter": 92390,
+        "viewCounter": 92442,
         "commentCounter": 23719,
         "mylistCounter": 67,
         "commentRatioPct": 25.7,
@@ -878,19 +874,19 @@
       {
         "contentId": "so47143984",
         "title": "FX戦士くるみちゃん 第十一話「ぜんぶ自己責任でしょ〜」",
-        "viewCounter": 78418,
-        "commentCounter": 21535,
-        "mylistCounter": 92,
-        "commentRatioPct": 27.5,
+        "viewCounter": 78610,
+        "commentCounter": 21537,
+        "mylistCounter": 89,
+        "commentRatioPct": 27.4,
         "startTime": "2026-12-15T22:00:00+09:00",
         "url": "https://www.nicovideo.jp/watch/so47143984"
       },
       {
         "contentId": "so47086756",
         "title": "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。 ～俺は武器だけじゃなく、あらゆるものに『強化ポイント』を付与できるし、俺の意思でいつでも効果を解除できるけど、残った人たち大丈夫？～ 第8話「アヘンだよ！？そりゃ反論されないだろうし強くなれた気がするだろうよ！でもそれはステロイドじゃない…ほんとは1ミリも強くなってないのさ！」",
-        "viewCounter": 190157,
-        "commentCounter": 19729,
-        "mylistCounter": 80,
+        "viewCounter": 190304,
+        "commentCounter": 19730,
+        "mylistCounter": 79,
         "commentRatioPct": 10.4,
         "startTime": "2026-11-28T00:30:00+09:00",
         "url": "https://www.nicovideo.jp/watch/so47086756"
@@ -898,62 +894,62 @@
       {
         "contentId": "so47117184",
         "title": "FX戦士くるみちゃん 第十話「もしかして、ここが天井？」",
-        "viewCounter": 82052,
-        "commentCounter": 19100,
+        "viewCounter": 82127,
+        "commentCounter": 19101,
         "mylistCounter": 66,
         "commentRatioPct": 23.3,
         "startTime": "2026-12-08T22:00:00+09:00",
         "url": "https://www.nicovideo.jp/watch/so47117184"
       },
       {
+        "contentId": "so47179458",
+        "title": "生徒会にも穴はある！ 第11話「夏の海旅行！」",
+        "viewCounter": 112364,
+        "commentCounter": 18313,
+        "mylistCounter": 169,
+        "commentRatioPct": 16.3,
+        "startTime": "2026-12-22T12:00:00+09:00",
+        "url": "https://www.nicovideo.jp/watch/so47179458"
+      },
+      {
+        "contentId": "so47170179",
+        "title": "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。 ～俺は武器だけじゃなく、あらゆるものに『強化ポイント』を付与できるし、俺の意思でいつでも効果を解除できるけど、残った人たち大丈夫？～ 第11話「嘘を嘘で重ねてきた日々騙し偽り裏切り役立たずで最低の王選冒険者・・それでもわたくしは誰かに認められたかった。」",
+        "viewCounter": 139842,
+        "commentCounter": 17574,
+        "mylistCounter": 159,
+        "commentRatioPct": 12.6,
+        "startTime": "2026-12-19T00:30:00+09:00",
+        "url": "https://www.nicovideo.jp/watch/so47170179"
+      },
+      {
+        "contentId": "so47170216",
+        "title": "名探偵プリキュア！ 第45話「チョベリグでチョベリバ」",
+        "viewCounter": 55448,
+        "commentCounter": 17299,
+        "mylistCounter": 106,
+        "commentRatioPct": 31.2,
+        "startTime": "2026-12-20T09:00:00+09:00",
+        "url": "https://www.nicovideo.jp/watch/so47170216"
+      },
+      {
         "contentId": "so47113428",
         "title": "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。 ～俺は武器だけじゃなく、あらゆるものに『強化ポイント』を付与できるし、俺の意思でいつでも効果を解除できるけど、残った人たち大丈夫？～ 第9話「冗談半分って半分冗談なんだけど半分は本気だからなんとなく冗談色強いけどでも50パー本気で..追放しないでくれ..」",
-        "viewCounter": 150879,
-        "commentCounter": 17279,
-        "mylistCounter": 79,
-        "commentRatioPct": 11.5,
+        "viewCounter": 151057,
+        "commentCounter": 17282,
+        "mylistCounter": 78,
+        "commentRatioPct": 11.4,
         "startTime": "2026-12-05T01:40:00+09:00",
         "url": "https://www.nicovideo.jp/watch/so47113428"
       },
       {
         "contentId": "so47142784",
         "title": "超巡！超条先輩 11話「お花屋巡査長」「恋をしたのは巡査長」",
-        "viewCounter": 86785,
-        "commentCounter": 16988,
-        "mylistCounter": 83,
-        "commentRatioPct": 19.6,
+        "viewCounter": 87140,
+        "commentCounter": 16990,
+        "mylistCounter": 82,
+        "commentRatioPct": 19.5,
         "startTime": "2026-12-15T23:30:00+09:00",
         "url": "https://www.nicovideo.jp/watch/so47142784"
-      },
-      {
-        "contentId": "so47170179",
-        "title": "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。 ～俺は武器だけじゃなく、あらゆるものに『強化ポイント』を付与できるし、俺の意思でいつでも効果を解除できるけど、残った人たち大丈夫？～ 第11話「嘘を嘘で重ねてきた日々騙し偽り裏切り役立たずで最低の王選冒険者・・それでもわたくしは誰かに認められたかった。」",
-        "viewCounter": 130672,
-        "commentCounter": 16514,
-        "mylistCounter": 170,
-        "commentRatioPct": 12.6,
-        "startTime": "2026-12-19T00:30:00+09:00",
-        "url": "https://www.nicovideo.jp/watch/so47170179"
-      },
-      {
-        "contentId": "so47179458",
-        "title": "生徒会にも穴はある！ 第11話「夏の海旅行！」",
-        "viewCounter": 97701,
-        "commentCounter": 16441,
-        "mylistCounter": 163,
-        "commentRatioPct": 16.8,
-        "startTime": "2026-12-22T12:00:00+09:00",
-        "url": "https://www.nicovideo.jp/watch/so47179458"
-      },
-      {
-        "contentId": "so47170216",
-        "title": "名探偵プリキュア！ 第45話「チョベリグでチョベリバ」",
-        "viewCounter": 50878,
-        "commentCounter": 16400,
-        "mylistCounter": 106,
-        "commentRatioPct": 32.2,
-        "startTime": "2026-12-20T09:00:00+09:00",
-        "url": "https://www.nicovideo.jp/watch/so47170216"
       }
     ]
   },
@@ -1027,7 +1023,7 @@
         "id": "50743",
         "canonicalTitle": "Temppal: Item no Chikara",
         "japaneseTitle": "テムパル～アイテムの力～",
-        "averageRating": 79.61,
+        "averageRating": 79.66,
         "userCount": 1071,
         "subtype": "TV",
         "slug": "temppal-item-no-chikara"
@@ -1060,15 +1056,6 @@
         "slug": "fullmetal-alchemist-brotherhood"
       },
       {
-        "id": "41370",
-        "canonicalTitle": "Kimetsu no Yaiba",
-        "japaneseTitle": "鬼滅の刃",
-        "averageRating": 86.24,
-        "userCount": 404831,
-        "subtype": "TV",
-        "slug": "kimetsu-no-yaiba"
-      },
-      {
         "id": "49877",
         "canonicalTitle": "Seitokai ni mo Ana wa Aru!",
         "japaneseTitle": "生徒会にも穴はある！",
@@ -1076,6 +1063,15 @@
         "userCount": 993,
         "subtype": "TV",
         "slug": "seitokai-ni-mo-ana-wa-aru"
+      },
+      {
+        "id": "41370",
+        "canonicalTitle": "Kimetsu no Yaiba",
+        "japaneseTitle": "鬼滅の刃",
+        "averageRating": 86.24,
+        "userCount": 404831,
+        "subtype": "TV",
+        "slug": "kimetsu-no-yaiba"
       },
       {
         "id": "8640",
@@ -1106,7 +1102,7 @@
         "channelTitle": "アニプレックス チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T13:00:03+00:00",
-        "fetchedAt": "2026-12-25T17:32:17.525Z",
+        "fetchedAt": "2026-12-25T22:21:57.190Z",
         "matchedTitle": "バーテックスフォース"
       },
       {
@@ -1115,8 +1111,7 @@
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T12:00:21+00:00",
-        "fetchedAt": "2026-12-25T17:32:17.525Z",
-        "matchedTitle": "鬼灯の冷徹 第弐期"
+        "fetchedAt": "2026-12-25T22:21:57.190Z"
       },
       {
         "videoId": "ucd6ao6jtXU",
@@ -1133,7 +1128,7 @@
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T11:00:33+00:00",
-        "fetchedAt": "2026-12-25T17:32:17.525Z"
+        "fetchedAt": "2026-12-25T22:21:57.190Z"
       },
       {
         "videoId": "-5M7W2-xibM",
@@ -1141,8 +1136,8 @@
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T11:00:30+00:00",
-        "fetchedAt": "2026-12-25T17:32:17.525Z",
-        "matchedTitle": "さよならプリンセス"
+        "fetchedAt": "2026-12-25T22:21:57.190Z",
+        "matchedTitle": "地雷なんですか?地原さん"
       },
       {
         "videoId": "rMWDXrCP1-U",
@@ -1150,7 +1145,7 @@
         "channelTitle": "アニプレックス チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T11:00:27+00:00",
-        "fetchedAt": "2026-12-25T17:32:17.525Z",
+        "fetchedAt": "2026-12-25T22:21:57.190Z",
         "matchedTitle": "マジカル★エクスプローラー"
       },
       {
@@ -1177,8 +1172,7 @@
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T11:00:09+00:00",
-        "fetchedAt": "2026-12-25T17:32:17.525Z",
-        "matchedTitle": "先輩がうざい後輩の話"
+        "fetchedAt": "2026-12-25T22:21:57.190Z"
       },
       {
         "videoId": "I2X_A0okLMs",
@@ -1186,7 +1180,7 @@
         "channelTitle": "ジャンプチャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T11:00:07+00:00",
-        "fetchedAt": "2026-12-25T17:32:17.525Z",
+        "fetchedAt": "2026-12-25T22:21:57.190Z",
         "matchedTitle": "HUNTER×HUNTER"
       },
       {
@@ -1195,7 +1189,7 @@
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T11:00:06+00:00",
-        "fetchedAt": "2026-12-25T17:32:17.525Z"
+        "fetchedAt": "2026-12-25T22:21:57.190Z"
       },
       {
         "videoId": "I8NVOkFLJnw",
@@ -1203,7 +1197,8 @@
         "channelTitle": "KADOKAWAanime",
         "viewCount": null,
         "publishedAt": "2026-12-25T10:45:22+00:00",
-        "fetchedAt": "2026-12-25T17:32:17.525Z"
+        "fetchedAt": "2026-12-25T22:21:57.190Z",
+        "matchedTitle": "死亡遊戯で飯を食う。"
       },
       {
         "videoId": "Cea00garkoc",
@@ -1220,7 +1215,7 @@
         "channelTitle": "KADOKAWAanime",
         "viewCount": null,
         "publishedAt": "2026-12-25T10:00:20+00:00",
-        "fetchedAt": "2026-12-25T17:32:17.525Z",
+        "fetchedAt": "2026-12-25T22:21:57.190Z",
         "matchedTitle": "千歳くんはラムネ瓶のなか"
       },
       {
@@ -1229,7 +1224,7 @@
         "channelTitle": "アニプレックス チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T10:00:18+00:00",
-        "fetchedAt": "2026-12-25T17:32:17.525Z",
+        "fetchedAt": "2026-12-25T22:21:57.190Z",
         "matchedTitle": "バーテックスフォース"
       },
       {
@@ -1265,7 +1260,7 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T09:00:23+00:00",
-        "fetchedAt": "2026-12-25T17:32:17.525Z",
+        "fetchedAt": "2026-12-25T22:21:57.190Z",
         "matchedTitle": "ファントムバスターズ"
       },
       {
@@ -1282,7 +1277,7 @@
         "channelTitle": "KADOKAWAanime",
         "viewCount": null,
         "publishedAt": "2026-12-25T09:00:12+00:00",
-        "fetchedAt": "2026-12-25T17:32:17.525Z",
+        "fetchedAt": "2026-12-25T22:21:57.190Z",
         "matchedTitle": "茉莉花官吏伝"
       },
       {
@@ -1291,7 +1286,7 @@
         "channelTitle": "KADOKAWAanime",
         "viewCount": null,
         "publishedAt": "2026-12-25T09:00:10+00:00",
-        "fetchedAt": "2026-12-25T17:32:17.525Z",
+        "fetchedAt": "2026-12-25T22:21:57.190Z",
         "matchedTitle": "紫禁・御猫房〜紫禁城猫警備室〜"
       },
       {
@@ -1300,8 +1295,17 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T09:00:03+00:00",
-        "fetchedAt": "2026-12-25T17:32:17.525Z",
-        "matchedTitle": "#薬屋のひとりごと"
+        "fetchedAt": "2026-12-25T22:21:57.190Z",
+        "matchedTitle": "薬屋のひとりごと"
+      },
+      {
+        "videoId": "2gVXd811A2M",
+        "title": "#このラノ 1位記念 『崩壊世界の魔法杖職人』PV【ナレーション：三浦千幸】",
+        "channelTitle": "KADOKAWAanime",
+        "viewCount": null,
+        "publishedAt": "2026-12-25T08:59:58+00:00",
+        "fetchedAt": "2026-12-25T22:21:57.190Z",
+        "matchedTitle": "崩壊世界の魔法杖職人"
       },
       {
         "videoId": "9GvKrqXWrZA",
@@ -1309,8 +1313,7 @@
         "channelTitle": "ぽにきゃん-Anime PONY CANYON",
         "viewCount": null,
         "publishedAt": "2026-12-25T06:00:24+00:00",
-        "fetchedAt": "2026-12-25T17:32:17.525Z",
-        "matchedTitle": "ヤマトマイヒメ"
+        "fetchedAt": "2026-12-25T22:21:57.190Z"
       },
       {
         "videoId": "Z_TCIlhOtZ4",
@@ -1318,8 +1321,16 @@
         "channelTitle": "ぽにきゃん-Anime PONY CANYON",
         "viewCount": null,
         "publishedAt": "2026-12-25T06:00:01+00:00",
-        "fetchedAt": "2026-12-25T17:32:17.525Z",
-        "matchedTitle": "ビートジャンパー"
+        "fetchedAt": "2026-12-25T22:21:57.190Z"
+      },
+      {
+        "videoId": "8_ep1gseZgQ",
+        "title": "TVアニメ『世界最高の暗殺者、異世界貴族に転生する Season2』第14話〜第15話オンライン先行上映&放送直前特番｜2027年1月13日放送開始！",
+        "channelTitle": "KADOKAWAanime",
+        "viewCount": null,
+        "publishedAt": "2026-12-25T05:26:18+00:00",
+        "fetchedAt": "2026-12-25T22:21:57.190Z",
+        "matchedTitle": "世界最高の暗殺者、異世界貴族に転生する Season2"
       },
       {
         "videoId": "XNAf-xqFdFQ",
@@ -1327,7 +1338,7 @@
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T03:44:05+00:00",
-        "fetchedAt": "2026-12-25T17:32:17.525Z",
+        "fetchedAt": "2026-12-25T22:21:57.190Z",
         "matchedTitle": "地雷なんですか?地原さん"
       },
       {
@@ -1336,7 +1347,7 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T03:43:25+00:00",
-        "fetchedAt": "2026-12-25T17:32:17.525Z"
+        "fetchedAt": "2026-12-25T22:21:57.190Z"
       },
       {
         "videoId": "bCXgpEZl98Y",
@@ -1344,7 +1355,7 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T03:43:11+00:00",
-        "fetchedAt": "2026-12-25T17:32:17.525Z"
+        "fetchedAt": "2026-12-25T22:21:57.190Z"
       },
       {
         "videoId": "Tn7fU9Qb4j8",
@@ -1352,8 +1363,17 @@
         "channelTitle": "アニプレックス チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T03:00:24+00:00",
-        "fetchedAt": "2026-12-25T17:32:17.525Z",
+        "fetchedAt": "2026-12-25T22:21:57.190Z",
         "matchedTitle": "生徒会にも穴はある!"
+      },
+      {
+        "videoId": "UxoNLPNEBE4",
+        "title": "TVアニメ「ギルティクラウン」 ノンクレジットオープニング・エンディング映像集",
+        "channelTitle": "アニプレックス チャンネル",
+        "viewCount": null,
+        "publishedAt": "2026-12-25T03:00:05+00:00",
+        "fetchedAt": "2026-12-25T22:21:57.190Z",
+        "matchedTitle": "ギルティクラウン"
       },
       {
         "videoId": "PrGThdXMNwQ",
@@ -1370,7 +1390,7 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-24T23:00:11+00:00",
-        "fetchedAt": "2026-12-25T17:32:17.525Z"
+        "fetchedAt": "2026-12-25T22:21:57.190Z"
       },
       {
         "videoId": "bSh2sx00bBM",
@@ -1378,7 +1398,7 @@
         "channelTitle": "アニプレックス チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-24T13:00:05+00:00",
-        "fetchedAt": "2026-12-25T02:55:33.128Z",
+        "fetchedAt": "2026-12-25T22:21:57.190Z",
         "matchedTitle": "バーテックスフォース"
       },
       {
@@ -1413,7 +1433,7 @@
         "channelTitle": "ジャンプチャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-24T11:00:09+00:00",
-        "fetchedAt": "2026-12-25T17:32:17.525Z",
+        "fetchedAt": "2026-12-25T22:21:57.190Z",
         "matchedTitle": "アイシールド21"
       },
       {
@@ -1422,7 +1442,7 @@
         "channelTitle": "ジャンプチャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-24T11:00:07+00:00",
-        "fetchedAt": "2026-12-25T17:32:17.525Z",
+        "fetchedAt": "2026-12-25T22:21:57.190Z",
         "matchedTitle": "呪術廻戦"
       },
       {
@@ -1475,7 +1495,7 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-24T09:00:39+00:00",
-        "fetchedAt": "2026-12-24T17:36:19.490Z",
+        "fetchedAt": "2026-12-25T22:21:57.190Z",
         "matchedTitle": "ファントムバスターズ"
       },
       {
@@ -1555,7 +1575,7 @@
         "channelTitle": "ぽにきゃん-Anime PONY CANYON",
         "viewCount": null,
         "publishedAt": "2026-12-24T06:00:28+00:00",
-        "fetchedAt": "2026-12-24T17:36:19.490Z",
+        "fetchedAt": "2026-12-25T22:21:57.190Z",
         "matchedTitle": "しゅごキャラ!"
       },
       {
@@ -1564,7 +1584,7 @@
         "channelTitle": "ぽにきゃん-Anime PONY CANYON",
         "viewCount": null,
         "publishedAt": "2026-12-24T06:00:15+00:00",
-        "fetchedAt": "2026-12-24T17:36:19.490Z",
+        "fetchedAt": "2026-12-25T22:21:57.190Z",
         "matchedTitle": "しゅごキャラ!"
       },
       {
@@ -1601,34 +1621,286 @@
         "viewCount": null,
         "publishedAt": "2026-12-23T23:00:17+00:00",
         "fetchedAt": "2026-12-25T17:32:17.525Z"
-      },
-      {
-        "videoId": "yUtCzbFMTBc",
-        "title": "【#てつりょー 】第11話おまけボイスドラマ｜TVアニメ「てつりょー！meet with 鉄道むすめ」",
-        "channelTitle": "ぽにきゃん-Anime PONY CANYON",
-        "viewCount": null,
-        "publishedAt": "2026-12-23T12:00:15+00:00",
-        "fetchedAt": "2026-12-24T17:36:19.490Z",
-        "matchedTitle": "てつりょー!meet with 鉄道むすめ"
-      },
-      {
-        "videoId": "S-VOnqy46PY",
-        "title": "『ファントムバスターズ』キャラクター解禁PV【モガリ（CV.岡本信彦）】TVアニメ2027年放送開始！",
-        "channelTitle": "TOHO animation チャンネル",
-        "viewCount": null,
-        "publishedAt": "2026-12-23T09:00:33+00:00",
-        "fetchedAt": "2026-12-24T17:36:19.490Z",
-        "matchedTitle": "ファントムバスターズ"
-      },
-      {
-        "videoId": "G5Z6kM11uXQ",
-        "title": "『#薬屋のひとりごと』第3期好評放送＆配信中✨",
-        "channelTitle": "TOHO animation チャンネル",
-        "viewCount": null,
-        "publishedAt": "2026-12-23T09:00:19+00:00",
-        "fetchedAt": "2026-12-24T17:36:19.490Z",
-        "matchedTitle": "#薬屋のひとりごと"
       }
     ]
+  },
+  "workProfiles": {
+    "追放されたチト付与魔術師は気ままなセカンドライフを謳歌する。": {
+      "workKey": "追放されたチト付与魔術師は気ままなセカンドライフを謳歌する。",
+      "title": "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。",
+      "jaSummary": "『追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。 俺は武器だけじゃなく、あらゆるものに『強化ポイント』を付与できるし、俺の意思でいつでも効果を解除できるけど、残った人たち大丈夫？』 は、六志麻あさによる日本のライトノベルおよびそれを原作としたメディアミックス作品群。",
+      "genres": [
+        "アクション",
+        "コメディ",
+        "ファンタジー"
+      ],
+      "episodeCount": null,
+      "status": "tba",
+      "startDate": null,
+      "subtype": "TV",
+      "averageRating": null,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E8%BF%BD%E6%94%BE%E3%81%95%E3%82%8C%E3%81%9F%E3%83%81%E3%83%BC%E3%83%88%E4%BB%98%E4%B8%8E%E9%AD%94%E8%A1%93%E5%B8%AB%E3%81%AF%E6%B0%97%E3%81%BE%E3%81%BE%E3%81%AA%E3%82%BB%E3%82%AB%E3%83%B3%E3%83%89%E3%83%A9%E3%82%A4%E3%83%95%E3%82%92%E8%AC%B3%E6%AD%8C%E3%81%99%E3%82%8B%E3%80%82",
+      "fetchedAt": "2026-12-25T22:21:57.190Z"
+    },
+    "生徒会にも穴はある": {
+      "workKey": "生徒会にも穴はある",
+      "title": "生徒会にも穴はある!",
+      "jaSummary": "『生徒会にも穴はある！』（せいとかいにもあなはある）は、むちまろによる日本の漫画。『週刊少年マガジン』（講談社）において、2022年22・23合併号から連載中。略称は「生穴る」。学校の生徒会を舞台にした作品である。ほぼ一話完結のショート4コマ漫画。",
+      "genres": [
+        "日常",
+        "コメディ"
+      ],
+      "episodeCount": 12,
+      "status": "current",
+      "startDate": "2026-10-04",
+      "subtype": "TV",
+      "averageRating": 78.57,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E7%94%9F%E5%BE%92%E4%BC%9A%E3%81%AB%E3%82%82%E7%A9%B4%E3%81%AF%E3%81%82%E3%82%8B!",
+      "fetchedAt": "2026-12-25T22:21:57.190Z"
+    },
+    "超巡超条先輩": {
+      "workKey": "超巡超条先輩",
+      "title": "超巡!超条先輩",
+      "jaSummary": "『超巡！超条先輩』 は、沼駿による日本の漫画。『週刊少年ジャンプ』（集英社）において、2024年11号から2025年28号まで連載された。超能力者の巡査長と新人の女性警官が歓楽街の珍宿・傾奇町で奮闘するポリスコメディ。",
+      "genres": [
+        "コメディ",
+        "日常",
+        "少年向け"
+      ],
+      "episodeCount": 12,
+      "status": "finished",
+      "startDate": "2026-10-06",
+      "subtype": "TV",
+      "averageRating": null,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E8%B6%85%E5%B7%A1!%E8%B6%85%E6%9D%A1%E5%85%88%E8%BC%A9",
+      "fetchedAt": "2026-12-25T22:21:57.190Z"
+    },
+    "薬屋のひとりごと": {
+      "workKey": "薬屋のひとりごと",
+      "title": "薬屋のひとりごと",
+      "jaSummary": "『薬屋のひとりごと』（くすりやのひとりごと）は、日向夏による日本のライトノベル。およびそれを原作とするメディアミックス作品。",
+      "genres": [
+        "歴史",
+        "ドラマ",
+        "ミステリー",
+        "推理"
+      ],
+      "episodeCount": 24,
+      "status": "finished",
+      "startDate": "2023-10-21",
+      "subtype": "TV",
+      "averageRating": 86.98,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E8%96%AC%E5%B1%8B%E3%81%AE%E3%81%B2%E3%81%A8%E3%82%8A%E3%81%94%E3%81%A8",
+      "fetchedAt": "2026-12-25T22:21:57.190Z"
+    },
+    "fx戦士くるみちゃん": {
+      "workKey": "fx戦士くるみちゃん",
+      "title": "FX戦士くるみちゃん",
+      "jaSummary": "『FX戦士くるみちゃん』（エフエックスせんしくるみちゃん）は、原作：でむにゃん、作画：炭酸だいすきによる日本の漫画作品。",
+      "genres": [
+        "ドラマ",
+        "日常",
+        "青年向け"
+      ],
+      "episodeCount": 12,
+      "status": "finished",
+      "startDate": "2026-10-01",
+      "subtype": "TV",
+      "averageRating": 71.54,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/FX%E6%88%A6%E5%A3%AB%E3%81%8F%E3%82%8B%E3%81%BF%E3%81%A1%E3%82%83%E3%82%93",
+      "fetchedAt": "2026-12-25T22:21:57.190Z"
+    },
+    "名探偵プリキュア": {
+      "workKey": "名探偵プリキュア",
+      "title": "名探偵プリキュア!",
+      "jaSummary": "『名探偵プリキュア！』 は、2026年2月1日から朝日放送テレビの制作により、テレビ朝日系列で毎週日曜8時30分から9時に放送されている、東映アニメーション制作のテレビアニメ作品、および作中で主人公たちが変身するヒロインチームの名称。",
+      "genres": [
+        "推理",
+        "ミステリー",
+        "キッズ"
+      ],
+      "episodeCount": 51,
+      "status": "current",
+      "startDate": "2026-02-01",
+      "subtype": "TV",
+      "averageRating": null,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E5%90%8D%E6%8E%A2%E5%81%B5%E3%83%97%E3%83%AA%E3%82%AD%E3%83%A5%E3%82%A2!",
+      "fetchedAt": "2026-12-25T22:21:57.190Z"
+    },
+    "フルナイト": {
+      "workKey": "フルナイト",
+      "title": "フールナイト",
+      "jaSummary": "『フールナイト』 は、安田佳澄による日本の漫画作品。2020年11月13日より小学館の青年漫画誌『ビッグコミックスペリオール』にて連載中。",
+      "genres": [
+        "ドラマ",
+        "心理サスペンス",
+        "スリラー",
+        "SF"
+      ],
+      "episodeCount": 12,
+      "status": "finished",
+      "startDate": "2026-11-26",
+      "subtype": "ONA",
+      "averageRating": 81.31,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E3%83%95%E3%83%BC%E3%83%AB%E3%83%8A%E3%82%A4%E3%83%88",
+      "fetchedAt": "2026-12-25T22:21:57.190Z"
+    },
+    "暗殺教室": {
+      "workKey": "暗殺教室",
+      "title": "暗殺教室",
+      "jaSummary": "『暗殺教室』（あんさつきょうしつ）は、松井優征による日本の漫画。『週刊少年ジャンプ』（集英社）において、2012年31号から2016年16号まで連載された。2023年10月時点でシリーズ累計部数は2700万部を突破している。",
+      "genres": [
+        "コメディ",
+        "アクション"
+      ],
+      "episodeCount": 22,
+      "status": "finished",
+      "startDate": "2015-01-10",
+      "subtype": "TV",
+      "averageRating": 82.83,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E6%9A%97%E6%AE%BA%E6%95%99%E5%AE%A4",
+      "fetchedAt": "2026-12-25T22:21:57.190Z"
+    },
+    "宇宙兄弟": {
+      "workKey": "宇宙兄弟",
+      "title": "宇宙兄弟",
+      "jaSummary": "『宇宙兄弟』（うちゅうきょうだい）は、小山宙哉による日本の漫画。『モーニング』（講談社）において、2008年1号（2007年12月6日発売）から2026年28号（2026年6月11日発売）まで連載された。第56回小学館漫画賞一般向け部門、第35回講談社漫画賞一般部門受賞作品。",
+      "genres": [
+        "SF",
+        "コメディ",
+        "青春",
+        "宇宙"
+      ],
+      "episodeCount": 99,
+      "status": "finished",
+      "startDate": "2012-04-01",
+      "subtype": "TV",
+      "averageRating": 80.45,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E5%AE%87%E5%AE%99%E5%85%84%E5%BC%9F",
+      "fetchedAt": "2026-12-25T22:21:57.190Z"
+    },
+    "ポプテピピック": {
+      "workKey": "ポプテピピック",
+      "title": "ポプテピピック",
+      "jaSummary": "『ポプテピピック』 は、大川ぶくぶによる日本の4コマ漫画作品および、それを原作としたテレビアニメ。漫画は『まんがライフWIN』にて2014年より連載・休載を繰り返した後、現在は『竹コミ!』にて連載中。通称『ポプテピ』『ポプテ』。",
+      "genres": [
+        "コメディ",
+        "パロディ"
+      ],
+      "episodeCount": 12,
+      "status": "finished",
+      "startDate": "2018-01-07",
+      "subtype": "TV",
+      "averageRating": 70.51,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E3%83%9D%E3%83%97%E3%83%86%E3%83%94%E3%83%94%E3%83%83%E3%82%AF",
+      "fetchedAt": "2026-12-25T22:21:57.190Z"
+    },
+    "月が導く異世界道中第二幕": {
+      "workKey": "月が導く異世界道中第二幕",
+      "title": "月が導く異世界道中 第二幕",
+      "jaSummary": "『月が導く異世界道中』（つきがみちびくいせかいどうちゅう）は、あずみ圭による日本のライトノベルおよびそれを原作とするメディアミックス作品。略称は「ツキミチ」。",
+      "genres": [
+        "異世界",
+        "ファンタジー",
+        "冒険",
+        "アクション"
+      ],
+      "episodeCount": null,
+      "status": "tba",
+      "startDate": null,
+      "subtype": "TV",
+      "averageRating": null,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E6%9C%88%E3%81%8C%E5%B0%8E%E3%81%8F%E7%95%B0%E4%B8%96%E7%95%8C%E9%81%93%E4%B8%AD",
+      "fetchedAt": "2026-12-25T22:21:57.190Z"
+    },
+    "銀魂": {
+      "workKey": "銀魂",
+      "title": "銀魂",
+      "jaSummary": "『銀魂』（ぎんたま）は、空知英秋による日本の漫画。",
+      "genres": [
+        "忍者",
+        "SF",
+        "アクション",
+        "パロディ"
+      ],
+      "episodeCount": 201,
+      "status": "finished",
+      "startDate": "2006-04-04",
+      "subtype": "TV",
+      "averageRating": 82.16,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E9%8A%80%E9%AD%82",
+      "fetchedAt": "2026-12-25T22:21:57.190Z"
+    },
+    "とある科学の超電磁砲": {
+      "workKey": "とある科学の超電磁砲",
+      "title": "とある科学の超電磁砲",
+      "jaSummary": "『とある科学の超電磁砲』（とあるかがくのレールガン）は、鎌池和馬（原作）、冬川基（作画）、灰村キヨタカ（キャラクターデザイン）による日本の漫画作品。また、それを原作・題材とした派生作品群。KADOKAWAの『月刊コミック電撃大王』にて、2007年4月号から2026年5月号まで連載された。",
+      "genres": [
+        "ファンタジー",
+        "SF",
+        "ディストピア",
+        "アクション"
+      ],
+      "episodeCount": 24,
+      "status": "finished",
+      "startDate": "2009-10-03",
+      "subtype": "TV",
+      "averageRating": 77.62,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E3%81%A8%E3%81%82%E3%82%8B%E7%A7%91%E5%AD%A6%E3%81%AE%E8%B6%85%E9%9B%BB%E7%A3%81%E7%A0%B2",
+      "fetchedAt": "2026-12-25T22:21:57.190Z"
+    },
+    "よわよわ先生": {
+      "workKey": "よわよわ先生",
+      "title": "よわよわ先生",
+      "jaSummary": "『よわよわ先生』（よわよわせんせい）は、福地カミオによる日本の漫画。『週刊少年マガジン』（講談社）にて、2022年51号（11月16日発売）から連載中。",
+      "genres": [
+        "コメディ",
+        "お色気",
+        "恋愛"
+      ],
+      "episodeCount": 12,
+      "status": "finished",
+      "startDate": "2026-04-11",
+      "subtype": "TV",
+      "averageRating": 72.38,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E3%82%88%E3%82%8F%E3%82%88%E3%82%8F%E5%85%88%E7%94%9F",
+      "fetchedAt": "2026-12-25T22:21:57.190Z"
+    },
+    "reゼロから始める異世界生活": {
+      "workKey": "reゼロから始める異世界生活",
+      "title": "Re:ゼロから始める異世界生活",
+      "jaSummary": "『Re:ゼロから始める異世界生活』 は、長月達平による日本のライトノベル。略称は「リゼロ」。本編のイラストは大塚真一郎が担当している。小説投稿サイト「小説家になろう」にて2012年4月より連載が始まり、MF文庫J（KADOKAWA）より2014年1月から刊行されている。",
+      "genres": [
+        "ドラマ",
+        "異世界",
+        "心理サスペンス",
+        "ファンタジー"
+      ],
+      "episodeCount": 16,
+      "status": "finished",
+      "startDate": "2024-10-02",
+      "subtype": "TV",
+      "averageRating": 83.98,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/Re%3A%E3%82%BC%E3%83%AD%E3%81%8B%E3%82%89%E5%A7%8B%E3%82%81%E3%82%8B%E7%95%B0%E4%B8%96%E7%95%8C%E7%94%9F%E6%B4%BB",
+      "fetchedAt": "2026-12-25T22:21:57.190Z"
+    },
+    "ダクサモナとデキている": {
+      "workKey": "ダクサモナとデキている",
+      "title": "ダークサモナーとデキている",
+      "jaSummary": "『ダークサモナーとデキている』は、車王による日本の漫画作品。「ドラドラしゃーぷ＃」（KADOKAWA）にて、2021年12月24日より連載中。",
+      "genres": [
+        "青年向け",
+        "お色気",
+        "ファンタジー",
+        "恋愛"
+      ],
+      "episodeCount": 12,
+      "status": "finished",
+      "startDate": "2026-10-05",
+      "subtype": "TV",
+      "averageRating": 73.42,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E3%83%80%E3%83%BC%E3%82%AF%E3%82%B5%E3%83%A2%E3%83%8A%E3%83%BC%E3%81%A8%E3%83%87%E3%82%AD%E3%81%A6%E3%81%84%E3%82%8B",
+      "fetchedAt": "2026-12-25T22:21:57.190Z"
+    }
   }
 }

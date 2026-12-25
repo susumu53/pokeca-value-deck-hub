@@ -39,13 +39,17 @@ try {
   );
   const mostPlayed = parseSteamMostPlayed(mostPlayedRaw, 25);
 
+  const EXCLUDED_APP_IDS = new Set([431960, 250820, 993090, 388080, 1493710]);
   const candidateIds = Array.from(
     new Set([
-      ...mostPlayed.slice(0, 6).map((m) => m.appId),
-      ...featured.specials.slice(0, 4).map((s) => s.appId),
-      ...featured.newReleases.slice(0, 4).map((n) => n.appId),
+      ...mostPlayed.slice(0, 8).map((m) => m.appId),
+      ...featured.specials.slice(0, 6).map((s) => s.appId),
+      ...featured.topSellers.slice(0, 4).map((t) => t.appId),
+      ...featured.newReleases.slice(0, 6).map((n) => n.appId),
     ]),
-  ).slice(0, 14);
+  )
+    .filter((id) => !EXCLUDED_APP_IDS.has(id))
+    .slice(0, 20);
 
   const appDetails = [];
   for (const appId of candidateIds) {

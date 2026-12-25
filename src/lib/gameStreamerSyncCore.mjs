@@ -96,6 +96,21 @@ export function sanitizeTwitchClips(rawClips, limit = 15) {
     .slice(0, limit);
 }
 
+const NON_GAME_YT_PATTERN =
+  /雑談|歌枠|歌ってみた|クリスマス|誕生日|生誕|記念配信|告知|ASMR|お絵描き|同時視聴|振り返り|マシュマロ|朝活|晩酌|料理|実写/i;
+
+export function isNonGameYoutubeEntry(title, url, matchedGame) {
+  const safeUrl = String(url ?? '');
+  const safeTitle = String(title ?? '');
+  if (/\/shorts\//i.test(safeUrl) || /#shorts\b/i.test(safeTitle)) {
+    return true;
+  }
+  if (!matchedGame && NON_GAME_YT_PATTERN.test(safeTitle)) {
+    return true;
+  }
+  return false;
+}
+
 export function parseYoutubeChannelRssXml(xml, meta) {
   if (!xml || typeof xml !== 'string') return [];
   const entries = [];
@@ -112,6 +127,7 @@ export function parseYoutubeChannelRssXml(xml, meta) {
     const url = linkMatch?.[1]
       ? decodeXmlText(linkMatch[1]).trim()
       : `https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}`;
+    if (/\/shorts\//i.test(url) || /#shorts\b/i.test(title)) continue;
     entries.push({
       videoId,
       channelId: meta.channelId,

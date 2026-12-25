@@ -339,27 +339,6 @@ ${featuredLinks}
   background: #c4b5fd;
   color: #0f172a;
 }
-.photoEntryBox .listImage {
-  width: 240px !important;
-  height: 240px !important;
-  overflow: hidden !important;
-}
-.photoEntryBox .listImage img.pk-card-real-thumb,
-.pk-card-thumb img.pk-card-real-thumb {
-  width: 240px !important;
-  height: 240px !important;
-  object-fit: contain !important;
-  background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%) !important;
-  padding: 8px !important;
-  box-sizing: border-box !important;
-  display: block !important;
-  border-radius: 8px 8px 0 0 !important;
-  transition: transform 0.25s ease !important;
-}
-.photoEntry a:hover .photoEntryBox .listImage img.pk-card-real-thumb,
-.photoEntry a:hover .pk-card-thumb img.pk-card-real-thumb {
-  transform: scale(1.04) !important;
-}
 @media (max-width: 768px) {
   .pk-gnav-inner {
     flex-wrap: nowrap;
@@ -427,6 +406,8 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   var entryLinks = document.querySelectorAll(".photoEntry a[href], .article-img a[href]");
+  var fallbackFetchCount = 0;
+  var maxFallbackFetches = 2;
   entryLinks.forEach(function (link) {
     var photoBox = link.querySelector(".photoEntryBox") || link;
     if (!photoBox) return;
@@ -438,10 +419,10 @@ document.addEventListener("DOMContentLoaded", function () {
       return;
     }
     var curImg = photoBox.querySelector(".listImage img, img");
-    var curSrc = curImg ? curImg.getAttribute("src") || "" : "";
-    if (!articleUrl || curSrc.indexOf("item-shopping.c.yimg.jp") !== -1) return;
-    // Do not overwrite native anime/game livedoor.blogimg.jp eyecatch thumbnails on .article-img
-    if (link.closest(".article-img") && curSrc.indexOf("livedoor.blogimg.jp") !== -1) return;
+    var curSrc = curImg ? (curImg.getAttribute("src") || "").trim() : "";
+    // Do not issue background fetch() requests when a thumbnail already exists
+    if (!articleUrl || curSrc !== "" || fallbackFetchCount >= maxFallbackFetches) return;
+    fallbackFetchCount += 1;
     fetch(articleUrl)
       .then(function (res) { return res.text(); })
       .then(function (html) {
@@ -490,15 +471,22 @@ export function buildMobileHeaderMenuHtml(
         : item.pillar === 'game'
           ? 'rgba(56,189,248,0.16)'
           : 'rgba(251,191,36,0.14)';
-    return `<a href="${escapeHtml(href)}" style="display:inline-block;padding:6px 11px;margin-right:6px;background:${bgColor};border:1px solid ${borderColor};border-radius:999px;color:#f8fafc;text-decoration:none;font-size:12px;font-weight:700;white-space:nowrap;">${item.icon} ${escapeHtml(item.label)}</a>`;
+    return `<a href="${escapeHtml(href)}" style="display:inline-block;padding:9px 13px;margin-right:6px;background:${bgColor};border:1px solid ${borderColor};border-radius:999px;color:#f8fafc;text-decoration:none;font-size:12.5px;font-weight:700;line-height:1.25;white-space:nowrap;">${item.icon} ${escapeHtml(item.label)}</a>`;
   };
 
   const row1Html = row1Items.map(renderPill).join('');
   const row2Html = row2Items.map(renderPill).join('');
 
-  return `<nav aria-label="スマホメニュー" style="background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);border-top:2px solid #818cf8;border-bottom:2px solid #38bdf8;padding:8px 8px 6px 8px;margin:0 0 12px 0;">
-  <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap;padding-bottom:6px;">${row1Html}</div>
-  <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap;">${row2Html}</div>
+  return `<nav aria-label="スマホメニュー" style="background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);border-top:2px solid #818cf8;border-bottom:2px solid #38bdf8;padding:8px 8px 9px 8px;margin:0 0 12px 0;">
+  <div style="display:flex;justify-content:space-between;align-items:center;padding:0 2px 6px 2px;font-size:10px;color:#94a3b8;font-weight:700;letter-spacing:0.04em;"><span>カテゴリメニュー</span><span style="color:#7dd3fc;">← 横スクロール可 →</span></div>
+  <div style="position:relative;margin-bottom:7px;">
+    <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap;padding:0 26px 2px 0;">${row1Html}</div>
+    <div aria-hidden="true" style="position:absolute;top:0;right:0;bottom:2px;width:26px;background:linear-gradient(90deg,rgba(30,41,59,0) 0%,#1e293b 100%);pointer-events:none;"></div>
+  </div>
+  <div style="position:relative;">
+    <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap;padding:0 26px 2px 0;">${row2Html}</div>
+    <div aria-hidden="true" style="position:absolute;top:0;right:0;bottom:2px;width:26px;background:linear-gradient(90deg,rgba(30,41,59,0) 0%,#1e293b 100%);pointer-events:none;"></div>
+  </div>
 </nav>`;
 }
 
@@ -569,8 +557,8 @@ body {
   border-radius: 10px !important;
 }
 
-.photoEntryBox img,
-.pk-card-thumb img {
+.photoEntryBox img:not(.pk-card-real-thumb),
+.pk-card-thumb img:not(.pk-card-real-thumb) {
   width: 100% !important;
   height: auto !important;
   aspect-ratio: 16 / 9;
@@ -586,21 +574,26 @@ body {
 }
 
 .photoEntryBox .listImage {
-  width: 240px !important;
-  height: 240px !important;
+  width: 100% !important;
+  max-width: 240px !important;
+  aspect-ratio: 1 / 1;
+  height: auto !important;
   overflow: hidden !important;
 }
 
 .photoEntryBox .listImage img.pk-card-real-thumb,
 .pk-card-thumb img.pk-card-real-thumb {
-  width: 240px !important;
-  height: 240px !important;
+  width: 100% !important;
+  max-width: 240px !important;
+  aspect-ratio: 1 / 1;
+  height: auto !important;
   object-fit: contain !important;
   background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%) !important;
   padding: 8px !important;
   box-sizing: border-box !important;
   display: block !important;
   border-radius: 8px 8px 0 0 !important;
+  transition: transform 0.25s ease !important;
 }
 
 .pk-card-thumb {
@@ -635,6 +628,11 @@ body {
 }
 
 @media (max-width: 640px) {
+  .photoEntryBox .listImage,
+  .photoEntryBox .listImage img.pk-card-real-thumb,
+  .pk-card-thumb img.pk-card-real-thumb {
+    max-width: 100% !important;
+  }
   .pk-card-hero,
   .pk-card-row-img {
     max-width: 100% !important;
@@ -718,6 +716,7 @@ body {
 
 export function buildAffiliateSidebarWidgetHtml(
   config: AffiliateConfig = EMPTY_AFFILIATE_CONFIG,
+  policyUrl = 'https://pokmon.doorblog.jp/',
 ): string {
   const vodOffers = getActiveVodAffiliateOffers(config);
   const showAmazon = hasAmazonAffiliate(config);
@@ -729,6 +728,11 @@ export function buildAffiliateSidebarWidgetHtml(
     config,
   );
   const cardSearchAmazon = buildAffiliateAmazonUrl('ポケモンカード シングル 高額', config);
+  const animeGoodsYahoo = wrapYahooAffiliateUrl(
+    'https://shopping.yahoo.co.jp/search?p=' + encodeURIComponent('人気アニメ 原作コミック Blu-ray'),
+    config,
+  );
+  const animeGoodsAmazon = buildAffiliateAmazonUrl('人気アニメ 原作コミック Blu-ray', config);
 
   const vodSectionHtml =
     vodOffers.length > 0
@@ -741,9 +745,23 @@ export function buildAffiliateSidebarWidgetHtml(
     .join('\n  ')}`
       : '';
 
+  const animeGoodsSectionHtml =
+    showAmazon || showYahoo
+      ? `<div style="font-size:13px;font-weight:800;color:#0f172a;border-left:4px solid #6366f1;padding-left:8px;margin:${vodSectionHtml ? '12px' : '0'} 0 8px 0;">📚 アニメ原作コミック・Blu-ray・グッズ</div>
+  <div style="padding:7px 9px;margin-bottom:6px;background:#ffffff;border:1px solid #c7d2fe;border-radius:6px;"><div style="font-size:11.5px;font-weight:700;color:#0f172a;margin-bottom:4px;">話題アニメの原作・円盤を探す</div><div style="display:flex;gap:5px;">${
+    showAmazon
+      ? `<a href="${escapeHtml(animeGoodsAmazon)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="flex:1;text-align:center;padding:4px 0;background:#fffbeb;color:#b45309;border:1px solid #fcd34d;border-radius:4px;font-size:10.5px;font-weight:700;text-decoration:none;">Amazon</a>`
+      : ''
+  }${
+    showYahoo
+      ? `<a href="${escapeHtml(animeGoodsYahoo)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="flex:1;text-align:center;padding:4px 0;background:#fef2f2;color:#b91c1c;border:1px solid #fca5a5;border-radius:4px;font-size:10.5px;font-weight:700;text-decoration:none;">Yahoo!</a>`
+      : ''
+  }</div></div>`
+      : '';
+
   const gameGearSectionHtml =
     showAmazon || showYahoo
-      ? `<div style="font-size:13px;font-weight:800;color:#0f172a;border-left:4px solid #0284c7;padding-left:8px;margin:${vodSectionHtml ? '12px' : '0'} 0 8px 0;">🎮 ゲーム・配信向け周辺機器</div>
+      ? `<div style="font-size:13px;font-weight:800;color:#0f172a;border-left:4px solid #0284c7;padding-left:8px;margin:${vodSectionHtml || animeGoodsSectionHtml ? '12px' : '0'} 0 8px 0;">🎮 ゲーム・配信向け周辺機器</div>
   ${gameGearOffers
     .slice(0, 2)
     .map((gear) => {
@@ -780,12 +798,13 @@ export function buildAffiliateSidebarWidgetHtml(
   return `<div class="pk-affiliate-widget" style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:12px;font-family:sans-serif;">
   <div style="font-size:10px;color:#64748b;margin-bottom:6px;">※PR（アフィリエイト広告を含みます）</div>
   ${vodSectionHtml}
+  ${animeGoodsSectionHtml}
   ${gameGearSectionHtml}
   <div style="font-size:13px;font-weight:800;color:#0f172a;border-left:4px solid #f59e0b;padding-left:8px;margin:12px 0 8px 0;">🃏 ポケモン・トレカ関連</div>
   ${buybackItemsHtml}
   ${cardEcRowHtml}
   <div style="margin-top:12px;padding-top:8px;border-top:1px solid #e2e8f0;font-size:10.5px;line-height:1.5;color:#64748b;">
-    当ブログは非公式ファンメディアです。出典表記・プライバシーポリシー・削除要請窓口は各記事末尾およびブログ案内をご参照ください。
+    当ブログは非公式ファンメディアです。出典表記・プライバシーポリシー・削除要請窓口は各記事末尾および<a href="${escapeHtml(policyUrl)}" style="color:#4338ca;font-weight:700;text-decoration:underline;">ブログ案内・トップページ</a>をご参照ください。
   </div>
 </div>`;
 }

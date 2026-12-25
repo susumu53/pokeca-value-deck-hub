@@ -1,5 +1,10 @@
 import { containsForbiddenClaims } from '@/blog/compliance';
-import { EditorialCommentary, EditorialContext } from '@/blog/types';
+import {
+  EditorialCommentary,
+  EditorialContext,
+  EditorialFeaturedItemInput,
+  EditorialItemReview,
+} from '@/blog/types';
 
 export interface GeminiEnhanceOptions {
   enableAi?: boolean;
@@ -7,6 +12,231 @@ export interface GeminiEnhanceOptions {
   model?: string;
   fetchImpl?: typeof fetch;
   timeoutMs?: number;
+}
+
+function hasJapaneseText(text: string): boolean {
+  const jpChars = (text.match(/[\u3040-\u30ff\u3400-\u9fff]/g) ?? []).length;
+  const asciiLetters = (text.match(/[A-Za-z]/g) ?? []).length;
+  if (jpChars === 0) return false;
+  return jpChars >= 4 || jpChars >= asciiLetters * 0.15;
+}
+
+function buildAnimeAudienceFromGenres(genres: string[]): string | null {
+  if (genres.length === 0) return null;
+  const joined = genres.join('・');
+  if (genres.includes('歴史') && (genres.includes('ミステリー') || genres.includes('推理'))) {
+    return '歴史ミステリーや緻密な謎解きが好きな人';
+  }
+  if (genres.includes('ミステリー') || genres.includes('推理')) {
+    return '謎解きや伏線回収を楽しめるミステリー好き';
+  }
+  if (genres.includes('心理サスペンス') || genres.includes('スリラー')) {
+    return '緊張感のある心理戦・サスペンスに浸りたい人';
+  }
+  if (genres.includes('コメディ') && genres.includes('日常')) {
+    return 'テンポよく笑える日常コメディを観たい人';
+  }
+  if (genres.includes('スポーツ') || genres.includes('アメフト')) {
+    return '熱い試合展開や成長を描くスポーツ作品が好きな人';
+  }
+  if (genres.includes('異世界') || genres.includes('ファンタジー') || genres.includes('ダークファンタジー')) {
+    return '独自の世界観に浸れるファンタジー好き';
+  }
+  if (genres.includes('SF') || genres.includes('ディストピア') || genres.includes('サイバーパンク')) {
+    return '設定を作り込んだSF・近未来ドラマが好きな人';
+  }
+  if (genres.includes('恋愛') || genres.includes('青春')) {
+    return 'キャラクター同士の掛け合いや恋愛模様が好きな人';
+  }
+  if (genres.includes('金融・経済') || genres.includes('お仕事')) {
+    return '専門テーマ×人間ドラマのユニークな作品が好きな人';
+  }
+  if (genres.includes('アクション') || genres.includes('冒険')) {
+    return '迫力あるバトルやアクション展開が好きな人';
+  }
+  return `${joined}ジャンルの作品が好きな人`;
+}
+
+function buildRuleBasedItemReview(
+  item: EditorialFeaturedItemInput,
+  domain: EditorialContext['domain'],
+): EditorialItemReview {
+  const genres = (item.genres ?? []).filter(Boolean).slice(0, 3);
+  const tags = (item.tags ?? []).filter(Boolean);
+  const rawDesc = (item.description ?? '').trim();
+  const cleanMeta = item.meta.trim();
+  const epInfo = (item.episodeInfo ?? '').trim();
+  const latestEp = (item.latestEpisode ?? '').trim();
+
+  if (domain === 'game') {
+    const genreLabel = genres.length > 0 ? genres.join('・') : '注目ジャンル';
+    const isUsableJaDesc = rawDesc.length >= 12 && hasJapaneseText(rawDesc);
+    const isFreeToPlay = /基本プレイ無料/.test(cleanMeta);
+    const discountMatch = cleanMeta.match(/(\d+)%OFF/);
+    const rankMatch = cleanMeta.match(/Steam週間(\d+)位/);
+    const ccuMatch = cleanMeta.match(/同接([\d,]+)人/);
+    const ratioMatch = cleanMeta.match(/好評率([\d.]+)%/);
+    const positiveRatio = ratioMatch ? Number(ratioMatch[1]) : null;
+
+    let summary = '';
+    if (isUsableJaDesc) {
+      summary = rawDesc.length > 125 ? `${rawDesc.slice(0, 124)}…` : rawDesc;
+    } else {
+      const styleBits: string[] = [];
+      if (isFreeToPlay) styleBits.push('基本プレイ無料');
+      else if (discountMatch) styleBits.push(`${discountMatch[1]}%OFFセール中`);
+      if (rankMatch) styleBits.push(`Steam週間${rankMatch[1]}位`);
+      else if (ccuMatch) styleBits.push(`同接${ccuMatch[1]}人超`);
+      const styleText = styleBits.length > 0 ? `${styleBits.join('・')}の` : '';
+      summary = `『${item.title}』は${styleText}${genreLabel}タイトル。${positiveRatio !== null ? `プレイヤー好評率${positiveRatio}%で、` : ''}直近のSteam動向で高い存在感を見せています。`;
+    }
+
+    let whyHot = '';
+    if (tags.includes('無料体験版')) {
+      whyHot = `${cleanMeta || genreLabel}。購入前に無料で体験版を試せるため、気軽に触って感触を確かめられます。`;
+    } else if (tags.includes('隠れた良ゲー')) {
+      whyHot = `${cleanMeta || genreLabel}。レビュー数は控えめながら好評率が非常に高く、掘り出し物として注目されています。`;
+    } else if (discountMatch && Number(discountMatch[1]) >= 50) {
+      whyHot = `${cleanMeta}。半額以上の大幅セール中で、気になっていた名作を手に取りやすいタイミングです。`;
+    } else if (tags.includes('セール中')) {
+      whyHot = `${cleanMeta}。割引キャンペーンが実施中で、買い足し候補としてチェックしておきたい時期です。`;
+    } else if (positiveRatio !== null && positiveRatio >= 90) {
+      whyHot = `${cleanMeta}。圧倒的な高評価を維持しており、完成度重視のプレイヤーからも厚い支持を集めています。`;
+    } else if (isFreeToPlay && ccuMatch) {
+      whyHot = `${cleanMeta}。無料で始められる大規模タイトルとして、幅広いプレイヤー層に遊ばれ続けています。`;
+    } else if (cleanMeta) {
+      whyHot = `${cleanMeta}。現在の${genreLabel}枠でも安定したプレイヤー数と話題性を確保しています。`;
+    } else {
+      whyHot = `${genreLabel}ジャンルの注目作として配信やコミュニティで言及が増えています。`;
+    }
+
+    const recommendedFor =
+      tags.includes('隠れた良ゲー')
+        ? '評価の高いインディーや掘り出し物を探している人'
+        : tags.includes('無料体験版')
+          ? '購入前にまず無料で雰囲気を試したい人'
+          : discountMatch && Number(discountMatch[1]) >= 50
+            ? '大幅セールのタイミングで名作を遊びたい人'
+            : tags.includes('セール中')
+              ? 'コスパよく人気作をまとめて遊びたい人'
+              : isFreeToPlay
+                ? `無料で長く遊べる${genreLabel}を探している人`
+                : genres.length > 0
+                  ? `${genres.slice(0, 2).join('・')}好きや評価の高い定番作を探している人`
+                  : 'いま盛り上がっている注目タイトルを遊びたい人';
+    return { summary, whyHot, recommendedFor };
+  }
+
+  // anime / cross
+  let summary = '';
+  if (rawDesc.length >= 12) {
+    summary = rawDesc.length > 145 ? `${rawDesc.slice(0, 144)}…` : rawDesc;
+  } else if (genres.length > 0 || epInfo || latestEp) {
+    const bits: string[] = [];
+    if (genres.length > 0) bits.push(`${genres.join('・')}ジャンルの`);
+    if (epInfo) bits.push(`${epInfo}『${item.title}』。`);
+    else bits.push(`注目アニメ『${item.title}』。`);
+    if (latestEp) bits.push(`直近では${latestEp}が話題になっています。`);
+    summary = bits.join('');
+  } else {
+    summary = cleanMeta
+      ? `『${item.title}』（${cleanMeta}）として今期チェックしておきたい注目作です。`
+      : `今期の話題作として注目度が上がっている『${item.title}』。`;
+  }
+
+  const commentMatch = cleanMeta.match(/コメント率([\d.]+)%/);
+  const commentRatio = commentMatch ? Number(commentMatch[1]) : null;
+  const viewsMatch = cleanMeta.match(/再生([\d,]+)回/);
+  const views = viewsMatch ? Number(viewsMatch[1].replace(/,/g, '')) : null;
+  const netflixRankMatch = cleanMeta.match(/Netflix日本最高(\d+)位/);
+  const ratingMatch = cleanMeta.match(/海外評価([\d.]+)点/);
+
+  const whyBits: string[] = [];
+  if (cleanMeta) whyBits.push(cleanMeta);
+  if (latestEp && !cleanMeta.includes(latestEp)) whyBits.push(`話題回: ${latestEp}`);
+  const reasonParts: string[] = [];
+  if (netflixRankMatch) {
+    reasonParts.push(`Netflix国内Top 10入り（最高${netflixRankMatch[1]}位）と幅広い層に観られています`);
+  } else if (commentRatio !== null && commentRatio >= 15) {
+    reasonParts.push('視聴者のツッコミや考察コメントが活発で、実況込みで盛り上がる作品です');
+  } else if (tags.includes('最終回')) {
+    reasonParts.push('クライマックスを迎え、見返しや原作チェックにぴったりのタイミングです');
+  } else if (tags.includes('一挙')) {
+    reasonParts.push('複数話の放送・配信枠がまとめて組まれており、今から一気に追いかけやすい状況です');
+  } else if (views !== null && views >= 200000) {
+    reasonParts.push('配信再生数が20万回を超えており、今期の定番話題作として定着しています');
+  } else if (ratingMatch && Number(ratingMatch[1]) >= 80) {
+    reasonParts.push('海外アニメファンからも高スコアを獲得し、作風・完成度の評価が安定しています');
+  } else if (tags.includes('公式PV')) {
+    reasonParts.push('無料で観られる公式YouTube映像が公開中で、まずは雰囲気から試せます');
+  } else if (tags.includes('国内RSS')) {
+    reasonParts.push('国内アニメメディアでも取り上げられており、最新情報の動きが活発です');
+  }
+
+  const whyHot =
+    whyBits.length > 0 || reasonParts.length > 0
+      ? [whyBits.join(' / '), reasonParts[0]].filter(Boolean).join('。') + '。'
+      : '放送・配信で注目を集めている注目作です。';
+
+  const genreAudience = buildAnimeAudienceFromGenres(genres);
+  const recommendedFor =
+    genreAudience ??
+    (commentRatio !== null && commentRatio >= 15
+      ? 'コメントや考察で盛り上がりながら観たい人'
+      : netflixRankMatch
+        ? '配信で外さない人気作から選びたい人'
+        : tags.includes('一挙')
+          ? '週末にまとめてイッキ見したい人'
+          : tags.includes('海外高評価')
+            ? '国内外で安定した評価の良作を観たい人'
+            : '今期の話題作をテンポよくチェックしたい人');
+  return { summary, whyHot, recommendedFor };
+}
+
+function buildRuleBasedSpotlightPoints(context: EditorialContext): string[] | undefined {
+  if (context.articleType !== 'anime-work-spotlight') return undefined;
+  const primary = context.featuredItems?.[0];
+  if (!primary) return undefined;
+  const title = primary.title;
+  const meta = primary.meta;
+  const tags = primary.tags ?? [];
+  const genres = (primary.genres ?? []).filter(Boolean);
+  const rawDesc = (primary.description ?? '').trim();
+  const hasYoutube = tags.includes('公式PV');
+  const hasHighComment = /コメント率\s*(?:[2-9]\d|1[5-9])/.test(meta);
+  const isBinge = tags.includes('一挙');
+  const isNovelBased = /ライトノベル|小説/.test(rawDesc);
+  const isMangaBased = /漫画|コミック|マガジン|ジャンプ|サンデー|スペリオール/.test(rawDesc);
+
+  const point1 =
+    rawDesc.length >= 20
+      ? `【作品の特徴】${rawDesc.length > 100 ? `${rawDesc.slice(0, 99)}…` : rawDesc}`
+      : genres.length > 0
+        ? `【ジャンル＆形式】『${title}』は${genres.join('・')}を軸に楽しめる注目作${primary.episodeInfo ? `（${primary.episodeInfo}）` : ''}です。`
+        : hasYoutube
+          ? `まずは無料公開されている公式YouTube映像で『${title}』の作画テンポと世界観をチェックしてみてください。`
+          : `まずは1話から『${title}』の空気感やキャラクターの掛け合いを覗いてみるのがおすすめです。`;
+
+  const point2 = isBinge
+    ? `まとまった話数の放送・配信枠が出ているタイミングなので、週末に一気に物語へ入り込めます。`
+    : primary.latestEpisode
+      ? `直近では ${primary.latestEpisode} が話題に。${hasHighComment ? 'コメントや感想と一緒に追うと面白さが倍増します。' : '最新話の流れとあわせてチェックしやすいタイミングです。'}`
+      : primary.broadcastInfo
+        ? `${primary.broadcastInfo} の放送枠を押さえておけば、リアルタイムでも見逃し視聴でも追いかけやすくなります。`
+        : hasHighComment
+          ? `視聴者のコメントやリアクションが非常に活発（${meta}）なので、感想や考察と一緒に楽しむのがおすすめです。`
+          : `${meta || `いま話題が集まっている『${title}』`}——これから観始めるのにぴったりのタイミングです。`;
+
+  const sourceLabel = isNovelBased
+    ? '原作ライトノベルやコミカライズ'
+    : isMangaBased
+      ? '原作コミック'
+      : '原作書籍・Blu-ray';
+  const point3 = hasYoutube
+    ? `記事内の無料公式YouTube映像で雰囲気を掴んだあと、気に入ったら${sourceLabel}で細かな心理描写や伏線も深掘りしてみてください。`
+    : `アニメ本編で気になったら、映像では描ききれない細かな設定ややり取りが詰まった${sourceLabel}もチェックしてみてください。`;
+
+  return [point1, point2, point3];
 }
 
 export function buildRuleBasedCommentary(context: EditorialContext): EditorialCommentary {
@@ -94,66 +324,78 @@ export function buildRuleBasedCommentary(context: EditorialContext): EditorialCo
       break;
     }
     case 'anime-work-spotlight':
-      leadParagraph = `${context.headline}。作品ごとの魅力・放送情報・公式動画（PV／本編）・原作コミック＆関連商品を一本にまとめて紹介します。${highlightText}`;
+      leadParagraph = `${context.headline}。作品の魅力・見どころ・無料で観られる公式映像・原作コミックまで1本にまとめてお届けします。${highlightText}`;
       analystInsight =
-        'ランキング順位ではなく「1作品をじっくり知る」構成にしているため、初めて知った方でも公式動画や原作・Blu-rayからすぐに作品の世界観に触れやすくなっています。';
+        '順位表を眺めるだけでは伝わりにくい作品の空気感や「なぜ今この作品が面白いのか」を1作ずつ掘り下げています。気になった作品は原作や関連グッズもあわせてチェックしてみてください。';
       break;
     case 'anime-morning-digest':
-      leadParagraph = `${context.asOfDateJst}の注目アニメ作品を1本ずつビジュアル＆公式PV動画付きでピックアップしました。${highlightText}`;
+      leadParagraph = `${context.asOfDateJst}にチェックしたい注目アニメを1作品ずつピックアップ。無料で観られる公式PV映像や放送スケジュールも一緒にまとめました。${highlightText}`;
       analystInsight =
-        '順位表に頼らず「いま観たい・読みたい1作」を作品単位で紹介しています。気になるタイトルは埋め込み公式PVや原作コミック・Blu-rayからそのままチェックしてみてください。';
+        'その日の気分で「これ観てみようかな」が見つかるように、作品ごとの話題ポイントと見どころを並べています。気になる1本が見つかったら放送枠をメモしておきましょう。';
       break;
     case 'anime-composite-ranking':
-      leadParagraph = `${context.asOfDateJst}時点の「いま観られているアニメ」を、ベイズ平均およびマルチソースZスコア統合で独自ランキング化しました。${highlightText}`;
+      leadParagraph = `${context.asOfDateJst}に「いま一番観られている・話題になっているアニメ」をTOP10形式でまとめました。${highlightText}`;
       analystInsight =
-        '単一サイトの単純平均では少数投票作品の順位暴走が起きやすいため、複数の一次指標（視聴動向・Netflix週間Top 10・ニコニコ熱量・国内RSS言及）を標準化して統合することでバランスの取れた順位傾向が見えてきます。';
+        '配信での人気が長く続く作品と、コメント欄やSNSで実況が白熱している作品を両方並べて見比べると、次に観るべき1本がぐっと選びやすくなります。';
       break;
     case 'anime-vod-broadcast-guide':
-      leadParagraph = `${context.asOfDateJst}時点の国内TV放送予定（しょぼいカレンダー）とNetflix週間ヒット、主要VODの特徴を1本にまとめました。${highlightText}`;
+      leadParagraph = `${context.asOfDateJst}時点の直近アニメTV放送スケジュールと、配信で人気の注目作を1本にまとめました。${highlightText}`;
       analystInsight =
-        '見放題作品数重視のU-NEXT、最速先行配信に強いdアニメストア、新作テレビアニメ網羅率が高いDMM TV、独占枠があるPrime Videoなど、視聴スタイルに合わせたサービス選びが満足度を高めます。';
+        '見逃し防止に放送時間を押さえるのはもちろん、ライフスタイルに合う見放題サービスを選んでおくと話題作をリアルタイムで追いかけやすくなります。';
       break;
     case 'upcoming-anime-watchlist':
-      leadParagraph = `${context.asOfDateJst}時点で押さえておきたい新番組・最終回・次期アニメ関連トピックをピックアップしました。${highlightText}`;
+      leadParagraph = `${context.asOfDateJst}時点で押さえておきたい新番組・最終回・注目エピソードをピックアップしました。${highlightText}`;
       analystInsight =
-        'クール切り替え時期は放送開始日や深夜帯の枠変更が多く発生するため、直近の放送表と最新ニュースをあわせて確認しておくと録画・配信追従の取りこぼしを防げます。';
+        'クールの切り替わりは新番組スタートと感動の最終回が重なるいちばん熱い時期です。放送予定と原作情報を先に押さえて、見逃しゼロで楽しみましょう。';
       break;
     case 'anime-niconico-netflix-trend':
-      leadParagraph = `${context.asOfDateJst}時点のニコニコ動画（再生数・コメント熱量）とNetflix Tudum週間Top 10を並べ、国内コア層と配信ライト層の注目作を比較しました。${highlightText}`;
+      leadParagraph = `${context.asOfDateJst}時点の「コメント実況の盛り上がり」と「配信でのロングヒット」を見比べて、いま本当に熱いアニメトレンドを掘り下げました。${highlightText}`;
       analystInsight =
-        'コメント率が高い作品は実況・考察の盛り上がりが強く、Netflixで複数週連続ランクインしている作品は口コミ拡散力が持続しやすい傾向があります。両軸を見比べることで次に見る1本が見つかりやすくなります。';
+        'コメント率が高い作品はツッコミや考察の勢いが抜群で、連続ランクイン作は口コミでじわじわ広がる名作が多め。気分に合わせて選んでみてください。';
       break;
     case 'game-streamer-popular':
-      leadParagraph = `${context.asOfDateJst}時点でゲーム配信者の間で盛り上がっているタイトルを、「配信チャンネル数・視聴者中央値」とSteam実同時接続数の両面から整理しました。${highlightText}`;
+      leadParagraph = `${context.asOfDateJst}にゲーマー＆配信界隈で盛り上がっている注目タイトルを厳選しました。国内配信のリアルな話題と実際のプレイヤー勢いを見比べられます。${highlightText}`;
       analystInsight =
-        '総視聴者数だけでは大手配信者1人の案件配信による一時的スパイクが混ざりやすいため、複数チャンネルの広がりとSteam実プレイヤー数を突き合わせて「見る専人気」「実プレイ強」を判別しています。';
+        '「観て楽しいゲーム」と「自分で遊んでハマるゲーム」は意外と異なります。ジャンルや概要を見比べながら、自分のプレイスタイルに刺さる1本を探してみてください。';
       break;
     case 'game-hidden-gems-and-sales':
-      leadParagraph = `${context.asOfDateJst}時点で好評率が高く、まだ埋もれがちな「隠れた良ゲー」と配信話題作のSteamセール情報を厳選しました。${highlightText}`;
+      leadParagraph = `${context.asOfDateJst}に遊びたい「ハズレなしの高評価作＆隠れた良ゲー」と、いま大幅割引中のSteamセール注目作を厳選しました。${highlightText}`;
       analystInsight =
-        'Steamのレビュー時系列データ（appreviewhistogram）を活用し、レビュー数が適度に抑えられつつ高好評率を維持している良作を発掘しています。週末プレイ向けのコスパ良い1本探しに最適です。';
+        '大作の陰に隠れがちな小〜中規模タイトルにも、圧倒的な好評率を誇る傑作がゴロゴロ眠っています。セール時期の買い足し候補としてじっくり選んでみてください。';
       break;
     case 'game-want-to-play-radar':
-      leadParagraph = `${context.asOfDateJst}時点で「次にやってみたい」注目新作・無料体験版・国内ゲームメディア初報の話題作をまとめました。${highlightText}`;
+      leadParagraph = `${context.asOfDateJst}時点で「次に遊んでみたい！」と思わせてくれる新作・無料体験版・最新ニュースを先取りまとめました。${highlightText}`;
       analystInsight =
-        '発売前の体験版やメディア初報の反響は、その後の配信ブームとプレイヤー定着につながりやすい先行シグナルです。ウィッシュリスト登録や体験版テストの参考にしてください。';
+        '発売前の体験版やメディア初報は、次の大ヒット作をいち早く見つける一番のヒント。気になるタイトルは今のうちにウィッシュリストへ入れておくと発売日に逃しません。';
       break;
     case 'game-streamer-buzz-digest':
-      leadParagraph = `${context.asOfDateJst}の週末プレイに向けて、配信界隈・ニコニコ実況・主要ゲームメディアの話題を総まとめしました。${highlightText}`;
+      leadParagraph = `${context.asOfDateJst}の週末プレイに向けて、配信界隈の話題・実況動画トレンド・お買い得Steamセールをまとめてお届けします。${highlightText}`;
       analystInsight =
-        'YouTube国内注目配信はAPI規約に準拠した独立枠で掲載し、Steam実測セールやゲームメディア速報とあわせて「今週末に遊ぶ候補」を手早く選べる構成にしています。';
+        '週末にまとまった時間が取れるときは、話題の実況で気になったゲームやセール中の名作を一気に試す絶好のチャンス。気になったタイトルから気軽に飛び込んでみてください。';
       break;
     case 'weekly-anime-game-wrapup':
-      leadParagraph = `${context.asOfDateJst}の週次総括として、今週のアニメ総合ランキング・配信者発ゲームトレンド・ポケモンカード（TCG統合枠）の注目トピックを1記事に横断整理しました。${highlightText}`;
+      leadParagraph = `${context.asOfDateJst}の週次まとめとして、今週盛り上がったアニメ・人気ゲーム・ポケモンカード（TCG統合枠）の注目トピックを1本に凝縮しました。${highlightText}`;
       analystInsight =
-        'アニメ・PC/コンソールゲーム・トレカ市場はコラボや大型発表を通じて連動しやすく、週1回の俯瞰チェックでエンターテインメント全体の潮流を掴むことができます。';
+        'アニメ・ゲーム・トレカは話題の波が連動しやすいエンタメ領域です。週1回のまとめチェックで、いま界隈で何がアツいのかを一気にキャッチしておきましょう。';
       break;
   }
+
+  const isMediaDomain =
+    context.domain === 'anime' || context.domain === 'game' || context.domain === 'cross';
+  const itemReviews: Record<string, EditorialItemReview> = {};
+  if (isMediaDomain && context.featuredItems?.length) {
+    for (const item of context.featuredItems) {
+      itemReviews[item.key] = buildRuleBasedItemReview(item, context.domain);
+    }
+  }
+  const spotlightPoints = buildRuleBasedSpotlightPoints(context);
 
   return {
     leadParagraph,
     analystInsight,
     riskNote: riskText,
+    ...(Object.keys(itemReviews).length > 0 ? { itemReviews } : {}),
+    ...(spotlightPoints ? { spotlightPoints } : {}),
     generatedBy: 'rule-based',
   };
 }
@@ -173,7 +415,7 @@ export async function generateEditorialCommentary(
   const apiKey = (options.apiKey ?? process.env.GEMINI_API_KEY ?? '').trim();
   const model = (options.model ?? process.env.GEMINI_MODEL ?? 'gemini-2.5-flash').trim() || 'gemini-2.5-flash';
   const fetchImpl = options.fetchImpl ?? fetch;
-  const timeoutMs = options.timeoutMs ?? 20000;
+  const timeoutMs = options.timeoutMs ?? 25000;
 
   if (!enableAi || !apiKey) {
     return fallback;
@@ -181,20 +423,40 @@ export async function generateEditorialCommentary(
 
   const isMediaDomain =
     context.domain === 'anime' || context.domain === 'game' || context.domain === 'cross';
+  const mediaInputPayload = isMediaDomain
+    ? {
+        articleType: context.articleType,
+        asOfDateJst: context.asOfDateJst,
+        headline: context.headline,
+        domain: context.domain,
+        highlights: context.highlights,
+        featuredItems: (context.featuredItems ?? []).slice(0, 8),
+        newsHeadlines: (context.newsHeadlines ?? []).slice(0, 8),
+        streamerTopics: (context.streamerTopics ?? []).slice(0, 8),
+        riskFactors: context.riskFactors,
+      }
+    : context;
+
   const prompt = isMediaDomain
     ? [
-        'あなたは日本のアニメ・ゲーム（配信トレンド含む）をデータでわかりやすく整理するWeb編集者です。',
-        '以下の提供データ（JSON）のみを根拠に、ブログ記事用の解説文3項目を日本語で生成してください。',
+        'あなたはアニメ・ゲーム好きの読者が「観てみたい！」「遊んでみたい！」と思わずワクワクするWebマガジン編集者です。',
+        '以下の提供データ（JSON）をもとに、親しみやすく具体的なレビュー・紹介記事テキストを日本語で作成してください。',
         '【厳守ルール】',
-        '1. 入力JSONに含まれない数値・順位・事実・URLを絶対に捏造しないこと。',
-        '2. 誇張表現や禁止語句を使わず、客観的で親しみやすいトーンで書くこと。',
-        '3. 必ず以下のJSONスキーマのみを返すこと: {"leadParagraph":"...","analystInsight":"...","riskNote":"..."}',
-        '   - leadParagraph: 100〜180文字',
-        '   - analystInsight: 130〜220文字',
-        '   - riskNote: 80〜150文字',
+        '1. 入力JSONにない数値・順位・発売日・価格・URLを絶対に捏造しないこと。',
+        '2. 「ベイズ平均」「Zスコア」「API」「スクレイピング」「有効ソース」「appreviewhistogram」などのシステム裏側の技術用語を本文に書かないこと。',
+        '3. 「必ず儲かる」「絶対儲かる」「確実に値上がり」「元本保証」「100%勝てる」「オンラインオリパ」などの禁止語句を使わないこと。',
+        '4. 各作品・ゲームごとの itemReviews は、提供された description（概要）・genres（ジャンル）・episodeInfo（形式/話数）・latestEpisode（最新話）を最大限活用し、同じ言い回しや定型文を繰り返さず1作ごとに具体的に書き分けること。',
+        '5. ゲームの description が英語のみの場合は、そのまま英語を転記せず必ず自然な日本語に要約して書くこと。',
+        '6. 必ず以下のJSONスキーマのみを返すこと:',
+        '   {"leadParagraph":"...","analystInsight":"...","riskNote":"...","spotlightPoints":["...","...","..."],"itemReviews":{"<featuredItemsのkey>":{"summary":"...","whyHot":"...","recommendedFor":"..."}}}',
+        '   - leadParagraph: 100〜180文字（読者を引き込む導入）',
+        '   - analystInsight: 130〜220文字（編集部としてのまとめ・選び方）',
+        '   - riskNote: 50〜120文字（配信・価格変動に関する簡潔な注記）',
+        '   - spotlightPoints: anime-work-spotlight時は作品固有の楽しみ方3点、それ以外は省略または空配列可',
+        '   - itemReviews: featuredItems の各 key について summary(45〜110文字) / whyHot(35〜90文字) / recommendedFor(15〜45文字)',
         '',
         '【入力データ】',
-        JSON.stringify(context),
+        JSON.stringify(mediaInputPayload),
       ].join('\n')
     : [
         'あなたは日本のトレーディングカードを「現物オルタナティブ資産」として冷静に分析する金融リサーチアナリストです。',
@@ -223,7 +485,7 @@ export async function generateEditorialCommentary(
       body: JSON.stringify({
         contents: [{ parts: [{ text: prompt }] }],
         generationConfig: {
-          temperature: 0.3,
+          temperature: isMediaDomain ? 0.55 : 0.3,
           responseMimeType: 'application/json',
         },
       }),
@@ -231,6 +493,7 @@ export async function generateEditorialCommentary(
     });
 
     if (!res.ok) {
+      console.warn(`[geminiEnhancer] Gemini API returned HTTP ${res.status}; falling back to rule-based.`);
       return fallback;
     }
 
@@ -254,8 +517,41 @@ export async function generateEditorialCommentary(
       return fallback;
     }
 
-    const combined = `${leadParagraph}\n${analystInsight}\n${riskNote}`;
-    if (containsForbiddenClaims(combined).length > 0) {
+    const mergedItemReviews: Record<string, EditorialItemReview> = {
+      ...(fallback.itemReviews ?? {}),
+    };
+    const textsToCheck: string[] = [leadParagraph, analystInsight, riskNote];
+
+    if (isMediaDomain && parsed.itemReviews && typeof parsed.itemReviews === 'object') {
+      for (const [key, rev] of Object.entries(parsed.itemReviews)) {
+        if (!rev || typeof rev !== 'object') continue;
+        const summary = typeof rev.summary === 'string' ? rev.summary.trim() : '';
+        const whyHot = typeof rev.whyHot === 'string' ? rev.whyHot.trim() : '';
+        const recommendedFor =
+          typeof rev.recommendedFor === 'string' ? rev.recommendedFor.trim() : '';
+        if (!summary || !whyHot || !recommendedFor) continue;
+        if (containsForbiddenClaims(`${summary}\n${whyHot}\n${recommendedFor}`).length > 0) {
+          continue;
+        }
+        mergedItemReviews[key] = { summary, whyHot, recommendedFor };
+        textsToCheck.push(summary, whyHot, recommendedFor);
+      }
+    }
+
+    let mergedSpotlightPoints = fallback.spotlightPoints;
+    if (isMediaDomain && Array.isArray(parsed.spotlightPoints)) {
+      const cleanedPoints = parsed.spotlightPoints
+        .filter((p): p is string => typeof p === 'string' && p.trim().length >= 8)
+        .map((p) => p.trim())
+        .filter((p) => containsForbiddenClaims(p).length === 0)
+        .slice(0, 3);
+      if (cleanedPoints.length >= 2) {
+        mergedSpotlightPoints = cleanedPoints;
+        textsToCheck.push(...cleanedPoints);
+      }
+    }
+
+    if (containsForbiddenClaims(`${leadParagraph}\n${analystInsight}\n${riskNote}`).length > 0) {
       return fallback;
     }
 
@@ -263,10 +559,15 @@ export async function generateEditorialCommentary(
       leadParagraph,
       analystInsight,
       riskNote,
+      ...(Object.keys(mergedItemReviews).length > 0 ? { itemReviews: mergedItemReviews } : {}),
+      ...(mergedSpotlightPoints ? { spotlightPoints: mergedSpotlightPoints } : {}),
       generatedBy: 'gemini',
       model,
     };
-  } catch {
+  } catch (err) {
+    console.warn(
+      `[geminiEnhancer] Gemini API failed; falling back to rule-based: ${err instanceof Error ? err.message : String(err)}`,
+    );
     return fallback;
   }
 }

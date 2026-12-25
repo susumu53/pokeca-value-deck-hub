@@ -295,23 +295,58 @@ function decodeBasicXmlEntities(text) {
     .replace(/&apos;/g, "'");
 }
 
+const FREE_OFFICIAL_PV_EXCLUDE_PATTERN =
+  /ライブ配信|生配信|生放送|ライブビューイング|CONCERT\s*TOUR|アフタートーク|オーディオコメンタリー|ラジオ|Radio|聖地巡礼|活動日誌|課外活動|発売まであと|予約受付中|メイキング|コメント映像|Digital\s*Release|Degital\s*Release|Cover\s*Selection|CINEMA\s*LIVE|メンバー限定|メン限|有料配信|#shorts/i;
+
+const FREE_OFFICIAL_PV_INCLUDE_PATTERN =
+  /PV|本予告|ティザー|特報|予告|Trailer|ノンクレジット|第\s*1\s*話|無料|イッキ見|MV|キャラクター解禁|TVアニメ|劇場版|アニメ化|放送開始|放送決定|好評放送/i;
+
+const PV_HIGH_SCORE_PATTERN =
+  /PV|本予告|ティザー|特報|予告|Trailer|ノンクレジット|第\s*1\s*話.*無料|期間限定無料/i;
+
+const PV_MED_SCORE_PATTERN = /TVアニメ|劇場版|アニメ化|キャラクター解禁|MV/i;
+
+export function isFreeOfficialAnimePvCandidate(videoTitle, _channelTitle = '') {
+  const title = String(videoTitle ?? '').trim();
+  if (!title) return false;
+  if (FREE_OFFICIAL_PV_EXCLUDE_PATTERN.test(title)) return false;
+  return FREE_OFFICIAL_PV_INCLUDE_PATTERN.test(title);
+}
+
+export function scoreAnimeYoutubePvEntry(entry) {
+  if (!entry || typeof entry !== 'object') return 0;
+  const title = String(entry.title ?? '');
+  let score = 0;
+  if (PV_HIGH_SCORE_PATTERN.test(title)) score += 50;
+  if (PV_MED_SCORE_PATTERN.test(title)) score += 20;
+  if (entry.matchedTitle && String(entry.matchedTitle).trim().length >= 2) score += 10;
+  return score;
+}
+
 export function extractAnimeTitleFromVideoTitle(videoTitle) {
   if (typeof videoTitle !== 'string') return undefined;
   const normalized = videoTitle.normalize('NFKC');
   const ignorePattern = /^(公式|公式アニメ|PV|CM|予告|本予告|特報|TVアニメ|劇場版|アニメ|第\d+話|ノンクレジット)/i;
 
-  // Prefer 『...』 first (studio convention for anime titles), then 「...」
-  const bracketPatterns = [/『([^』]{2,30})』/g, /「([^」]{2,30})」/g];
-  for (const pat of bracketPatterns) {
-    for (const match of normalized.matchAll(pat)) {
-      const candidate = match[1].trim();
-      if (candidate.length < 2 || candidate.length > 28) continue;
-      if (ignorePattern.test(candidate)) continue;
-      // Skip dialogue lines containing sentence punctuation
-      if (/[。、!?！？…]{2,}/.test(candidate) || /[。…]/.test(candidate)) continue;
-      return candidate;
-    }
+  // 1) Prefer 『...』 (studio convention for anime titles); strip leading #, allow single 。
+  for (const match of normalized.matchAll(/『([^』]{2,32})』/g)) {
+    const candidate = match[1].replace(/^#+\s*/, '').trim();
+    if (candidate.length < 2 || candidate.length > 30) continue;
+    if (ignorePattern.test(candidate)) continue;
+    if (/…/.test(candidate) || /[。、!?！？]{2,}/.test(candidate)) continue;
+    return candidate;
   }
+
+  // 2) Only accept 「...」 when immediately preceded by an anime prefix label
+  const prefixedCornerRegex = /(?:TVアニメ|アニメ|劇場版|映画|ミニチュアアニメ)\s*「([^」]{2,30})」/g;
+  for (const match of normalized.matchAll(prefixedCornerRegex)) {
+    const candidate = match[1].replace(/^#+\s*/, '').trim();
+    if (candidate.length < 2 || candidate.length > 28) continue;
+    if (ignorePattern.test(candidate)) continue;
+    if (/…/.test(candidate) || /[。、!?！？]{2,}/.test(candidate)) continue;
+    return candidate;
+  }
+
   return undefined;
 }
 
@@ -337,10 +372,10 @@ export function parseAnimeYoutubePvRss(
     const videoId = idMatch?.[1]?.trim() ?? '';
     const title = titleMatch ? decodeBasicXmlEntities(titleMatch[1].trim()) : '';
     if (!/^[A-Za-z0-9_-]{11}$/.test(videoId) || !title) continue;
-    if (/ライブ配信|生配信|生放送/.test(title)) continue;
     const channelTitle = authorMatch
       ? decodeBasicXmlEntities(authorMatch[1].trim())
       : defaultChannel;
+    if (!isFreeOfficialAnimePvCandidate(title, channelTitle)) continue;
     const matchedTitle = extractAnimeTitleFromVideoTitle(title);
     entries.push({
       videoId,
@@ -354,4 +389,244 @@ export function parseAnimeYoutubePvRss(
     if (entries.length >= maxEntries) break;
   }
   return entries;
+}
+
+const KITSU_CATEGORY_JA_MAP = {
+  historical: '歴史',
+  mystery: 'ミステリー',
+  detective: '推理',
+  drama: 'ドラマ',
+  comedy: 'コメディ',
+  'slice of life': '日常',
+  romance: '恋愛',
+  action: 'アクション',
+  adventure: '冒険',
+  fantasy: 'ファンタジー',
+  isekai: '異世界',
+  'science fiction': 'SF',
+  'sci-fi': 'SF',
+  thriller: 'スリラー',
+  psychological: '心理サスペンス',
+  sports: 'スポーツ',
+  horror: 'ホラー',
+  supernatural: '超常・オカルト',
+  school: '学園',
+  mecha: 'ロボット',
+  music: '音楽',
+  seinen: '青年向け',
+  shounen: '少年向け',
+  shoujo: '少女向け',
+  josei: '女性向け',
+  magic: '魔法',
+  military: 'ミリタリー',
+  crime: 'クライム',
+  cooking: 'グルメ',
+  food: 'グルメ',
+  gourmet: 'グルメ',
+  'time travel': 'タイムリープ',
+  cyberpunk: 'サイバーパンク',
+  parody: 'パロディ',
+  ecchi: 'お色気',
+  harem: 'ハーレム',
+  martial: '格闘',
+  'martial arts': '格闘',
+  samurai: '時代劇',
+  ninja: '忍者',
+  vampire: 'ヴァンパイア',
+  demons: '悪魔・妖怪',
+  dystopia: 'ディストピア',
+  work: 'お仕事',
+  workplace: 'お仕事',
+  finance: '金融・経済',
+  'american football': 'アメフト',
+  baseball: '野球',
+  soccer: 'サッカー',
+  basketball: 'バスケ',
+  'card game': 'カードゲーム',
+  'post apocalyptic': 'ポストアポカリプス',
+  'post-apocalyptic': 'ポストアポカリプス',
+  'high school': '高校生活',
+  'urban fantasy': '現代ファンタジー',
+  'dark fantasy': 'ダークファンタジー',
+  'coming of age': '青春',
+  family: '家族',
+  friendship: '友情',
+  idol: 'アイドル',
+  racing: 'レース',
+  space: '宇宙',
+  survival: 'サバイバル',
+  tragedy: '重厚ドラマ',
+  war: '戦争',
+  'gender bender': 'TS',
+  'boys love': 'BL',
+  'girls love': '百合',
+  yuri: '百合',
+  kids: 'キッズ',
+};
+
+const KITSU_IGNORED_CATEGORIES = new Set([
+  'japan',
+  'china',
+  'maid',
+  'male protagonist',
+  'female protagonist',
+  'present',
+  'earth',
+  'asia',
+  'manga',
+  'novel',
+  'light novel',
+  'original work',
+  'humanoid',
+  'contemporary',
+  'middle school',
+  'tokyo',
+  'seinen manga',
+  'shounen manga',
+  'anime',
+  'television',
+]);
+
+export function mapKitsuCategoriesToJapanese(categories, maxCount = 4) {
+  if (!Array.isArray(categories)) return [];
+  const results = [];
+  const seen = new Set();
+  for (const raw of categories) {
+    const label = String(raw ?? '').trim().toLowerCase();
+    if (!label || KITSU_IGNORED_CATEGORIES.has(label)) continue;
+    const mapped = KITSU_CATEGORY_JA_MAP[label];
+    if (!mapped || seen.has(mapped)) continue;
+    seen.add(mapped);
+    results.push(mapped);
+    if (results.length >= maxCount) break;
+  }
+  return results;
+}
+
+export function cleanWikipediaSummary(extract, maxChars = 150) {
+  const raw = String(extract ?? '')
+    .replace(/\s+/g, ' ')
+    .replace(/（[^（）]*(?:音声|発音|listen)[^（）]*）/gi, '')
+    .trim();
+  if (!raw || raw.length < 10) return null;
+  if (/曖昧さ回避|のいずれかを指す|の項目を参照/.test(raw)) return null;
+  if (raw.length <= maxChars) return raw;
+  const sliced = raw.slice(0, maxChars);
+  const lastPeriod = sliced.lastIndexOf('。');
+  if (lastPeriod >= Math.floor(maxChars * 0.45)) {
+    return sliced.slice(0, lastPeriod + 1);
+  }
+  return `${sliced.replace(/[、,\s]+$/, '')}…`;
+}
+
+const ANIME_WIKI_DOMAIN_PATTERN =
+  /アニメ|漫画|マンガ|ライトノベル|小説|連載|放送|メディアミックス|シリーズ|コミックス|文庫|原作/;
+
+export function parseWikipediaSummaryPayload(payload) {
+  if (!payload || typeof payload !== 'object') return null;
+  if (payload.type && payload.type !== 'standard') return null;
+  const extract = typeof payload.extract === 'string' ? payload.extract : '';
+  if (!/[\u3040-\u30ff\u3400-\u9fff]/.test(extract)) return null;
+  if (!ANIME_WIKI_DOMAIN_PATTERN.test(extract)) return null;
+  if (/株式会社|アニメ制作会社/.test(extract) && !/原作|連載|漫画|ライトノベル/.test(extract)) {
+    return null;
+  }
+  const jaSummary = cleanWikipediaSummary(extract, 150);
+  if (!jaSummary) return null;
+  const pageUrl =
+    typeof payload?.content_urls?.desktop?.page === 'string' &&
+    /^https:\/\/ja\.wikipedia\.org\//i.test(payload.content_urls.desktop.page)
+      ? payload.content_urls.desktop.page
+      : null;
+  return {
+    jaSummary,
+    wikipediaUrl: pageUrl,
+  };
+}
+
+function normalizeTitleForKitsuMatch(title) {
+  return String(title ?? '')
+    .normalize('NFKC')
+    .toLowerCase()
+    .replace(/[\s\u3000・:：\-ー_!！?？「」『』()（）.,/／]+/g, '')
+    .trim();
+}
+
+export function parseKitsuWorkSearch(payload, targetTitle = '') {
+  const data = Array.isArray(payload?.data) ? payload.data : [];
+  if (data.length === 0) return null;
+
+  const targetNorm = normalizeTitleForKitsuMatch(targetTitle);
+  const subtypeRank = { TV: 4, ONA: 3, movie: 3, OVA: 2, special: 1, music: 0 };
+
+  const scored = data
+    .filter((row) => row && row.attributes)
+    .map((row) => {
+      const attr = row.attributes;
+      const jaTitle = String(attr.titles?.ja_jp ?? '').trim();
+      const jaNorm = normalizeTitleForKitsuMatch(jaTitle);
+      const subtype = String(attr.subtype ?? '').trim();
+      const isPv = /\bPV\b|promotional|commercial|\bCM\b/i.test(
+        `${attr.canonicalTitle ?? ''} ${jaTitle}`,
+      );
+      let score = subtypeRank[subtype] ?? 1;
+      if (isPv) score -= 5;
+      if (targetNorm && jaNorm) {
+        if (jaNorm === targetNorm) score += 10;
+        else if (jaNorm.includes(targetNorm) || targetNorm.includes(jaNorm)) score += 6;
+      }
+      // Prefer base series (not Season 2/3) slightly when searching base title
+      if (
+        targetNorm &&
+        !/第\d+期|season\d+|\d+nd|\d+rd/.test(targetNorm) &&
+        /第\d+期|season\s*\d+|\b(2nd|3rd|4th)\b/i.test(`${attr.canonicalTitle ?? ''} ${jaTitle}`)
+      ) {
+        score -= 2;
+      }
+      return { row, score };
+    })
+    .sort((a, b) => b.score - a.score);
+
+  const best = scored[0]?.row;
+  if (!best) return null;
+  const attr = best.attributes;
+
+  // Map included categories (fallback to all included categories when relationship refs are omitted)
+  const includedByKey = new Map();
+  const allIncludedCategories = [];
+  for (const inc of Array.isArray(payload?.included) ? payload.included : []) {
+    if (!inc || (inc.type !== 'categories' && inc.type !== 'genres')) continue;
+    const catName = inc.attributes?.title ?? inc.attributes?.name;
+    if (!catName) continue;
+    includedByKey.set(`${inc.type}:${inc.id}`, String(catName));
+    allIncludedCategories.push(String(catName));
+  }
+
+  const bestCategoryRefs = [
+    ...(Array.isArray(best.relationships?.categories?.data) ? best.relationships.categories.data : []),
+    ...(Array.isArray(best.relationships?.genres?.data) ? best.relationships.genres.data : []),
+  ];
+  const resolvedCategories =
+    bestCategoryRefs.length > 0
+      ? bestCategoryRefs
+          .map((ref) => includedByKey.get(`${ref.type}:${ref.id}`))
+          .filter(Boolean)
+      : data.length === 1
+        ? allIncludedCategories
+        : allIncludedCategories.slice(0, 12);
+
+  const avg =
+    attr.averageRating !== null && attr.averageRating !== undefined
+      ? Number(attr.averageRating)
+      : null;
+
+  return {
+    title: String(attr.titles?.ja_jp || attr.canonicalTitle || targetTitle).trim(),
+    genres: mapKitsuCategoriesToJapanese(resolvedCategories, 4),
+    episodeCount: typeof attr.episodeCount === 'number' && attr.episodeCount > 0 ? attr.episodeCount : null,
+    status: typeof attr.status === 'string' && attr.status.trim() ? attr.status.trim() : null,
+    startDate: typeof attr.startDate === 'string' && attr.startDate.trim() ? attr.startDate.trim() : null,
+    subtype: typeof attr.subtype === 'string' && attr.subtype.trim() ? attr.subtype.trim() : null,
+    averageRating: Number.isFinite(avg) ? avg : null,
+  };
 }

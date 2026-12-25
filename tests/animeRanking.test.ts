@@ -118,5 +118,80 @@ describe('animeRanking engine', () => {
     expect(ranking.entries[0].rssMentions).toBe(2);
     expect(ranking.entries[0].compositeScore).toBeGreaterThanOrEqual(0);
     expect(ranking.entries[0].compositeScore).toBeLessThanOrEqual(100);
+    expect(ranking.fallbackNote).not.toContain('ANNICT_ACCESS_TOKEN');
+  });
+
+  it('excludes live-action English Netflix titles and localizes known anime titles', () => {
+    const sources: AnimeSourcesSnapshot = {
+      fetchedAt: '2026-12-24T00:00:00Z',
+      annict: { status: 'skipped-no-token', works: [] },
+      syoboi: { status: 'ok', todayTomorrow: [], highlights7Days: [] },
+      netflix: {
+        status: 'ok',
+        latestWeek: '2026-12-20',
+        japanTop10: [
+          {
+            scope: 'japan',
+            week: '2026-12-20',
+            category: 'TV',
+            weeklyRank: 1,
+            showTitle: 'HONEY TRAP',
+            cumulativeWeeksInTop10: 3,
+          },
+          {
+            scope: 'japan',
+            week: '2026-12-20',
+            category: 'TV',
+            weeklyRank: 4,
+            showTitle: 'Extraordinary Attorney Minami',
+            cumulativeWeeksInTop10: 9,
+          },
+          {
+            scope: 'japan',
+            week: '2026-12-20',
+            category: 'Films',
+            weeklyRank: 2,
+            showTitle: 'My Crazy Feminist Girlfriend',
+            cumulativeWeeksInTop10: 3,
+          },
+          {
+            scope: 'japan',
+            week: '2026-12-20',
+            category: 'TV',
+            weeklyRank: 5,
+            showTitle: 'The Apothecary Diaries',
+            cumulativeWeeksInTop10: 11,
+          },
+        ],
+        globalNonEnglishTop10: [],
+      },
+      niconico: {
+        status: 'ok',
+        byViews: [
+          {
+            contentId: 'so1',
+            title: '生徒会にも穴はある！ 第8話「サブタイトル」',
+            viewCounter: 120000,
+            commentCounter: 5000,
+            mylistCounter: 400,
+            commentRatioPct: 4.2,
+            startTime: '2026-12-20T00:00:00Z',
+            url: 'https://www.nicovideo.jp/watch/so1',
+          },
+        ],
+        byComments: [],
+      },
+      kitsu: { status: 'ok', trending: [] },
+      youtubePvCache: { status: 'skipped-no-key', entries: [] },
+    };
+
+    const ranking = buildCompositeAnimeRanking(sources, EMPTY_FEEDS, '2026-12-24');
+    const titles = ranking.entries.map((e) => e.displayTitle);
+    expect(titles).not.toContain('HONEY TRAP');
+    expect(titles).not.toContain('Extraordinary Attorney Minami');
+    expect(titles).not.toContain('My Crazy Feminist Girlfriend');
+    expect(titles).toContain('薬屋のひとりごと');
+    expect(titles).toContain('生徒会にも穴はある！');
+    expect(ranking.fallbackNote).not.toContain('ANNICT_ACCESS_TOKEN');
   });
 });

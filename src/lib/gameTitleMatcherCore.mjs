@@ -19,7 +19,7 @@ const BUILTIN_GAME_DICTIONARY = [
   {
     canonicalTitle: 'VALORANT',
     high: ['valorant', 'ヴァロラント'],
-    medium: ['ヴァロ'],
+    medium: ['ヴァロ', 'valo'],
   },
   {
     canonicalTitle: 'Apex Legends',
@@ -97,8 +97,18 @@ const BUILTIN_GAME_DICTIONARY = [
   {
     canonicalTitle: 'Grand Theft Auto V',
     steamAppId: 271590,
-    high: ['grand theft auto', 'gta5', 'gta online', 'グラセフ', 'ストグラ'],
-    medium: [],
+    high: [
+      'grand theft auto',
+      'gta5',
+      'gta online',
+      'グラセフ',
+      'ストグラ',
+      'vcr story',
+      'vcrstory',
+      'vcr gta',
+      'vcrgta',
+    ],
+    medium: ['gta'],
   },
   {
     canonicalTitle: 'Palworld / パルワールド',
@@ -194,6 +204,74 @@ const BUILTIN_GAME_DICTIONARY = [
   {
     canonicalTitle: '勝利の女神：NIKKE',
     high: ['勝利の女神', 'nikke'],
+    medium: [],
+  },
+  {
+    canonicalTitle: 'Counter-Strike 2',
+    steamAppId: 730,
+    high: ['counter-strike', 'cs2'],
+    medium: [],
+  },
+  {
+    canonicalTitle: 'Fortnite',
+    high: ['fortnite', 'フォートナイト'],
+    medium: [],
+  },
+  {
+    canonicalTitle: 'Overwatch 2',
+    steamAppId: 2357570,
+    high: ['overwatch', 'オーバーウォッチ'],
+    medium: ['ow2'],
+  },
+  {
+    canonicalTitle: 'Path of Exile 2',
+    steamAppId: 2694490,
+    high: ['path of exile 2', 'poe2'],
+    medium: [],
+  },
+  {
+    canonicalTitle: 'Marvel Rivals',
+    steamAppId: 2767030,
+    high: ['marvel rivals', 'マーベルライバルズ'],
+    medium: [],
+  },
+  {
+    canonicalTitle: 'PUBG: BATTLEGROUNDS',
+    steamAppId: 578080,
+    high: ['pubg'],
+    medium: [],
+  },
+  {
+    canonicalTitle: 'Shadowverse',
+    high: ['shadowverse', 'シャドウバース'],
+    medium: ['シャドバ'],
+  },
+  {
+    canonicalTitle: '桃太郎電鉄',
+    high: ['桃太郎電鉄', '桃鉄'],
+    medium: [],
+  },
+  {
+    canonicalTitle: '学園アイドルマスター',
+    high: ['学園アイドルマスター', '学マス'],
+    medium: [],
+  },
+  {
+    canonicalTitle: 'TCG Card Shop Simulator',
+    steamAppId: 3070070,
+    high: ['tcg card shop simulator'],
+    medium: [],
+  },
+  {
+    canonicalTitle: 'Supermarket Simulator',
+    steamAppId: 2670630,
+    high: ['supermarket simulator'],
+    medium: [],
+  },
+  {
+    canonicalTitle: 'Buckshot Roulette',
+    steamAppId: 2835570,
+    high: ['buckshot roulette'],
     medium: [],
   },
 ];

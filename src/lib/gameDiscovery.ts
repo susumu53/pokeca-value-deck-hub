@@ -1,4 +1,10 @@
 import {
+  isNonGameYoutubeEntry,
+} from '@/lib/gameStreamerSync';
+import {
+  matchGameTitleFromText,
+} from '@/lib/gameTitleMatcher';
+import {
   AnimeGameFeedsSnapshot,
   GameDiscoveryItem,
   GameDiscoveryResult,
@@ -6,6 +12,60 @@ import {
   PlayVsWatchLabel,
   SteamStoreSnapshot,
 } from '@/types/animeGame';
+
+const EXCLUDED_STEAM_APP_IDS = new Set([
+  431960, // Wallpaper Engine
+  250820, // SteamVR
+  993090, // Lossless Scaling
+  388080, // Borderless Gaming
+  1493710, // Proton Experimental
+]);
+
+const NON_GAME_TITLE_PATTERN =
+  /wallpaper engine|lossless scaling|steamvr|soundpad|vroid studio|blender|rpg maker/i;
+
+const NON_GAME_GENRES = new Set([
+  'ユーティリティ',
+  'Utilities',
+  'アニメーション & モデリング',
+  'Animation & Modeling',
+  'デザイン & イラストレーション',
+  'Design & Illustration',
+  'ビデオ制作',
+  'Video Production',
+  'オーディオ制作',
+  'Audio Production',
+  'ソフトウェアトレーニング',
+  'Software Training',
+  'Web パブリッシング',
+  'Web Publishing',
+  '写真編集',
+  'Photo Editing',
+]);
+
+function isNonGameSteamUtility(
+  title: string,
+  appId: number | null,
+  genres: string[],
+): boolean {
+  if (appId !== null && EXCLUDED_STEAM_APP_IDS.has(appId)) return true;
+  if (NON_GAME_TITLE_PATTERN.test(title)) return true;
+  if (genres.length > 0 && genres.every((g) => NON_GAME_GENRES.has(g))) return true;
+  return false;
+}
+
+function normalizeScoresTo100(items: GameDiscoveryItem[]): GameDiscoveryItem[] {
+  if (items.length === 0) return items;
+  const maxRaw = Math.max(...items.map((i) => i.score));
+  if (!Number.isFinite(maxRaw) || maxRaw <= 96) {
+    return items.map((i) => ({ ...i, score: Math.max(0, Math.round(i.score * 10) / 10) }));
+  }
+  const scale = 96 / maxRaw;
+  return items.map((i) => ({
+    ...i,
+    score: Math.max(0, Math.min(100, Math.round(i.score * scale * 10) / 10)),
+  }));
+}
 
 function normalizeGameKey(title: string): string {
   return title
@@ -86,6 +146,13 @@ export function buildGameDiscoveryReport(
           featured?.smallCapsuleImage ??
           null;
       }
+      if (!existing.shortDescription && (existing.steamAppId || steamAppId)) {
+        const lookupId = existing.steamAppId ?? steamAppId!;
+        const detail = detailByAppId.get(lookupId);
+        if (detail?.shortDescription) {
+          existing.shortDescription = detail.shortDescription;
+        }
+      }
       return existing;
     }
     const detail = steamAppId ? detailByAppId.get(steamAppId) : undefined;
@@ -119,6 +186,7 @@ export function buildGameDiscoveryReport(
       steamRecentUp: detail?.reviews?.recentUp ?? null,
       rssMentions: countRssMentions(title, feeds),
       genres: detail?.genres ?? [],
+      shortDescription: detail?.shortDescription ?? null,
       notes: [],
     };
     itemsByKey.set(key, created);
@@ -146,73 +214,96 @@ export function buildGameDiscoveryReport(
     ensureItem(feat.name, feat.appId);
   }
 
-  const allItems = Array.from(itemsByKey.values()).map((item) => ({
-    ...item,
-    playVsWatchLabel: resolvePlayVsWatchLabel(
-      item.twitchChannels,
-      item.steamCurrentPlayers,
-      item.steamRank,
-    ),
-    isHiddenGem:
-      item.steamTotalReviews !== null &&
-      item.steamTotalReviews >= 20 &&
-      item.steamTotalReviews <= 500 &&
-      (item.steamPositiveRatioPct ?? 0) >= 85,
-  }));
+  const allItems = Array.from(itemsByKey.values())
+    .filter((item) => !isNonGameSteamUtility(item.title, item.steamAppId, item.genres))
+    .map((item) => ({
+      ...item,
+      playVsWatchLabel: resolvePlayVsWatchLabel(
+        item.twitchChannels,
+        item.steamCurrentPlayers,
+        item.steamRank,
+      ),
+      isHiddenGem:
+        item.steamTotalReviews !== null &&
+        item.steamTotalReviews >= 20 &&
+        item.steamTotalReviews <= 500 &&
+        (item.steamPositiveRatioPct ?? 0) >= 85,
+    }));
 
-  // Axis 1: Popular (Twitch multi-channel weighted + Steam CCU/rank, penalizing 1-channel spikes)
-  const popularGames = allItems
-    .map((item) => {
-      const ch = item.twitchChannels ?? 0;
-      const median = item.twitchMedianViewers ?? 0;
-      const singlePenalty = ch === 1 ? 0.35 : 1.0;
-      const twitchScore =
-        ch > 0 ? (Math.log1p(ch) * 28 + Math.log1p(median) * 4) * singlePenalty : 0;
-      const steamScore =
-        (item.steamRank !== null ? Math.max(0, 35 - item.steamRank) * 1.4 : 0) +
-        (item.steamCurrentPlayers !== null ? Math.log1p(item.steamCurrentPlayers) * 5.2 : 0);
-      const rssScore = Math.min(20, item.rssMentions * 4);
-      const score = Math.round((twitchScore + steamScore + rssScore) * 10) / 10;
-      return { ...item, score };
-    })
-    .filter((i) => i.score > 0)
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 10);
+  // Axis 1: Popular (Twitch multi-channel weighted + Steam CCU/rank, penalizing 1-channel spikes & low ratings)
+  const popularGames = normalizeScoresTo100(
+    allItems
+      .map((item) => {
+        const ch = item.twitchChannels ?? 0;
+        const median = item.twitchMedianViewers ?? 0;
+        const singlePenalty = ch === 1 ? 0.35 : 1.0;
+        const twitchScore =
+          ch > 0 ? (Math.log1p(ch) * 28 + Math.log1p(median) * 4) * singlePenalty : 0;
+        const steamScore =
+          (item.steamRank !== null ? Math.max(0, 35 - item.steamRank) * 1.4 : 0) +
+          (item.steamCurrentPlayers !== null ? Math.log1p(item.steamCurrentPlayers) * 5.2 : 0);
+        const rssScore = Math.min(20, item.rssMentions * 4);
+        const lowRatingPenalty =
+          item.steamPositiveRatioPct !== null && item.steamPositiveRatioPct < 60 ? 0.72 : 1.0;
+        const score = Math.round((twitchScore + steamScore + rssScore) * lowRatingPenalty * 10) / 10;
+        return { ...item, score };
+      })
+      .filter((i) => i.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 10),
+  );
 
   // Axis 2: Want to Play (New releases, coming soon, demo, RSS buzz, streaming adoption)
-  const wantToPlayGames = allItems
-    .map((item) => {
-      const isNew = steam.newReleases.some((n) => n.appId === item.steamAppId);
-      const score =
-        (item.steamHasDemo ? 35 : 0) +
-        (item.steamComingSoon ? 28 : 0) +
-        (isNew ? 24 : 0) +
-        item.rssMentions * 12 +
-        ((item.twitchChannels ?? 0) >= 3 ? 15 : 0) +
-        (item.steamRecentUp !== null && item.steamRecentUp >= 50 ? 10 : 0);
-      return { ...item, score: Math.round(score * 10) / 10 };
-    })
-    .filter((i) => i.score >= 20)
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 10);
+  const wantToPlayGames = normalizeScoresTo100(
+    allItems
+      .map((item) => {
+        const isNew = steam.newReleases.some((n) => n.appId === item.steamAppId);
+        const score =
+          (item.steamHasDemo ? 35 : 0) +
+          (item.steamComingSoon ? 28 : 0) +
+          (isNew ? 24 : 0) +
+          item.rssMentions * 12 +
+          ((item.twitchChannels ?? 0) >= 3 ? 15 : 0) +
+          (item.steamRecentUp !== null && item.steamRecentUp >= 50 ? 10 : 0);
+        return { ...item, score: Math.round(score * 10) / 10 };
+      })
+      .filter((i) => i.score >= 20)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 10),
+  );
 
   // Axis 3: Interesting & Hidden Gems (Steam appreviewhistogram positive ratio + Twitch continuity/clips + discount)
-  const hiddenGemsAndInteresting = allItems
-    .map((item) => {
-      const ratingScore =
-        item.steamPositiveRatioPct !== null ? Math.max(0, item.steamPositiveRatioPct - 50) * 1.5 : 0;
-      const gemBonus = item.isHiddenGem ? 35 : 0;
-      const continuityScore = (item.twitchContinuityDays ?? 0) * 5;
-      const clipScore = item.twitchClipViews ? Math.log1p(item.twitchClipViews) * 2.5 : 0;
-      const discountBonus = (item.steamDiscountPercent ?? 0) >= 30 ? 10 : 0;
-      const score = Math.round((ratingScore + gemBonus + continuityScore + clipScore + discountBonus) * 10) / 10;
-      return { ...item, score };
-    })
-    .filter((i) => i.steamPositiveRatioPct !== null || (i.twitchContinuityDays ?? 0) >= 2)
-    .sort((a, b) => {
-      if (a.isHiddenGem !== b.isHiddenGem) return a.isHiddenGem ? -1 : 1;
-      return b.score - a.score;
-    })
+  const hiddenGemsAndInteresting = normalizeScoresTo100(
+    allItems
+      .map((item) => {
+        const ratingScore =
+          item.steamPositiveRatioPct !== null ? Math.max(0, item.steamPositiveRatioPct - 50) * 1.5 : 0;
+        const gemBonus = item.isHiddenGem ? 35 : 0;
+        const continuityScore = (item.twitchContinuityDays ?? 0) * 5;
+        const clipScore = item.twitchClipViews ? Math.log1p(item.twitchClipViews) * 2.5 : 0;
+        const discountBonus = (item.steamDiscountPercent ?? 0) >= 30 ? 10 : 0;
+        const score =
+          Math.round((ratingScore + gemBonus + continuityScore + clipScore + discountBonus) * 10) / 10;
+        return { ...item, score };
+      })
+      .filter((i) => i.steamPositiveRatioPct !== null || (i.twitchContinuityDays ?? 0) >= 2)
+      .sort((a, b) => {
+        if (a.isHiddenGem !== b.isHiddenGem) return a.isHiddenGem ? -1 : 1;
+        return b.score - a.score;
+      })
+      .slice(0, 10),
+  );
+
+  const youtubeStandaloneHighlights = streamers.youtubeStandalone.items
+    .map((item) => ({
+      ...item,
+      matchedGame: item.matchedGame ?? matchGameTitleFromText(item.title),
+    }))
+    .filter((item) => !isNonGameYoutubeEntry(item.title, item.url, item.matchedGame))
+    .slice(0, 12);
+
+  const saleHighlights = [...steam.specials]
+    .filter((s) => !isNonGameSteamUtility(s.name, s.appId, []))
     .slice(0, 10);
 
   return {
@@ -221,8 +312,8 @@ export function buildGameDiscoveryReport(
     popularGames,
     wantToPlayGames,
     hiddenGemsAndInteresting,
-    saleHighlights: [...steam.specials].slice(0, 10),
+    saleHighlights,
     // Strictly standalone per YouTube API policy — NEVER mixed into scores above
-    youtubeStandaloneHighlights: streamers.youtubeStandalone.items.slice(0, 12),
+    youtubeStandaloneHighlights,
   };
 }

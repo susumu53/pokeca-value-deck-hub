@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { buildGameDiscoveryReport } from '@/lib/gameDiscovery';
+import { matchGameTitleFromText } from '@/lib/gameTitleMatcher';
 import {
   AnimeGameFeedsSnapshot,
   GameStreamersSnapshot,
@@ -171,11 +172,160 @@ describe('gameDiscovery 3-axis engine', () => {
 
     const gem = report.hiddenGemsAndInteresting.find((g) => g.title === 'Hidden Gem Quest');
     expect(gem?.isHiddenGem).toBe(true);
+    expect(gem?.shortDescription).toBe('静かな名作。');
 
     expect(report.wantToPlayGames[0].title).toBe('Exciting Demo RPG');
     expect(report.wantToPlayGames[0].steamHasDemo).toBe(true);
+    expect(report.wantToPlayGames[0].shortDescription).toBe('体験版公開中。');
 
     expect(report.youtubeStandaloneHighlights).toHaveLength(1);
     expect(report.youtubeStandaloneHighlights[0].videoId).toBe('ytOnly12345');
+  });
+
+  it('excludes non-game utilities, normalizes scores <= 100, filters Shorts/chat YouTube entries, and matches VCR GTA titles', () => {
+    expect(matchGameTitleFromText('【VCR STORY】ドゥワ貨物列車【GTA】#8')?.canonicalTitle).toBe(
+      'Grand Theft Auto V',
+    );
+
+    const streamers: GameStreamersSnapshot = {
+      fetchedAt: '2026-12-24T00:00:00Z',
+      twitch: {
+        status: 'skipped-no-credentials',
+        language: 'ja',
+        topGames: [],
+        clips: [],
+        gameContinuityHistory: {},
+      },
+      youtubeStandalone: {
+        status: 'ok',
+        enrichedWithApi: false,
+        items: [
+          {
+            videoId: 'shortVid001',
+            channelId: 'UC1',
+            channelName: 'テスト',
+            title: '神プレイ #shorts',
+            publishedAt: '2026-12-24T00:00:00Z',
+            fetchedAt: '2026-12-24T00:00:00Z',
+            url: 'https://www.youtube.com/shorts/shortVid001',
+            matchedGame: null,
+          },
+          {
+            videoId: 'chatVid0001',
+            channelId: 'UC1',
+            channelName: 'テスト',
+            title: 'クリスマス雑談配信！',
+            publishedAt: '2026-12-24T00:00:00Z',
+            fetchedAt: '2026-12-24T00:00:00Z',
+            url: 'https://www.youtube.com/watch?v=chatVid0001',
+            matchedGame: null,
+          },
+          {
+            videoId: 'gtaVid00001',
+            channelId: 'UC1',
+            channelName: '葛葉',
+            title: '【VCR STORY】ドゥワ貨物列車【GTA】#8',
+            publishedAt: '2026-12-24T00:00:00Z',
+            fetchedAt: '2026-12-24T00:00:00Z',
+            url: 'https://www.youtube.com/watch?v=gtaVid00001',
+            matchedGame: null,
+          },
+        ],
+      },
+      niconicoGameVideos: { status: 'ok', byViews: [], byComments: [] },
+    };
+
+    const steam: SteamStoreSnapshot = {
+      fetchedAt: '2026-12-24T00:00:00Z',
+      status: 'ok',
+      specials: [
+        {
+          appId: 431960,
+          name: 'Wallpaper Engine',
+          originalPriceYen: 650,
+          finalPriceYen: 520,
+          discountPercent: 20,
+          isFree: false,
+          storeUrl: 'https://store.steampowered.com/app/431960/?l=japanese',
+          category: 'specials',
+        },
+      ],
+      topSellers: [],
+      newReleases: [],
+      comingSoon: [],
+      mostPlayed: [
+        { rank: 1, appId: 730, lastWeekRank: 1, peakInGame: 900000 },
+        { rank: 4, appId: 431960, lastWeekRank: 4, peakInGame: 90000 },
+      ],
+      appDetails: [
+        {
+          appId: 730,
+          name: 'Counter-Strike 2',
+          releaseDate: '2012年8月21日',
+          comingSoon: false,
+          isFree: true,
+          priceYen: 0,
+          discountPercent: 0,
+          hasDemo: false,
+          genres: ['アクション'],
+          metacriticScore: null,
+          shortDescription: 'FPS',
+          currentPlayers: 720000,
+          reviews: {
+            totalUp: 860,
+            totalDown: 140,
+            totalReviews: 1000,
+            positiveRatioPct: 86,
+            recentUp: 100,
+            recentDown: 20,
+            recentPositiveRatioPct: 83.3,
+          },
+          storeUrl: 'https://store.steampowered.com/app/730/?l=japanese',
+        },
+        {
+          appId: 431960,
+          name: 'Wallpaper Engine',
+          releaseDate: '2018年11月16日',
+          comingSoon: false,
+          isFree: false,
+          priceYen: 520,
+          discountPercent: 20,
+          hasDemo: false,
+          genres: ['ユーティリティ'],
+          metacriticScore: null,
+          shortDescription: '壁紙ツール',
+          currentPlayers: 85000,
+          reviews: {
+            totalUp: 970,
+            totalDown: 30,
+            totalReviews: 1000,
+            positiveRatioPct: 97,
+            recentUp: 100,
+            recentDown: 3,
+            recentPositiveRatioPct: 97,
+          },
+          storeUrl: 'https://store.steampowered.com/app/431960/?l=japanese',
+        },
+      ],
+    };
+
+    const emptyFeeds: AnimeGameFeedsSnapshot = {
+      fetchedAt: '2026-12-24T00:00:00Z',
+      sourceCount: 0,
+      statuses: [],
+      animeItems: [],
+      gameItems: [],
+    };
+
+    const report = buildGameDiscoveryReport(streamers, steam, emptyFeeds, '2026-12-24');
+    expect(report.popularGames.map((g) => g.title)).not.toContain('Wallpaper Engine');
+    expect(report.hiddenGemsAndInteresting.map((g) => g.title)).not.toContain('Wallpaper Engine');
+    expect(report.saleHighlights.map((g) => g.name)).not.toContain('Wallpaper Engine');
+    expect(report.popularGames[0].score).toBeLessThanOrEqual(100);
+    expect(report.youtubeStandaloneHighlights).toHaveLength(1);
+    expect(report.youtubeStandaloneHighlights[0].videoId).toBe('gtaVid00001');
+    expect(report.youtubeStandaloneHighlights[0].matchedGame?.canonicalTitle).toBe(
+      'Grand Theft Auto V',
+    );
   });
 });

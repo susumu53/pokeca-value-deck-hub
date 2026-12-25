@@ -197,27 +197,6 @@
   background: #c4b5fd;
   color: #0f172a;
 }
-.photoEntryBox .listImage {
-  width: 240px !important;
-  height: 240px !important;
-  overflow: hidden !important;
-}
-.photoEntryBox .listImage img.pk-card-real-thumb,
-.pk-card-thumb img.pk-card-real-thumb {
-  width: 240px !important;
-  height: 240px !important;
-  object-fit: contain !important;
-  background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%) !important;
-  padding: 8px !important;
-  box-sizing: border-box !important;
-  display: block !important;
-  border-radius: 8px 8px 0 0 !important;
-  transition: transform 0.25s ease !important;
-}
-.photoEntry a:hover .photoEntryBox .listImage img.pk-card-real-thumb,
-.photoEntry a:hover .pk-card-thumb img.pk-card-real-thumb {
-  transform: scale(1.04) !important;
-}
 @media (max-width: 768px) {
   .pk-gnav-inner {
     flex-wrap: nowrap;
@@ -285,6 +264,8 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   var entryLinks = document.querySelectorAll(".photoEntry a[href], .article-img a[href]");
+  var fallbackFetchCount = 0;
+  var maxFallbackFetches = 2;
   entryLinks.forEach(function (link) {
     var photoBox = link.querySelector(".photoEntryBox") || link;
     if (!photoBox) return;
@@ -296,10 +277,10 @@ document.addEventListener("DOMContentLoaded", function () {
       return;
     }
     var curImg = photoBox.querySelector(".listImage img, img");
-    var curSrc = curImg ? curImg.getAttribute("src") || "" : "";
-    if (!articleUrl || curSrc.indexOf("item-shopping.c.yimg.jp") !== -1) return;
-    // Do not overwrite native anime/game livedoor.blogimg.jp eyecatch thumbnails on .article-img
-    if (link.closest(".article-img") && curSrc.indexOf("livedoor.blogimg.jp") !== -1) return;
+    var curSrc = curImg ? (curImg.getAttribute("src") || "").trim() : "";
+    // Do not issue background fetch() requests when a thumbnail already exists
+    if (!articleUrl || curSrc !== "" || fallbackFetchCount >= maxFallbackFetches) return;
+    fallbackFetchCount += 1;
     fetch(articleUrl)
       .then(function (res) { return res.text(); })
       .then(function (html) {

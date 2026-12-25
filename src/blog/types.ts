@@ -63,10 +63,30 @@ export interface GeneratedArticle {
   compliance: ArticleComplianceResult;
 }
 
+export interface EditorialItemReview {
+  summary: string;
+  whyHot: string;
+  recommendedFor: string;
+}
+
+export interface EditorialFeaturedItemInput {
+  key: string;
+  title: string;
+  meta: string;
+  description?: string;
+  genres?: string[];
+  tags?: string[];
+  episodeInfo?: string;
+  latestEpisode?: string;
+  broadcastInfo?: string;
+}
+
 export interface EditorialCommentary {
   leadParagraph: string;
   analystInsight: string;
   riskNote: string;
+  itemReviews?: Record<string, EditorialItemReview>;
+  spotlightPoints?: string[];
   generatedBy: 'gemini' | 'rule-based';
   model?: string;
 }
@@ -79,4 +99,7 @@ export interface EditorialContext {
   highlights: string[];
   riskFactors: string[];
   domain?: ContentDomain;
+  featuredItems?: EditorialFeaturedItemInput[];
+  newsHeadlines?: string[];
+  streamerTopics?: string[];
 }

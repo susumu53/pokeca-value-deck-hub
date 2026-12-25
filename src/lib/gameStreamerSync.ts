@@ -1,6 +1,7 @@
 import { TwitchClipSummary, TwitchGameAggregate, YoutubeStreamerVideoItem } from '@/types/animeGame';
 import {
   aggregateTwitchStreamsAnonymously as aggregateCore,
+  isNonGameYoutubeEntry as isNonGameCore,
   parseYoutubeChannelRssXml as parseRssCore,
   purgeExpiredYoutubeStreamerItems as purgeCore,
   sanitizeTwitchClips as sanitizeClipsCore,
@@ -27,6 +28,14 @@ export function parseYoutubeChannelRssXml(
   meta: { channelId: string; displayName: string; fetchedAt: string; maxItems?: number },
 ): YoutubeStreamerVideoItem[] {
   return parseRssCore(xml, meta) as YoutubeStreamerVideoItem[];
+}
+
+export function isNonGameYoutubeEntry(
+  title: string,
+  url: string,
+  matchedGame: unknown,
+): boolean {
+  return Boolean(isNonGameCore(title, url, matchedGame));
 }
 
 export function purgeExpiredYoutubeStreamerItems(

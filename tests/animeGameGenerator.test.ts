@@ -46,6 +46,23 @@ describe('animeGameGenerator and integrated routing', () => {
       expect(article.htmlBody).not.toContain('https://tv.dmm.com/vod/');
       expect(article.htmlBody).not.toContain('https://www.amazon.co.jp/Prime-Video/');
       expect(article.htmlBody).not.toContain('search.rakuten.co.jp');
+      // NEVER embed Niconico so... videos (often expired to paid)
+      expect(article.htmlBody).not.toContain('embed.nicovideo.jp/watch/so');
+      // Strip developer/internal jargon from reader-facing body (outside media-disclaimer)
+      const bodyWithoutDisclaimer = article.htmlBody.split('data-compliance="media-disclaimer"')[0] ?? article.htmlBody;
+      expect(bodyWithoutDisclaimer).not.toContain('appreviewhistogram');
+      expect(bodyWithoutDisclaimer).not.toContain('有効データ源');
+      expect(bodyWithoutDisclaimer).not.toContain('有効ソース:');
+      if (article.domain === 'anime') {
+        expect(article.htmlBody).not.toContain('AnyMart');
+        expect(article.htmlBody).not.toContain('HONEY TRAP');
+        expect(article.htmlBody).not.toContain('声優と夜あそび');
+        expect(article.htmlBody).not.toContain('聖地巡礼');
+        expect(article.htmlBody).not.toContain('skv8M_usx5Q'); // 無関係なこち亀の発見動画
+      }
+      if (articleType === 'game-streamer-popular' || articleType === 'game-hidden-gems-and-sales') {
+        expect(article.htmlBody).toContain('data-editorial-review="1"');
+      }
     }
 
     // When a single VOD affiliate URL IS configured, only that active VOD is rendered
@@ -274,12 +291,12 @@ describe('animeGameGenerator and integrated routing', () => {
     expect(morning.htmlBody).toContain('data-video-embed="youtube"');
     expect(morning.htmlBody).not.toContain('独自アニメ総合ランキング TOP10');
     expect(morning.htmlBody).not.toMatch(/179\d{7}/);
-    // Affiliates present on feature cards and schedule table
-    expect((morning.htmlBody.match(/tag=blogseesaa090-22/g) ?? []).length).toBeGreaterThanOrEqual(15);
-    expect((morning.htmlBody.match(/ck\.jp\.ap\.valuecommerce\.com/g) ?? []).length).toBeGreaterThanOrEqual(15);
+    // Affiliates present on feature cards and commerce gallery (trimmed from schedule table rows)
+    expect((morning.htmlBody.match(/tag=blogseesaa090-22/g) ?? []).length).toBeGreaterThanOrEqual(8);
+    expect((morning.htmlBody.match(/ck\.jp\.ap\.valuecommerce\.com/g) ?? []).length).toBeGreaterThanOrEqual(8);
     expect(Buffer.byteLength(morning.htmlBody, 'utf8')).toBeLessThan(145000);
 
-    // Ranking & Netflix/Niconico tables also carry affiliate buttons
+    // Ranking cards carry affiliate buttons (top 5 prominent, lower compact) and editorial reviews
     const ranking = await generateBlogArticle({
       articleType: 'anime-composite-ranking',
       asOfDateJst: '2026-12-24',
@@ -287,8 +304,8 @@ describe('animeGameGenerator and integrated routing', () => {
       geminiOptions: { enableAi: false },
     });
     expect(ranking.compliance.valid).toBe(true);
-    expect(ranking.htmlBody).toContain('関連商品(PR)');
-    expect((ranking.htmlBody.match(/tag=blogseesaa090-22/g) ?? []).length).toBeGreaterThanOrEqual(18);
+    expect(ranking.htmlBody).toContain('data-editorial-review="1"');
+    expect((ranking.htmlBody.match(/tag=blogseesaa090-22/g) ?? []).length).toBeGreaterThanOrEqual(10);
   });
 
   it('generates individual anime-work-spotlight articles with rotation, official videos, per-anime gallery, and rejects untrusted iframes', async () => {
@@ -304,7 +321,9 @@ describe('animeGameGenerator and integrated routing', () => {
     expect(first.title).toContain('【アニメ紹介】');
     expect(first.targetAnimeKey).toBeTruthy();
     expect(first.htmlBody).toContain('data-anime-feature-card="1"');
-    expect(first.htmlBody).toMatch(/<iframe[^>]+src="https:\/\/(www\.youtube\.com\/embed\/|embed\.nicovideo\.jp\/watch\/)/);
+    expect(first.htmlBody).toMatch(/<iframe[^>]+src="https:\/\/www\.youtube\.com\/embed\//);
+    expect(first.htmlBody).not.toContain('embed.nicovideo.jp/watch/so');
+    expect(first.htmlBody).toContain('無料視聴OK・公式YouTube');
     expect(first.htmlBody).not.toContain('独自アニメ総合ランキング TOP10');
     expect(first.htmlBody).not.toContain('animeanime.jp');
     expect(first.htmlBody).toContain('tag=blogseesaa090-22');
@@ -347,5 +366,143 @@ describe('animeGameGenerator and integrated routing', () => {
     });
     expect(badIframeCheck.valid).toBe(false);
     expect(badIframeCheck.errors.some((e) => e.includes('iframe'))).toBe(true);
+  });
+
+  it('hides internal env var names, renders related articles, and deduplicates eyecatch/hero banners', async () => {
+    const ranking = await generateBlogArticle({
+      articleType: 'anime-composite-ranking',
+      asOfDateJst: '2026-12-24',
+      eyecatchUrl: 'https://livedoor.blogimg.jp/ranking000-kmxqorh8/imgs/a/b/test-eyecatch.jpg',
+      geminiOptions: { enableAi: false },
+    });
+    expect(ranking.htmlBody).not.toContain('ANNICT_ACCESS_TOKEN');
+    expect(ranking.htmlBody).not.toContain('相場・流動性');
+    expect(ranking.htmlBody).toContain('data-internal-links="related-articles"');
+    expect(ranking.htmlBody).toContain('ag-eyecatch-img');
+    expect(ranking.htmlBody.indexOf('ag-eyecatch-img')).toBeLessThan(
+      ranking.htmlBody.indexOf('data-internal-links="related-articles"'),
+    );
+
+    const popular = await generateBlogArticle({
+      articleType: 'game-streamer-popular',
+      asOfDateJst: '2026-12-24',
+      geminiOptions: { enableAi: false },
+    });
+    expect(popular.htmlBody).not.toContain('TWITCH_CLIENT_ID');
+    expect(popular.htmlBody).not.toContain('TWITCH_CLIENT_SECRET');
+    expect(popular.htmlBody).not.toContain('Twitch連携');
+    expect(popular.htmlBody).not.toContain('Wallpaper Engine');
+    expect(popular.htmlBody).toContain('data-internal-links="related-articles"');
+
+    const gems = await generateBlogArticle({
+      articleType: 'game-hidden-gems-and-sales',
+      asOfDateJst: '2026-12-24',
+      geminiOptions: { enableAi: false },
+    });
+    expect(gems.htmlBody).not.toContain('候補 0 作');
+    expect(gems.htmlBody).not.toContain('Wallpaper Engine');
+    expect(gems.htmlBody).toContain('data-internal-links="related-articles"');
+  });
+
+  it('uses real work metadata, removes boilerplate/unrelated products, and summarizes English game descriptions in Japanese', async () => {
+    const aff = loadAffiliateConfig();
+    const baseBundle = loadLiveAnimeGameBundle(process.cwd(), aff);
+    const enrichedBundle = {
+      ...baseBundle,
+      animeSources: {
+        ...baseBundle.animeSources,
+        workProfiles: {
+          薬屋のひとりごと: {
+            workKey: '薬屋のひとりごと',
+            title: '薬屋のひとりごと',
+            jaSummary: '日向夏による日本のライトノベル。後宮を舞台に毒と薬に執着する少女・猫猫が難事件を解く。',
+            genres: ['歴史', 'ミステリー', '推理'],
+            episodeCount: 24,
+            status: 'finished',
+            subtype: 'TV',
+            averageRating: 85.2,
+            fetchedAt: '2026-12-25T00:00:00Z',
+          },
+        },
+      },
+      mediaCommerce: {
+        fetchedAt: '2026-12-25T00:00:00Z',
+        status: 'ok' as const,
+        animeItems: [
+          {
+            id: 'unrelated-rezero',
+            pillar: 'anime' as const,
+            badge: '放送中・原作',
+            query: 'リゼロ コミック',
+            title: '新品 / ライトノベル / リゼロ Re:ゼロから始める異世界生活 (全47冊)',
+            priceYen: 38456,
+            shopName: 'テスト書店',
+            imageUrl: 'https://item-shopping.c.yimg.jp/i/l/unrelated_rezero',
+            yahooUrl: 'https://store.shopping.yahoo.co.jp/test/rezero.html',
+            amazonKeyword: 'リゼロ コミック',
+          },
+        ],
+        gameItems: [],
+        workGalleries: {
+          薬屋のひとりごと: [
+            {
+              id: 'kusuriya-ln',
+              pillar: 'anime' as const,
+              badge: '原作コミック',
+              query: '薬屋のひとりごと コミック',
+              title: '新品 / ライトノベル / 薬屋のひとりごと (全16冊) 全巻セット',
+              priceYen: 13772,
+              shopName: 'テスト書店',
+              imageUrl: 'https://item-shopping.c.yimg.jp/i/l/kusuriya_ln',
+              yahooUrl: 'https://store.shopping.yahoo.co.jp/test/kusuriya_ln.html',
+              amazonKeyword: '薬屋のひとりごと コミック',
+              workTitle: '薬屋のひとりごと',
+              workKey: '薬屋のひとりごと',
+            },
+          ],
+        },
+      },
+    };
+
+    const spotlight = await generateAnimeGameArticle({
+      articleType: 'anime-work-spotlight',
+      asOfDateJst: '2026-12-25',
+      affiliateConfig: aff,
+      bundle: enrichedBundle,
+      targetAnime: '薬屋のひとりごと',
+      geminiOptions: { enableAi: false },
+    });
+    expect(validateArticleCompliance(spotlight).valid).toBe(true);
+    expect(spotlight.htmlBody).toContain('日向夏による日本のライトノベル');
+    expect(spotlight.htmlBody).toContain('歴史ミステリーや緻密な謎解きが好きな人');
+    expect(spotlight.htmlBody).toContain('原作ノベル');
+    expect(spotlight.htmlBody).not.toContain('放送・配信スケジュール随時更新');
+    expect(spotlight.title).not.toContain('(');
+    expect(spotlight.htmlBody).not.toContain('『薬屋のひとりごと(』');
+    const gallerySlice =
+      spotlight.htmlBody.split('data-affiliate-gallery="yahoo-commerce"')[1]?.split('id="sec-more"')[0] ??
+      '';
+    expect(gallerySlice).toContain('kusuriya_ln');
+    expect(gallerySlice).not.toContain('unrelated_rezero');
+    expect(spotlight.htmlBody).toContain('Wikipedia（CC BY-SA 4.0）');
+
+    const ranking = await generateAnimeGameArticle({
+      articleType: 'anime-composite-ranking',
+      asOfDateJst: '2026-12-25',
+      affiliateConfig: aff,
+      bundle: enrichedBundle,
+      geminiOptions: { enableAi: false },
+    });
+    expect(ranking.htmlBody).toContain('日向夏による日本のライトノベル');
+    expect(ranking.htmlBody).toContain('TVアニメ・全24話');
+    expect(ranking.htmlBody).not.toContain('複数の人気指標や話題度で存在感を見せている注目作です。');
+
+    const popular = await generateBlogArticle({
+      articleType: 'game-streamer-popular',
+      asOfDateJst: '2026-12-25',
+      geminiOptions: { enableAi: false },
+    });
+    expect(popular.htmlBody).not.toContain('ROB RUN is a brutal crime sandbox');
+    expect(popular.htmlBody).not.toContain('いま遊ばれている・語られている勢いのあるタイトルです。');
   });
 });

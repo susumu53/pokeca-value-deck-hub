@@ -13,6 +13,7 @@ const typeArg = (getArgValue(args, '--type=') ?? 'auto') as BlogArticleType | 'a
 const slotArg = getArgValue(args, '--slot=') as PublishSlot | undefined;
 const cardArg = getArgValue(args, '--card=');
 const deckArg = getArgValue(args, '--deck=');
+const animeArg = getArgValue(args, '--anime=');
 const dateArg = getArgValue(args, '--date=');
 const outArg = getArgValue(args, '--out=');
 const noAi = args.includes('--no-ai');
@@ -24,6 +25,7 @@ async function main(): Promise<void> {
     slot: slotArg,
     targetCardId: cardArg,
     targetDeckSlug: deckArg,
+    targetAnime: animeArg,
     asOfDateJst: dateArg,
     history,
     geminiOptions: {
@@ -49,7 +51,9 @@ async function main(): Promise<void> {
     ? `-${article.targetCardId}`
     : article.targetDeckSlug
       ? `-${article.targetDeckSlug}`
-      : '';
+      : article.targetAnimeKey
+        ? `-${article.targetAnimeKey}`
+        : '';
   const datedFileName = `${article.asOfDateJst}-${article.articleType}${targetSuffix}.html`;
   const primaryOut = outArg
     ? path.resolve(process.cwd(), outArg)

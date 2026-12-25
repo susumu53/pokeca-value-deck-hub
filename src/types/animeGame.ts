@@ -94,6 +94,20 @@ export interface YoutubePvCacheEntry {
   matchedTitle?: string;
 }
 
+export interface AnimeWorkProfile {
+  workKey: string;
+  title: string;
+  jaSummary?: string | null;
+  genres: string[];
+  episodeCount?: number | null;
+  status?: string | null; // 'current' | 'finished' | 'upcoming' | null
+  startDate?: string | null;
+  subtype?: string | null; // 'TV' | 'ONA' | 'movie' | ...
+  averageRating?: number | null;
+  wikipediaUrl?: string | null;
+  fetchedAt: string;
+}
+
 export interface AnimeSourcesSnapshot {
   fetchedAt: string;
   annict: {
@@ -132,6 +146,7 @@ export interface AnimeSourcesSnapshot {
     entries: YoutubePvCacheEntry[];
     error?: string;
   };
+  workProfiles?: Record<string, AnimeWorkProfile>;
 }
 
 export interface AnimeRankingEntry {
@@ -319,6 +334,7 @@ export interface GameDiscoveryItem {
   steamRecentUp: number | null;
   rssMentions: number;
   genres: string[];
+  shortDescription?: string | null;
   notes: string[];
 }
 

@@ -100,6 +100,8 @@ describe('menuBuilder', () => {
     expect(mobileHtml).toContain('ポケモン');
     expect(mobileHtml.match(/ポケモン/g)?.length).toBe(1);
     expect(mobileHtml.match(/overflow-x:auto/g)?.length).toBe(2);
+    expect(mobileHtml).toContain('横スクロール可');
+    expect(mobileHtml).toContain('padding:9px 13px');
 
     const css = buildBlogCustomCss();
     expect(css).toContain('#blog-header');
@@ -108,15 +110,18 @@ describe('menuBuilder', () => {
     expect(css).toContain('.sidewrapper');
     expect(css).toContain('.pk-card-hero');
     expect(css).toContain('.pk-toc');
+    expect(css).toContain('max-width: 240px');
 
     const widget = buildAffiliateSidebarWidgetHtml();
     expect(widget).toContain('pk-affiliate-widget');
     expect(widget).not.toContain('アニメ配信VOD');
+    expect(widget).not.toContain('アニメ原作コミック・Blu-ray・グッズ');
     expect(widget).not.toContain('ゲーム・配信向け周辺機器');
     expect(widget).toContain('ポケモン・トレカ関連');
     expect(widget).toContain('トレトク');
     expect(widget).not.toContain('カード傷・反り防止グッズ');
     expect(widget).toContain('非公式ファンメディア');
+    expect(widget).toContain('href="https://pokmon.doorblog.jp/"');
     expect(widget).toContain('rel="sponsored nofollow noopener noreferrer"');
 
     const withVodAndEc = buildAffiliateSidebarWidgetHtml({
@@ -130,6 +135,7 @@ describe('menuBuilder', () => {
       },
     });
     expect(withVodAndEc).toContain('アニメ配信VOD');
+    expect(withVodAndEc).toContain('アニメ原作コミック・Blu-ray・グッズ');
     expect(withVodAndEc).toContain('https://example.com/aff/dmmtv');
     expect(withVodAndEc).not.toContain('https://video.unext.jp/');
     expect(withVodAndEc).toContain('ゲーム・配信向け周辺機器');
@@ -150,6 +156,8 @@ describe('menuBuilder', () => {
     expect(html).toContain('18222772');
     expect(html).toContain('https://item-shopping.c.yimg.jp/i/l/test_card_thumb');
     expect(html).toContain('img.pk-lead-card-thumb');
+    expect(html).toContain('maxFallbackFetches = 2');
+    expect(html).not.toContain('width: 240px !important;');
     expect(html.trimStart().startsWith('<nav')).toBe(true);
     expect(buildMobileHeaderMenuHtml({}, 'https://pokmon.doorblog.jp/').trimStart().startsWith('<nav')).toBe(true);
     expect(buildAffiliateSidebarWidgetHtml().trimStart().startsWith('<div')).toBe(true);

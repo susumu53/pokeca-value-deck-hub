@@ -1,4 +1,5 @@
 import { GeneratedArticle } from '@/blog/types';
+import { ContentDomain } from '@/types/animeGame';
 
 export interface DisclaimerMeta {
   asOfDateJst: string;
@@ -49,8 +50,19 @@ export function containsForbiddenClaims(text: string): string[] {
   return Array.from(new Set(matched));
 }
 
-export function buildPrDisclosureHtml(): string {
-  return `<div data-compliance="pr-disclosure" style="margin:0 0 12px 0;padding:6px 11px;background:#f8fafc;border:1px solid #e2e8f0;border-left:3px solid #d97706;border-radius:4px;font-size:11px;line-height:1.5;color:#64748b;"><strong style="color:#92400e;">[PR]</strong> 本記事はアフィリエイト広告（Yahoo!ショッピング・Amazon・宅配買取等）を含みます。相場・流動性データは参考情報であり将来の価格変動を保証するものではありません。</div>`;
+export function buildPrDisclosureHtml(domain?: ContentDomain): string {
+  const baseStyle =
+    'margin:0 0 12px 0;padding:6px 11px;background:#f8fafc;border:1px solid #e2e8f0;border-left:3px solid #d97706;border-radius:4px;font-size:11px;line-height:1.5;color:#64748b;';
+  if (domain === 'anime') {
+    return `<div data-compliance="pr-disclosure" style="${baseStyle}"><strong style="color:#92400e;">[PR]</strong> 本記事はアフィリエイト広告（Amazon・Yahoo!ショッピング・動画配信サービス・宅配買取等）を含みます。放送予定・配信状況・商品価格は変動する場合があるため、最新情報は各公式サイトにてご確認ください。</div>`;
+  }
+  if (domain === 'game') {
+    return `<div data-compliance="pr-disclosure" style="${baseStyle}"><strong style="color:#92400e;">[PR]</strong> 本記事はアフィリエイト広告（Amazon・Yahoo!ショッピング・宅配買取等）を含みます。ゲームの価格・セール期間・配信状況は変動する場合があるため、最新情報は各公式ストアにてご確認ください。</div>`;
+  }
+  if (domain === 'cross') {
+    return `<div data-compliance="pr-disclosure" style="${baseStyle}"><strong style="color:#92400e;">[PR]</strong> 本記事はアフィリエイト広告（Amazon・Yahoo!ショッピング・宅配買取等）を含みます。配信予定・セール価格・カード相場等は変動する場合があるため、最新情報は各公式サイトにてご確認ください。</div>`;
+  }
+  return `<div data-compliance="pr-disclosure" style="${baseStyle}"><strong style="color:#92400e;">[PR]</strong> 本記事はアフィリエイト広告（Yahoo!ショッピング・Amazon・宅配買取等）を含みます。相場・流動性データは参考情報であり将来の価格変動を保証するものではありません。</div>`;
 }
 
 export function buildFinancialDisclaimerHtml(meta: DisclaimerMeta): string {

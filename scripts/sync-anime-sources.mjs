@@ -7,14 +7,20 @@ import {
   filterNetflixJapanRows,
   parseAnimeYoutubePvRss,
   parseKitsuTrending,
+  parseKitsuWorkSearch,
   parseNetflixTsv,
   parseNiconicoSnapshot,
   parseSyoboiRssJson,
+  parseWikipediaSummaryPayload,
   purgeExpiredYoutubeCache,
   resolveCurrentAnnictSeason,
   runSerialWithDelay,
   sanitizeAnnictWorks,
 } from '../src/lib/animeSyncCore.mjs';
+import {
+  extractCleanDisplayTitle,
+  normalizeAnimeWorkKey,
+} from '../src/lib/mediaCommerceCore.mjs';
 
 const snapshotPath = path.join(process.cwd(), 'src', 'data', 'liveAnimeSourcesSnapshot.json');
 const prev = readSnapshot(snapshotPath);
@@ -241,6 +247,147 @@ async function syncYoutubePvCache() {
   return { status, entries: merged };
 }
 
+const WORK_PROFILE_SKIP_PATTERN = /特別編成|特番|放送休止|声優と夜あそび|関連特番|X年後の関係者たち|WEBラジオ|生配信|大忘年会/i;
+const WORK_PROFILE_CACHE_TTL_MS = 14 * 24 * 60 * 60 * 1000;
+
+async function fetchWikipediaSummaryForTitle(title) {
+  const candidates = [title, `${title}_(漫画)`, `${title}_(アニメ)`];
+  for (const cand of candidates) {
+    try {
+      const url = `https://ja.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(cand)}`;
+      const res = await fetchWithRetryBackoff(url, { timeoutMs: 10000, maxRetries: 1 });
+      if (!res.ok) continue;
+      const parsed = parseWikipediaSummaryPayload(await res.json());
+      if (parsed) return parsed;
+    } catch {
+      // Try next candidate
+    }
+  }
+  return null;
+}
+
+async function fetchKitsuMetadataForTitle(title) {
+  const endpoints = [
+    `https://kitsu.io/api/edge/anime?filter[text]=${encodeURIComponent(title)}&page[limit]=3&include=categories&fields[categories]=title`,
+    `https://kitsu.app/api/edge/anime?filter[text]=${encodeURIComponent(title)}&page[limit]=3&include=categories&fields[categories]=title`,
+  ];
+  for (const url of endpoints) {
+    try {
+      const res = await fetchWithRetryBackoff(url, { timeoutMs: 10000, maxRetries: 1 });
+      if (!res.ok) continue;
+      const parsed = parseKitsuWorkSearch(await res.json(), title);
+      if (parsed) return parsed;
+    } catch {
+      // Fallback to next host
+    }
+  }
+  return null;
+}
+
+function collectCandidateAnimeTitles(sources, maxCount = 24) {
+  const targets = [];
+  const seenKeys = new Set();
+
+  const push = (rawTitle) => {
+    if (targets.length >= maxCount) return;
+    if (typeof rawTitle !== 'string' || !/[\u3040-\u30ff\u3400-\u9fff]/.test(rawTitle)) return;
+    if (WORK_PROFILE_SKIP_PATTERN.test(rawTitle)) return;
+    const cleaned = extractCleanDisplayTitle(
+      rawTitle.replace(/\s*(?:第\s*[\d一二三四五六七八九十百〇零]+\s*話|[\d一二三四五六七八九十百〇零]+話|#\d+|EP\.?\s*\d+)[\s\S]*$/i, ''),
+    ).replace(/[\s(（\[【]+$/g, '').trim();
+    const workKey = normalizeAnimeWorkKey(cleaned);
+    if (!cleaned || cleaned.length < 2 || cleaned.length > 34 || !workKey) return;
+    if (seenKeys.has(workKey)) return;
+    seenKeys.add(workKey);
+    targets.push({ workKey, title: cleaned });
+  };
+
+  for (const v of [...(sources.niconico?.byViews ?? []), ...(sources.niconico?.byComments ?? [])]) {
+    push(v?.title);
+  }
+  for (const e of sources.netflix?.japanTop10 ?? []) {
+    push(e?.showTitle);
+  }
+  // Known English Netflix anime localized
+  if ((sources.netflix?.japanTop10 ?? []).some((e) => /apothecary/i.test(e?.showTitle ?? ''))) {
+    push('薬屋のひとりごと');
+  }
+  if ((sources.netflix?.japanTop10 ?? []).some((e) => /fool\s*night/i.test(e?.showTitle ?? ''))) {
+    push('フールナイト');
+  }
+  for (const b of [...(sources.syoboi?.todayTomorrow ?? []), ...(sources.syoboi?.highlights7Days ?? [])]) {
+    if (b?.flagLabel === '再放送') continue;
+    push(b?.title);
+  }
+  for (const pv of sources.youtubePvCache?.entries ?? []) {
+    if (pv?.matchedTitle) push(pv.matchedTitle);
+  }
+  for (const k of sources.kitsu?.trending ?? []) {
+    if (k?.japaneseTitle) push(k.japaneseTitle);
+  }
+  for (const w of sources.annict?.works ?? []) {
+    push(w?.title);
+  }
+  return targets;
+}
+
+async function syncWorkProfiles(sources, prevProfiles = {}) {
+  const merged = { ...(prevProfiles && typeof prevProfiles === 'object' ? prevProfiles : {}) };
+  const candidates = collectCandidateAnimeTitles(sources, 24);
+  const nowMs = Date.now();
+  const toFetch = [];
+
+  for (const cand of candidates) {
+    const cached = merged[cand.workKey];
+    const ageMs = cached?.fetchedAt ? nowMs - Date.parse(cached.fetchedAt) : Infinity;
+    const isFresh =
+      Number.isFinite(ageMs) &&
+      ageMs >= 0 &&
+      ageMs <= WORK_PROFILE_CACHE_TTL_MS &&
+      (Boolean(cached?.jaSummary) || (Array.isArray(cached?.genres) && cached.genres.length > 0));
+    if (!isFresh) {
+      toFetch.push(cand);
+    }
+  }
+
+  const batch = toFetch.slice(0, 16);
+  let wikiHits = 0;
+  let kitsuHits = 0;
+
+  if (batch.length > 0) {
+    await runSerialWithDelay(
+      batch.map((cand) => async () => {
+        const [wiki, kitsu] = await Promise.all([
+          fetchWikipediaSummaryForTitle(cand.title),
+          fetchKitsuMetadataForTitle(cand.title),
+        ]);
+        if (wiki?.jaSummary) wikiHits += 1;
+        if (kitsu?.genres?.length) kitsuHits += 1;
+        const prevEntry = merged[cand.workKey];
+        merged[cand.workKey] = {
+          workKey: cand.workKey,
+          title: cand.title,
+          jaSummary: wiki?.jaSummary ?? prevEntry?.jaSummary ?? null,
+          genres: kitsu?.genres?.length ? kitsu.genres : prevEntry?.genres ?? [],
+          episodeCount: kitsu?.episodeCount ?? prevEntry?.episodeCount ?? null,
+          status: kitsu?.status ?? prevEntry?.status ?? null,
+          startDate: kitsu?.startDate ?? prevEntry?.startDate ?? null,
+          subtype: kitsu?.subtype ?? prevEntry?.subtype ?? null,
+          averageRating: kitsu?.averageRating ?? prevEntry?.averageRating ?? null,
+          wikipediaUrl: wiki?.wikipediaUrl ?? prevEntry?.wikipediaUrl ?? null,
+          fetchedAt: nowIso,
+        };
+      }),
+      300,
+    );
+  }
+
+  console.log(
+    `✓ 作品メタデータ同期 (Wikipedia JP + Kitsu): 対象=${candidates.length} / 新規取得=${batch.length} (wiki=${wikiHits}, kitsu=${kitsuHits}) / 累計キャッシュ=${Object.keys(merged).length}件`,
+  );
+  return merged;
+}
+
 console.log(`商用安全アニメデータ同期開始 (UA: ${ANIME_BOT_USER_AGENT})`);
 const [annict, syoboi, netflix, niconico, kitsu, youtubePvCache] = await Promise.all([
   syncAnnict(),
@@ -251,6 +398,11 @@ const [annict, syoboi, netflix, niconico, kitsu, youtubePvCache] = await Promise
   syncYoutubePvCache(),
 ]);
 
+const workProfiles = await syncWorkProfiles(
+  { annict, syoboi, netflix, niconico, kitsu, youtubePvCache },
+  prev.workProfiles ?? {},
+);
+
 writeSnapshot(snapshotPath, {
   fetchedAt: nowIso,
   annict,
@@ -259,5 +411,6 @@ writeSnapshot(snapshotPath, {
   niconico,
   kitsu,
   youtubePvCache,
+  workProfiles,
 });
 console.log('商用安全アニメデータ同期完了 → src/data/liveAnimeSourcesSnapshot.json');

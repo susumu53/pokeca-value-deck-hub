@@ -26,6 +26,15 @@ const blogUrl =
 
 const FALLBACK_CATEGORY_MAP: Record<string, string> = {
   市況レポート: `${blogUrl.replace(/\/+$/, '')}/archives/cat_281281.html`,
+  今期アニメランキング: `${blogUrl.replace(/\/+$/, '')}/archives/cat_291564.html`,
+  配信人気ゲーム: `${blogUrl.replace(/\/+$/, '')}/archives/cat_291565.html`,
+  アニメ最新ニュース: `${blogUrl.replace(/\/+$/, '')}/archives/cat_291603.html`,
+  アニメ配信・放送ガイド: `${blogUrl.replace(/\/+$/, '')}/archives/cat_291604.html`,
+  アニメ話題・トレンド: `${blogUrl.replace(/\/+$/, '')}/archives/cat_291605.html`,
+  隠れた名作・面白いゲーム: `${blogUrl.replace(/\/+$/, '')}/archives/cat_291606.html`,
+  やってみたい新作・体験版: `${blogUrl.replace(/\/+$/, '')}/archives/cat_291607.html`,
+  週次トレンドまとめ: `${blogUrl.replace(/\/+$/, '')}/archives/cat_291608.html`,
+  ポケモン: `${blogUrl.replace(/\/+$/, '')}/archives/cat_291610.html`,
 };
 
 async function fetchCategoryMap(): Promise<Record<string, string>> {
@@ -105,7 +114,7 @@ async function main(): Promise<void> {
   const affiliateConfig = loadAffiliateConfig(rootDir);
   const globalNavHtml = buildGlobalNavMenuHtml(categoryMap, blogUrl, cardThumbMap);
   const mobileNavHtml = buildMobileHeaderMenuHtml(categoryMap, blogUrl);
-  const affiliateWidgetHtml = buildAffiliateSidebarWidgetHtml(affiliateConfig);
+  const affiliateWidgetHtml = buildAffiliateSidebarWidgetHtml(affiliateConfig, blogUrl);
   const customCss = buildBlogCustomCss();
 
   const globalNavPath = path.join(templatesDir, 'global_nav_menu.html');

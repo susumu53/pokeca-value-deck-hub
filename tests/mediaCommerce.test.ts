@@ -3,7 +3,10 @@ import { EMPTY_AFFILIATE_CONFIG, getMediaBuybackAffiliateOffers } from '@/blog/a
 import {
   buildAnimeCommerceQueries,
   GAME_COMMERCE_SPECS,
+  inferAnimeProductBadge,
+  isProductRelevantToWork,
   selectBestCommerceHit,
+  selectMultipleCommerceHits,
 } from '@/lib/mediaCommerceCore.mjs';
 
 describe('mediaCommerceCore and media buyback affiliate helpers', () => {
@@ -169,5 +172,54 @@ describe('mediaCommerceCore and media buyback affiliate helpers', () => {
       'cardbell',
     ]);
     expect(getMediaBuybackAffiliateOffers(EMPTY_AFFILIATE_CONFIG, 'cross')).toEqual([]);
+  });
+
+  it('infers accurate anime product badges and filters out unrelated works in galleries', () => {
+    expect(inferAnimeProductBadge('新品 / ライトノベル / 薬屋のひとりごと (全16冊)', '原作コミック')).toBe(
+      '原作ノベル',
+    );
+    expect(inferAnimeProductBadge('薬屋のひとりごと (1-17巻 最新刊) コミック', '関連商品')).toBe(
+      '原作コミック',
+    );
+    expect(inferAnimeProductBadge('薬屋のひとりごと Blu-ray BOX', '関連商品')).toBe(
+      'Blu-ray・円盤',
+    );
+    expect(inferAnimeProductBadge('猫猫 スケールフィギュア', '関連商品')).toBe('フィギュア');
+
+    expect(isProductRelevantToWork('薬屋のひとりごと 全16冊', '薬屋のひとりごと')).toBe(true);
+    expect(
+      isProductRelevantToWork('リゼロ Re:ゼロから始める異世界生活 全47冊', '薬屋のひとりごと'),
+    ).toBe(false);
+
+    const gallery = selectMultipleCommerceHits(
+      [
+        {
+          name: 'リゼロ Re:ゼロから始める異世界生活 全47冊',
+          url: 'https://store.shopping.yahoo.co.jp/shop/rezero.html',
+          price: 38456,
+          exImage: { url: 'https://item-shopping.c.yimg.jp/i/l/shop_rezero' },
+        },
+        {
+          name: '新品 / ライトノベル / 薬屋のひとりごと (全16冊)',
+          url: 'https://store.shopping.yahoo.co.jp/shop/kusuriya_ln.html',
+          price: 13772,
+          exImage: { url: 'https://item-shopping.c.yimg.jp/i/l/shop_kusuriya_ln' },
+        },
+      ],
+      {
+        id: 'work-kusuriya',
+        pillar: 'anime',
+        badge: '原作コミック',
+        query: '薬屋のひとりごと コミック',
+        amazonKeyword: '薬屋のひとりごと コミック',
+        workTitle: '薬屋のひとりごと',
+        workKey: '薬屋のひとりごと',
+      },
+      (u) => u,
+      3,
+    );
+    expect(gallery).toHaveLength(1);
+    expect(gallery[0].title).toContain('薬屋のひとりごと');
+    expect(gallery[0].badge).toBe('原作ノベル');
   });
 });

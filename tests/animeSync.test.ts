@@ -1,17 +1,23 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
   ANIME_BOT_USER_AGENT,
+  cleanWikipediaSummary,
   extractAnimeTitleFromVideoTitle,
   fetchWithRetryBackoff,
   filterNetflixJapanRows,
+  isFreeOfficialAnimePvCandidate,
+  mapKitsuCategoriesToJapanese,
   parseAnimeYoutubePvRss,
   parseKitsuTrending,
+  parseKitsuWorkSearch,
   parseNetflixTsv,
   parseNiconicoSnapshot,
   parseSyoboiRssJson,
+  parseWikipediaSummaryPayload,
   purgeExpiredYoutubeCache,
   runSerialWithDelay,
   sanitizeAnnictWorks,
+  scoreAnimeYoutubePvEntry,
 } from '@/lib/animeSync';
 
 describe('animeSyncCore (compliant anime sources)', () => {
@@ -198,13 +204,45 @@ describe('animeSyncCore (compliant anime sources)', () => {
     expect(kept.map((e) => e.videoId)).toEqual(['new12345678']);
   });
 
-  it('parses official anime YouTube PV RSS entries and extracts work titles', () => {
+  it('parses official anime YouTube PV RSS entries, extracts work titles cleanly, and rejects non-PV noise', () => {
     expect(
       extractAnimeTitleFromVideoTitle('『ファントムバスターズ』キャラクター解禁PV【CV.花江夏樹】'),
     ).toBe('ファントムバスターズ');
     expect(
       extractAnimeTitleFromVideoTitle('「もう一つお願いが……」『惚れ魔女』第12話'),
     ).toBe('惚れ魔女');
+    expect(
+      extractAnimeTitleFromVideoTitle('『#薬屋のひとりごと』第3期好評放送＆配信中✨'),
+    ).toBe('薬屋のひとりごと');
+    expect(
+      extractAnimeTitleFromVideoTitle('TVアニメ『探偵はもう、死んでいる。Season2』本PV'),
+    ).toBe('探偵はもう、死んでいる。Season2');
+    // Must NOT extract dialogue or event names from corner brackets without anime prefix
+    expect(
+      extractAnimeTitleFromVideoTitle('【第24話】「あらあらまあまあ♪」｜TVアニメ帰還者'),
+    ).toBeUndefined();
+    expect(
+      extractAnimeTitleFromVideoTitle('「冬のクリスマスパーティー」ボイスドラマ'),
+    ).toBeUndefined();
+    expect(
+      extractAnimeTitleFromVideoTitle('TVアニメ「骨ドラゴンのマナ娘」イブの日記念動画'),
+    ).toBe('骨ドラゴンのマナ娘');
+
+    // Free official PV filter checks
+    expect(isFreeOfficialAnimePvCandidate('『カグラバチ』TVアニメ化記念PV')).toBe(true);
+    expect(isFreeOfficialAnimePvCandidate('『チェンソーマン』ティザーPV③')).toBe(true);
+    expect(isFreeOfficialAnimePvCandidate('【第1話無料】TVアニメ『テスト』公式配信')).toBe(true);
+    expect(isFreeOfficialAnimePvCandidate('【てつりょー！】活動日誌 Vol.9 聖地巡礼編 後編')).toBe(false);
+    expect(isFreeOfficialAnimePvCandidate('アニメ『こちら葛飾区亀有公園前派出所』の発見')).toBe(false);
+    expect(isFreeOfficialAnimePvCandidate('TVアニメ『X』第12話アフタートーク')).toBe(false);
+    expect(isFreeOfficialAnimePvCandidate('映画『Y』Blu-ray発売まであと1日 予約受付中')).toBe(false);
+    expect(isFreeOfficialAnimePvCandidate('2027年ライブビューイング コメント映像')).toBe(false);
+    expect(isFreeOfficialAnimePvCandidate('名場面切り抜き #shorts TVアニメ')).toBe(false);
+    expect(
+      scoreAnimeYoutubePvEntry({ title: '『A』本予告PV', matchedTitle: 'A' }),
+    ).toBeGreaterThan(
+      scoreAnimeYoutubePvEntry({ title: 'TVアニメ『A』好評放送中', matchedTitle: 'A' }),
+    );
 
     const sampleXml = `<?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns:yt="http://www.youtube.com/xml/schemas/2015">
@@ -219,11 +257,93 @@ describe('animeSyncCore (compliant anime sources)', () => {
     <title>NBCUniversal のライブ配信</title>
     <published>2026-12-22T09:00:00+00:00</published>
   </entry>
+  <entry>
+    <yt:videoId>Bpu1EkNG-FU</yt:videoId>
+    <title>【てつりょー！】活動日誌 Vol.9 松浦鉄道 聖地巡礼編 後編</title>
+    <published>2026-12-22T08:00:00+00:00</published>
+  </entry>
 </feed>`;
     const parsed = parseAnimeYoutubePvRss(sampleXml, 'Fallback', '2026-12-24T12:00:00Z');
     expect(parsed).toHaveLength(1);
     expect(parsed[0].videoId).toBe('6YFTcrZqAVU');
     expect(parsed[0].matchedTitle).toBe('ファントムバスターズ');
     expect(parsed[0].channelTitle).toBe('TOHO animation チャンネル');
+  });
+
+  it('maps Kitsu categories to Japanese, cleans Wikipedia summaries, and parses work metadata', () => {
+    expect(
+      mapKitsuCategoriesToJapanese([
+        'Historical',
+        'China',
+        'Mystery',
+        'Detective',
+        'Maid',
+        'Drama',
+        'Comedy',
+      ]),
+    ).toEqual(['歴史', 'ミステリー', '推理', 'ドラマ']);
+
+    expect(cleanWikipediaSummary('これは曖昧さ回避のためのページです。')).toBeNull();
+    expect(
+      cleanWikipediaSummary(
+        '『薬屋のひとりごと』は、日向夏による日本のライトノベル。後宮を舞台に薬師の少女が難事件を解決していく。非常に長い説明がさらに続いていきます。さらに補足情報がここに入ります。',
+        60,
+      ),
+    ).toBe('『薬屋のひとりごと』は、日向夏による日本のライトノベル。後宮を舞台に薬師の少女が難事件を解決していく。');
+
+    const wiki = parseWikipediaSummaryPayload({
+      type: 'standard',
+      extract: '『フールナイト』は、安田佳澄による日本の漫画作品。',
+      content_urls: { desktop: { page: 'https://ja.wikipedia.org/wiki/フールナイト' } },
+    });
+    expect(wiki?.jaSummary).toContain('安田佳澄');
+    expect(wiki?.wikipediaUrl).toContain('ja.wikipedia.org');
+
+    const kitsuWork = parseKitsuWorkSearch(
+      {
+        data: [
+          {
+            id: '49029',
+            attributes: {
+              canonicalTitle: 'Seitokai ni mo Ana wa Aru! PV',
+              titles: { ja_jp: '生徒会にも穴はある！ PV' },
+              subtype: 'ONA',
+              episodeCount: 1,
+              status: 'finished',
+            },
+            relationships: { categories: { data: [] } },
+          },
+          {
+            id: '49877',
+            attributes: {
+              canonicalTitle: 'Seitokai ni mo Ana wa Aru!',
+              titles: { ja_jp: '生徒会にも穴はある！' },
+              subtype: 'TV',
+              episodeCount: 12,
+              status: 'current',
+              startDate: '2026-10-04',
+              averageRating: '79.5',
+            },
+            relationships: {
+              categories: {
+                data: [
+                  { type: 'categories', id: '1' },
+                  { type: 'categories', id: '2' },
+                ],
+              },
+            },
+          },
+        ],
+        included: [
+          { type: 'categories', id: '1', attributes: { title: 'Slice of Life' } },
+          { type: 'categories', id: '2', attributes: { title: 'Comedy' } },
+        ],
+      },
+      '生徒会にも穴はある！',
+    );
+    expect(kitsuWork).not.toBeNull();
+    expect(kitsuWork?.subtype).toBe('TV');
+    expect(kitsuWork?.episodeCount).toBe(12);
+    expect(kitsuWork?.genres).toEqual(['日常', 'コメディ']);
   });
 });

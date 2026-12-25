@@ -9,6 +9,7 @@ import {
 } from '../src/lib/animeSyncCore.mjs';
 import {
   aggregateTwitchStreamsAnonymously,
+  isNonGameYoutubeEntry,
   parseYoutubeChannelRssXml,
   purgeExpiredYoutubeStreamerItems,
   sanitizeTwitchClips,
@@ -148,8 +149,10 @@ async function syncYoutubeStandalone(extraSteamTitles) {
       });
       for (const item of parsed) {
         item.matchedGame = matchGameTitleFromText(item.title, extraSteamTitles);
+        if (!isNonGameYoutubeEntry(item.title, item.url, item.matchedGame)) {
+          freshItems.push(item);
+        }
       }
-      freshItems.push(...parsed);
       okCount += 1;
     } catch {
       // Skip failing individual channel gracefully

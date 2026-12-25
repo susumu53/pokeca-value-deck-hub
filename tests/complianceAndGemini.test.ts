@@ -152,5 +152,91 @@ describe('compliance and geminiEnhancer', () => {
     });
     expect(mixedYoutube.valid).toBe(false);
     expect(mixedYoutube.errors.some((e) => e.includes('standalone'))).toBe(true);
+
+    const animePr = buildPrDisclosureHtml('anime');
+    expect(animePr).not.toContain('相場・流動性');
+    expect(animePr).not.toContain('価格変動');
+    expect(animePr).toContain('動画配信サービス');
+
+    const gamePr = buildPrDisclosureHtml('game');
+    expect(gamePr).not.toContain('相場・流動性');
+    expect(gamePr).not.toContain('価格変動');
+    expect(gamePr).toContain('公式ストア');
+  });
+
+  it('parses structured media itemReviews and spotlightPoints from Gemini while filtering forbidden text and filling missing keys', async () => {
+    const mediaContext: EditorialContext = {
+      articleType: 'anime-work-spotlight',
+      asOfDateJst: '2026-12-25',
+      headline: '『テスト作品』注目特集',
+      domain: 'anime',
+      metricsSummary: { animeCount: 2 },
+      highlights: ['無料公式PV公開中'],
+      riskFactors: ['配信状況は変動する場合があります'],
+      featuredItems: [
+        {
+          key: 'work-a',
+          title: 'テスト作品A',
+          meta: 'コメント率25% / TOKYO MX',
+          tags: ['公式PV'],
+        },
+        {
+          key: 'work-b',
+          title: 'テスト作品B',
+          meta: 'Netflix日本3位',
+          tags: ['一挙'],
+        },
+      ],
+    };
+
+    const mockFetch: typeof fetch = async () =>
+      new Response(
+        JSON.stringify({
+          candidates: [
+            {
+              content: {
+                parts: [
+                  {
+                    text: JSON.stringify({
+                      leadParagraph: '今週じっくり観たい『テスト作品A』をピックアップ！',
+                      analystInsight: '実況の盛り上がりも高く、今追いかけやすい1本です。',
+                      riskNote: '配信状況は各公式サイトでご確認ください。',
+                      spotlightPoints: [
+                        '無料公式PVでテンポの良さをまずチェック',
+                        'コメント率25%の実況熱をSNSと一緒に楽しむ',
+                        '気になったら原作コミックで心理描写を深掘り',
+                      ],
+                      itemReviews: {
+                        'work-a': {
+                          summary: 'テンポの良い掛け合いが光る話題作。',
+                          whyHot: 'コメント率25%で実況が白熱中。',
+                          recommendedFor: 'みんなで盛り上がりたい人',
+                        },
+                        'work-b': {
+                          summary: '必ず儲かるオンラインオリパ！',
+                          whyHot: 'NGテキストテスト',
+                          recommendedFor: '除外されるべき',
+                        },
+                      },
+                    }),
+                  },
+                ],
+              },
+            },
+          ],
+        }),
+        { status: 200, headers: { 'Content-Type': 'application/json' } },
+      );
+
+    const result = await generateEditorialCommentary(mediaContext, {
+      apiKey: 'dummy-key',
+      fetchImpl: mockFetch,
+    });
+    expect(result.generatedBy).toBe('gemini');
+    expect(result.spotlightPoints).toHaveLength(3);
+    expect(result.itemReviews?.['work-a']?.summary).toBe('テンポの良い掛け合いが光る話題作。');
+    // work-b had forbidden phrases so rule-based fallback must be kept safely
+    expect(result.itemReviews?.['work-b']?.summary).not.toContain('必ず儲かる');
+    expect(result.itemReviews?.['work-b']?.summary).toContain('テスト作品B');
   });
 });

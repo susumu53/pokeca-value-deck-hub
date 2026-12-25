@@ -8,18 +8,24 @@ import {
 } from '@/types/animeGame';
 import {
   ANIME_BOT_USER_AGENT,
+  cleanWikipediaSummary as cleanWikiCore,
   extractAnimeTitleFromVideoTitle as extractAnimeTitleCore,
   fetchWithRetryBackoff as fetchRetryCore,
   filterNetflixJapanRows as filterJpCore,
+  isFreeOfficialAnimePvCandidate as isFreePvCore,
+  mapKitsuCategoriesToJapanese as mapKitsuCatsCore,
   parseAnimeYoutubePvRss as parseAnimeYtRssCore,
   parseKitsuTrending as parseKitsuCore,
+  parseKitsuWorkSearch as parseKitsuWorkSearchCore,
   parseNetflixTsv as parseNetflixCore,
   parseNiconicoSnapshot as parseNicoCore,
   parseSyoboiRssJson as parseSyoboiCore,
+  parseWikipediaSummaryPayload as parseWikiSummaryCore,
   purgeExpiredYoutubeCache as purgeYtCore,
   resolveCurrentAnnictSeason as resolveSeasonCore,
   runSerialWithDelay as runSerialCore,
   sanitizeAnnictWorks as sanitizeAnnictCore,
+  scoreAnimeYoutubePvEntry as scorePvCore,
 } from '@/lib/animeSyncCore.mjs';
 
 export { ANIME_BOT_USER_AGENT };
@@ -94,6 +100,17 @@ export function resolveCurrentAnnictSeason(now: Date = new Date()): string {
   return resolveSeasonCore(now) as string;
 }
 
+export function isFreeOfficialAnimePvCandidate(
+  videoTitle: string,
+  channelTitle = '',
+): boolean {
+  return isFreePvCore(videoTitle, channelTitle) as boolean;
+}
+
+export function scoreAnimeYoutubePvEntry(entry: Partial<YoutubePvCacheEntry>): number {
+  return scorePvCore(entry) as number;
+}
+
 export function extractAnimeTitleFromVideoTitle(videoTitle: string): string | undefined {
   return extractAnimeTitleCore(videoTitle) as string | undefined;
 }
@@ -110,4 +127,41 @@ export function parseAnimeYoutubePvRss(
     fetchedAtIso,
     maxEntries,
   ) as YoutubePvCacheEntry[];
+}
+
+export function mapKitsuCategoriesToJapanese(categories: unknown[], maxCount = 4): string[] {
+  return mapKitsuCatsCore(categories, maxCount) as string[];
+}
+
+export function cleanWikipediaSummary(extract: string, maxChars = 150): string | null {
+  return cleanWikiCore(extract, maxChars) as string | null;
+}
+
+export function parseWikipediaSummaryPayload(
+  payload: unknown,
+): { jaSummary: string; wikipediaUrl: string | null } | null {
+  return parseWikiSummaryCore(payload) as { jaSummary: string; wikipediaUrl: string | null } | null;
+}
+
+export function parseKitsuWorkSearch(
+  payload: unknown,
+  targetTitle = '',
+): {
+  title: string;
+  genres: string[];
+  episodeCount: number | null;
+  status: string | null;
+  startDate: string | null;
+  subtype: string | null;
+  averageRating: number | null;
+} | null {
+  return parseKitsuWorkSearchCore(payload, targetTitle) as {
+    title: string;
+    genres: string[];
+    episodeCount: number | null;
+    status: string | null;
+    startDate: string | null;
+    subtype: string | null;
+    averageRating: number | null;
+  } | null;
 }

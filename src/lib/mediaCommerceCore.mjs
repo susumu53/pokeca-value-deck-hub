@@ -230,6 +230,7 @@ export function extractCleanDisplayTitle(rawTitle) {
     .replace(/\b\d+(st|nd|rd|th)\s+season\b.*$/i, '')
     .replace(/[:：]?\s*(season|シーズン)\s*\d+.*$/i, '')
     .replace(/[～~][^～~]*[～~]\s*$/g, '')
+    .replace(/[\s(（\[【]+$/g, '')
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -291,6 +292,32 @@ export function buildSpotlightWorkTargets(animeSources = {}, maxWorks = 8) {
   }));
 }
 
+export function inferAnimeProductBadge(productTitle, fallbackBadge = '関連商品') {
+  const t = String(productTitle ?? '');
+  if (/ライトノベル|ノベル|小説|文庫/i.test(t)) return '原作ノベル';
+  if (/Blu-ray|ブルーレイ|DVD|円盤|BOX/i.test(t)) return 'Blu-ray・円盤';
+  if (/フィギュア|ねんどろいど|figma|プラモデル/i.test(t)) return 'フィギュア';
+  if (/設定資料|画集|イラスト集|ファンブック|ガイドブック/i.test(t)) return '設定資料・公式本';
+  if (/アクリル|アクスタ|キーホルダー|ぬいぐるみ|クリアファイル|グッズ/i.test(t)) return '関連グッズ';
+  if (/コミック|漫画|全巻/i.test(t)) return '原作コミック';
+  return fallbackBadge;
+}
+
+export function isProductRelevantToWork(productTitle, workTitle) {
+  const workKey = normalizeAnimeWorkKey(workTitle);
+  if (!workKey || workKey.length < 2) return true;
+  const prodKey = normalizeAnimeWorkKey(productTitle);
+  if (!prodKey) return false;
+  if (prodKey.includes(workKey)) return true;
+  if (workKey.length >= 8 && prodKey.includes(workKey.slice(0, 6))) return true;
+  const tokens = String(workTitle ?? '')
+    .normalize('NFKC')
+    .split(/[\s\u3000・:：\-ー_!！?？「」『』()（）.,/／]+/)
+    .map((tok) => normalizeAnimeWorkKey(tok))
+    .filter((tok) => tok.length >= 4 && /[\u3040-\u30ff\u3400-\u9fff]/.test(tok));
+  return tokens.some((tok) => prodKey.includes(tok));
+}
+
 export function selectMultipleCommerceHits(
   hits,
   spec,
@@ -313,16 +340,19 @@ export function selectMultipleCommerceHits(
     if (spec.pillar === 'anime') {
       if (EXCLUDED_ANIME_HIT_PATTERN.test(title)) continue;
       if (priceYen < 450) continue;
+      if (spec.workTitle && !isProductRelevantToWork(title, spec.workTitle)) continue;
     }
     const shortTitleKey = title.slice(0, 22).toLowerCase();
     if (seenImages.has(imageUrl) || seenTitles.has(shortTitleKey)) continue;
     seenImages.add(imageUrl);
     seenTitles.add(shortTitleKey);
 
+    const badge = spec.pillar === 'anime' ? inferAnimeProductBadge(title, spec.badge) : spec.badge;
+
     results.push({
       id: `${spec.id}-${results.length + 1}`,
       pillar: spec.pillar,
-      badge: spec.badge,
+      badge,
       query: spec.query,
       title: title.length > 64 ? `${title.slice(0, 63)}…` : title,
       priceYen,
@@ -354,15 +384,18 @@ export function selectBestCommerceHit(hits, spec, wrapYahooUrl = (u) => u) {
       if (spec.id === 'anime-figure' && priceYen < 1500) continue;
       if (spec.id === 'anime-bluray' && priceYen < 1500) continue;
       if (spec.id !== 'anime-goods-acrylic' && priceYen < 450) continue;
+      if (spec.workTitle && !isProductRelevantToWork(title, spec.workTitle)) continue;
     }
     if (spec.id === 'nvme-ssd' && priceYen < 5000) continue;
     if (spec.id === 'gaming-monitor' && priceYen < 8000) continue;
     if ((spec.id === 'switch-software' || spec.id === 'ps5-software') && priceYen < 1500) continue;
 
+    const badge = spec.pillar === 'anime' ? inferAnimeProductBadge(title, spec.badge) : spec.badge;
+
     return {
       id: spec.id,
       pillar: spec.pillar,
-      badge: spec.badge,
+      badge,
       query: spec.query,
       title: title.length > 64 ? `${title.slice(0, 63)}…` : title,
       priceYen,
