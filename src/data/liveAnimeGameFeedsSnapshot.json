@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-24T17:36:19.115Z",
+  "fetchedAt": "2026-12-25T02:55:32.637Z",
   "sourceCount": 11,
   "statuses": [
     {
@@ -83,22 +83,166 @@
   ],
   "animeItems": [
     {
-      "sourceId": "gnews-anime-new",
-      "sourceName": "Googleニュース（アニメ新作）",
+      "sourceId": "animeanime",
+      "sourceName": "アニメ！アニメ！",
       "sourceCategory": "anime",
-      "title": "【冬アニメ番組表】全国無料「BS日テレ」は新作を13作品も放送！特に異世界、転生、令嬢モノを多数用意 - オタク総研",
-      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5iNnNreDJHY3pOOWhfZ0k2aU5Xb21TRnNiM0lGOWduZ2FERUV5aHFUZnRtbU16Q2h1UHFFVnJNNjZYMjU3c1RRVzJkWQ?oc=5",
-      "publishedAt": "2026-12-24T16:59:22.000Z",
-      "summary": "【冬アニメ番組表】全国無料「BS日テレ」は新作を13作品も放送！特に異世界、転生、令嬢モノを多数用意 &nbsp;&nbsp; オタク総研"
+      "title": "「ムーミン」ニョロニョロが文字に!? リトルミイやスナフキンも♪ 1分ごとに絵柄が変わる「パタパタクロック」登場 全84枚のフリップパネルに注目",
+      "link": "https://animeanime.jp/article/2026/12/25/105952.html",
+      "publishedAt": "2026-12-25T02:50:02.000Z",
+      "summary": "『ムーミン』より、時計ブランド「TWEMCO」とコラボレーションしたパタパタクロックが登場。全84枚のオリジナルフリップパネルを採用し、1分ごとにムーミンの物語に登場するキャラクターやアイコンが現れる。"
+    },
+    {
+      "sourceId": "animeanime",
+      "sourceName": "アニメ！アニメ！",
+      "sourceCategory": "anime",
+      "title": "「ガンダム」ハロの“まめぐい＆枡”が迎春限定で登場！「かまわぬ」とのコラボアイテムが元旦発売",
+      "link": "https://animeanime.jp/article/2026/12/25/105951.html",
+      "publishedAt": "2026-12-25T02:36:10.000Z",
+      "summary": "『機動戦士ガンダム』より、手ぬぐい・和雑貨を展開する「かまわぬ」とのコラボレーションアイテムが登場。店頭では2027年1月1日より順次発売、「プレミアムバンダイ」では2026年12月25日13時より予約販売を開始する。"
+    },
+    {
+      "sourceId": "animeanime",
+      "sourceName": "アニメ！アニメ！",
+      "sourceCategory": "anime",
+      "title": "「Zガンダム」がROBOT魂に登場！ パーツの差し換えでウェイブライダーへの変形＆劇場版クライマックスシーンの再現も可能♪",
+      "link": "https://animeanime.jp/article/2026/12/25/105950.html",
+      "publishedAt": "2026-12-25T02:00:03.000Z",
+      "summary": "「ROBOT魂 ＜SIDE MS＞ MSZ-006 Zガンダム ver. A.N.I.M.E.」が、2026年12月26日に発売される。こちらは一般店頭販売商品となっており、メーカー希望小売価格は11,000円（税込）だ。"
+    },
+    {
+      "sourceId": "gnews-anime-season",
+      "sourceName": "Googleニュース（今期・映画アニメ）",
+      "sourceCategory": "anime",
+      "title": "「みいちゃんと山田さん」アニメ化 今後は？ プロはどう見る？ #エキスパートトピ（河村鳴紘） - エキスパート - Yahoo!ニュース",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOSFplMzZ2c1VhQ2g5NG9iWjNGZU9JQkZHQklrM1V5TUkzdFlkWXlXWmN5VVQ0U1pwa2lnSEx2Y25UM0VtYi1CRmpWemlaZExkTlI5X3E5alMweGNWaGExSVVrZzg5Y2RKR0UtQ1NxWDc3WjRsT0Q0R1ZWMlU0TWJDVmtCbUxITTlo?oc=5",
+      "publishedAt": "2026-12-25T01:00:57.000Z",
+      "summary": "「みいちゃんと山田さん」アニメ化 今後は？ プロはどう見る？ #エキスパートトピ（河村鳴紘） - エキスパート &nbsp;&nbsp; Yahoo!ニュース"
+    },
+    {
+      "sourceId": "animeanime",
+      "sourceName": "アニメ！アニメ！",
+      "sourceCategory": "anime",
+      "title": "「モンチッチ」リュック型ミニポーチ付き保冷ランチトートが登場♪ ブラック＆ブラウンの2色展開",
+      "link": "https://animeanime.jp/article/2026/12/25/105949.html",
+      "publishedAt": "2026-12-25T01:00:03.000Z",
+      "summary": "「モンチッチ」より、リュック型ミニポーチ付きの保冷ランチトートバッグが登場。スケーターから、ブラックとブラウンの2色展開で発売される。"
+    },
+    {
+      "sourceId": "animeanime",
+      "sourceName": "アニメ！アニメ！",
+      "sourceCategory": "anime",
+      "title": "アニメ「ちいかわ」1月5日より新エピソードが放送再開！ 初回は新年を彩る“甘酒／酒まんじゅう回”をお届け",
+      "link": "https://animeanime.jp/article/2026/12/25/105948.html",
+      "publishedAt": "2026-12-25T00:45:03.000Z",
+      "summary": "TVアニメ『ちいかわ』が、2027年1月5日より通常放送を再開することがわかった。約3ヶ月間のリバイバル放送を経た新年最初の放送では、ほっこり心あたたまる「甘酒／酒まんじゅう回」を届ける。"
+    },
+    {
+      "sourceId": "animeanime",
+      "sourceName": "アニメ！アニメ！",
+      "sourceCategory": "anime",
+      "title": "「カイジ 人生逆転ゲーム」の配信はどこで見れる？見放題のサブスクとレンタルを比較",
+      "link": "https://animeanime.jp/article/2026/12/25/105947.html",
+      "publishedAt": "2026-12-25T00:31:12.000Z",
+      "summary": "『カイジ 人生逆転ゲーム』の配信はどこで見れる？U-NEXTやNetflixなど見放題のサブスクと、レンタルできるサービスの料金を比較しました。あらすじや見どころ、藤原竜也ほかキャスト、金曜ロードショーの放送日も紹介します。"
+    },
+    {
+      "sourceId": "animeanime",
+      "sourceName": "アニメ！アニメ！",
+      "sourceCategory": "anime",
+      "title": "「シティーハンター」アニメの配信はどこで見れる？全話見放題のサブスクと見る順番を調査",
+      "link": "https://animeanime.jp/article/2026/12/25/105946.html",
+      "publishedAt": "2026-12-25T00:28:19.000Z",
+      "summary": "『シティーハンター』のアニメの配信状況を主要な動画配信サービスで調査しました。TVアニメ4シリーズ・全140話を見放題で視聴できるサブスクや、Netflix・Amazonプライムビデオの対応、見る順番、声優、劇場版の配信先も紹介します。"
+    },
+    {
+      "sourceId": "animeanime",
+      "sourceName": "アニメ！アニメ！",
+      "sourceCategory": "anime",
+      "title": "「同居している剣聖の女師匠が可愛すぎて毎日幸せです」の配信はいつから？どこで見れるか解説",
+      "link": "https://animeanime.jp/article/2026/12/25/105945.html",
+      "publishedAt": "2026-12-25T00:26:04.000Z",
+      "summary": "TVアニメ『同居している剣聖の女師匠が可愛すぎて毎日幸せです』の配信はいつから、どこで見れるのかを解説します。DMM TVやU-NEXTなど14サービスの配信予定と料金、放送日、声優、主題歌、原作漫画の巻数もまとめました。"
+    },
+    {
+      "sourceId": "animeanime",
+      "sourceName": "アニメ！アニメ！",
+      "sourceCategory": "anime",
+      "title": "「すだちの魔王城」の配信はいつから？アニメの放送日とどこで見れるかを解説",
+      "link": "https://animeanime.jp/article/2026/12/25/105944.html",
+      "publishedAt": "2026-12-25T00:24:20.000Z",
+      "summary": "TVアニメ『すだちの魔王城』の配信はいつから、どこで見れるのかをまとめました。公式サイトが告知した放送日と先行配信の予定を14の動画サービスで比較し、料金やお試し期間も紹介します。あらすじや声優、主題歌、原作漫画の情報もわかります。"
     },
     {
       "sourceId": "gnews-anime-new",
       "sourceName": "Googleニュース（アニメ新作）",
       "sourceCategory": "anime",
-      "title": "『僕のヒーローアカデミア』完全新作映画の制作決定！ 漫画でもアニメでも描かれなかった“その後”とは？ - TRILL",
-      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5SajFMSjlQU3pXazlkYXVvZm9OUHlScW9RbTMxSG5iQVdwVW9oZ0xkQUxGazNvMWt6SURMTi14Z3pRbHo4T1RxM0tETTJBNE0?oc=5",
-      "publishedAt": "2026-12-24T16:50:00.000Z",
-      "summary": "『僕のヒーローアカデミア』完全新作映画の制作決定！ 漫画でもアニメでも描かれなかった“その後”とは？ &nbsp;&nbsp; TRILL"
+      "title": "アニメ『ちいかわ』2027年1月5日より新作放送再開！ 初回は「甘酒／酒まんじゅう回」でほっこりお正月ムード - 玩具人 TOY PEOPLE",
+      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE0tSVp5dUhtWjZ4YnBBckpUX3g2RlRXNmlaazJjTEFnQmFyZXFmR09kN0E0UGI1YVQ3UUxiX1VWMFA4T19YcldVc2dLNlQzQjBS?oc=5",
+      "publishedAt": "2026-12-25T00:18:46.000Z",
+      "summary": "アニメ『ちいかわ』2027年1月5日より新作放送再開！ 初回は「甘酒／酒まんじゅう回」でほっこりお正月ムード &nbsp;&nbsp; 玩具人 TOY PEOPLE"
+    },
+    {
+      "sourceId": "gnews-anime-new",
+      "sourceName": "Googleニュース（アニメ新作）",
+      "sourceCategory": "anime",
+      "title": "『ちいかわ』新作アニメ1月5日放送再開へ 新作エピソード初回は「甘酒／酒まんじゅう回」 - Yahoo!ニュース",
+      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5wcE1idEJJeFdCZ2pRVVRmZXNXNy13dGZKNzZ1Zm1wRTFIcWhOQVJic0VpWWNBS0Y0UEZOSzR2VzlqdjdoSmV1RWVnUGZHTE0w?oc=5",
+      "publishedAt": "2026-12-25T00:08:32.000Z",
+      "summary": "『ちいかわ』新作アニメ1月5日放送再開へ 新作エピソード初回は「甘酒／酒まんじゅう回」 &nbsp;&nbsp; Yahoo!ニュース"
+    },
+    {
+      "sourceId": "gnews-anime-season",
+      "sourceName": "Googleニュース（今期・映画アニメ）",
+      "sourceCategory": "anime",
+      "title": "『死神さんは余命半年』TVアニメ化決定！余命宣告を受けた300歳の死神の日常を描く物語が2027年4月カンテレで放送 - ニコニコニュース",
+      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFA0cFg5QkFPNVNsbkdvUFpsRXZrQ2FlZU9DZ3JHbWJhNGdOTi1KUTkxZm9zazE3bE1BNVF3aDNTWlJEWUFic1RaazRGNldwNzY4b0RCbGhGajZMbGdwa3dmLVlhUGlCTE9vMTZnN0J1RDJZYUk?oc=5",
+      "publishedAt": "2026-12-24T23:57:12.000Z",
+      "summary": "『死神さんは余命半年』TVアニメ化決定！余命宣告を受けた300歳の死神の日常を描く物語が2027年4月カンテレで放送 &nbsp;&nbsp; ニコニコニュース"
+    },
+    {
+      "sourceId": "gnews-anime-new",
+      "sourceName": "Googleニュース（アニメ新作）",
+      "sourceCategory": "anime",
+      "title": "『ちいかわ』新作アニメ放送再開へ 来年1月より…初回は甘酒＆酒まんじゅう (2026年12月25日掲載) - ライブドアニュース",
+      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBabERzeHc0aXJLSTNvaGh6MjBPZTFielJaNVNndnhxOHJGcnduSXRwUHA4WEkyZ3FCbV8xWG52ZXlYWXRqWHhpbnpMVWt3c2VjckptNWhKb3M1V2tjOXc?oc=5",
+      "publishedAt": "2026-12-24T23:45:11.000Z",
+      "summary": "『ちいかわ』新作アニメ放送再開へ 来年1月より…初回は甘酒＆酒まんじゅう (2026年12月25日掲載) &nbsp;&nbsp; ライブドアニュース"
+    },
+    {
+      "sourceId": "gnews-anime-new",
+      "sourceName": "Googleニュース（アニメ新作）",
+      "sourceCategory": "anime",
+      "title": "『ちいかわ』新作アニメ1月5日放送再開へ 新作エピソード「甘酒／酒まんじゅう回」場面カット公開 - ｄメニューニュース",
+      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNXzc0V3JTUzJrakRwMzBTblplblVIOXRRSkRnVVh4NTBUZXZIc1lkMnliTFdycTBPNXhfYUthODFMQjVwVlZDSHdDTWNMQ2Y5YVNHMW5WRm9lQ1NhdmxYSHJfR2tzUVByZGFtdVF5MFRnR2hUbkdwN0JHVWR6by1wStIBhgFBVV95cUxPd2l6a29EVV8xR3FjSXdJdVNlX2FDR0FlLWRTbm1UMk9IeWZqdFFsQVFTcTAtbldyX1F4NnU2WVBEcVVQOXFINEp4WHZFVUl5aUVzYUVGTEhWSm1wZ0JNN3UwQVU1R0s3cWFEVFMtRE9aWHlrTXlYeUZweFVUaGZVRGhPZ2tRQQ?oc=5",
+      "publishedAt": "2026-12-24T22:51:34.000Z",
+      "summary": "『ちいかわ』新作アニメ1月5日放送再開へ 新作エピソード「甘酒／酒まんじゅう回」場面カット公開 &nbsp;&nbsp; ｄメニューニュース"
+    },
+    {
+      "sourceId": "gnews-anime-new",
+      "sourceName": "Googleニュース（アニメ新作）",
+      "sourceCategory": "anime",
+      "title": "『ちいかわ』新作アニメ1月5日放送再開へ 新作エピソード「甘酒／酒まんじゅう回」場面カット公開 - オリコンニュース",
+      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE83VVNnb2QwcUxvZzA5Rnp5d3p6dU16RXlETnNMX0JUOGNpXzNOOEdWNlBkSTc4MVlOanF4ZnV5bUd1U2kwcUZrNUFfQnFxNEE?oc=5",
+      "publishedAt": "2026-12-24T22:45:00.000Z",
+      "summary": "『ちいかわ』新作アニメ1月5日放送再開へ 新作エピソード「甘酒／酒まんじゅう回」場面カット公開 &nbsp;&nbsp; オリコンニュース"
+    },
+    {
+      "sourceId": "gnews-anime-season",
+      "sourceName": "Googleニュース（今期・映画アニメ）",
+      "sourceCategory": "anime",
+      "title": "「キリングバイツ」最終28巻が本日発売！ アニメ化もされた獣人バトルマンガが完結熱狂に包まれる蜜獾と媚戌の一戦 - 千葉テレビ放送株式会社",
+      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1nTjRWZ0ZQX1hhQXNuRTh0dkxwWkxBNmUtdTB4TWFoVDlWcHNQVzQzR0Q4Z1ByeW1Qb3luekJHa0E3VV9pWXZobzdCWGpQZnMyaDFnbkoydXFBejRYejYw?oc=5",
+      "publishedAt": "2026-12-24T21:12:49.000Z",
+      "summary": "「キリングバイツ」最終28巻が本日発売！ アニメ化もされた獣人バトルマンガが完結熱狂に包まれる蜜獾と媚戌の一戦 &nbsp;&nbsp; 千葉テレビ放送株式会社"
+    },
+    {
+      "sourceId": "animeanime",
+      "sourceName": "アニメ！アニメ！",
+      "sourceCategory": "anime",
+      "title": "超特急がツムツムにガチ夢中!? 「LINE:ディズニー ツムツム」TVCMが12月25日より公開！ インタビューも到着",
+      "link": "https://animeanime.jp/article/2026/12/25/105943.html",
+      "publishedAt": "2026-12-24T19:00:03.000Z",
+      "summary": "カジュアルパズルゲーム『LINE：ディズニー ツムツム』が13周年！ これを記念したTVCMに超特急が登場。撮影話やインタビューをお届けする。"
     },
     {
       "sourceId": "animeanime",
@@ -137,33 +281,6 @@
       "summary": "格闘マンガの金字塔『刃牙』シリーズが2026年12月24日、KADOKAWAが提供する二次利用の管理・収益分配サービス「CSP（クリエイターサポートプログラム）」を利用し、二次利用ガイドラインを発表した。これにより、同ガイドラインに沿って「YouTube」や「ニコニコ」などでの…"
     },
     {
-      "sourceId": "animeanime",
-      "sourceName": "アニメ！アニメ！",
-      "sourceCategory": "anime",
-      "title": "「ゴジラ×モスラ×メカゴジラ 東京SOS」より「3式機龍」がポスターアート付きで再登場！重武装型、高機動型をパーツ付け替えで再現",
-      "link": "https://animeanime.jp/article/2026/12/24/105940.html",
-      "publishedAt": "2026-12-24T10:45:03.000Z",
-      "summary": "「S.H.MonsterArts 3式機龍（重武装型／高機動型）『ゴジラ×モスラ×メカゴジラ 東京SOS』 -Movie Graphic Plus-」の発売日が2027年1月23日に決定！"
-    },
-    {
-      "sourceId": "animeanime",
-      "sourceName": "アニメ！アニメ！",
-      "sourceCategory": "anime",
-      "title": "「マリッジトキシン」第2期の配信はいつから？放送日と第1期を見放題で見る方法",
-      "link": "https://animeanime.jp/article/2026/12/24/105939.html",
-      "publishedAt": "2026-12-24T10:33:03.000Z",
-      "summary": "TVアニメ『マリッジトキシン』第2期の配信はいつから始まるのか、公式サイトで告知された放送日と配信予定を表で整理しました。放送前に第1期を見放題で見られるサービスの比較、期間限定の無料配信、あらすじや声優、主題歌もまとめて紹介します。"
-    },
-    {
-      "sourceId": "animeanime",
-      "sourceName": "アニメ！アニメ！",
-      "sourceCategory": "anime",
-      "title": "後ろ姿は丸見え…！「To LOVEる」より「古手川唯」がミニスカサンタ衣装でフィギュア化",
-      "link": "https://animeanime.jp/article/2026/12/24/105938.html",
-      "publishedAt": "2026-12-24T10:30:03.000Z",
-      "summary": "「To LOVEる－とらぶる－ダークネス」より、矢吹健太郎先生による「古手川唯」のサンタクロース姿がフィギュア化！"
-    },
-    {
       "sourceId": "gigazine-mixed",
       "sourceName": "GIGAZINE",
       "sourceCategory": "mixed",
@@ -172,69 +289,6 @@
       "publishedAt": "2026-12-24T10:18:00.000Z",
       "category": "ヘッドライン,",
       "summary": "TVアニメ『魔のものたちは企てる』のティザーPVが公開されました。本作は魔のものたちによる「癖(シチュエーション)」探求アニメで、さっそくその片鱗が映像に現れています。 続きを読む..."
-    },
-    {
-      "sourceId": "animeanime",
-      "sourceName": "アニメ！アニメ！",
-      "sourceCategory": "anime",
-      "title": "『ポケモン』30周年一番くじ第2弾が再販！イッシュ～パルデア地方の御三家が集まったカレンダー、ぬいぐるみなど記念グッズ盛りだくさん",
-      "link": "https://animeanime.jp/article/2026/12/24/105937.html",
-      "publishedAt": "2026-12-24T10:15:02.000Z",
-      "summary": "「一番くじ Pokémon 30th ANNIVERSARY vol.2」が2026年12月25日より再販！"
-    },
-    {
-      "sourceId": "animeanime",
-      "sourceName": "アニメ！アニメ！",
-      "sourceCategory": "anime",
-      "title": "2026年も米津玄師は強かった！「IRIS OUT」年間19冠、『薬屋のひとりごと』主題歌はオリコン史上初の10年連続1位 締めくりは特番で？",
-      "link": "https://animeanime.jp/article/2026/12/24/105936.html",
-      "publishedAt": "2026-12-24T10:02:32.000Z",
-      "summary": "米津玄師の『チェンソーマン レゼ篇』主題歌「IRIS OUT」が、2026年の年間チャートで19冠を獲得。『薬屋のひとりごと』劇場版の主題歌「春が灯り」も初週4冠を達成した。"
-    },
-    {
-      "sourceId": "animeanime",
-      "sourceName": "アニメ！アニメ！",
-      "sourceCategory": "anime",
-      "title": "金曜ロードショー、4週連続『ハリー・ポッター』放送！ 1月29日“原点”からスタート",
-      "link": "https://animeanime.jp/article/2026/12/24/105935.html",
-      "publishedAt": "2026-12-24T10:00:03.000Z",
-      "summary": "日本テレビ系金曜ロードショーでは、来年1月29日（金）から4週連続で『ハリー・ポッター』シリーズを放送することが決定した。"
-    },
-    {
-      "sourceId": "animeanime",
-      "sourceName": "アニメ！アニメ！",
-      "sourceCategory": "anime",
-      "title": "「トムとジェリー」ジェリー＆タフィーがふわもこスウェットに！ アクキー付きで全4色【AS KNOW AS plus】",
-      "link": "https://animeanime.jp/article/2026/12/24/105934.html",
-      "publishedAt": "2026-12-24T09:45:02.000Z",
-      "summary": "「トムとジェリー」の人気キャラクターをデザインしたアクリルキーホルダー付きスウェットトレーナーが登場。アパレルブランド「AS KNOW AS plus」から、全4色で発売される。"
-    },
-    {
-      "sourceId": "animeanime",
-      "sourceName": "アニメ！アニメ！",
-      "sourceCategory": "anime",
-      "title": "化物語、偽物語…「〈物語〉シリーズ」過去作10作品が全話無料一挙放送！新作「業物語 かれんオウガ」も大晦日に無料放送【ABEMA】",
-      "link": "https://animeanime.jp/article/2026/12/24/105933.html",
-      "publishedAt": "2026-12-24T09:30:03.000Z",
-      "summary": "「〈物語〉シリーズ」最新作「〈物語〉シリーズ オフ&モンスターシーズン 業物語 かれんオウガ」が、2026年12月31日夜10時よりABEMAで無料放送されるほか、新作の放送を記念して、過去作10作品も12月24日から7日間連続で全話無料一挙放送される。"
-    },
-    {
-      "sourceId": "animeanime",
-      "sourceName": "アニメ！アニメ！",
-      "sourceCategory": "anime",
-      "title": "色気ランジェリーで魅せる大人の表情から、競泳水着のフェチっぽ姿まで♪ 平日はOLの人気コスプレイヤー・ないる、初の本格デジタル写真集「僕だけのないる」「みんなのないる」2冊同時発売",
-      "link": "https://animeanime.jp/article/2026/12/24/105932.html",
-      "publishedAt": "2026-12-24T09:15:03.000Z",
-      "summary": "平日はOLとして働きながら活動する人気コスプレイヤー・ないるさんが、自身初の本格デジタル写真集『僕だけのないる』『みんなのないる』を幻冬舎より2冊同時に発売する。発売日はクリスマスイブの2026年12月24日（木）で、現在予約受付中だ。"
-    },
-    {
-      "sourceId": "animeanime",
-      "sourceName": "アニメ！アニメ！",
-      "sourceCategory": "anime",
-      "title": "「ついにきた！」「ずっと聴いたから嬉しい」―NHK紅白歌合戦で「呪術廻戦 死滅回游」！ King gnuがOP「AIZO」を白組としてパフォーマンス",
-      "link": "https://animeanime.jp/article/2026/12/24/105931.html",
-      "publishedAt": "2026-12-24T09:06:54.000Z",
-      "summary": "年末恒例の音楽番組『第77回NHK紅白歌合戦』が、2026年12月31日の19時20分より放送される。このたび本番組に、白組でKing Gnuが出場することが明らかになった。TVアニメ『呪術廻戦』第3期「死滅回游 前編」でオープニングテーマに起用された「AIZO」を披露する。"
     },
     {
       "sourceId": "gnews-anime-new",
@@ -268,19 +322,19 @@
       "sourceId": "gnews-anime-season",
       "sourceName": "Googleニュース（今期・映画アニメ）",
       "sourceCategory": "anime",
-      "title": "ライトノベル「隻眼・隻腕・隻脚の魔術師」アニメ化企画が進行中（映画.com） - Yahoo!ニュース",
-      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9VejFvZGVXcEVWeEpRQm15M1JqdC1qNFlKMHhELUtaY3dKU0xtNFpUMHBmTk1hRlRiRmtSOXNwbDc0by1qeWFWRU1yS2FBR1h4WEhGRHV6YTJiTXE2UzdORWxBVHpoWXR3dHlrdkl4R19wc1luR2NHaW9JREo3VkU?oc=5",
-      "publishedAt": "2026-12-24T07:00:00.000Z",
-      "summary": "ライトノベル「隻眼・隻腕・隻脚の魔術師」アニメ化企画が進行中（映画.com） &nbsp;&nbsp; Yahoo!ニュース"
-    },
-    {
-      "sourceId": "gnews-anime-season",
-      "sourceName": "Googleニュース（今期・映画アニメ）",
-      "sourceCategory": "anime",
       "title": "ライトノベル「隻眼・隻腕・隻脚の魔術師」アニメ化企画が進行中 - 映画.com",
       "link": "https://news.google.com/rss/articles/CBMiPEFVX3lxTE5PZmxGbXhjd3hfak9UNjNDYUZNbEpwd1U3WEhPUmFDSjg4X3lfOXFvZ05ycklhVXpOWklBYQ?oc=5",
       "publishedAt": "2026-12-24T07:00:00.000Z",
       "summary": "ライトノベル「隻眼・隻腕・隻脚の魔術師」アニメ化企画が進行中 &nbsp;&nbsp; 映画.com"
+    },
+    {
+      "sourceId": "gnews-anime-new",
+      "sourceName": "Googleニュース（アニメ新作）",
+      "sourceCategory": "anime",
+      "title": "【ＢＳ日テレ】2027年1⽉期アニメ編成｜13タイトルの新作アニメをラインナップ！｜BS日テレマガジン - BS日テレ",
+      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBOdlA0dWlONm1oRUtnbUpYT0l6OEsyN1Rna1g2M2Z1OWZHQ2s5Y0szN2Jyc0ZLTWlTYWMwZXlpRW91bDV3SG1rOFY2V2txcFA1QkktbWJvaF9xVGdEcmsw?oc=5",
+      "publishedAt": "2026-12-24T03:34:34.000Z",
+      "summary": "【ＢＳ日テレ】2027年1⽉期アニメ編成｜13タイトルの新作アニメをラインナップ！｜BS日テレマガジン &nbsp;&nbsp; BS日テレ"
     },
     {
       "sourceId": "gnews-anime-season",
@@ -328,33 +382,6 @@
       "summary": "シリーズ初の学園もの 新作TVアニメ「デジモンアオノアカシ」27年4月放送開始 メインキャストに川島零士、井上麻里奈、若山詩音、早見沙織 &nbsp;&nbsp; 映画.com"
     },
     {
-      "sourceId": "gnews-anime-new",
-      "sourceName": "Googleニュース（アニメ新作）",
-      "sourceCategory": "anime",
-      "title": "『一騎当千』新作アニメ制作で来年放送 5年ぶり9回目で映像公開 - オリコンニュース",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5ROU5SM09rT3dQMmNqNjBYMVBYQXRzY0dxTkxoZlRucFc0d0NfeEVDNTNWOHZ3bFJhSnFZaXJFNVVxd2YyVFJVMHZnMG5xZ0VtYzJiakZR?oc=5",
-      "publishedAt": "2026-12-23T03:00:00.000Z",
-      "summary": "『一騎当千』新作アニメ制作で来年放送 5年ぶり9回目で映像公開 &nbsp;&nbsp; オリコンニュース"
-    },
-    {
-      "sourceId": "gnews-anime-season",
-      "sourceName": "Googleニュース（今期・映画アニメ）",
-      "sourceCategory": "anime",
-      "title": "『よくある令嬢転生だと思ったのに』アニメ化 スタッフ情報解禁 - オリコンニュース",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9MU2ZfUDdDZWNfUjB4eTYzWFBqc096aWFJdzgyd1NDZGxvZG5Scm9nd1pfbWpJa0ptbzZUWFVTUVNwa1VzcTV0cVYwVEhFQWRvMzBuRTJR?oc=5",
-      "publishedAt": "2026-12-22T09:00:00.000Z",
-      "summary": "『よくある令嬢転生だと思ったのに』アニメ化 スタッフ情報解禁 &nbsp;&nbsp; オリコンニュース"
-    },
-    {
-      "sourceId": "gnews-anime-new",
-      "sourceName": "Googleニュース（アニメ新作）",
-      "sourceCategory": "anime",
-      "title": "MyGO!!!!!＆Ave Mujica 新作アニメ直前 バンドリ！お正月特番！｜年末年始特番 2026～2027 - TOKYO MX",
-      "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5TSTh0cGdrdUdQZ2NydTBFYzBYc0QxOXY0Tm5BUFpPdmtmUk00NXpfaHhMWHBtbHF0dXJjSHJsYmVxNWI0aG9SU1BHTEJjVkI1NkZ4YQ?oc=5",
-      "publishedAt": "2026-12-22T08:04:06.000Z",
-      "summary": "MyGO!!!!!＆Ave Mujica 新作アニメ直前 バンドリ！お正月特番！｜年末年始特番 2026～2027 &nbsp;&nbsp; TOKYO MX"
-    },
-    {
       "sourceId": "gnews-anime-season",
       "sourceName": "Googleニュース（今期・映画アニメ）",
       "sourceCategory": "anime",
@@ -362,36 +389,305 @@
       "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9RM0dJbVdYV3FHd2FQUjJvUVlRWjFBck5aemJJV3Q2bDkxRExvUTBZTkotRkZTbm8tUXVlYnZxb2ZlNW9TVmhGVGlRbmhlVWdRMWtqVnNCVEhSU2c?oc=5",
       "publishedAt": "2026-12-22T08:00:00.000Z",
       "summary": "歴代30作品以上がアニメ化！ 第10回「アニメ化してほしいマンガランキング 2027」 全48作品がノミネート、本投票スタート！！ &nbsp;&nbsp; 共同通信PRワイヤー"
-    },
-    {
-      "sourceId": "gnews-anime-season",
-      "sourceName": "Googleニュース（今期・映画アニメ）",
-      "sourceCategory": "anime",
-      "title": "【ニコニコ漫画 年間ランキング2026】「アニメ化部門」など全5部門の結果を発表『バスタード・ソードマン』『異世界おじさん』が「おじさん部門」TOP3入り～受賞35作品の全話無料＆無料話増量も実施～ | 商品・サービストピックス - KADOKAWAグループ ポータルサイト",
-      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNTERldlQyak1OWThBRXBVeWM3bDBKOEZCbEhmZVZacUo5djJUU0M3dXBlMXgtZnFMS2NHSWFDNVhaRXJPWFdFYnV4WGNuRFd6ZU1pbnZGUFdMQlJiOFROWVhkbGNVUWJVZzFqdUVKcnlvMkFBaHBlYlFzNDRZVkZTcm9uV18?oc=5",
-      "publishedAt": "2026-12-22T05:24:33.000Z",
-      "summary": "【ニコニコ漫画 年間ランキング2026】「アニメ化部門」など全5部門の結果を発表『バスタード・ソードマン』『異世界おじさん』が「おじさん部門」TOP3入り～受賞35作品の全話無料＆無料話増量も実施～ | 商品・サービストピックス &nbsp;&nbsp; KADOKAWAグルー…"
-    },
-    {
-      "sourceId": "gnews-anime-new",
-      "sourceName": "Googleニュース（アニメ新作）",
-      "sourceCategory": "anime",
-      "title": "『家庭教師ヒットマンREBORN!』新作アニメ制作決定 テレビアニメ終了から約16年 - Yahoo!ニュース",
-      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5xZVZMLXlZdk1CNzRZT2YtRGtaV3pOM2tDVmVBMzhkcERlb3dVSmpKRUNzb3RhdU9jai1RX1JHZGZkNzBFcnd0dm5xQnV0OW5V?oc=5",
-      "publishedAt": "2026-12-20T04:42:05.000Z",
-      "summary": "『家庭教師ヒットマンREBORN!』新作アニメ制作決定 テレビアニメ終了から約16年 &nbsp;&nbsp; Yahoo!ニュース"
-    },
-    {
-      "sourceId": "gnews-anime-new",
-      "sourceName": "Googleニュース（アニメ新作）",
-      "sourceCategory": "anime",
-      "title": "『家庭教師ヒットマンREBORN!』新作アニメ制作決定 テレビアニメ終了から約16年 - オリコンニュース",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9FUmVheWh1LVFERll5cG0xYTFZQVA3RnkwbktrTm9OVmVpdWNkUEVjaUg5Zmo2QXJzYk05OFoxcGpZb1dab25oOGxlTmhETUYtQng2Q2F3?oc=5",
-      "publishedAt": "2026-12-20T03:05:00.000Z",
-      "summary": "『家庭教師ヒットマンREBORN!』新作アニメ制作決定 テレビアニメ終了から約16年 &nbsp;&nbsp; オリコンニュース"
     }
   ],
   "gameItems": [
+    {
+      "sourceId": "inside-games-all",
+      "sourceName": "インサイド",
+      "sourceCategory": "game",
+      "title": "「ドラゴンボール」2027年1月登場プライズが公開！「GT」超サイヤ人4孫悟空フィギュアはじめ、宇宙船ポッドエアぐるみなどラインナップ",
+      "link": "https://www.inside-games.jp/article/2026/12/25/193328.html",
+      "publishedAt": "2026-12-25T02:50:02.000Z"
+    },
+    {
+      "sourceId": "denfaminicogamer",
+      "sourceName": "電ファミニコゲーマー",
+      "sourceCategory": "game",
+      "title": "「クリスマスにはシャケを食え！」サモーンに酷似した“シャケ師匠”が『仮面ライダーマイス』スピンオフに登場へ。スーパー戦隊の幹部級でもない1話限りの一般怪人、仮面ライダーの世界にも進出か",
+      "link": "https://news.denfaminicogamer.jp/news/261225u",
+      "publishedAt": "2026-12-25T02:44:59.000Z",
+      "summary": "スーパー戦隊の幹部級でもない1話限りの一般怪人、突然押し入っておいて何だが仮面ライダーの世界にも進出か。金庫は確認できないのでギャングラーじゃない、多分"
+    },
+    {
+      "sourceId": "denfaminicogamer",
+      "sourceName": "電ファミニコゲーマー",
+      "sourceCategory": "game",
+      "title": "マンガ『鉄のラインバレル 完全版』Kindle版の1～10巻が各110円になるセールが開催中。11～18巻は半額の440円に",
+      "link": "https://news.denfaminicogamer.jp/news/261225y",
+      "publishedAt": "2026-12-25T02:43:09.000Z",
+      "summary": "巨大ロボット「ラインバレル」に乗り込んだ少年が、秘密結社との戦いに身を投じるロボットマンガ。最終巻には描き下ろしの「真の最終回」も収録"
+    },
+    {
+      "sourceId": "inside-games-all",
+      "sourceName": "インサイド",
+      "sourceCategory": "game",
+      "title": "「ちいかわクリニック」よりフィギュア第2弾が1月8日発売！ナースになったうさぎ、モモンガたち全4種",
+      "link": "https://www.inside-games.jp/article/2026/12/25/193327.html",
+      "publishedAt": "2026-12-25T02:40:02.000Z"
+    },
+    {
+      "sourceId": "denfaminicogamer",
+      "sourceName": "電ファミニコゲーマー",
+      "sourceCategory": "game",
+      "title": "名作マンガ『っポイ！』の電子版が配信開始。平成キッズの青春・友情・恋を描いた連載当時の収録内容をそのままに、全30巻を一挙配信",
+      "link": "https://news.denfaminicogamer.jp/news/2612252c",
+      "publishedAt": "2026-12-25T02:33:25.000Z",
+      "summary": "12月25日、株式会社白泉社は、『っポイ！』の電子版の配信を開始した。 同作は、やまざき貴子氏による、累計発行部数960万部を突破した、青春・友情・恋を描く不朽の名作マンガだ。今回は、少女漫画誌「LaLa」の創刊50周年を記念して、連載当時のコミックスの収録内容をそのままに、全…"
+    },
+    {
+      "sourceId": "inside-games-all",
+      "sourceName": "インサイド",
+      "sourceCategory": "game",
+      "title": "『FGO』より「アーチャー／バーヴァン・シー」が第一再臨の赤いドレス姿で立体化！肩がよく見える可愛らしい衣装、ブーツの踵まで細かく再現",
+      "link": "https://www.inside-games.jp/article/2026/12/25/193326.html",
+      "publishedAt": "2026-12-25T02:30:03.000Z"
+    },
+    {
+      "sourceId": "4gamer-all",
+      "sourceName": "4Gamer.net",
+      "sourceCategory": "game",
+      "title": "カイロソフトの経営シム「ファッションモール物語」，PC版の発売日が12月28日に決定。服を作って売り，カリスマ店員とファッションバトル",
+      "link": "https://www.4gamer.net/games/070/G107009/20261225004/",
+      "publishedAt": "2026-12-25T02:27:52.000Z",
+      "summary": "カイロソフトは12月24日，「ファッションモール物語」のPC版の発売日が12月28日に決定したと発表した。本作は，自分で作った服や誘致したテナントで客を集め，人気のモールを目指す経営シミュレーションゲームだ。店がSNSで話題になると，カリスマ店員からファッションバトルを挑まれる…"
+    },
+    {
+      "sourceId": "4gamer-all",
+      "sourceName": "4Gamer.net",
+      "sourceCategory": "game",
+      "title": "「コンソールアーカイブス」の全45作品を紹介するPVが公開に。12月24日配信の「雷電DX」まで，全45作品を一挙紹介",
+      "link": "https://www.4gamer.net/games/983/G098365/20261225005/",
+      "publishedAt": "2026-12-25T02:27:29.000Z",
+      "summary": "ハムスターは，Switch2およびPS5向けに展開している家庭用ゲームの復刻シリーズ「コンソールアーカイブス」のタイトル紹介PV「Ver.01」を公開した。2026年12月24日に配信された「雷電DX」を含む全45作品を取り上げており，これまでのラインナップをまとめて確認できる。"
+    },
+    {
+      "sourceId": "denfaminicogamer",
+      "sourceName": "電ファミニコゲーマー",
+      "sourceCategory": "game",
+      "title": "『ファイナルファンタジータクティクス』の公式画集がKindleで半額セール中、クーポンを使えば「70％オフ」で412円とお得。初公開となるオリジナル版のキャライラストとジョブイラストも収録",
+      "link": "https://news.denfaminicogamer.jp/news/2612252b",
+      "publishedAt": "2026-12-25T02:27:02.000Z",
+      "summary": "吉田明彦氏の描く圧倒的な画力が放つ人物やマップのジオラマ風のイラストがたっぷり収録。また初公開となるオリジナル版のキャラやジョブイラストも"
+    },
+    {
+      "sourceId": "inside-games-all",
+      "sourceName": "インサイド",
+      "sourceCategory": "game",
+      "title": "しまむら・アベイルで「涼宮ハルヒの憂鬱」グッズが12月26日発売！バニーハルヒのチャーム、“団長”腕章やマフラータオルも",
+      "link": "https://www.inside-games.jp/article/2026/12/25/193325.html",
+      "publishedAt": "2026-12-25T02:20:03.000Z"
+    },
+    {
+      "sourceId": "inside-games-all",
+      "sourceName": "インサイド",
+      "sourceCategory": "game",
+      "title": "『FGO』手のひらサイズのデフォルメフィギュア「PalVerse」が発売！シールダー/マシュ・キリエライトや、マスター/主人公(男)含む全6種",
+      "link": "https://www.inside-games.jp/article/2026/12/25/193324.html",
+      "publishedAt": "2026-12-25T02:10:03.000Z"
+    },
+    {
+      "sourceId": "inside-games-all",
+      "sourceName": "インサイド",
+      "sourceCategory": "game",
+      "title": "「ハイキュー!!」Happyくじで、日向翔陽や月島 蛍たちの名シーンが立体化！北 信介 の“ちゃんとやんねん” 日めくりカレンダーも",
+      "link": "https://www.inside-games.jp/article/2026/12/25/193323.html",
+      "publishedAt": "2026-12-25T02:00:03.000Z"
+    },
+    {
+      "sourceId": "gamewatch-all",
+      "sourceName": "GAME Watch",
+      "sourceCategory": "game",
+      "title": "アニメ「CLANNAD」再放送決定。世代を超えて語り継がれる不朽の名作が再びHDマスター版は地上波初放送",
+      "link": "https://game.watch.impress.co.jp/docs/news/2167949.html",
+      "publishedAt": "2026-12-25T01:58:14.000Z",
+      "summary": "TVアニメ「CLANNAD（クラナド）」が2027年1月14日1時28分より再放送される。放送局はTBS。"
+    },
+    {
+      "sourceId": "denfaminicogamer",
+      "sourceName": "電ファミニコゲーマー",
+      "sourceCategory": "game",
+      "title": "【クッパ狩り】コンビニでニンテンドープリペイドカード9000円を購入すると追加で「1000円分」もらえるキャンペーンが12月28日よりスタート！",
+      "link": "https://news.denfaminicogamer.jp/news/2612252d",
+      "publishedAt": "2026-12-25T01:54:20.000Z",
+      "summary": "対象はセブン、ファミマ、ローソンで購入後に特設サイトへ登録すればOK。ファミマは12月30日まで、ローソンは2027年1月1日まで、セブンは1月10日まで"
+    },
+    {
+      "sourceId": "gamewatch-all",
+      "sourceName": "GAME Watch",
+      "sourceCategory": "game",
+      "title": "セブン、ファミマ、ローソンでニンテンドープリペイドカード9,000円を購入すると1,000円分還元！ お得なキャンペーンが12月28日より開始",
+      "link": "https://game.watch.impress.co.jp/docs/news/2167946.html",
+      "publishedAt": "2026-12-25T01:52:21.000Z",
+      "summary": "任天堂は、「ニンテンドープリペイドカードキャンペーン」を12月28日からセブン‐イレブン、ファミリーマート、ローソンにて実施する。"
+    },
+    {
+      "sourceId": "denfaminicogamer",
+      "sourceName": "電ファミニコゲーマー",
+      "sourceCategory": "game",
+      "title": "【半額】『フリーレン』や『からくりサーカス』など小学館のマンガがKindleにて50％オフとなる大型クーポンセール開催！『裏バイト』や『ジャイアントお嬢様』、『ホタルの嫁入り』『ペルソナ5』『運命の巻戻士』などとにかく多数対象",
+      "link": "https://news.denfaminicogamer.jp/news/261225j",
+      "publishedAt": "2026-12-25T01:50:10.000Z",
+      "summary": "『運命の巻戻士』や『ジャイアントお嬢様』アニメ化作品から『ホタルの嫁入り』『ペルソナ5』『裏バイト』などとにかく多数対象"
+    },
+    {
+      "sourceId": "inside-games-all",
+      "sourceName": "インサイド",
+      "sourceCategory": "game",
+      "title": "小島監督がXBOXコントローラーを手に真剣な目で見つめる先は…開発風景と思われる写真7点が公開",
+      "link": "https://www.inside-games.jp/article/2026/12/25/193322.html",
+      "publishedAt": "2026-12-25T01:50:03.000Z"
+    },
+    {
+      "sourceId": "4gamer-all",
+      "sourceName": "4Gamer.net",
+      "sourceCategory": "game",
+      "title": "協力型RTS「ナマコリウム」，大型アップデートを本日配信。仲間と合体して進路を切り開く「親分ナマコ」が登場",
+      "link": "https://www.4gamer.net/games/939/G093967/20261225003/",
+      "publishedAt": "2026-12-25T01:48:13.000Z",
+      "summary": "Polyscapeは本日，PC向け協力型RTS「NAMAKORIUM（ナマコリウム）」の大型アップデートを配信した。仲間と合体して巨大化し，ふんばると背中が橋になる「親分ナマコ」や，一方通行の海流が登場。ソロとマルチでマップ構成が異なる新ステージ6面も追加された。"
+    },
+    {
+      "sourceId": "gamewatch-all",
+      "sourceName": "GAME Watch",
+      "sourceCategory": "game",
+      "title": "【マリオ】USJ「ヨッシー・アドベンチャー」のライド型ミニカーが登場色とりどりの全8種。つなげて遊ぶことも可能",
+      "link": "https://game.watch.impress.co.jp/docs/news/2167939.html",
+      "publishedAt": "2026-12-25T01:45:13.000Z",
+      "summary": "ユニバーサル・スタジオ・ジャパンは、「スーパー・ニンテンドー・ワールド」関連グッズとして「ヨッシー コレクタブルミニカー（全8種）」を販売している。価格は1個1,600円で、オンラインストアではパーク来場者限定。"
+    },
+    {
+      "sourceId": "gnews-game-new",
+      "sourceName": "Googleニュース（新作ゲーム）",
+      "sourceCategory": "game",
+      "title": "Nintendo Switch 2/Switchの新作もお安い「新春セール」12月28日より開催へ。激レア『マインクラフト』や、『ゼルダ無双 封印戦記』『FFレゾナンス』などがセール対象に - AUTOMATON",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFB2MjF6alBjeVN4MG1zajczZ0dMa3VqbmZIbGNxQm9LQXVlX3dpOG1YNjVENjU2S1hyYTBYT1VnaDFVZ3BzakNXdjJDX0dGNld5NlNwMkJieWZaYVR2aS1HNGZ2RmR4RUxyY19BSA?oc=5",
+      "publishedAt": "2026-12-25T01:43:51.000Z",
+      "summary": "Nintendo Switch 2/Switchの新作もお安い「新春セール」12月28日より開催へ。激レア『マインクラフト』や、『ゼルダ無双 封印戦記』『FFレゾナンス』などがセール対象に &nbsp;&nbsp; AUTOMATON"
+    },
+    {
+      "sourceId": "gnews-game-new",
+      "sourceName": "Googleニュース（新作ゲーム）",
+      "sourceCategory": "game",
+      "title": "ニンテンドーeショップ新作ソフト情報 12/25（金）号。 - Nintendo",
+      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOdjRuMnFGanRrSkVDV3NZZGoyT3dLY3k1ZDNfUVJ6a1Y3ZjNDWFZibXh3U3dyRThPNzlYSDFwTm1fLS1qamtMMnlEdFZXQnV5V1RrOXAwUkxuVjhIdlZtWFpfclpCS2d2RElmVlV6ZldNOHhMc2FuMVZvbGdKcVBqNU5rZV9PZw?oc=5",
+      "publishedAt": "2026-12-25T01:40:51.000Z",
+      "summary": "ニンテンドーeショップ新作ソフト情報 12/25（金）号。 &nbsp;&nbsp; Nintendo"
+    },
+    {
+      "sourceId": "inside-games-all",
+      "sourceName": "インサイド",
+      "sourceCategory": "game",
+      "title": "『ピクミン』×「ゴディバ」バレンタイン限定チョコが1月8日発売！ピクミンたちをデザインした缶やマグカップ、ポーチ付きなど全5商品",
+      "link": "https://www.inside-games.jp/article/2026/12/25/193321.html",
+      "publishedAt": "2026-12-25T01:40:03.000Z"
+    },
+    {
+      "sourceId": "denfaminicogamer",
+      "sourceName": "電ファミニコゲーマー",
+      "sourceCategory": "game",
+      "title": "【90％オフ】『龍が如く 極』298円、『龍が如く 極２』399円となる90％オフのセールがSteamで開催中。どちらも過去最大の割引率、2027年1月5日3時まで",
+      "link": "https://news.denfaminicogamer.jp/news/261225l",
+      "publishedAt": "2026-12-25T01:38:04.000Z",
+      "summary": "『龍が如く８』や『LOST JUDGMENT：裁かれざる記憶』など、RGGスタジオのほかの作品も最大80％オフ。2027年1月5日3時まで"
+    },
+    {
+      "sourceId": "denfaminicogamer",
+      "sourceName": "電ファミニコゲーマー",
+      "sourceCategory": "game",
+      "title": "『葬送のフリーレン』Kindle版が“50％オフ”セール中、クーポン適用で既刊1～15巻が定価8800円→4400円でお得に。勇者パーティに所属していた魔法使いのエルフが、仲間たちの弟子を引き連れてあらたなる旅路へ",
+      "link": "https://news.denfaminicogamer.jp/news/261225v",
+      "publishedAt": "2026-12-25T01:30:08.000Z",
+      "summary": "勇者パーティに所属していた魔法使いのエルフが、かつての仲間たちが育てた弟子を引き連れあらたな旅路へ。クリスマスは、長生きエルフの旅を見届けよう"
+    },
+    {
+      "sourceId": "inside-games-all",
+      "sourceName": "インサイド",
+      "sourceCategory": "game",
+      "title": "『エースコンバット』シリーズの名曲をバンドアレンジで演奏！公式ライブ「LIVE MUSIC FEST. 2026」YouTubeで公開",
+      "link": "https://www.inside-games.jp/article/2026/12/25/193320.html",
+      "publishedAt": "2026-12-25T01:30:03.000Z"
+    },
+    {
+      "sourceId": "denfaminicogamer",
+      "sourceName": "電ファミニコゲーマー",
+      "sourceCategory": "game",
+      "title": "中国で話題のビジュアルノベル『紙の家』Nintendo Switch版が2027年1月21日に発売決定。家庭環境に問題のある女子高生が息苦しさに向き合う",
+      "link": "https://news.denfaminicogamer.jp/news/261225s",
+      "publishedAt": "2026-12-25T01:23:25.000Z",
+      "summary": "Steamでは発売から1か月で20万本以上を販売。選んだ言葉や行動で3人のヒロインとの関係が変わり、物語は12種類の結末に分岐する"
+    },
+    {
+      "sourceId": "inside-games-all",
+      "sourceName": "インサイド",
+      "sourceCategory": "game",
+      "title": "発泡プリントがいい感じ！「ドラゴンボール」アニメロゴをあしらったソックス＆ロングスリーブシャツ全4アイテムが発売",
+      "link": "https://www.inside-games.jp/article/2026/12/25/193319.html",
+      "publishedAt": "2026-12-25T01:20:03.000Z"
+    },
+    {
+      "sourceId": "gamewatch-all",
+      "sourceName": "GAME Watch",
+      "sourceCategory": "game",
+      "title": "Switch2/Switchソフトの「ニンテンドーeショップ 新春セール」が開催！「桃鉄2」や「トルネコ」がセールの対象に",
+      "link": "https://game.watch.impress.co.jp/docs/news/2167920.html",
+      "publishedAt": "2026-12-25T01:18:52.000Z",
+      "summary": "任天堂は、ニンテンドーeショップおよびNintendo Storeにて「ニンテンドーeショップ 新春セール」を開催する。セール期間は12月28日0時より2027年1月11日23時59分まで。"
+    },
+    {
+      "sourceId": "denfaminicogamer",
+      "sourceName": "電ファミニコゲーマー",
+      "sourceCategory": "game",
+      "title": "Amazonプライムビデオが2027年1月の新着作品を発表。『フルハウス』全8シーズンや映画『フルメタル・ジャケット』、『ルパン三世』のテレビスペシャル9作品がラインナップ",
+      "link": "https://news.denfaminicogamer.jp/news/2612252g",
+      "publishedAt": "2026-12-25T01:00:50.000Z",
+      "summary": "アメリカで社会現象を巻き起こした大ヒットホームコメディ。3人の“パパ”とおませな3姉妹による、ごちゃまぜファミリーのドタバタ生活"
+    },
+    {
+      "sourceId": "4gamer-all",
+      "sourceName": "4Gamer.net",
+      "sourceCategory": "game",
+      "title": "AWU，3つのゲームブランドを新設。協力ゲームやパーティーゲームを扱う「FullPa Games」では，パブリッシングする作品の事前相談を受付中",
+      "link": "https://www.4gamer.net/games/991/G999101/20261224043/",
+      "publishedAt": "2026-12-25T01:00:00.000Z",
+      "summary": "AWUは本日（2026年12月25日），Steam向けに3つのゲームブランドを新設したと発表した。このうち「FullPaGames」では，協力ゲームやパーティーゲームの開発者から，パブリッシングに関する事前相談を受け付けている。採用作品の発売時には，VTuberらの配信を通じて…"
+    },
+    {
+      "sourceId": "gnews-game-new",
+      "sourceName": "Googleニュース（新作ゲーム）",
+      "sourceCategory": "game",
+      "title": "『Aeruta』Switch/PS5向けパッケージ版が2026年12月24日（木）より発売開始！数量限定「コレクターズBOX」には豪華特典が同梱 - GameWith",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFByVGtBOHplX1Y1WEticDNTUjNSLXd5bGJGcTlFLWkwWDk4YVBoaDJnb1g0OW5NSVRSc05hZUJCSDdLNThKb29uV2dyRmJRX3Robl9lMXlaNnlRNXc?oc=5",
+      "publishedAt": "2026-12-25T00:39:17.000Z",
+      "summary": "『Aeruta』Switch/PS5向けパッケージ版が2026年12月24日（木）より発売開始！数量限定「コレクターズBOX」には豪華特典が同梱 &nbsp;&nbsp; GameWith"
+    },
+    {
+      "sourceId": "4gamer-all",
+      "sourceName": "4Gamer.net",
+      "sourceCategory": "game",
+      "title": "PS5のディスク生産終了まで約1年。ディスクで“所有”できるゲームとは，実際どんなものなのか？",
+      "link": "https://www.4gamer.net/games/999/G999903/20261208033/",
+      "publishedAt": "2026-12-24T23:00:00.000Z",
+      "summary": "SIEがPlayStation向け新作ゲームのディスク生産を2028年1月に終了すると発表したことは衝撃的なニュースだった。だが実際のところ，現在販売されているタイトルのディスクに収録されているデータ（＝プレイヤーが所有できるゲーム）はどんなものなのだろうか？ 3タイトルで検証…"
+    },
+    {
+      "sourceId": "4gamer-all",
+      "sourceName": "4Gamer.net",
+      "sourceCategory": "game",
+      "title": "韓国人の2人に1人はもうゲームを遊ばない？ ゲーム利用率48.2％で4年連続下落。AI利用に対して否定的な意見を持つのはわずか2割未満……302ページの年次調査から，韓国ゲーム市場を読み解いてみる",
+      "link": "https://www.4gamer.net/games/991/G999101/20261224006/",
+      "publishedAt": "2026-12-24T22:30:00.000Z",
+      "summary": "韓国コンテンツ振興院（KOCCA）は2026年12月22日，年次報告書「2026ゲーム利用者調査」を公開した。今年の韓国のゲーム利用率は48.2％で，2022年の74.4％から4年連続の下落。縮む市場の内側で起きている構造変化を追いかけてみよう。"
+    },
+    {
+      "sourceId": "gamewatch-all",
+      "sourceName": "GAME Watch",
+      "sourceCategory": "game",
+      "title": "「鬼滅の刃」×マクドナルド第2弾は炭治郎イメージのハンバーガーなど全6商品が登場！「My マクドナルド リワード」限定オリジナルフィギュア・ピンズセットが当たる",
+      "link": "https://game.watch.impress.co.jp/docs/news/2167779.html",
+      "publishedAt": "2026-12-24T19:00:00.000Z",
+      "summary": "日本マクドナルドは、アニメ「鬼滅の刃」とのコラボレーション第2弾の全6商品を2027年1月6日より発売する。"
+    },
     {
       "sourceId": "automaton-jp",
       "sourceName": "AUTOMATON",
@@ -401,15 +697,6 @@
       "publishedAt": "2026-12-24T16:47:51.000Z",
       "category": "ニュース",
       "summary": "Epic Gamesストアにて12月25日、『Sea of Stars: Sunset Edition』の無料配布が開始された。配布期間は12月26日午前1時まで。"
-    },
-    {
-      "sourceId": "denfaminicogamer",
-      "sourceName": "電ファミニコゲーマー",
-      "sourceCategory": "game",
-      "title": "任天堂、AI画像認識技術に強みを持つ「PUX」を連結子会社化へ。技術開発体制のさらなる強化を図る",
-      "link": "https://news.denfaminicogamer.jp/news/2612242l",
-      "publishedAt": "2026-12-24T15:08:20.000Z",
-      "summary": "パナソニックの社内ベンチャー制度から誕生したソフトウェア開発会社。ニンテンドー3DSやWii Uにも同社のソフトウェアエンジンが採用されていた"
     },
     {
       "sourceId": "gamewatch-all",
@@ -475,15 +762,6 @@
       "summary": "H2INTERACTIVEは本日（2026年12月24日），「雷電I・II・DXCOLLECTION」（仮称）の制作決定を発表した。「雷電」「雷電II」「雷電DX」の3作品について，海外限定の「NEW」版を含む計9バージョンが収録される。さらに，「ライデンファイターズ」3部作の…"
     },
     {
-      "sourceId": "denfaminicogamer",
-      "sourceName": "電ファミニコゲーマー",
-      "sourceCategory": "game",
-      "title": "『学マス』秦谷美鈴が球体関節の“ドール”に。柔らかな眼差しや口元のほくろ、編み込みヘアまで再現し、12月28日12時から期間限定で受注開始",
-      "link": "https://news.denfaminicogamer.jp/news/2612242k",
-      "publishedAt": "2026-12-24T13:59:59.000Z",
-      "summary": "柔らかな眼差しや口元のほくろ、編み込みヘアまで再現。価格は7万5350円で、ウインクした表情パーツが付く限定版は7万9750円"
-    },
-    {
       "sourceId": "automaton-jp",
       "sourceName": "AUTOMATON",
       "sourceCategory": "game",
@@ -492,15 +770,6 @@
       "publishedAt": "2026-12-24T13:49:06.000Z",
       "category": "ニュース",
       "summary": "モスは12月24日、縦スクロール・シューティングゲーム『雷電I・II・DX COLLECTION（仮称）』を発表した。詳細は不明ながら、少なくともSteam向けには登場するものと思われる。"
-    },
-    {
-      "sourceId": "denfaminicogamer",
-      "sourceName": "電ファミニコゲーマー",
-      "sourceCategory": "game",
-      "title": "1990年に生まれたアーケードゲーム『雷電』の『雷電I・II・DX COLLECTION (仮称)』制作決定！公式サイトとティザーPVも公開",
-      "link": "https://news.denfaminicogamer.jp/news/2612242a",
-      "publishedAt": "2026-12-24T13:00:42.000Z",
-      "summary": "公式サイトとティザーPVも同時公開。海外のマイナーチェンジ版や当時の開発資料を見れるギャラリー、過去作のアレンジBGM・新規リミックスBGMも収録"
     },
     {
       "sourceId": "gnews-game-new",
@@ -512,24 +781,6 @@
       "summary": "【ソフト＆ハード週間販売数】年末年始にみんなで遊べる『リズム天国 ミラクルスターズ』が首位に！ 『モンハンワイルズ』『レイトン教授』『ドラクエモンスターズ4』なども引き続きランクイン【12/14～12/20】 &nbsp;&nbsp; ファミ通"
     },
     {
-      "sourceId": "denfaminicogamer",
-      "sourceName": "電ファミニコゲーマー",
-      "sourceCategory": "game",
-      "title": "『アイマス』シリーズ発の“ライバーアイドル”「vα-liv」とK-POPグループ「Kep1er」のコラボ楽曲制作が決定！ MVも共同制作へ",
-      "link": "https://news.denfaminicogamer.jp/news/261224s",
-      "publishedAt": "2026-12-24T12:58:39.000Z",
-      "summary": "「MR-MORE RE@​LITY プロジェクト」を象徴するアイドルと、本格K-POPアイドルの“掛け算”で新たな表現を目指す。上水流宇宙とヒカルさんのコメントも"
-    },
-    {
-      "sourceId": "denfaminicogamer",
-      "sourceName": "電ファミニコゲーマー",
-      "sourceCategory": "game",
-      "title": "『ヘブンバーンズレッド』のメインストーリー最終章が2027年3月に開幕決定。ティザーPVも公開",
-      "link": "https://news.denfaminicogamer.jp/news/2612242i",
-      "publishedAt": "2026-12-24T12:40:56.000Z",
-      "summary": "2022年の配信開始から約5年続いてきた、麻枝准氏が原案・メインシナリオを手がける物語がいよいよ結末へ。掲げられるのは「最後まで、共に。」の言葉"
-    },
-    {
       "sourceId": "4gamer-all",
       "sourceName": "4Gamer.net",
       "sourceCategory": "game",
@@ -537,23 +788,6 @@
       "link": "https://www.4gamer.net/games/999/G999905/20261224042/",
       "publishedAt": "2026-12-24T12:39:51.000Z",
       "summary": "ブシロードは本日（2026年12月24日），SBIホールディングスと資本業務提携契約を締結したことを発表した。SBIホールディングスはブシロードの株式を最大で10.04％取得し，ブシロードの主要株主となる見込みだ。ブシロードが第三者割当で調達する約23億円は，トレーディングカー…"
-    },
-    {
-      "sourceId": "inside-games-all",
-      "sourceName": "インサイド",
-      "sourceCategory": "game",
-      "title": "競走馬テーマの「一番くじ サラブレッド 第1R」がオンライン販売！日本ダービーを駆ける「ディープインパクト」や「キズナ」フィギュア、武豊騎手も登場",
-      "link": "https://www.inside-games.jp/article/2026/12/24/193308.html",
-      "publishedAt": "2026-12-24T12:30:03.000Z"
-    },
-    {
-      "sourceId": "denfaminicogamer",
-      "sourceName": "電ファミニコゲーマー",
-      "sourceCategory": "game",
-      "title": "人と動物が暮らす大都市で自由に過ごすゲーム『WonderPaws』初のベータテスト「ぴょんっとテスト」の参加者募集が開始。テストは2027年1月21日～27日にかけてSteamにて実施予定",
-      "link": "https://news.denfaminicogamer.jp/news/261224z",
-      "publishedAt": "2026-12-24T12:00:39.000Z",
-      "summary": "引っ越してきたばかりの人間として、動物たちとルームシェアしながら仕事や趣味などを謳歌する。テストは2027年1月21日～27日にかけてSteamにて実施予定"
     },
     {
       "sourceId": "automaton-jp",
@@ -584,22 +818,6 @@
       "summary": "QualiArtsは2026年12月23日，リズム＆RPG「hololiveDreams」の公式番組で，12月25日に大型アップデートを実施すると発表した。新モード「バラエティバトル」では，ミスの少なさや入力の正確さなどを競う5つのルールで対戦できる。プレイヤーが作成した譜面も…"
     },
     {
-      "sourceId": "inside-games-all",
-      "sourceName": "インサイド",
-      "sourceCategory": "game",
-      "title": "セガサターン、ドリームキャストなど、懐かしの「セガ歴代ハード」がクッションに！ 各本体に近いサイズを再現",
-      "link": "https://www.inside-games.jp/article/2026/12/24/193307.html",
-      "publishedAt": "2026-12-24T11:45:03.000Z"
-    },
-    {
-      "sourceId": "inside-games-all",
-      "sourceName": "インサイド",
-      "sourceCategory": "game",
-      "title": "「ボンボンドロップシール ドラクエ」の全体デザインが公開！スライム、ドラキーなどモンスターたちを収録した全4柄",
-      "link": "https://www.inside-games.jp/article/2026/12/24/193306.html",
-      "publishedAt": "2026-12-24T11:30:03.000Z"
-    },
-    {
       "sourceId": "4gamer-all",
       "sourceName": "4Gamer.net",
       "sourceCategory": "game",
@@ -607,14 +825,6 @@
       "link": "https://www.4gamer.net/games/070/G107006/20261224038/",
       "publishedAt": "2026-12-24T11:23:38.000Z",
       "summary": "LoertingGamesは本日，kohlgamesが開発したPC用ソフト「PeeltheEarth」の体験版をSteamで公開した。最大4人で遊べる本作は，仲間とともに「地球をまるごと剥がす」という途方もない仕事に挑むゲームだ。"
-    },
-    {
-      "sourceId": "inside-games-all",
-      "sourceName": "インサイド",
-      "sourceCategory": "game",
-      "title": "「あげないが？」と小生意気に笑う「しぐれうい」がフィギュア化！一番くじ第2弾のラストワン賞公開、A賞にはバットを担いだ制服姿も",
-      "link": "https://www.inside-games.jp/article/2026/12/24/193305.html",
-      "publishedAt": "2026-12-24T11:15:02.000Z"
     },
     {
       "sourceId": "automaton-jp",
@@ -627,14 +837,6 @@
       "summary": "『Slay the Spire 2』 のアセンション10で「絶対に勝てないシード」が発見されたとして話題になっている。"
     },
     {
-      "sourceId": "inside-games-all",
-      "sourceName": "インサイド",
-      "sourceCategory": "game",
-      "title": "【コスプレ】美脚が際立つ黒ストッキング×艶やかな和装が映える！『NIKKE』ブランの美女レイヤーの雅な紅葉フォトをお届け【写真12枚】",
-      "link": "https://www.inside-games.jp/article/2026/12/24/193304.html",
-      "publishedAt": "2026-12-24T11:00:03.000Z"
-    },
-    {
       "sourceId": "4gamer-all",
       "sourceName": "4Gamer.net",
       "sourceCategory": "game",
@@ -644,15 +846,6 @@
       "summary": "本日（2026年12月24日），声優の中村悠一さんと，フリーライターのマフィア梶田さんによるWeb番組「わしゃがなTV」の最新動画が公開された。今回は，ゲストに安彦良和氏を招いて，新マンガ誌「ONTHECORNER」でスタートする新連載について語ってもらう。"
     },
     {
-      "sourceId": "4gamer-all",
-      "sourceName": "4Gamer.net",
-      "sourceCategory": "game",
-      "title": "「PUKEY GODDESS SHOT TRICK」，酒の悪魔「ファム・スール」1/7スケールフィギュアのデコマスを12月26日から開催のPOP UP STOREで展示",
-      "link": "https://www.4gamer.net/games/002/G100266/20261224033/",
-      "publishedAt": "2026-12-24T10:48:09.000Z",
-      "summary": "飲みサバイバルゲーム「PUKEYGODDESSSHOTTRICK」の「ファム・スール」1/7スケールフィギュアが，フリューのホビーブランド「F:NEX」で企画進行中だ。そのデコマスを神奈川・横浜スカイビルで2026年12月26日から開催の「PUKEYGODDESSSHOTTRI…"
-    },
-    {
       "sourceId": "gnews-game-new",
       "sourceName": "Googleニュース（新作ゲーム）",
       "sourceCategory": "game",
@@ -660,39 +853,6 @@
       "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE4tVWs0RVJyTzdpcDdhXzFJSXk3WGZWX3ZCSldiQmI5dEV6YmZSMHgzbjZxbUVUZFhkX1poQmxqdE9QUlNhNm5qUGpsODhfM3pCTGJrT2RKdw?oc=5",
       "publishedAt": "2026-12-24T10:48:00.000Z",
       "summary": "楽天クリスマスフェアは明日9時59分まで。『レイトン教授と蒸気の新世界』『ドラクエモンスターズ4』などSwitch2/PS5ソフトがポイント最大10倍 &nbsp;&nbsp; ファミ通"
-    },
-    {
-      "sourceId": "inside-games-all",
-      "sourceName": "インサイド",
-      "sourceCategory": "game",
-      "title": "『ブルーアーカイブ』より「カリン」が制服姿でフィギュア化！「……こ、この服装、大丈夫そうか？」大型銃器やスクールバッグも精巧に再現",
-      "link": "https://www.inside-games.jp/article/2026/12/24/193303.html",
-      "publishedAt": "2026-12-24T10:45:03.000Z"
-    },
-    {
-      "sourceId": "4gamer-all",
-      "sourceName": "4Gamer.net",
-      "sourceCategory": "game",
-      "title": "迷宮を作り，シナリオを達成して得点を競う「ソーサリアン・ザ・ボードゲーム」，2027年1月発売。「ソーサリアン」生誕40周年記念作品",
-      "link": "https://www.4gamer.net/games/999/G999905/20261224034/",
-      "publishedAt": "2026-12-24T10:37:03.000Z",
-      "summary": "日本ファルコムは本日，アクションRPG「ソーサリアン」の生誕40周年を記念した対戦型ボードゲーム「ソーサリアン・ザ・ボードゲーム」を2027年1月に発売すると発表した。迷宮タイルを並べてシナリオの達成を目指し，得点を競う作品で，秘蔵アレンジ曲を収録した音楽CDが付属する。"
-    },
-    {
-      "sourceId": "4gamer-all",
-      "sourceName": "4Gamer.net",
-      "sourceCategory": "game",
-      "title": "「プロセカ」，「HAPPY ANNIVERSARY 鏡音リン・鏡音レン 2026」を開催",
-      "link": "https://www.4gamer.net/games/476/G047609/20261224035/",
-      "publishedAt": "2026-12-24T10:37:03.000Z"
-    },
-    {
-      "sourceId": "inside-games-all",
-      "sourceName": "インサイド",
-      "sourceCategory": "game",
-      "title": "しまむら・アベイルで「ふたりはプリキュア」グッズが1月1日発売！キュアブラック、キュアホワイトをイメージしたバッグやポーチ類も",
-      "link": "https://www.inside-games.jp/article/2026/12/24/193302.html",
-      "publishedAt": "2026-12-24T10:30:03.000Z"
     },
     {
       "sourceId": "automaton-jp",
@@ -705,40 +865,6 @@
       "summary": "Elementaは12月24日、『白銀の城』のアップデートを実施した。"
     },
     {
-      "sourceId": "4gamer-all",
-      "sourceName": "4Gamer.net",
-      "sourceCategory": "game",
-      "title": "パーティ構築型ローグライク「Vivid World」，Switch2/Switch版を本日発売。宝石になった仲間を集め，オートバトルで冥界のダンジョンに挑む",
-      "link": "https://www.4gamer.net/games/070/G107002/20261224032/",
-      "publishedAt": "2026-12-24T10:28:15.000Z",
-      "summary": "アソビズムは本日，「VividWorld」のSwitch2/Switch版を発売した。本作は，「ビビッドナイト」の続編にあたるパーティ構築型ローグライクで，PC版は2025年11月に発売されている。プレイヤーは，宝石になった仲間を売り買いし，合体させて強化しながら，入るたびに構…"
-    },
-    {
-      "sourceId": "denfaminicogamer",
-      "sourceName": "電ファミニコゲーマー",
-      "sourceCategory": "game",
-      "title": "『まのさば』Acaciaの新作『魔法少女ノ因習村』『配信少女ノ裏垢迷宮』の配信・二次創作ガイドラインが公開",
-      "link": "https://news.denfaminicogamer.jp/news/2612242j",
-      "publishedAt": "2026-12-24T10:22:12.000Z",
-      "summary": "両作とも発売日からエンディングまで実況・配信でき、収益化も可能。『はのうら』では架空の“裏アカ”や告発文を模した二次創作も歓迎"
-    },
-    {
-      "sourceId": "inside-games-all",
-      "sourceName": "インサイド",
-      "sourceCategory": "game",
-      "title": "あの有名な「捕らわれた宇宙人」が立体化！ 写真に写る両脇の男と合わせてプラモデルに",
-      "link": "https://www.inside-games.jp/article/2026/12/24/193301.html",
-      "publishedAt": "2026-12-24T10:20:02.000Z"
-    },
-    {
-      "sourceId": "inside-games-all",
-      "sourceName": "インサイド",
-      "sourceCategory": "game",
-      "title": "「銀魂」20周年記念展の一番くじが再販決定！目玉は坂田銀時や桂小太郎ら5人のフィギュア、ラストワン賞には“モノクロ銀さん”も",
-      "link": "https://www.inside-games.jp/article/2026/12/24/193300.html",
-      "publishedAt": "2026-12-24T10:15:02.000Z"
-    },
-    {
       "sourceId": "automaton-jp",
       "sourceName": "AUTOMATON",
       "sourceCategory": "game",
@@ -747,14 +873,6 @@
       "publishedAt": "2026-12-24T10:10:10.000Z",
       "category": "ニュース",
       "summary": "Loudboxは12月24日、ケーブル配線インクリメンタルゲーム『Untangle The Internet』を2027年1月13日に配信すると発表した。"
-    },
-    {
-      "sourceId": "inside-games-all",
-      "sourceName": "インサイド",
-      "sourceCategory": "game",
-      "title": "しまむら・アベイルで「名探偵プリキュア！」グッズが1月1日発売！キュアアンサーやアルカナたち4人のバッグ、収納アイテムがずらり",
-      "link": "https://www.inside-games.jp/article/2026/12/24/193299.html",
-      "publishedAt": "2026-12-24T10:00:03.000Z"
     },
     {
       "sourceId": "gamewatch-all",
@@ -766,42 +884,6 @@
       "summary": "ゲオストアは、全国のゲオショップ・ゲオモバイルにて「ゲオの初売り 2027」を2027年1月1日より1月3日にかけて開催する。"
     },
     {
-      "sourceId": "4gamer-all",
-      "sourceName": "4Gamer.net",
-      "sourceCategory": "game",
-      "title": "10代女性の約85％に「推し」がいる。全国の15〜59歳の男女を対象にNTTドコモが「推し活」に関する調査を実施",
-      "link": "https://www.4gamer.net/games/999/G999905/20261224029/",
-      "publishedAt": "2026-12-24T09:49:10.000Z",
-      "summary": "NTTドコモのモバイル社会研究所は本日（2026年12月24日），「推し活」に関する調査結果を公開した。調査によると，15〜59歳の男女のうち，自分の「推し」がいる人は44.8％だった。年代別では10代が75.8％と最も高く，特に10代女性は84.6％に達している。"
-    },
-    {
-      "sourceId": "4gamer-all",
-      "sourceName": "4Gamer.net",
-      "sourceCategory": "game",
-      "title": "「イントゥ・ザ・デッド：ダーケスト・デイズ」，6組12人の主人公やシェルター運営を紹介。物資が限られた街からの脱出を目指す",
-      "link": "https://www.4gamer.net/games/034/G103463/20261224030/",
-      "publishedAt": "2026-12-24T09:47:54.000Z",
-      "summary": "スパイク・チュンソフトは，2027年3月12日に発売予定の「イントゥ・ザ・デッド：ダーケスト・デイズ」の最新情報を公開した。主人公は，異なる能力や固有の物語を持つ6組12人だ。ゾンビがあふれる街での物資調達や，生存者に仕事を割り当てるシェルター運営といった仕組みが明らかになった。"
-    },
-    {
-      "sourceId": "gamewatch-all",
-      "sourceName": "GAME Watch",
-      "sourceCategory": "game",
-      "title": "ジブリパーク、「風の谷のナウシカ」エリアイメージを公開開園時期は2030年度以降。王蟲の抜け殻、腐海の森、巨神兵などを表現",
-      "link": "https://game.watch.impress.co.jp/docs/news/2167830.html",
-      "publishedAt": "2026-12-24T09:46:45.000Z",
-      "summary": "ジブリパーク第3期構想の新情報として、新エリアの世界観を表現した屋内施設の整備イメージが公開された。"
-    },
-    {
-      "sourceId": "denfaminicogamer",
-      "sourceName": "電ファミニコゲーマー",
-      "sourceCategory": "game",
-      "title": "書籍『カイロソフト オールカタログ』が2027年3月24日に刊行。カイロソフトのゲーム“全88タイトル”を掲載",
-      "link": "https://news.denfaminicogamer.jp/news/2612242h",
-      "publishedAt": "2026-12-24T09:39:53.000Z",
-      "summary": "株式会社KADOKAWA Game Linkageは、書籍『カイロソフト オールカタログ』を、2027年3月24日に刊行予定だ。 同書籍は、カイロソフトが手掛けたゲームを網羅した、カイロソフトファン必携の一冊となっている。価格は2970円（税込）だ。"
-    },
-    {
       "sourceId": "automaton-jp",
       "sourceName": "AUTOMATON",
       "sourceCategory": "game",
@@ -810,24 +892,6 @@
       "publishedAt": "2026-12-24T09:35:30.000Z",
       "category": "ニュース",
       "summary": "条件によっては、むしろ逃走時にポジティブな感情が強まっている可能性があるという。"
-    },
-    {
-      "sourceId": "denfaminicogamer",
-      "sourceName": "電ファミニコゲーマー",
-      "sourceCategory": "game",
-      "title": "感情も記憶も持たずに生まれた人形が「完成作」を目指す物語重視のアクションRPG『人形の影』ゲームプレイトレーラー第2弾が公開",
-      "link": "https://news.denfaminicogamer.jp/news/2612242g",
-      "publishedAt": "2026-12-24T09:34:16.000Z",
-      "summary": "主人公と同じ顔のキャラと対峙する姿や、人形同士が力を合わせ強力な技を出すシステムがお披露目。『魔女の泉』開発元の新作で2027年後半に発売予定"
-    },
-    {
-      "sourceId": "denfaminicogamer",
-      "sourceName": "電ファミニコゲーマー",
-      "sourceCategory": "game",
-      "title": "怪物の歯を引っこ抜いてお金に換えるゲーム『Teeth Are Money』がグロいのに中毒性がありそう。体験版がSteamで配信中で12月30日発売予定",
-      "link": "https://news.denfaminicogamer.jp/news/2612242c",
-      "publishedAt": "2026-12-24T09:06:50.000Z",
-      "summary": "抜いて、稼いで、強化して、また抜く。最初は1本ずつだけど、強化すればまとめて抜けるようになる。12月30日発売"
     },
     {
       "sourceId": "automaton-jp",
@@ -878,60 +942,6 @@
       "summary": "『ゆるキャン△』新作ゲーム『わちゃキャン△』スマホ版＆Switch版を配信開始 &nbsp;&nbsp; 電撃オンライン"
     },
     {
-      "sourceId": "gamewatch-all",
-      "sourceName": "GAME Watch",
-      "sourceCategory": "game",
-      "title": "【Amazonセール】Logicool Gの超軽量ワイヤレスゲーミングヘッドセット「ASTRO A20 X LIGHTSPEED」がお買い得！「BLUE VO!CE」機能による多彩な音質調整に対応",
-      "link": "https://game.watch.impress.co.jp/docs/news/2167694.html",
-      "publishedAt": "2026-12-24T05:03:53.000Z",
-      "summary": "AmazonにてLogicool Gのワイヤレスゲーミングヘッドセット「ASTRO A20 X LIGHTSPEED」が特別価格で販売されている。セール価格は参考価格13%オフの23,627円。"
-    },
-    {
-      "sourceId": "gnews-game-new",
-      "sourceName": "Googleニュース（新作ゲーム）",
-      "sourceCategory": "game",
-      "title": "『ヘレの海底都市計画』Nintendo Switch版が2027年1月7日発売 - アプリゲット",
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1DYl92bW9ibHNaZFQyQzdPZ1lLMUlXSE12MDFnbEpqazBFaEFlNEE4SGx2ZFJ6QU1zSnBvbGE4Rmo1allSZl9tWG5qRkRTZEhtTWY1SGVGSEVJeUFITkplb1NPUmRBdw?oc=5",
-      "publishedAt": "2026-12-24T04:10:36.000Z",
-      "summary": "『ヘレの海底都市計画』Nintendo Switch版が2027年1月7日発売 &nbsp;&nbsp; アプリゲット"
-    },
-    {
-      "sourceId": "gamewatch-all",
-      "sourceName": "GAME Watch",
-      "sourceCategory": "game",
-      "title": "「WHITE ALBUM2 Visual Enhanced」2027年3月25日発売。プロモーションムービーを公開描き下ろしのイベントビジュアルや追加コンテンツを収録",
-      "link": "https://game.watch.impress.co.jp/docs/news/2167661.html",
-      "publishedAt": "2026-12-24T03:57:39.000Z",
-      "summary": "アクアプラスは、Nintendo Switch/Steam/Windows用AVG「WHITE ALBUM2 Visual Enhanced」を2027年3月25日に発売する。価格は通常版が6,930円、ダウンロード版が5,940円。プレミアムエディションが13,970円。プレ…"
-    },
-    {
-      "sourceId": "gamewatch-all",
-      "sourceName": "GAME Watch",
-      "sourceCategory": "game",
-      "title": "ニトリの「初売り」が2027年1月1日から開催オフィスチェアやソファなどゲーム環境にも合わせやすい家具がお得に",
-      "link": "https://game.watch.impress.co.jp/docs/news/2167639.html",
-      "publishedAt": "2026-12-24T03:23:24.000Z",
-      "summary": "ニトリは、2027年1月1日から1月12日までの12日間、全国のニトリ店舗およびニトリネットにて「初売り」を開催する。"
-    },
-    {
-      "sourceId": "gnews-game-new",
-      "sourceName": "Googleニュース（新作ゲーム）",
-      "sourceCategory": "game",
-      "title": "『ブーメランヒュー』Switch向け新DLC「ストリートフードDLC」が2026年12月24日（木）より配信開始！ - GameWith",
-      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5iRGZ6NWRQUGJYd0tZa21JU0w5NWxBa2E0ME00elRQb1pna1hIZ0d1a29FeXZxUzRWVzJ2M1Rxbno2cnVUeHFZYWhjQkhvWnUwYVE1dFBlc2RJUzA?oc=5",
-      "publishedAt": "2026-12-24T03:23:12.000Z",
-      "summary": "『ブーメランヒュー』Switch向け新DLC「ストリートフードDLC」が2026年12月24日（木）より配信開始！ &nbsp;&nbsp; GameWith"
-    },
-    {
-      "sourceId": "gamewatch-all",
-      "sourceName": "GAME Watch",
-      "sourceCategory": "game",
-      "title": "「ドラクエ」、2027年バレンタイングッズ新登場！ チョコスライムグッズや40周年記念缶入りのチョコなど",
-      "link": "https://game.watch.impress.co.jp/docs/news/2167619.html",
-      "publishedAt": "2026-12-24T03:09:59.000Z",
-      "summary": "スクウェア・エニックスは12月24日、公式通販サイト「スクウェア・エニックス e-STORE」にて、「ドラゴンクエスト」シリーズのバレンタイン向け新作グッズを公開した。"
-    },
-    {
       "sourceId": "gigazine-mixed",
       "sourceName": "GIGAZINE",
       "sourceCategory": "mixed",
@@ -940,15 +950,6 @@
       "publishedAt": "2026-12-24T03:00:00.000Z",
       "category": "動画, ハードウェア, ソフトウェア, レビュー, ゲーム, ピックアップ,",
       "summary": "アンケートに答えるだけ！GIGAZINEからのクリスマスプレゼントが当たるかもしれない大放出企画が始まります。今回のプレゼントは全部で42品目。GIGAZINEでレビューした機器、取材先で手に入れたグッズなどをプレゼントします。「GIGAZINE読者は一体何者なのか？」というリ…"
-    },
-    {
-      "sourceId": "gnews-game-new",
-      "sourceName": "Googleニュース（新作ゲーム）",
-      "sourceCategory": "game",
-      "title": "好きなキャラクターのアイコンを作ってみませんか？ これまで配布したアイコンパーツが日替わりで再登場。 - Nintendo",
-      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNRVE1bkFPLVRYeHZsczl5MnI2R0ZqdE9xXzJ2OFRlWUpHUmlKUHNvdlBVM3RBU2IyeTh6U2pRaThGeUdKdVNST01TVzdTMTlqQ3d1N29FT1lWNTlIXzc4T1kxcHV1RkdlRk9OQzUxLTlJYzRBNEVGZmozbVowbUc3cHFJUHJfUQ?oc=5",
-      "publishedAt": "2026-12-24T01:18:32.000Z",
-      "summary": "好きなキャラクターのアイコンを作ってみませんか？ これまで配布したアイコンパーツが日替わりで再登場。 &nbsp;&nbsp; Nintendo"
     },
     {
       "sourceId": "gnews-game-new",
