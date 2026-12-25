@@ -1,6 +1,18 @@
 {
   "records": [
     {
+      "publishedAt": "2026-12-25T22:41:26.504Z",
+      "asOfDateJst": "2026-12-26",
+      "articleType": "anime-work-spotlight",
+      "dedupeKey": "2026-12-26:morning:anime-work-spotlight:薬屋のひとりごと",
+      "title": "【アニメ紹介】『薬屋のひとりごと』の見どころ・無料公式PV＆原作グッズまとめ",
+      "categoryName": "アニメ話題・トレンド",
+      "postId": "18533090",
+      "postUrl": "https://pokmon.doorblog.jp/archives/18533090.html",
+      "publishMode": "draft",
+      "targetAnimeKey": "薬屋のひとりごと"
+    },
+    {
       "publishedAt": "2026-12-25T17:35:10.345Z",
       "asOfDateJst": "2026-12-26",
       "articleType": "game-streamer-popular",
