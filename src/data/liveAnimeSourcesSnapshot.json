@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-25T22:21:57.190Z",
+  "fetchedAt": "2026-12-25T22:30:46.218Z",
   "annict": {
     "status": "skipped-no-token",
     "season": "2026-autumn",
@@ -7,17 +7,8 @@
   },
   "syoboi": {
     "status": "ok",
-    "fetchedAt": "2026-12-25T22:21:57.190Z",
+    "fetchedAt": "2026-12-25T22:30:46.218Z",
     "todayTomorrow": [
-      {
-        "title": "暗殺教室(第2期)",
-        "subTitle": "#1 夏祭りの時間 / #2 カエデの時間 / #3 堀部糸成の時間 / #4 紡ぐ時間 / #5 リーダーの時間 / #6 ビフォーアフターの時間 / #7 死神の時間 前編 / #8 死神の時間 後編 / #9 2周目の時間 / #10 学園祭の時間 / #11 期末の時間 2時間目 / #12 空間の時間 / #13 生かす時間 / #14 正体の時間 / #15 告白の時間 / #16 過去の時間 / #17 分裂の時間 / #18 結果の時間 / #19 宇宙の時間 / #20 バレンタインの時間 / #21 信頼の時間 / #22 ハッピーバースディの時間 / #23 ラスボスの時間 / #24 卒業の時間 / #25 未来の時間",
-        "channelName": "Abemaアニメ2",
-        "startAtIso": "1798189200+09:00",
-        "endAtIso": "1798237800+09:00",
-        "flagLabel": "注意",
-        "url": "https://www.ansatsu-anime.com/2014-2016/"
-      },
       {
         "title": "宇宙兄弟",
         "subTitle": "#76 オリガ / #77 宇宙飛行士の娘 / #78 時間切れ / #79 オリガとヒビトとガガーリン / #80 秘密 / #81 一番の敵 / #82 宇宙家族 / #83 俺とケンジ / #84 スーパンダマン / #85 月面にいた / #86 明日のために / #87 自分の場所へ / #88 プリティ・ドッグ / #89 最後の言葉 / #90 小っちゃいメモとでっかいお守り / #91 ヒビトの救い方 / #92 孤独な彼ら / #93 心の片隅に / #94 ワクワクチームワーク / #95 俺らの将来 / #96 宇宙飛行士であり父であり / #97 消えないんだ / #98 最強の宇宙飛行士 / #99 人生可変、約束不変",
@@ -320,6 +311,14 @@
         "endAtIso": "1798270200+09:00",
         "episodeNumber": "13",
         "url": "https://www.tv-asahi.co.jp/sirotan/"
+      },
+      {
+        "title": "Re:ゼロから始める異世界生活 氷結の絆",
+        "channelName": "ABEMA特設その他",
+        "startAtIso": "1798270200+09:00",
+        "endAtIso": "1798275600+09:00",
+        "flagLabel": "注意",
+        "url": "http://re-zero-anime.jp/hyoketsu/"
       }
     ],
     "highlights7Days": []
@@ -1102,7 +1101,7 @@
         "channelTitle": "アニプレックス チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T13:00:03+00:00",
-        "fetchedAt": "2026-12-25T22:21:57.190Z",
+        "fetchedAt": "2026-12-25T22:30:46.218Z",
         "matchedTitle": "バーテックスフォース"
       },
       {
@@ -1111,7 +1110,7 @@
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T12:00:21+00:00",
-        "fetchedAt": "2026-12-25T22:21:57.190Z"
+        "fetchedAt": "2026-12-25T22:30:46.218Z"
       },
       {
         "videoId": "ucd6ao6jtXU",
@@ -1128,7 +1127,7 @@
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T11:00:33+00:00",
-        "fetchedAt": "2026-12-25T22:21:57.190Z"
+        "fetchedAt": "2026-12-25T22:30:46.218Z"
       },
       {
         "videoId": "-5M7W2-xibM",
@@ -1136,7 +1135,7 @@
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T11:00:30+00:00",
-        "fetchedAt": "2026-12-25T22:21:57.190Z",
+        "fetchedAt": "2026-12-25T22:30:46.218Z",
         "matchedTitle": "地雷なんですか?地原さん"
       },
       {
@@ -1145,7 +1144,7 @@
         "channelTitle": "アニプレックス チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T11:00:27+00:00",
-        "fetchedAt": "2026-12-25T22:21:57.190Z",
+        "fetchedAt": "2026-12-25T22:30:46.218Z",
         "matchedTitle": "マジカル★エクスプローラー"
       },
       {
@@ -1172,7 +1171,7 @@
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T11:00:09+00:00",
-        "fetchedAt": "2026-12-25T22:21:57.190Z"
+        "fetchedAt": "2026-12-25T22:30:46.218Z"
       },
       {
         "videoId": "I2X_A0okLMs",
@@ -1180,7 +1179,7 @@
         "channelTitle": "ジャンプチャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T11:00:07+00:00",
-        "fetchedAt": "2026-12-25T22:21:57.190Z",
+        "fetchedAt": "2026-12-25T22:30:46.218Z",
         "matchedTitle": "HUNTER×HUNTER"
       },
       {
@@ -1189,7 +1188,7 @@
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T11:00:06+00:00",
-        "fetchedAt": "2026-12-25T22:21:57.190Z"
+        "fetchedAt": "2026-12-25T22:30:46.218Z"
       },
       {
         "videoId": "I8NVOkFLJnw",
@@ -1197,7 +1196,7 @@
         "channelTitle": "KADOKAWAanime",
         "viewCount": null,
         "publishedAt": "2026-12-25T10:45:22+00:00",
-        "fetchedAt": "2026-12-25T22:21:57.190Z",
+        "fetchedAt": "2026-12-25T22:30:46.218Z",
         "matchedTitle": "死亡遊戯で飯を食う。"
       },
       {
@@ -1215,7 +1214,7 @@
         "channelTitle": "KADOKAWAanime",
         "viewCount": null,
         "publishedAt": "2026-12-25T10:00:20+00:00",
-        "fetchedAt": "2026-12-25T22:21:57.190Z",
+        "fetchedAt": "2026-12-25T22:30:46.218Z",
         "matchedTitle": "千歳くんはラムネ瓶のなか"
       },
       {
@@ -1224,7 +1223,7 @@
         "channelTitle": "アニプレックス チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T10:00:18+00:00",
-        "fetchedAt": "2026-12-25T22:21:57.190Z",
+        "fetchedAt": "2026-12-25T22:30:46.218Z",
         "matchedTitle": "バーテックスフォース"
       },
       {
@@ -1260,7 +1259,7 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T09:00:23+00:00",
-        "fetchedAt": "2026-12-25T22:21:57.190Z",
+        "fetchedAt": "2026-12-25T22:30:46.218Z",
         "matchedTitle": "ファントムバスターズ"
       },
       {
@@ -1277,7 +1276,7 @@
         "channelTitle": "KADOKAWAanime",
         "viewCount": null,
         "publishedAt": "2026-12-25T09:00:12+00:00",
-        "fetchedAt": "2026-12-25T22:21:57.190Z",
+        "fetchedAt": "2026-12-25T22:30:46.218Z",
         "matchedTitle": "茉莉花官吏伝"
       },
       {
@@ -1286,7 +1285,7 @@
         "channelTitle": "KADOKAWAanime",
         "viewCount": null,
         "publishedAt": "2026-12-25T09:00:10+00:00",
-        "fetchedAt": "2026-12-25T22:21:57.190Z",
+        "fetchedAt": "2026-12-25T22:30:46.218Z",
         "matchedTitle": "紫禁・御猫房〜紫禁城猫警備室〜"
       },
       {
@@ -1295,7 +1294,7 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T09:00:03+00:00",
-        "fetchedAt": "2026-12-25T22:21:57.190Z",
+        "fetchedAt": "2026-12-25T22:30:46.218Z",
         "matchedTitle": "薬屋のひとりごと"
       },
       {
@@ -1304,7 +1303,7 @@
         "channelTitle": "KADOKAWAanime",
         "viewCount": null,
         "publishedAt": "2026-12-25T08:59:58+00:00",
-        "fetchedAt": "2026-12-25T22:21:57.190Z",
+        "fetchedAt": "2026-12-25T22:30:46.218Z",
         "matchedTitle": "崩壊世界の魔法杖職人"
       },
       {
@@ -1313,7 +1312,7 @@
         "channelTitle": "ぽにきゃん-Anime PONY CANYON",
         "viewCount": null,
         "publishedAt": "2026-12-25T06:00:24+00:00",
-        "fetchedAt": "2026-12-25T22:21:57.190Z"
+        "fetchedAt": "2026-12-25T22:30:46.218Z"
       },
       {
         "videoId": "Z_TCIlhOtZ4",
@@ -1321,7 +1320,7 @@
         "channelTitle": "ぽにきゃん-Anime PONY CANYON",
         "viewCount": null,
         "publishedAt": "2026-12-25T06:00:01+00:00",
-        "fetchedAt": "2026-12-25T22:21:57.190Z"
+        "fetchedAt": "2026-12-25T22:30:46.218Z"
       },
       {
         "videoId": "8_ep1gseZgQ",
@@ -1329,7 +1328,7 @@
         "channelTitle": "KADOKAWAanime",
         "viewCount": null,
         "publishedAt": "2026-12-25T05:26:18+00:00",
-        "fetchedAt": "2026-12-25T22:21:57.190Z",
+        "fetchedAt": "2026-12-25T22:30:46.218Z",
         "matchedTitle": "世界最高の暗殺者、異世界貴族に転生する Season2"
       },
       {
@@ -1338,7 +1337,7 @@
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T03:44:05+00:00",
-        "fetchedAt": "2026-12-25T22:21:57.190Z",
+        "fetchedAt": "2026-12-25T22:30:46.218Z",
         "matchedTitle": "地雷なんですか?地原さん"
       },
       {
@@ -1347,7 +1346,7 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T03:43:25+00:00",
-        "fetchedAt": "2026-12-25T22:21:57.190Z"
+        "fetchedAt": "2026-12-25T22:30:46.218Z"
       },
       {
         "videoId": "bCXgpEZl98Y",
@@ -1355,7 +1354,7 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T03:43:11+00:00",
-        "fetchedAt": "2026-12-25T22:21:57.190Z"
+        "fetchedAt": "2026-12-25T22:30:46.218Z"
       },
       {
         "videoId": "Tn7fU9Qb4j8",
@@ -1363,7 +1362,7 @@
         "channelTitle": "アニプレックス チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T03:00:24+00:00",
-        "fetchedAt": "2026-12-25T22:21:57.190Z",
+        "fetchedAt": "2026-12-25T22:30:46.218Z",
         "matchedTitle": "生徒会にも穴はある!"
       },
       {
@@ -1372,7 +1371,7 @@
         "channelTitle": "アニプレックス チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T03:00:05+00:00",
-        "fetchedAt": "2026-12-25T22:21:57.190Z",
+        "fetchedAt": "2026-12-25T22:30:46.218Z",
         "matchedTitle": "ギルティクラウン"
       },
       {
@@ -1390,7 +1389,7 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-24T23:00:11+00:00",
-        "fetchedAt": "2026-12-25T22:21:57.190Z"
+        "fetchedAt": "2026-12-25T22:30:46.218Z"
       },
       {
         "videoId": "bSh2sx00bBM",
@@ -1398,7 +1397,7 @@
         "channelTitle": "アニプレックス チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-24T13:00:05+00:00",
-        "fetchedAt": "2026-12-25T22:21:57.190Z",
+        "fetchedAt": "2026-12-25T22:30:46.218Z",
         "matchedTitle": "バーテックスフォース"
       },
       {
@@ -1433,7 +1432,7 @@
         "channelTitle": "ジャンプチャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-24T11:00:09+00:00",
-        "fetchedAt": "2026-12-25T22:21:57.190Z",
+        "fetchedAt": "2026-12-25T22:30:46.218Z",
         "matchedTitle": "アイシールド21"
       },
       {
@@ -1442,7 +1441,7 @@
         "channelTitle": "ジャンプチャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-24T11:00:07+00:00",
-        "fetchedAt": "2026-12-25T22:21:57.190Z",
+        "fetchedAt": "2026-12-25T22:30:46.218Z",
         "matchedTitle": "呪術廻戦"
       },
       {
@@ -1495,7 +1494,7 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-24T09:00:39+00:00",
-        "fetchedAt": "2026-12-25T22:21:57.190Z",
+        "fetchedAt": "2026-12-25T22:30:46.218Z",
         "matchedTitle": "ファントムバスターズ"
       },
       {
@@ -1575,7 +1574,7 @@
         "channelTitle": "ぽにきゃん-Anime PONY CANYON",
         "viewCount": null,
         "publishedAt": "2026-12-24T06:00:28+00:00",
-        "fetchedAt": "2026-12-25T22:21:57.190Z",
+        "fetchedAt": "2026-12-25T22:30:46.218Z",
         "matchedTitle": "しゅごキャラ!"
       },
       {
@@ -1584,7 +1583,7 @@
         "channelTitle": "ぽにきゃん-Anime PONY CANYON",
         "viewCount": null,
         "publishedAt": "2026-12-24T06:00:15+00:00",
-        "fetchedAt": "2026-12-25T22:21:57.190Z",
+        "fetchedAt": "2026-12-25T22:30:46.218Z",
         "matchedTitle": "しゅごキャラ!"
       },
       {
@@ -1901,6 +1900,150 @@
       "averageRating": 73.42,
       "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E3%83%80%E3%83%BC%E3%82%AF%E3%82%B5%E3%83%A2%E3%83%8A%E3%83%BC%E3%81%A8%E3%83%87%E3%82%AD%E3%81%A6%E3%81%84%E3%82%8B",
       "fetchedAt": "2026-12-25T22:21:57.190Z"
+    },
+    "ニンジャラ": {
+      "workKey": "ニンジャラ",
+      "title": "ニンジャラ",
+      "jaSummary": null,
+      "genres": [
+        "アクション",
+        "コメディ",
+        "SF"
+      ],
+      "episodeCount": null,
+      "status": "current",
+      "startDate": "2022-01-08",
+      "subtype": "TV",
+      "averageRating": null,
+      "wikipediaUrl": null,
+      "fetchedAt": "2026-12-25T22:30:46.218Z"
+    },
+    "葬送のフリレン": {
+      "workKey": "葬送のフリレン",
+      "title": "葬送のフリーレン",
+      "jaSummary": "『葬送のフリーレン』（そうそうのフリーレン）は、原作：山田鐘人、作画：アベツカサによる日本の漫画。『週刊少年サンデー』（小学館）において、2020年22・23合併号から連載中。小説のコミカライズの『葬送のフリーレン 別譚』が同誌2027年1号から短期集中連載として連載中。",
+      "genres": [
+        "ファンタジー",
+        "冒険",
+        "ドラマ",
+        "魔法"
+      ],
+      "episodeCount": 28,
+      "status": "finished",
+      "startDate": "2023-09-29",
+      "subtype": "TV",
+      "averageRating": 88.88,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E8%91%AC%E9%80%81%E3%81%AE%E3%83%95%E3%83%AA%E3%83%BC%E3%83%AC%E3%83%B3",
+      "fetchedAt": "2026-12-25T22:30:46.218Z"
+    },
+    "貸した魔力はで強制徴収": {
+      "workKey": "貸した魔力はで強制徴収",
+      "title": "貸した魔力は で強制徴収",
+      "jaSummary": null,
+      "genres": [],
+      "episodeCount": null,
+      "status": null,
+      "startDate": null,
+      "subtype": null,
+      "averageRating": null,
+      "wikipediaUrl": null,
+      "fetchedAt": "2026-12-25T22:30:46.218Z"
+    },
+    "パンどろぼう": {
+      "workKey": "パンどろぼう",
+      "title": "パンどろぼう",
+      "jaSummary": "『パンどろぼう』は、柴田ケイコによる日本の絵本、および同作品を端緒とする絵本シリーズ。",
+      "genres": [
+        "コメディ",
+        "キッズ"
+      ],
+      "episodeCount": null,
+      "status": "current",
+      "startDate": "2026-10-02",
+      "subtype": "TV",
+      "averageRating": null,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E3%83%91%E3%83%B3%E3%81%A9%E3%82%8D%E3%81%BC%E3%81%86",
+      "fetchedAt": "2026-12-25T22:30:46.218Z"
+    },
+    "うみものがたり": {
+      "workKey": "うみものがたり",
+      "title": "うみものがたり",
+      "jaSummary": "『うみものがたり 〜あなたがいてくれたコト〜』は、日本のテレビアニメ。2009年夏よりCBCほかにて放送された。",
+      "genres": [
+        "恋愛",
+        "ファンタジー",
+        "青春",
+        "魔法"
+      ],
+      "episodeCount": 12,
+      "status": "finished",
+      "startDate": "2009-06-25",
+      "subtype": "TV",
+      "averageRating": 67.54,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E3%81%86%E3%81%BF%E3%82%82%E3%81%AE%E3%81%8C%E3%81%9F%E3%82%8A_%E3%80%9C%E3%81%82%E3%81%AA%E3%81%9F%E3%81%8C%E3%81%84%E3%81%A6%E3%81%8F%E3%82%8C%E3%81%9F%E3%82%B3%E3%83%88%E3%80%9C",
+      "fetchedAt": "2026-12-25T22:30:46.218Z"
+    },
+    "ウルトラマンテオ": {
+      "workKey": "ウルトラマンテオ",
+      "title": "ウルトラマンテオ",
+      "jaSummary": "『ウルトラマンテオ』は、2026年7月4日よりテレビ東京系列ほかにて放送されている円谷プロダクション制作による特撮テレビドラマおよび劇中に登場する巨大変身ヒーローの名称。キャッチコピーは「ウルトラマンになれ。」「戦いたくない…でも、みんなを守りたい！」。",
+      "genres": [],
+      "episodeCount": null,
+      "status": null,
+      "startDate": null,
+      "subtype": null,
+      "averageRating": null,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E3%82%A6%E3%83%AB%E3%83%88%E3%83%A9%E3%83%9E%E3%83%B3%E3%83%86%E3%82%AA",
+      "fetchedAt": "2026-12-25T22:30:46.218Z"
+    },
+    "フドコトで、また明日。": {
+      "workKey": "フドコトで、また明日。",
+      "title": "フードコートで、また明日。",
+      "jaSummary": "『フードコートで、また明日。』（フードコートでまたあした）は、成家慎一郎による日本の漫画作品。",
+      "genres": [
+        "コメディ",
+        "日常",
+        "友情",
+        "高校生活"
+      ],
+      "episodeCount": 6,
+      "status": "finished",
+      "startDate": "2025-07-07",
+      "subtype": "TV",
+      "averageRating": 74.07,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E3%83%95%E3%83%BC%E3%83%89%E3%82%B3%E3%83%BC%E3%83%88%E3%81%A7%E3%80%81%E3%81%BE%E3%81%9F%E6%98%8E%E6%97%A5%E3%80%82",
+      "fetchedAt": "2026-12-25T22:30:46.218Z"
+    },
+    "ねずみくんのチョッキ": {
+      "workKey": "ねずみくんのチョッキ",
+      "title": "ねずみくんのチョッキ",
+      "jaSummary": "『ねずみくん』は、日本の絵本作品のシリーズ名およびそれに登場するキャラクター。文はなかえよしを、絵は上野紀子が担当している。出版社はポプラ社。ねずみくんとその仲間たちとの日常が描かれている物語。1974年に「ねずみくんのチョッキ」が刊行されて以後、シリーズ化されている。",
+      "genres": [
+        "キッズ"
+      ],
+      "episodeCount": 4,
+      "status": "finished",
+      "startDate": "1997-07-21",
+      "subtype": "OVA",
+      "averageRating": null,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E3%81%AD%E3%81%9A%E3%81%BF%E3%81%8F%E3%82%93",
+      "fetchedAt": "2026-12-25T22:30:46.218Z"
+    },
+    "ケロロ軍曹☆": {
+      "workKey": "ケロロ軍曹☆",
+      "title": "ケロロ軍曹☆",
+      "jaSummary": "『ケロロ軍曹☆』（ケロロぐんそう）は、吉崎観音による同名の漫画を原作とする、BN Pictures制作による日本のテレビアニメ。2026年10月からテレビ東京系列ほかにて放送中。本作は、かつてテレビ東京系列で放送された同名のアニメ（以下、旧作）のリメイク版である。",
+      "genres": [
+        "コメディ",
+        "SF"
+      ],
+      "episodeCount": null,
+      "status": "current",
+      "startDate": "2026-10-03",
+      "subtype": "TV",
+      "averageRating": null,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E3%82%B1%E3%83%AD%E3%83%AD%E8%BB%8D%E6%9B%B9%E2%98%86",
+      "fetchedAt": "2026-12-25T22:30:46.218Z"
     }
   }
 }

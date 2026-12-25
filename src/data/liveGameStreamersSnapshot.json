@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-25T17:32:30.199Z",
+  "fetchedAt": "2026-12-25T22:31:13.029Z",
   "twitch": {
     "status": "skipped-no-credentials",
     "language": "ja",
@@ -11,6 +11,69 @@
     "status": "ok",
     "enrichedWithApi": false,
     "items": [
+      {
+        "videoId": "5KabKfdmbdY",
+        "channelId": "UCvaTdHTWBGv3MKj3KVqJVCw",
+        "channelName": "猫又おかゆ (Okayu Ch.)",
+        "title": "【】なんかやる【 猫又おかゆ/ホロライブ 】",
+        "publishedAt": "2026-12-25T21:21:42+00:00",
+        "fetchedAt": "2026-12-25T22:31:13.029Z",
+        "url": "https://www.youtube.com/watch?v=5KabKfdmbdY",
+        "concurrentViewers": null,
+        "viewCount": null,
+        "matchedGame": null
+      },
+      {
+        "videoId": "9sOytMqYLG8",
+        "channelId": "UCSFCh5NL4qXrAy9u-u2lX3g",
+        "channelName": "葛葉 (Kuzuha Channel)",
+        "title": "【VCR STORY】コンテナ泥棒【GTA】#9",
+        "publishedAt": "2026-12-25T20:11:40+00:00",
+        "fetchedAt": "2026-12-25T22:31:13.029Z",
+        "url": "https://www.youtube.com/watch?v=9sOytMqYLG8",
+        "concurrentViewers": null,
+        "viewCount": null,
+        "matchedGame": {
+          "canonicalTitle": "Grand Theft Auto V",
+          "matchedKeyword": "vcr story",
+          "steamAppId": 271590,
+          "confidence": "high"
+        }
+      },
+      {
+        "videoId": "NlWyZj0gLlw",
+        "channelId": "UCSFCh5NL4qXrAy9u-u2lX3g",
+        "channelName": "葛葉 (Kuzuha Channel)",
+        "title": "【VCR STORY】コンテナ泥棒【GTA】#9",
+        "publishedAt": "2026-12-25T18:43:43+00:00",
+        "fetchedAt": "2026-12-25T22:31:13.029Z",
+        "url": "https://www.youtube.com/watch?v=NlWyZj0gLlw",
+        "concurrentViewers": null,
+        "viewCount": null,
+        "matchedGame": {
+          "canonicalTitle": "Grand Theft Auto V",
+          "matchedKeyword": "vcr story",
+          "steamAppId": 271590,
+          "confidence": "high"
+        }
+      },
+      {
+        "videoId": "g0tiHrdzcIA",
+        "channelId": "UCspv01oxUFf_MTSipURRhkA",
+        "channelName": "叶 (Kanae Channel)",
+        "title": "＃11 クリスマスだってよ今日 | #VCRSTORY【にじさんじ/叶】",
+        "publishedAt": "2026-12-25T18:23:57+00:00",
+        "fetchedAt": "2026-12-25T22:31:13.029Z",
+        "url": "https://www.youtube.com/watch?v=g0tiHrdzcIA",
+        "concurrentViewers": null,
+        "viewCount": null,
+        "matchedGame": {
+          "canonicalTitle": "Grand Theft Auto V",
+          "matchedKeyword": "vcrstory",
+          "steamAppId": 271590,
+          "confidence": "high"
+        }
+      },
       {
         "videoId": "GaiHvxutATs",
         "channelId": "UCdn5BQ06XqgXoAxIhbqw5Rg",
@@ -24,16 +87,33 @@
         "matchedGame": null
       },
       {
+        "videoId": "FdggVjtiQKE",
+        "channelId": "UCeLzT-7b2PBcunJplmWtoDg",
+        "channelName": "周防パトラ (Patra Channel)",
+        "title": "【オリジナル楽曲】MINNA～!【周防パトラ】",
+        "publishedAt": "2026-12-25T17:03:35+00:00",
+        "fetchedAt": "2026-12-25T22:31:13.029Z",
+        "url": "https://www.youtube.com/watch?v=FdggVjtiQKE",
+        "concurrentViewers": null,
+        "viewCount": null,
+        "matchedGame": null
+      },
+      {
         "videoId": "smyOhN3JqTk",
         "channelId": "UC6wvdADTJ88OfIbJYIpAaDA",
         "channelName": "不破湊 (Fuwa Minato)",
         "title": "【VCR STORY】クリぼっちによるクリぼっちのためのクリスマス開催【不破湊/にじさんじ】",
         "publishedAt": "2026-12-25T15:40:35+00:00",
-        "fetchedAt": "2026-12-25T17:32:30.199Z",
+        "fetchedAt": "2026-12-25T22:31:13.029Z",
         "url": "https://www.youtube.com/watch?v=smyOhN3JqTk",
         "concurrentViewers": null,
         "viewCount": null,
-        "matchedGame": null
+        "matchedGame": {
+          "canonicalTitle": "Grand Theft Auto V",
+          "matchedKeyword": "vcr story",
+          "steamAppId": 271590,
+          "confidence": "high"
+        }
       },
       {
         "videoId": "BMPyLDBk-q0",
@@ -41,7 +121,7 @@
         "channelName": "兎田ぺこら (Pekora Ch.)",
         "title": "チキン冷やし会場2026【ホロライブ/兎田ぺこら】",
         "publishedAt": "2026-12-25T14:47:13+00:00",
-        "fetchedAt": "2026-12-25T17:32:30.199Z",
+        "fetchedAt": "2026-12-25T22:31:13.029Z",
         "url": "https://www.youtube.com/watch?v=BMPyLDBk-q0",
         "concurrentViewers": null,
         "viewCount": null,
@@ -65,7 +145,7 @@
         "channelName": "戌神ころね (Korone Ch.)",
         "title": "【オフコラボ】フカヒレママと一緒にホラゲーやるぞ！！！！！🎄【戌神ころね/フカヒレ】",
         "publishedAt": "2026-12-25T11:20:36+00:00",
-        "fetchedAt": "2026-12-25T17:32:30.199Z",
+        "fetchedAt": "2026-12-25T22:31:13.029Z",
         "url": "https://www.youtube.com/watch?v=-StMgoLFcaY",
         "concurrentViewers": null,
         "viewCount": null,
@@ -81,32 +161,8 @@
         "channelName": "周防パトラ (Patra Channel)",
         "title": "【ロックマンDASH2 エピソード2 大いなる遺産 】2つ目の鍵から！ロックマンDASH2をやってみる！【周防パトラ】",
         "publishedAt": "2026-12-25T10:43:05+00:00",
-        "fetchedAt": "2026-12-25T17:32:30.199Z",
+        "fetchedAt": "2026-12-25T22:31:13.029Z",
         "url": "https://www.youtube.com/watch?v=V4oI95jye5c",
-        "concurrentViewers": null,
-        "viewCount": null,
-        "matchedGame": null
-      },
-      {
-        "videoId": "NlWyZj0gLlw",
-        "channelId": "UCSFCh5NL4qXrAy9u-u2lX3g",
-        "channelName": "葛葉 (Kuzuha Channel)",
-        "title": "【VCR STORY】コンテナ泥棒【GTA】#9",
-        "publishedAt": "2026-12-25T09:31:51+00:00",
-        "fetchedAt": "2026-12-25T17:32:30.199Z",
-        "url": "https://www.youtube.com/watch?v=NlWyZj0gLlw",
-        "concurrentViewers": null,
-        "viewCount": null,
-        "matchedGame": null
-      },
-      {
-        "videoId": "g0tiHrdzcIA",
-        "channelId": "UCspv01oxUFf_MTSipURRhkA",
-        "channelName": "叶 (Kanae Channel)",
-        "title": "＃11 クリスマスだってよ今日 | #VCRSTORY【にじさんじ/叶】",
-        "publishedAt": "2026-12-25T08:57:02+00:00",
-        "fetchedAt": "2026-12-25T17:32:30.199Z",
-        "url": "https://www.youtube.com/watch?v=g0tiHrdzcIA",
         "concurrentViewers": null,
         "viewCount": null,
         "matchedGame": null
@@ -148,6 +204,23 @@
         "matchedGame": null
       },
       {
+        "videoId": "JOv0BRX3MnY",
+        "channelId": "UCSFCh5NL4qXrAy9u-u2lX3g",
+        "channelName": "葛葉 (Kuzuha Channel)",
+        "title": "【VCR STORY】Day8｜ク リ ボ ッ チ お て ん ば 吸 血 鬼（メンヘラ）【葛葉/にじさんじ/切り抜き】",
+        "publishedAt": "2026-12-25T04:38:08+00:00",
+        "fetchedAt": "2026-12-25T22:31:13.029Z",
+        "url": "https://www.youtube.com/watch?v=JOv0BRX3MnY",
+        "concurrentViewers": null,
+        "viewCount": null,
+        "matchedGame": {
+          "canonicalTitle": "Grand Theft Auto V",
+          "matchedKeyword": "vcr story",
+          "steamAppId": 271590,
+          "confidence": "high"
+        }
+      },
+      {
         "videoId": "XIXJ7hrYH80",
         "channelId": "UCspv01oxUFf_MTSipURRhkA",
         "channelName": "叶 (Kanae Channel)",
@@ -184,16 +257,38 @@
         "matchedGame": null
       },
       {
+        "videoId": "xgjd-ovKr0U",
+        "channelId": "UCSFCh5NL4qXrAy9u-u2lX3g",
+        "channelName": "葛葉 (Kuzuha Channel)",
+        "title": "【VCR STORY】ドゥワ貨物列車【GTA】#8",
+        "publishedAt": "2026-12-24T19:51:08+00:00",
+        "fetchedAt": "2026-12-25T22:31:13.029Z",
+        "url": "https://www.youtube.com/watch?v=xgjd-ovKr0U",
+        "concurrentViewers": null,
+        "viewCount": null,
+        "matchedGame": {
+          "canonicalTitle": "Grand Theft Auto V",
+          "matchedKeyword": "vcr story",
+          "steamAppId": 271590,
+          "confidence": "high"
+        }
+      },
+      {
         "videoId": "PVoOx3PQEUo",
         "channelId": "UCspv01oxUFf_MTSipURRhkA",
         "channelName": "叶 (Kanae Channel)",
         "title": "＃10 今日は本気マジガチ | #VCRSTORY【にじさんじ/叶】",
         "publishedAt": "2026-12-24T18:37:14+00:00",
-        "fetchedAt": "2026-12-25T17:32:30.199Z",
+        "fetchedAt": "2026-12-25T22:31:13.029Z",
         "url": "https://www.youtube.com/watch?v=PVoOx3PQEUo",
         "concurrentViewers": null,
         "viewCount": null,
-        "matchedGame": null
+        "matchedGame": {
+          "canonicalTitle": "Grand Theft Auto V",
+          "matchedKeyword": "vcrstory",
+          "steamAppId": 271590,
+          "confidence": "high"
+        }
       },
       {
         "videoId": "7eAM226MSFY",
@@ -201,11 +296,16 @@
         "channelName": "不破湊 (Fuwa Minato)",
         "title": "【VCR STORY】新米警察そしてクリスマス【不破湊/にじさんじ】",
         "publishedAt": "2026-12-24T18:22:40+00:00",
-        "fetchedAt": "2026-12-25T17:32:30.199Z",
+        "fetchedAt": "2026-12-25T22:31:13.029Z",
         "url": "https://www.youtube.com/watch?v=7eAM226MSFY",
         "concurrentViewers": null,
         "viewCount": null,
-        "matchedGame": null
+        "matchedGame": {
+          "canonicalTitle": "Grand Theft Auto V",
+          "matchedKeyword": "vcr story",
+          "steamAppId": 271590,
+          "confidence": "high"
+        }
       },
       {
         "videoId": "KZtLIUffR1Y",
@@ -249,7 +349,7 @@
         "channelName": "白上フブキ (フブキCh。)",
         "title": "【その１３】チルラジオ配信 #狐族密会 「聖夜の大喜利！トナカイ達からの苦情とは？」【ホロライブ/白上フブキ/尾丸ポルカ】",
         "publishedAt": "2026-12-24T14:49:07+00:00",
-        "fetchedAt": "2026-12-25T17:32:30.199Z",
+        "fetchedAt": "2026-12-25T22:31:13.029Z",
         "url": "https://www.youtube.com/watch?v=A1Q_0Dua1AI",
         "concurrentViewers": null,
         "viewCount": null,
@@ -280,18 +380,6 @@
         "matchedGame": null
       },
       {
-        "videoId": "xgjd-ovKr0U",
-        "channelId": "UCSFCh5NL4qXrAy9u-u2lX3g",
-        "channelName": "葛葉 (Kuzuha Channel)",
-        "title": "【VCR STORY】ドゥワ貨物列車【GTA】#8",
-        "publishedAt": "2026-12-24T09:33:33+00:00",
-        "fetchedAt": "2026-12-24T17:36:34.692Z",
-        "url": "https://www.youtube.com/watch?v=xgjd-ovKr0U",
-        "concurrentViewers": null,
-        "viewCount": null,
-        "matchedGame": null
-      },
-      {
         "videoId": "75E7c5u1MZE",
         "channelId": "UCspv01oxUFf_MTSipURRhkA",
         "channelName": "叶 (Kanae Channel)",
@@ -309,11 +397,16 @@
         "channelName": "叶 (Kanae Channel)",
         "title": "【#VCRSTORY】＃9 タクシー代とアトラクション代…？ 謎の借金で大混乱のFoxy Tempest【にじさんじ/叶/切り抜き】",
         "publishedAt": "2026-12-24T08:04:38+00:00",
-        "fetchedAt": "2026-12-24T17:36:34.692Z",
+        "fetchedAt": "2026-12-25T22:31:13.029Z",
         "url": "https://www.youtube.com/watch?v=kZml5Q7YdbM",
         "concurrentViewers": null,
         "viewCount": null,
-        "matchedGame": null
+        "matchedGame": {
+          "canonicalTitle": "Grand Theft Auto V",
+          "matchedKeyword": "vcrstory",
+          "steamAppId": 271590,
+          "confidence": "high"
+        }
       },
       {
         "videoId": "QkWdhwRRREI",
@@ -369,11 +462,16 @@
         "channelName": "不破湊 (Fuwa Minato)",
         "title": "【VCR STORY】第二章！新人警察よろしくお願いします【不破湊/にじさんじ】",
         "publishedAt": "2026-12-23T18:39:05+00:00",
-        "fetchedAt": "2026-12-25T17:32:30.199Z",
+        "fetchedAt": "2026-12-25T22:31:13.029Z",
         "url": "https://www.youtube.com/watch?v=qatQmvoPO1c",
         "concurrentViewers": null,
         "viewCount": null,
-        "matchedGame": null
+        "matchedGame": {
+          "canonicalTitle": "Grand Theft Auto V",
+          "matchedKeyword": "vcr story",
+          "steamAppId": 271590,
+          "confidence": "high"
+        }
       },
       {
         "videoId": "qT9Zc0EK5rk",
@@ -381,11 +479,16 @@
         "channelName": "叶 (Kanae Channel)",
         "title": "＃9 折り返しの９日目！ | #VCRSTORY【にじさんじ/叶】",
         "publishedAt": "2026-12-23T18:13:08+00:00",
-        "fetchedAt": "2026-12-24T17:36:34.692Z",
+        "fetchedAt": "2026-12-25T22:31:13.029Z",
         "url": "https://www.youtube.com/watch?v=qT9Zc0EK5rk",
         "concurrentViewers": null,
         "viewCount": null,
-        "matchedGame": null
+        "matchedGame": {
+          "canonicalTitle": "Grand Theft Auto V",
+          "matchedKeyword": "vcrstory",
+          "steamAppId": 271590,
+          "confidence": "high"
+        }
       },
       {
         "videoId": "T67TjL6ebIg",
@@ -405,7 +508,7 @@
         "channelName": "兎田ぺこら (Pekora Ch.)",
         "title": "【#ホロ7DTD】みんなで7 Days to Dieやる🧟最終日 ぺこ！【ホロライブ/兎田ぺこら】",
         "publishedAt": "2026-12-23T16:46:45+00:00",
-        "fetchedAt": "2026-12-25T17:32:30.199Z",
+        "fetchedAt": "2026-12-25T22:31:13.029Z",
         "url": "https://www.youtube.com/watch?v=mlrHSeY-olo",
         "concurrentViewers": null,
         "viewCount": null,
@@ -422,7 +525,7 @@
         "channelName": "猫又おかゆ (Okayu Ch.)",
         "title": "【 #ホロ7DTD/DAY7 】みんなでゾンビに立ち向かえ!!🧟🔥【 猫又おかゆ視点/ホロライブ 】",
         "publishedAt": "2026-12-23T16:45:29+00:00",
-        "fetchedAt": "2026-12-25T17:32:30.199Z",
+        "fetchedAt": "2026-12-25T22:31:13.029Z",
         "url": "https://www.youtube.com/watch?v=N6iGl9f8GM8",
         "concurrentViewers": null,
         "viewCount": null,
@@ -456,54 +559,6 @@
         "concurrentViewers": null,
         "viewCount": null,
         "matchedGame": null
-      },
-      {
-        "videoId": "-M_HBF2okRU",
-        "channelId": "UCdn5BQ06XqgXoAxIhbqw5Rg",
-        "channelName": "白上フブキ (フブキCh。)",
-        "title": "【Become Blackhole】そぴあ、見てるか？フブキ先輩はブラックホールになるよ【ホロライブ/白上フブキ】",
-        "publishedAt": "2026-12-23T15:30:27+00:00",
-        "fetchedAt": "2026-12-25T17:32:30.199Z",
-        "url": "https://www.youtube.com/watch?v=-M_HBF2okRU",
-        "concurrentViewers": null,
-        "viewCount": null,
-        "matchedGame": null
-      },
-      {
-        "videoId": "O0_o7T1uNgw",
-        "channelId": "UChAnqc_AY5_I3Px5dig3X1Q",
-        "channelName": "戌神ころね (Korone Ch.)",
-        "title": "【Waterpark Simulator】もうすぐクリスマス・イブだねっ…💓",
-        "publishedAt": "2026-12-23T14:33:11+00:00",
-        "fetchedAt": "2026-12-25T17:32:30.199Z",
-        "url": "https://www.youtube.com/watch?v=O0_o7T1uNgw",
-        "concurrentViewers": null,
-        "viewCount": null,
-        "matchedGame": null
-      },
-      {
-        "videoId": "r6DId8CcoqQ",
-        "channelId": "UC1uv2Oq6kNxgATlCiez59hw",
-        "channelName": "常闇トワ (Towa Ch.)",
-        "title": "【 LEGENDUS 】 Left 4 Dead 2🧟TachikawaCorp.VS マゴ一門【常闇トワ/ホロライブ】",
-        "publishedAt": "2026-12-23T14:18:41+00:00",
-        "fetchedAt": "2026-12-25T17:32:30.199Z",
-        "url": "https://www.youtube.com/watch?v=r6DId8CcoqQ",
-        "concurrentViewers": null,
-        "viewCount": null,
-        "matchedGame": null
-      },
-      {
-        "videoId": "IZ9IfQNBtUA",
-        "channelId": "UC1DCedRgGHBdm81E1llLhOQ",
-        "channelName": "兎田ぺこら (Pekora Ch.)",
-        "title": "【#GooglePlay大感謝祭】Google Play 開催のオンラインイベントでFGO＆モンストの謎解きに挑戦！！ぺこ！【ホロライブ/兎田ぺこら】",
-        "publishedAt": "2026-12-23T11:07:16+00:00",
-        "fetchedAt": "2026-12-25T17:32:30.199Z",
-        "url": "https://www.youtube.com/watch?v=IZ9IfQNBtUA",
-        "concurrentViewers": null,
-        "viewCount": null,
-        "matchedGame": null
       }
     ]
   },
@@ -513,67 +568,67 @@
       {
         "contentId": "sm47178230",
         "title": "【GTA6】警察に代わって爆弾ババァを連行しようとしたらバグまみれやVOICEROID実況",
-        "viewCounter": 39145,
-        "commentCounter": 1833,
-        "mylistCounter": 93,
-        "commentRatioPct": 4.7,
+        "viewCounter": 40899,
+        "commentCounter": 1842,
+        "mylistCounter": 95,
+        "commentRatioPct": 4.5,
         "startTime": "2026-12-19T18:00:00+09:00",
         "url": "https://www.nicovideo.jp/watch/sm47178230"
       },
       {
         "contentId": "sm47153222",
         "title": "◆H×H 幻のグリードアイランド　実況プレイ◆単発",
-        "viewCounter": 22156,
-        "commentCounter": 3190,
-        "mylistCounter": 41,
-        "commentRatioPct": 14.4,
+        "viewCounter": 22308,
+        "commentCounter": 3195,
+        "mylistCounter": 42,
+        "commentRatioPct": 14.3,
         "startTime": "2026-12-12T22:28:52+09:00",
         "url": "https://www.nicovideo.jp/watch/sm47153222"
       },
       {
         "contentId": "sm47106106",
         "title": "【レトロゲーム実況】ドラゴンクエストIV なんでもありRTA(奇跡の剣６本チャート) 1/7【モカと不思議な黒猫】",
-        "viewCounter": 20872,
+        "viewCounter": 21314,
         "commentCounter": 627,
         "mylistCounter": 28,
-        "commentRatioPct": 3,
+        "commentRatioPct": 2.9,
         "startTime": "2026-11-30T19:00:00+09:00",
         "url": "https://www.nicovideo.jp/watch/sm47106106"
       },
       {
+        "contentId": "sm47169932",
+        "title": "【PUKEY GODDESS SHOT TRICK】地獄で忘年会のずんちゃん＃前編【ネタバレ注意】",
+        "viewCounter": 20298,
+        "commentCounter": 492,
+        "mylistCounter": 33,
+        "commentRatioPct": 2.4,
+        "startTime": "2026-12-16T20:00:00+09:00",
+        "url": "https://www.nicovideo.jp/watch/sm47169932"
+      },
+      {
         "contentId": "sm47171313",
         "title": "【THE 逃亡プリズナー】バカゲー探訪記 #72 後編「ロスタイム 虚無への10時間」【世界初映像化エンドあります】",
-        "viewCounter": 19695,
-        "commentCounter": 1519,
-        "mylistCounter": 19,
+        "viewCounter": 19875,
+        "commentCounter": 1540,
+        "mylistCounter": 18,
         "commentRatioPct": 7.7,
         "startTime": "2026-12-16T20:00:00+09:00",
         "url": "https://www.nicovideo.jp/watch/sm47171313"
       },
       {
-        "contentId": "sm47169932",
-        "title": "【PUKEY GODDESS SHOT TRICK】地獄で忘年会のずんちゃん＃前編【ネタバレ注意】",
-        "viewCounter": 19631,
-        "commentCounter": 491,
-        "mylistCounter": 32,
-        "commentRatioPct": 2.5,
-        "startTime": "2026-12-16T20:00:00+09:00",
-        "url": "https://www.nicovideo.jp/watch/sm47169932"
-      },
-      {
         "contentId": "sm47141310",
         "title": "【THE 逃亡プリズナー】バカゲー探訪記 #72 前編「GTAを5億倍薄めたゲーム」【自分ではプレイしないで】",
-        "viewCounter": 19332,
-        "commentCounter": 1558,
-        "mylistCounter": 22,
-        "commentRatioPct": 8.1,
+        "viewCounter": 19464,
+        "commentCounter": 1559,
+        "mylistCounter": 21,
+        "commentRatioPct": 8,
         "startTime": "2026-12-09T20:00:00+09:00",
         "url": "https://www.nicovideo.jp/watch/sm47141310"
       },
       {
         "contentId": "sm47138969",
         "title": "FF7 Part25 キャリーアーマー【魔法マテリアのみ初期防具ガールズ一人旅ASM】",
-        "viewCounter": 18454,
+        "viewCounter": 18552,
         "commentCounter": 186,
         "mylistCounter": 14,
         "commentRatioPct": 1,
@@ -583,7 +638,7 @@
       {
         "contentId": "sm47114530",
         "title": "【SLAM TANK】戦車の砲身でAIどもを蹴散らせ! 爽快バカゲー戦車アクションで遊びますわ～～～!!!【DEMO版】",
-        "viewCounter": 18169,
+        "viewCounter": 18216,
         "commentCounter": 1079,
         "mylistCounter": 36,
         "commentRatioPct": 5.9,
@@ -593,59 +648,59 @@
       {
         "contentId": "sm47087790",
         "title": "◆トワイライトシンドローム　実況プレイ◆part19",
-        "viewCounter": 17896,
+        "viewCounter": 18017,
         "commentCounter": 1872,
         "mylistCounter": 57,
-        "commentRatioPct": 10.5,
+        "commentRatioPct": 10.4,
         "startTime": "2026-11-26T19:30:00+09:00",
         "url": "https://www.nicovideo.jp/watch/sm47087790"
       },
       {
         "contentId": "sm47087789",
         "title": "◆トワイライトシンドローム　実況プレイ◆part18",
-        "viewCounter": 17583,
-        "commentCounter": 1530,
+        "viewCounter": 17700,
+        "commentCounter": 1555,
         "mylistCounter": 18,
-        "commentRatioPct": 8.7,
+        "commentRatioPct": 8.8,
         "startTime": "2026-11-25T19:30:00+09:00",
         "url": "https://www.nicovideo.jp/watch/sm47087789"
       },
       {
         "contentId": "sm47121560",
         "title": "◆トワイライトシンドローム　実況プレイ◆part25",
-        "viewCounter": 17369,
+        "viewCounter": 17506,
         "commentCounter": 2542,
         "mylistCounter": 23,
-        "commentRatioPct": 14.6,
+        "commentRatioPct": 14.5,
         "startTime": "2026-12-04T19:30:00+09:00",
         "url": "https://www.nicovideo.jp/watch/sm47121560"
       },
       {
         "contentId": "sm47087791",
         "title": "◆トワイライトシンドローム　実況プレイ◆part20",
-        "viewCounter": 16435,
+        "viewCounter": 16532,
         "commentCounter": 1990,
-        "mylistCounter": 20,
-        "commentRatioPct": 12.1,
+        "mylistCounter": 19,
+        "commentRatioPct": 12,
         "startTime": "2026-11-27T19:30:00+09:00",
         "url": "https://www.nicovideo.jp/watch/sm47087791"
       },
       {
         "contentId": "sm47110748",
         "title": "◆トワイライトシンドローム　実況プレイ◆part23",
-        "viewCounter": 16260,
+        "viewCounter": 16356,
         "commentCounter": 1984,
-        "mylistCounter": 18,
-        "commentRatioPct": 12.2,
+        "mylistCounter": 17,
+        "commentRatioPct": 12.1,
         "startTime": "2026-12-02T19:30:00+09:00",
         "url": "https://www.nicovideo.jp/watch/sm47110748"
       },
       {
         "contentId": "sm47085271",
         "title": "結晶洞穴の見えない床が信じられない初見を落ち着かせ、ノーデスに導け！ #11【人間ラジコンダークソウル】",
-        "viewCounter": 16062,
-        "commentCounter": 811,
-        "mylistCounter": 13,
+        "viewCounter": 16100,
+        "commentCounter": 813,
+        "mylistCounter": 14,
         "commentRatioPct": 5,
         "startTime": "2026-11-25T17:05:00+09:00",
         "url": "https://www.nicovideo.jp/watch/sm47085271"
@@ -653,10 +708,10 @@
       {
         "contentId": "sm47106984",
         "title": "◆トワイライトシンドローム　実況プレイ◆part22",
-        "viewCounter": 15932,
+        "viewCounter": 16044,
         "commentCounter": 1860,
-        "mylistCounter": 19,
-        "commentRatioPct": 11.7,
+        "mylistCounter": 20,
+        "commentRatioPct": 11.6,
         "startTime": "2026-12-01T19:30:00+09:00",
         "url": "https://www.nicovideo.jp/watch/sm47106984"
       }
@@ -665,152 +720,152 @@
       {
         "contentId": "sm47153222",
         "title": "◆H×H 幻のグリードアイランド　実況プレイ◆単発",
-        "viewCounter": 22156,
-        "commentCounter": 3190,
-        "mylistCounter": 41,
-        "commentRatioPct": 14.4,
+        "viewCounter": 22308,
+        "commentCounter": 3195,
+        "mylistCounter": 42,
+        "commentRatioPct": 14.3,
         "startTime": "2026-12-12T22:28:52+09:00",
         "url": "https://www.nicovideo.jp/watch/sm47153222"
       },
       {
         "contentId": "sm47121560",
         "title": "◆トワイライトシンドローム　実況プレイ◆part25",
-        "viewCounter": 17369,
+        "viewCounter": 17506,
         "commentCounter": 2542,
         "mylistCounter": 23,
-        "commentRatioPct": 14.6,
+        "commentRatioPct": 14.5,
         "startTime": "2026-12-04T19:30:00+09:00",
         "url": "https://www.nicovideo.jp/watch/sm47121560"
       },
       {
-        "contentId": "sm47114085",
-        "title": "◆トワイライトシンドローム　実況プレイ◆part24",
-        "viewCounter": 13864,
-        "commentCounter": 2232,
-        "mylistCounter": 20,
-        "commentRatioPct": 16.1,
-        "startTime": "2026-12-03T19:30:00+09:00",
-        "url": "https://www.nicovideo.jp/watch/sm47114085"
-      },
-      {
         "contentId": "sm47209511",
         "title": "【クリスマラス特別企画☆ねねしの替え歌ランキング総選挙　結果発表】",
-        "viewCounter": 2963,
-        "commentCounter": 2051,
-        "mylistCounter": 25,
-        "commentRatioPct": 69.2,
+        "viewCounter": 6049,
+        "commentCounter": 2482,
+        "mylistCounter": 32,
+        "commentRatioPct": 41,
         "startTime": "2026-12-24T20:30:00+09:00",
         "url": "https://www.nicovideo.jp/watch/sm47209511"
       },
       {
+        "contentId": "sm47114085",
+        "title": "◆トワイライトシンドローム　実況プレイ◆part24",
+        "viewCounter": 13974,
+        "commentCounter": 2232,
+        "mylistCounter": 20,
+        "commentRatioPct": 16,
+        "startTime": "2026-12-03T19:30:00+09:00",
+        "url": "https://www.nicovideo.jp/watch/sm47114085"
+      },
+      {
         "contentId": "sm47087791",
         "title": "◆トワイライトシンドローム　実況プレイ◆part20",
-        "viewCounter": 16435,
+        "viewCounter": 16532,
         "commentCounter": 1990,
-        "mylistCounter": 20,
-        "commentRatioPct": 12.1,
+        "mylistCounter": 19,
+        "commentRatioPct": 12,
         "startTime": "2026-11-27T19:30:00+09:00",
         "url": "https://www.nicovideo.jp/watch/sm47087791"
       },
       {
         "contentId": "sm47110748",
         "title": "◆トワイライトシンドローム　実況プレイ◆part23",
-        "viewCounter": 16260,
+        "viewCounter": 16356,
         "commentCounter": 1984,
-        "mylistCounter": 18,
-        "commentRatioPct": 12.2,
+        "mylistCounter": 17,
+        "commentRatioPct": 12.1,
         "startTime": "2026-12-02T19:30:00+09:00",
         "url": "https://www.nicovideo.jp/watch/sm47110748"
       },
       {
         "contentId": "sm47194229",
         "title": "◆トワイライトシンドローム　実況プレイ◆part30",
-        "viewCounter": 9205,
-        "commentCounter": 1873,
-        "mylistCounter": 15,
-        "commentRatioPct": 20.3,
+        "viewCounter": 9851,
+        "commentCounter": 1886,
+        "mylistCounter": 17,
+        "commentRatioPct": 19.1,
         "startTime": "2026-12-21T19:30:00+09:00",
         "url": "https://www.nicovideo.jp/watch/sm47194229"
       },
       {
         "contentId": "sm47087790",
         "title": "◆トワイライトシンドローム　実況プレイ◆part19",
-        "viewCounter": 17896,
+        "viewCounter": 18017,
         "commentCounter": 1872,
         "mylistCounter": 57,
-        "commentRatioPct": 10.5,
+        "commentRatioPct": 10.4,
         "startTime": "2026-11-26T19:30:00+09:00",
         "url": "https://www.nicovideo.jp/watch/sm47087790"
       },
       {
         "contentId": "sm47174771",
         "title": "◆トワイライトシンドローム　実況プレイ◆part27",
-        "viewCounter": 10927,
+        "viewCounter": 11159,
         "commentCounter": 1868,
         "mylistCounter": 20,
-        "commentRatioPct": 17.1,
+        "commentRatioPct": 16.7,
         "startTime": "2026-12-17T19:30:00+09:00",
         "url": "https://www.nicovideo.jp/watch/sm47174771"
       },
       {
         "contentId": "sm47106984",
         "title": "◆トワイライトシンドローム　実況プレイ◆part22",
-        "viewCounter": 15932,
+        "viewCounter": 16044,
         "commentCounter": 1860,
-        "mylistCounter": 19,
-        "commentRatioPct": 11.7,
+        "mylistCounter": 20,
+        "commentRatioPct": 11.6,
         "startTime": "2026-12-01T19:30:00+09:00",
         "url": "https://www.nicovideo.jp/watch/sm47106984"
       },
       {
         "contentId": "sm47107184",
         "title": "スーパーマリオRPG（リメイク版）実況プレイ part31【神究極ノンケ冒険記】",
-        "viewCounter": 11985,
+        "viewCounter": 12016,
         "commentCounter": 1856,
-        "mylistCounter": 14,
-        "commentRatioPct": 15.5,
+        "mylistCounter": 13,
+        "commentRatioPct": 15.4,
         "startTime": "2026-11-30T19:19:00+09:00",
         "url": "https://www.nicovideo.jp/watch/sm47107184"
       },
       {
         "contentId": "sm47178916",
         "title": "◆トワイライトシンドローム　実況プレイ◆part28",
-        "viewCounter": 11757,
-        "commentCounter": 1840,
-        "mylistCounter": 17,
-        "commentRatioPct": 15.7,
+        "viewCounter": 12144,
+        "commentCounter": 1842,
+        "mylistCounter": 18,
+        "commentRatioPct": 15.2,
         "startTime": "2026-12-18T19:30:00+09:00",
         "url": "https://www.nicovideo.jp/watch/sm47178916"
       },
       {
         "contentId": "sm47178230",
         "title": "【GTA6】警察に代わって爆弾ババァを連行しようとしたらバグまみれやVOICEROID実況",
-        "viewCounter": 39145,
-        "commentCounter": 1833,
-        "mylistCounter": 93,
-        "commentRatioPct": 4.7,
+        "viewCounter": 40899,
+        "commentCounter": 1842,
+        "mylistCounter": 95,
+        "commentRatioPct": 4.5,
         "startTime": "2026-12-19T18:00:00+09:00",
         "url": "https://www.nicovideo.jp/watch/sm47178230"
       },
       {
         "contentId": "sm47106983",
         "title": "◆トワイライトシンドローム　実況プレイ◆part21",
-        "viewCounter": 13896,
+        "viewCounter": 13993,
         "commentCounter": 1787,
         "mylistCounter": 20,
-        "commentRatioPct": 12.9,
+        "commentRatioPct": 12.8,
         "startTime": "2026-11-30T19:30:00+09:00",
         "url": "https://www.nicovideo.jp/watch/sm47106983"
       },
       {
-        "contentId": "sm47173220",
-        "title": "スーパーマリオRPG（リメイク版）実況プレイ part36【神究極ノンケ冒険記】",
-        "viewCounter": 13887,
-        "commentCounter": 1691,
-        "mylistCounter": 16,
-        "commentRatioPct": 12.2,
-        "startTime": "2026-12-17T19:19:00+09:00",
-        "url": "https://www.nicovideo.jp/watch/sm47173220"
+        "contentId": "sm47184028",
+        "title": "◆トワイライトシンドローム　実況プレイ◆part29",
+        "viewCounter": 11133,
+        "commentCounter": 1694,
+        "mylistCounter": 28,
+        "commentRatioPct": 15.2,
+        "startTime": "2026-12-19T19:30:00+09:00",
+        "url": "https://www.nicovideo.jp/watch/sm47184028"
       }
     ]
   }
