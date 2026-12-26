@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-26T20:01:00.811Z",
+  "fetchedAt": "2026-12-26T21:35:15.836Z",
   "sourceCount": 12,
   "statuses": [
     {
@@ -90,13 +90,13 @@
   ],
   "animeItems": [
     {
-      "sourceId": "gnews-anime-season",
-      "sourceName": "Googleニュース（今期・映画アニメ）",
+      "sourceId": "gnews-anime-airing",
+      "sourceName": "Googleニュース（放送中アニメ・話題）",
       "sourceCategory": "anime",
-      "title": "『超かぐや姫！』10年後描く『超かぐやメシ！』がアニメ化 制作陣再集結で記念PV公開 5大情報解禁 - ライブドアニュース",
-      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFB3UlBzN05qUW1KeWM1dmpsRDlQUk1SanRUM2NpZXdIRmlBZGdIR3gyMnZTcTdLVjc1RlI1UjVOXzE3MUNmS1FBeVExUmZUWVVaN055aXdOM095Mk1CZE1B?oc=5",
-      "publishedAt": "2026-12-26T19:00:12.000Z",
-      "summary": "『超かぐや姫！』10年後描く『超かぐやメシ！』がアニメ化 制作陣再集結で記念PV公開 5大情報解禁 &nbsp;&nbsp; ライブドアニュース"
+      "title": "異世界・ファンタジーアニメ5チャンネル | 無料で放送中の番組や配信中の話題作が見放題 - ABEMA",
+      "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9SWEwzc0xvQmFXemxIcWRZZ2NUOHcxRzN1MW05OTV0RDBwQ2VNczJlZ0FFaTExam0wcThmYWlNSldHV2FFdl9tQUtfM1oxUXJKbXNNRQ?oc=5",
+      "publishedAt": "2026-12-26T20:36:40.000Z",
+      "summary": "異世界・ファンタジーアニメ5チャンネル | 無料で放送中の番組や配信中の話題作が見放題 &nbsp;&nbsp; ABEMA"
     },
     {
       "sourceId": "gnews-anime-season",
@@ -104,8 +104,17 @@
       "sourceCategory": "anime",
       "title": "アニメ化決定の『超かぐやメシ！』第1～3話の期間限定無料公開やダイカットステッカーが当たるプレゼントキャンペーンが実施！ - PASH! PLUS",
       "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1ueEpESjI3dzhWLVh3dmY4Qm92bE9RSGgwOTcyVWR5aFBWaEpJeG8xUUFSYU5uTE9tdFl3Q0ljSFZocHBtbmF6eW9VZEZHZw?oc=5",
-      "publishedAt": "2026-12-26T18:39:48.000Z",
+      "publishedAt": "2026-12-26T20:22:20.000Z",
       "summary": "アニメ化決定の『超かぐやメシ！』第1～3話の期間限定無料公開やダイカットステッカーが当たるプレゼントキャンペーンが実施！ &nbsp;&nbsp; PASH! PLUS"
+    },
+    {
+      "sourceId": "gnews-anime-new",
+      "sourceName": "Googleニュース（アニメ新作）",
+      "sourceCategory": "anime",
+      "title": "新作アニメ「機動戦士ガンダムRG XARX-ZERO」フジで来年4月より放送 (2026年12月26日掲載) - ライブドアニュース",
+      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE0zaF9Hei16bTdib1A4VHRDVUFKYTlUMEhlVExhS3ZZWEdnZXdTOWRxQkx2LVRobXVyUDN1Y2VBdFd2RTJ0N3JJSVR5Tmd1Uk1NMlNRUnQ5N09JM0YzMkE?oc=5",
+      "publishedAt": "2026-12-26T19:55:08.000Z",
+      "summary": "新作アニメ「機動戦士ガンダムRG XARX-ZERO」フジで来年4月より放送 (2026年12月26日掲載) &nbsp;&nbsp; ライブドアニュース"
     },
     {
       "sourceId": "gnews-anime-season",
@@ -117,15 +126,6 @@
       "summary": "LUPIN the Third ～峰不二子という女～ 『大泥棒VS女怪盗』 &nbsp;&nbsp; TVer"
     },
     {
-      "sourceId": "gnews-anime-new",
-      "sourceName": "Googleニュース（アニメ新作）",
-      "sourceCategory": "anime",
-      "title": "新作アニメ「機動戦士ガンダムRG XARX-ZERO」フジで来年4月より放送 (2026年12月26日掲載) - ライブドアニュース",
-      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE0zaF9Hei16bTdib1A4VHRDVUFKYTlUMEhlVExhS3ZZWEdnZXdTOWRxQkx2LVRobXVyUDN1Y2VBdFd2RTJ0N3JJSVR5Tmd1Uk1NMlNRUnQ5N09JM0YzMkE?oc=5",
-      "publishedAt": "2026-12-26T17:05:10.000Z",
-      "summary": "新作アニメ「機動戦士ガンダムRG XARX-ZERO」フジで来年4月より放送 (2026年12月26日掲載) &nbsp;&nbsp; ライブドアニュース"
-    },
-    {
       "sourceId": "gnews-anime-season",
       "sourceName": "Googleニュース（今期・映画アニメ）",
       "sourceCategory": "anime",
@@ -135,13 +135,22 @@
       "summary": "『超かぐやメシ！』アニメ化決定 映画『超かぐや姫！』の“その先”を描くスピンオフ作 (クランクイン！) &nbsp;&nbsp; Yahoo!ニュース"
     },
     {
+      "sourceId": "gnews-anime-new",
+      "sourceName": "Googleニュース（アニメ新作）",
+      "sourceCategory": "anime",
+      "title": "『こち亀』10年ぶり新作アニメ、新たな声優陣は9・5発表 派出所メンバー＆こち亀大好き芸人登壇のイベント開催へ - 山陽新聞",
+      "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOQm42cFhtYnFhUFZkM2gxRmtaTXk4MHN0U3B1WGlUQjZYenJiY0FyMUFOYk91akFfVXVvTXp1US1lLTcwSUtoNE92QVdfTjRnOUM5X21mbmFRXzhhRjJ6TU9aTjVNUjJ4dGVtaGRQeFY0WHk1RXpfZlFhbDVUUGRaTDlvejVsemF5eVN3cWY3RlgxaTBqNzRYWnBJZW1FcUhhOVNDQ2VSbEx5S09ad2tySGRKYXRiVFh5RWpBU2VUZmE0alE4b3RTdWU1QmgzOGJNd3FxR1ctYnAyekIwSmg5VW1PaFg5RUc5?oc=5",
+      "publishedAt": "2026-12-26T16:12:11.000Z",
+      "summary": "『こち亀』10年ぶり新作アニメ、新たな声優陣は9・5発表 派出所メンバー＆こち亀大好き芸人登壇のイベント開催へ &nbsp;&nbsp; 山陽新聞"
+    },
+    {
       "sourceId": "gnews-anime-airing",
       "sourceName": "Googleニュース（放送中アニメ・話題）",
       "sourceCategory": "anime",
-      "title": "『生徒会にも穴はある！』最終話スペシャルED映像公開 規制解除版・TV放送版の違い楽しめる - Infoseek",
-      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9Wb2lXNXRuVWlhTGgwT0hxUE5PZkNSc2JyaWZ0THRmSEU0UFU3Zkk4c3R6emVORG10RTNEc2lYVnpVRjRLM2FYeTR4NWhBRVFxd0RPN0JEQkJ4R0N0dEpKWQ?oc=5",
+      "title": "『生徒会にも穴はある！』最終話スペシャルED映像公開 規制解除版・TV放送版の違い楽しめる - オリコンニュース",
+      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1NbzA2WnNsano3MmFnNGJPbXpTeFpjMTVtLVEtYzdXZ1lLUk92Z25pTUNYV0dyZk83UkxDSHI3dk9ieWZLZWJhM2phbFV3MldLcXpYRDFR?oc=5",
       "publishedAt": "2026-12-26T16:00:00.000Z",
-      "summary": "『生徒会にも穴はある！』最終話スペシャルED映像公開 規制解除版・TV放送版の違い楽しめる &nbsp;&nbsp; Infoseek"
+      "summary": "『生徒会にも穴はある！』最終話スペシャルED映像公開 規制解除版・TV放送版の違い楽しめる &nbsp;&nbsp; オリコンニュース"
     },
     {
       "sourceId": "gnews-anime-season",
@@ -160,15 +169,6 @@
       "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE8zNG1reGp6Q1RDb0pBMTN1QnFNbFQyNUlPb0RfY1pmNlpwM200LU5sMjVKMFRvS1F0OEFtRXNDdFYzWE5meDRzVjNfeEY?oc=5",
       "publishedAt": "2026-12-26T15:00:00.000Z",
       "summary": "『超かぐやメシ！』アニメ化決定 映画『超かぐや姫！』の“その先”を描くスピンオフ作 - アニメ - ニュース &nbsp;&nbsp; クランクイン！"
-    },
-    {
-      "sourceId": "gnews-anime-new",
-      "sourceName": "Googleニュース（アニメ新作）",
-      "sourceCategory": "anime",
-      "title": "『伝説漫画』原作、１８年ぶり“最新技術”で蘇った【完全新作アニメ】→“無修正ver.”に「めっちゃ過激」「このご時世に凄いな」 - TRILL",
-      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1fOG5zdzRaMXBXVnl4cjVEY0hjN29HdDJKTE9tV0JHTEpRN3UzajBsYjdpZzczb3M4Q2JnOFg2MlVPYzhqekVBYjJJb1VhYVk?oc=5",
-      "publishedAt": "2026-12-26T14:35:00.000Z",
-      "summary": "『伝説漫画』原作、１８年ぶり“最新技術”で蘇った【完全新作アニメ】→“無修正ver.”に「めっちゃ過激」「このご時世に凄いな」 &nbsp;&nbsp; TRILL"
     },
     {
       "sourceId": "gnews-anime-new",
@@ -282,15 +282,6 @@
       "sourceId": "gnews-anime-season",
       "sourceName": "Googleニュース（今期・映画アニメ）",
       "sourceCategory": "anime",
-      "title": "「超かぐや姫！」スピンオフ漫画「超かぐやメシ！」アニメ化決定 2DAYSライブや展示会の開催も発表 - アニメハック",
-      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBxandTbXkzcHdXTEZ5LThGSFhWNC1SUDctTjRNOElfSmFudmNKdW9YWWJSQ3RIZnh4TmdQcXFDZFJPRUIzaGNVR2Q5QQ?oc=5",
-      "publishedAt": "2026-12-26T13:00:00.000Z",
-      "summary": "「超かぐや姫！」スピンオフ漫画「超かぐやメシ！」アニメ化決定 2DAYSライブや展示会の開催も発表 &nbsp;&nbsp; アニメハック"
-    },
-    {
-      "sourceId": "gnews-anime-season",
-      "sourceName": "Googleニュース（今期・映画アニメ）",
-      "sourceCategory": "anime",
       "title": "『超かぐや姫！』10年後描く『超かぐやメシ！』がアニメ化 制作陣再集結で記念PV公開 5大情報解禁 - オリコンニュース",
       "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBsNTE5VXFPVFBmQU1SME9LOWJldms0YWZUcWdQaG1OcDhhN25qWG9ERGxjNXp4ZjlLVTRJN3p5OTNqcGNEN2RZcjR2MDhzaTA?oc=5",
       "publishedAt": "2026-12-26T13:00:00.000Z",
@@ -318,10 +309,10 @@
       "sourceId": "gnews-anime-season",
       "sourceName": "Googleニュース（今期・映画アニメ）",
       "sourceCategory": "anime",
-      "title": "『超かぐや姫！』5大情報解禁！『超かぐやメシ！』アニメ化決定 - アニメイトタイムズ",
-      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9maHdsdWNBRVFoSnZxaElFUFNOOFNmYl9zSy1CazBKMmktdF9aUWdTLWRQZjFZMDlGN3AzTEcta2FOSVZ6MHVoYnVSaS1uaHBvekdoWWJrY2tFQmh4MTF5QU9YMlA3ODBxTTZJ?oc=5",
+      "title": "「超かぐや姫！」スピンオフ漫画「超かぐやメシ！」アニメ化決定 2DAYSライブや展示会の開催も発表 - アニメハック",
+      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBxandTbXkzcHdXTEZ5LThGSFhWNC1SUDctTjRNOElfSmFudmNKdW9YWWJSQ3RIZnh4TmdQcXFDZFJPRUIzaGNVR2Q5QQ?oc=5",
       "publishedAt": "2026-12-26T13:00:00.000Z",
-      "summary": "『超かぐや姫！』5大情報解禁！『超かぐやメシ！』アニメ化決定 &nbsp;&nbsp; アニメイトタイムズ"
+      "summary": "「超かぐや姫！」スピンオフ漫画「超かぐやメシ！」アニメ化決定 2DAYSライブや展示会の開催も発表 &nbsp;&nbsp; アニメハック"
     },
     {
       "sourceId": "gnews-anime-season",
@@ -349,6 +340,15 @@
       "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1fQU54NEdKdl9nVnR5RG5vcWNaaDB3ZzNCVGlwSE93QmRiQWJWdlh6c2lBSXpGQjN1TmVQNnNWNzF4eWpVV2NSeEhONnJ3c1YxSjhaa09pYkJuVUNsTzBaRVB1QmNLYXp2Mml6ZUNlMjNUeFdxVjVrQS1WNkFjOEk?oc=5",
       "publishedAt": "2026-12-26T13:00:00.000Z",
       "summary": "『超かぐや姫！』10年後描く『超かぐやメシ！』がアニメ化 制作陣再集結で記念PV公開 5大情報解禁（オリコン） &nbsp;&nbsp; Yahoo!ニュース"
+    },
+    {
+      "sourceId": "gnews-anime-season",
+      "sourceName": "Googleニュース（今期・映画アニメ）",
+      "sourceCategory": "anime",
+      "title": "『超かぐや姫！』5大情報解禁！『超かぐやメシ！』アニメ化決定 - アニメイトタイムズ",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9maHdsdWNBRVFoSnZxaElFUFNOOFNmYl9zSy1CazBKMmktdF9aUWdTLWRQZjFZMDlGN3AzTEcta2FOSVZ6MHVoYnVSaS1uaHBvekdoWWJrY2tFQmh4MTF5QU9YMlA3ODBxTTZJ?oc=5",
+      "publishedAt": "2026-12-26T13:00:00.000Z",
+      "summary": "『超かぐや姫！』5大情報解禁！『超かぐやメシ！』アニメ化決定 &nbsp;&nbsp; アニメイトタイムズ"
     },
     {
       "sourceId": "gnews-anime-season",
@@ -678,10 +678,10 @@
       "sourceId": "gnews-anime-new",
       "sourceName": "Googleニュース（アニメ新作）",
       "sourceCategory": "anime",
-      "title": "『ちいかわ』新作アニメ1月5日放送再開へ 新作エピソード初回は「甘酒／酒まんじゅう回」 - 山陽新聞",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9MalNNSk5qV0tpRnJXb1FaU0t0eW43alYwMUVJX2tXVkxRMEY4Vy05TjA1R1p6YzVZMVdpZUpqTHBsMUUycDRCd1h0TzJfZ3hmYWx2c3VBeTZlZW1ZdzNoTUtLOU1GWmdpSS1hNA?oc=5",
-      "publishedAt": "2026-12-24T22:45:00.000Z",
-      "summary": "『ちいかわ』新作アニメ1月5日放送再開へ 新作エピソード初回は「甘酒／酒まんじゅう回」 &nbsp;&nbsp; 山陽新聞"
+      "title": "『家庭教師ヒットマンREBORN!』新作アニメ制作決定 テレビアニメ終了から約16年 - 山陽新聞",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBncVE5SFJaU1h5WTZxcGNpTkhpR09QYk1xMXZMNG16SkdEbGJ0ME9XNlZQYUJXYkEzOGpqbC1BRTRIMk1WalZiSng3cUFqSzdKbDk5d0otdVJVMnc?oc=5",
+      "publishedAt": "2026-12-24T20:08:26.000Z",
+      "summary": "『家庭教師ヒットマンREBORN!』新作アニメ制作決定 テレビアニメ終了から約16年 &nbsp;&nbsp; 山陽新聞"
     },
     {
       "sourceId": "gnews-anime-airing",
@@ -709,6 +709,15 @@
       "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE56Z3JTVnRhSVl1R2ttNVBGUld1LXhxb0ptOTdnRWwxeExFcVhNeWdpUWV5Z1ItQjFFT2hTcWZPYlpYQVZYTkNGb3ZYUndVRlM3OUM2Rg?oc=5",
       "publishedAt": "2026-12-24T09:26:03.000Z",
       "summary": "TVアニメ『氷の城壁』2期最終回のあらすじ公開！ 小雪は、ずっと心に抱えていた想いを伝えることを決め… &nbsp;&nbsp; eeo"
+    },
+    {
+      "sourceId": "gnews-anime-season",
+      "sourceName": "Googleニュース（今期・映画アニメ）",
+      "sourceCategory": "anime",
+      "title": "ショートアニメ『私立パラの丸高校』、地上波ショートアニメ化決定！ - PR TIMES",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBBeXlVMTRCUzZ2U3V2S0xZLTNVUHJBb1ZwZFctY1dYb2dhaHRLdjI4RkJoMEptYldkVUN3ZUdaaGcwVnZ2cE9OSUhYM2xRV2Z5U3BkUldFcW9JdVJzWWJjNGxnTGhhUU40amVj?oc=5",
+      "publishedAt": "2026-12-24T02:00:02.000Z",
+      "summary": "ショートアニメ『私立パラの丸高校』、地上波ショートアニメ化決定！ &nbsp;&nbsp; PR TIMES"
     },
     {
       "sourceId": "gnews-anime-new",
@@ -801,15 +810,6 @@
       "summary": "TVアニメ『チー付与』最終回（第12話）のあらすじ公開！ レインはサイクロプスの攻撃から村人を守ったが… &nbsp;&nbsp; eeo"
     },
     {
-      "sourceId": "gnews-anime-airing",
-      "sourceName": "Googleニュース（放送中アニメ・話題）",
-      "sourceCategory": "anime",
-      "title": "TVアニメ『BLEACH 千年血戦篇』原作・総監修 久保帯人氏とのやりとりから最終話の裏側まで！村田光監督が制作秘話を明かす - J:magazine!",
-      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5WdmtVbVJ1Y3Y5N2s3VnVRU0pWTUJWRnJRNjdXMUFQMFhtd2ZYY3hhVkxSMElKNFNKNjRhdE5Vd2lLWnBXeEdnaU4tTE9CbWVVVGFaTE11OS1RdGxrVVZ4cnZyUlM?oc=5",
-      "publishedAt": "2026-12-21T08:00:00.000Z",
-      "summary": "TVアニメ『BLEACH 千年血戦篇』原作・総監修 久保帯人氏とのやりとりから最終話の裏側まで！村田光監督が制作秘話を明かす &nbsp;&nbsp; J:magazine!"
-    },
-    {
       "sourceId": "gnews-anime-new",
       "sourceName": "Googleニュース（アニメ新作）",
       "sourceCategory": "anime",
@@ -817,15 +817,6 @@
       "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5xZVZMLXlZdk1CNzRZT2YtRGtaV3pOM2tDVmVBMzhkcERlb3dVSmpKRUNzb3RhdU9jai1RX1JHZGZkNzBFcnd0dm5xQnV0OW5V?oc=5",
       "publishedAt": "2026-12-20T04:42:05.000Z",
       "summary": "『家庭教師ヒットマンREBORN!』新作アニメ制作決定 テレビアニメ終了から約16年 &nbsp;&nbsp; Yahoo!ニュース"
-    },
-    {
-      "sourceId": "gnews-anime-new",
-      "sourceName": "Googleニュース（アニメ新作）",
-      "sourceCategory": "anime",
-      "title": "『家庭教師ヒットマンREBORN!』新作アニメ制作決定 テレビアニメ終了から約16年（オリコン） - Yahoo!ニュース",
-      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5yTW1VTmxSYjEwMzdxY0hMN2ppalJyYVV5V0trampyTGlFRjNXUFNzQkFiSk9YWFV2eEt6VXpYb3NKTUN3TXQ2X2tCWXQ0ckI4dUJUai13d3JlZGNxR2NQa29BZVJPZXVXTjJsZnp4aWpVWG5qUHJlQnlpNURVNnM?oc=5",
-      "publishedAt": "2026-12-20T03:05:02.000Z",
-      "summary": "『家庭教師ヒットマンREBORN!』新作アニメ制作決定 テレビアニメ終了から約16年（オリコン） &nbsp;&nbsp; Yahoo!ニュース"
     },
     {
       "sourceId": "gnews-anime-airing",
@@ -847,6 +838,24 @@
     }
   ],
   "gameItems": [
+    {
+      "sourceId": "inside-games-all",
+      "sourceName": "インサイド",
+      "sourceCategory": "game",
+      "title": "なんというハイレグ！「楽園追放」アンジェラの1/6フィギュアから目が離せない",
+      "link": "https://www.inside-games.jp/article/2026/12/27/193399.html",
+      "publishedAt": "2026-12-26T21:10:03.000Z"
+    },
+    {
+      "sourceId": "automaton-jp",
+      "sourceName": "AUTOMATON",
+      "sourceCategory": "game",
+      "title": "スタイリッシュ荒ぶりリズムゲーム『UNBEATABLE』24時間限定で無料配布中、Epic Gamesストアにて。定価3200円の高評価ゲーム",
+      "link": "https://automaton-media.com/articles/newsjp/20261227-487324/",
+      "publishedAt": "2026-12-26T16:00:54.000Z",
+      "category": "ニュース",
+      "summary": "Epic Gamesストアにて12月27日、『UNBEATABLE』の無料配布が開始された。配布期間は12月28日午前1時まで。"
+    },
     {
       "sourceId": "inside-games-all",
       "sourceName": "インサイド",
@@ -1020,6 +1029,16 @@
       "publishedAt": "2026-12-26T11:00:03.000Z"
     },
     {
+      "sourceId": "automaton-jp",
+      "sourceName": "AUTOMATON",
+      "sourceCategory": "game",
+      "title": "『Escape from Tarkov』シーズン2まもなく開幕、舞台は青ヘル「国連軍」が支配する“if世界”。新マップに新ボス、「歩きながら弾込め」など新要素も",
+      "link": "https://automaton-media.com/articles/newsjp/20261226-487309/",
+      "publishedAt": "2026-12-26T10:53:42.000Z",
+      "category": "ニュース",
+      "summary": "Battlestate Gamesは12月26日、『Escape from Tarkov』のシーズン2「UNTAR Control」を開始した。"
+    },
+    {
       "sourceId": "denfaminicogamer",
       "sourceName": "電ファミニコゲーマー",
       "sourceCategory": "game",
@@ -1027,6 +1046,16 @@
       "link": "https://news.denfaminicogamer.jp/news/261226o",
       "publishedAt": "2026-12-26T10:39:41.000Z",
       "summary": "200万通りの組み合わせで“自分専用ホラー”が楽しめる注目作。マルチでは驚かせ役と被験者に分かれ、友達の苦手な物を仕込める"
+    },
+    {
+      "sourceId": "automaton-jp",
+      "sourceName": "AUTOMATON",
+      "sourceCategory": "game",
+      "title": "​おまけだけど、やっぱり嬉しい、喜び方もいろいろ。AUTOMATONライター陣が選ぶ「2026年で一番嬉しかった実績（トロフィー）」 大賞",
+      "link": "https://automaton-media.com/articles/columnjp/automaton-awards-2026-trophy-20261226-487255/",
+      "publishedAt": "2026-12-26T09:34:30.000Z",
+      "category": "コラム",
+      "summary": "本稿では、年末企画第1弾としてAUTOMATONライター陣が「今年一番嬉しかった実績」をピックアップ。"
     },
     {
       "sourceId": "gnews-game-new",
@@ -1109,14 +1138,6 @@
       "publishedAt": "2026-12-26T05:28:16.000Z",
       "category": "ニュース",
       "summary": "日本一ソフトウェアは12月26日、岐阜県各務原市のふるさと納税返礼品に『ほの暮しの庭』が追加されたと発表した。約3万円の寄附をすることで、Nintendo Switch/Nintendo Switch 2/PS5版から選択し、ゲームソフトを受け取ることが可能となっている。"
-    },
-    {
-      "sourceId": "inside-games-all",
-      "sourceName": "インサイド",
-      "sourceCategory": "game",
-      "title": "26年末に“名作インディー”がスイッチ2/スイッチに続々上陸！ Steamで「非常に好評」「圧倒的に好評」の作品を4本厳選してお届け",
-      "link": "https://www.inside-games.jp/article/2026/12/26/193389.html",
-      "publishedAt": "2026-12-26T03:30:03.000Z"
     },
     {
       "sourceId": "automaton-jp",
@@ -1305,16 +1326,6 @@
       "summary": "日本のインディーゲーム作品を国内外のユーザーへ広く発信するSteam共同展示イベント「JAPAN INDIE GAME 祭」が実施される。"
     },
     {
-      "sourceId": "automaton-jp",
-      "sourceName": "AUTOMATON",
-      "sourceCategory": "game",
-      "title": "緊急メンテ中のCygames『アイドルマスター シンデレラガールズ スターライトステージ（デレステ）』12月28日ついにサービス再開へ。AWS移行含む復旧作業が進行中",
-      "link": "https://automaton-media.com/articles/newsjp/20261225-487182/",
-      "publishedAt": "2026-12-25T09:47:42.000Z",
-      "category": "ニュース",
-      "summary": "Cygamesは12月25日、『アイドルマスター シンデレラガールズ スターライトステージ（デレステ）』について、12月28日のサービス再開を目指して復旧作業を進めていると告知した。"
-    },
-    {
       "sourceId": "gamewatch-all",
       "sourceName": "GAME Watch",
       "sourceCategory": "game",
@@ -1324,16 +1335,6 @@
       "summary": "HORIは、「HORIの福袋2027」を発売する。予約受付期間は12月25日より2027年1月4日23時59分までで、価格は12,027円より。"
     },
     {
-      "sourceId": "automaton-jp",
-      "sourceName": "AUTOMATON",
-      "sourceCategory": "game",
-      "title": "『パズドラ』の放置ゲーム『タスクバー＆ドラゴンズ』来年3月に「Steamコミュニティマーケット」対応へ。売れるし買える、みんなやりたかったやつ",
-      "link": "https://automaton-media.com/articles/newsjp/20261225-487172/",
-      "publishedAt": "2026-12-25T08:48:03.000Z",
-      "category": "ニュース",
-      "summary": "2027年3月上旬には、Steamコミュニティマーケットへの対応が予定されているという。"
-    },
-    {
       "sourceId": "gamewatch-all",
       "sourceName": "GAME Watch",
       "sourceCategory": "game",
@@ -1341,16 +1342,6 @@
       "link": "https://game.watch.impress.co.jp/docs/news/2168229.html",
       "publishedAt": "2026-12-25T08:47:07.000Z",
       "summary": "スクウェア・エニックスは、Webコンテンツ「パラノマサイト FILE444 あわいの侵霊カメラ」の配信を本日12月25日に開始した。価格は無料。"
-    },
-    {
-      "sourceId": "automaton-jp",
-      "sourceName": "AUTOMATON",
-      "sourceCategory": "game",
-      "title": "『白銀の城』のドジっ子メイド「フウ」の“ちゃんと強い”戦法が話題に。顔面全弾ブチ込み反復縦跳び",
-      "link": "https://automaton-media.com/articles/newsjp/20261225-487145/",
-      "publishedAt": "2026-12-25T08:39:21.000Z",
-      "category": "ニュース",
-      "summary": "『白銀の城』のプレイアブルキャラのひとり「フウ」について、再び一風変わった戦法が編み出された。実用的なテクニックに加え見た目のインパクトも相まって、SNS上で話題となっている。"
     },
     {
       "sourceId": "gamewatch-all",
@@ -1393,10 +1384,10 @@
       "sourceId": "gnews-game-new",
       "sourceName": "Googleニュース（新作ゲーム）",
       "sourceCategory": "game",
-      "title": "Nintendo Switch 2/Switchの新作もお安い「新春セール」12月28日より開催へ。激レア『マインクラフト』や、『ゼルダ無双 封印戦記』『FFレゾナンス』などがセール対象に - AUTOMATON",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFB2MjF6alBjeVN4MG1zajczZ0dMa3VqbmZIbGNxQm9LQXVlX3dpOG1YNjVENjU2S1hyYTBYT1VnaDFVZ3BzakNXdjJDX0dGNld5NlNwMkJieWZaYVR2aS1HNGZ2RmR4RUxyY19BSA?oc=5",
-      "publishedAt": "2026-12-25T01:43:51.000Z",
-      "summary": "Nintendo Switch 2/Switchの新作もお安い「新春セール」12月28日より開催へ。激レア『マインクラフト』や、『ゼルダ無双 封印戦記』『FFレゾナンス』などがセール対象に &nbsp;&nbsp; AUTOMATON"
+      "title": "『WHITE ALBUM2』新バージョンはユークスグループ入りで実現。初の多言語化やドラマCD・ノベル一挙収録の経緯を下川直哉氏にインタビュー、『ジャスミン』は近日中に続報も - ファミ通",
+      "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5ONUlETy1IWWUzckc5NDQ1cWJGT3k0WUdGc0NaaFJ6UEdfQ3NTeVQ0M3pLZlZxLXF6SmlfZnhTVXJUU0ZIcXBXSGRhcjI5LV9YeHlxSEF4MA?oc=5",
+      "publishedAt": "2026-12-25T03:00:00.000Z",
+      "summary": "『WHITE ALBUM2』新バージョンはユークスグループ入りで実現。初の多言語化やドラマCD・ノベル一挙収録の経緯を下川直哉氏にインタビュー、『ジャスミン』は近日中に続報も &nbsp;&nbsp; ファミ通"
     },
     {
       "sourceId": "gnews-game-new",

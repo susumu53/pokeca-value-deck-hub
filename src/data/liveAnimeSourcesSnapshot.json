@@ -1,7 +1,7 @@
 {
-  "fetchedAt": "2026-12-26T21:32:44.334Z",
+  "fetchedAt": "2026-12-26T21:35:16.338Z",
   "annict": {
-    "status": "skipped-no-token",
+    "status": "ok",
     "season": "2026-autumn",
     "works": [
       {
@@ -22,7 +22,7 @@
         "seasonName": "2026-autumn",
         "seasonNameText": "2026年秋",
         "mediaText": "TV",
-        "watchersCount": 2977,
+        "watchersCount": 2978,
         "episodesCount": 12,
         "officialSiteUrl": "https://nama-anaru.com/"
       },
@@ -44,7 +44,7 @@
         "seasonName": "2026-autumn",
         "seasonNameText": "2026年秋",
         "mediaText": "映画",
-        "watchersCount": 2040,
+        "watchersCount": 2042,
         "episodesCount": 0,
         "officialSiteUrl": "https://ao-buta.com/dearfriend/"
       },
@@ -66,7 +66,7 @@
         "seasonName": "2026-autumn",
         "seasonNameText": "2026年秋",
         "mediaText": "TV",
-        "watchersCount": 1910,
+        "watchersCount": 1911,
         "episodesCount": 13,
         "officialSiteUrl": "https://kyoranreijo-pr.com/"
       },
@@ -99,7 +99,7 @@
         "seasonName": "2026-autumn",
         "seasonNameText": "2026年秋",
         "mediaText": "TV",
-        "watchersCount": 1695,
+        "watchersCount": 1697,
         "episodesCount": 12,
         "officialSiteUrl": "https://aonohako-anime.com/"
       },
@@ -121,7 +121,7 @@
         "seasonName": "2026-autumn",
         "seasonNameText": "2026年秋",
         "mediaText": "TV",
-        "watchersCount": 1608,
+        "watchersCount": 1609,
         "episodesCount": 13,
         "officialSiteUrl": "https://korinojoheki-pr.com/"
       },
@@ -154,7 +154,7 @@
         "seasonName": "2026-autumn",
         "seasonNameText": "2026年秋",
         "mediaText": "TV",
-        "watchersCount": 1361,
+        "watchersCount": 1362,
         "episodesCount": 12,
         "officialSiteUrl": "https://shioama-anime.com/"
       },
@@ -165,7 +165,7 @@
         "seasonName": "2026-autumn",
         "seasonNameText": "2026年秋",
         "mediaText": "TV",
-        "watchersCount": 1300,
+        "watchersCount": 1301,
         "episodesCount": 12,
         "officialSiteUrl": "https://horemajo-anime.com/"
       },
@@ -198,7 +198,7 @@
         "seasonName": "2026-autumn",
         "seasonNameText": "2026年秋",
         "mediaText": "TV",
-        "watchersCount": 1221,
+        "watchersCount": 1222,
         "episodesCount": 12,
         "officialSiteUrl": "https://tenken-anime.com/"
       },
@@ -338,7 +338,7 @@
   },
   "syoboi": {
     "status": "ok",
-    "fetchedAt": "2026-12-26T21:32:44.334Z",
+    "fetchedAt": "2026-12-26T21:35:16.338Z",
     "todayTomorrow": [
       {
         "title": "義風堂々!! 兼続と慶次",
@@ -2795,7 +2795,7 @@
         "channelTitle": "アニプレックス チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T16:00:11+00:00",
-        "fetchedAt": "2026-12-26T21:32:44.334Z",
+        "fetchedAt": "2026-12-26T21:35:16.338Z",
         "matchedTitle": "生徒会にも穴はある!"
       },
       {
@@ -2804,7 +2804,7 @@
         "channelTitle": "アニプレックス チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T15:59:26+00:00",
-        "fetchedAt": "2026-12-26T21:32:44.334Z",
+        "fetchedAt": "2026-12-26T21:35:16.338Z",
         "matchedTitle": "生徒会にも穴はある!"
       },
       {
@@ -2813,7 +2813,7 @@
         "channelTitle": "ジャンプチャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T11:00:11+00:00",
-        "fetchedAt": "2026-12-26T21:32:44.334Z",
+        "fetchedAt": "2026-12-26T21:35:16.338Z",
         "matchedTitle": "テニスの王子様"
       },
       {
@@ -2822,7 +2822,7 @@
         "channelTitle": "KADOKAWAanime",
         "viewCount": null,
         "publishedAt": "2026-12-26T09:00:37+00:00",
-        "fetchedAt": "2026-12-26T21:32:44.334Z",
+        "fetchedAt": "2026-12-26T21:35:16.338Z",
         "matchedTitle": "世界最高の暗殺者、異世界貴族に転生する Season2"
       },
       {
@@ -2831,7 +2831,7 @@
         "channelTitle": "アニプレックス チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T09:00:36+00:00",
-        "fetchedAt": "2026-12-26T21:32:44.334Z",
+        "fetchedAt": "2026-12-26T21:35:16.338Z",
         "matchedTitle": "帰還者の魔法は特別です"
       },
       {
@@ -2840,7 +2840,7 @@
         "channelTitle": "KADOKAWAanime",
         "viewCount": null,
         "publishedAt": "2026-12-26T09:00:33+00:00",
-        "fetchedAt": "2026-12-26T21:32:44.334Z",
+        "fetchedAt": "2026-12-26T21:35:16.338Z",
         "matchedTitle": "世界最高の暗殺者、異世界貴族に転生する Season2"
       },
       {
@@ -2849,7 +2849,7 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T09:00:30+00:00",
-        "fetchedAt": "2026-12-26T21:32:44.334Z",
+        "fetchedAt": "2026-12-26T21:35:16.338Z",
         "matchedTitle": "僕のヒーローアカデミア"
       },
       {
@@ -2858,7 +2858,7 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T09:00:28+00:00",
-        "fetchedAt": "2026-12-26T21:32:44.334Z",
+        "fetchedAt": "2026-12-26T21:35:16.338Z",
         "matchedTitle": "ファントムバスターズ"
       },
       {
@@ -2867,7 +2867,7 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T09:00:22+00:00",
-        "fetchedAt": "2026-12-26T21:32:44.334Z"
+        "fetchedAt": "2026-12-26T21:35:16.338Z"
       },
       {
         "videoId": "Y3MkMuGelgQ",
@@ -2875,7 +2875,7 @@
         "channelTitle": "ぽにきゃん-Anime PONY CANYON",
         "viewCount": null,
         "publishedAt": "2026-12-26T06:00:28+00:00",
-        "fetchedAt": "2026-12-26T21:32:44.334Z"
+        "fetchedAt": "2026-12-26T21:35:16.338Z"
       },
       {
         "videoId": "eWzsQL1y7HA",
@@ -2883,7 +2883,7 @@
         "channelTitle": "ぽにきゃん-Anime PONY CANYON",
         "viewCount": null,
         "publishedAt": "2026-12-26T06:00:27+00:00",
-        "fetchedAt": "2026-12-26T21:32:44.334Z"
+        "fetchedAt": "2026-12-26T21:35:16.338Z"
       },
       {
         "videoId": "bo1_6riKBII",
@@ -2891,7 +2891,7 @@
         "channelTitle": "KADOKAWAanime",
         "viewCount": null,
         "publishedAt": "2026-12-26T03:00:26+00:00",
-        "fetchedAt": "2026-12-26T21:32:44.334Z",
+        "fetchedAt": "2026-12-26T21:35:16.338Z",
         "matchedTitle": "弱気MAX令嬢なのに、辣腕婚約者様の賭けに乗ってしまった"
       },
       {
@@ -2900,7 +2900,7 @@
         "channelTitle": "アニプレックス チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T03:00:11+00:00",
-        "fetchedAt": "2026-12-26T21:32:44.334Z",
+        "fetchedAt": "2026-12-26T21:35:16.338Z",
         "matchedTitle": "バーテックスフォース"
       },
       {
@@ -2909,7 +2909,7 @@
         "channelTitle": "アニプレックス チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T00:00:27+00:00",
-        "fetchedAt": "2026-12-26T21:32:44.334Z",
+        "fetchedAt": "2026-12-26T21:35:16.338Z",
         "matchedTitle": "バーテックスフォース"
       },
       {
@@ -2918,7 +2918,7 @@
         "channelTitle": "アニプレックス チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T13:00:03+00:00",
-        "fetchedAt": "2026-12-26T21:32:44.334Z",
+        "fetchedAt": "2026-12-26T21:35:16.338Z",
         "matchedTitle": "バーテックスフォース"
       },
       {
@@ -2927,7 +2927,7 @@
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T12:00:21+00:00",
-        "fetchedAt": "2026-12-26T21:32:44.334Z"
+        "fetchedAt": "2026-12-26T21:35:16.338Z"
       },
       {
         "videoId": "ucd6ao6jtXU",
@@ -2944,7 +2944,7 @@
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T11:00:33+00:00",
-        "fetchedAt": "2026-12-26T21:32:44.334Z"
+        "fetchedAt": "2026-12-26T21:35:16.338Z"
       },
       {
         "videoId": "-5M7W2-xibM",
@@ -2952,7 +2952,7 @@
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T11:00:30+00:00",
-        "fetchedAt": "2026-12-26T21:32:44.334Z",
+        "fetchedAt": "2026-12-26T21:35:16.338Z",
         "matchedTitle": "地雷なんですか?地原さん"
       },
       {
@@ -2988,7 +2988,7 @@
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T11:00:09+00:00",
-        "fetchedAt": "2026-12-26T21:32:44.334Z"
+        "fetchedAt": "2026-12-26T21:35:16.338Z"
       },
       {
         "videoId": "I2X_A0okLMs",
@@ -2996,7 +2996,7 @@
         "channelTitle": "ジャンプチャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T11:00:07+00:00",
-        "fetchedAt": "2026-12-26T21:32:44.334Z",
+        "fetchedAt": "2026-12-26T21:35:16.338Z",
         "matchedTitle": "HUNTER×HUNTER"
       },
       {
@@ -3005,7 +3005,7 @@
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T11:00:06+00:00",
-        "fetchedAt": "2026-12-26T21:32:44.334Z"
+        "fetchedAt": "2026-12-26T21:35:16.338Z"
       },
       {
         "videoId": "I8NVOkFLJnw",
@@ -3013,7 +3013,7 @@
         "channelTitle": "KADOKAWAanime",
         "viewCount": null,
         "publishedAt": "2026-12-25T10:45:22+00:00",
-        "fetchedAt": "2026-12-26T21:32:44.334Z",
+        "fetchedAt": "2026-12-26T21:35:16.338Z",
         "matchedTitle": "死亡遊戯で飯を食う。"
       },
       {
@@ -3031,7 +3031,7 @@
         "channelTitle": "KADOKAWAanime",
         "viewCount": null,
         "publishedAt": "2026-12-25T10:00:20+00:00",
-        "fetchedAt": "2026-12-26T21:32:44.334Z",
+        "fetchedAt": "2026-12-26T21:35:16.338Z",
         "matchedTitle": "千歳くんはラムネ瓶のなか"
       },
       {
@@ -3076,7 +3076,7 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T09:00:23+00:00",
-        "fetchedAt": "2026-12-26T21:32:44.334Z",
+        "fetchedAt": "2026-12-26T21:35:16.338Z",
         "matchedTitle": "ファントムバスターズ"
       },
       {
@@ -3093,7 +3093,7 @@
         "channelTitle": "KADOKAWAanime",
         "viewCount": null,
         "publishedAt": "2026-12-25T09:00:12+00:00",
-        "fetchedAt": "2026-12-26T21:32:44.334Z",
+        "fetchedAt": "2026-12-26T21:35:16.338Z",
         "matchedTitle": "茉莉花官吏伝"
       },
       {
@@ -3111,7 +3111,7 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T09:00:03+00:00",
-        "fetchedAt": "2026-12-26T21:32:44.334Z",
+        "fetchedAt": "2026-12-26T21:35:16.338Z",
         "matchedTitle": "薬屋のひとりごと"
       },
       {
@@ -3129,7 +3129,7 @@
         "channelTitle": "ぽにきゃん-Anime PONY CANYON",
         "viewCount": null,
         "publishedAt": "2026-12-25T06:00:24+00:00",
-        "fetchedAt": "2026-12-26T21:32:44.334Z"
+        "fetchedAt": "2026-12-26T21:35:16.338Z"
       },
       {
         "videoId": "Z_TCIlhOtZ4",
@@ -3137,7 +3137,7 @@
         "channelTitle": "ぽにきゃん-Anime PONY CANYON",
         "viewCount": null,
         "publishedAt": "2026-12-25T06:00:01+00:00",
-        "fetchedAt": "2026-12-26T21:32:44.334Z"
+        "fetchedAt": "2026-12-26T21:35:16.338Z"
       },
       {
         "videoId": "8_ep1gseZgQ",
@@ -3154,7 +3154,7 @@
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T03:44:05+00:00",
-        "fetchedAt": "2026-12-26T21:32:44.334Z",
+        "fetchedAt": "2026-12-26T21:35:16.338Z",
         "matchedTitle": "地雷なんですか?地原さん"
       },
       {
@@ -3163,7 +3163,7 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T03:43:25+00:00",
-        "fetchedAt": "2026-12-26T21:32:44.334Z"
+        "fetchedAt": "2026-12-26T21:35:16.338Z"
       },
       {
         "videoId": "bCXgpEZl98Y",
@@ -3249,7 +3249,7 @@
         "channelTitle": "ジャンプチャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-24T11:00:09+00:00",
-        "fetchedAt": "2026-12-26T21:32:44.334Z",
+        "fetchedAt": "2026-12-26T21:35:16.338Z",
         "matchedTitle": "アイシールド21"
       },
       {
@@ -3258,7 +3258,7 @@
         "channelTitle": "ジャンプチャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-24T11:00:07+00:00",
-        "fetchedAt": "2026-12-26T21:32:44.334Z",
+        "fetchedAt": "2026-12-26T21:35:16.338Z",
         "matchedTitle": "呪術廻戦"
       },
       {
@@ -3685,6 +3685,134 @@
         "title": "【第2弾メインPV】TVアニメ『超巡！超条先輩』2026年10月6日放送開始！",
         "channelName": "GOOD SMILE CHANNEL",
         "verifiedAt": "2026-12-26T20:01:01.150Z"
+      },
+      "dossier": {
+        "storyPremise": "新人の女性警官の一本木直は、珍宿・傾奇町にある珍宿西交番に配属された。そこには超能力が使えるが、署では厄介者の巡査長・超条巡がいて、2人のコンビが街の平和を守ったり、事件を解決したりしていく。",
+        "styleAndBackground": "ライターのキットゥン希美によると、本作は「凸凹コンビが珍事件の解決に奔走する“バディもの”のコメディ」である。作者の沼の作品は「「超常的な力をもつエゴイストと底抜けの善人」という主人公コンビの構図」によるキャラクター関係性でお馴染みであるが、キットゥンは「一本木と超条の関係性がいかに変化していくのか」を本作でも見どころのひとつとして挙げている。沼は過去の作品では「ダブル主人公を描く際には、一方が何かしらの異能をもつ超人、もう一方は特殊な力を持ち合わせていない凡人」として描いていた。",
+        "sourceMaterialLabel": "漫画原作",
+        "studios": [
+          "Arvo Animation"
+        ],
+        "mainStaff": [
+          "原作：沼駿",
+          "監督：山元隼一",
+          "シリーズ構成：森ハヤシ",
+          "キャラデザイン：佐々木政勝",
+          "音楽：井内啓二"
+        ],
+        "characters": [
+          {
+            "name": "超条巡",
+            "voiceActor": "小林裕介",
+            "role": "MAIN",
+            "description": null
+          },
+          {
+            "name": "一本木直",
+            "voiceActor": "碧乃梨心",
+            "role": "MAIN",
+            "description": null
+          },
+          {
+            "name": "ローボくん",
+            "voiceActor": "長縄まりあ",
+            "role": "MAIN",
+            "description": null
+          },
+          {
+            "name": "犬養由基",
+            "voiceActor": "小野大輔",
+            "role": "SUPPORTING",
+            "description": null
+          },
+          {
+            "name": "恵那院肇",
+            "voiceActor": "宮田俊哉",
+            "role": "SUPPORTING",
+            "description": null
+          },
+          {
+            "name": "ホッさん",
+            "voiceActor": "金光宣明",
+            "role": "SUPPORTING",
+            "description": null
+          }
+        ],
+        "themeSongs": [
+          {
+            "type": "OP",
+            "title": "ザッツ！超常",
+            "artist": "M!LK"
+          },
+          {
+            "type": "ED",
+            "title": "またあした",
+            "artist": "至福ぽんちょ"
+          },
+          {
+            "type": "ED",
+            "title": "READY!!",
+            "artist": "劇中アイドルグループ「くろーばー」"
+          }
+        ],
+        "seriesRelations": [],
+        "officialSiteUrl": "https://chojun-anime.com/",
+        "netflixUrl": null,
+        "durationMinutes": 24,
+        "viewerReception": {
+          "averageScore": 68,
+          "scoredVotersCount": 1128,
+          "favouritesCount": 104,
+          "popularityCount": 8898,
+          "tier90To100Pct": 19.5,
+          "tier80sPct": 18.4,
+          "tier70sPct": 27.3,
+          "tier60OrBelowPct": 34.8,
+          "activeViewersCount": 5393,
+          "completedCount": 1323,
+          "watchingCount": 3205,
+          "planningCount": 3505,
+          "droppedCount": 689,
+          "completionOrContinuePct": 84,
+          "dropRatePct": 12.8,
+          "viewerTags": [
+            {
+              "label": "少年漫画ノリ",
+              "agreementPct": 80
+            }
+          ],
+          "notableRankings": [],
+          "niconicoTopEpisodes": [
+            {
+              "contentId": "so47117227",
+              "episodeLabel": "10話「アイドル巡査長」",
+              "viewCounter": 143438,
+              "commentCounter": 24617,
+              "likeCounter": 4035,
+              "commentRatioPct": 17.2,
+              "watchUrl": "https://www.nicovideo.jp/watch/so47117227"
+            },
+            {
+              "contentId": "so47142784",
+              "episodeLabel": "11話「お花屋巡査長」「恋をしたのは巡査長」",
+              "viewCounter": 87140,
+              "commentCounter": 16990,
+              "likeCounter": 2094,
+              "commentRatioPct": 19.5,
+              "watchUrl": "https://www.nicovideo.jp/watch/so47142784"
+            },
+            {
+              "contentId": "so46868153",
+              "episodeLabel": "1話「超能力巡査長」",
+              "viewCounter": 225938,
+              "commentCounter": 15137,
+              "likeCounter": 4905,
+              "commentRatioPct": 6.7,
+              "watchUrl": "https://www.nicovideo.jp/watch/so46868153"
+            }
+          ]
+        },
+        "fetchedAt": "2026-12-26T21:35:16.338Z"
       }
     },
     "薬屋のひとりごと": {
@@ -4640,7 +4768,14 @@
       "subtype": "ONA",
       "averageRating": 82.35,
       "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E8%B6%85%E3%81%8B%E3%81%90%E3%82%84%E5%A7%AB!",
-      "fetchedAt": "2026-12-26T11:29:05.469Z"
+      "fetchedAt": "2026-12-26T11:29:05.469Z",
+      "youtubeVideoId": "XbIRhHAMByI",
+      "officialTrailer": {
+        "videoId": "XbIRhHAMByI",
+        "title": "『超かぐや姫！』直前予告映像｜ 大ヒット上映中＆Netflixにて世界独占配信中",
+        "channelName": "『超かぐや姫 ! 』公式",
+        "verifiedAt": "2026-12-26T21:35:16.338Z"
+      }
     },
     "ざんねんないきもの事典第2シリズ": {
       "workKey": "ざんねんないきもの事典第2シリズ",
@@ -5397,7 +5532,7 @@
         "netflixUrl": null,
         "durationMinutes": null,
         "viewerReception": null,
-        "fetchedAt": "2026-12-26T21:32:44.334Z"
+        "fetchedAt": "2026-12-26T21:35:16.338Z"
       }
     },
     "ポップパップポルタズ": {
@@ -6549,7 +6684,170 @@
         "channelName": "KADOKAWAanime",
         "verifiedAt": "2026-12-26T20:01:01.150Z"
       },
-      "fetchedAt": "2026-12-26T20:01:01.150Z"
+      "fetchedAt": "2026-12-26T20:01:01.150Z",
+      "dossier": {
+        "storyPremise": "始まりは4年前、君塚君彦は地上1万メートルの空の上でハイジャック事件に遭遇する。その飛行機の中で君塚は謎の探偵・シエスタと出会い、その助手になる。それから3年間、二人は世界中を旅しながら秘密組織《SPES》との戦いの日々を過ごす。そして3年後、君塚はシエスタと死に別れる。シエスタの死からさらに1年後、君塚の前に夏凪渚が現れ、人探しを依頼する。依頼の内容は、移植された自分の心臓は誰のものかというものだった。そして、君塚は「移植された心臓の前の持ち主」はシエスタだったことを突き止め、探偵となった夏凪の助手になり物語が進んでいく。",
+        "styleAndBackground": "作者の二語十が、趣味である散歩中に思いついた「お客様の中に、探偵はいらっしゃいませんか？」という一文から作品の構想を広げていった。本作の前に応募した公募の中で、最終候補まで残った作品への「面白いけど、ライトノベルっぽさが足りない」という選評を受けて、本作ではライトノベルらしい要素を詰め込んでいった。また、二語は大事なものを失った主人公が、問題を抱えたヒロインの依頼と向き合う中で新しい自分を見つけていくことをテーマとし、一方で基本的には明るく楽しい会話劇になるよう心がけている。",
+        "sourceMaterialLabel": "ライトノベル原作",
+        "studios": [
+          "ENGI"
+        ],
+        "mainStaff": [
+          "監督：栗原学",
+          "シリーズ構成：三重野瞳",
+          "キャラデザイン：伊藤陽祐"
+        ],
+        "characters": [
+          {
+            "name": "君塚君彦",
+            "reading": "きみづか きみひこ",
+            "voiceActor": "長井新",
+            "role": "MAIN",
+            "description": "本作の主人公。18歳。高校3年生。口癖は「理不尽だ」。誕生日は5月5日。4年前に遭遇したハイジャックの1件からシエスタの助手となる。しかし相棒であったシエスタを1年前に亡くしたことによって、無気力な日々を送っていた。その後、渚からの依頼を受けたことで止まっていた時間が動き出す。"
+          },
+          {
+            "name": "シエスタ",
+            "voiceActor": "宮下早紀",
+            "role": "MAIN",
+            "description": "本作のメインヒロイン。白銀色 のショートヘアの少女。瞳の色は青。シエスタという名前はコードネーム。「名探偵」と名乗っている。本名・年齢・国籍ともに不明。誕生日は4月2日。物語開始時点で故人。君彦のことは名字も名前も君が入っていることから「君」と呼ぶ。依頼人の利益を守ることを信条としていた。"
+          },
+          {
+            "name": "夏凪渚",
+            "reading": "なつなぎ なぎさ",
+            "voiceActor": "竹達彩奈",
+            "role": "MAIN",
+            "description": "本作のヒロインの1人。長い黒髪をサイドにまとめた少女。18歳。女子高生。性格は強気ではあるがドM。口癖は「倍殺し」。君彦に人探しを依頼した。1年前に心臓移植を受けた後、「どうしても会わないといけない人がいるけれど、それが誰か分からない」という理由から君彦に依頼をする。"
+          },
+          {
+            "name": "斎川唯",
+            "reading": "さいかわ ゆい",
+            "voiceActor": "高尾奏音",
+            "role": "SUPPORTING",
+            "description": "本作のヒロインの1人。左目に眼帯をした少女。女子中学生。14歳。現役アイドルとして有名であり、頻繁に雑誌やCMにも取り上げられている。家宝である「奇跡のサファイア」が盗まれるのを未然に防ぐため、君彦と渚に警護の依頼をする。作中最年少でありながら、1番大人びていると君彦に称される、しっかり者。"
+          },
+          {
+            "name": "シャーロット・有坂・アンダーソン",
+            "reading": "シャーロット・ありさか・アンダーソン",
+            "voiceActor": "白砂沙帆",
+            "role": "SUPPORTING",
+            "description": "本作のヒロインの1人。金髪の少女。17歳。愛称は「シャル」。日本人とアメリカ人のハーフ。出身は欧米。元々はシエスタを殺すために送られた刺客であったが、シエスタに敗れてからはシエスタのことを「マーム」と呼んで慕っている。現在は風靡の部下。"
+          },
+          {
+            "name": "夏色まつり",
+            "voiceActor": "夏色まつり",
+            "role": "SUPPORTING",
+            "description": null
+          }
+        ],
+        "themeSongs": [
+          {
+            "type": "OP",
+            "title": "ここで生きてる",
+            "artist": "めありー×jon-YAKITORY"
+          },
+          {
+            "type": "ED",
+            "title": "鼓動",
+            "artist": "カグラナナ"
+          },
+          {
+            "type": "OP",
+            "title": "この心臓に花束を",
+            "artist": "心梅"
+          },
+          {
+            "type": "ED",
+            "title": "白昼夢",
+            "artist": "カグラナナ"
+          }
+        ],
+        "seriesRelations": [
+          {
+            "relationType": "続編",
+            "title": "探偵はもう、死んでいる。Season2",
+            "format": "TV",
+            "seasonYear": 2026,
+            "episodes": 13
+          }
+        ],
+        "officialSiteUrl": "https://tanmoshi-anime.jp/",
+        "netflixUrl": null,
+        "durationMinutes": 24,
+        "viewerReception": {
+          "averageScore": 61,
+          "scoredVotersCount": 39354,
+          "favouritesCount": 1870,
+          "popularityCount": 136916,
+          "tier90To100Pct": 14.5,
+          "tier80sPct": 14.1,
+          "tier70sPct": 20.8,
+          "tier60OrBelowPct": 50.7,
+          "activeViewersCount": 89795,
+          "completedCount": 51359,
+          "watchingCount": 14395,
+          "planningCount": 47121,
+          "droppedCount": 18469,
+          "completionOrContinuePct": 73.2,
+          "dropRatePct": 20.6,
+          "viewerTags": [
+            {
+              "label": "推理・謎解き",
+              "agreementPct": 94
+            },
+            {
+              "label": "男女恋愛",
+              "agreementPct": 90
+            },
+            {
+              "label": "男性主人公",
+              "agreementPct": 84
+            },
+            {
+              "label": "女性主人公",
+              "agreementPct": 75
+            },
+            {
+              "label": "現代・異能ファンタジー",
+              "agreementPct": 66
+            },
+            {
+              "label": "ハーレム要素",
+              "agreementPct": 61
+            }
+          ],
+          "notableRankings": [],
+          "niconicoTopEpisodes": [
+            {
+              "contentId": "so38990200",
+              "episodeLabel": "第1話「お客様の中に、探偵の方はいらっしゃいませんか?/開幕、青春ラブコメ…",
+              "viewCounter": 202372,
+              "commentCounter": 26294,
+              "likeCounter": 1040,
+              "commentRatioPct": 13,
+              "watchUrl": "https://www.nicovideo.jp/watch/so38990200"
+            },
+            {
+              "contentId": "so39024491",
+              "episodeLabel": "第2話「今も、ずっと、憶えてる」",
+              "viewCounter": 70415,
+              "commentCounter": 8764,
+              "likeCounter": 346,
+              "commentRatioPct": 12.4,
+              "watchUrl": "https://www.nicovideo.jp/watch/so39024491"
+            },
+            {
+              "contentId": "so39037473",
+              "episodeLabel": "第3話「それが、唯にゃクオリティ」",
+              "viewCounter": 64051,
+              "commentCounter": 5959,
+              "likeCounter": 263,
+              "commentRatioPct": 9.3,
+              "watchUrl": "https://www.nicovideo.jp/watch/so39037473"
+            }
+          ]
+        },
+        "fetchedAt": "2026-12-26T21:35:16.338Z"
+      }
     },
     "塩対応の佐藤さんが俺にだけ甘い": {
       "workKey": "塩対応の佐藤さんが俺にだけ甘い",
@@ -6573,7 +6871,144 @@
         "channelName": "SHOCHIKU animeチャンネル【公式】",
         "verifiedAt": "2026-12-26T20:01:01.150Z"
       },
-      "fetchedAt": "2026-12-26T20:01:01.150Z"
+      "fetchedAt": "2026-12-26T20:01:01.150Z",
+      "dossier": {
+        "storyPremise": "佐藤こはるは学校で知らない人はいないほどの美少女で、誰に対してもそっけない態度で接していたことから”塩対応の佐藤さん”と呼ばれていた。押尾颯太は自身が働くカフェで数人の男子大学生に絡まれていたこはるを助けたことから彼女と親しくなり、誰にでも塩対応だった彼女の意外な一面を知った。颯太は自身の初恋相手であるこはると2人きりで話せたことに幸福感を感じていたが、実はこはるの初恋相手も颯太であった。",
+        "styleAndBackground": null,
+        "sourceMaterialLabel": "ライトノベル原作",
+        "studios": [
+          "Tezuka Productions"
+        ],
+        "mainStaff": [
+          "原作：猿渡かざみ",
+          "監督：吉村文宏",
+          "シリーズ構成：あおしまたかし",
+          "キャラデザイン：奥嶋大介",
+          "音楽：成田旬"
+        ],
+        "characters": [
+          {
+            "name": "佐藤こはる",
+            "reading": "さとう こはる",
+            "voiceActor": "伊藤美来",
+            "role": "MAIN",
+            "description": "本作のもう一人の主人公。高校2年生の女子生徒。校内では評判の美少女だが、誰に対しても冷たく接する塩対応で有名。これは臆病な性格と極度の人見知りからくるものであり、他人に興味がないわけではない。周りの目を気にせず強引に突き進む一面もあり、颯太を戸惑わせる。"
+          },
+          {
+            "name": "押尾颯太",
+            "reading": "おしお そうた",
+            "voiceActor": "石橋陽彩",
+            "role": "MAIN",
+            "description": "本作の主人公。高校2年生の男子生徒。こはるとは中学の頃のクラスメイトで、当時から彼女に恋している。実家で経営しているカフェ店「cafe tutuji」でアルバイトをしている。店の宣伝のためにミンスタグラムを利用しており、フォロワーは5000人以上。友達を作りたいこはるを助けていく内に恋心を再燃させる。"
+          },
+          {
+            "name": "須藤凛香",
+            "reading": "すどう りんか",
+            "voiceActor": "富田美憂",
+            "role": "SUPPORTING",
+            "description": "こはるの従姉妹で中学3年生。意地悪で強引な面があるが、今まで恋愛経験がなかったこはるのことを心配している。こはるより年下だが、彼女のことを呼び捨てにしている。颯太については「イケメンだが私の好みじゃない」と断じていたが、トラックに轢かれかけたところを救われて惚れてしまう。"
+          },
+          {
+            "name": "三園蓮",
+            "reading": "みその れん",
+            "voiceActor": "小林千晃",
+            "role": "SUPPORTING",
+            "description": "高校2年生の男子生徒で颯太の親友。颯太曰く「性格が悪く、あらゆることにルーズだが女性にはモテる」とのこと。実際にモテるが、手酷く振られることが多い。須藤 凛香（すどう りんか）"
+          },
+          {
+            "name": "三園雫",
+            "reading": "みその しずく",
+            "voiceActor": "青山吉能",
+            "role": "SUPPORTING",
+            "description": "蓮の姉で古着屋「MOON」の店員。常に明るくノリが良い。酒を飲むと更に陽気になる。酔っ払った挙句に勝手に颯太の気持ちをこはるに告げてしまうが、これが颯太に告白させるきっかけになった。根津 麻世（ねづ まよ）"
+          },
+          {
+            "name": "根津麻世",
+            "reading": "ねづ まよ",
+            "voiceActor": "金元寿子",
+            "role": "SUPPORTING",
+            "description": "雫の友人で雑貨屋「hidamari」の店員。一目で颯太のこはるへの好意を見抜き、彼女の恋心にも気づいた鋭い人物。押尾 清左衛門（おしお せいざえもん）"
+          }
+        ],
+        "themeSongs": [
+          {
+            "type": "OP",
+            "title": "シュガーソルト",
+            "artist": "オーイシマサヨシ"
+          },
+          {
+            "type": "ED",
+            "title": "初恋リプライ",
+            "artist": "HoneyWorks feat.星川サラ"
+          }
+        ],
+        "seriesRelations": [],
+        "officialSiteUrl": "https://shioama-anime.com",
+        "netflixUrl": null,
+        "durationMinutes": 24,
+        "viewerReception": {
+          "averageScore": 65,
+          "scoredVotersCount": 3618,
+          "favouritesCount": 358,
+          "popularityCount": 28479,
+          "tier90To100Pct": 16.6,
+          "tier80sPct": 15.7,
+          "tier70sPct": 25.1,
+          "tier60OrBelowPct": 42.7,
+          "activeViewersCount": 17420,
+          "completedCount": 4160,
+          "watchingCount": 11224,
+          "planningCount": 11059,
+          "droppedCount": 1595,
+          "completionOrContinuePct": 88.3,
+          "dropRatePct": 9.2,
+          "viewerTags": [
+            {
+              "label": "男女恋愛",
+              "agreementPct": 96
+            },
+            {
+              "label": "中高生メイン",
+              "agreementPct": 66
+            },
+            {
+              "label": "学園生活",
+              "agreementPct": 60
+            }
+          ],
+          "notableRankings": [],
+          "niconicoTopEpisodes": [
+            {
+              "contentId": "so46895312",
+              "episodeLabel": "一枚目「塩対応の佐藤さん」",
+              "viewCounter": 54522,
+              "commentCounter": 9561,
+              "likeCounter": 667,
+              "commentRatioPct": 17.5,
+              "watchUrl": "https://www.nicovideo.jp/watch/so46895312"
+            },
+            {
+              "contentId": "so46923923",
+              "episodeLabel": "二枚目「二度目の初恋」",
+              "viewCounter": 32924,
+              "commentCounter": 8255,
+              "likeCounter": 488,
+              "commentRatioPct": 25.1,
+              "watchUrl": "https://www.nicovideo.jp/watch/so46923923"
+            },
+            {
+              "contentId": "so46949933",
+              "episodeLabel": "三枚目「両片思いの終幕」",
+              "viewCounter": 29422,
+              "commentCounter": 7749,
+              "likeCounter": 442,
+              "commentRatioPct": 26.3,
+              "watchUrl": "https://www.nicovideo.jp/watch/so46949933"
+            }
+          ]
+        },
+        "fetchedAt": "2026-12-26T21:35:16.338Z"
+      }
     },
     "どうも、好きな人に惚れ薬を依頼された魔女です。": {
       "workKey": "どうも、好きな人に惚れ薬を依頼された魔女です。",
@@ -6597,7 +7032,140 @@
         "channelName": "KADOKAWAanime",
         "verifiedAt": "2026-12-26T20:01:01.150Z"
       },
-      "fetchedAt": "2026-12-26T20:01:01.150Z"
+      "fetchedAt": "2026-12-26T20:01:01.150Z",
+      "dossier": {
+        "storyPremise": "森の奥に住む「湖の魔女」と呼ばれるロゼは、騎士のハリージュに惚れ薬の調合を依頼される。以前よりロゼはハリージュに好意を持っていた。惚れ薬を求めるのは好きな女性を振り向かせたいからだと思われ、失恋に落ち込むロゼ。だが惚れ薬の素材の調達を小出しに依頼することで、薬の完成を引き伸ばしてハリージュとの親交を深めていく。",
+        "styleAndBackground": null,
+        "sourceMaterialLabel": "ライトノベル原作",
+        "studios": [
+          "diomedéa"
+        ],
+        "mainStaff": [
+          "監督：草川啓造",
+          "シリーズ構成：渡航",
+          "キャラデザイン：石川雅一"
+        ],
+        "characters": [
+          {
+            "name": "ロゼ",
+            "voiceActor": "小松未可子",
+            "role": "MAIN",
+            "description": "本作の主人公。湖の孤島の家に1人で住んでいる若い魔女。様々な効果を持つ秘薬を作って生計を立てている。魔女だった母を早くに亡くしてからは祖母と暮らしていた。祖母が亡くなるまでずっと2人きりで過ごしていた上、魔女は嘘を付けないので他人との会話が不得手。"
+          },
+          {
+            "name": "ハリージュ・アズム",
+            "voiceActor": "阿座上洋平",
+            "role": "MAIN",
+            "description": null
+          },
+          {
+            "name": "ビッラウラ",
+            "voiceActor": "関根明良",
+            "role": "SUPPORTING",
+            "description": "マルジャン国の王女。年は若いが聡明な人物で将来を有望視されている。ハリージュとは幼馴染で、彼を兄のように慕っている。惚れ薬を望んだ張本人で、ハリージュに調達を頼んだ。大国ニフリートの老いた国王に嫁ぐことが決まっている。ゲオネス"
+          },
+          {
+            "name": "ティエン",
+            "voiceActor": "下野紘",
+            "role": "SUPPORTING",
+            "description": "ロゼの元に通い、魔法薬を仕入れる商人。見た目は若いが実はかなりの年配。ロゼとは彼女の祖母が生きていた頃からの付き合いで「おじさん」と呼ばれている。ロゼに商品を売るための案を出したり、軽い言動でからかいつつも彼女を娘のように思っている。ビッラウラ"
+          },
+          {
+            "name": "ロゼ母",
+            "voiceActor": "茅野愛衣",
+            "role": "SUPPORTING",
+            "description": null
+          }
+        ],
+        "themeSongs": [
+          {
+            "type": "OP",
+            "title": "かなわない、",
+            "artist": "センチミリメンタル"
+          },
+          {
+            "type": "ED",
+            "title": "まだ嘘にならない",
+            "artist": "レイニ"
+          }
+        ],
+        "seriesRelations": [],
+        "officialSiteUrl": "https://horemajo-anime.com/",
+        "netflixUrl": null,
+        "durationMinutes": 24,
+        "viewerReception": {
+          "averageScore": 79,
+          "scoredVotersCount": 7749,
+          "favouritesCount": 1016,
+          "popularityCount": 44015,
+          "tier90To100Pct": 37.8,
+          "tier80sPct": 31.2,
+          "tier70sPct": 20.3,
+          "tier60OrBelowPct": 10.8,
+          "activeViewersCount": 26970,
+          "completedCount": 10937,
+          "watchingCount": 14917,
+          "planningCount": 17045,
+          "droppedCount": 696,
+          "completionOrContinuePct": 95.9,
+          "dropRatePct": 2.6,
+          "viewerTags": [
+            {
+              "label": "女性主人公",
+              "agreementPct": 92
+            },
+            {
+              "label": "男女恋愛",
+              "agreementPct": 88
+            },
+            {
+              "label": "女性向け作風",
+              "agreementPct": 78
+            },
+            {
+              "label": "癒やし系",
+              "agreementPct": 60
+            },
+            {
+              "label": "薬学・医療",
+              "agreementPct": 58
+            }
+          ],
+          "notableRankings": [
+            "2026年秋アニメ高評価 第9位"
+          ],
+          "niconicoTopEpisodes": [
+            {
+              "contentId": "so47028875",
+              "episodeLabel": "第6話「魔女と約束の惚れ薬」",
+              "viewCounter": 39827,
+              "commentCounter": 8582,
+              "likeCounter": 855,
+              "commentRatioPct": 21.5,
+              "watchUrl": "https://www.nicovideo.jp/watch/so47028875"
+            },
+            {
+              "contentId": "so46884948",
+              "episodeLabel": "第1話「魔女と失恋の惚れ薬」",
+              "viewCounter": 71436,
+              "commentCounter": 8030,
+              "likeCounter": 1145,
+              "commentRatioPct": 11.2,
+              "watchUrl": "https://www.nicovideo.jp/watch/so46884948"
+            },
+            {
+              "contentId": "so47166091",
+              "episodeLabel": "第11話「騎士の本音と魔女の嘘」",
+              "viewCounter": 36101,
+              "commentCounter": 7719,
+              "likeCounter": 828,
+              "commentRatioPct": 21.4,
+              "watchUrl": "https://www.nicovideo.jp/watch/so47166091"
+            }
+          ]
+        },
+        "fetchedAt": "2026-12-26T21:35:16.338Z"
+      }
     },
     "世界最強の魔女、始めました": {
       "workKey": "世界最強の魔女、始めました",
@@ -6621,7 +7189,141 @@
         "channelName": "ぽにきゃん-Anime PONY CANYON",
         "verifiedAt": "2026-12-26T20:33:24.412Z"
       },
-      "fetchedAt": "2026-12-26T20:01:01.150Z"
+      "fetchedAt": "2026-12-26T20:01:01.150Z",
+      "dossier": {
+        "storyPremise": "ググレカース辺境伯家の娘ローナ・ハーミットは、スキル「インターネット」が最低ランクと誤認されたため追放された。しかし「インターネット」には「攻略サイト」というものもあり、それには世界地図や神話級の武器の入手法など、ありとあらゆる情報が載っていた。それに従って世界最強となった少女が自由に行動し、世界に大きな影響を齎していく…。",
+        "styleAndBackground": null,
+        "sourceMaterialLabel": "ライトノベル原作",
+        "studios": [
+          "Bridge",
+          "Aisle"
+        ],
+        "mainStaff": [
+          "監督：古田丈司",
+          "シリーズ構成：米村正二",
+          "キャラデザイン：森本由布希"
+        ],
+        "characters": [
+          {
+            "name": "ローナ・ハーミット",
+            "voiceActor": "橘杏咲",
+            "role": "MAIN",
+            "description": "主人公で、ググレカース辺境伯家の娘。目覚めたスキルがSSSランクの「インターネット」であり、これが最低ランクと誤認されたため追放された。追放に伴い「ググレカース」の姓も剥奪されたため、作中では母方の姓である「ハーミット」を名乗る。"
+          },
+          {
+            "name": "ラインハルテ・ハイウィンド",
+            "voiceActor": "上村祐翔",
+            "role": "SUPPORTING",
+            "description": "イフォネの町の門番。元は疾風迅雷の二つ名を持つ凄腕冒険者だったが、膝に矢を受けたことで冒険者を引退していた。ローナの魔法で膝が治った後は冒険者に復帰する。ゲームでは、湯治目的でイプルの森にある幻の秘湯を一緒に探すサブクエスト【膝に矢を受けた衛兵】が存在した。エリミナ・マナフレイム"
+          },
+          {
+            "name": "エリミナ・マナフレイム",
+            "voiceActor": "ファイルーズあい",
+            "role": "SUPPORTING",
+            "description": "イフォネの町の冒険者ギルドマスター。ググレカース家からの指示でローナを不合格にしようとしたが、その力を目の当たりにして諦めた。更にローナと関わらないようにしようと決めたが、その後も誤解から自分を尊敬しているローナと何度も関わることとなる。別名は「焼滅の魔女」で、エリート意識が高い。"
+          },
+          {
+            "name": "エルナ",
+            "voiceActor": "井上ほの花",
+            "role": "SUPPORTING",
+            "description": "エルフの姫。130歳。イプルの森でローナに救われたことから、極めて強い尊敬の念を抱いている。エルハゥル"
+          },
+          {
+            "name": "ルル・ル・リエー",
+            "voiceActor": "長縄まりあ",
+            "role": "SUPPORTING",
+            "description": "永らくおとぎ話とされてきた、海底王国アトランに住む水竜族の姫。ローナが手に入れた召喚チケット2枚で2回召喚され、2人に増えてしまった。ドワーゴ・ニコドー"
+          },
+          {
+            "name": "アリエス・ティア・ブルームーン",
+            "voiceActor": "花澤香菜",
+            "role": "SUPPORTING",
+            "description": "水竜神殿の神官で、アクアスの町の冒険者ギルドマスター。水魔侵攻レイドのイベントにより、水曜日の度にモンスターが襲来するため町と共に疲弊していたが、訪れたローナが攻略法を実践したことでイベントはクリアとなり解決した。酒をよく飲むほか、可愛い少女を見るとおじさんのような話し方になる（本人曰く「内なるおじさん」）。"
+          }
+        ],
+        "themeSongs": [
+          {
+            "type": "OP",
+            "title": "影響力∞アイドル",
+            "artist": "HoneyWorks feat.ハコニワリリィ"
+          },
+          {
+            "type": "ED",
+            "title": "星を巡る",
+            "artist": "ロクデナシ"
+          }
+        ],
+        "seriesRelations": [],
+        "officialSiteUrl": "https://sekamajo-anime.com/",
+        "netflixUrl": null,
+        "durationMinutes": 24,
+        "viewerReception": {
+          "averageScore": 72,
+          "scoredVotersCount": 3816,
+          "favouritesCount": 411,
+          "popularityCount": 29204,
+          "tier90To100Pct": 25,
+          "tier80sPct": 23.2,
+          "tier70sPct": 28.2,
+          "tier60OrBelowPct": 23.6,
+          "activeViewersCount": 20249,
+          "completedCount": 5548,
+          "watchingCount": 13624,
+          "planningCount": 8955,
+          "droppedCount": 750,
+          "completionOrContinuePct": 94.7,
+          "dropRatePct": 3.7,
+          "viewerTags": [
+            {
+              "label": "魔法・能力",
+              "agreementPct": 84
+            },
+            {
+              "label": "日常・きらら系空気感",
+              "agreementPct": 82
+            },
+            {
+              "label": "パロディ・メタネタ",
+              "agreementPct": 82
+            },
+            {
+              "label": "女性主人公",
+              "agreementPct": 79
+            }
+          ],
+          "notableRankings": [],
+          "niconicoTopEpisodes": [
+            {
+              "contentId": "so47062996",
+              "episodeLabel": "第8話「転移してみた!」",
+              "viewCounter": 70211,
+              "commentCounter": 16004,
+              "likeCounter": 1472,
+              "commentRatioPct": 22.8,
+              "watchUrl": "https://www.nicovideo.jp/watch/so47062996"
+            },
+            {
+              "contentId": "so46982448",
+              "episodeLabel": "第5話「救世主をやめてみた!」",
+              "viewCounter": 67952,
+              "commentCounter": 14933,
+              "likeCounter": 1493,
+              "commentRatioPct": 22,
+              "watchUrl": "https://www.nicovideo.jp/watch/so46982448"
+            },
+            {
+              "contentId": "so46889912",
+              "episodeLabel": "第1話「インターネットを使ってみた!」",
+              "viewCounter": 111013,
+              "commentCounter": 13791,
+              "likeCounter": 1882,
+              "commentRatioPct": 12.4,
+              "watchUrl": "https://www.nicovideo.jp/watch/so46889912"
+            }
+          ]
+        },
+        "fetchedAt": "2026-12-26T21:35:16.338Z"
+      }
     },
     "転生貴族、鑑定スキルで成り上がる": {
       "workKey": "転生貴族、鑑定スキルで成り上がる",
@@ -6646,7 +7348,160 @@
         "channelName": "isekai channel @バンダイナムコフィルムワークス",
         "verifiedAt": "2026-12-26T20:33:24.412Z"
       },
-      "fetchedAt": "2026-12-26T20:01:01.150Z"
+      "fetchedAt": "2026-12-26T20:01:01.150Z",
+      "dossier": {
+        "storyPremise": "転生して異世界の弱小貴族に生まれたアルス・ローベントは、特別な武力や知力はないが、他人の才能を見抜く\"鑑定スキル\"を所持していた。アルスは出自に関わらず有能な人物を登用していき、受け継いだ領地を発展させていく。",
+        "styleAndBackground": null,
+        "sourceMaterialLabel": "ライトノベル原作",
+        "studios": [
+          "studio MOTHER"
+        ],
+        "mainStaff": [
+          "原作：未来人A",
+          "監督：加戸誉夫",
+          "シリーズ構成：中西やすひろ",
+          "キャラデザイン：八尋裕子",
+          "音楽：夢見クジラ"
+        ],
+        "characters": [
+          {
+            "name": "アルス・ローベント",
+            "voiceActor": "藤原夏海",
+            "role": "MAIN",
+            "description": "本作の主人公。元は35歳の日本人サラリーマンだったが、過労による突然死を経て、サマフォース王国ミーシアン州カナレ郡ランベルクを治めるローベント家の長男アルスとして転生した。その際、他人の才能を前世に好んだ歴史シミュレーションゲームになぞらえたステータスとして見抜く鑑定スキルを得る。"
+          },
+          {
+            "name": "リーツ・ミューセス",
+            "voiceActor": "坂泰斗",
+            "role": "MAIN",
+            "description": "サマフォース大陸では侮蔑対象となっているマルカ人の少年。類い稀な文武両道の才を持つが、マルカ人ゆえに迫害を受けている。所属していた傭兵団が壊滅し、ランベルクで行き倒れ寸前になっていたところをアルスから家臣登用の勧誘を受け、レイヴンによるテストに合格した結果、雑兵兼使用人としてローベント家に雇用される。"
+          },
+          {
+            "name": "シャーロット・レイス",
+            "voiceActor": "佳穂成美",
+            "role": "MAIN",
+            "description": "レイヴンの依頼で魔法に長けた者を探していた時にカナレの街で出会った女性。物心ついた時から両親はおらず、スラムで育った。スラム街を束ねる領主の屋敷に食糧を盗もうと忍び込んで捕まったが、容貌が良かったことから奴隷として売られ、アルスに銀貨5枚で買われる。"
+          },
+          {
+            "name": "ロセル・キーシャ",
+            "voiceActor": "岡咲美保",
+            "role": "MAIN",
+            "description": "アルスが6歳の時にランベルクに引っ越してきた狩人であるキーシャ家の三兄弟の末っ子。年齢はアルスより1つ下。高い知略と計略の潜在能力を持つ軍師型の人物。兄のガトス、マルクスが狩人として重要な身体能力に優れているのに対してロセルは身体能力が低いことから、兄たちへの劣等感を抱いていた。"
+          },
+          {
+            "name": "リシア・プレイド",
+            "voiceActor": "花澤香菜",
+            "role": "MAIN",
+            "description": "カナレ郡トルベキスタの領主・ハマンドの娘でアルスの許嫁。顔を見ることで相手の感情を測るという特殊能力を持つ。政治能力と野心が高いことから、当初のアルスには領地の乗っ取りを企んでいると勘違いされる。"
+          },
+          {
+            "name": "レイヴン・ロベント",
+            "voiceActor": "東地宏樹",
+            "role": "SUPPORTING",
+            "description": null
+          }
+        ],
+        "themeSongs": [
+          {
+            "type": "OP",
+            "title": "ブルーデイズ",
+            "artist": "TRUE"
+          },
+          {
+            "type": "ED",
+            "title": "Finally",
+            "artist": "リシア・プレイド（花澤香菜）"
+          },
+          {
+            "type": "OP",
+            "title": "SKILLAWAKE",
+            "artist": "PassCode"
+          },
+          {
+            "type": "ED",
+            "title": "Familiar",
+            "artist": "田中有紀"
+          }
+        ],
+        "seriesRelations": [
+          {
+            "relationType": "続編",
+            "title": "転生貴族、鑑定スキルで成り上がる 第2期",
+            "format": "TV",
+            "seasonYear": 2024,
+            "episodes": 12
+          }
+        ],
+        "officialSiteUrl": "https://kanteiskill.com/",
+        "netflixUrl": null,
+        "durationMinutes": 24,
+        "viewerReception": {
+          "averageScore": 71,
+          "scoredVotersCount": 26133,
+          "favouritesCount": 1412,
+          "popularityCount": 85998,
+          "tier90To100Pct": 17.4,
+          "tier80sPct": 24.8,
+          "tier70sPct": 32.3,
+          "tier60OrBelowPct": 25.6,
+          "activeViewersCount": 69849,
+          "completedCount": 52986,
+          "watchingCount": 12067,
+          "planningCount": 16149,
+          "droppedCount": 3412,
+          "completionOrContinuePct": 93.1,
+          "dropRatePct": 4.9,
+          "viewerTags": [
+            {
+              "label": "青春・成長",
+              "agreementPct": 85
+            },
+            {
+              "label": "異世界",
+              "agreementPct": 77
+            },
+            {
+              "label": "宮廷政治・権謀",
+              "agreementPct": 70
+            },
+            {
+              "label": "魔法・能力",
+              "agreementPct": 60
+            }
+          ],
+          "notableRankings": [],
+          "niconicoTopEpisodes": [
+            {
+              "contentId": "so43642413",
+              "episodeLabel": "第1話「転生と鑑定」",
+              "viewCounter": 90372,
+              "commentCounter": 6998,
+              "likeCounter": 933,
+              "commentRatioPct": 7.7,
+              "watchUrl": "https://www.nicovideo.jp/watch/so43642413"
+            },
+            {
+              "contentId": "so43763081",
+              "episodeLabel": "第5話「嵐、来る!」",
+              "viewCounter": 53578,
+              "commentCounter": 6545,
+              "likeCounter": 635,
+              "commentRatioPct": 12.2,
+              "watchUrl": "https://www.nicovideo.jp/watch/so43763081"
+            },
+            {
+              "contentId": "so43731455",
+              "episodeLabel": "第4話「才能の居場所」",
+              "viewCounter": 46246,
+              "commentCounter": 5547,
+              "likeCounter": 551,
+              "commentRatioPct": 12,
+              "watchUrl": "https://www.nicovideo.jp/watch/so43731455"
+            }
+          ]
+        },
+        "fetchedAt": "2026-12-26T21:35:16.338Z"
+      }
     },
     "佐々木とピちゃん": {
       "workKey": "佐々木とピちゃん",
@@ -6671,7 +7526,166 @@
         "channelName": "KADOKAWAanime",
         "verifiedAt": "2026-12-26T20:33:24.412Z"
       },
-      "fetchedAt": "2026-12-26T20:01:01.150Z"
+      "fetchedAt": "2026-12-26T20:01:01.150Z",
+      "dossier": {
+        "storyPremise": "商社勤めをしている冴えない中年会社員の佐々木は、家族や恋人もおらず金もないことから、社畜となって働いていた。生活に癒しを求めた佐々木はペットショップへ行き、そこで一羽の文鳥を購入する。ところが購入した文鳥を家に連れて帰ると、突然人間の言葉を喋り始めた。佐々木が「ピーちゃん」と名付けた文鳥は、実はもともと異世界の高名な賢者であり、腐敗貴族たちに闇討ちされた彼は、なぜか日本で文鳥へと転生してしまったという。佐々木はピーちゃんと契約して「魔力のパス」を接続したことで、魔法を使えるようになる。ピーちゃんに促された佐々木は日本で商材を買い込んで、異世界の商人マルクに商品を卸して取引を始める。さらに佐々木は、店をクビにされた料理人フレンチを雇って料理店のオーナーとなり、異世界グルメを堪能したり魔法の修行をするなど、異世界でのスローライフを満喫していく。",
+        "styleAndBackground": "著者はペットを飼いたいと思いつつも飼えなかった経験から、その欲求を文章の上で発散させようと思ったのが本作を執筆するきっかけだったという。著者は異世界側ではスローライフ感を出している代わりに現代世界側では緊張感を出せるようなストーリー展開にしたかったという。",
+        "sourceMaterialLabel": "ライトノベル原作",
+        "studios": [
+          "SILVER LINK."
+        ],
+        "mainStaff": [
+          "監督：湊未來",
+          "シリーズ構成：三重野瞳",
+          "キャラデザイン：仲敷沙織"
+        ],
+        "characters": [
+          {
+            "name": "佐々木",
+            "voiceActor": "杉田智和",
+            "role": "MAIN",
+            "description": null
+          },
+          {
+            "name": "ピエルカルロ",
+            "voiceActor": "悠木碧",
+            "role": "MAIN",
+            "description": null
+          },
+          {
+            "name": "クロス",
+            "voiceActor": "鬼頭明里",
+            "role": "SUPPORTING",
+            "description": null
+          },
+          {
+            "name": "星崎さん",
+            "voiceActor": "高橋李依",
+            "role": "SUPPORTING",
+            "description": null
+          },
+          {
+            "name": "二人静",
+            "voiceActor": "大空直美",
+            "role": "SUPPORTING",
+            "description": null
+          },
+          {
+            "name": "エルザ・ミュラー",
+            "voiceActor": "富田美憂",
+            "role": "SUPPORTING",
+            "description": null
+          }
+        ],
+        "themeSongs": [
+          {
+            "type": "OP",
+            "title": "FLY",
+            "artist": "MADKID"
+          },
+          {
+            "type": "ED",
+            "title": "曖昧ガール",
+            "artist": "大西亜玖璃"
+          },
+          {
+            "type": "OP",
+            "title": "Unbroken",
+            "artist": "MADKID"
+          },
+          {
+            "type": "ED",
+            "title": "すきぴのおかげ！",
+            "artist": "のんふぃく！"
+          }
+        ],
+        "seriesRelations": [
+          {
+            "relationType": "続編",
+            "title": "佐々木とピーちゃん シーズン２",
+            "format": "TV",
+            "seasonYear": 2026,
+            "episodes": 12
+          }
+        ],
+        "officialSiteUrl": "https://sasapi-anime.com/",
+        "netflixUrl": "https://www.netflix.com/title/81768306",
+        "durationMinutes": 24,
+        "viewerReception": {
+          "averageScore": 67,
+          "scoredVotersCount": 13953,
+          "favouritesCount": 715,
+          "popularityCount": 49228,
+          "tier90To100Pct": 13.6,
+          "tier80sPct": 18.6,
+          "tier70sPct": 31.2,
+          "tier60OrBelowPct": 36.6,
+          "activeViewersCount": 35059,
+          "completedCount": 23839,
+          "watchingCount": 6535,
+          "planningCount": 14169,
+          "droppedCount": 3463,
+          "completionOrContinuePct": 86.6,
+          "dropRatePct": 9.9,
+          "viewerTags": [
+            {
+              "label": "経済・投資・商売",
+              "agreementPct": 88
+            },
+            {
+              "label": "異世界",
+              "agreementPct": 88
+            },
+            {
+              "label": "魔法・能力",
+              "agreementPct": 83
+            },
+            {
+              "label": "お仕事・職場",
+              "agreementPct": 83
+            },
+            {
+              "label": "男性主人公",
+              "agreementPct": 82
+            },
+            {
+              "label": "現代・異能ファンタジー",
+              "agreementPct": 82
+            }
+          ],
+          "notableRankings": [],
+          "niconicoTopEpisodes": [
+            {
+              "contentId": "so43236658",
+              "episodeLabel": "第1話「現代と異世界」",
+              "viewCounter": 141144,
+              "commentCounter": 21184,
+              "likeCounter": 1892,
+              "commentRatioPct": 15,
+              "watchUrl": "https://www.nicovideo.jp/watch/so43236658"
+            },
+            {
+              "contentId": "so46889823",
+              "episodeLabel": "第1話「母と子」",
+              "viewCounter": 55449,
+              "commentCounter": 9924,
+              "likeCounter": 911,
+              "commentRatioPct": 17.9,
+              "watchUrl": "https://www.nicovideo.jp/watch/so46889823"
+            },
+            {
+              "contentId": "so43343272",
+              "episodeLabel": "第5話「魔法中年と三つ目の世界」",
+              "viewCounter": 72410,
+              "commentCounter": 8374,
+              "likeCounter": 849,
+              "commentRatioPct": 11.6,
+              "watchUrl": "https://www.nicovideo.jp/watch/so43343272"
+            }
+          ]
+        },
+        "fetchedAt": "2026-12-26T21:35:16.338Z"
+      }
     },
     "ホタルの嫁入り": {
       "workKey": "ホタルの嫁入り",
@@ -6695,7 +7709,165 @@
         "channelName": "【フジテレビ】アニメ公式チャンネル",
         "verifiedAt": "2026-12-26T20:33:24.412Z"
       },
-      "fetchedAt": "2026-12-26T20:01:01.150Z"
+      "fetchedAt": "2026-12-26T20:01:01.150Z",
+      "dossier": {
+        "storyPremise": "明治時代を舞台に、伯爵家の令嬢である桐ヶ谷紗都子は、その美貌と家柄で知られていた。しかし、生まれつき心臓に病を抱えており、余命は長くないと告げられていた。そんな彼女の唯一の願いは、家のためになる結婚をすることだった。ところがある日、殺し屋の後藤進平に命を狙われたことで、平穏な日常は一変する。生き延びるため、紗都子はとっさに進平に結婚を申し込む。当初は偽りの関係であるはずだったが、進平は次第に彼女に対して強い愛情を示すようになる。進平に連れられた紗都子は、遊郭が栄える天女島へと渡る。家族のもとへ帰る方法を探すため、紗都子は遊女として身を置き、ほかの遊女たちとも交流を深めていく。その一方で、進平の殺し屋という職業や、強い独占欲、予測のつかない言動に戸惑いながらも、次第に彼に惹かれていく。さらに、桐ヶ谷家と長年関わりのある護衛の小川康太郎が紗都子を連れ戻そうと現れ、二人の関係は複雑になっていく。",
+        "styleAndBackground": null,
+        "sourceMaterialLabel": "漫画原作",
+        "studios": [
+          "david production"
+        ],
+        "mainStaff": [
+          "原作：橘オレコ",
+          "監督：亀井隆広",
+          "シリーズ構成：柿原優子",
+          "キャラデザイン：愛敬由紀子"
+        ],
+        "characters": [
+          {
+            "name": "桐ケ谷紗都子",
+            "voiceActor": null,
+            "role": "MAIN",
+            "description": null
+          },
+          {
+            "name": "後藤進平",
+            "reading": "ごとう しんぺい",
+            "voiceActor": "内山昂輝",
+            "role": "MAIN",
+            "description": "紗都子が連れ去られた先で出会った殺し屋。18歳とまだ若いが、伝説と言われるほどの凄腕の剣士。遊女を母とし遊郭で育ち、表向きは天女島の全ての遊郭の用心棒として働いている。平然と人を殺す冷酷な男だが幼児のように純心で、遊郭の遊女たちには慕われている。執着心が強く嫉妬深い。"
+          },
+          {
+            "name": "三枝",
+            "reading": "みつえだ",
+            "voiceActor": "津田健次郎",
+            "role": "SUPPORTING",
+            "description": "外界から隔絶された謎多き島・天女島を拠点とするヤクザ。何者かからの依頼により、紗都子の誘拐・殺害を企てる。金のためなら手段を選ばない非情さを持つ反面、妙に人情に厚い一面も持ち合わせている。環（たまき）"
+          },
+          {
+            "name": "小川康太郎",
+            "reading": "おがわ こうたろう",
+            "voiceActor": "伊東健人",
+            "role": "SUPPORTING",
+            "description": "紗都子の幼馴染であり、彼女の用心棒を務める青年。巡査活動で腕を磨いており、素手同士なら進平と互角に渡り合える程に強い。病弱な紗都子を常に気にかけており女性として愛しているが、かつて紗都子との関係を邪推されて縁談が壊れたことから自身の思いは隠して、紗都子が掲げる「名家に嫁ぐ」という夢を応援している。"
+          },
+          {
+            "name": "紫",
+            "reading": "ゆかり",
+            "voiceActor": "天希かのん",
+            "role": "SUPPORTING",
+            "description": "遊郭「いせ吉」で2番人気の遊女。進平のかつての情婦で今も彼に思いを寄せており、気の強い性格も合わさって紗都子を激しく敵視する。だが紗都子に反撃された上、進平に完全に振られる。初音（はつね）・早蕨（さわらび）"
+          },
+          {
+            "name": "新渡戸栄進",
+            "reading": "にとべ えいしん",
+            "voiceActor": "興津和幸",
+            "role": "SUPPORTING",
+            "description": "遊女になった紗都子の初めての客。警視総監の息子。普段は真面目で誠実だが、酒を飲むと乱暴な人格に変わる。酔った末に多くの遊女を傷付け、「いせ吉」以外の遊郭は出入り禁止になった。紗都子を身請けして助けようとしたが酔っ払って暴力を振るい、進平に叩きのめされる。"
+          }
+        ],
+        "themeSongs": [
+          {
+            "type": "OP",
+            "title": "Period",
+            "artist": "iri"
+          },
+          {
+            "type": "ED",
+            "title": "夢心地",
+            "artist": "TOOBOE"
+          }
+        ],
+        "seriesRelations": [
+          {
+            "relationType": "関連・劇場版",
+            "title": "ホタルの嫁入り ちょいたし",
+            "format": "ONA",
+            "seasonYear": 2026,
+            "episodes": null
+          },
+          {
+            "relationType": "続編",
+            "title": "ホタルの嫁入り 第2期",
+            "format": "TV",
+            "seasonYear": null,
+            "episodes": null
+          }
+        ],
+        "officialSiteUrl": "https://hotaru-anime.com/",
+        "netflixUrl": null,
+        "durationMinutes": 23,
+        "viewerReception": {
+          "averageScore": 77,
+          "scoredVotersCount": 7167,
+          "favouritesCount": 1839,
+          "popularityCount": 73249,
+          "tier90To100Pct": 41,
+          "tier80sPct": 24.5,
+          "tier70sPct": 17.8,
+          "tier60OrBelowPct": 16.8,
+          "activeViewersCount": 43305,
+          "completedCount": 5247,
+          "watchingCount": 35576,
+          "planningCount": 29944,
+          "droppedCount": 1666,
+          "completionOrContinuePct": 94.3,
+          "dropRatePct": 3.8,
+          "viewerTags": [
+            {
+              "label": "男女恋愛",
+              "agreementPct": 83
+            },
+            {
+              "label": "女性向け作風",
+              "agreementPct": 82
+            },
+            {
+              "label": "歴史・時代劇",
+              "agreementPct": 77
+            },
+            {
+              "label": "女性主人公",
+              "agreementPct": 71
+            },
+            {
+              "label": "サバイバル",
+              "agreementPct": 66
+            }
+          ],
+          "notableRankings": [],
+          "niconicoTopEpisodes": [
+            {
+              "contentId": "so46895311",
+              "episodeLabel": "第1話「望まぬ恩返し」",
+              "viewCounter": 36824,
+              "commentCounter": 3792,
+              "likeCounter": 561,
+              "commentRatioPct": 10.3,
+              "watchUrl": "https://www.nicovideo.jp/watch/so46895311"
+            },
+            {
+              "contentId": "so46923876",
+              "episodeLabel": "第2話「天女島」",
+              "viewCounter": 25598,
+              "commentCounter": 2691,
+              "likeCounter": 390,
+              "commentRatioPct": 10.5,
+              "watchUrl": "https://www.nicovideo.jp/watch/so46923876"
+            },
+            {
+              "contentId": "so47113413",
+              "episodeLabel": "第9話「邪魔者の殺し方」",
+              "viewCounter": 17206,
+              "commentCounter": 2638,
+              "likeCounter": 261,
+              "commentRatioPct": 15.3,
+              "watchUrl": "https://www.nicovideo.jp/watch/so47113413"
+            }
+          ]
+        },
+        "fetchedAt": "2026-12-26T21:35:16.338Z"
+      }
     },
     "魔法少女育成計画restart": {
       "workKey": "魔法少女育成計画restart",
@@ -6720,7 +7892,155 @@
         "channelName": "TVアニメ「魔法少女育成計画restart」公式チャンネル",
         "verifiedAt": "2026-12-26T20:33:24.412Z"
       },
-      "fetchedAt": "2026-12-26T20:01:01.150Z"
+      "fetchedAt": "2026-12-26T20:01:01.150Z",
+      "dossier": {
+        "storyPremise": "人気ソーシャルゲーム「魔法少女育成計画」には、プレイヤーの数万人に一人を常人離れした身体能力と可憐な容姿、人間にはない特殊能力を持つ「魔法少女」にする力があった。しかし、N市（テレビアニメ版では「名深市」という名称で新潟県上越市が舞台となっている）に16人もの魔法少女が密集したことにより、その土地の持つ魔力が不足するため、魔法少女を半分の8人まで削減することを運営側が宣言した。突然の事態に戸惑いながらも目標をこなしていく魔法少女達。しかし間もなく選抜試験は「脱落者は命を奪われる」死のサバイバルゲームであることが発覚し、生き延びるために協調を訴える者、他者を蹴落とさんと暗躍する者、自らを犠牲に隣人を守る者、様々な思惑が絡み合い、魔法少女同士による殺し合いが始まる。魔法の国公認の魔法少女として影で人助けをしながら暮らしていた16人の少女たちがある日魔法の端末に届いた「それではゲームをスタートします」のメッセージと共に謎の空間に飛ばされる。",
+        "styleAndBackground": "本作は遠藤浅蜊のデビュー作である『美少女を嫌いなこれだけの理由』の刊行後に考えられた企画のうちの一つで、当初は魔法少女の学校が舞台で、実は生徒が食料にされるというディストピア系の内容だったが、担当編集との打ち合わせで何を書きたいかという問いに対して遠藤が「魔法少女がグチャグチャになるのが書きたい」旨を伝え、そこから本作の内容が定まっていった。",
+        "sourceMaterialLabel": "ライトノベル原作",
+        "studios": [
+          "SynergySP"
+        ],
+        "mainStaff": [
+          "原作：遠藤浅蜊",
+          "監督：橋本裕之",
+          "シリーズ構成：吉岡たかを",
+          "キャラデザイン：伊藤雅子"
+        ],
+        "characters": [
+          {
+            "name": "人小路庚江",
+            "voiceActor": "南條愛乃",
+            "role": "MAIN",
+            "description": null
+          },
+          {
+            "name": "魚山護",
+            "voiceActor": "近藤玲奈",
+            "role": "MAIN",
+            "description": null
+          },
+          {
+            "name": "姫河小雪",
+            "voiceActor": "東山奈央",
+            "role": "SUPPORTING",
+            "description": null
+          },
+          {
+            "name": "野々原紀子",
+            "voiceActor": "澤田姫",
+            "role": "SUPPORTING",
+            "description": null
+          },
+          {
+            "name": "園田かりん",
+            "voiceActor": "鈴代紗弓",
+            "role": "SUPPORTING",
+            "description": null
+          },
+          {
+            "name": "建原智香",
+            "voiceActor": "井上ほの花",
+            "role": "SUPPORTING",
+            "description": null
+          }
+        ],
+        "themeSongs": [
+          {
+            "type": "OP",
+            "title": "叫べ",
+            "artist": "沼倉愛美"
+          },
+          {
+            "type": "ED",
+            "title": "DREAMCATCHER",
+            "artist": "ナノ"
+          },
+          {
+            "type": "OP",
+            "title": "No tears here",
+            "artist": "茅原実里"
+          },
+          {
+            "type": "ED",
+            "title": "ReMind",
+            "artist": "Daisy×Daisy"
+          }
+        ],
+        "seriesRelations": [
+          {
+            "relationType": "前作",
+            "title": "魔法少女育成計画",
+            "format": "TV",
+            "seasonYear": 2016,
+            "episodes": 12
+          }
+        ],
+        "officialSiteUrl": "https://mahoiku.com/anime/restart",
+        "netflixUrl": null,
+        "durationMinutes": 24,
+        "viewerReception": {
+          "averageScore": 66,
+          "scoredVotersCount": 833,
+          "favouritesCount": 96,
+          "popularityCount": 8585,
+          "tier90To100Pct": 19.8,
+          "tier80sPct": 15.1,
+          "tier70sPct": 25.5,
+          "tier60OrBelowPct": 39.6,
+          "activeViewersCount": 3334,
+          "completedCount": 986,
+          "watchingCount": 1899,
+          "planningCount": 5251,
+          "droppedCount": 328,
+          "completionOrContinuePct": 86.5,
+          "dropRatePct": 9.8,
+          "viewerTags": [
+            {
+              "label": "魔法・能力",
+              "agreementPct": 100
+            },
+            {
+              "label": "女性主人公",
+              "agreementPct": 94
+            },
+            {
+              "label": "群像劇・掛け合い",
+              "agreementPct": 65
+            }
+          ],
+          "notableRankings": [],
+          "niconicoTopEpisodes": [
+            {
+              "contentId": "so46889859",
+              "episodeLabel": "第1話「ハローデイジー」",
+              "viewCounter": 129599,
+              "commentCounter": 11353,
+              "likeCounter": 1228,
+              "commentRatioPct": 8.8,
+              "watchUrl": "https://www.nicovideo.jp/watch/so46889859"
+            },
+            {
+              "contentId": "so47055738",
+              "episodeLabel": "第7話「ネガティブとポジティブ」",
+              "viewCounter": 59300,
+              "commentCounter": 9238,
+              "likeCounter": 780,
+              "commentRatioPct": 15.6,
+              "watchUrl": "https://www.nicovideo.jp/watch/so47055738"
+            },
+            {
+              "contentId": "so47110170",
+              "episodeLabel": "第9話「もはや、なにもない」",
+              "viewCounter": 58453,
+              "commentCounter": 9121,
+              "likeCounter": 771,
+              "commentRatioPct": 15.6,
+              "watchUrl": "https://www.nicovideo.jp/watch/so47110170"
+            }
+          ]
+        },
+        "fetchedAt": "2026-12-26T21:35:16.338Z"
+      }
     },
     "〈物語〉シリズオフ&モンスタシズン業物語かれんオウガ": {
       "workKey": "〈物語〉シリズオフ&モンスタシズン業物語かれんオウガ",
@@ -6744,7 +8064,108 @@
         "channelName": "アニプレックス チャンネル",
         "verifiedAt": "2026-12-26T20:33:24.412Z"
       },
-      "fetchedAt": "2026-12-26T20:01:01.150Z"
+      "fetchedAt": "2026-12-26T20:01:01.150Z",
+      "dossier": {
+        "storyPremise": null,
+        "styleAndBackground": null,
+        "sourceMaterialLabel": "ライトノベル原作",
+        "studios": [
+          "Shaft"
+        ],
+        "mainStaff": [
+          "原作：西尾維新",
+          "総監督：新房昭之",
+          "監督：吉澤翠",
+          "シリーズ構成：新房昭之",
+          "シリーズ構成：東冨耶子",
+          "キャラデザイン：渡辺明夫"
+        ],
+        "characters": [
+          {
+            "name": "阿良々木火憐",
+            "voiceActor": "喜多村英梨",
+            "role": "MAIN",
+            "description": null
+          },
+          {
+            "name": "阿良々木暦",
+            "voiceActor": null,
+            "role": "MAIN",
+            "description": null
+          },
+          {
+            "name": "千石撫子",
+            "voiceActor": null,
+            "role": "MAIN",
+            "description": null
+          },
+          {
+            "name": "八九寺真宵",
+            "voiceActor": null,
+            "role": "MAIN",
+            "description": null
+          },
+          {
+            "name": "忍野忍",
+            "voiceActor": null,
+            "role": "MAIN",
+            "description": null
+          },
+          {
+            "name": "斧乃木余接",
+            "voiceActor": null,
+            "role": "MAIN",
+            "description": null
+          }
+        ],
+        "themeSongs": [],
+        "seriesRelations": [
+          {
+            "relationType": "前作",
+            "title": "〈物語〉シリーズ オフ&モンスターシーズン",
+            "format": "ONA",
+            "seasonYear": 2024,
+            "episodes": 14
+          }
+        ],
+        "officialSiteUrl": "https://www.monogatari-series.com/oms",
+        "netflixUrl": null,
+        "durationMinutes": null,
+        "viewerReception": {
+          "averageScore": null,
+          "scoredVotersCount": 96,
+          "favouritesCount": 66,
+          "popularityCount": 11668,
+          "tier90To100Pct": 80.2,
+          "tier80sPct": 10.4,
+          "tier70sPct": 5.2,
+          "tier60OrBelowPct": 4.2,
+          "activeViewersCount": 446,
+          "completedCount": 64,
+          "watchingCount": 305,
+          "planningCount": 11222,
+          "droppedCount": 21,
+          "completionOrContinuePct": 82.7,
+          "dropRatePct": 4.7,
+          "viewerTags": [
+            {
+              "label": "現代・異能ファンタジー",
+              "agreementPct": 94
+            },
+            {
+              "label": "女性主人公",
+              "agreementPct": 92
+            },
+            {
+              "label": "青春・成長",
+              "agreementPct": 80
+            }
+          ],
+          "notableRankings": [],
+          "niconicoTopEpisodes": []
+        },
+        "fetchedAt": "2026-12-26T21:35:16.338Z"
+      }
     },
     "てつりょmeetwith鉄道むすめ": {
       "workKey": "てつりょmeetwith鉄道むすめ",
@@ -6766,7 +8187,130 @@
         "channelName": "ぽにきゃん-Anime PONY CANYON",
         "verifiedAt": "2026-12-26T20:33:24.412Z"
       },
-      "fetchedAt": "2026-12-26T20:01:01.150Z"
+      "fetchedAt": "2026-12-26T20:01:01.150Z",
+      "dossier": {
+        "storyPremise": null,
+        "styleAndBackground": null,
+        "sourceMaterialLabel": "メディアミックス",
+        "studios": [
+          "East Fish Studio"
+        ],
+        "mainStaff": [
+          "監督：星野美鈴",
+          "シリーズ構成：皐月彩",
+          "キャラデザイン：橋本尚典",
+          "音楽：高尾奏之介"
+        ],
+        "characters": [
+          {
+            "name": "矢神うしお",
+            "voiceActor": "福嶋晴菜",
+            "role": "MAIN",
+            "description": null
+          },
+          {
+            "name": "春立うさ",
+            "voiceActor": "月城日花",
+            "role": "MAIN",
+            "description": null
+          },
+          {
+            "name": "折原こだま",
+            "voiceActor": "庄子真央",
+            "role": "MAIN",
+            "description": null
+          },
+          {
+            "name": "佐多みさき",
+            "voiceActor": "橘めい",
+            "role": "MAIN",
+            "description": null
+          },
+          {
+            "name": "中野弥生",
+            "voiceActor": "和泉風花",
+            "role": "SUPPORTING",
+            "description": null
+          },
+          {
+            "name": "西浦ありさ",
+            "voiceActor": "安齋由香里",
+            "role": "SUPPORTING",
+            "description": null
+          }
+        ],
+        "themeSongs": [],
+        "seriesRelations": [],
+        "officialSiteUrl": "https://tetsuryo-anime.com/",
+        "netflixUrl": null,
+        "durationMinutes": 24,
+        "viewerReception": {
+          "averageScore": 63,
+          "scoredVotersCount": 709,
+          "favouritesCount": 46,
+          "popularityCount": 5028,
+          "tier90To100Pct": 13.7,
+          "tier80sPct": 14.4,
+          "tier70sPct": 22.7,
+          "tier60OrBelowPct": 49.2,
+          "activeViewersCount": 2839,
+          "completedCount": 619,
+          "watchingCount": 1676,
+          "planningCount": 2189,
+          "droppedCount": 444,
+          "completionOrContinuePct": 80.8,
+          "dropRatePct": 15.6,
+          "viewerTags": [
+            {
+              "label": "女性主人公",
+              "agreementPct": 100
+            },
+            {
+              "label": "日常・きらら系空気感",
+              "agreementPct": 100
+            },
+            {
+              "label": "癒やし系",
+              "agreementPct": 77
+            },
+            {
+              "label": "部活・生徒会",
+              "agreementPct": 76
+            }
+          ],
+          "notableRankings": [],
+          "niconicoTopEpisodes": [
+            {
+              "contentId": "so46885780",
+              "episodeLabel": "第1話「どんなところに、行こうかな?」",
+              "viewCounter": 83254,
+              "commentCounter": 15475,
+              "likeCounter": 1362,
+              "commentRatioPct": 18.6,
+              "watchUrl": "https://www.nicovideo.jp/watch/so46885780"
+            },
+            {
+              "contentId": "so46995778",
+              "episodeLabel": "第5話「気まずいままは、いやだから。」",
+              "viewCounter": 40920,
+              "commentCounter": 12094,
+              "likeCounter": 826,
+              "commentRatioPct": 29.6,
+              "watchUrl": "https://www.nicovideo.jp/watch/so46995778"
+            },
+            {
+              "contentId": "so46920542",
+              "episodeLabel": "第2話「てつりょー会って、なんですか?」",
+              "viewCounter": 47625,
+              "commentCounter": 12092,
+              "likeCounter": 840,
+              "commentRatioPct": 25.4,
+              "watchUrl": "https://www.nicovideo.jp/watch/so46920542"
+            }
+          ]
+        },
+        "fetchedAt": "2026-12-26T21:35:16.338Z"
+      }
     },
     "マジカル★エクスプロラ": {
       "workKey": "マジカル★エクスプロラ",
@@ -6791,7 +8335,152 @@
         "channelName": "アニプレックス チャンネル",
         "verifiedAt": "2026-12-26T20:33:24.412Z"
       },
-      "fetchedAt": "2026-12-26T20:01:01.150Z"
+      "fetchedAt": "2026-12-26T20:01:01.150Z",
+      "dossier": {
+        "storyPremise": "伝説の美少女ゲーム「マジカル★エクスプローラー」。ある日突然、「マジカル★エクスプローラー」の主人公の友人キャラである瀧音幸助に転生した。現実世界でゲームをやりこんだ経験と知識を使って、新しい人生を謳歌する。",
+        "styleAndBackground": "エロゲ（美少女ゲーム）がテーマのひとつとなっており、主人公が美少女ゲームのキャラクターとして転生する。2020年7月22日には、美少女ゲーム『Nursery Rhyme -ナーサリィ☆ライム-』の主題歌である楽曲「true my heart」とのコラボレーションPVが公開された。",
+        "sourceMaterialLabel": "ライトノベル原作",
+        "studios": [
+          "WHITE FOX"
+        ],
+        "mainStaff": [
+          "監督：大橋一輝",
+          "シリーズ構成：関根聡子",
+          "キャラデザイン：木宮亮介"
+        ],
+        "characters": [
+          {
+            "name": "瀧音幸助",
+            "reading": "たきおと こうすけ",
+            "voiceActor": "島﨑信長",
+            "role": "MAIN",
+            "description": "本作の主人公。ゲーム『マジカル★エクスプローラー』の友人キャラクター。実は全キャラトップクラスの魔力量を誇っている。元々はエロゲ好きの日本人だったが、マジエクにおける友人キャラ「瀧音幸助」として転生した。持ち前の知識や作品愛でヒロインたちを救うために最強を目指すようになる。"
+          },
+          {
+            "name": "ななみ",
+            "voiceActor": "市道真央",
+            "role": "MAIN",
+            "description": "幸助が見つけた古代魔法オーバーテクノロジーの知識を持つメイドナイト。見た目は艶のある銀色の髪、赤紫と青紫のオッドアイの美少女。本人曰く「ホムンクルスなどとは違う存在」。能力や戦闘力は優秀で全ての職業、武器に適性がある。"
+          },
+          {
+            "name": "リュディヴィーヌ・マリー＝アンジュ・ド・ラ・トレーフル",
+            "voiceActor": "加隈亜衣",
+            "role": "MAIN",
+            "description": null
+          },
+          {
+            "name": "水守雪音",
+            "reading": "みずもり ゆきね",
+            "voiceActor": "大西沙織",
+            "role": "MAIN",
+            "description": "風紀会の副隊長。光沢のある清楚な黒髪ロングが特徴。戦闘時には髪をポニーテールで纏ている。凛とした佇まいで、気品がありながらも真面目でストイックな性格。一方で甘いものが好きという一面もある。幸助の1番の推しヒロインで、彼は「雪音先輩」と呼んでいる。日課として武術訓練を行っており、幸助の師匠でもある。"
+          },
+          {
+            "name": "聖伊織",
+            "reading": "ひじり いおり",
+            "voiceActor": "結川あさき",
+            "role": "SUPPORTING",
+            "description": "ゲーム『マジカル★エクスプローラー』の本来の主人公。見た目は中性的な容姿をしており、女装すると女の子にしか見えないほど。温厚で優しい性格。ルートによっては何十人のヒロインたちとハーレムエンドを迎えるほど。育てれば登場キャラ最強のキャラに成長するなど主人公らしい優遇ぶりを受けている。"
+          },
+          {
+            "name": "花邑はつみ",
+            "reading": "はなむら はつみ",
+            "voiceActor": "津田美波",
+            "role": "SUPPORTING",
+            "description": "毬乃の娘で、幸助の再従姉。魔法学園の教授。寡黙で淡々とした性格で、基本的に無口で感情を顔に出すことも少ない。毬乃に似た美人で体つきは肉感的である。以前から弟が欲しかったようで、何かと幸助の面倒を見ようとする。本人は自覚してないが料理が殺人級に下手。ただし、コーヒーに関しては美味しい。"
+          }
+        ],
+        "themeSongs": [
+          {
+            "type": "OP",
+            "title": "Remedy",
+            "artist": "ASCA"
+          },
+          {
+            "type": "ED",
+            "title": "Double Wings",
+            "artist": "ASCA"
+          }
+        ],
+        "seriesRelations": [],
+        "officialSiteUrl": "https://majieku.com/",
+        "netflixUrl": null,
+        "durationMinutes": 24,
+        "viewerReception": {
+          "averageScore": 71,
+          "scoredVotersCount": 4311,
+          "favouritesCount": 576,
+          "popularityCount": 33501,
+          "tier90To100Pct": 22.9,
+          "tier80sPct": 21.2,
+          "tier70sPct": 28.7,
+          "tier60OrBelowPct": 27.3,
+          "activeViewersCount": 23001,
+          "completedCount": 7488,
+          "watchingCount": 14176,
+          "planningCount": 10500,
+          "droppedCount": 1025,
+          "completionOrContinuePct": 94.2,
+          "dropRatePct": 4.5,
+          "viewerTags": [
+            {
+              "label": "男女恋愛",
+              "agreementPct": 96
+            },
+            {
+              "label": "ドタバタコメディ",
+              "agreementPct": 90
+            },
+            {
+              "label": "異世界",
+              "agreementPct": 85
+            },
+            {
+              "label": "魔法・能力",
+              "agreementPct": 85
+            },
+            {
+              "label": "ハーレム要素",
+              "agreementPct": 84
+            },
+            {
+              "label": "男性主人公",
+              "agreementPct": 76
+            }
+          ],
+          "notableRankings": [],
+          "niconicoTopEpisodes": [
+            {
+              "contentId": "so46865646",
+              "episodeLabel": "第1話「エロゲの友人キャラに転生したけど、ゲーム知識使って自由に生きる」",
+              "viewCounter": 170060,
+              "commentCounter": 11764,
+              "likeCounter": 1331,
+              "commentRatioPct": 6.9,
+              "watchUrl": "https://www.nicovideo.jp/watch/so46865646"
+            },
+            {
+              "contentId": "so46895291",
+              "episodeLabel": "第2話「エルフの国からごきげんよう」",
+              "viewCounter": 73707,
+              "commentCounter": 9942,
+              "likeCounter": 943,
+              "commentRatioPct": 13.5,
+              "watchUrl": "https://www.nicovideo.jp/watch/so46895291"
+            },
+            {
+              "contentId": "so46923905",
+              "episodeLabel": "第3話「エロゲには必ずあるもの」",
+              "viewCounter": 67869,
+              "commentCounter": 8180,
+              "likeCounter": 1001,
+              "commentRatioPct": 12.1,
+              "watchUrl": "https://www.nicovideo.jp/watch/so46923905"
+            }
+          ]
+        },
+        "fetchedAt": "2026-12-26T21:35:16.338Z"
+      }
     },
     "劇場版ソドアトオンラインプログレッシブ冥き夕闇のスケルツォ": {
       "workKey": "劇場版ソドアトオンラインプログレッシブ冥き夕闇のスケルツォ",
