@@ -30,4 +30,4 @@
 | Phase 20 | ランキング2種の先頭アイキャッチを1位作品の実画像へ切替（案Aハイブリッド：アニメ＝1位Yahoo!表紙`contain`／ゲーム＝1位Steamヘッダー`cover`＋一覧/OGP保険の16:9 `livedoor.blogimg.jp`イラストを末尾へ小型配置） | done | 全26テスト(116件)＆`tsc --noEmit` PASS・`c5852b5`反映・Run`52002248023`で`featured-anime`＋`gemini-2.5-flash`下書きID`18543713`投稿確認済み |
 | Phase 21 | 本番公開＆既存公開記事15件の一括アップグレード（`backfill-thumbnails.ts`でGemini有効化・TOP20新記事`18543731`公開・既存15記事を`PUT`更新・本番HTML/`og:image`/動画20件/Primeリンク40件検証済み） | done | Run`52003356710`＆Run`52003468476`成功・15/15件更新・`18543731`/`18519211`/`18531486`本番HTTP 200＆OGP・動画・リンク確認済み |
 | Phase 22 | 放送ガイド（`anime-vod-broadcast-guide` / 本番`18519220`）を直近放送スケジュール主役＋公式サイト直リンク＋Prime Video＋タップ展開式公式PV構成へ刷新 | done | 全26テスト(117件)＆`tsc --noEmit` PASS・`2f05cc4`反映・Run`52005255602`で本番`18519220`更新＆HTTP 200・公式リンク14件・動画7/14・Primeリンク29件検証済み |
-| Phase 23 | 放送スケジュール＆各作品カードへABEMA検証済みリンク（実在チャンネル`now-on-air`・番組表`timetable`・作品検索`search?q=`）を追加し本番`18519220`を更新 | in_progress | 実装完了・テスト＆本番更新待機中 |
+| Phase 23 | 放送スケジュール＆各作品カードへABEMA検証済みリンク（実在チャンネル`now-on-air`・番組表`timetable`・作品検索`search?q=`）を追加し本番`18519220`を更新 | done | 全26テスト(117件)＆`tsc --noEmit` PASS・`7063a97`反映・Run`52006289867`で15/15件更新・本番`18519220`のABEMAリンク反映検証済み |
