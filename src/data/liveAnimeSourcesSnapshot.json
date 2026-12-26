@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-25T22:30:46.218Z",
+  "fetchedAt": "2026-12-26T02:47:45.810Z",
   "annict": {
     "status": "skipped-no-token",
     "season": "2026-autumn",
@@ -7,7 +7,7 @@
   },
   "syoboi": {
     "status": "ok",
-    "fetchedAt": "2026-12-25T22:30:46.218Z",
+    "fetchedAt": "2026-12-26T02:47:45.810Z",
     "todayTomorrow": [
       {
         "title": "宇宙兄弟",
@@ -17,15 +17,6 @@
         "endAtIso": "1798254000+09:00",
         "flagLabel": "最終回",
         "url": "http://www.ytv.co.jp/uchukyodai/"
-      },
-      {
-        "title": "ポプテピピック",
-        "subTitle": "#1 出会い / #2 異次元遊戯ヴァンヴー / #3 ザ・ドキュメント / #4 SWGP2018 / #5 イモ☆ヨバ / #6 第30期電脳戦 / #7 ヘルシェイク矢野 / #8 飯田橋の昇竜 ～復讐のピピ～ / #9 奇跡とダンスを / #10 銀座ホステス探偵 / #11 呪館 JUKAN / #12 THE AGE OF POP TEAM EPIC",
-        "channelName": "日常青春アニメ",
-        "startAtIso": "1798221600+09:00",
-        "endAtIso": "1798243200+09:00",
-        "flagLabel": "注意",
-        "url": "http://hoshiiro.jp/"
       },
       {
         "title": "月が導く異世界道中 第二幕",
@@ -46,15 +37,6 @@
         "url": "http://www.tv-tokyo.co.jp/anime/bleach/"
       },
       {
-        "title": "銀魂",
-        "subTitle": "#10 疲れたときは酸っぱい物を / #11 べちゃべちゃした団子なんてなぁ団子じゃねぇバカヤロー / #12 第一印象がいい奴にロクな奴はいない / #13 コスプレするなら心まで飾れ / #14 男にはカエルに触れて一人前、みたいな訳の分からないルールがある／脇だけ洗っときゃいいんだよ脇だけ / #15 飼い主とペットは似る / #16 考えたら人生ってオッさんになってからの方が長いじゃねーか！恐っ!! / #17 親子ってのは嫌なとこばかり似るもんだ / #18 ああ やっぱり我が家が一番だわ",
-        "channelName": "なつかしアニメ00's",
-        "startAtIso": "1798225200+09:00",
-        "endAtIso": "1798241400+09:00",
-        "flagLabel": "注意",
-        "url": "http://www.j-gintama.com/"
-      },
-      {
         "title": "とある科学の超電磁砲",
         "subTitle": "#1 電撃使い(エレクトロマスター) / #2 炎天下の作業には水分補給が必須ですのよ / #3 ねらわれた常磐台 / #4 都市伝説 / #5 とある二人の新人研修 / #6 こういうことにはみんな積極的なんですよ / #7 能力とちから / #8 幻想御手(レベルアッパー) / #9 マジョリティ・リポート / #10 サイレント・マジョリティ / #11 木山せんせい / #12 AIMバースト / #13 ビキニは目線が上下に分かれますけどワンピースは身体のラインが出ますから細い方しか似合わないんですよ / #14 特別講習 / #15 スキルアウト / #16 学園都市 / #17 夏休みのつづり / #18 あすなろ園 / #19 盛夏祭 / #20 乱雑開放(ポルターガイスト) / #21 声 / #22 レベル6(神ならぬ身にて天上の意志に辿り着くもの) / #23 いま、あなたの目には何が見えてますか？ / #24 Dear My Friends",
         "channelName": "ABEMA特設その他",
@@ -64,15 +46,6 @@
         "url": "http://toaru-project.com/railgun/"
       },
       {
-        "title": "よわよわ先生",
-        "subTitle": "#1 こわこわ先生 / #2 よわよわの放課後 / #3 もみもみのコミュニケーション / #4 よわよわの林間学校 / #5 よわよわのおデート / #6 よわよわの脅迫 / #7 よわよわの撮影合宿① / #8 よわよわの撮影合宿② / #9 よわよわの花火大会 / #10 よわよわの『最高の夏』 / #11 つよつよのきもち / #12 よわよわの大縄大会",
-        "channelName": "ラブコメアニメ",
-        "startAtIso": "1798227000+09:00",
-        "endAtIso": "1798248600+09:00",
-        "flagLabel": "注意",
-        "url": "https://www.yowayowasensei-anime.com/"
-      },
-      {
         "title": "Re:ゼロから始める異世界生活 4th season",
         "subTitle": "#67 君を連れ出す理由／ゴージャス・タイガー・リローデッド / #68 砂時間を越えろ / #69 監視塔の番人 / #70 白い星空のアステリズム / #71 棒振り / #72 ユリウス・ユークリウス / #73 コンビニを出ると、そこは不思議の世界でした / #74 オマエハダレダ / #75 残骸 / #76 殺人は癖になる / #77 Re:ゼロから始まる異世界生活 / #78 これからの話 / #79 立ちなさい / #80 五つの障害 / #81 一途な星 / #82 ナツキ・スバル / #83 グッドルーザー / #84 ラム / #85 シャウラ／英雄",
         "channelName": "ABEMA特設その他",
@@ -80,32 +53,6 @@
         "endAtIso": "1798264800+09:00",
         "flagLabel": "注意",
         "url": "https://re-zero-anime.jp/tv/"
-      },
-      {
-        "title": "ダークサモナーとデキている",
-        "subTitle": "#1 ダークサモナーと堅物神官 / #2 ダークサモナーと出られない部屋 / #3 ダークサモナーと〇ーメン怪盗 / #4 ダークサモナーとオークの巣 / #5 ダークサモナーとエルフの過去 / #6 ダークサモナーと謎の復讐者 / #7 ダークサモナーとゴブサーの姫 / #8 ダークサモナーと教会の審問官 / #9 ダークサモナーと聖なる拘束具 / #10 ダークサモナーとハルテンシアの実家(いえ) / #11 ダークサモナーと古の神器 / #12 ダークサモナーとデキている",
-        "channelName": "Abemaアニメ3",
-        "startAtIso": "1798230600+09:00",
-        "endAtIso": "1798241400+09:00",
-        "flagLabel": "注意",
-        "url": "https://darksummoner.deregula.com/"
-      },
-      {
-        "title": "劇場版 ソードアート・オンライン -プログレッシブ- 星なき夜のアリア",
-        "channelName": "Abemaアニメ",
-        "startAtIso": "1798232400+09:00",
-        "endAtIso": "1798239600+09:00",
-        "flagLabel": "注意",
-        "url": "https://sao-p.net/aria/"
-      },
-      {
-        "title": "ニンジャラ",
-        "subTitle": "霧の中のゴーストと幻の少年",
-        "channelName": "テレビ東京",
-        "startAtIso": "1798237800+09:00",
-        "endAtIso": "1798239600+09:00",
-        "episodeNumber": "248",
-        "url": "https://www.tv-tokyo.co.jp/anime/ninjala/"
       },
       {
         "title": "SLAM DUNK",
@@ -135,15 +82,6 @@
         "url": "https://revo-anime.com/"
       },
       {
-        "title": "パンどろぼう",
-        "subTitle": "#1 おれはパンどろぼう / #2 パンどろぼうともりのパンや / #3 パンどろぼうのしょうたい / #4 パンどろぼう パンしょくにんへのみち / #5 パンどろぼうとカバのいちだいじ / #6 パンどろぼうvsにせパンどろぼう / #7 パンどろぼうとおとりさくせん / #8 パンどろぼうとほしぶどうのパン / #9 パンどろぼうとじまんのひげ / #10 パンどろぼうとリボンちゃんのプレゼント / #11 パンどろぼうとながれぼし",
-        "channelName": "Abemaアニメ3",
-        "startAtIso": "1798241400+09:00",
-        "endAtIso": "1798248600+09:00",
-        "flagLabel": "注意",
-        "url": "https://pandorobo-anime.com/"
-      },
-      {
         "title": "うみものがたり～あなたがいてくれたコト～",
         "subTitle": "#1 海の心 空の心 / #2 指輪の心 巫女の心 / #3 近づく心 / #4 試される心 / #5 光を覆う心 / #6 堕ちる心 / #7 離れゆく心 / #8 求め合う心 / #9 愛する心 / #10 沈黙する心 / #11 光の心 闇の心 / #12 島の心 人の心 / #13 信じあう心",
         "channelName": "ABEMA特設その他",
@@ -151,25 +89,6 @@
         "endAtIso": "1798266600+09:00",
         "flagLabel": "注意",
         "url": "http://www.sea-story.tv/"
-      },
-      {
-        "title": "おしりたんてい(第10シリーズ)",
-        "subTitle": "ププッ かいとうUとてっぺきのしろ",
-        "channelName": "NHK Eテレ",
-        "startAtIso": "1798243200+09:00",
-        "endAtIso": "1798244400+09:00",
-        "episodeNumber": "125",
-        "flagLabel": "再放送",
-        "url": "https://www.oshiri-tantei.com/"
-      },
-      {
-        "title": "ウルトラマンテオ",
-        "subTitle": "またまた超時空からこんにちは",
-        "channelName": "テレビ東京",
-        "startAtIso": "1798243200+09:00",
-        "endAtIso": "1798245000+09:00",
-        "flagLabel": "注意",
-        "url": "https://m-78.jp/videoworks/ultraman-teo/"
       },
       {
         "title": "フードコートで、また明日。",
@@ -181,34 +100,6 @@
         "url": "https://www.foodcourtjk-anime.com/"
       },
       {
-        "title": "ねずみくんのチョッキ(第2期)",
-        "subTitle": "どうしちゃったの？ねずみくん",
-        "channelName": "NHK Eテレ",
-        "startAtIso": "1798245000+09:00",
-        "endAtIso": "1798245300+09:00",
-        "episodeNumber": "13",
-        "url": "https://www.poplar.co.jp/pr/anime-nezumikun/"
-      },
-      {
-        "title": "ケロロ軍曹☆",
-        "subTitle": "冬休みスペシャル",
-        "channelName": "テレビ東京",
-        "startAtIso": "1798245000+09:00",
-        "endAtIso": "1798246800+09:00",
-        "flagLabel": "注意",
-        "url": "https://www.bn-pictures.co.jp/keroro-anime/tv/"
-      },
-      {
-        "title": "ゴー！ゴー！キッチン戦隊クックルン",
-        "subTitle": "軌跡の価値は(4)",
-        "channelName": "NHK Eテレ",
-        "startAtIso": "1798245300+09:00",
-        "endAtIso": "1798246800+09:00",
-        "episodeNumber": "1061",
-        "flagLabel": "再放送",
-        "url": "https://www.nhk.jp/p/cookrn/ts/1YMMXM22K2/"
-      },
-      {
         "title": "超巡！超条先輩",
         "subTitle": "#1 超能力巡査長 / #2 猫探し巡査長／決闘者巡査長 / #3 パシリ巡査長／爆走巡査長 / #4 既読無視巡査長／クイズ!巡査長 / #5 コンビニ巡査長／思春期巡査長 / #6 お祭り巡査長 / #7 変身!巡査長 / #8 子供狩り巡査長／見守り巡査長 / #9 ライバル巡査長 / #10 前作主人公／アイドル巡査長 / #11 お花屋巡査長／恋をしたのは巡査長 / #12 ビデオレター巡査長／アウトブレイク巡査長",
         "channelName": "Abemaアニメ3",
@@ -216,15 +107,6 @@
         "endAtIso": "1798270200+09:00",
         "flagLabel": "注意",
         "url": "https://chojun-anime.com/"
-      },
-      {
-        "title": "パンプキン・シザーズ",
-        "subTitle": "木偶と偶像",
-        "channelName": "TOKYO MX2",
-        "startAtIso": "1798250400+09:00",
-        "endAtIso": "1798252200+09:00",
-        "episodeNumber": "21",
-        "flagLabel": "再放送"
       },
       {
         "title": "無職転生～異世界行ったら本気だす～",
@@ -319,6 +201,125 @@
         "endAtIso": "1798275600+09:00",
         "flagLabel": "注意",
         "url": "http://re-zero-anime.jp/hyoketsu/"
+      },
+      {
+        "title": "ケロロ軍曹☆",
+        "subTitle": "#1 ケロロのドリームランド / #2 ともだちは侵略者／ケロロ軍曹の、風呂なし窓なしいわくつき / #3 ひみつの2人／ドキドキ★桃華のときめきツアー大作戦！ / #4 アンゴル=モアのワンモア世紀末～おじさまと素敵な終末を～／梅雨場は修羅場！ / #5 襲来！赤いアイツ／第五十九回吉祥学園大体育祭 / #6 冬樹と桃華の秘密基地きち探訪 / #7 あぶないふたり／今宵はちょっとラジオでも / #8 虫歯でしょうか？いいえ、カリエス・ウォー／秋、中学生になる / #9 出撃の初任給！／俺がアイツでアイツが俺で カエルの子はカエルで父帰る / #10 転校生はシュシュシュのシュ／集結！ケロロ小隊 / #11 戦慄！心霊宇宙大決戦／ケロてる絵の具戦記 / #12 愛、愛ってなんだ／星に棲むもの",
+        "channelName": "Abemaアニメ3",
+        "startAtIso": "1798270200+09:00",
+        "endAtIso": "1798291680+09:00",
+        "flagLabel": "注意",
+        "url": "https://www.bn-pictures.co.jp/keroro-anime/tv/"
+      },
+      {
+        "title": "鬼の花嫁",
+        "subTitle": "#1 運命 / #2 特別な存在 / #3 決断 / #4 花嫁への愛は永遠か？ / #5 ライバルは有能秘書 / #6 透子とにゃん吉 / #7 玲夜の秘密の恋人 / #8 幻惑の来訪者 / #9 自覚 / #10 あやかしの酒宴 / #11 花嫁の姉妹 / #12 鬼の花嫁",
+        "channelName": "ラブコメアニメ",
+        "startAtIso": "1798270200+09:00",
+        "endAtIso": "1798291800+09:00",
+        "flagLabel": "注意",
+        "url": "https://onihana-anime.com/"
+      },
+      {
+        "title": "雑用付与術師が自分の最強に気付くまで",
+        "subTitle": "^TVアニメ『雑用付与術師が自分の最強に気付くまで』TV放送直前！新規映像大放出SP",
+        "channelName": "YouTube",
+        "startAtIso": "1798272000+09:00",
+        "endAtIso": "1798275600+09:00",
+        "flagLabel": "注意",
+        "url": "https://zatsuyofuyo-pr.com/"
+      },
+      {
+        "title": "朱色の仮面",
+        "subTitle": "秤聯隊",
+        "channelName": "日本テレビ",
+        "startAtIso": "1798273800+09:00",
+        "endAtIso": "1798275600+09:00",
+        "episodeNumber": "12",
+        "flagLabel": "最終回",
+        "url": "https://the-vermilion-mask.com/"
+      },
+      {
+        "title": "ロード・オブ・ミステリーズ -謎めきの主-",
+        "subTitle": "#1 / #2 / #3 / #4 / #5 / #6 / #7 / #8 / #9 / #10 / #11 / #12 / #13",
+        "channelName": "アニメLIVE2",
+        "startAtIso": "1798275600+09:00",
+        "endAtIso": "1798304400+09:00",
+        "flagLabel": "注意",
+        "url": "https://prtimes.com/main/html/rd/p/000004485.000064643.html"
+      },
+      {
+        "title": "名探偵コナン",
+        "subTitle": "-江戸川コナンからの挑戦状- 三十一島(ミソヒトジマ)の殺人(解決)",
+        "channelName": "日本テレビ",
+        "startAtIso": "1798275600+09:00",
+        "endAtIso": "1798277400+09:00",
+        "episodeNumber": "1225",
+        "url": "http://www.ytv.co.jp/conan/"
+      },
+      {
+        "title": "火の鳥",
+        "subTitle": "#1 黎明編 その一 / #2 黎明編 その二 / #3 黎明編 その三 / #4 黎明編 その四 / #5 復活編 その一 / #6 復活編 その二 / #7 異形編 / #8 太陽編 その一 / #9 太陽編 その二 / #10 太陽編 その三 / #11 太陽編 その四 / #12 未来編 その一 / #13 未来編 その二",
+        "channelName": "ABEMA特設その他",
+        "startAtIso": "1798275600+09:00",
+        "endAtIso": "1798299000+09:00",
+        "flagLabel": "注意",
+        "url": "https://www.nhk.jp/p/ts/R5YMK6PM9L/"
+      },
+      {
+        "title": "のりものまん モービルランドのカークン",
+        "subTitle": "ミニビーおっきくなったぞ",
+        "channelName": "NHK Eテレ",
+        "startAtIso": "1798276800+09:00",
+        "endAtIso": "1798277100+09:00",
+        "episodeNumber": "91",
+        "flagLabel": "再放送",
+        "url": "https://norimonoman.com/"
+      },
+      {
+        "title": "マロニエ王国の七人の騎士",
+        "subTitle": "女の子と俺",
+        "channelName": "NHK Eテレ",
+        "startAtIso": "1798277100+09:00",
+        "endAtIso": "1798278600+09:00",
+        "episodeNumber": "12",
+        "url": "https://www.nhk-character.com/chara/marronnier/"
+      },
+      {
+        "title": "名探偵コナン",
+        "subTitle": "#804 コナンと海老蔵 歌舞伎十八番ミステリー(前編) / #805 コナンと海老蔵 歌舞伎十八番ミステリー(後編)",
+        "channelName": "ABEMA特設その他",
+        "startAtIso": "1798277400+09:00",
+        "endAtIso": "1798284600+09:00",
+        "flagLabel": "注意",
+        "url": "http://www.ytv.co.jp/conan/"
+      },
+      {
+        "title": "*アニメ・マンガ関連特番*",
+        "subTitle": "^日本アニメトレンド大賞2026",
+        "channelName": "ABEMA特設その他",
+        "startAtIso": "1798279200+09:00",
+        "endAtIso": "1798293600+09:00",
+        "flagLabel": "注意"
+      },
+      {
+        "title": "機動戦士ガンダムUC RE:0096",
+        "subTitle": "サイド共栄圏",
+        "channelName": "BS11イレブン",
+        "startAtIso": "1798279200+09:00",
+        "endAtIso": "1798281000+09:00",
+        "episodeNumber": "16",
+        "flagLabel": "再放送",
+        "url": "http://www.gundam-unicorn.net/"
+      },
+      {
+        "title": "機動戦士ガンダムSEED DESTINY",
+        "subTitle": "FATES",
+        "channelName": "BS11イレブン",
+        "startAtIso": "1798281000+09:00",
+        "endAtIso": "1798282800+09:00",
+        "episodeNumber": "29",
+        "flagLabel": "再放送"
       }
     ],
     "highlights7Days": []
@@ -960,7 +961,7 @@
         "canonicalTitle": "Attack on Titan",
         "japaneseTitle": "進撃の巨人",
         "averageRating": 84.38,
-        "userCount": 622177,
+        "userCount": 622236,
         "subtype": "TV",
         "slug": "attack-on-titan"
       },
@@ -969,7 +970,7 @@
         "canonicalTitle": "Boku no Hero Academia",
         "japaneseTitle": "僕のヒーローアカデミア",
         "averageRating": 82.98,
-        "userCount": 576465,
+        "userCount": 576524,
         "subtype": "TV",
         "slug": "boku-no-hero-academia"
       },
@@ -978,7 +979,7 @@
         "canonicalTitle": "Boku no Hero Academia 2",
         "japaneseTitle": "僕のヒーローアカデミア２",
         "averageRating": 83.06,
-        "userCount": 559496,
+        "userCount": 559546,
         "subtype": "TV",
         "slug": "boku-no-hero-academia-2nd-season"
       },
@@ -987,7 +988,7 @@
         "canonicalTitle": "Boku no Hero Academia 3",
         "japaneseTitle": "僕のヒーローアカデミア３",
         "averageRating": 83.35,
-        "userCount": 517883,
+        "userCount": 517927,
         "subtype": "TV",
         "slug": "boku-no-hero-academia-3rd-season"
       },
@@ -996,7 +997,7 @@
         "canonicalTitle": "One Punch Man",
         "japaneseTitle": "ワンパンマン",
         "averageRating": 83.41,
-        "userCount": 541054,
+        "userCount": 541100,
         "subtype": "TV",
         "slug": "one-punch-man"
       },
@@ -1004,8 +1005,8 @@
         "id": "1376",
         "canonicalTitle": "Death Note",
         "japaneseTitle": "デスノート",
-        "averageRating": 83.03,
-        "userCount": 500938,
+        "averageRating": 83.02,
+        "userCount": 500974,
         "subtype": "TV",
         "slug": "death-note"
       },
@@ -1014,7 +1015,7 @@
         "canonicalTitle": "One Piece",
         "japaneseTitle": "ONE PIECE",
         "averageRating": 84.01,
-        "userCount": 325960,
+        "userCount": 325965,
         "subtype": "TV",
         "slug": "one-piece"
       },
@@ -1023,7 +1024,7 @@
         "canonicalTitle": "Temppal: Item no Chikara",
         "japaneseTitle": "テムパル～アイテムの力～",
         "averageRating": 79.66,
-        "userCount": 1071,
+        "userCount": 1098,
         "subtype": "TV",
         "slug": "temppal-item-no-chikara"
       },
@@ -1032,7 +1033,7 @@
         "canonicalTitle": "Kimi no Na wa.",
         "japaneseTitle": "君の名は。",
         "averageRating": 83.32,
-        "userCount": 422004,
+        "userCount": 422023,
         "subtype": "movie",
         "slug": "kimi-no-na-wa"
       },
@@ -1041,7 +1042,7 @@
         "canonicalTitle": "Hunter x Hunter (2011)",
         "japaneseTitle": "HUNTER×HUNTER ハンターハンター",
         "averageRating": 84.16,
-        "userCount": 409802,
+        "userCount": 409818,
         "subtype": "TV",
         "slug": "hunter-x-hunter-2011"
       },
@@ -1050,7 +1051,7 @@
         "canonicalTitle": "Fullmetal Alchemist: Brotherhood",
         "japaneseTitle": "鋼の錬金術師 FULLMETAL ALCHEMIST",
         "averageRating": 83.06,
-        "userCount": 423830,
+        "userCount": 423843,
         "subtype": "TV",
         "slug": "fullmetal-alchemist-brotherhood"
       },
@@ -1058,8 +1059,8 @@
         "id": "49877",
         "canonicalTitle": "Seitokai ni mo Ana wa Aru!",
         "japaneseTitle": "生徒会にも穴はある！",
-        "averageRating": 78.57,
-        "userCount": 993,
+        "averageRating": 78.58,
+        "userCount": 998,
         "subtype": "TV",
         "slug": "seitokai-ni-mo-ana-wa-aru"
       },
@@ -1068,7 +1069,7 @@
         "canonicalTitle": "Kimetsu no Yaiba",
         "japaneseTitle": "鬼滅の刃",
         "averageRating": 86.24,
-        "userCount": 404831,
+        "userCount": 404840,
         "subtype": "TV",
         "slug": "kimetsu-no-yaiba"
       },
@@ -1077,7 +1078,7 @@
         "canonicalTitle": "Ansatsu Kyoushitsu",
         "japaneseTitle": "暗殺教室",
         "averageRating": 82.83,
-        "userCount": 260758,
+        "userCount": 260763,
         "subtype": "TV",
         "slug": "ansatsu-kyoushitsu-tv"
       },
@@ -1086,22 +1087,31 @@
         "canonicalTitle": "Koe no Katachi",
         "japaneseTitle": "聲の形",
         "averageRating": 83.74,
-        "userCount": 343686,
+        "userCount": 343698,
         "subtype": "movie",
         "slug": "koe-no-katachi"
       }
     ]
   },
   "youtubePvCache": {
-    "status": "ok",
+    "status": "partial",
     "entries": [
+      {
+        "videoId": "cGo6tTlzcvM",
+        "title": "僕は、ただの人間だよ…｜TVアニメ「バーテックスフォース」第12話 究極の力（バーテックスフォース）｜#バーテックスフォース #VF  #アニメ #anime",
+        "channelTitle": "アニプレックス チャンネル",
+        "viewCount": null,
+        "publishedAt": "2026-12-26T00:00:27+00:00",
+        "fetchedAt": "2026-12-26T02:47:45.810Z",
+        "matchedTitle": "バーテックスフォース"
+      },
       {
         "videoId": "tiDd6OglMBc",
         "title": "よっつのエンジンがひとつになった、最強の力だ！｜TVアニメ「バーテックスフォース」第12話 究極の力（バーテックスフォース）｜#バーテックスフォース #VF  #アニメ #anime",
         "channelTitle": "アニプレックス チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T13:00:03+00:00",
-        "fetchedAt": "2026-12-25T22:30:46.218Z",
+        "fetchedAt": "2026-12-26T02:47:45.810Z",
         "matchedTitle": "バーテックスフォース"
       },
       {
@@ -1144,7 +1154,7 @@
         "channelTitle": "アニプレックス チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T11:00:27+00:00",
-        "fetchedAt": "2026-12-25T22:30:46.218Z",
+        "fetchedAt": "2026-12-26T02:47:45.810Z",
         "matchedTitle": "マジカル★エクスプローラー"
       },
       {
@@ -1179,7 +1189,7 @@
         "channelTitle": "ジャンプチャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T11:00:07+00:00",
-        "fetchedAt": "2026-12-25T22:30:46.218Z",
+        "fetchedAt": "2026-12-26T02:47:45.810Z",
         "matchedTitle": "HUNTER×HUNTER"
       },
       {
@@ -1223,7 +1233,7 @@
         "channelTitle": "アニプレックス チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T10:00:18+00:00",
-        "fetchedAt": "2026-12-25T22:30:46.218Z",
+        "fetchedAt": "2026-12-26T02:47:45.810Z",
         "matchedTitle": "バーテックスフォース"
       },
       {
@@ -1259,7 +1269,7 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T09:00:23+00:00",
-        "fetchedAt": "2026-12-25T22:30:46.218Z",
+        "fetchedAt": "2026-12-26T02:47:45.810Z",
         "matchedTitle": "ファントムバスターズ"
       },
       {
@@ -1294,7 +1304,7 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T09:00:03+00:00",
-        "fetchedAt": "2026-12-25T22:30:46.218Z",
+        "fetchedAt": "2026-12-26T02:47:45.810Z",
         "matchedTitle": "薬屋のひとりごと"
       },
       {
@@ -1342,19 +1352,19 @@
       },
       {
         "videoId": "BPOC4q5vaOs",
-        "title": "劇場版 薬屋のひとりごと 亡妃の秘宝』WEBCM ～熱狂篇～｜大ヒット上映中！",
+        "title": "『劇場版 薬屋のひとりごと 亡妃の秘宝』WEBCM ～熱狂篇～｜大ヒット上映中！",
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T03:43:25+00:00",
-        "fetchedAt": "2026-12-25T22:30:46.218Z"
+        "fetchedAt": "2026-12-26T02:47:45.810Z"
       },
       {
         "videoId": "bCXgpEZl98Y",
-        "title": "劇場版 薬屋のひとりごと 亡妃の秘宝』TVスポット ～感涙篇～｜大ヒット上映中！",
+        "title": "『劇場版 薬屋のひとりごと 亡妃の秘宝』TVスポット ～感涙篇～｜大ヒット上映中！",
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T03:43:11+00:00",
-        "fetchedAt": "2026-12-25T22:30:46.218Z"
+        "fetchedAt": "2026-12-26T02:47:45.810Z"
       },
       {
         "videoId": "Tn7fU9Qb4j8",
@@ -1362,7 +1372,7 @@
         "channelTitle": "アニプレックス チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T03:00:24+00:00",
-        "fetchedAt": "2026-12-25T22:30:46.218Z",
+        "fetchedAt": "2026-12-26T02:47:45.810Z",
         "matchedTitle": "生徒会にも穴はある!"
       },
       {
@@ -1371,7 +1381,7 @@
         "channelTitle": "アニプレックス チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T03:00:05+00:00",
-        "fetchedAt": "2026-12-25T22:30:46.218Z",
+        "fetchedAt": "2026-12-26T02:47:45.810Z",
         "matchedTitle": "ギルティクラウン"
       },
       {
@@ -1389,7 +1399,7 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-24T23:00:11+00:00",
-        "fetchedAt": "2026-12-25T22:30:46.218Z"
+        "fetchedAt": "2026-12-26T02:47:45.810Z"
       },
       {
         "videoId": "bSh2sx00bBM",
@@ -1432,7 +1442,7 @@
         "channelTitle": "ジャンプチャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-24T11:00:09+00:00",
-        "fetchedAt": "2026-12-25T22:30:46.218Z",
+        "fetchedAt": "2026-12-26T02:47:45.810Z",
         "matchedTitle": "アイシールド21"
       },
       {
@@ -1441,7 +1451,7 @@
         "channelTitle": "ジャンプチャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-24T11:00:07+00:00",
-        "fetchedAt": "2026-12-25T22:30:46.218Z",
+        "fetchedAt": "2026-12-26T02:47:45.810Z",
         "matchedTitle": "呪術廻戦"
       },
       {
@@ -1494,7 +1504,7 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-24T09:00:39+00:00",
-        "fetchedAt": "2026-12-25T22:30:46.218Z",
+        "fetchedAt": "2026-12-26T02:47:45.810Z",
         "matchedTitle": "ファントムバスターズ"
       },
       {
@@ -1612,14 +1622,6 @@
         "publishedAt": "2026-12-24T01:00:15+00:00",
         "fetchedAt": "2026-12-24T17:36:19.490Z",
         "matchedTitle": "ポップパップポルターズ"
-      },
-      {
-        "videoId": "56gyyj9tOZY",
-        "title": "MAPPA WORKS 2026",
-        "channelTitle": "MAPPA CHANNEL",
-        "viewCount": null,
-        "publishedAt": "2026-12-23T23:00:17+00:00",
-        "fetchedAt": "2026-12-25T17:32:17.525Z"
       }
     ]
   },
@@ -1947,7 +1949,7 @@
       "subtype": null,
       "averageRating": null,
       "wikipediaUrl": null,
-      "fetchedAt": "2026-12-25T22:30:46.218Z"
+      "fetchedAt": "2026-12-26T02:47:45.810Z"
     },
     "パンどろぼう": {
       "workKey": "パンどろぼう",
@@ -2044,6 +2046,142 @@
       "averageRating": null,
       "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E3%82%B1%E3%83%AD%E3%83%AD%E8%BB%8D%E6%9B%B9%E2%98%86",
       "fetchedAt": "2026-12-25T22:30:46.218Z"
+    },
+    "無職転生": {
+      "workKey": "無職転生",
+      "title": "無職転生",
+      "jaSummary": "『無職転生 〜異世界行ったら本気だす〜』 は、理不尽な孫の手による日本のライトノベルおよびそれを原作とするメディアミックス作品。略称は「無職転生」。",
+      "genres": [
+        "ファンタジー",
+        "魔法",
+        "異世界",
+        "お色気"
+      ],
+      "episodeCount": 11,
+      "status": "finished",
+      "startDate": "2021-01-10",
+      "subtype": "TV",
+      "averageRating": 82.22,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E7%84%A1%E8%81%B7%E8%BB%A2%E7%94%9F_%E3%80%9C%E7%95%B0%E4%B8%96%E7%95%8C%E8%A1%8C%E3%81%A3%E3%81%9F%E3%82%89%E6%9C%AC%E6%B0%97%E3%81%A0%E3%81%99%E3%80%9C",
+      "fetchedAt": "2026-12-26T02:47:45.810Z"
+    },
+    "東島丹三郎は仮面ライダになりたい": {
+      "workKey": "東島丹三郎は仮面ライダになりたい",
+      "title": "東島丹三郎は仮面ライダーになりたい",
+      "jaSummary": "『東島丹三郎は仮面ライダーになりたい』（とうじまたんざぶろうはかめんライダーになりたい）は、作：柴田ヨクサル、協力：石森プロ・東映による日本の漫画。『月刊ヒーローズ』（株式会社ヒーローズ） において、2018年6月号より連載開始。",
+      "genres": [
+        "アクション",
+        "コメディ"
+      ],
+      "episodeCount": 24,
+      "status": "finished",
+      "startDate": "2025-10-04",
+      "subtype": "TV",
+      "averageRating": 77.81,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E6%9D%B1%E5%B3%B6%E4%B8%B9%E4%B8%89%E9%83%8E%E3%81%AF%E4%BB%AE%E9%9D%A2%E3%83%A9%E3%82%A4%E3%83%80%E3%83%BC%E3%81%AB%E3%81%AA%E3%82%8A%E3%81%9F%E3%81%84",
+      "fetchedAt": "2026-12-26T02:47:45.810Z"
+    },
+    "あずまんが大王": {
+      "workKey": "あずまんが大王",
+      "title": "あずまんが大王",
+      "jaSummary": "『あずまんが大王』（あずまんがだいおう）は、あずまきよひこによる日本の4コマ漫画、およびそれを原作としたアニメ作品である。『月刊コミック電撃大王』（メディアワークス）において1999年2月号（1998年12月18日発売）から2002年5月号（2002年3月21日発売）にかけて連載された。",
+      "genres": [
+        "高校生活",
+        "コメディ",
+        "日常",
+        "友情"
+      ],
+      "episodeCount": 26,
+      "status": "finished",
+      "startDate": "2002-04-09",
+      "subtype": "TV",
+      "averageRating": 79.36,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E3%81%82%E3%81%9A%E3%81%BE%E3%82%93%E3%81%8C%E5%A4%A7%E7%8E%8B",
+      "fetchedAt": "2026-12-26T02:47:45.810Z"
+    },
+    "ダンジョン飯": {
+      "workKey": "ダンジョン飯",
+      "title": "ダンジョン飯",
+      "jaSummary": "『ダンジョン飯』（ダンジョンめし）は、九井諒子による日本の漫画作品。年10回刊漫画誌『ハルタ』（KADOKAWA）にてvolume11からvolume107まで連載。著者初の長編連載作品。",
+      "genres": [
+        "冒険",
+        "コメディ",
+        "ファンタジー",
+        "ドラマ"
+      ],
+      "episodeCount": 24,
+      "status": "finished",
+      "startDate": "2024-01-04",
+      "subtype": "TV",
+      "averageRating": 85.18,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E3%83%80%E3%83%B3%E3%82%B8%E3%83%A7%E3%83%B3%E9%A3%AF",
+      "fetchedAt": "2026-12-26T02:47:45.810Z"
+    },
+    "名探偵コナン": {
+      "workKey": "名探偵コナン",
+      "title": "名探偵コナン",
+      "jaSummary": "『名探偵コナン』 は、青山剛昌による日本の推理漫画、およびそれを原作とした一連のメディアミックス作品の総称。1994年刊行開始。",
+      "genres": [
+        "恋愛",
+        "コメディ",
+        "スリラー",
+        "推理"
+      ],
+      "episodeCount": null,
+      "status": "current",
+      "startDate": "1996-01-08",
+      "subtype": "TV",
+      "averageRating": 81.72,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E5%90%8D%E6%8E%A2%E5%81%B5%E3%82%B3%E3%83%8A%E3%83%B3",
+      "fetchedAt": "2026-12-26T02:47:45.810Z"
+    },
+    "reゼロから始める異世界生活memorysnow": {
+      "workKey": "reゼロから始める異世界生活memorysnow",
+      "title": "Re:ゼロから始める異世界生活 Memory Snow",
+      "jaSummary": "『Re:ゼロから始める異世界生活』（リ・ゼロからはじめるいせかいせいかつ）は、長月達平による同名のライトノベルを原作とした日本のテレビアニメシリーズおよびOVA。",
+      "genres": [
+        "パロディ",
+        "ファンタジー"
+      ],
+      "episodeCount": 1,
+      "status": "finished",
+      "startDate": "2018-10-06",
+      "subtype": "movie",
+      "averageRating": 74.9,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/Re%3A%E3%82%BC%E3%83%AD%E3%81%8B%E3%82%89%E5%A7%8B%E3%82%81%E3%82%8B%E7%95%B0%E4%B8%96%E7%95%8C%E7%94%9F%E6%B4%BB_(%E3%82%A2%E3%83%8B%E3%83%A1)",
+      "fetchedAt": "2026-12-26T02:47:45.810Z"
+    },
+    "しろたん": {
+      "workKey": "しろたん",
+      "title": "しろたん",
+      "jaSummary": null,
+      "genres": [
+        "日常",
+        "キッズ"
+      ],
+      "episodeCount": null,
+      "status": "current",
+      "startDate": "2026-10-03",
+      "subtype": "TV",
+      "averageRating": null,
+      "wikipediaUrl": null,
+      "fetchedAt": "2026-12-26T02:47:45.810Z"
+    },
+    "reゼロから始める異世界生活氷結の絆": {
+      "workKey": "reゼロから始める異世界生活氷結の絆",
+      "title": "Re:ゼロから始める異世界生活 氷結の絆",
+      "jaSummary": "『Re:ゼロから始める異世界生活』（リ・ゼロからはじめるいせかいせいかつ）は、長月達平による同名のライトノベルを原作とした日本のテレビアニメシリーズおよびOVA。",
+      "genres": [
+        "ファンタジー",
+        "異世界"
+      ],
+      "episodeCount": 1,
+      "status": "finished",
+      "startDate": "2019-11-08",
+      "subtype": "movie",
+      "averageRating": 74.18,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/Re%3A%E3%82%BC%E3%83%AD%E3%81%8B%E3%82%89%E5%A7%8B%E3%82%81%E3%82%8B%E7%95%B0%E4%B8%96%E7%95%8C%E7%94%9F%E6%B4%BB_(%E3%82%A2%E3%83%8B%E3%83%A1)",
+      "fetchedAt": "2026-12-26T02:47:45.810Z"
     }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-25T22:31:13.029Z",
+  "fetchedAt": "2026-12-26T02:48:28.022Z",
   "twitch": {
     "status": "skipped-no-credentials",
     "language": "ja",
@@ -8,7 +8,7 @@
     "gameContinuityHistory": {}
   },
   "youtubeStandalone": {
-    "status": "ok",
+    "status": "partial",
     "enrichedWithApi": false,
     "items": [
       {
@@ -17,7 +17,7 @@
         "channelName": "猫又おかゆ (Okayu Ch.)",
         "title": "【】なんかやる【 猫又おかゆ/ホロライブ 】",
         "publishedAt": "2026-12-25T21:21:42+00:00",
-        "fetchedAt": "2026-12-25T22:31:13.029Z",
+        "fetchedAt": "2026-12-26T02:48:28.022Z",
         "url": "https://www.youtube.com/watch?v=5KabKfdmbdY",
         "concurrentViewers": null,
         "viewCount": null,
@@ -29,7 +29,7 @@
         "channelName": "葛葉 (Kuzuha Channel)",
         "title": "【VCR STORY】コンテナ泥棒【GTA】#9",
         "publishedAt": "2026-12-25T20:11:40+00:00",
-        "fetchedAt": "2026-12-25T22:31:13.029Z",
+        "fetchedAt": "2026-12-26T02:48:28.022Z",
         "url": "https://www.youtube.com/watch?v=9sOytMqYLG8",
         "concurrentViewers": null,
         "viewCount": null,
@@ -46,7 +46,7 @@
         "channelName": "葛葉 (Kuzuha Channel)",
         "title": "【VCR STORY】コンテナ泥棒【GTA】#9",
         "publishedAt": "2026-12-25T18:43:43+00:00",
-        "fetchedAt": "2026-12-25T22:31:13.029Z",
+        "fetchedAt": "2026-12-26T02:48:28.022Z",
         "url": "https://www.youtube.com/watch?v=NlWyZj0gLlw",
         "concurrentViewers": null,
         "viewCount": null,
@@ -63,7 +63,7 @@
         "channelName": "叶 (Kanae Channel)",
         "title": "＃11 クリスマスだってよ今日 | #VCRSTORY【にじさんじ/叶】",
         "publishedAt": "2026-12-25T18:23:57+00:00",
-        "fetchedAt": "2026-12-25T22:31:13.029Z",
+        "fetchedAt": "2026-12-26T02:48:28.022Z",
         "url": "https://www.youtube.com/watch?v=g0tiHrdzcIA",
         "concurrentViewers": null,
         "viewCount": null,
@@ -104,7 +104,7 @@
         "channelName": "不破湊 (Fuwa Minato)",
         "title": "【VCR STORY】クリぼっちによるクリぼっちのためのクリスマス開催【不破湊/にじさんじ】",
         "publishedAt": "2026-12-25T15:40:35+00:00",
-        "fetchedAt": "2026-12-25T22:31:13.029Z",
+        "fetchedAt": "2026-12-26T02:48:28.022Z",
         "url": "https://www.youtube.com/watch?v=smyOhN3JqTk",
         "concurrentViewers": null,
         "viewCount": null,
@@ -145,7 +145,7 @@
         "channelName": "戌神ころね (Korone Ch.)",
         "title": "【オフコラボ】フカヒレママと一緒にホラゲーやるぞ！！！！！🎄【戌神ころね/フカヒレ】",
         "publishedAt": "2026-12-25T11:20:36+00:00",
-        "fetchedAt": "2026-12-25T22:31:13.029Z",
+        "fetchedAt": "2026-12-26T02:48:28.022Z",
         "url": "https://www.youtube.com/watch?v=-StMgoLFcaY",
         "concurrentViewers": null,
         "viewCount": null,
@@ -209,7 +209,7 @@
         "channelName": "葛葉 (Kuzuha Channel)",
         "title": "【VCR STORY】Day8｜ク リ ボ ッ チ お て ん ば 吸 血 鬼（メンヘラ）【葛葉/にじさんじ/切り抜き】",
         "publishedAt": "2026-12-25T04:38:08+00:00",
-        "fetchedAt": "2026-12-25T22:31:13.029Z",
+        "fetchedAt": "2026-12-26T02:48:28.022Z",
         "url": "https://www.youtube.com/watch?v=JOv0BRX3MnY",
         "concurrentViewers": null,
         "viewCount": null,
@@ -262,7 +262,7 @@
         "channelName": "葛葉 (Kuzuha Channel)",
         "title": "【VCR STORY】ドゥワ貨物列車【GTA】#8",
         "publishedAt": "2026-12-24T19:51:08+00:00",
-        "fetchedAt": "2026-12-25T22:31:13.029Z",
+        "fetchedAt": "2026-12-26T02:48:28.022Z",
         "url": "https://www.youtube.com/watch?v=xgjd-ovKr0U",
         "concurrentViewers": null,
         "viewCount": null,
@@ -279,7 +279,7 @@
         "channelName": "叶 (Kanae Channel)",
         "title": "＃10 今日は本気マジガチ | #VCRSTORY【にじさんじ/叶】",
         "publishedAt": "2026-12-24T18:37:14+00:00",
-        "fetchedAt": "2026-12-25T22:31:13.029Z",
+        "fetchedAt": "2026-12-26T02:48:28.022Z",
         "url": "https://www.youtube.com/watch?v=PVoOx3PQEUo",
         "concurrentViewers": null,
         "viewCount": null,
@@ -296,7 +296,7 @@
         "channelName": "不破湊 (Fuwa Minato)",
         "title": "【VCR STORY】新米警察そしてクリスマス【不破湊/にじさんじ】",
         "publishedAt": "2026-12-24T18:22:40+00:00",
-        "fetchedAt": "2026-12-25T22:31:13.029Z",
+        "fetchedAt": "2026-12-26T02:48:28.022Z",
         "url": "https://www.youtube.com/watch?v=7eAM226MSFY",
         "concurrentViewers": null,
         "viewCount": null,
@@ -397,7 +397,7 @@
         "channelName": "叶 (Kanae Channel)",
         "title": "【#VCRSTORY】＃9 タクシー代とアトラクション代…？ 謎の借金で大混乱のFoxy Tempest【にじさんじ/叶/切り抜き】",
         "publishedAt": "2026-12-24T08:04:38+00:00",
-        "fetchedAt": "2026-12-25T22:31:13.029Z",
+        "fetchedAt": "2026-12-26T02:48:28.022Z",
         "url": "https://www.youtube.com/watch?v=kZml5Q7YdbM",
         "concurrentViewers": null,
         "viewCount": null,
@@ -462,7 +462,7 @@
         "channelName": "不破湊 (Fuwa Minato)",
         "title": "【VCR STORY】第二章！新人警察よろしくお願いします【不破湊/にじさんじ】",
         "publishedAt": "2026-12-23T18:39:05+00:00",
-        "fetchedAt": "2026-12-25T22:31:13.029Z",
+        "fetchedAt": "2026-12-26T02:48:28.022Z",
         "url": "https://www.youtube.com/watch?v=qatQmvoPO1c",
         "concurrentViewers": null,
         "viewCount": null,
@@ -479,7 +479,7 @@
         "channelName": "叶 (Kanae Channel)",
         "title": "＃9 折り返しの９日目！ | #VCRSTORY【にじさんじ/叶】",
         "publishedAt": "2026-12-23T18:13:08+00:00",
-        "fetchedAt": "2026-12-25T22:31:13.029Z",
+        "fetchedAt": "2026-12-26T02:48:28.022Z",
         "url": "https://www.youtube.com/watch?v=qT9Zc0EK5rk",
         "concurrentViewers": null,
         "viewCount": null,
@@ -525,7 +525,7 @@
         "channelName": "猫又おかゆ (Okayu Ch.)",
         "title": "【 #ホロ7DTD/DAY7 】みんなでゾンビに立ち向かえ!!🧟🔥【 猫又おかゆ視点/ホロライブ 】",
         "publishedAt": "2026-12-23T16:45:29+00:00",
-        "fetchedAt": "2026-12-25T22:31:13.029Z",
+        "fetchedAt": "2026-12-26T02:48:28.022Z",
         "url": "https://www.youtube.com/watch?v=N6iGl9f8GM8",
         "concurrentViewers": null,
         "viewCount": null,
@@ -656,16 +656,6 @@
         "url": "https://www.nicovideo.jp/watch/sm47087790"
       },
       {
-        "contentId": "sm47087789",
-        "title": "◆トワイライトシンドローム　実況プレイ◆part18",
-        "viewCounter": 17700,
-        "commentCounter": 1555,
-        "mylistCounter": 18,
-        "commentRatioPct": 8.8,
-        "startTime": "2026-11-25T19:30:00+09:00",
-        "url": "https://www.nicovideo.jp/watch/sm47087789"
-      },
-      {
         "contentId": "sm47121560",
         "title": "◆トワイライトシンドローム　実況プレイ◆part25",
         "viewCounter": 17506,
@@ -696,16 +686,6 @@
         "url": "https://www.nicovideo.jp/watch/sm47110748"
       },
       {
-        "contentId": "sm47085271",
-        "title": "結晶洞穴の見えない床が信じられない初見を落ち着かせ、ノーデスに導け！ #11【人間ラジコンダークソウル】",
-        "viewCounter": 16100,
-        "commentCounter": 813,
-        "mylistCounter": 14,
-        "commentRatioPct": 5,
-        "startTime": "2026-11-25T17:05:00+09:00",
-        "url": "https://www.nicovideo.jp/watch/sm47085271"
-      },
-      {
         "contentId": "sm47106984",
         "title": "◆トワイライトシンドローム　実況プレイ◆part22",
         "viewCounter": 16044,
@@ -714,6 +694,26 @@
         "commentRatioPct": 11.6,
         "startTime": "2026-12-01T19:30:00+09:00",
         "url": "https://www.nicovideo.jp/watch/sm47106984"
+      },
+      {
+        "contentId": "sm47106298",
+        "title": "【レトロゲーム実況】ドラゴンクエストIV なんでもありRTA(奇跡の剣６本チャート) 7/7【モカと不思議な黒猫】（完）",
+        "viewCounter": 15775,
+        "commentCounter": 744,
+        "mylistCounter": 17,
+        "commentRatioPct": 4.7,
+        "startTime": "2026-12-06T19:00:00+09:00",
+        "url": "https://www.nicovideo.jp/watch/sm47106298"
+      },
+      {
+        "contentId": "sm47118796",
+        "title": "落下死の聖地の苗床戦でも、初見をノーデスに導け！！ #13【人間ラジコンダークソウル】",
+        "viewCounter": 15760,
+        "commentCounter": 1212,
+        "mylistCounter": 15,
+        "commentRatioPct": 7.7,
+        "startTime": "2026-12-04T17:05:00+09:00",
+        "url": "https://www.nicovideo.jp/watch/sm47118796"
       }
     ],
     "byComments": [
