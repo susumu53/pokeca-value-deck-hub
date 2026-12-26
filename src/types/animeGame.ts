@@ -157,6 +157,27 @@ export interface AnimeViewerReception {
   niconicoTopEpisodes: AnimeNiconicoEpisodeReaction[];
 }
 
+export interface AnimeOfficialVideoEntry {
+  videoId: string;
+  title: string;
+  channelName?: string | null;
+  seasonLabel?: string | null;
+}
+
+export interface AnimeGlossaryTermEntry {
+  term: string;
+  reading?: string;
+  description: string;
+}
+
+export interface AnimeFanRecommendationEntry {
+  title: string;
+  votes: number;
+  averageScore: number | null;
+  seasonYear: number | null;
+  format?: string | null;
+}
+
 export interface AnimeSpotlightDossier {
   storyPremise?: string | null;
   styleAndBackground?: string | null;
@@ -170,6 +191,11 @@ export interface AnimeSpotlightDossier {
   netflixUrl?: string | null;
   durationMinutes?: number | null;
   viewerReception?: AnimeViewerReception | null;
+  officialVideos?: AnimeOfficialVideoEntry[];
+  glossaryTerms?: AnimeGlossaryTermEntry[];
+  productionNotesRaw?: string | null;
+  sourceBibliographySummary?: string | null;
+  fanRecommendations?: AnimeFanRecommendationEntry[];
   fetchedAt: string;
 }
 

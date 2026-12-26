@@ -830,6 +830,19 @@ async function fetchAniListDeepDossier(title) {
       media(search: $search, type: ANIME, countryOfOrigin: "JP", isAdult: false, sort: [POPULARITY_DESC]) {
         id title { native } status format episodes duration season seasonYear source isAdult
         averageScore meanScore popularity favourites
+        trailer { id site }
+        recommendations(sort: [RATING_DESC], perPage: 6) {
+          nodes {
+            rating
+            mediaRecommendation {
+              title { native }
+              averageScore
+              seasonYear
+              format
+              isAdult
+            }
+          }
+        }
         rankings { rank type allTime year season }
         tags { name rank isMediaSpoiler isGeneralSpoiler }
         stats {
@@ -876,6 +889,47 @@ async function fetchAniListDeepDossier(title) {
   } catch {
     return null;
   }
+}
+
+async function verifySpotlightOfficialVideos(candidateTrailers, fallbackProfileTrailer, cleanTitle) {
+  const candidates = [];
+  const seen = new Set();
+  const pushCand = (vid, seasonLabel = null) => {
+    if (typeof vid !== 'string' || !/^[A-Za-z0-9_-]{11}$/.test(vid) || seen.has(vid)) return;
+    seen.add(vid);
+    candidates.push({ videoId: vid, seasonLabel });
+  };
+  for (const c of Array.isArray(candidateTrailers) ? candidateTrailers : []) {
+    pushCand(c?.videoId, c?.seasonLabel ?? null);
+  }
+  if (fallbackProfileTrailer?.videoId) {
+    pushCand(fallbackProfileTrailer.videoId, null);
+  }
+
+  const verified = [];
+  for (const cand of candidates.slice(0, 4)) {
+    if (verified.length >= 3) break;
+    try {
+      const oembedUrl = `https://www.youtube.com/oembed?url=${encodeURIComponent(
+        `https://www.youtube.com/watch?v=${cand.videoId}`,
+      )}&format=json`;
+      const res = await fetchWithRetryBackoff(oembedUrl, {
+        timeoutMs: 8000,
+        maxRetries: 1,
+      });
+      if (!res.ok) continue;
+      const data = await res.json();
+      verified.push({
+        videoId: cand.videoId,
+        title: String(data?.title || `${cleanTitle} 公式PV`).trim(),
+        channelName: String(data?.author_name || '公式YouTube').trim(),
+        seasonLabel: cand.seasonLabel,
+      });
+    } catch {
+      // Skip invalid or unembeddable trailer
+    }
+  }
+  return verified;
 }
 
 async function syncSpotlightDossiers(sources, workProfiles) {
@@ -931,6 +985,8 @@ async function syncSpotlightDossiers(sources, workProfiles) {
       d?.fetchedAt &&
       nowMs - Date.parse(d.fetchedAt) <= TTL_MS &&
       Boolean(d?.viewerReception) &&
+      Array.isArray(d?.fanRecommendations) &&
+      Array.isArray(d?.officialVideos) &&
       (Boolean(d.storyPremise) || (Array.isArray(d.characters) && d.characters.length > 0));
     if (isFresh) continue;
     targets.push(profile);
@@ -939,6 +995,8 @@ async function syncSpotlightDossiers(sources, workProfiles) {
   let okCount = 0;
   let charTotal = 0;
   let receptionCount = 0;
+  let pvVideoTotal = 0;
+  let recCount = 0;
   if (targets.length > 0) {
     await runSerialWithDelay(
       targets.map((profile) => async () => {
@@ -951,15 +1009,34 @@ async function syncSpotlightDossiers(sources, workProfiles) {
             (await fetchFullWikipediaExtract(`${cleanTitle} (アニメ)`));
         }
         const subWiki =
-          mainWiki && /===+\s*主題歌\s*===+/.test(mainWiki)
+          mainWiki && /===+\s*主題歌\s*===+/.test(mainWiki) && /===+\s*制作\s*===+/.test(mainWiki)
             ? ''
             : await fetchFullWikipediaExtract(`${cleanTitle} (アニメ)`);
         const [anilistParsed, nicoEpisodes] = await Promise.all([
           fetchAniListDeepDossier(cleanTitle),
           fetchNiconicoWorkReaction(cleanTitle),
         ]);
+        const verifiedVideos = await verifySpotlightOfficialVideos(
+          anilistParsed?.candidateTrailers ?? [],
+          profile.officialTrailer ?? null,
+          cleanTitle,
+        );
+        if (!profile.officialTrailer && verifiedVideos[0]) {
+          profile.officialTrailer = {
+            videoId: verifiedVideos[0].videoId,
+            title: verifiedVideos[0].title,
+            channelName: verifiedVideos[0].channelName || '公式YouTube',
+            verifiedAt: nowIso,
+          };
+        }
         const wikiParsed = parseWikipediaSpotlightSections(mainWiki, subWiki);
-        const merged = mergeSpotlightDossier(wikiParsed, anilistParsed, nowIso, nicoEpisodes);
+        const merged = mergeSpotlightDossier(
+          wikiParsed,
+          anilistParsed,
+          nowIso,
+          nicoEpisodes,
+          verifiedVideos,
+        );
         profile.dossier = merged;
         if (merged.storyPremise || merged.characters.length > 0 || merged.themeSongs.length > 0) {
           okCount += 1;
@@ -968,13 +1045,17 @@ async function syncSpotlightDossiers(sources, workProfiles) {
         if (merged.viewerReception) {
           receptionCount += 1;
         }
+        pvVideoTotal += merged.officialVideos.length;
+        if (merged.fanRecommendations.length > 0) {
+          recCount += 1;
+        }
       }),
       350,
     );
   }
 
   console.log(
-    `✓ 作品深掘りカルテ同期 (Wikipedia全文 + AniList Cast/Staff/評価統計 + ニコニコ各話反応): 対象=${targets.length}件 / 充実=${okCount}件 (キャラ計${charTotal}名, 評価統計=${receptionCount}件)`,
+    `✓ 作品深掘りカルテ同期 (Wikipedia全文 + AniList Cast/Staff/評価統計/類似投票 + 公式複数PV + ニコニコ各話反応): 対象=${targets.length}件 / 充実=${okCount}件 (キャラ計${charTotal}名, 評価統計=${receptionCount}件, 公式PV計${pvVideoTotal}本, 類似投票=${recCount}件)`,
   );
 }
 

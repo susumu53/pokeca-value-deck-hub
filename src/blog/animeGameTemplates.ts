@@ -16,6 +16,7 @@ import { PublishRecord } from '@/blog/publishHistory';
 import { EditorialItemReview, SpotlightDeepDiveCommentary } from '@/blog/types';
 import { inferAnimeProductBadge } from '@/lib/mediaCommerceCore.mjs';
 import {
+  AnimeFanRecommendationEntry,
   AnimeGameFeedItem,
   AnimeRankingEntry,
   AnimeSpotlightDossier,
@@ -2178,15 +2179,15 @@ export function renderAnimeSpotlightDeepDive(
 
   const nicoRows = (vr?.niconicoTopEpisodes ?? [])
     .filter((ep) => /^https:\/\/www\.nicovideo\.jp\/watch\//i.test(ep.watchUrl))
-    .map(
-      (ep) =>
-        `<tr style="border-bottom:1px solid #e2e8f0;">
-          <td style="padding:7px 9px;font-weight:700;color:#0f172a;">${escapeHtml(ep.episodeLabel)}</td>
+    .map((ep) => {
+      const epNote = vm.deepDive.episodeHighlights?.[ep.contentId];
+      return `<tr style="border-bottom:1px solid #e2e8f0;">
+          <td style="padding:7px 9px;font-weight:700;color:#0f172a;">${escapeHtml(ep.episodeLabel)}${epNote ? `<div style="margin-top:3px;font-size:11px;font-weight:500;line-height:1.45;color:#475569;">💡 ${escapeHtml(epNote)}</div>` : ''}</td>
           <td style="padding:7px 9px;text-align:right;white-space:nowrap;color:#334155;">${ep.viewCounter.toLocaleString('ja-JP')}回</td>
           <td style="padding:7px 9px;text-align:right;white-space:nowrap;font-weight:800;color:#e11d48;">${ep.commentCounter.toLocaleString('ja-JP')}件<span style="font-size:10.5px;color:#64748b;font-weight:600;">（${ep.commentRatioPct}%）</span></td>
           <td style="padding:7px 9px;text-align:center;white-space:nowrap;"><a href="${escapeHtml(ep.watchUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:3px 8px;background:#1e293b;color:#f8fafc;border-radius:5px;font-size:11px;font-weight:700;text-decoration:none;">視聴ページ ↗</a></td>
-        </tr>`,
-    )
+        </tr>`;
+    })
     .join('');
   const nicoBlock = nicoRows
     ? `<div style="margin-top:12px;overflow-x:auto;">
@@ -2227,11 +2228,43 @@ export function renderAnimeSpotlightDeepDive(
     </div>
   </section>`;
 
-  // Block 3: Official Video
-  const videoBlock =
-    vm.videosToEmbed.length > 0
-      ? `<section id="sec-video" style="margin:0 0 22px 0;">${renderOfficialVideoGallery(vm.videosToEmbed, vm.videoHeading)}</section>`
-      : '';
+  // Block 2.2: Worldbuilding Keywords Glossary
+  const glossaryCards = (vm.deepDive.worldKeywords ?? [])
+    .slice(0, 4)
+    .map(
+      (kwItem) =>
+        `<div style="flex:1;min-width:220px;padding:10px 12px;background:#f8fafc;border:1px solid #cbd5e1;border-top:3px solid #0ea5e9;border-radius:8px;">
+          <div style="font-size:13px;font-weight:900;color:#0f172a;margin-bottom:4px;">${escapeHtml(kwItem.term)}</div>
+          <div style="font-size:12px;line-height:1.65;color:#334155;">${escapeHtml(kwItem.description)}</div>
+        </div>`,
+    )
+    .join('');
+  const glossaryBlock = glossaryCards
+    ? `<section id="sec-glossary" data-spotlight-glossary="1" style="margin:0 0 22px 0;">
+        <h2 style="margin:0 0 10px 0;padding:10px 14px;background:#0f172a;color:#f8fafc;border-left:5px solid #0ea5e9;border-radius:6px;font-size:16.5px;font-weight:800;">🗺️ 初見でもスッと入れる！世界観・重要キーワード早見メモ</h2>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">${glossaryCards}</div>
+      </section>`
+    : '';
+
+  // Block 3: Official Video (primary inline + additional franchise PVs collapsible)
+  const primaryVideo = vm.videosToEmbed[0] ?? null;
+  const extraVideos = vm.videosToEmbed.slice(1, 3);
+  const primaryVideoHtml = primaryVideo
+    ? primaryVideo.platform === 'youtube'
+      ? renderYoutubeOfficialEmbed(primaryVideo.id, primaryVideo.title, primaryVideo.channelName)
+      : renderNiconicoOfficialEmbed(primaryVideo.id, primaryVideo.title)
+    : '';
+  const extraVideosHtml = extraVideos
+    .filter((v) => v.platform === 'youtube')
+    .map((v) => renderCollapsibleYoutubeEmbed(v))
+    .join('');
+  const videoBlock = primaryVideoHtml
+    ? `<section id="sec-video" data-spotlight-videos="1" style="margin:0 0 22px 0;">
+        <h2 style="margin:0 0 10px 0;padding:10px 14px;background:#0f172a;color:#f8fafc;border-left:5px solid #ef4444;border-radius:6px;font-size:16.5px;font-weight:800;">${escapeHtml(vm.videoHeading)}</h2>
+        ${primaryVideoHtml}
+        ${extraVideosHtml}
+      </section>`
+    : '';
 
   // Block 4: Main Characters & Voice Actors
   const charCards = (dossier?.characters ?? [])
@@ -2281,6 +2314,23 @@ export function renderAnimeSpotlightDeepDive(
     ${pointsHtml}
   </section>`;
 
+  // Block 5.5: Behind-the-Scenes Production Trivia
+  const prodItems = (vm.deepDive.productionHighlights ?? [])
+    .slice(0, 3)
+    .map(
+      (fact) =>
+        `<li style="margin-bottom:7px;font-size:13px;line-height:1.75;color:#1e293b;">${escapeHtml(fact)}</li>`,
+    )
+    .join('');
+  const productionBlock = prodItems
+    ? `<section id="sec-production" data-spotlight-production="1" style="margin:0 0 22px 0;">
+        <h2 style="margin:0 0 10px 0;padding:10px 14px;background:#0f172a;color:#f8fafc;border-left:5px solid #6366f1;border-radius:6px;font-size:16.5px;font-weight:800;">🎥 知るともっと面白い！制作秘話・演出＆キャストのこだわり</h2>
+        <div style="padding:13px 16px;background:#eef2ff;border:1px solid #c7d2fe;border-left:4px solid #6366f1;border-radius:10px;">
+          <ul style="margin:0;padding-left:18px;">${prodItems}</ul>
+        </div>
+      </section>`
+    : '';
+
   // Block 6: Watch Order, Audience & Schedule
   const relHtml = dossier?.seriesRelations?.length
     ? `<div style="margin-top:10px;padding:10px 13px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;">
@@ -2310,8 +2360,75 @@ export function renderAnimeSpotlightDeepDive(
     </div>
   </section>`;
 
-  return `${profileBlock}${storyBlock}${receptionBlock}${videoBlock}${charBlock}${pointsBlock}${watchGuideBlock}`.replace(
+  // Block 7: Original Source Material & Adaptation Guide
+  const sg = vm.deepDive.sourceGuide;
+  const sourceAffBtns = [
+    showAmazon
+      ? `<a href="${escapeHtml(buildAffiliateAmazonUrl(kw, config))}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="display:inline-block;padding:6px 12px;background:#d97706;color:#ffffff;border-radius:6px;font-size:12px;font-weight:800;text-decoration:none;">Amazonで原作を探す →</a>`
+      : '',
+    showYahoo
+      ? `<a href="${escapeHtml(wrapYahooAffiliateUrl(`https://shopping.yahoo.co.jp/search?p=${encodeURIComponent(kw)}`, config))}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="display:inline-block;padding:6px 12px;background:#dc2626;color:#ffffff;border-radius:6px;font-size:12px;font-weight:800;text-decoration:none;">Yahoo!ショッピングで原作を探す →</a>`
+      : '',
+  ]
+    .filter(Boolean)
+    .join('');
+
+  const sourceGuideBlock = `<section id="sec-source-guide" data-spotlight-source-guide="1" style="margin:0 0 22px 0;">
+    <h2 style="margin:0 0 10px 0;padding:10px 14px;background:#0f172a;color:#f8fafc;border-left:5px solid #d97706;border-radius:6px;font-size:16.5px;font-weight:800;">📚 アニメの続き・原作はどこから？小説＆コミカライズ選び方ガイド</h2>
+    <div style="padding:13px 15px;background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;">
+      <div style="margin-bottom:10px;padding:10px 12px;background:#fffbeb;border:1px solid #fde68a;border-left:3px solid #d97706;border-radius:7px;">
+        <div style="font-size:12.5px;font-weight:900;color:#92400e;margin-bottom:3px;">📖 原作の読み始め・アニメとの対応目安</div>
+        <div style="font-size:12.5px;line-height:1.7;color:#451a03;">${escapeHtml(sg.continuationHint)}</div>
+      </div>
+      <div style="padding:10px 12px;background:#f8fafc;border:1px solid #e2e8f0;border-left:3px solid #475569;border-radius:7px;">
+        <div style="font-size:12.5px;font-weight:900;color:#0f172a;margin-bottom:3px;">🔄 小説版・コミカライズ版・関連作の違いと特徴</div>
+        <div style="font-size:12.5px;line-height:1.7;color:#334155;">${escapeHtml(sg.versionDifferences)}</div>
+      </div>
+      ${sourceAffBtns ? `<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">${sourceAffBtns}<span style="font-size:10.5px;color:#64748b;">[PR]</span></div>` : ''}
+    </div>
+  </section>`;
+
+  return `${profileBlock}${storyBlock}${glossaryBlock}${receptionBlock}${videoBlock}${charBlock}${pointsBlock}${productionBlock}${watchGuideBlock}${sourceGuideBlock}`.replace(
     />\s*\n\s*</g,
     '><',
   );
+}
+
+export function renderSpotlightFanRecommendations(
+  workTitle: string,
+  recommendations: AnimeFanRecommendationEntry[],
+  reasons: Record<string, string> | undefined,
+  config: AffiliateConfig,
+): string {
+  if (!Array.isArray(recommendations) || recommendations.length === 0) return '';
+  const cards = recommendations
+    .slice(0, 4)
+    .map((rec, idx) => {
+      const primeHref = buildAffiliatePrimeVideoUrl(cleanTitleForAffiliateQuery(rec.title), config);
+      const abemaHref = `https://abema.tv/search?q=${encodeURIComponent(cleanTitleForAffiliateQuery(rec.title))}`;
+      const reason =
+        reasons?.[rec.title] ??
+        `視聴者類似投票で+${rec.votes}票を集めている、作風の傾向が近いおすすめ作品です。`;
+      return `<div style="margin-bottom:10px;padding:12px 14px;background:#ffffff;border:1px solid #cbd5e1;border-left:4px solid #059669;border-radius:10px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px;">
+          <div style="font-size:14.5px;font-weight:900;color:#0f172a;">${idx + 1}位：『${escapeHtml(rec.title)}』${rec.seasonYear ? `<span style="font-size:11.5px;font-weight:600;color:#64748b;margin-left:6px;">(${rec.seasonYear}年)</span>` : ''}</div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            <span style="display:inline-block;padding:2px 7px;background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;border-radius:999px;font-size:10.5px;font-weight:800;">👍 類似投票 +${rec.votes}票</span>
+            ${rec.averageScore ? `<span style="display:inline-block;padding:2px 7px;background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe;border-radius:999px;font-size:10.5px;font-weight:800;">評価 ${rec.averageScore}/100点</span>` : ''}
+          </div>
+        </div>
+        <div style="font-size:12.5px;line-height:1.65;color:#334155;margin-bottom:8px;">${escapeHtml(reason)}</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a href="${escapeHtml(primeHref)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="display:inline-block;padding:5px 10px;background:#0284c7;color:#ffffff;border-radius:6px;font-size:11.5px;font-weight:800;text-decoration:none;">▶ Amazon Prime Videoで探す →</a>
+          <a href="${escapeHtml(abemaHref)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:5px 10px;background:#059669;color:#ffffff;border-radius:6px;font-size:11.5px;font-weight:800;text-decoration:none;">▶ ABEMAで探す ↗</a>
+        </div>
+      </div>`;
+    })
+    .join('');
+
+  return `<section id="sec-more" data-spotlight-fan-recommendations="1" style="margin:20px 0 22px 0;">
+    <h2 style="margin:0 0 10px 0;padding:10px 14px;background:#0f172a;color:#f8fafc;border-left:5px solid #10b981;border-radius:6px;font-size:16.5px;font-weight:800;">🤝 『${escapeHtml(workTitle)}』が好きな人におすすめの類似アニメTOP${Math.min(4, recommendations.length)}</h2>
+    <div style="font-size:11.5px;color:#64748b;margin:-4px 0 10px 2px;">※AniList公開「おすすめ類似作品」の一般視聴者投票数（upvote）順で集計しています。</div>
+    ${cards}
+  </section>`.replace(/>\s*\n\s*</g, '><');
 }

@@ -1076,6 +1076,154 @@ function parseWikiThemeSongs(themeSection) {
   return songs;
 }
 
+function extractWikiSectionLevelBody(text, headingRegex, maxLevel = 2) {
+  const match = text.match(headingRegex);
+  if (!match) return '';
+  const start = match.index + match[0].length;
+  const rest = text.slice(start);
+  const stopRegex =
+    maxLevel <= 2 ? /\n==\s*[^=]/ : /\n={2,3}\s*[^=]/;
+  const nextHeading = rest.search(stopRegex);
+  return (nextHeading >= 0 ? rest.slice(0, nextHeading) : rest).trim();
+}
+
+function parseWikiGlossary(termSection) {
+  if (!termSection) return [];
+  const lines = termSection.split('\n').map((l) => l.trim());
+  const entries = [];
+  const seen = new Set();
+  for (let i = 0; i < lines.length; i += 1) {
+    const header = lines[i];
+    if (
+      !header ||
+      header.length < 2 ||
+      header.length > 30 ||
+      /^==/.test(header) ||
+      /[。！？]$/.test(header) ||
+      /^(?:ISBN|脚注|出典|注釈|参考文献)/.test(header)
+    ) {
+      continue;
+    }
+    let descLine = '';
+    for (let j = i + 1; j < Math.min(lines.length, i + 3); j += 1) {
+      const candidate = lines[j];
+      if (!candidate) continue;
+      if (/^==/.test(candidate)) break;
+      if (candidate.length >= 18 && candidate.includes('。')) {
+        descLine = cleanWikiPlainParagraph(candidate);
+      }
+      break;
+    }
+    if (!descLine) continue;
+    const match = header.match(/^([^（(]{1,20})(?:[（(]([^）)]{1,24})[）)])?/);
+    const term = cleanWikiPlainParagraph(match?.[1] ?? header);
+    const readingRaw = cleanWikiPlainParagraph(match?.[2] ?? '');
+    const reading =
+      readingRaw && /^[\u3040-\u30ffー・\s]+$/.test(readingRaw) ? readingRaw : undefined;
+    if (!term || (term.length < 2 && !reading) || seen.has(term)) continue;
+    seen.add(term);
+    entries.push({
+      term,
+      ...(reading ? { reading } : {}),
+      description: truncateCompleteSentence(descLine, 125),
+    });
+    if (entries.length >= 4) break;
+  }
+  return entries;
+}
+
+function extractWikiProductionNotes(mainText, subText) {
+  const combined = `${mainText}\n${subText}`;
+  const blocks = [
+    extractWikiSectionLevelBody(subText, /\n===\s*制作\s*===\s*\n/, 3),
+    extractWikiSectionLevelBody(mainText, /\n==\s*制作\s*==\s*\n/, 2),
+    extractWikiSectionLevelBody(mainText, /\n==\s*制作背景\s*==\s*\n/, 2),
+    extractWikiSectionLevelBody(mainText, /\n==\s*作風\s*==\s*\n/, 2),
+  ].filter(Boolean);
+
+  const liveActionRaw = extractWikiSubSectionBody(combined, /\n===+\s*実写ドラマ\s*===+\s*\n/);
+  if (liveActionRaw) {
+    const firstPara = liveActionRaw
+      .split('\n')
+      .map((l) => l.trim())
+      .find((l) => l.length >= 25 && !/^==/.test(l));
+    if (firstPara) blocks.push(firstPara);
+  }
+
+  const picked = [];
+  const seen = new Set();
+  for (const block of blocks) {
+    const lines = block
+      .split('\n')
+      .map((l) => l.trim())
+      .filter(
+        (l) =>
+          l.length >= 25 &&
+          !/^==/.test(l) &&
+          !/研究を行う|評論家の|ライターの|先行上映会|舞台挨拶/.test(l),
+      )
+      .map(cleanWikiPlainParagraph);
+    for (const line of lines) {
+      const key = line.slice(0, 24);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      picked.push(line);
+      if (picked.join('').length >= 820) break;
+    }
+    if (picked.join('').length >= 820) break;
+  }
+  return picked.length > 0 ? truncateCompleteSentence(picked.join('\n'), 850) : null;
+}
+
+function extractWikiSourceBibliography(mainText, subText) {
+  const combined = `${mainText}\n${subText}`;
+  const picked = [];
+  const seen = new Set();
+  const pushUnique = (line) => {
+    const clean = cleanWikiPlainParagraph(line);
+    if (!clean || clean.length < 12) return;
+    if (/^\d{4}年\d+月.*ISBN|ISBN\s*\d{3}/i.test(clean)) return;
+    const key = clean.slice(0, 22);
+    if (seen.has(key)) return;
+    seen.add(key);
+    picked.push(clean);
+  };
+
+  for (const sec of [
+    extractWikiSectionBody(mainText, /\n==\s*概要\s*==\s*\n/),
+    extractWikiSectionBody(mainText, /\n==\s*沿革\s*==\s*\n/),
+  ]) {
+    if (!sec) continue;
+    for (const line of sec.split('\n')) {
+      const t = line.trim();
+      if (!t || /^==/.test(t)) continue;
+      if (/小説|文庫|単行本|連載|コミカライズ|漫画|マンガ|外伝|スピンオフ|劇場|総集編/.test(t)) {
+        pushUnique(t);
+      }
+      if (picked.join('\n').length >= 450) break;
+    }
+  }
+
+  for (const sec of [
+    extractWikiSectionBody(mainText, /\n==\s*既刊一覧\s*==\s*\n/),
+    extractWikiSectionBody(mainText, /\n==\s*書誌情報\s*==\s*\n/),
+    extractWikiSubSectionBody(combined, /\n===+\s*シリーズ総集編\s*===+\s*\n/),
+    extractWikiSubSectionBody(combined, /\n===+\s*BD(?:\s*\/\s*DVD)?\s*===+\s*\n/),
+  ]) {
+    if (!sec) continue;
+    for (const line of sec.split('\n')) {
+      const t = line.trim();
+      if (!t || /^==/.test(t)) continue;
+      if (/既刊\s*\d+\s*巻|全\s*\d+\s*巻|クール|単行本|規制解除版|文庫|コミックス|デラックス/.test(t)) {
+        pushUnique(t);
+      }
+      if (picked.join('\n').length >= 640) break;
+    }
+  }
+
+  return picked.length > 0 ? truncateCompleteSentence(picked.join('\n'), 650) : null;
+}
+
 export function parseWikipediaSpotlightSections(mainExtract, animeSubExtract = '') {
   const mainText = `\n${String(mainExtract ?? '').replace(/\r\n/g, '\n')}`;
   const subText = `\n${String(animeSubExtract ?? '').replace(/\r\n/g, '\n')}`;
@@ -1138,11 +1286,21 @@ export function parseWikipediaSpotlightSections(mainExtract, animeSubExtract = '
     extractWikiSubSectionBody(mainText, /\n===+\s*主題歌\s*===+\s*\n/);
   const themeSongs = parseWikiThemeSongs(themeSection);
 
+  const termSection =
+    extractWikiSectionBody(mainText, /\n==\s*用語\s*==\s*\n/) ||
+    extractWikiSectionBody(subText, /\n==\s*用語\s*==\s*\n/);
+  const glossaryTerms = parseWikiGlossary(termSection);
+  const productionNotesRaw = extractWikiProductionNotes(mainText, subText);
+  const sourceBibliographySummary = extractWikiSourceBibliography(mainText, subText);
+
   return {
     storyPremise,
     styleAndBackground,
     characters,
     themeSongs,
+    glossaryTerms,
+    productionNotesRaw,
+    sourceBibliographySummary,
   };
 }
 
@@ -1346,6 +1504,64 @@ export function parseAniListDeepDossierPayload(payload) {
       }
     : null;
 
+  // Same-franchise YouTube trailer candidates (primary first, then newest sequels/movies)
+  const primaryBase = normalizeWorkBaseForNico(m.title?.native ?? '');
+  const candidateTrailers = [];
+  const seenTrailerIds = new Set();
+  const pushTrailer = (item) => {
+    const vid = item?.trailer?.id;
+    const site = String(item?.trailer?.site ?? '').toLowerCase();
+    if (site !== 'youtube' || typeof vid !== 'string' || !/^[A-Za-z0-9_-]{11}$/.test(vid)) return;
+    if (seenTrailerIds.has(vid)) return;
+    seenTrailerIds.add(vid);
+    candidateTrailers.push({
+      videoId: vid,
+      seasonLabel: String(item?.title?.native ?? '').trim() || null,
+    });
+  };
+  pushTrailer(m);
+  const relatedCandidates = candidates
+    .filter((item) => {
+      if (item === m) return false;
+      const candBase = normalizeWorkBaseForNico(item?.title?.native ?? '');
+      return (
+        primaryBase.length >= 3 &&
+        candBase.length >= 3 &&
+        (candBase.includes(primaryBase) || primaryBase.includes(candBase))
+      );
+    })
+    .sort((a, b) => {
+      const movieDiff = (b.format === 'MOVIE' ? 1 : 0) - (a.format === 'MOVIE' ? 1 : 0);
+      if (movieDiff !== 0) return movieDiff;
+      return (Number(b.seasonYear) || 0) - (Number(a.seasonYear) || 0);
+    });
+  for (const item of relatedCandidates) {
+    pushTrailer(item);
+    if (candidateTrailers.length >= 4) break;
+  }
+
+  // Real viewer-voted similar anime recommendations
+  const fanRecommendations = [];
+  const seenRecKeys = new Set();
+  const rawRecNodes = Array.isArray(m.recommendations?.nodes) ? m.recommendations.nodes : [];
+  for (const node of [...rawRecNodes].sort((a, b) => (Number(b?.rating) || 0) - (Number(a?.rating) || 0))) {
+    const rec = node?.mediaRecommendation;
+    const votes = Math.round(Number(node?.rating) || 0);
+    if (!rec || rec.isAdult || votes <= 0) continue;
+    const recTitle = typeof rec.title?.native === 'string' ? rec.title.native.trim() : '';
+    const recKey = normalizeWorkBaseForNico(recTitle);
+    if (!recTitle || recKey.length < 2 || recKey === primaryBase || seenRecKeys.has(recKey)) continue;
+    seenRecKeys.add(recKey);
+    fanRecommendations.push({
+      title: recTitle,
+      votes,
+      averageScore: typeof rec.averageScore === 'number' && rec.averageScore > 0 ? rec.averageScore : null,
+      seasonYear: typeof rec.seasonYear === 'number' && rec.seasonYear > 0 ? rec.seasonYear : null,
+      ...(rec.format ? { format: String(rec.format) } : {}),
+    });
+    if (fanRecommendations.length >= 4) break;
+  }
+
   return {
     sourceMaterialLabel,
     studios,
@@ -1356,6 +1572,8 @@ export function parseAniListDeepDossierPayload(payload) {
     netflixUrl,
     durationMinutes,
     viewerReception,
+    candidateTrailers,
+    fanRecommendations,
   };
 }
 
@@ -1442,6 +1660,7 @@ export function mergeSpotlightDossier(
   anilistParsed,
   fetchedAtIso,
   niconicoTopEpisodes = [],
+  officialVideos = [],
 ) {
   const wikiChars = Array.isArray(wikiParsed?.characters) ? wikiParsed.characters : [];
   const aliChars = Array.isArray(anilistParsed?.characters) ? anilistParsed.characters : [];
@@ -1529,6 +1748,13 @@ export function mergeSpotlightDossier(
     netflixUrl: anilistParsed?.netflixUrl ?? null,
     durationMinutes: anilistParsed?.durationMinutes ?? null,
     viewerReception,
+    officialVideos: Array.isArray(officialVideos) ? officialVideos.slice(0, 3) : [],
+    glossaryTerms: Array.isArray(wikiParsed?.glossaryTerms) ? wikiParsed.glossaryTerms.slice(0, 4) : [],
+    productionNotesRaw: wikiParsed?.productionNotesRaw ?? null,
+    sourceBibliographySummary: wikiParsed?.sourceBibliographySummary ?? null,
+    fanRecommendations: Array.isArray(anilistParsed?.fanRecommendations)
+      ? anilistParsed.fanRecommendations.slice(0, 4)
+      : [],
     fetchedAt: fetchedAtIso,
   };
 }

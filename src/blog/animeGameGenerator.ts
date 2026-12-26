@@ -36,6 +36,7 @@ import {
   renderPokecaPhotoGallery,
   renderRelatedArticlesBox,
   renderSectionVisualBanner,
+  renderSpotlightFanRecommendations,
   renderSteamDiscoveryCards,
   renderSteamSaleTable,
   renderTwitchGameTable,
@@ -1182,10 +1183,24 @@ export async function generateAnimeGameArticle(params: {
       null;
 
     const usedPvIds = new Set<string>();
-    const directPv =
+    const dossierVideos: OfficialVideoEmbedItem[] = (dossier?.officialVideos ?? []).map((v) => ({
+      platform: 'youtube' as const,
+      id: v.videoId,
+      title: v.title,
+      channelName: v.channelName ?? '公式YouTube',
+    }));
+    const fallbackPv =
       picked.youtubeVideos[0] ?? resolveOfficialPvForWork(picked.displayTitle, pickedNorm, usedPvIds);
-    const videosToEmbed: OfficialVideoEmbedItem[] = directPv ? [directPv] : [];
-    const videoHeading = `🎬 『${picked.displayTitle}』公式PV・予告映像（無料視聴OK）`;
+    const videosToEmbed: OfficialVideoEmbedItem[] =
+      dossierVideos.length > 0
+        ? dossierVideos.slice(0, 3)
+        : fallbackPv
+          ? [fallbackPv]
+          : [];
+    const videoHeading =
+      videosToEmbed.length >= 2
+        ? `🎬 『${picked.displayTitle}』公式PV・シリーズ予告映像（${videosToEmbed.length}本・無料視聴OK）`
+        : `🎬 『${picked.displayTitle}』公式PV・予告映像（無料視聴OK）`;
 
     const metricsBits: string[] = [];
     if (rankingHit) metricsBits.push(`当ブログ総合${rankingHit.rank}位`);
@@ -1304,15 +1319,24 @@ export async function generateAnimeGameArticle(params: {
         affiliateConfig,
       ),
       ...spotlightCommerceSection,
-      ...(otherWorks.length > 0
+      ...((dossier?.fanRecommendations?.length ?? 0) > 0
         ? [
-            renderSectionHeading('あわせてチェックしたい同ジャンル注目アニメ3選', 'ジャンル・話題性をもとにしたピックアップ', 'sec-more'),
-            renderAnimeVisualFeatureCards(
-              toVisualFeatureCards(otherWorks, otherWorksReviews),
+            renderSpotlightFanRecommendations(
+              picked.displayTitle,
+              dossier!.fanRecommendations!,
+              deepDive.recommendationReasons,
               affiliateConfig,
             ),
           ]
-        : []),
+        : otherWorks.length > 0
+          ? [
+              renderSectionHeading('あわせてチェックしたい同ジャンル注目アニメ3選', 'ジャンル・話題性をもとにしたピックアップ', 'sec-more'),
+              renderAnimeVisualFeatureCards(
+                toVisualFeatureCards(otherWorks, otherWorksReviews),
+                affiliateConfig,
+              ),
+            ]
+          : []),
       ...(hasActiveBuyback
         ? [`<div id="sec-buyback"></div>`, renderMediaBuybackAffiliateBox('anime', affiliateConfig)]
         : []),

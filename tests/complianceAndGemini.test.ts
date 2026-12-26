@@ -299,6 +299,10 @@ describe('compliance and geminiEnhancer', () => {
     expect(ruleBased.viewerReceptionAnalysis.overallVerdict).toContain('合う・合わないがはっきり分かれる');
     expect(ruleBased.viewerReceptionAnalysis.praisedPoints).toHaveLength(3);
     expect(ruleBased.viewerReceptionAnalysis.divisiveOrCautionPoints[0]).toContain('お色気・下ネタ');
+    expect(ruleBased.worldKeywords.length).toBeGreaterThanOrEqual(2);
+    expect(ruleBased.productionHighlights.length).toBeGreaterThanOrEqual(1);
+    expect(ruleBased.sourceGuide.continuationHint.length).toBeGreaterThan(20);
+    expect(ruleBased.episodeHighlights?.['so123456']).toContain('30,000コメント');
 
     const mockFetch: typeof fetch = async () =>
       new Response(

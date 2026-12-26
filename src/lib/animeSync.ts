@@ -1,6 +1,7 @@
 import {
   AniListAnimeItem,
   AnimeNiconicoEpisodeReaction,
+  AnimeOfficialVideoEntry,
   AnimeSpotlightDossier,
   AnimeWorkItem,
   KitsuTrendingItem,
@@ -241,6 +242,9 @@ export function parseWikipediaSpotlightSections(
     description: string | null;
   }>;
   themeSongs: Array<{ type: 'OP' | 'ED' | '挿入歌' | '主題歌'; title: string; artist: string }>;
+  glossaryTerms: Array<{ term: string; reading?: string; description: string }>;
+  productionNotesRaw: string | null;
+  sourceBibliographySummary: string | null;
 } {
   return parseWikiSpotlightCore(mainExtract, animeSubExtract) as {
     storyPremise: string | null;
@@ -252,16 +256,44 @@ export function parseWikipediaSpotlightSections(
       description: string | null;
     }>;
     themeSongs: Array<{ type: 'OP' | 'ED' | '挿入歌' | '主題歌'; title: string; artist: string }>;
+    glossaryTerms: Array<{ term: string; reading?: string; description: string }>;
+    productionNotesRaw: string | null;
+    sourceBibliographySummary: string | null;
   };
 }
 
 export function parseAniListDeepDossierPayload(
   payload: unknown,
-): Omit<AnimeSpotlightDossier, 'storyPremise' | 'styleAndBackground' | 'themeSongs' | 'fetchedAt'> | null {
-  return parseAniListDeepDossierCore(payload) as Omit<
-    AnimeSpotlightDossier,
-    'storyPremise' | 'styleAndBackground' | 'themeSongs' | 'fetchedAt'
-  > | null;
+):
+  | (Omit<
+      AnimeSpotlightDossier,
+      | 'storyPremise'
+      | 'styleAndBackground'
+      | 'themeSongs'
+      | 'officialVideos'
+      | 'glossaryTerms'
+      | 'productionNotesRaw'
+      | 'sourceBibliographySummary'
+      | 'fetchedAt'
+    > & {
+      candidateTrailers?: Array<{ videoId: string; seasonLabel: string | null }>;
+    })
+  | null {
+  return parseAniListDeepDossierCore(payload) as
+    | (Omit<
+        AnimeSpotlightDossier,
+        | 'storyPremise'
+        | 'styleAndBackground'
+        | 'themeSongs'
+        | 'officialVideos'
+        | 'glossaryTerms'
+        | 'productionNotesRaw'
+        | 'sourceBibliographySummary'
+        | 'fetchedAt'
+      > & {
+        candidateTrailers?: Array<{ videoId: string; seasonLabel: string | null }>;
+      })
+    | null;
 }
 
 export function mergeSpotlightDossier(
@@ -269,11 +301,13 @@ export function mergeSpotlightDossier(
   anilistParsed: ReturnType<typeof parseAniListDeepDossierPayload> | null,
   fetchedAtIso: string,
   niconicoTopEpisodes: AnimeNiconicoEpisodeReaction[] = [],
+  officialVideos: AnimeOfficialVideoEntry[] = [],
 ): AnimeSpotlightDossier {
   return mergeSpotlightDossierCore(
     wikiParsed,
     anilistParsed,
     fetchedAtIso,
     niconicoTopEpisodes,
+    officialVideos,
   ) as AnimeSpotlightDossier;
 }

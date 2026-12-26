@@ -658,7 +658,10 @@ describe('animeGameGenerator and integrated routing', () => {
     expect(spotlight.htmlBody).toContain('data-anime-feature-card="1"');
     expect(spotlight.htmlBody).toContain('data-spotlight-spec-table="1"');
     expect(spotlight.htmlBody).toContain('data-spotlight-story="1"');
+    expect(spotlight.htmlBody).toContain('data-spotlight-glossary="1"');
     expect(spotlight.htmlBody).toContain('data-spotlight-viewer-reception="1"');
+    expect(spotlight.htmlBody).toContain('data-spotlight-production="1"');
+    expect(spotlight.htmlBody).toContain('data-spotlight-source-guide="1"');
     expect(spotlight.htmlBody).toContain('一般視聴者から高く評価されているポイント');
     expect(spotlight.htmlBody).toContain('好みが分かれる点・視聴前の注意点');
     expect(spotlight.htmlBody).toContain('data-spotlight-deep-points="1"');

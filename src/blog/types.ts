@@ -122,6 +122,16 @@ export interface SpotlightViewerAnalysis {
   divisiveOrCautionPoints: string[];
 }
 
+export interface SpotlightWorldKeyword {
+  term: string;
+  description: string;
+}
+
+export interface SpotlightSourceGuide {
+  continuationHint: string;
+  versionDifferences: string;
+}
+
 export interface SpotlightDeepDiveCommentary {
   leadParagraph: string;
   storyOverview: string;
@@ -130,6 +140,11 @@ export interface SpotlightDeepDiveCommentary {
   watchingGuide: string;
   recommendedAudience: string;
   viewerReceptionAnalysis: SpotlightViewerAnalysis;
+  worldKeywords: SpotlightWorldKeyword[];
+  productionHighlights: string[];
+  sourceGuide: SpotlightSourceGuide;
+  episodeHighlights?: Record<string, string>;
+  recommendationReasons?: Record<string, string>;
   characterBlurbs?: Record<string, string>;
   analystInsight: string;
   riskNote: string;

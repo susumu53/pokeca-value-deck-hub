@@ -663,4 +663,110 @@ describe('animeSyncCore (compliant anime sources)', () => {
     expect(merged.characters[0].description).toContain('皇帝の元上級妃');
     expect(merged.viewerReception?.niconicoTopEpisodes).toHaveLength(2);
   });
+
+  it('extracts glossary, production notes, bibliography (no raw ISBN lines), same-franchise trailers, and fan recommendations', () => {
+    const mainWiki = [
+      '== 概要 ==',
+      '2017年から『月刊ビッグガンガン』と『月刊サンデーGX』の2誌でコミカライズが並行連載されている。',
+      '== 用語 ==',
+      '=== 国家・地名 ===',
+      '茘（リー）',
+      '主人公たちが暮らす大陸中央部に存在する架空の中華風大国。皇族は華を名乗る。',
+      '華央州（カオウシュウ）',
+      '皇帝の住む都が置かれている茘の中心地にして中央の州。',
+      '== 既刊一覧 ==',
+      '日向夏『薬屋のひとりごと』ヒーロー文庫、既刊16巻（2025年5月30日現在）',
+      '2014年9月30日第1刷発行、ISBN 978-4-07-298198-6',
+    ].join('\n');
+    const subWiki = [
+      '=== 制作 ===',
+      '==== 演出 ====',
+      '監督とシリーズ構成は長沼範裕が兼任し、夕方の空の色だけでも天候や感情に合わせて約10色用意された。',
+      '==== 企画 ====',
+      '老若男女に視聴してもらうため彩度が高めに設計されている。',
+      '=== 主題歌 ===',
+      '「花になって」',
+      '緑黄色社会によるオープニングテーマ。',
+    ].join('\n');
+
+    const wikiParsed = parseWikipediaSpotlightSections(mainWiki, subWiki);
+    expect(wikiParsed.glossaryTerms).toHaveLength(2);
+    expect(wikiParsed.glossaryTerms[0].term).toBe('茘');
+    expect(wikiParsed.glossaryTerms[0].reading).toBe('リー');
+    expect(wikiParsed.productionNotesRaw).toContain('夕方の空の色');
+    expect(wikiParsed.productionNotesRaw).toContain('彩度が高め');
+    expect(wikiParsed.sourceBibliographySummary).toContain('並行連載');
+    expect(wikiParsed.sourceBibliographySummary).toContain('既刊16巻');
+    expect(wikiParsed.sourceBibliographySummary).not.toContain('ISBN');
+
+    const aliParsed = parseAniListDeepDossierPayload({
+      data: {
+        Page: {
+          media: [
+            {
+              id: 161645,
+              status: 'FINISHED',
+              format: 'TV',
+              seasonYear: 2023,
+              title: { native: '薬屋のひとりごと' },
+              trailer: { id: 'oyHqh8ue4zw', site: 'youtube' },
+              recommendations: {
+                nodes: [
+                  { rating: 433, mediaRecommendation: { title: { native: '後宮の烏' }, averageScore: 73, seasonYear: 2022, format: 'TV', isAdult: false } },
+                  { rating: 283, mediaRecommendation: { title: { native: '葬送のフリーレン' }, averageScore: 90, seasonYear: 2023, format: 'TV', isAdult: false } },
+                  { rating: 999, mediaRecommendation: { title: { native: '成人向け除外' }, averageScore: 80, seasonYear: 2023, format: 'TV', isAdult: true } },
+                ],
+              },
+              stats: { scoreDistribution: [{ score: 90, amount: 100 }], statusDistribution: [] },
+              characters: { edges: [] },
+              staff: { edges: [] },
+              relations: { edges: [] },
+            },
+            {
+              id: 200929,
+              status: 'FINISHED',
+              format: 'MOVIE',
+              seasonYear: 2026,
+              title: { native: '薬屋のひとりごと 亡妃の秘宝' },
+              trailer: { id: '1riTxHHBTX4', site: 'youtube' },
+              stats: { scoreDistribution: [], statusDistribution: [] },
+              characters: { edges: [] },
+              staff: { edges: [] },
+              relations: { edges: [] },
+            },
+            {
+              id: 999999,
+              status: 'FINISHED',
+              format: 'TV',
+              seasonYear: 2026,
+              title: { native: 'まったく無関係な別作品' },
+              trailer: { id: 'zzzzzzzzzzz', site: 'youtube' },
+              stats: { scoreDistribution: [], statusDistribution: [] },
+              characters: { edges: [] },
+              staff: { edges: [] },
+              relations: { edges: [] },
+            },
+          ],
+        },
+      },
+    });
+    expect(aliParsed?.candidateTrailers?.map((t) => t.videoId)).toEqual([
+      'oyHqh8ue4zw',
+      '1riTxHHBTX4',
+    ]);
+    expect(aliParsed?.fanRecommendations).toHaveLength(2);
+    expect(aliParsed?.fanRecommendations?.[0].title).toBe('後宮の烏');
+    expect(aliParsed?.fanRecommendations?.[0].votes).toBe(433);
+
+    const merged = mergeSpotlightDossier(
+      wikiParsed,
+      aliParsed,
+      '2026-12-27T00:00:00Z',
+      [],
+      [{ videoId: 'oyHqh8ue4zw', title: '公式本PV', channelName: 'TOHO animation', seasonLabel: '薬屋のひとりごと' }],
+    );
+    expect(merged.officialVideos).toHaveLength(1);
+    expect(merged.glossaryTerms).toHaveLength(2);
+    expect(merged.fanRecommendations).toHaveLength(2);
+  });
 });

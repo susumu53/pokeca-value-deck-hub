@@ -6,7 +6,9 @@ import {
   EditorialItemReview,
   SpotlightDeepDiveCommentary,
   SpotlightDeepPoint,
+  SpotlightSourceGuide,
   SpotlightViewerAnalysis,
+  SpotlightWorldKeyword,
 } from '@/blog/types';
 import { AnimeSpotlightDossier } from '@/types/animeGame';
 
@@ -831,6 +833,91 @@ export function buildRuleBasedSpotlightDeepDive(
     divisiveOrCautionPoints: divisiveOrCautionPoints.slice(0, 2),
   };
 
+  // Module 4A: Worldbuilding keywords (3-4 spoiler-free beginner terms)
+  const worldKeywords: SpotlightWorldKeyword[] = (dossier?.glossaryTerms ?? [])
+    .slice(0, 4)
+    .map((g) => ({
+      term: g.reading ? `${g.term}（${g.reading}）` : g.term,
+      description: g.description,
+    }));
+  if (worldKeywords.length < 3 && sourceLabel) {
+    worldKeywords.push({
+      term: sourceLabel,
+      description: `本作は${sourceLabel}をベースに映像化されており、原作とアニメの表現の違いを比べて楽しむこともできます。`,
+    });
+  }
+  if (worldKeywords.length < 3 && studioText) {
+    worldKeywords.push({
+      term: `制作：${studioText}`,
+      description: `アニメーション制作を担当。映像表現や色彩設計、キャラクターの演技演出で作品の世界観を形作っています。`,
+    });
+  }
+  for (const g of genres) {
+    if (worldKeywords.length >= 3) break;
+    if (worldKeywords.some((wk) => wk.term.includes(g))) continue;
+    worldKeywords.push({
+      term: g,
+      description: `本作の中核をなすジャンル要素のひとつ。序盤のエピソードからこの作風の方向性がしっかり表れています。`,
+    });
+  }
+
+  // Module 3: Behind-the-scenes production highlights (2-3 concrete facts)
+  const productionHighlights: string[] = [];
+  if (dossier?.productionNotesRaw) {
+    const rawSentences = dossier.productionNotesRaw
+      .split(/(?<=。)\s*|\n+/)
+      .map((s) => s.trim())
+      .filter((s) => s.length >= 28 && s.length <= 180);
+    for (const sent of rawSentences) {
+      if (productionHighlights.length >= 3) break;
+      productionHighlights.push(sent);
+    }
+  }
+  if (productionHighlights.length < 2 && (studioText || staffList.length > 0)) {
+    productionHighlights.push(
+      `${studioText ? `${studioText}がアニメーション制作を担当し、` : ''}${staffList.length > 0 ? `${staffList.slice(0, 3).join('／')} の布陣で` : ''}原作の魅力を映像テンポと色彩に落とし込んでいます。`,
+    );
+  }
+  if (productionHighlights.length < 2 && songLabels.length > 0) {
+    productionHighlights.push(
+      `主題歌は ${songLabels.join('、')} が担当し、本編のトーンと感情の盛り上がりを音楽面から支えています。`,
+    );
+  }
+
+  // Module 2: Original source & adaptation guide
+  const bibSummary = (dossier?.sourceBibliographySummary ?? '').trim();
+  const isOriginalAnime = sourceLabel === 'オリジナルアニメ';
+  const sourceGuide: SpotlightSourceGuide = isOriginalAnime
+    ? {
+        continuationHint: `『${title}』はオリジナルアニメ作品のため、本編視聴前に原作巻数を予習する必要はありません。まずは第1話からそのまま作品世界に入れます。`,
+        versionDifferences:
+          bibSummary ||
+          '公式Blu-rayやコミカライズ・ノベライズ展開が出ている場合は、アニメ本編とは異なる掘り下げや特典要素も楽しめます。',
+      }
+    : {
+        continuationHint: bibSummary
+          ? `アニメで気になったら原作もチェックしてみてください。公開書誌メモ：${bibSummary.slice(0, 145)}${bibSummary.length > 145 ? '…' : ''}`
+          : `${sourceLabel ? `${sourceLabel}として展開されている` : ''}『${title}』は、アニメで省かれがちな細かな心理描写や設定補足まで原作でじっくり味わえます。`,
+        versionDifferences:
+          bibSummary.includes('2誌') || bibSummary.includes('並行')
+            ? '複数のコミカライズ版や小説版が並行展開されている場合、作画や構成のテンポ、視点の掘り下げ方がそれぞれ異なります。下のAmazon・Yahoo!リンクから各版の試し読み・評価を見比べるのがおすすめです。'
+            : `${sourceLabel ? `${sourceLabel}とアニメ版では、` : '原作とアニメ版では、'}テンポや細部のギャグ・心理描写に違いが出ることがあります。まずは気になる巻やコミカライズ版から手に取ってみてください。`,
+      };
+
+  // Module 4B: Spoiler-free episode reaction captions
+  const episodeHighlights: Record<string, string> = {};
+  for (const ep of vr?.niconicoTopEpisodes ?? []) {
+    episodeHighlights[ep.contentId] =
+      `${ep.commentCounter.toLocaleString('ja-JP')}コメント・コメ率${ep.commentRatioPct}%を記録し、視聴者のリアクションが集中した注目回です。`;
+  }
+
+  // Module 5: Fan-voted recommendation similarity captions
+  const recommendationReasons: Record<string, string> = {};
+  for (const rec of dossier?.fanRecommendations ?? []) {
+    recommendationReasons[rec.title] =
+      `視聴者類似投票で+${rec.votes}票を獲得${rec.averageScore ? `（平均${rec.averageScore}点）` : ''}。作風や満足感の傾向が近い定番のおすすめ作です。`;
+  }
+
   const analystInsight = `『${title}』は${genreLabel}の魅力を押さえつつ、${studioText ? `${studioText}による` : ''}映像・演出力と${metricBits.length > 0 ? '確かな視聴人気' : '濃密な物語性'}を兼ね備えた1本です。まずは公式PVと序盤エピソードで空気感を試してみてください。`;
   const riskNote = '各サービスの配信状況・放送日時・関連商品の価格や在庫は変動する場合があります。最新情報は必ず各公式サイトおよびストアでご確認ください。';
 
@@ -842,6 +929,11 @@ export function buildRuleBasedSpotlightDeepDive(
     watchingGuide,
     recommendedAudience,
     viewerReceptionAnalysis,
+    worldKeywords: worldKeywords.slice(0, 4),
+    productionHighlights: productionHighlights.slice(0, 3),
+    sourceGuide,
+    ...(Object.keys(episodeHighlights).length > 0 ? { episodeHighlights } : {}),
+    ...(Object.keys(recommendationReasons).length > 0 ? { recommendationReasons } : {}),
     analystInsight,
     riskNote,
     generatedBy: 'rule-based',
@@ -858,24 +950,24 @@ export async function generateSpotlightDeepDive(
   const model =
     (options.model ?? process.env.GEMINI_MODEL ?? 'gemini-2.5-flash').trim() || 'gemini-2.5-flash';
   const fetchImpl = options.fetchImpl ?? fetch;
-  const timeoutMs = options.timeoutMs ?? 25000;
+  const timeoutMs = options.timeoutMs ?? 45000;
 
   if (!enableAi || !apiKey) {
     return fallback;
   }
 
   const prompt = [
-    `あなたはアニメ専門Webマガジンの辛口かつ誠実な編集長です。今回は『${input.title}』**1作品だけ**を徹底深掘りし、読者が「本当に観る価値があるか・自分に合うか」を判断できるレビュー特集記事を作成してください。`,
+    `あなたはアニメ専門Webマガジンの辛口かつ誠実な編集長です。今回は『${input.title}』**1作品だけ**を徹底深掘りし、読者が「本当に観る価値があるか・自分に合うか・次に何を読む／観るべきか」を判断できる決定版特集記事を作成してください。`,
     '【厳守ルール】',
     `1. 必ず『${input.title}』のみについて書くこと。他のアニメ作品の設定・要素（「探偵」等の無関係なモチーフ）を絶対に混ぜないこと。`,
-    '2. 入力JSONに含まれていないキャラクター名・声優名・制作会社・曲名・順位・数値を絶対に捏造しないこと。',
+    '2. 入力JSONに含まれていないキャラクター名・声優名・制作会社・曲名・巻数・制作秘話・順位・数値を絶対に捏造しないこと。',
     '3. **禁止表現**：『圧倒的な世界観』『個性豊かなキャラクターたちが織りなす』『目が離せません』『今絶対に観るべき』『珠玉のエンターテインメント』のような中身のない宣伝パンフレット調の美辞麗句だけで埋めないこと。',
-    '4. **架空口コミの捏造禁止**：「『神アニメでした！』（20代男性）」のような架空の個人コメント・引用カギ括弧レビューは絶対に作らないこと。必ず提供された統計数値（スコア分布・継続/離脱率・視聴者タグ合意率・ニコニコ各話コメント数・国内視聴者数）を根拠に、一般視聴者の評価傾向を率直に言語化すること。',
+    '4. **架空口コミの捏造禁止**：「『神アニメでした！』（20代男性）」のような架空の個人コメント・引用カギ括弧レビューは絶対に作らないこと。必ず提供された統計数値（スコア分布・継続/離脱率・視聴者タグ合意率・ニコニコ各話コメント数・国内視聴者数・類似投票数）を根拠に、一般視聴者の評価傾向を率直に言語化すること。',
     '5. 褒めちぎるだけでなく、低評価層・途中離脱層が出やすいポイントや視聴前の注意点（例：下ネタ・お色気ノリの強さ、タイトルと実際のシュールギャグ作風のギャップ、会話劇中心で序盤がじっくり進む点、毒・事件描写の生々しさ等）を誠実に書くこと。',
-    '6. Wikipediaの文章を丸写しせず、また終盤の重大なネタバレ（黒幕・結末・死亡等）は避けること。',
+    '6. Wikipediaの文章を丸写しせず、また終盤の重大なネタバレ（黒幕・犯人・結末・死亡等）は避けること。',
     '7. 「ベイズ平均」「Zスコア」「API」「スクレイピング」「有効ソース」等の技術用語や断定的な投資煽り表現を使わないこと。',
     '8. 以下のJSONスキーマのみを返すこと:',
-    '   {"leadParagraph":"...","storyOverview":"...","deepPoints":[{"heading":"...","body":"..."},{"heading":"...","body":"..."},{"heading":"...","body":"..."}],"characterFocus":"...","watchingGuide":"...","recommendedAudience":"...","viewerReceptionAnalysis":{"overallVerdict":"...","praisedPoints":["...","...","..."],"divisiveOrCautionPoints":["...","..."]},"characterBlurbs":{"<キャラ名>":"40〜80文字のネタバレなし紹介"},"analystInsight":"...","riskNote":"..."}',
+    '   {"leadParagraph":"...","storyOverview":"...","deepPoints":[{"heading":"...","body":"..."},{"heading":"...","body":"..."},{"heading":"...","body":"..."}],"characterFocus":"...","watchingGuide":"...","recommendedAudience":"...","viewerReceptionAnalysis":{"overallVerdict":"...","praisedPoints":["...","...","..."],"divisiveOrCautionPoints":["...","..."]},"worldKeywords":[{"term":"...","description":"..."}],"productionHighlights":["...","..."],"sourceGuide":{"continuationHint":"...","versionDifferences":"..."},"episodeHighlights":{"<contentId>":"..."},"recommendationReasons":{"<recTitle>":"..."},"characterBlurbs":{"<キャラ名>":"40〜80文字のネタバレなし紹介"},"analystInsight":"...","riskNote":"..."}',
     '   - leadParagraph: 110〜180文字（作品の個性と「どんな視聴者評価か」の結論）',
     '   - storyOverview: 220〜380文字（ネタバレなしの導入あらすじ。改行は\\n\\nで2段落可）',
     '   - deepPoints: 必ず3件。各 heading は12〜28文字、body は120〜200文字（①物語・世界観の具体像 ②キャラ/声優/制作/音楽 ③今の視聴データ・楽しみ方）',
@@ -885,6 +977,12 @@ export async function generateSpotlightDeepDive(
     '   - viewerReceptionAnalysis.overallVerdict: 70〜150文字（スコア分布・離脱率・ニコニコ反応を引用した総合判定）',
     '   - viewerReceptionAnalysis.praisedPoints: 必ず3件（各55〜115文字）。タグ合意率やコメント沸騰回など具体根拠を入れること',
     '   - viewerReceptionAnalysis.divisiveOrCautionPoints: 必ず2件（各55〜115文字）。好みが分かれる点・視聴前の注意点を率直に書くこと',
+    '   - worldKeywords: 3〜4件（各 description は45〜95文字。dossier.glossaryTerms や storyPremise に基づく初見向けネタバレなし用語・設定解説）',
+    '   - productionHighlights: 2〜3件（各65〜135文字。dossier.productionNotesRaw・studios・mainStaff・themeSongs の事実に基づく監督/演出/色彩/音楽/原作誕生などの制作こだわり裏話）',
+    '   - sourceGuide.continuationHint: 80〜170文字（原作区分・既刊情報・アニメ視聴後に原作を読む目安。巻数が入力データに明記されている場合のみ具体記載し、未記載なら推測断定しないこと）',
+    '   - sourceGuide.versionDifferences: 80〜170文字（小説版と漫画版の違い、2誌並行コミカライズの特徴、外伝・特典・実写ショートドラマ等の展開の魅力）',
+    '   - episodeHighlights: dossier.viewerReception.niconicoTopEpisodes の各 contentId について、35〜80文字のネタバレなし神回見どころ（犯人・結末のネタバレ厳禁）',
+    '   - recommendationReasons: dossier.fanRecommendations の各 title について、35〜75文字で「なぜ本作が好きな人に刺さるか」の共通点',
     '   - characterBlurbs: dossier.characters の各キャラ名（特に description が null のキャラ）について、作品の事実関係に即した40〜80文字の簡潔な人物紹介（詳細不明な場合は役柄・立ち位置のみにとどめ捏造しない）',
     '   - analystInsight: 110〜180文字',
     '   - riskNote: 45〜100文字',
@@ -991,6 +1089,66 @@ export async function generateSpotlightDeepDive(
       return fallback;
     }
 
+    const rawKeywords = Array.isArray(parsed.worldKeywords) ? parsed.worldKeywords : [];
+    const validKeywords: SpotlightWorldKeyword[] = rawKeywords
+      .filter(
+        (k): k is SpotlightWorldKeyword =>
+          Boolean(k) &&
+          typeof k.term === 'string' &&
+          k.term.trim().length >= 2 &&
+          typeof k.description === 'string' &&
+          k.description.trim().length >= 20,
+      )
+      .map((k) => ({ term: k.term.trim(), description: k.description.trim() }))
+      .slice(0, 4);
+    const worldKeywords = validKeywords.length >= 2 ? validKeywords : fallback.worldKeywords;
+
+    const rawProd = Array.isArray(parsed.productionHighlights) ? parsed.productionHighlights : [];
+    const validProd = rawProd
+      .filter((s): s is string => typeof s === 'string' && s.trim().length >= 25)
+      .map((s) => s.trim())
+      .slice(0, 3);
+    const productionHighlights =
+      validProd.length >= 2 ? validProd : fallback.productionHighlights;
+
+    const rawSg = parsed.sourceGuide;
+    const sourceGuide: SpotlightSourceGuide = {
+      continuationHint:
+        typeof rawSg?.continuationHint === 'string' && rawSg.continuationHint.trim().length >= 30
+          ? rawSg.continuationHint.trim()
+          : fallback.sourceGuide.continuationHint,
+      versionDifferences:
+        typeof rawSg?.versionDifferences === 'string' && rawSg.versionDifferences.trim().length >= 30
+          ? rawSg.versionDifferences.trim()
+          : fallback.sourceGuide.versionDifferences,
+    };
+
+    const episodeHighlights: Record<string, string> = {
+      ...(fallback.episodeHighlights ?? {}),
+    };
+    if (parsed.episodeHighlights && typeof parsed.episodeHighlights === 'object') {
+      for (const [cid, note] of Object.entries(parsed.episodeHighlights)) {
+        const cleanCid = cid.trim();
+        const cleanNote = typeof note === 'string' ? note.trim() : '';
+        if (cleanCid && cleanNote.length >= 16 && cleanNote.length <= 140) {
+          episodeHighlights[cleanCid] = cleanNote;
+        }
+      }
+    }
+
+    const recommendationReasons: Record<string, string> = {
+      ...(fallback.recommendationReasons ?? {}),
+    };
+    if (parsed.recommendationReasons && typeof parsed.recommendationReasons === 'object') {
+      for (const [recTitle, note] of Object.entries(parsed.recommendationReasons)) {
+        const cleanTitle = recTitle.trim();
+        const cleanNote = typeof note === 'string' ? note.trim() : '';
+        if (cleanTitle && cleanNote.length >= 16 && cleanNote.length <= 140) {
+          recommendationReasons[cleanTitle] = cleanNote;
+        }
+      }
+    }
+
     const allText = [
       leadParagraph,
       storyOverview,
@@ -1002,6 +1160,12 @@ export async function generateSpotlightDeepDive(
       viewerReceptionAnalysis.overallVerdict,
       ...viewerReceptionAnalysis.praisedPoints,
       ...viewerReceptionAnalysis.divisiveOrCautionPoints,
+      ...worldKeywords.map((k) => `${k.term}\n${k.description}`),
+      ...productionHighlights,
+      sourceGuide.continuationHint,
+      sourceGuide.versionDifferences,
+      ...Object.values(episodeHighlights),
+      ...Object.values(recommendationReasons),
       ...Object.values(characterBlurbs),
       ...validPoints.map((p) => `${p.heading}\n${p.body}`),
     ].join('\n');
@@ -1017,6 +1181,11 @@ export async function generateSpotlightDeepDive(
       watchingGuide: watchingGuide || fallback.watchingGuide,
       recommendedAudience: recommendedAudience || fallback.recommendedAudience,
       viewerReceptionAnalysis,
+      worldKeywords,
+      productionHighlights,
+      sourceGuide,
+      ...(Object.keys(episodeHighlights).length > 0 ? { episodeHighlights } : {}),
+      ...(Object.keys(recommendationReasons).length > 0 ? { recommendationReasons } : {}),
       ...(Object.keys(characterBlurbs).length > 0 ? { characterBlurbs } : {}),
       analystInsight,
       riskNote,
