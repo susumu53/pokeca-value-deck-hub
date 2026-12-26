@@ -1,6 +1,17 @@
 {
   "records": [
     {
+      "publishedAt": "2026-12-26T11:48:16.269Z",
+      "asOfDateJst": "2026-12-26",
+      "articleType": "anime-composite-ranking",
+      "dedupeKey": "2026-12-26:morning:anime-composite-ranking",
+      "title": "今期アニメ「配信×実況」人気ランキングTOP10｜1位は『薬屋のひとりごと』【2026-12-26集計】",
+      "categoryName": "今期アニメランキング",
+      "postId": "18540878",
+      "postUrl": "https://pokmon.doorblog.jp/archives/18540878.html",
+      "publishMode": "draft"
+    },
+    {
       "publishedAt": "2026-12-26T11:33:45.092Z",
       "asOfDateJst": "2026-12-26",
       "articleType": "game-streamer-popular",
