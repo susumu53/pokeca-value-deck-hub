@@ -27,3 +27,4 @@
 | Phase 17 | アニメランキングの根拠明示＆Amazon Prime Video直リンク化（集計方法ボックス・TOP10根拠比較表・0〜100正規化スコアで疎データZスコア歪み解消・全10作に`i=instant-video`付きPrime Videoリンク） | done | 全26テストファイル(113テスト)＆`tsc --noEmit` PASS・プレビュー確認済み（下書き投稿でレビュー待ち） |
 | Phase 18 | 多角的アニメランキング情報源拡張（Annict自動有効化・AniList GraphQL一括取得・Kitsu/workProfiles評価統合・国内メディアRSS 6系統拡充・しょぼいカレンダー放送局数集計・独立YouTube PV再生数補完） | done | 全26テスト(116件)＆`tsc --noEmit` PASS・`1429231`反映・Run`51948335023`でAnnict 30作品＋全ソース同期成功・下書きID`18541241`投稿確認済み |
 | Phase 19 | アニメ総合ランキングTOP20拡張＋全20作タップ展開式公式YouTube動画埋め込み（Plan B：AniList `trailer` 79作品・公式RSS・YouTube oEmbed 28/28検証・ローマ数字/長副題名寄せ・HTML圧縮`124,792 bytes`） | done | 全26テスト(116件)＆`tsc --noEmit` PASS・`e9b056c`反映・Run`52000899670`で全ソース＋oEmbed 28/28検証成功・下書きID`18543685`投稿確認済み（Geminiは一時503でルールベース解説） |
+| Phase 20 | ランキング2種の先頭アイキャッチを1位作品の実画像へ切替（案Aハイブリッド：アニメ＝1位Yahoo!表紙`contain`／ゲーム＝1位Steamヘッダー`cover`＋一覧/OGP保険の16:9 `livedoor.blogimg.jp`イラストを末尾へ小型配置） | in_progress | 実装完了・テスト＆CI下書き投稿待機中 |

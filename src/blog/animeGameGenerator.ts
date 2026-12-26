@@ -1272,7 +1272,7 @@ export async function generateAnimeGameArticle(params: {
     isMinimalRankingLayout = true;
     const rankCount = animeRanking.entries.length;
     const topName = animeRanking.entries[0]?.displayTitle ?? '集計中';
-    // Keep Livedoor's 16:9 blogimg illustration as lead og:image (no skinny banners on ranking posts!)
+    featuredEyecatch = findFirstRankingAnimeEyecatch();
     const pvByNormalizedTitle: Record<string, OfficialVideoEmbedItem> = {};
     const usedPvIds = new Set<string>();
     const anilistWorksAll = bundle.animeSources.anilist?.works ?? [];
@@ -1574,7 +1574,11 @@ export async function generateAnimeGameArticle(params: {
     isMinimalRankingLayout = true;
     includesYoutubeStandalone = gameDiscovery.youtubeStandaloneHighlights.length > 0;
     const topGame = gameDiscovery.popularGames[0]?.title ?? '集計中';
-    // Keep Livedoor's 16:9 blogimg illustration as lead og:image (no skinny banners on ranking posts!)
+    const leadGameForEyecatch = gameDiscovery.popularGames.find((g) => Boolean(g.capsuleImage));
+    featuredEyecatch = makeSteamGameEyecatch(
+      leadGameForEyecatch?.capsuleImage,
+      leadGameForEyecatch?.storeUrl,
+    );
     title = `今売れてる＆高評価のゲーム人気TOP10｜1位は『${topGame}』【${asOfDateJst}】`;
     keywords = ['人気ゲーム', 'Steam売上', 'おすすめゲーム', 'ゲーム配信'];
     heroTitle = '今売れてる＆高評価のゲーム人気 TOP10';
@@ -1960,6 +1964,18 @@ export async function generateAnimeGameArticle(params: {
     domain,
   });
 
+  const ogpFallbackUrl =
+    isMinimalRankingLayout &&
+    featuredEyecatch &&
+    !explicitEyecatch &&
+    typeof params.fallbackEyecatchUrl === 'string' &&
+    /^https:\/\/livedoor\.blogimg\.jp\//i.test(params.fallbackEyecatchUrl.trim())
+      ? params.fallbackEyecatchUrl.trim()
+      : null;
+  const ogpFallbackBlock = ogpFallbackUrl
+    ? `<div data-livedoor-ogp-fallback="1" style="margin:14px 0 6px 0;text-align:center;"><img src="${escapeHtml(ogpFallbackUrl)}" alt="${escapeHtml(heroTitle)}" width="320" height="180" loading="lazy" style="display:inline-block;width:100%;max-width:320px;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px;border:1px solid #cbd5e1;" /></div>`
+    : '';
+
   const htmlBody = [
     buildPrDisclosureHtml(domain),
     headerBannerHtml,
@@ -1973,6 +1989,7 @@ export async function generateAnimeGameArticle(params: {
         ]),
     ...sectionsHtml,
     `<div style="margin:20px 0 18px 0;padding:14px 16px;background:#f8fafc;border-left:4px solid ${escapeHtml(accentHex)};border-radius:8px;font-size:13.5px;line-height:1.75;color:#1e293b;"><div style="font-weight:800;margin-bottom:4px;">✍️ 今週の編集部まとめ</div><div>${escapeHtml(commentary.analystInsight)}</div><div style="font-size:12px;color:#64748b;margin-top:6px;">※${escapeHtml(commentary.riskNote)}</div></div>`,
+    ogpFallbackBlock,
     relatedArticlesHtml,
     buildMediaDisclaimerHtml({
       asOfDateJst,

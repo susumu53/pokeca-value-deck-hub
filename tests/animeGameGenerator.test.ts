@@ -546,17 +546,35 @@ describe('animeGameGenerator and integrated routing', () => {
       geminiOptions: { enableAi: false },
     });
     expect(gamePopular.compliance.valid).toBe(true);
-    // Ranking pages keep 16:9 livedoor.blogimg.jp illustration as lead og:image
-    expect(gamePopular.eyecatchSource).toBe('fallback-illustration');
-    expect(gamePopular.eyecatchUrl).toBe(fallbackUrl);
+    // Option A hybrid: #1 work Steam header as lead eyecatch + compact livedoor.blogimg.jp OGP fallback at bottom
+    expect(gamePopular.eyecatchSource).toBe('featured-game');
+    expect(gamePopular.eyecatchUrl).toContain('steamstatic.com');
     const firstGameImg = gamePopular.htmlBody.match(/<img\b[^>]*>/i);
     expect(firstGameImg?.[0]).toContain('ag-eyecatch-img');
-    expect(firstGameImg?.[0]).toContain(fallbackUrl);
-    expect(gamePopular.htmlBody).toContain('steamstatic.com');
+    expect(firstGameImg?.[0]).toContain('steamstatic.com');
+    expect(gamePopular.htmlBody).toContain('data-livedoor-ogp-fallback="1"');
+    expect(gamePopular.htmlBody).toContain(fallbackUrl);
     expect(gamePopular.htmlBody).toContain('data-ranking-tier="top3"');
-    expect(gamePopular.htmlBody.indexOf(fallbackUrl)).toBeLessThan(
+    expect(gamePopular.htmlBody.indexOf(gamePopular.eyecatchUrl!)).toBeLessThan(
       gamePopular.htmlBody.indexOf('valuecommerce.com/servlet/gifbanner'),
     );
+
+    const animeRankingA = await generateBlogArticle({
+      articleType: 'anime-composite-ranking',
+      asOfDateJst: '2026-12-27',
+      affiliateConfig: aff,
+      fallbackEyecatchUrl: fallbackUrl,
+      geminiOptions: { enableAi: false },
+    });
+    expect(animeRankingA.compliance.valid).toBe(true);
+    expect(animeRankingA.eyecatchSource).toBe('featured-anime');
+    expect(animeRankingA.eyecatchUrl).toContain('https://item-shopping.c.yimg.jp/');
+    const firstAnimeImg = animeRankingA.htmlBody.match(/<img\b[^>]*>/i);
+    expect(firstAnimeImg?.[0]).toContain('ag-eyecatch-img');
+    expect(firstAnimeImg?.[0]).toContain('item-shopping.c.yimg.jp');
+    expect(animeRankingA.htmlBody).toContain('data-livedoor-ogp-fallback="1"');
+    expect(animeRankingA.htmlBody).toContain(fallbackUrl);
+    expect(Buffer.byteLength(animeRankingA.htmlBody, 'utf8')).toBeLessThan(130000);
 
     const emptyBundle = loadEmptyAnimeGameBundle('2026-12-26T00:00:00Z');
     const fallbackArticle = await generateAnimeGameArticle({
