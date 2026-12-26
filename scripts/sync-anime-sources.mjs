@@ -407,22 +407,26 @@ async function fetchKitsuMetadataForTitle(title) {
   return null;
 }
 
-function collectCandidateAnimeTitles(sources, maxCount = 34) {
+function collectCandidateAnimeTitles(sources, maxCount = 56) {
   const targets = [];
   const seenKeys = new Set();
 
-  const push = (rawTitle) => {
+  const push = (rawTitle, allowAscii = false) => {
     if (targets.length >= maxCount) return;
-    if (typeof rawTitle !== 'string' || !/[\u3040-\u30ff\u3400-\u9fff]/.test(rawTitle)) return;
+    if (typeof rawTitle !== 'string') return;
+    if (!allowAscii && !/[\u3040-\u30ff\u3400-\u9fff]/.test(rawTitle)) return;
     if (WORK_PROFILE_SKIP_PATTERN.test(rawTitle)) return;
     const cleaned = extractCleanDisplayTitle(
       rawTitle.replace(/\s*(?:第\s*[\d一二三四五六七八九十百〇零]+\s*話|[\d一二三四五六七八九十百〇零]+話|#\d+|EP\.?\s*\d+)[\s\S]*$/i, ''),
-    ).replace(/[\s(（\[【]+$/g, '').trim();
-    const workKey = normalizeAnimeWorkKey(cleaned);
-    if (!cleaned || cleaned.length < 2 || cleaned.length > 48 || !workKey) return;
+    )
+      .replace(/[\s(（\[【]+$/g, '')
+      .trim();
+    const shortCleaned = cleaned.length > 48 ? cleaned.split(/\s+/)[0]?.slice(0, 48) || cleaned.slice(0, 48) : cleaned;
+    const workKey = normalizeAnimeWorkKey(shortCleaned);
+    if (!shortCleaned || shortCleaned.length < 2 || !workKey) return;
     if (seenKeys.has(workKey)) return;
     seenKeys.add(workKey);
-    targets.push({ workKey, title: cleaned });
+    targets.push({ workKey, title: shortCleaned });
   };
 
   for (const w of (sources.annict?.works ?? []).slice(0, 25)) {
@@ -441,7 +445,12 @@ function collectCandidateAnimeTitles(sources, maxCount = 34) {
   if ((sources.netflix?.japanTop10 ?? []).some((e) => /fool\s*night/i.test(e?.showTitle ?? ''))) {
     push('フールナイト');
   }
-  for (const b of [...(sources.syoboi?.todayTomorrow ?? []), ...(sources.syoboi?.highlights7Days ?? [])]) {
+  // Prioritize first 15 unique non-rerun broadcast slots so anime-vod-broadcast-guide has full metadata & PVs
+  for (const b of (sources.syoboi?.todayTomorrow ?? [])) {
+    if (b?.flagLabel === '再放送') continue;
+    push(b?.title, true);
+  }
+  for (const b of (sources.syoboi?.highlights7Days ?? [])) {
     if (b?.flagLabel === '再放送') continue;
     push(b?.title);
   }
@@ -485,7 +494,19 @@ async function syncOfficialTrailers(sources, workProfiles) {
   const nowMs = Date.now();
   const tasks = [];
 
-  for (const profile of profiles) {
+  // Prioritize profiles present in todayTomorrow so scheduled broadcast works always get oEmbed verified
+  const syoboiSetForOembed = new Set(
+    (sources.syoboi?.todayTomorrow ?? [])
+      .filter((b) => b?.title && b.flagLabel !== '再放送' && !WORK_PROFILE_SKIP_PATTERN.test(b.title))
+      .map((b) => normForTrailerMatch(b.title))
+      .filter((k) => k.length >= 2),
+  );
+  const profilesSorted = [...profiles].sort(
+    (a, b) =>
+      Number(syoboiSetForOembed.has(normForTrailerMatch(b?.title ?? ''))) -
+      Number(syoboiSetForOembed.has(normForTrailerMatch(a?.title ?? ''))),
+  );
+  for (const profile of profilesSorted) {
     if (!profile?.title) continue;
     const pNorm = normForTrailerMatch(profile.title);
     if (!pNorm || pNorm.length < 2) continue;
@@ -530,7 +551,7 @@ async function syncOfficialTrailers(sources, workProfiles) {
       continue;
     }
 
-    if (tasks.length < 28) {
+    if (tasks.length < 40) {
       tasks.push({ profile, candidateIds });
     }
   }
@@ -572,7 +593,7 @@ async function syncOfficialTrailers(sources, workProfiles) {
           failedCount += 1;
         }
       }),
-      120,
+      100,
     );
   }
 
@@ -581,9 +602,128 @@ async function syncOfficialTrailers(sources, workProfiles) {
   );
 }
 
+function cleanAniListSearchTerm(rawTitle) {
+  return String(rawTitle ?? '')
+    .replace(/[<>〈〉《》『』「」]/g, '')
+    .replace(/\(\s*\d{4}\s*\)|（\s*\d{4}\s*）/g, '')
+    .replace(/\s*[~〜～][^~〜～]{8,}[~〜～]\s*/g, '')
+    .replace(/\s*シーズン\s*\d+/gi, '')
+    .replace(/\s+高嶺の花[\s\S]*$/, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+async function enrichMissingTrailersFromAniList(sources, workProfiles) {
+  const flag = (process.env.ENABLE_ANILIST ?? '').trim().toLowerCase();
+  if (flag === '0' || flag === 'false') return;
+
+  const anilistWorks = Array.isArray(sources.anilist?.works) ? sources.anilist.works : [];
+  const syoboiNormSet = new Set(
+    (sources.syoboi?.todayTomorrow ?? [])
+      .filter((b) => b?.title && b.flagLabel !== '再放送' && !WORK_PROFILE_SKIP_PATTERN.test(b.title))
+      .map((b) => normForTrailerMatch(b.title))
+      .filter((k) => k.length >= 2),
+  );
+  const TTL_MS = 14 * 24 * 60 * 60 * 1000;
+  const nowMs = Date.now();
+
+  const targets = [];
+  const profilesList = Object.values(workProfiles);
+  // Prioritize scheduled broadcast titles first
+  profilesList.sort(
+    (a, b) =>
+      Number(syoboiNormSet.has(normForTrailerMatch(b?.title ?? ''))) -
+      Number(syoboiNormSet.has(normForTrailerMatch(a?.title ?? ''))),
+  );
+
+  for (const profile of profilesList) {
+    if (targets.length >= 22) break;
+    if (!profile?.title) continue;
+    const pNorm = normForTrailerMatch(profile.title);
+    if (!pNorm || pNorm.length < 2) continue;
+    const hasFreshTrailer =
+      profile.officialTrailer?.videoId &&
+      profile.officialTrailer.verifiedAt &&
+      nowMs - Date.parse(profile.officialTrailer.verifiedAt) <= TTL_MS;
+    if (hasFreshTrailer) continue;
+    const hasUncheckedYt =
+      profile.youtubeVideoId &&
+      /^[A-Za-z0-9_-]{11}$/.test(profile.youtubeVideoId) &&
+      profile.officialTrailer === undefined;
+    if (hasUncheckedYt) continue;
+    const alreadyInBatch = anilistWorks.some((w) => {
+      if (!w?.trailerYoutubeId || !w?.nativeTitle) return false;
+      const wNorm = normForTrailerMatch(w.nativeTitle);
+      return wNorm === pNorm || (wNorm.length >= 6 && pNorm.length >= 6 && (wNorm.startsWith(pNorm) || pNorm.startsWith(wNorm)));
+    });
+    if (alreadyInBatch) continue;
+    const searchTerm = cleanAniListSearchTerm(profile.title);
+    if (searchTerm.length < 2) continue;
+    targets.push({ profile, searchTerm, pNorm });
+  }
+
+  if (targets.length === 0) return;
+
+  const fields = targets
+    .map(
+      (t, i) =>
+        `m${i}: Page(page: 1, perPage: 1) { media(search: ${JSON.stringify(t.searchTerm)}, type: ANIME, isAdult: false) { id title { native } trailer { id site } episodes format status } }`,
+    )
+    .join('\n');
+  const query = `query {\n${fields}\n}`;
+
+  try {
+    const res = await fetchWithRetryBackoff('https://graphql.anilist.co', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify({ query }),
+      timeoutMs: 15000,
+      maxRetries: 1,
+    });
+    if (!res.ok) {
+      console.warn(`✗ AniList 放送予定PV補完スキップ: HTTP ${res.status}`);
+      return;
+    }
+    const json = await res.json();
+    let matched = 0;
+    for (let i = 0; i < targets.length; i += 1) {
+      const m = json?.data?.[`m${i}`]?.media?.[0];
+      if (!m) continue;
+      const { profile, pNorm } = targets[i];
+      const nNorm = normForTrailerMatch(m.title?.native ?? '');
+      const overlaps =
+        nNorm &&
+        (nNorm === pNorm ||
+          (nNorm.length >= 3 && pNorm.includes(nNorm)) ||
+          (pNorm.length >= 3 && nNorm.includes(pNorm)) ||
+          (nNorm.length >= 4 && pNorm.length >= 4 && nNorm.slice(0, 4) === pNorm.slice(0, 4)));
+      if (!overlaps) continue;
+      if (
+        /^youtube$/i.test(String(m.trailer?.site ?? '')) &&
+        /^[A-Za-z0-9_-]{11}$/.test(String(m.trailer?.id ?? '').trim())
+      ) {
+        profile.youtubeVideoId = String(m.trailer.id).trim();
+        matched += 1;
+      }
+      if (!profile.episodeCount && typeof m.episodes === 'number' && m.episodes > 0) {
+        profile.episodeCount = m.episodes;
+      }
+      if (!profile.subtype && typeof m.format === 'string' && m.format.trim()) {
+        profile.subtype = m.format === 'MOVIE' ? 'movie' : m.format;
+      }
+    }
+    console.log(`✓ AniList 放送予定PV補完 (1 POST): 検索=${targets.length}件 / 動画ID取得=${matched}件`);
+  } catch (err) {
+    console.warn(`✗ AniList 放送予定PV補完失敗: ${err instanceof Error ? err.message : String(err)}`);
+  }
+}
+
 async function syncWorkProfiles(sources, prevProfiles = {}) {
   const merged = { ...(prevProfiles && typeof prevProfiles === 'object' ? prevProfiles : {}) };
-  const candidates = collectCandidateAnimeTitles(sources, 34);
+  const candidates = collectCandidateAnimeTitles(sources, 56);
   const nowMs = Date.now();
   const toFetch = [];
 
@@ -601,7 +741,7 @@ async function syncWorkProfiles(sources, prevProfiles = {}) {
     }
   }
 
-  const batch = FORCE_REFRESH_PROFILES ? toFetch.slice(0, 34) : toFetch.slice(0, 22);
+  const batch = FORCE_REFRESH_PROFILES ? toFetch.slice(0, 48) : toFetch.slice(0, 26);
   let wikiHits = 0;
   let kitsuHits = 0;
 
@@ -655,6 +795,11 @@ const [annict, syoboi, netflix, niconico, kitsu, anilist, youtubePvCache] = awai
 const workProfiles = await syncWorkProfiles(
   { annict, syoboi, netflix, niconico, kitsu, anilist, youtubePvCache },
   prev.workProfiles ?? {},
+);
+
+await enrichMissingTrailersFromAniList(
+  { annict, syoboi, netflix, niconico, kitsu, anilist, youtubePvCache },
+  workProfiles,
 );
 
 await syncOfficialTrailers(

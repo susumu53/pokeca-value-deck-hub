@@ -1,7 +1,7 @@
 {
-  "fetchedAt": "2026-12-26T20:01:01.150Z",
+  "fetchedAt": "2026-12-26T20:34:41.983Z",
   "annict": {
-    "status": "ok",
+    "status": "skipped-no-token",
     "season": "2026-autumn",
     "works": [
       {
@@ -338,7 +338,7 @@
   },
   "syoboi": {
     "status": "ok",
-    "fetchedAt": "2026-12-26T20:01:01.150Z",
+    "fetchedAt": "2026-12-26T20:34:41.983Z",
     "todayTomorrow": [
       {
         "title": "<物語>シリーズ セカンドシーズン",
@@ -660,7 +660,7 @@
     "highlights7Days": []
   },
   "netflix": {
-    "status": "ok",
+    "status": "partial",
     "latestWeek": "2026-12-20",
     "japanTop10": [
       {
@@ -979,7 +979,8 @@
         "weeklyViews": 2100000,
         "cumulativeWeeksInTop10": 1
       }
-    ]
+    ],
+    "error": "japan: The operation was aborted due to timeout"
   },
   "niconico": {
     "status": "ok",
@@ -1382,15 +1383,6 @@
         "slug": "hunter-x-hunter-2011"
       },
       {
-        "id": "3936",
-        "canonicalTitle": "Fullmetal Alchemist: Brotherhood",
-        "japaneseTitle": "鋼の錬金術師 FULLMETAL ALCHEMIST",
-        "averageRating": 83.06,
-        "userCount": 423843,
-        "subtype": "TV",
-        "slug": "fullmetal-alchemist-brotherhood"
-      },
-      {
         "id": "49877",
         "canonicalTitle": "Seitokai ni mo Ana wa Aru!",
         "japaneseTitle": "生徒会にも穴はある！",
@@ -1398,6 +1390,15 @@
         "userCount": 998,
         "subtype": "TV",
         "slug": "seitokai-ni-mo-ana-wa-aru"
+      },
+      {
+        "id": "3936",
+        "canonicalTitle": "Fullmetal Alchemist: Brotherhood",
+        "japaneseTitle": "鋼の錬金術師 FULLMETAL ALCHEMIST",
+        "averageRating": 83.06,
+        "userCount": 423843,
+        "subtype": "TV",
+        "slug": "fullmetal-alchemist-brotherhood"
       },
       {
         "id": "41370",
@@ -1660,7 +1661,7 @@
         "englishTitle": "Witch on the Holy Night",
         "averageScore": 78,
         "popularity": 46553,
-        "trending": 1,
+        "trending": 3,
         "episodes": 1,
         "format": "MOVIE",
         "status": "FINISHED",
@@ -2491,7 +2492,7 @@
         "romajiTitle": "Takopii no Genzai: Arigatou, Mata Ashita",
         "averageScore": 75,
         "popularity": 6954,
-        "trending": 0,
+        "trending": 1,
         "episodes": 1,
         "format": "MOVIE",
         "status": "FINISHED",
@@ -2525,7 +2526,7 @@
         "englishTitle": "VERTEX FORCE",
         "averageScore": 54,
         "popularity": 5668,
-        "trending": 1,
+        "trending": 0,
         "episodes": 12,
         "format": "TV",
         "status": "FINISHED",
@@ -2607,7 +2608,7 @@
         "romajiTitle": "Girls und Panzer: Saishuushou 5",
         "averageScore": 73,
         "popularity": 4431,
-        "trending": 1,
+        "trending": 0,
         "episodes": 1,
         "format": "MOVIE",
         "status": "FINISHED",
@@ -2780,7 +2781,7 @@
         "channelTitle": "アニプレックス チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T16:00:11+00:00",
-        "fetchedAt": "2026-12-26T20:01:01.150Z",
+        "fetchedAt": "2026-12-26T20:34:41.983Z",
         "matchedTitle": "生徒会にも穴はある!"
       },
       {
@@ -2789,7 +2790,7 @@
         "channelTitle": "アニプレックス チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T15:59:26+00:00",
-        "fetchedAt": "2026-12-26T20:01:01.150Z",
+        "fetchedAt": "2026-12-26T20:34:41.983Z",
         "matchedTitle": "生徒会にも穴はある!"
       },
       {
@@ -2798,7 +2799,7 @@
         "channelTitle": "ジャンプチャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T11:00:11+00:00",
-        "fetchedAt": "2026-12-26T20:01:01.150Z",
+        "fetchedAt": "2026-12-26T20:34:41.983Z",
         "matchedTitle": "テニスの王子様"
       },
       {
@@ -2807,7 +2808,7 @@
         "channelTitle": "KADOKAWAanime",
         "viewCount": null,
         "publishedAt": "2026-12-26T09:00:37+00:00",
-        "fetchedAt": "2026-12-26T20:01:01.150Z",
+        "fetchedAt": "2026-12-26T20:34:41.983Z",
         "matchedTitle": "世界最高の暗殺者、異世界貴族に転生する Season2"
       },
       {
@@ -2816,7 +2817,7 @@
         "channelTitle": "アニプレックス チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T09:00:36+00:00",
-        "fetchedAt": "2026-12-26T20:01:01.150Z",
+        "fetchedAt": "2026-12-26T20:34:41.983Z",
         "matchedTitle": "帰還者の魔法は特別です"
       },
       {
@@ -2825,7 +2826,7 @@
         "channelTitle": "KADOKAWAanime",
         "viewCount": null,
         "publishedAt": "2026-12-26T09:00:33+00:00",
-        "fetchedAt": "2026-12-26T20:01:01.150Z",
+        "fetchedAt": "2026-12-26T20:34:41.983Z",
         "matchedTitle": "世界最高の暗殺者、異世界貴族に転生する Season2"
       },
       {
@@ -2834,7 +2835,7 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T09:00:30+00:00",
-        "fetchedAt": "2026-12-26T20:01:01.150Z",
+        "fetchedAt": "2026-12-26T20:34:41.983Z",
         "matchedTitle": "僕のヒーローアカデミア"
       },
       {
@@ -2843,7 +2844,7 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T09:00:28+00:00",
-        "fetchedAt": "2026-12-26T20:01:01.150Z",
+        "fetchedAt": "2026-12-26T20:34:41.983Z",
         "matchedTitle": "ファントムバスターズ"
       },
       {
@@ -2852,7 +2853,7 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T09:00:22+00:00",
-        "fetchedAt": "2026-12-26T20:01:01.150Z"
+        "fetchedAt": "2026-12-26T20:34:41.983Z"
       },
       {
         "videoId": "Y3MkMuGelgQ",
@@ -2860,7 +2861,7 @@
         "channelTitle": "ぽにきゃん-Anime PONY CANYON",
         "viewCount": null,
         "publishedAt": "2026-12-26T06:00:28+00:00",
-        "fetchedAt": "2026-12-26T20:01:01.150Z"
+        "fetchedAt": "2026-12-26T20:34:41.983Z"
       },
       {
         "videoId": "eWzsQL1y7HA",
@@ -2868,7 +2869,7 @@
         "channelTitle": "ぽにきゃん-Anime PONY CANYON",
         "viewCount": null,
         "publishedAt": "2026-12-26T06:00:27+00:00",
-        "fetchedAt": "2026-12-26T20:01:01.150Z"
+        "fetchedAt": "2026-12-26T20:34:41.983Z"
       },
       {
         "videoId": "bo1_6riKBII",
@@ -2876,7 +2877,7 @@
         "channelTitle": "KADOKAWAanime",
         "viewCount": null,
         "publishedAt": "2026-12-26T03:00:26+00:00",
-        "fetchedAt": "2026-12-26T20:01:01.150Z",
+        "fetchedAt": "2026-12-26T20:34:41.983Z",
         "matchedTitle": "弱気MAX令嬢なのに、辣腕婚約者様の賭けに乗ってしまった"
       },
       {
@@ -2885,7 +2886,7 @@
         "channelTitle": "アニプレックス チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T03:00:11+00:00",
-        "fetchedAt": "2026-12-26T20:01:01.150Z",
+        "fetchedAt": "2026-12-26T20:34:41.983Z",
         "matchedTitle": "バーテックスフォース"
       },
       {
@@ -2894,7 +2895,7 @@
         "channelTitle": "アニプレックス チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T00:00:27+00:00",
-        "fetchedAt": "2026-12-26T20:01:01.150Z",
+        "fetchedAt": "2026-12-26T20:34:41.983Z",
         "matchedTitle": "バーテックスフォース"
       },
       {
@@ -2903,7 +2904,7 @@
         "channelTitle": "アニプレックス チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T13:00:03+00:00",
-        "fetchedAt": "2026-12-26T20:01:01.150Z",
+        "fetchedAt": "2026-12-26T20:34:41.983Z",
         "matchedTitle": "バーテックスフォース"
       },
       {
@@ -2912,7 +2913,7 @@
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T12:00:21+00:00",
-        "fetchedAt": "2026-12-26T20:01:01.150Z"
+        "fetchedAt": "2026-12-26T20:34:41.983Z"
       },
       {
         "videoId": "ucd6ao6jtXU",
@@ -2929,7 +2930,7 @@
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T11:00:33+00:00",
-        "fetchedAt": "2026-12-26T20:01:01.150Z"
+        "fetchedAt": "2026-12-26T20:34:41.983Z"
       },
       {
         "videoId": "-5M7W2-xibM",
@@ -2937,7 +2938,7 @@
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T11:00:30+00:00",
-        "fetchedAt": "2026-12-26T20:01:01.150Z",
+        "fetchedAt": "2026-12-26T20:34:41.983Z",
         "matchedTitle": "地雷なんですか?地原さん"
       },
       {
@@ -2973,7 +2974,7 @@
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T11:00:09+00:00",
-        "fetchedAt": "2026-12-26T20:01:01.150Z"
+        "fetchedAt": "2026-12-26T20:34:41.983Z"
       },
       {
         "videoId": "I2X_A0okLMs",
@@ -2981,7 +2982,7 @@
         "channelTitle": "ジャンプチャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T11:00:07+00:00",
-        "fetchedAt": "2026-12-26T20:01:01.150Z",
+        "fetchedAt": "2026-12-26T20:34:41.983Z",
         "matchedTitle": "HUNTER×HUNTER"
       },
       {
@@ -2990,7 +2991,7 @@
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T11:00:06+00:00",
-        "fetchedAt": "2026-12-26T20:01:01.150Z"
+        "fetchedAt": "2026-12-26T20:34:41.983Z"
       },
       {
         "videoId": "I8NVOkFLJnw",
@@ -2998,7 +2999,7 @@
         "channelTitle": "KADOKAWAanime",
         "viewCount": null,
         "publishedAt": "2026-12-25T10:45:22+00:00",
-        "fetchedAt": "2026-12-26T20:01:01.150Z",
+        "fetchedAt": "2026-12-26T20:34:41.983Z",
         "matchedTitle": "死亡遊戯で飯を食う。"
       },
       {
@@ -3016,7 +3017,7 @@
         "channelTitle": "KADOKAWAanime",
         "viewCount": null,
         "publishedAt": "2026-12-25T10:00:20+00:00",
-        "fetchedAt": "2026-12-26T20:01:01.150Z",
+        "fetchedAt": "2026-12-26T20:34:41.983Z",
         "matchedTitle": "千歳くんはラムネ瓶のなか"
       },
       {
@@ -3061,7 +3062,7 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T09:00:23+00:00",
-        "fetchedAt": "2026-12-26T20:01:01.150Z",
+        "fetchedAt": "2026-12-26T20:34:41.983Z",
         "matchedTitle": "ファントムバスターズ"
       },
       {
@@ -3078,7 +3079,7 @@
         "channelTitle": "KADOKAWAanime",
         "viewCount": null,
         "publishedAt": "2026-12-25T09:00:12+00:00",
-        "fetchedAt": "2026-12-26T20:01:01.150Z",
+        "fetchedAt": "2026-12-26T20:34:41.983Z",
         "matchedTitle": "茉莉花官吏伝"
       },
       {
@@ -3096,7 +3097,7 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T09:00:03+00:00",
-        "fetchedAt": "2026-12-26T20:01:01.150Z",
+        "fetchedAt": "2026-12-26T20:34:41.983Z",
         "matchedTitle": "薬屋のひとりごと"
       },
       {
@@ -3114,7 +3115,7 @@
         "channelTitle": "ぽにきゃん-Anime PONY CANYON",
         "viewCount": null,
         "publishedAt": "2026-12-25T06:00:24+00:00",
-        "fetchedAt": "2026-12-26T20:01:01.150Z"
+        "fetchedAt": "2026-12-26T20:34:41.983Z"
       },
       {
         "videoId": "Z_TCIlhOtZ4",
@@ -3122,7 +3123,7 @@
         "channelTitle": "ぽにきゃん-Anime PONY CANYON",
         "viewCount": null,
         "publishedAt": "2026-12-25T06:00:01+00:00",
-        "fetchedAt": "2026-12-26T20:01:01.150Z"
+        "fetchedAt": "2026-12-26T20:34:41.983Z"
       },
       {
         "videoId": "8_ep1gseZgQ",
@@ -3139,7 +3140,7 @@
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T03:44:05+00:00",
-        "fetchedAt": "2026-12-26T20:01:01.150Z",
+        "fetchedAt": "2026-12-26T20:34:41.983Z",
         "matchedTitle": "地雷なんですか?地原さん"
       },
       {
@@ -3148,7 +3149,7 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T03:43:25+00:00",
-        "fetchedAt": "2026-12-26T20:01:01.150Z"
+        "fetchedAt": "2026-12-26T20:34:41.983Z"
       },
       {
         "videoId": "bCXgpEZl98Y",
@@ -3234,7 +3235,7 @@
         "channelTitle": "ジャンプチャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-24T11:00:09+00:00",
-        "fetchedAt": "2026-12-26T20:01:01.150Z",
+        "fetchedAt": "2026-12-26T20:34:41.983Z",
         "matchedTitle": "アイシールド21"
       },
       {
@@ -3243,7 +3244,7 @@
         "channelTitle": "ジャンプチャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-24T11:00:07+00:00",
-        "fetchedAt": "2026-12-26T20:01:01.150Z",
+        "fetchedAt": "2026-12-26T20:34:41.983Z",
         "matchedTitle": "呪術廻戦"
       },
       {
@@ -3496,7 +3497,14 @@
       "subtype": "TV",
       "averageRating": 80.45,
       "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E5%AE%87%E5%AE%99%E5%85%84%E5%BC%9F",
-      "fetchedAt": "2026-12-25T22:21:57.190Z"
+      "fetchedAt": "2026-12-25T22:21:57.190Z",
+      "youtubeVideoId": "HMm725pwSp8",
+      "officialTrailer": {
+        "videoId": "HMm725pwSp8",
+        "title": "アニメ「宇宙兄弟」PV",
+        "channelName": "KODANSHA　Books＆Comics",
+        "verifiedAt": "2026-12-26T20:33:24.412Z"
+      }
     },
     "ポプテピピック": {
       "workKey": "ポプテピピック",
@@ -3524,13 +3532,20 @@
         "冒険",
         "アクション"
       ],
-      "episodeCount": null,
+      "episodeCount": 25,
       "status": "tba",
       "startDate": null,
       "subtype": "TV",
       "averageRating": null,
       "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E6%9C%88%E3%81%8C%E5%B0%8E%E3%81%8F%E7%95%B0%E4%B8%96%E7%95%8C%E9%81%93%E4%B8%AD",
-      "fetchedAt": "2026-12-25T22:21:57.190Z"
+      "fetchedAt": "2026-12-25T22:21:57.190Z",
+      "youtubeVideoId": "bJaTrqUGXXU",
+      "officialTrailer": {
+        "videoId": "bJaTrqUGXXU",
+        "title": "TVアニメ『月が導く異世界道中　第二幕』第2弾PV｜2024年1月8日（月）放送開始！",
+        "channelName": "MBS Animation 公式チャンネル",
+        "verifiedAt": "2026-12-26T20:34:41.983Z"
+      }
     },
     "銀魂": {
       "workKey": "銀魂",
@@ -3566,7 +3581,14 @@
       "subtype": "TV",
       "averageRating": 77.62,
       "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E3%81%A8%E3%81%82%E3%82%8B%E7%A7%91%E5%AD%A6%E3%81%AE%E8%B6%85%E9%9B%BB%E7%A3%81%E7%A0%B2",
-      "fetchedAt": "2026-12-25T22:21:57.190Z"
+      "fetchedAt": "2026-12-25T22:21:57.190Z",
+      "youtubeVideoId": "rIDa2o3bGlY",
+      "officialTrailer": {
+        "videoId": "rIDa2o3bGlY",
+        "title": "A Certain Scientific Railgun - Available Now on DVD - Trailer",
+        "channelName": "Crunchyroll Dubs",
+        "verifiedAt": "2026-12-26T20:34:41.983Z"
+      }
     },
     "よわよわ先生": {
       "workKey": "よわよわ先生",
@@ -3583,7 +3605,14 @@
       "subtype": "TV",
       "averageRating": 72.38,
       "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E3%82%88%E3%82%8F%E3%82%88%E3%82%8F%E5%85%88%E7%94%9F",
-      "fetchedAt": "2026-12-25T22:21:57.190Z"
+      "fetchedAt": "2026-12-25T22:21:57.190Z",
+      "youtubeVideoId": "UfkutRs8RHM",
+      "officialTrailer": {
+        "videoId": "UfkutRs8RHM",
+        "title": "TVアニメ「よわよわ先生」本PV ｜ 4月11日(土)放送スタート！",
+        "channelName": "日活アニメチャンネル",
+        "verifiedAt": "2026-12-26T20:34:41.983Z"
+      }
     },
     "reゼロから始める異世界生活": {
       "workKey": "reゼロから始める異世界生活",
@@ -3601,7 +3630,14 @@
       "subtype": "TV",
       "averageRating": 83.98,
       "wikipediaUrl": "https://ja.wikipedia.org/wiki/Re%3A%E3%82%BC%E3%83%AD%E3%81%8B%E3%82%89%E5%A7%8B%E3%82%81%E3%82%8B%E7%95%B0%E4%B8%96%E7%95%8C%E7%94%9F%E6%B4%BB",
-      "fetchedAt": "2026-12-25T22:21:57.190Z"
+      "fetchedAt": "2026-12-25T22:21:57.190Z",
+      "youtubeVideoId": "vFfXjuVA1Jk",
+      "officialTrailer": {
+        "videoId": "vFfXjuVA1Jk",
+        "title": "【TVアニメ化決定】「Re:ゼロから始める異世界生活」特報PV",
+        "channelName": "mediafactory",
+        "verifiedAt": "2026-12-26T20:34:41.983Z"
+      }
     },
     "ダクサモナとデキている": {
       "workKey": "ダクサモナとデキている",
@@ -3643,7 +3679,14 @@
       "subtype": "TV",
       "averageRating": 88.88,
       "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E8%91%AC%E9%80%81%E3%81%AE%E3%83%95%E3%83%AA%E3%83%BC%E3%83%AC%E3%83%B3",
-      "fetchedAt": "2026-12-26T11:29:05.469Z"
+      "fetchedAt": "2026-12-26T11:29:05.469Z",
+      "youtubeVideoId": "tR8YH0G67Rk",
+      "officialTrailer": {
+        "videoId": "tR8YH0G67Rk",
+        "title": "『葬送のフリーレン』本PV／OP:「勇者」YOASOBI   ED:「Anytime Anywhere」milet",
+        "channelName": "TOHO animation チャンネル",
+        "verifiedAt": "2026-12-26T20:34:41.983Z"
+      }
     },
     "無職転生": {
       "workKey": "無職転生",
@@ -3661,7 +3704,14 @@
       "subtype": "TV",
       "averageRating": 82.22,
       "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E7%84%A1%E8%81%B7%E8%BB%A2%E7%94%9F_%E3%80%9C%E7%95%B0%E4%B8%96%E7%95%8C%E8%A1%8C%E3%81%A3%E3%81%9F%E3%82%89%E6%9C%AC%E6%B0%97%E3%81%A0%E3%81%99%E3%80%9C",
-      "fetchedAt": "2026-12-26T11:29:05.469Z"
+      "fetchedAt": "2026-12-26T11:29:05.469Z",
+      "youtubeVideoId": "JoS7Z8MCD6E",
+      "officialTrailer": {
+        "videoId": "JoS7Z8MCD6E",
+        "title": "TVアニメ『無職転生 ～異世界行ったら本気だす～』PV第3弾／2021年1月10日放送開始・毎週日曜24:00TOKYO MXほか",
+        "channelName": "TOHO animation チャンネル",
+        "verifiedAt": "2026-12-26T20:34:41.983Z"
+      }
     },
     "東島丹三郎は仮面ライダになりたい": {
       "workKey": "東島丹三郎は仮面ライダになりたい",
@@ -3713,7 +3763,14 @@
       "subtype": "TV",
       "averageRating": 75.79,
       "wikipediaUrl": null,
-      "fetchedAt": "2026-12-26T11:29:05.469Z"
+      "fetchedAt": "2026-12-26T11:29:05.469Z",
+      "youtubeVideoId": "nS0ico6na_U",
+      "officialTrailer": {
+        "videoId": "nS0ico6na_U",
+        "title": "Pokémon: Indigo League, Season 1 on Blu-ray - Official English Trailer",
+        "channelName": "vizmedia",
+        "verifiedAt": "2026-12-26T20:33:24.412Z"
+      }
     },
     "ダンジョン飯": {
       "workKey": "ダンジョン飯",
@@ -4017,7 +4074,9 @@
       "subtype": "TV",
       "averageRating": 58.2,
       "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E7%BE%A9%E9%A2%A8%E5%A0%82%E3%80%85_%E7%9B%B4%E6%B1%9F%E5%85%BC%E7%B6%9A_-%E5%89%8D%E7%94%B0%E6%85%B6%E6%AC%A1%E6%9C%88%E8%AA%9E%E3%82%8A-",
-      "fetchedAt": "2026-12-26T12:14:16.157Z"
+      "fetchedAt": "2026-12-26T12:14:16.157Z",
+      "youtubeVideoId": "_VtYtpLIVF8",
+      "officialTrailer": null
     },
     "転生した大聖女は、聖女であることをひた隠す": {
       "workKey": "転生した大聖女は、聖女であることをひた隠す",
@@ -4332,7 +4391,14 @@
       "subtype": "TV",
       "averageRating": null,
       "wikipediaUrl": null,
-      "fetchedAt": "2026-12-26T16:48:45.234Z"
+      "fetchedAt": "2026-12-26T16:48:45.234Z",
+      "youtubeVideoId": "4iOFqQ1E4Mo",
+      "officialTrailer": {
+        "videoId": "4iOFqQ1E4Mo",
+        "title": "TVアニメ『しろたん』本PV｜2026年10月より毎週土曜ごご４時29分放送開始！",
+        "channelName": "TVアニメ『しろたん』",
+        "verifiedAt": "2026-12-26T20:33:24.412Z"
+      }
     },
     "ちびゴジラの逆襲": {
       "workKey": "ちびゴジラの逆襲",
@@ -4349,7 +4415,14 @@
       "subtype": "TV",
       "averageRating": null,
       "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E3%81%A1%E3%81%B3%E3%82%B4%E3%82%B8%E3%83%A9",
-      "fetchedAt": "2026-12-26T16:48:45.234Z"
+      "fetchedAt": "2026-12-26T16:48:45.234Z",
+      "youtubeVideoId": "hpds-R888Vo",
+      "officialTrailer": {
+        "videoId": "hpds-R888Vo",
+        "title": "TVアニメ『ちびゴジラの逆襲』本予告／2023年4月1日(土)朝7時より放送開始",
+        "channelName": "ちびゴジラ公式チャンネル Chibi Godzilla channel",
+        "verifiedAt": "2026-12-26T20:33:24.412Z"
+      }
     },
     "ギャビのドルハウス": {
       "workKey": "ギャビのドルハウス",
@@ -4635,7 +4708,12 @@
       "averageRating": 74.87,
       "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E4%B8%96%E7%95%8C%E6%9C%80%E5%BC%B7%E3%81%AE%E9%AD%94%E5%A5%B3%E3%80%81%E5%A7%8B%E3%82%81%E3%81%BE%E3%81%97%E3%81%9F_%E3%80%9C%E7%A7%81%E3%81%A0%E3%81%91%E3%80%8E%E6%94%BB%E7%95%A5%E3%82%B5%E3%82%A4%E3%83%88%E3%80%8F%E3%82%92%E8%A6%8B%E3%82%8C%E3%82%8B%E4%B8%96%E7%95%8C%E3%81%A7%E8%87%AA%E7%94%B1%E3%81%AB%E7%94%9F%E3%81%8D%E3%81%BE%E3%81%99%E3%80%9C",
       "youtubeVideoId": null,
-      "officialTrailer": null,
+      "officialTrailer": {
+        "videoId": "snJZD9vxfHY",
+        "title": "【速報】TVアニメ「世界最強の魔女、始めました」本PV公開｜10月7日(水)より放送開始！",
+        "channelName": "ぽにきゃん-Anime PONY CANYON",
+        "verifiedAt": "2026-12-26T20:33:24.412Z"
+      },
       "fetchedAt": "2026-12-26T20:01:01.150Z"
     },
     "転生貴族、鑑定スキルで成り上がる": {
@@ -4655,7 +4733,12 @@
       "averageRating": 71.73,
       "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E8%BB%A2%E7%94%9F%E8%B2%B4%E6%97%8F%E3%80%81%E9%91%91%E5%AE%9A%E3%82%B9%E3%82%AD%E3%83%AB%E3%81%A7%E6%88%90%E3%82%8A%E4%B8%8A%E3%81%8C%E3%82%8B_%E3%80%9C%E5%BC%B1%E5%B0%8F%E9%A0%98%E5%9C%B0%E3%82%92%E5%8F%97%E3%81%91%E7%B6%99%E3%81%84%E3%81%A0%E3%81%AE%E3%81%A7%E3%80%81%E5%84%AA%E7%A7%80%E3%81%AA%E4%BA%BA%E6%9D%90%E3%82%92%E5%A2%97%E3%82%84%E3%81%97%E3%81%A6%E3%81%84%E3%81%9F%E3%82%89%E3%80%81%E6%9C%80%E5%BC%B7%E9%A0%98%E5%9C%B0%E3%81%AB%E3%81%AA%E3%81%A3%E3%81%A6%E3%81%9F%E3%80%9C",
       "youtubeVideoId": "3-sXWlVc6ds",
-      "officialTrailer": null,
+      "officialTrailer": {
+        "videoId": "8_Lxr7vO9l0",
+        "title": "『転生貴族、鑑定スキルで成り上がる 第3期』PV第2弾【2026年9月27日より放送開始！】",
+        "channelName": "isekai channel @バンダイナムコフィルムワークス",
+        "verifiedAt": "2026-12-26T20:33:24.412Z"
+      },
       "fetchedAt": "2026-12-26T20:01:01.150Z"
     },
     "佐々木とピちゃん": {
@@ -4675,7 +4758,12 @@
       "averageRating": 69.96,
       "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E4%BD%90%E3%80%85%E6%9C%A8%E3%81%A8%E3%83%94%E3%83%BC%E3%81%A1%E3%82%83%E3%82%93",
       "youtubeVideoId": "le6HaYq2UTk",
-      "officialTrailer": null,
+      "officialTrailer": {
+        "videoId": "gY0hpk9E7p8",
+        "title": "【10月7日23:00から初回1時間SP】TVアニメ「佐々木とピーちゃん」Season2メインPV",
+        "channelName": "KADOKAWAanime",
+        "verifiedAt": "2026-12-26T20:33:24.412Z"
+      },
       "fetchedAt": "2026-12-26T20:01:01.150Z"
     },
     "ホタルの嫁入り": {
@@ -4694,7 +4782,12 @@
       "averageRating": 78.26,
       "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E3%83%9B%E3%82%BF%E3%83%AB%E3%81%AE%E5%AB%81%E5%85%A5%E3%82%8A",
       "youtubeVideoId": "kLfQNqd_NA0",
-      "officialTrailer": null,
+      "officialTrailer": {
+        "videoId": "Ex9LrBK-7hk",
+        "title": "TVアニメ「ホタルの嫁入り」本PV",
+        "channelName": "【フジテレビ】アニメ公式チャンネル",
+        "verifiedAt": "2026-12-26T20:33:24.412Z"
+      },
       "fetchedAt": "2026-12-26T20:01:01.150Z"
     },
     "魔法少女育成計画restart": {
@@ -4714,7 +4807,12 @@
       "averageRating": null,
       "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E9%AD%94%E6%B3%95%E5%B0%91%E5%A5%B3%E8%82%B2%E6%88%90%E8%A8%88%E7%94%BB",
       "youtubeVideoId": "-PX7FqZ55tE",
-      "officialTrailer": null,
+      "officialTrailer": {
+        "videoId": "34ubb-j0kbI",
+        "title": "TVアニメ「魔法少女育成計画restart」PV第1弾／2026年放送予定",
+        "channelName": "TVアニメ「魔法少女育成計画restart」公式チャンネル",
+        "verifiedAt": "2026-12-26T20:33:24.412Z"
+      },
       "fetchedAt": "2026-12-26T20:01:01.150Z"
     },
     "〈物語〉シリズオフ&モンスタシズン業物語かれんオウガ": {
@@ -4733,7 +4831,12 @@
       "averageRating": 84.27,
       "wikipediaUrl": null,
       "youtubeVideoId": "LfbSFeWG9NY",
-      "officialTrailer": null,
+      "officialTrailer": {
+        "videoId": "LfbSFeWG9NY",
+        "title": "『〈物語〉シリーズ オフ＆モンスターシーズン』愚物語＆撫物語 PV",
+        "channelName": "アニプレックス チャンネル",
+        "verifiedAt": "2026-12-26T20:33:24.412Z"
+      },
       "fetchedAt": "2026-12-26T20:01:01.150Z"
     },
     "てつりょmeetwith鉄道むすめ": {
@@ -4750,7 +4853,12 @@
       "averageRating": null,
       "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E9%89%84%E9%81%93%E3%82%80%E3%81%99%E3%82%81",
       "youtubeVideoId": null,
-      "officialTrailer": null,
+      "officialTrailer": {
+        "videoId": "GixEiC7k9_4",
+        "title": "【てつりょー！】TVアニメ『てつりょー！meet with 鉄道むすめ』PV第2弾",
+        "channelName": "ぽにきゃん-Anime PONY CANYON",
+        "verifiedAt": "2026-12-26T20:33:24.412Z"
+      },
       "fetchedAt": "2026-12-26T20:01:01.150Z"
     },
     "マジカル★エクスプロラ": {
@@ -4770,7 +4878,12 @@
       "averageRating": 73.5,
       "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E3%83%9E%E3%82%B8%E3%82%AB%E3%83%AB%E2%98%85%E3%82%A8%E3%82%AF%E3%82%B9%E3%83%97%E3%83%AD%E3%83%BC%E3%83%A9%E3%83%BC_%E3%82%A8%E3%83%AD%E3%82%B2%E3%81%AE%E5%8F%8B%E4%BA%BA%E3%82%AD%E3%83%A3%E3%83%A9%E3%81%AB%E8%BB%A2%E7%94%9F%E3%81%97%E3%81%9F%E3%81%91%E3%81%A9%E3%80%81%E3%82%B2%E3%83%BC%E3%83%A0%E7%9F%A5%E8%AD%98%E4%BD%BF%E3%81%A3%E3%81%A6%E8%87%AA%E7%94%B1%E3%81%AB%E7%94%9F%E3%81%8D%E3%82%8B",
       "youtubeVideoId": "XqrBfyUNYZs",
-      "officialTrailer": null,
+      "officialTrailer": {
+        "videoId": "rMWDXrCP1-U",
+        "title": "TVアニメ「マジカル★エクスプローラー」第13話 | 美少女ゲームあるあるWEB予告（ナレーション：レイザーラモンRG）",
+        "channelName": "アニプレックス チャンネル",
+        "verifiedAt": "2026-12-26T20:33:24.412Z"
+      },
       "fetchedAt": "2026-12-26T20:01:01.150Z"
     },
     "劇場版ソドアトオンラインプログレッシブ冥き夕闇のスケルツォ": {
@@ -4790,8 +4903,288 @@
       "averageRating": 77.14,
       "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E3%82%BD%E3%83%BC%E3%83%89%E3%82%A2%E3%83%BC%E3%83%88%E3%83%BB%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3_(%E3%82%A2%E3%83%8B%E3%83%A1)",
       "youtubeVideoId": "VNxxReVeVDI",
-      "officialTrailer": null,
+      "officialTrailer": {
+        "videoId": "VNxxReVeVDI",
+        "title": "Sword Art Online The Movie -Ordinal Scale- Trailer 2",
+        "channelName": "Aniplex USA",
+        "verifiedAt": "2026-12-26T20:33:24.412Z"
+      },
       "fetchedAt": "2026-12-26T20:01:01.150Z"
+    },
+    "僕らが選んだベストアドベンチャ": {
+      "workKey": "僕らが選んだベストアドベンチャ",
+      "title": "僕らが選んだベストアドベンチャー",
+      "jaSummary": "2026年10月4日からフジテレビ他で放送されている。その投票結果をもとにしたベストエピソードセレクト放送を実施。一部、作品の担当声優が選んだエピソードも放送される。リマスター版として放送され、画面アスペクト比は『ドラゴンボール改』と同じ16:9に変更された。",
+      "genres": [],
+      "episodeCount": null,
+      "status": null,
+      "startDate": null,
+      "subtype": null,
+      "averageRating": null,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E5%83%95%E3%82%89%E3%81%8C%E9%81%B8%E3%82%93%E3%81%A0%E3%83%99%E3%82%B9%E3%83%88%E3%82%A2%E3%83%89%E3%83%99%E3%83%B3%E3%83%81%E3%83%A3%E3%83%BC",
+      "youtubeVideoId": null,
+      "officialTrailer": null,
+      "fetchedAt": "2026-12-26T20:33:24.412Z"
+    },
+    "転生したらスライムだった件": {
+      "workKey": "転生したらスライムだった件",
+      "title": "転生したらスライムだった件",
+      "jaSummary": "作者の伏瀬が「小説家になろう」で連載していたWEB小説が関連全作品のベースになっている。同じく「小説家になろう」で人気のあった作品「オーバーロード」から多大な影響を受けていることを、伏瀬は明かしている。",
+      "genres": [
+        "冒険",
+        "アクション",
+        "コメディ",
+        "ファンタジー"
+      ],
+      "episodeCount": 24,
+      "status": "finished",
+      "startDate": "2018-10-02",
+      "subtype": "TV",
+      "averageRating": 82.18,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E8%BB%A2%E7%94%9F%E3%81%97%E3%81%9F%E3%82%89%E3%82%B9%E3%83%A9%E3%82%A4%E3%83%A0%E3%81%A0%E3%81%A3%E3%81%9F%E4%BB%B6",
+      "youtubeVideoId": "bXCCKubabe0",
+      "officialTrailer": {
+        "videoId": "bXCCKubabe0",
+        "title": "TVアニメ『転生したらスライムだった件』PV第1弾",
+        "channelName": "バンダイナムコフィルムワークス チャンネル",
+        "verifiedAt": "2026-12-26T20:33:24.412Z"
+      },
+      "fetchedAt": "2026-12-26T20:33:24.412Z"
+    },
+    "ぷにるんずぷに4": {
+      "workKey": "ぷにるんずぷに4",
+      "title": "ぷにるんず ぷに4",
+      "jaSummary": "「ぷにるんず」と呼ばれる小型のキャラクターをお世話して成長させる、育成ゲームタイプの液晶玩具で、本体に設けられた穴に指を入れることで、液晶内のぷにるんずに触っているような感覚が味わえるのが特徴となっている。",
+      "genres": [
+        "日常",
+        "キッズ"
+      ],
+      "episodeCount": null,
+      "status": "current",
+      "startDate": "2026-10-04",
+      "subtype": "TV",
+      "averageRating": null,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E3%81%B7%E3%81%AB%E3%82%8B%E3%82%93%E3%81%9A",
+      "youtubeVideoId": null,
+      "officialTrailer": null,
+      "fetchedAt": "2026-12-26T20:33:24.412Z"
+    },
+    "おねがいアイプリ": {
+      "workKey": "おねがいアイプリ",
+      "title": "おねがいアイプリ",
+      "jaSummary": "海に面したおねがい町に引っ越して来た好実いのりは、歌って踊れるアイドルプリンセス、アイプリになるのが夢の中学1年生。町の広場で女神像に「アイプリになれるチャンスをください」と願い事をすると、そこに人気アイプリ・あおいこと夢宮あおいが現れた。",
+      "genres": [
+        "アイドル",
+        "音楽"
+      ],
+      "episodeCount": null,
+      "status": "current",
+      "startDate": "2026-04-05",
+      "subtype": "TV",
+      "averageRating": null,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E3%81%8A%E3%81%AD%E3%81%8C%E3%81%84%E3%82%A2%E3%82%A4%E3%83%97%E3%83%AA",
+      "youtubeVideoId": "j5MgjyhhUBc",
+      "officialTrailer": {
+        "videoId": "j5MgjyhhUBc",
+        "title": "【アニメ】『おねがいアイプリ』ティザーPV",
+        "channelName": "【公式】アイプリちゅ〜ぶ",
+        "verifiedAt": "2026-12-26T20:33:24.412Z"
+      },
+      "fetchedAt": "2026-12-26T20:33:24.412Z"
+    },
+    "角醒ハンタオメガホン": {
+      "workKey": "角醒ハンタオメガホン",
+      "title": "角醒ハンター オメガホーン",
+      "jaSummary": "「PROJECT R.E.D.」第2弾。人間と巨大な獣（角獣）という異色のバディがハンターバトルを繰り広げる作品として描かれている。前作『超宇宙刑事ギャバン インフィニティ』の人物も登場する。",
+      "genres": [],
+      "episodeCount": null,
+      "status": null,
+      "startDate": null,
+      "subtype": null,
+      "averageRating": null,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E8%A7%92%E9%86%92%E3%83%8F%E3%83%B3%E3%82%BF%E3%83%BC_%E3%82%AA%E3%83%A1%E3%82%AC%E3%83%9B%E3%83%BC%E3%83%B3",
+      "youtubeVideoId": null,
+      "officialTrailer": null,
+      "fetchedAt": "2026-12-26T20:33:24.412Z"
+    },
+    "working": {
+      "workKey": "working",
+      "title": "WORKING!!",
+      "jaSummary": "北海道某所にある架空のファミレス「ワグナリア」を舞台に、そこに勤務する登場人物たちの日常を描く。登場キャラクター同士のボケとツッコミの掛け引きは軽快ながら巧みに交わされる。通常6ページの連載で、時々2話掲載となる。",
+      "genres": [
+        "日常",
+        "コメディ"
+      ],
+      "episodeCount": 13,
+      "status": "finished",
+      "startDate": "2010-04-04",
+      "subtype": "TV",
+      "averageRating": 77,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/WORKING!!",
+      "youtubeVideoId": null,
+      "officialTrailer": null,
+      "fetchedAt": "2026-12-26T20:34:41.983Z"
+    },
+    "bleach": {
+      "workKey": "bleach",
+      "title": "BLEACH",
+      "jaSummary": "『BLEACH』（ブリーチ）は、久保帯人による日本の漫画。『赤マルジャンプ 2001 WINTER』（集英社）に読み切り版が掲載されたのち、『週刊少年ジャンプ』（集英社）において、2001年36・37合併号から2016年38号まで連載された。",
+      "genres": [
+        "アクション",
+        "格闘",
+        "コメディ",
+        "友情"
+      ],
+      "episodeCount": 366,
+      "status": "finished",
+      "startDate": "2004-10-05",
+      "subtype": "TV",
+      "averageRating": 77.4,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/BLEACH",
+      "youtubeVideoId": "0c4IoCA5fY0",
+      "officialTrailer": {
+        "videoId": "0c4IoCA5fY0",
+        "title": "BLEACH Set 1 Blu-ray - Official Anime Trailer - VIZ Media",
+        "channelName": "vizmedia",
+        "verifiedAt": "2026-12-26T20:34:41.983Z"
+      },
+      "fetchedAt": "2026-12-26T20:34:41.983Z"
+    },
+    "才女のお世話": {
+      "workKey": "才女のお世話",
+      "title": "才女のお世話",
+      "jaSummary": "家が貧乏で毎日バイトに精を出していた男子高校生の友成伊月は、ある日両親に夜逃げされる。進級も危うくなり途方に暮れていた伊月だったが、日本随一の財閥の令嬢である此花雛子の誘拐に巻き込まれた際に雛子に気に入られたのを契機に此花家で住み込みで働くことになり、また雛子のお世話係として同じ貴皇学院に通うことになる。",
+      "genres": [
+        "恋愛",
+        "コメディ"
+      ],
+      "episodeCount": 12,
+      "status": "finished",
+      "startDate": "2026-07-05",
+      "subtype": "TV",
+      "averageRating": 71.06,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E6%89%8D%E5%A5%B3%E3%81%AE%E3%81%8A%E4%B8%96%E8%A9%B1_%E9%AB%98%E5%B6%BA%E3%81%AE%E8%8A%B1%E3%81%A0%E3%82%89%E3%81%91%E3%81%AA%E5%90%8D%E9%96%80%E6%A0%A1%E3%81%A7%E3%80%81%E5%AD%A6%E9%99%A2%E4%B8%80%E3%81%AE%E3%81%8A%E5%AC%A2%E6%A7%98%EF%BC%88%E7%94%9F%E6%B4%BB%E8%83%BD%E5%8A%9B%E7%9A%86%E7%84%A1%EF%BC%89%E3%82%92%E9%99%B0%E3%81%AA%E3%81%8C%E3%82%89%E3%81%8A%E4%B8%96%E8%A9%B1%E3%81%99%E3%82%8B%E3%81%93%E3%81%A8%E3%81%AB%E3%81%AA%E3%82%8A%E3%81%BE%E3%81%97%E3%81%9F",
+      "youtubeVideoId": "JoRr4dfpXIU",
+      "officialTrailer": {
+        "videoId": "JoRr4dfpXIU",
+        "title": "TVアニメ『才女のお世話 』第2弾PV｜2026年7月4日から放送開始",
+        "channelName": "MBS Animation 公式チャンネル",
+        "verifiedAt": "2026-12-26T20:34:41.983Z"
+      },
+      "fetchedAt": "2026-12-26T20:34:41.983Z"
+    },
+    "working'": {
+      "workKey": "working'",
+      "title": "WORKING'!!",
+      "jaSummary": "北海道某所にある架空のファミレス「ワグナリア」を舞台に、そこに勤務する登場人物たちの日常を描く。登場キャラクター同士のボケとツッコミの掛け引きは軽快ながら巧みに交わされる。通常6ページの連載で、時々2話掲載となる。",
+      "genres": [
+        "日常",
+        "コメディ"
+      ],
+      "episodeCount": 13,
+      "status": "finished",
+      "startDate": "2010-04-04",
+      "subtype": "TV",
+      "averageRating": 77,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/WORKING!!",
+      "youtubeVideoId": null,
+      "officialTrailer": null,
+      "fetchedAt": "2026-12-26T20:34:41.983Z"
+    },
+    "slamdunk": {
+      "workKey": "slamdunk",
+      "title": "SLAM DUNK",
+      "jaSummary": "主人公の不良少年桜木花道の挑戦と成長を軸にしたバスケットボール漫画。2024年10月時点で世界累計発行部数1億8500万部以上、世界30の国と地域で出版されている。2023年1月時点で、最終31巻まで含めた総販売部数は韓国のみで1450万部以上とされている。",
+      "genres": [
+        "バスケ",
+        "アクション",
+        "スポーツ",
+        "コメディ"
+      ],
+      "episodeCount": 101,
+      "status": "finished",
+      "startDate": "1993-10-16",
+      "subtype": "TV",
+      "averageRating": 81.11,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/SLAM_DUNK",
+      "youtubeVideoId": null,
+      "officialTrailer": null,
+      "fetchedAt": "2026-12-26T20:34:41.983Z"
+    },
+    "テニスの王子様": {
+      "workKey": "テニスの王子様",
+      "title": "テニスの王子様",
+      "jaSummary": "『週刊少年ジャンプ』（集英社）にて連載。公式ファンブックは、10.5巻、20.5巻、40.5巻。話数カウントは初代は「Genius-」、『新-』では「Golden age-」。2020年12月時点で累計発行部数は6000万部を突破している。",
+      "genres": [
+        "アクション",
+        "スポーツ",
+        "コメディ",
+        "少年向け"
+      ],
+      "episodeCount": 178,
+      "status": "finished",
+      "startDate": "2001-10-10",
+      "subtype": "TV",
+      "averageRating": 78.46,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E3%83%86%E3%83%8B%E3%82%B9%E3%81%AE%E7%8E%8B%E5%AD%90%E6%A7%98",
+      "youtubeVideoId": null,
+      "officialTrailer": {
+        "videoId": "cM_ALqspcCI",
+        "title": "【公式アニメ】『テニスの王子様』第94話～第97話イッキ見！",
+        "channelName": "ジャンプチャンネル",
+        "verifiedAt": "2026-12-26T20:34:41.983Z"
+      },
+      "fetchedAt": "2026-12-26T20:34:41.983Z"
+    },
+    "世界最高の暗殺者、異世界貴族に転生する": {
+      "workKey": "世界最高の暗殺者、異世界貴族に転生する",
+      "title": "世界最高の暗殺者、異世界貴族に転生する",
+      "jaSummary": "「次のヒット作はこれだ！ 新作ラノベ総選挙2019」文庫部門（ブックウォーカー）では4位を獲得している。2024年8月時点で電子版を含めたシリーズ累計部数は180万部を突破している。",
+      "genres": [
+        "アクション",
+        "ファンタジー",
+        "異世界",
+        "魔法"
+      ],
+      "episodeCount": 12,
+      "status": "finished",
+      "startDate": "2021-10-06",
+      "subtype": "TV",
+      "averageRating": 73.92,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E4%B8%96%E7%95%8C%E6%9C%80%E9%AB%98%E3%81%AE%E6%9A%97%E6%AE%BA%E8%80%85%E3%80%81%E7%95%B0%E4%B8%96%E7%95%8C%E8%B2%B4%E6%97%8F%E3%81%AB%E8%BB%A2%E7%94%9F%E3%81%99%E3%82%8B",
+      "youtubeVideoId": "4ftVLBguuYc",
+      "officialTrailer": {
+        "videoId": "I-2wWVZ_YNE",
+        "title": "ルーグ編②｜TVアニメ『世界最高の暗殺者、異世界貴族に転生する Season2』2027年1月13日(水)より放送開始！",
+        "channelName": "KADOKAWAanime",
+        "verifiedAt": "2026-12-26T20:34:41.983Z"
+      },
+      "fetchedAt": "2026-12-26T20:34:41.983Z"
+    },
+    "帰還者の魔法は特別です": {
+      "workKey": "帰還者の魔法は特別です",
+      "title": "帰還者の魔法は特別です",
+      "jaSummary": "「影の世界」ーーそれは絶えず世界を侵食し、すべてを黒い霧で覆い尽くそうとする異次元空間。世界を救う方法はただ一つ、浸食が進む前に影の世界を攻略すること。人類は幾度もその脅威を乗り越えてきたが、10年前に発生した最悪の災害「影の迷宮」はあまりにも強大で、世界は滅亡へと向かっていた。",
+      "genres": [
+        "アクション",
+        "冒険",
+        "ファンタジー",
+        "魔法"
+      ],
+      "episodeCount": 12,
+      "status": "finished",
+      "startDate": "2026-10-08",
+      "subtype": "TV",
+      "averageRating": 74.66,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E5%B8%B0%E9%82%84%E8%80%85%E3%81%AE%E9%AD%94%E6%B3%95%E3%81%AF%E7%89%B9%E5%88%A5%E3%81%A7%E3%81%99",
+      "youtubeVideoId": "TlEAAp9EWio",
+      "officialTrailer": {
+        "videoId": "RyyyhVYTZSI",
+        "title": "【第24話】「謎多き英雄か…… 面白い」｜TVアニメ「帰還者の魔法は特別です」第二期",
+        "channelName": "アニプレックス チャンネル",
+        "verifiedAt": "2026-12-26T20:34:41.983Z"
+      },
+      "fetchedAt": "2026-12-26T20:34:41.983Z"
     }
   }
 }

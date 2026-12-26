@@ -619,4 +619,26 @@ describe('animeGameGenerator and integrated routing', () => {
     expect(Buffer.byteLength(ranking.htmlBody, 'utf8')).toBeLessThan(130000);
     expect(ranking.htmlBody).not.toContain('ANNICT_ACCESS_TOKEN');
   });
+
+  it('redesigns anime-vod-broadcast-guide around direct-linked broadcast schedule and collapsible official PVs', async () => {
+    const aff = loadAffiliateConfig();
+    const guide = await generateBlogArticle({
+      articleType: 'anime-vod-broadcast-guide',
+      asOfDateJst: '2026-12-27',
+      affiliateConfig: aff,
+      geminiOptions: { enableAi: false },
+    });
+    expect(guide.compliance.valid).toBe(true);
+    expect(guide.htmlBody).toContain('data-broadcast-schedule-main="1"');
+    expect(guide.htmlBody).toContain('data-broadcast-guide-card="1"');
+    expect(guide.htmlBody).toContain('i=instant-video');
+    expect(guide.htmlBody).toContain('公式サイトを見る');
+    expect(guide.htmlBody).toContain('<details data-collapsible-video="youtube"');
+    expect(guide.htmlBody).not.toContain('30秒でわかる');
+    expect(guide.htmlBody).not.toContain('この記事のもくじ');
+    expect(guide.htmlBody).not.toContain('ag-section-banner');
+    expect(guide.htmlBody).not.toContain('https://video.unext.jp/');
+    expect(guide.htmlBody).not.toContain('https://animestore.docomo.ne.jp/');
+    expect(Buffer.byteLength(guide.htmlBody, 'utf8')).toBeLessThan(130000);
+  });
 });

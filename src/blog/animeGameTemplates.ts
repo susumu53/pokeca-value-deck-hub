@@ -1740,3 +1740,152 @@ export function renderGameRankingShowcase(
     ${subHtml}
   </section>`;
 }
+
+export interface BroadcastGuideCardInput {
+  normalizedTitle: string;
+  displayTitle: string;
+  slots: SyoboiBroadcastItem[];
+  officialSiteUrl?: string | null;
+  genres?: string[];
+  episodeInfo?: string;
+  jaSummary?: string | null;
+  review?: EditorialItemReview | null;
+  imageUrl?: string;
+  yahooUrl?: string;
+  pv?: OfficialVideoEmbedItem | null;
+}
+
+const UNSAFE_OR_UNMONETIZED_URL_PATTERN =
+  /video\.unext\.jp|animestore\.docomo\.ne\.jp|tv\.dmm\.com\/vod\/|amazon\.co\.jp\/Prime-Video\/|search\.rakuten\.co\.jp|animeanime\.jp|natalie\.mu|gigazine\.net|news\.google\.com/i;
+
+function isSafeOfficialAnimeUrl(url?: string | null): url is string {
+  if (typeof url !== 'string') return false;
+  const trimmed = url.trim();
+  if (!/^https?:\/\//i.test(trimmed)) return false;
+  return !UNSAFE_OR_UNMONETIZED_URL_PATTERN.test(trimmed);
+}
+
+function renderBroadcastFlagBadge(flagLabel?: string): string {
+  if (!flagLabel) return '';
+  const colorMap: Record<string, string> = {
+    新番組: 'background:#dcfce7;color:#166534;border:1px solid #86efac;',
+    最終回: 'background:#ffe4e6;color:#9f1239;border:1px solid #fda4af;',
+    注意: 'background:#fef3c7;color:#92400e;border:1px solid #fcd34d;',
+  };
+  const style = colorMap[flagLabel] ?? 'background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5;';
+  return `<span style="display:inline-block;padding:1px 6px;margin-left:5px;border-radius:4px;font-size:10px;font-weight:800;white-space:nowrap;${style}">${escapeHtml(flagLabel)}</span>`;
+}
+
+export function renderBroadcastGuideShowcase(
+  scheduleItems: SyoboiBroadcastItem[],
+  cards: BroadcastGuideCardInput[],
+  config: AffiliateConfig,
+  options?: { asOfDateJst?: string },
+): string {
+  if (scheduleItems.length === 0) {
+    return `<p style="padding:14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;color:#475569;font-size:13px;">直近の放送予定キャッシュを取得中です。</p>`;
+  }
+
+  const showAmazon = hasAmazonAffiliate(config);
+  const showYahoo = hasYahooAffiliate(config);
+  const asOfLabel = options?.asOfDateJst ?? '最新';
+  const tdC = 'padding:6px 8px;font-size:11.5px;color:#334155;white-space:nowrap;';
+
+  const tableRows = scheduleItems
+    .map((item) => {
+      const timeLabel = formatSyoboiStartJst(item.startAtIso);
+      const cleanTitle = cleanTitleForAffiliateQuery(item.title);
+      const primeUrl = buildAffiliatePrimeVideoUrl(cleanTitle, config);
+      const epText = item.episodeNumber ? ` <span style="font-size:11px;color:#475569;font-weight:700;">#${escapeHtml(item.episodeNumber)}</span>` : '';
+      const flagBadge = renderBroadcastFlagBadge(item.flagLabel);
+      const titleHtml = isSafeOfficialAnimeUrl(item.url)
+        ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" style="color:#0f172a;text-decoration:underline;text-decoration-color:#93c5fd;text-underline-offset:2px;font-weight:800;">${escapeHtml(item.title)}</a> <span style="display:inline-block;padding:0 5px;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:4px;font-size:9.5px;font-weight:800;white-space:nowrap;">公式↗</span>`
+        : `<span style="color:#0f172a;font-weight:800;">${escapeHtml(item.title)}</span>`;
+      return `<tr style="border-bottom:1px solid #e2e8f0;"><td style="${tdC}">${escapeHtml(timeLabel)}</td><td style="padding:6px 8px;font-size:11.5px;color:#475569;white-space:nowrap;">${escapeHtml(item.channelName)}</td><td style="padding:6px 8px;font-size:12px;line-height:1.45;">${titleHtml}${epText}${flagBadge}</td><td style="padding:6px 8px;text-align:center;white-space:nowrap;"><a href="${escapeHtml(primeUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="display:inline-block;padding:3px 8px;background:#0284c7;color:#ffffff;border-radius:4px;font-size:10.5px;font-weight:800;text-decoration:none;">▶ Prime</a></td></tr>`;
+    })
+    .join('');
+
+  const scheduleBlock = `<section id="sec-broadcast" data-broadcast-schedule-main="1" style="margin:6px 0 22px 0;">
+    <h2 style="margin:0 0 10px 0;padding:10px 14px;background:#0f172a;color:#f8fafc;border-left:5px solid #0284c7;border-radius:6px;font-size:16.5px;font-weight:800;">直近の国内TV・配信放送スケジュール（公式リンク付き）</h2>
+    <div style="margin:0 0 12px 0;padding:10px 13px;background:#f8fafc;border:1px solid #cbd5e1;border-left:4px solid #0284c7;border-radius:8px;font-size:12px;line-height:1.65;color:#334155;">再放送・特番を除いた直近の放送予定 ${scheduleItems.length} 枠（${escapeHtml(asOfLabel)}時点）です。<strong>番組タイトル</strong>から各アニメ公式サイトへ直接アクセスでき、<strong>「▶ Prime」</strong>で Amazon Prime Video の配信確認ができます。下のカードでは各作品の<strong>あらすじ・タップで再生できる公式PV</strong>をまとめて確認できます。</div>
+    <div style="overflow-x:auto;border:1px solid #cbd5e1;border-radius:8px;"><table style="width:100%;border-collapse:collapse;background:#ffffff;min-width:560px;"><thead><tr style="background:#0f172a;color:#f8fafc;text-align:left;"><th style="padding:7px 8px;font-size:11px;white-space:nowrap;">放送日時(JST)</th><th style="padding:7px 8px;font-size:11px;white-space:nowrap;">放送局・配信枠</th><th style="padding:7px 8px;font-size:11px;">番組タイトル（公式サイトリンク）</th><th style="padding:7px 8px;font-size:11px;text-align:center;white-space:nowrap;">確認</th></tr></thead><tbody>${tableRows}</tbody></table></div>
+  </section>`;
+
+  const cardsHtml = cards
+    .map((card, idx) => {
+      const cleanTitle = cleanTitleForAffiliateQuery(card.displayTitle);
+      const primeUrl = buildAffiliatePrimeVideoUrl(cleanTitle, config);
+      const kw = `${cleanTitle} 原作`;
+      const slotPills = card.slots
+        .slice(0, 3)
+        .map((s) => {
+          const ep = s.episodeNumber ? ` #${s.episodeNumber}` : '';
+          const flag = s.flagLabel ? ` [${s.flagLabel}]` : '';
+          return `<span style="display:inline-block;padding:2px 7px;margin:0 4px 4px 0;background:#f1f5f9;color:#1e293b;border:1px solid #cbd5e1;border-radius:4px;font-size:10.5px;font-weight:700;">${escapeHtml(formatSyoboiStartJst(s.startAtIso))} ${escapeHtml(s.channelName)}${escapeHtml(ep)}${escapeHtml(flag)}</span>`;
+        })
+        .join('');
+      const genrePills = (card.genres ?? [])
+        .slice(0, 3)
+        .map(
+          (g) =>
+            `<span style="display:inline-block;padding:1px 7px;margin:0 4px 4px 0;background:#fdf2f8;color:#9d174d;border:1px solid #fbcfe8;border-radius:999px;font-size:10px;font-weight:700;">${escapeHtml(g)}</span>`,
+        )
+        .join('');
+      const epPill = card.episodeInfo
+        ? `<span style="display:inline-block;padding:1px 7px;margin:0 4px 4px 0;background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe;border-radius:999px;font-size:10px;font-weight:700;">${escapeHtml(card.episodeInfo)}</span>`
+        : '';
+      const rawDesc = (card.review?.summary ?? card.jaSummary ?? '').trim();
+      const descText =
+        rawDesc.length > 130
+          ? `${rawDesc.slice(0, 129)}…`
+          : rawDesc || `直近の放送・配信枠で視聴できる注目アニメ『${card.displayTitle}』。下の公式リンクやPVから作品の雰囲気をチェックできます。`;
+      const imgHref = card.yahooUrl
+        ? wrapYahooAffiliateUrl(card.yahooUrl, config)
+        : isSafeOfficialAnimeUrl(card.officialSiteUrl)
+          ? card.officialSiteUrl
+          : primeUrl;
+      const miniImg = card.imageUrl
+        ? `<a href="${escapeHtml(imgHref)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="display:block;flex-shrink:0;"><img src="${escapeHtml(card.imageUrl)}" alt="${escapeHtml(card.displayTitle)}" width="56" height="76" loading="lazy" style="width:54px;height:74px;object-fit:contain;border-radius:6px;border:1px solid #e2e8f0;background:#ffffff;" /></a>`
+        : '';
+      const officialBtn = isSafeOfficialAnimeUrl(card.officialSiteUrl)
+        ? `<a href="${escapeHtml(card.officialSiteUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:5px 10px;background:#eef2ff;color:#1d4ed8;border:1px solid #93c5fd;border-radius:5px;font-size:11px;font-weight:800;text-decoration:none;">🌐 公式サイトを見る ↗</a>`
+        : '';
+      const secondaryAff = [
+        showAmazon
+          ? `<a href="${escapeHtml(buildAffiliateAmazonUrl(kw, config))}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="color:#92400e;font-weight:700;text-decoration:none;">Amazon</a>`
+          : '',
+        showYahoo
+          ? `<a href="${escapeHtml(wrapYahooAffiliateUrl(`https://shopping.yahoo.co.jp/search?p=${encodeURIComponent(kw)}`, config))}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="color:#b91c1c;font-weight:700;text-decoration:none;">Yahoo!</a>`
+          : '',
+      ]
+        .filter(Boolean)
+        .join(' / ');
+      const pvHtml = card.pv ? renderCollapsibleYoutubeEmbed(card.pv) : '';
+
+      return `<article data-broadcast-guide-card="1" style="margin:0 0 12px 0;padding:12px 14px;background:#ffffff;border:1px solid #cbd5e1;border-left:4px solid #0284c7;border-radius:9px;">
+        <div style="display:flex;gap:11px;align-items:flex-start;">
+          ${miniImg}
+          <div style="flex:1;min-width:190px;">
+            <div style="font-size:14.5px;font-weight:900;color:#0f172a;margin-bottom:5px;line-height:1.4;"><span style="display:inline-block;padding:1px 6px;margin-right:6px;border-radius:4px;background:#0284c7;color:#ffffff;font-size:10.5px;">${idx + 1}</span>${escapeHtml(card.displayTitle)}</div>
+            <div style="margin-bottom:4px;">${slotPills}</div>
+            ${genrePills || epPill ? `<div style="margin-bottom:5px;">${genrePills}${epPill}</div>` : ''}
+            <div style="font-size:12.5px;line-height:1.65;color:#334155;">${escapeHtml(descText)}</div>
+          </div>
+        </div>
+        <div style="margin-top:9px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11px;">
+          ${officialBtn}
+          <a href="${escapeHtml(primeUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="display:inline-block;padding:5px 11px;background:#0284c7;color:#ffffff;border-radius:5px;font-weight:800;text-decoration:none;">▶ Amazon Prime Videoで確認 →</a>
+          ${secondaryAff ? `<span style="color:#64748b;margin-left:auto;font-size:10.5px;white-space:nowrap;">[PR 原作: ${secondaryAff}]</span>` : ''}
+        </div>
+        ${pvHtml}
+      </article>`;
+    })
+    .join('');
+
+  const guideBlock = `<section id="sec-broadcast-guides" data-broadcast-guide-cards="1" style="margin:18px 0 10px 0;">
+    <h2 style="margin:0 0 12px 0;padding:10px 14px;background:#0f172a;color:#f8fafc;border-left:5px solid #f59e0b;border-radius:6px;font-size:16.5px;font-weight:800;">放送予定アニメ 1作品ずつガイド（公式リンク＆公式PV付き）</h2>
+    ${cardsHtml}
+  </section>`;
+
+  return `${scheduleBlock}${guideBlock}`.replace(/>\s*\n\s*</g, '><');
+}
