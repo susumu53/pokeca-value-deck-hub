@@ -40,16 +40,22 @@ try {
   const mostPlayed = parseSteamMostPlayed(mostPlayedRaw, 25);
 
   const EXCLUDED_APP_IDS = new Set([431960, 250820, 993090, 388080, 1493710]);
+  const DLC_OR_PACK_NAME_PATTERN =
+    /サウンドトラック|Soundtrack|スピードアップセット|Upgrade Pack|Season Pass|シーズンパス|Starter Pack|スターターパック|アートブック|Artbook|\bDLC\b/i;
+  const isCleanFeaturedGame = (item) =>
+    item && !EXCLUDED_APP_IDS.has(item.appId) && !DLC_OR_PACK_NAME_PATTERN.test(item.name ?? '');
+
+  // Japan-first priority: topSellers (JP) -> specials (JP) -> newReleases -> mostPlayed
   const candidateIds = Array.from(
     new Set([
-      ...mostPlayed.slice(0, 8).map((m) => m.appId),
-      ...featured.specials.slice(0, 6).map((s) => s.appId),
-      ...featured.topSellers.slice(0, 4).map((t) => t.appId),
-      ...featured.newReleases.slice(0, 6).map((n) => n.appId),
+      ...featured.topSellers.filter(isCleanFeaturedGame).slice(0, 10).map((t) => t.appId),
+      ...featured.specials.filter(isCleanFeaturedGame).slice(0, 8).map((s) => s.appId),
+      ...featured.newReleases.filter(isCleanFeaturedGame).slice(0, 4).map((n) => n.appId),
+      ...mostPlayed.slice(0, 4).map((m) => m.appId),
     ]),
   )
     .filter((id) => !EXCLUDED_APP_IDS.has(id))
-    .slice(0, 20);
+    .slice(0, 22);
 
   const appDetails = [];
   for (const appId of candidateIds) {

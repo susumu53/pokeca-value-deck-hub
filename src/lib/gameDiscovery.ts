@@ -22,7 +22,7 @@ const EXCLUDED_STEAM_APP_IDS = new Set([
 ]);
 
 const NON_GAME_TITLE_PATTERN =
-  /wallpaper engine|lossless scaling|steamvr|soundpad|vroid studio|blender|rpg maker/i;
+  /wallpaper engine|lossless scaling|steamvr|soundpad|vroid studio|blender|rpg maker|soundtrack|サウンドトラック|スピードアップセット|upgrade pack|season pass|シーズンパス|starter pack|スターターパック|artbook|アートブック|\bDLC\b/i;
 
 const NON_GAME_GENRES = new Set([
   'ユーティリティ',
@@ -90,11 +90,13 @@ function resolvePlayVsWatchLabel(
   twitchChannels: number | null,
   steamPlayers: number | null,
   steamRank: number | null,
+  steamJpTopSellerRank: number | null,
 ): PlayVsWatchLabel {
   const strongStream = (twitchChannels ?? 0) >= 8;
   const strongPlay = (steamPlayers ?? 0) >= 10000 || (steamRank !== null && steamRank <= 20);
   if (strongStream && strongPlay) return '配信＆プレイ両人気';
   if (strongStream && !strongPlay) return '見る専人気';
+  if (steamJpTopSellerRank !== null && steamJpTopSellerRank <= 10) return '国内売上上位';
   if (strongPlay && !strongStream) return '実プレイ強';
   return '話題上昇中';
 }
@@ -123,6 +125,16 @@ export function buildGameDiscoveryReport(
 
   const mostPlayedByAppId = new Map(steam.mostPlayed.map((m) => [m.appId, m]));
   const detailByAppId = new Map(steam.appDetails.map((d) => [d.appId, d]));
+  const specialAppIds = new Set(steam.specials.map((s) => s.appId));
+  const jpTopSellerRankByAppId = new Map<number, number>();
+  let jpSellerRank = 1;
+  for (const ts of steam.topSellers) {
+    if (isNonGameSteamUtility(ts.name, ts.appId, [])) continue;
+    if (!jpTopSellerRankByAppId.has(ts.appId)) {
+      jpTopSellerRankByAppId.set(ts.appId, jpSellerRank);
+      jpSellerRank += 1;
+    }
+  }
   const featuredByAppId = new Map(
     [...steam.specials, ...steam.topSellers, ...steam.newReleases, ...steam.comingSoon].map(
       (f) => [f.appId, f],
@@ -176,6 +188,7 @@ export function buildGameDiscoveryReport(
       twitchContinuityDays: null,
       twitchClipViews: null,
       steamRank: chart?.rank ?? null,
+      steamJpTopSellerRank: steamAppId ? (jpTopSellerRankByAppId.get(steamAppId) ?? null) : null,
       steamCurrentPlayers: detail?.currentPlayers ?? null,
       steamPriceYen: detail?.priceYen ?? featured?.finalPriceYen ?? null,
       steamDiscountPercent: detail?.discountPercent ?? featured?.discountPercent ?? null,
@@ -206,11 +219,16 @@ export function buildGameDiscoveryReport(
     }
   }
 
-  // Seed Steam details & featured titles
+  // Seed Steam details & featured titles (including Japan topSellers)
   for (const detail of steam.appDetails) {
     ensureItem(detail.name, detail.appId);
   }
-  for (const feat of [...steam.newReleases, ...steam.comingSoon, ...steam.specials.slice(0, 8)]) {
+  for (const feat of [
+    ...steam.topSellers.slice(0, 12),
+    ...steam.specials.slice(0, 10),
+    ...steam.newReleases,
+    ...steam.comingSoon,
+  ]) {
     ensureItem(feat.name, feat.appId);
   }
 
@@ -218,10 +236,17 @@ export function buildGameDiscoveryReport(
     .filter((item) => !isNonGameSteamUtility(item.title, item.steamAppId, item.genres))
     .map((item) => ({
       ...item,
+      steamJpTopSellerRank:
+        item.steamAppId !== null
+          ? (jpTopSellerRankByAppId.get(item.steamAppId) ?? item.steamJpTopSellerRank ?? null)
+          : (item.steamJpTopSellerRank ?? null),
       playVsWatchLabel: resolvePlayVsWatchLabel(
         item.twitchChannels,
         item.steamCurrentPlayers,
         item.steamRank,
+        item.steamAppId !== null
+          ? (jpTopSellerRankByAppId.get(item.steamAppId) ?? item.steamJpTopSellerRank ?? null)
+          : (item.steamJpTopSellerRank ?? null),
       ),
       isHiddenGem:
         item.steamTotalReviews !== null &&
@@ -230,22 +255,37 @@ export function buildGameDiscoveryReport(
         (item.steamPositiveRatioPct ?? 0) >= 85,
     }));
 
-  // Axis 1: Popular (Twitch multi-channel weighted + Steam CCU/rank, penalizing 1-channel spikes & low ratings)
+  // Axis 1: Popular — Japan-first (Steam JP topSellers + specials + acclaim + Twitch multi-channel + RSS)
+  // Excludes poorly rated titles (<65% positive) and damps overseas-only F2P without JP signals.
+  // YouTube remains strictly isolated per YouTube API policy III.E.2 / III.E.4.h.
   const popularGames = normalizeScoresTo100(
     allItems
+      .filter((item) => item.steamPositiveRatioPct === null || item.steamPositiveRatioPct >= 65)
       .map((item) => {
         const ch = item.twitchChannels ?? 0;
         const median = item.twitchMedianViewers ?? 0;
         const singlePenalty = ch === 1 ? 0.35 : 1.0;
         const twitchScore =
           ch > 0 ? (Math.log1p(ch) * 28 + Math.log1p(median) * 4) * singlePenalty : 0;
-        const steamScore =
-          (item.steamRank !== null ? Math.max(0, 35 - item.steamRank) * 1.4 : 0) +
-          (item.steamCurrentPlayers !== null ? Math.log1p(item.steamCurrentPlayers) * 5.2 : 0);
-        const rssScore = Math.min(20, item.rssMentions * 4);
-        const lowRatingPenalty =
-          item.steamPositiveRatioPct !== null && item.steamPositiveRatioPct < 60 ? 0.72 : 1.0;
-        const score = Math.round((twitchScore + steamScore + rssScore) * lowRatingPenalty * 10) / 10;
+        const jpRank = item.steamJpTopSellerRank ?? null;
+        const jpTopSellerScore = jpRank !== null ? Math.max(12, (16 - jpRank) * 4.2) : 0;
+        const isJpSpecial = item.steamAppId !== null && specialAppIds.has(item.steamAppId);
+        const jpSpecialBonus = isJpSpecial ? 18 : 0;
+        const qualityBonus =
+          item.steamPositiveRatioPct !== null && item.steamPositiveRatioPct >= 80
+            ? (item.steamPositiveRatioPct - 75) * 0.8
+            : 0;
+        const rawGlobalSteam =
+          (item.steamRank !== null ? Math.max(0, 25 - item.steamRank) * 0.7 : 0) +
+          (item.steamCurrentPlayers !== null ? Math.log1p(item.steamCurrentPlayers) * 2.8 : 0);
+        const hasJpSignal = jpRank !== null || isJpSpecial || item.rssMentions > 0 || ch > 0;
+        const globalSteamScore = hasJpSignal ? rawGlobalSteam : rawGlobalSteam * 0.45;
+        const rssScore = Math.min(24, item.rssMentions * 6);
+        const score =
+          Math.round(
+            (twitchScore + jpTopSellerScore + jpSpecialBonus + qualityBonus + globalSteamScore + rssScore) *
+              10,
+          ) / 10;
         return { ...item, score };
       })
       .filter((i) => i.score > 0)

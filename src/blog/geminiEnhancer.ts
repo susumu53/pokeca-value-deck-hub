@@ -57,13 +57,32 @@ function buildAnimeAudienceFromGenres(genres: string[]): string | null {
   return `${joined}ジャンルの作品が好きな人`;
 }
 
+function decodeBasicHtmlEntities(text: string): string {
+  return text
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&');
+}
+
+function stripEncyclopediaLead(rawDesc: string): string {
+  const cleaned = rawDesc.replace(/\s+/g, ' ').trim();
+  const withoutBiblio = cleaned.replace(
+    /^『[^』]+』(?:（[^）]+）)?\s*は、[^。]*?(?:による|を原作とする)[^。]*?(?:漫画作品?|ライトノベル|小説|テレビアニメ作品?|メディアミックス作品?)[^。]*。\s*/,
+    '',
+  );
+  if (withoutBiblio.length >= 24) return withoutBiblio;
+  return cleaned;
+}
+
 function buildRuleBasedItemReview(
   item: EditorialFeaturedItemInput,
   domain: EditorialContext['domain'],
 ): EditorialItemReview {
   const genres = (item.genres ?? []).filter(Boolean).slice(0, 3);
   const tags = (item.tags ?? []).filter(Boolean);
-  const rawDesc = (item.description ?? '').trim();
+  const rawDesc = decodeBasicHtmlEntities((item.description ?? '').trim());
   const cleanMeta = item.meta.trim();
   const epInfo = (item.episodeInfo ?? '').trim();
   const latestEp = (item.latestEpisode ?? '').trim();
@@ -73,6 +92,7 @@ function buildRuleBasedItemReview(
     const isUsableJaDesc = rawDesc.length >= 12 && hasJapaneseText(rawDesc);
     const isFreeToPlay = /基本プレイ無料/.test(cleanMeta);
     const discountMatch = cleanMeta.match(/(\d+)%OFF/);
+    const jpRankMatch = cleanMeta.match(/Steam日本売上(\d+)位/);
     const rankMatch = cleanMeta.match(/Steam週間(\d+)位/);
     const ccuMatch = cleanMeta.match(/同接([\d,]+)人/);
     const ratioMatch = cleanMeta.match(/好評率([\d.]+)%/);
@@ -80,34 +100,36 @@ function buildRuleBasedItemReview(
 
     let summary = '';
     if (isUsableJaDesc) {
-      summary = rawDesc.length > 125 ? `${rawDesc.slice(0, 124)}…` : rawDesc;
+      summary = rawDesc.length > 130 ? `${rawDesc.slice(0, 129)}…` : rawDesc;
     } else {
       const styleBits: string[] = [];
       if (isFreeToPlay) styleBits.push('基本プレイ無料');
       else if (discountMatch) styleBits.push(`${discountMatch[1]}%OFFセール中`);
-      if (rankMatch) styleBits.push(`Steam週間${rankMatch[1]}位`);
-      else if (ccuMatch) styleBits.push(`同接${ccuMatch[1]}人超`);
+      if (jpRankMatch) styleBits.push(`日本売上${jpRankMatch[1]}位`);
+      else if (rankMatch) styleBits.push(`週間${rankMatch[1]}位`);
       const styleText = styleBits.length > 0 ? `${styleBits.join('・')}の` : '';
-      summary = `『${item.title}』は${styleText}${genreLabel}タイトル。${positiveRatio !== null ? `プレイヤー好評率${positiveRatio}%で、` : ''}直近のSteam動向で高い存在感を見せています。`;
+      summary = `『${item.title}』は${styleText}${genreLabel}タイトル。直近の国内ストア動向で高い注目を集めています。`;
     }
 
     let whyHot = '';
     if (tags.includes('無料体験版')) {
-      whyHot = `${cleanMeta || genreLabel}。購入前に無料で体験版を試せるため、気軽に触って感触を確かめられます。`;
+      whyHot = '購入前に無料で体験版を試せるため、まず感触を確かめたい人にも手に取りやすい注目作です。';
     } else if (tags.includes('隠れた良ゲー')) {
-      whyHot = `${cleanMeta || genreLabel}。レビュー数は控えめながら好評率が非常に高く、掘り出し物として注目されています。`;
+      whyHot = 'レビュー数は控えめながらプレイヤー評価が非常に高く、掘り出し物として口コミが広がっています。';
     } else if (discountMatch && Number(discountMatch[1]) >= 50) {
-      whyHot = `${cleanMeta}。半額以上の大幅セール中で、気になっていた名作を手に取りやすいタイミングです。`;
-    } else if (tags.includes('セール中')) {
-      whyHot = `${cleanMeta}。割引キャンペーンが実施中で、買い足し候補としてチェックしておきたい時期です。`;
+      whyHot = `半額以上（${discountMatch[1]}%OFF）の大幅セール対象になっており、名作をお得に始められる絶好のタイミングです。`;
+    } else if (jpRankMatch && discountMatch) {
+      whyHot = `セール（${discountMatch[1]}%OFF）も後押しし、国内Steam売上ランキング上位に食い込む勢いを見せています。`;
+    } else if (jpRankMatch) {
+      whyHot = `国内Steamストアで売上上位（${jpRankMatch[1]}位）を維持しており、日本のゲーマーの間で定番の話題作となっています。`;
     } else if (positiveRatio !== null && positiveRatio >= 90) {
-      whyHot = `${cleanMeta}。圧倒的な高評価を維持しており、完成度重視のプレイヤーからも厚い支持を集めています。`;
+      whyHot = '圧倒的な高評価を維持しており、完成度や遊びごたえを重視するプレイヤーから厚い支持を集めています。';
+    } else if (tags.includes('セール中')) {
+      whyHot = '割引キャンペーン実施中で、気になっていたタイトルを買い足しやすい時期です。';
     } else if (isFreeToPlay && ccuMatch) {
-      whyHot = `${cleanMeta}。無料で始められる大規模タイトルとして、幅広いプレイヤー層に遊ばれ続けています。`;
-    } else if (cleanMeta) {
-      whyHot = `${cleanMeta}。現在の${genreLabel}枠でも安定したプレイヤー数と話題性を確保しています。`;
+      whyHot = '無料で始められる大規模タイトルとして、多くのプレイヤーが連日集まり盛り上がりが続いています。';
     } else {
-      whyHot = `${genreLabel}ジャンルの注目作として配信やコミュニティで言及が増えています。`;
+      whyHot = `${genreLabel}枠で安定したプレイヤー数と話題性をキープしています。`;
     }
 
     const recommendedFor =
@@ -128,9 +150,10 @@ function buildRuleBasedItemReview(
   }
 
   // anime / cross
+  const cleanedStory = rawDesc.length >= 12 ? stripEncyclopediaLead(rawDesc) : '';
   let summary = '';
-  if (rawDesc.length >= 12) {
-    summary = rawDesc.length > 145 ? `${rawDesc.slice(0, 144)}…` : rawDesc;
+  if (cleanedStory.length >= 16) {
+    summary = cleanedStory.length > 150 ? `${cleanedStory.slice(0, 149)}…` : cleanedStory;
   } else if (genres.length > 0 || epInfo || latestEp) {
     const bits: string[] = [];
     if (genres.length > 0) bits.push(`${genres.join('・')}ジャンルの`);
@@ -139,9 +162,7 @@ function buildRuleBasedItemReview(
     if (latestEp) bits.push(`直近では${latestEp}が話題になっています。`);
     summary = bits.join('');
   } else {
-    summary = cleanMeta
-      ? `『${item.title}』（${cleanMeta}）として今期チェックしておきたい注目作です。`
-      : `今期の話題作として注目度が上がっている『${item.title}』。`;
+    summary = `今期チェックしておきたい注目アニメ『${item.title}』。`;
   }
 
   const commentMatch = cleanMeta.match(/コメント率([\d.]+)%/);
@@ -151,22 +172,27 @@ function buildRuleBasedItemReview(
   const netflixRankMatch = cleanMeta.match(/Netflix日本最高(\d+)位/);
   const ratingMatch = cleanMeta.match(/海外評価([\d.]+)点/);
 
-  const whyBits: string[] = [];
-  if (cleanMeta) whyBits.push(cleanMeta);
-  if (latestEp && !cleanMeta.includes(latestEp)) whyBits.push(`話題回: ${latestEp}`);
   const reasonParts: string[] = [];
-  if (netflixRankMatch) {
-    reasonParts.push(`Netflix国内Top 10入り（最高${netflixRankMatch[1]}位）と幅広い層に観られています`);
+  if (latestEp) {
+    const cleanEp = latestEp.replace(/[「『」』]/g, '').trim();
+    reasonParts.push(`話題回「${cleanEp}」で盛り上がりを見せています`);
+  }
+  if (netflixRankMatch && commentRatio !== null && commentRatio >= 14) {
+    reasonParts.push(`Netflix国内Top 10の定番人気とコメント欄の考察・実況の熱量を両立しています`);
+  } else if (netflixRankMatch) {
+    reasonParts.push(`Netflix国内Top 10入りを維持しており、幅広い視聴者層から支持を集めています`);
+  } else if (commentRatio !== null && commentRatio >= 20) {
+    reasonParts.push(`ツッコミや考察コメントの密度が群を抜いて高く、実況込みで非常に盛り上がる1本です`);
   } else if (commentRatio !== null && commentRatio >= 15) {
-    reasonParts.push('視聴者のツッコミや考察コメントが活発で、実況込みで盛り上がる作品です');
+    reasonParts.push('視聴者のリアクションが活発で、コメントや感想と一緒に追うと面白さが倍増します');
   } else if (tags.includes('最終回')) {
     reasonParts.push('クライマックスを迎え、見返しや原作チェックにぴったりのタイミングです');
   } else if (tags.includes('一挙')) {
     reasonParts.push('複数話の放送・配信枠がまとめて組まれており、今から一気に追いかけやすい状況です');
   } else if (views !== null && views >= 200000) {
-    reasonParts.push('配信再生数が20万回を超えており、今期の定番話題作として定着しています');
+    reasonParts.push('配信での再生数が20万回を超えており、今期の定番話題作として定着しています');
   } else if (ratingMatch && Number(ratingMatch[1]) >= 80) {
-    reasonParts.push('海外アニメファンからも高スコアを獲得し、作風・完成度の評価が安定しています');
+    reasonParts.push('海外アニメファンからも高スコアを獲得しており、作風・完成度の評価が安定しています');
   } else if (tags.includes('公式PV')) {
     reasonParts.push('無料で観られる公式YouTube映像が公開中で、まずは雰囲気から試せます');
   } else if (tags.includes('国内RSS')) {
@@ -174,8 +200,8 @@ function buildRuleBasedItemReview(
   }
 
   const whyHot =
-    whyBits.length > 0 || reasonParts.length > 0
-      ? [whyBits.join(' / '), reasonParts[0]].filter(Boolean).join('。') + '。'
+    reasonParts.length > 0
+      ? `${reasonParts.join('。')}。`
       : '放送・配信で注目を集めている注目作です。';
 
   const genreAudience = buildAnimeAudienceFromGenres(genres);
@@ -445,9 +471,11 @@ export async function generateEditorialCommentary(
         '1. 入力JSONにない数値・順位・発売日・価格・URLを絶対に捏造しないこと。',
         '2. 「ベイズ平均」「Zスコア」「API」「スクレイピング」「有効ソース」「appreviewhistogram」などのシステム裏側の技術用語を本文に書かないこと。',
         '3. 「必ず儲かる」「絶対儲かる」「確実に値上がり」「元本保証」「100%勝てる」「オンラインオリパ」などの禁止語句を使わないこと。',
-        '4. 各作品・ゲームごとの itemReviews は、提供された description（概要）・genres（ジャンル）・episodeInfo（形式/話数）・latestEpisode（最新話）を最大限活用し、同じ言い回しや定型文を繰り返さず1作ごとに具体的に書き分けること。',
-        '5. ゲームの description が英語のみの場合は、そのまま英語を転記せず必ず自然な日本語に要約して書くこと。',
-        '6. 必ず以下のJSONスキーマのみを返すこと:',
+        '4. 各作品・ゲームごとの itemReviews は、提供された description（概要）・genres（ジャンル）・episodeInfo（形式/話数）・latestEpisode（最新話）を活用し、「〇〇は日本の漫画作品です」のような辞書的な書き出しを避け、物語の魅力やゲーム性の面白さを読者目線で書き分けること。',
+        '5. whyHot にはカード上部の順位・再生数などの数値羅列をそのまま繰り返さず、「なぜ今盛り上がっているか」（最新話の見どころ・セール機会・口コミの広がり・評価の高さ等）を日本語で噛み砕いて書くこと。',
+        '6. leadParagraph は「YYYY-MM-DDにまとめました」の定型挨拶を使わず、今週の1位と全体の傾向（例：大型セールで国産大作が上位入り／ロングヒット作とコメント急増作の対比）を2〜3文（90〜150文字）で端的に書くこと。',
+        '7. ゲームの description が英語のみの場合は、そのまま英語を転記せず必ず自然な日本語に要約して書くこと。',
+        '8. 必ず以下のJSONスキーマのみを返すこと:',
         '   {"leadParagraph":"...","analystInsight":"...","riskNote":"...","spotlightPoints":["...","...","..."],"itemReviews":{"<featuredItemsのkey>":{"summary":"...","whyHot":"...","recommendedFor":"..."}}}',
         '   - leadParagraph: 100〜180文字（読者を引き込む導入）',
         '   - analystInsight: 130〜220文字（編集部としてのまとめ・選び方）',

@@ -544,6 +544,98 @@ export function parseWikipediaSummaryPayload(payload) {
   };
 }
 
+const WIKI_BIBLIO_SENTENCE_PATTERN =
+  /^(?:『[^』]+』[^。]{0,40}は、[^。]{0,60}(?:漫画作品?|ライトノベル|小説|テレビアニメ|メディアミックス)|略称は|メディアミックスとして|その後、|さらに|また、[^。]*(?:連載|刊行|発売)|(?:20|19)\d{2}年[^。]*(?:連載|刊行|発売|放送開始|配信されている))/;
+
+export function extractStoryPremiseFromWikiText(fullExtract, maxChars = 180) {
+  const raw = String(fullExtract ?? '').replace(/\r\n/g, '\n').trim();
+  if (!raw || raw.length < 15) return null;
+  if (!/[\u3040-\u30ff\u3400-\u9fff]/.test(raw)) return null;
+  if (/曖昧さ回避|のいずれかを指す|の項目を参照/.test(raw)) return null;
+  if (!ANIME_WIKI_DOMAIN_PATTERN.test(raw)) return null;
+  if (/株式会社|アニメ制作会社/.test(raw) && !/原作|連載|漫画|ライトノベル|小説|あらすじ/.test(raw)) {
+    return null;
+  }
+
+  // Split around MediaWiki headings to locate story/premise sections first
+  const lines = raw.split('\n');
+  const sectionBuckets = { story: [], overview: [], intro: [] };
+  let current = 'intro';
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (!trimmed) continue;
+    const headingMatch = trimmed.match(/^=+\s*([^=]+?)\s*=+$/);
+    if (headingMatch) {
+      const h = headingMatch[1];
+      if (/あらすじ|ストーリー|物語|内容/.test(h)) current = 'story';
+      else if (/概要|作品紹介|設定|世界観/.test(h)) current = 'overview';
+      else current = 'other';
+      continue;
+    }
+    if (current === 'story' || current === 'overview' || current === 'intro') {
+      sectionBuckets[current].push(trimmed);
+    }
+  }
+
+  const candidateSentences = [];
+  const collectSentences = (paras) => {
+    for (const p of paras) {
+      // Skip ultra-short glossary labels like "転花（てんか）" or "声 - ..."
+      if (p.length < 18 || /^声\s*[-ー]/.test(p)) continue;
+      for (const s of p.split(/(?<=。)/)) {
+        const cleaned = s.replace(/\s+/g, ' ').trim();
+        if (cleaned.length < 14) continue;
+        if (WIKI_BIBLIO_SENTENCE_PATTERN.test(cleaned)) continue;
+        if (/連載(が開始|中|された)|刊行されている|単行本|コミック版|ISBN|文庫\(|小説投稿サイト/.test(cleaned) && !/舞台|描く|物語|主人公|少女|少年|青年|高校生|大学生|復讐|事件|謎|世界/.test(cleaned)) {
+          continue;
+        }
+        candidateSentences.push(cleaned);
+      }
+    }
+  };
+
+  collectSentences(sectionBuckets.story);
+  collectSentences(sectionBuckets.overview);
+  collectSentences(sectionBuckets.intro);
+
+  let chosen = '';
+  for (const sent of candidateSentences) {
+    const next = chosen ? `${chosen}${sent}` : sent;
+    if (next.length <= maxChars) {
+      chosen = next;
+      if (chosen.length >= 90) break;
+    } else if (!chosen) {
+      chosen = `${sent.slice(0, maxChars - 1).replace(/[、,\s]+$/, '')}…`;
+      break;
+    } else {
+      break;
+    }
+  }
+
+  if (chosen && chosen.length >= 16) {
+    return chosen;
+  }
+
+  // Fallback: clean first non-heading text
+  const fallbackFlat = lines.filter((l) => !/^=+.*=+$/.test(l.trim())).join(' ');
+  return cleanWikipediaSummary(fallbackFlat, maxChars);
+}
+
+export function parseMediaWikiExtractPayload(payload) {
+  const pages = payload?.query?.pages;
+  if (!pages || typeof pages !== 'object') return null;
+  const page = Object.values(pages)[0];
+  if (!page || typeof page !== 'object' || page.missing !== undefined) return null;
+  const extract = typeof page.extract === 'string' ? page.extract : '';
+  const jaSummary = extractStoryPremiseFromWikiText(extract, 180);
+  if (!jaSummary) return null;
+  const title = typeof page.title === 'string' ? page.title.trim() : '';
+  const wikipediaUrl = title
+    ? `https://ja.wikipedia.org/wiki/${encodeURIComponent(title.replace(/\s+/g, '_'))}`
+    : null;
+  return { jaSummary, wikipediaUrl };
+}
+
 function normalizeTitleForKitsuMatch(title) {
   return String(title ?? '')
     .normalize('NFKC')

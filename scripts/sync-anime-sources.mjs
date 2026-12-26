@@ -8,6 +8,7 @@ import {
   parseAnimeYoutubePvRss,
   parseKitsuTrending,
   parseKitsuWorkSearch,
+  parseMediaWikiExtractPayload,
   parseNetflixTsv,
   parseNiconicoSnapshot,
   parseSyoboiRssJson,
@@ -249,10 +250,23 @@ async function syncYoutubePvCache() {
 
 const WORK_PROFILE_SKIP_PATTERN = /特別編成|特番|放送休止|声優と夜あそび|関連特番|X年後の関係者たち|WEBラジオ|生配信|大忘年会/i;
 const WORK_PROFILE_CACHE_TTL_MS = 14 * 24 * 60 * 60 * 1000;
+const FORCE_REFRESH_PROFILES = process.argv.includes('--refresh-profiles');
 
 async function fetchWikipediaSummaryForTitle(title) {
-  const candidates = [title, `${title}_(漫画)`, `${title}_(アニメ)`];
-  for (const cand of candidates) {
+  const extractCandidates = [title, `${title} (漫画)`, `${title} (アニメ)`];
+  for (const cand of extractCandidates) {
+    try {
+      const apiUrl = `https://ja.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&exchars=1000&redirects=1&titles=${encodeURIComponent(cand)}`;
+      const res = await fetchWithRetryBackoff(apiUrl, { timeoutMs: 10000, maxRetries: 1 });
+      if (!res.ok) continue;
+      const parsed = parseMediaWikiExtractPayload(await res.json());
+      if (parsed) return parsed;
+    } catch {
+      // Fall through to next candidate / REST summary
+    }
+  }
+  const restCandidates = [title, `${title}_(漫画)`, `${title}_(アニメ)`];
+  for (const cand of restCandidates) {
     try {
       const url = `https://ja.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(cand)}`;
       const res = await fetchWithRetryBackoff(url, { timeoutMs: 10000, maxRetries: 1 });
@@ -341,6 +355,7 @@ async function syncWorkProfiles(sources, prevProfiles = {}) {
     const cached = merged[cand.workKey];
     const ageMs = cached?.fetchedAt ? nowMs - Date.parse(cached.fetchedAt) : Infinity;
     const isFresh =
+      !FORCE_REFRESH_PROFILES &&
       Number.isFinite(ageMs) &&
       ageMs >= 0 &&
       ageMs <= WORK_PROFILE_CACHE_TTL_MS &&
@@ -350,7 +365,7 @@ async function syncWorkProfiles(sources, prevProfiles = {}) {
     }
   }
 
-  const batch = toFetch.slice(0, 16);
+  const batch = FORCE_REFRESH_PROFILES ? toFetch.slice(0, 24) : toFetch.slice(0, 16);
   let wikiHits = 0;
   let kitsuHits = 0;
 

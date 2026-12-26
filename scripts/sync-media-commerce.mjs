@@ -56,6 +56,13 @@ if (!appId) {
   process.exit(0);
 }
 
+class QuotaExceededError extends Error {
+  constructor(message) {
+    super(message);
+    this.name = 'QuotaExceededError';
+  }
+}
+
 async function fetchYahooHits(query, retried = false) {
   const params = new URLSearchParams({
     appid: appId,
@@ -76,6 +83,9 @@ async function fetchYahooHits(query, retried = false) {
   }
   if (!res.ok) {
     const body = await res.text();
+    if (res.status === 429) {
+      throw new QuotaExceededError(`HTTP 429: ${body.slice(0, 160)}`);
+    }
     throw new Error(`HTTP ${res.status}: ${body.slice(0, 160)}`);
   }
   const data = await res.json();
@@ -93,6 +103,8 @@ const gameItems = [];
 const workGalleries = { ...(prev.workGalleries ?? {}) };
 let errorCount = 0;
 
+let quotaExceeded = false;
+
 for (const spec of [...animeSpecs, ...GAME_COMMERCE_SPECS]) {
   try {
     const hits = await fetchYahooHits(spec.query);
@@ -107,54 +119,75 @@ for (const spec of [...animeSpecs, ...GAME_COMMERCE_SPECS]) {
   } catch (err) {
     errorCount += 1;
     console.warn(`  ❌ [${spec.pillar}/${spec.id}] ${err instanceof Error ? err.message : err}`);
+    if (err instanceof QuotaExceededError) {
+      console.warn('  ⛔ Yahoo! API 回数上限（HTTP 429）のため残りの同期を中断します。');
+      quotaExceeded = true;
+      break;
+    }
   }
   await sleep(350);
 }
 
-// Per-anime image galleries for individual spotlight articles
+// Per-anime image galleries for individual spotlight & ranking articles
 const spotlightTargets = buildSpotlightWorkTargets(animeSources, 14);
 console.log(`作品別ギャラリー同期開始 (${spotlightTargets.length}作品)...`);
 let galleryCount = 0;
-for (const target of spotlightTargets) {
-  const workItems = [];
-  const subQueries = [
-    { q: `${target.displayTitle} コミック`, badge: '原作コミック' },
-    { q: `${target.displayTitle} アニメ Blu-ray`, badge: 'Blu-ray・関連' },
-  ];
-  for (const sq of subQueries) {
-    if (workItems.length >= 3) break;
-    try {
-      const hits = await fetchYahooHits(sq.q);
-      const picked = selectMultipleCommerceHits(
-        hits,
-        {
-          id: `work-${target.workKey}`,
-          pillar: 'anime',
-          badge: sq.badge,
-          query: sq.q,
-          amazonKeyword: sq.q,
-          workTitle: target.displayTitle,
-          workKey: target.workKey,
-        },
-        wrapYahooUrl,
-        3 - workItems.length,
-      );
-      for (const item of picked) {
-        if (!workItems.some((w) => w.imageUrl === item.imageUrl)) {
-          workItems.push(item);
+let skippedCached = 0;
+if (!quotaExceeded) {
+  for (const target of spotlightTargets) {
+    if (Array.isArray(workGalleries[target.workKey]) && workGalleries[target.workKey].length >= 2) {
+      skippedCached += 1;
+      continue;
+    }
+    const workItems = [];
+    const subQueries = [
+      { q: `${target.displayTitle} コミック`, badge: '原作コミック' },
+      { q: `${target.displayTitle} アニメ Blu-ray`, badge: 'Blu-ray・関連' },
+    ];
+    for (const sq of subQueries) {
+      if (workItems.length >= 3) break;
+      try {
+        const hits = await fetchYahooHits(sq.q);
+        const picked = selectMultipleCommerceHits(
+          hits,
+          {
+            id: `work-${target.workKey}`,
+            pillar: 'anime',
+            badge: sq.badge,
+            query: sq.q,
+            amazonKeyword: sq.q,
+            workTitle: target.displayTitle,
+            workKey: target.workKey,
+          },
+          wrapYahooUrl,
+          3 - workItems.length,
+        );
+        for (const item of picked) {
+          if (!workItems.some((w) => w.imageUrl === item.imageUrl)) {
+            workItems.push(item);
+          }
+        }
+      } catch (err) {
+        errorCount += 1;
+        console.warn(`  ❌ [gallery/${target.displayTitle}] ${err instanceof Error ? err.message : err}`);
+        if (err instanceof QuotaExceededError) {
+          console.warn('  ⛔ Yahoo! API 回数上限（HTTP 429）のためギャラリー同期を中断します。');
+          quotaExceeded = true;
+          break;
         }
       }
-    } catch (err) {
-      errorCount += 1;
-      console.warn(`  ❌ [gallery/${target.displayTitle}] ${err instanceof Error ? err.message : err}`);
+      await sleep(350);
     }
-    await sleep(350);
+    if (workItems.length > 0) {
+      workGalleries[target.workKey] = workItems;
+      galleryCount += 1;
+      console.log(`  ✅ [gallery/${target.displayTitle}] ${workItems.length}枚取得`);
+    }
+    if (quotaExceeded) break;
   }
-  if (workItems.length > 0) {
-    workGalleries[target.workKey] = workItems;
-    galleryCount += 1;
-    console.log(`  ✅ [gallery/${target.displayTitle}] ${workItems.length}枚取得`);
-  }
+}
+if (skippedCached > 0) {
+  console.log(`  ↺ 既存キャッシュ再利用: ${skippedCached}作品`);
 }
 
 const finalAnime = animeItems.length > 0 ? animeItems : prev.animeItems ?? [];

@@ -308,7 +308,12 @@ export interface SteamStoreSnapshot {
   error?: string;
 }
 
-export type PlayVsWatchLabel = '見る専人気' | '実プレイ強' | '配信＆プレイ両人気' | '話題上昇中';
+export type PlayVsWatchLabel =
+  | '国内売上上位'
+  | '見る専人気'
+  | '実プレイ強'
+  | '配信＆プレイ両人気'
+  | '話題上昇中';
 
 export interface GameDiscoveryItem {
   title: string;
@@ -324,6 +329,7 @@ export interface GameDiscoveryItem {
   twitchContinuityDays: number | null;
   twitchClipViews: number | null;
   steamRank: number | null;
+  steamJpTopSellerRank?: number | null;
   steamCurrentPlayers: number | null;
   steamPriceYen: number | null;
   steamDiscountPercent: number | null;

@@ -16,10 +16,12 @@ import {
   PokecaHighlightCard,
   renderAnimeGoodsAffiliateBox,
   renderAnimeRankingCards,
+  renderAnimeRankingShowcase,
   renderAnimeSpotlightCards,
   renderAnimeVisualFeatureCards,
   renderBroadcastScheduleTable,
   renderCommerceProductGallery,
+  renderGameRankingShowcase,
   renderGamingGearAffiliateBox,
   renderMediaBuybackAffiliateBox,
   renderMediaEyecatchBanner,
@@ -732,8 +734,11 @@ function buildSpotlightFeaturedInputs(
 }
 
 function buildGameFeaturedInputs(items: GameDiscoveryItem[]): EditorialFeaturedItemInput[] {
-  return items.slice(0, 8).map((g) => {
+  return items.slice(0, 10).map((g) => {
     const bits: string[] = [];
+    if (g.steamJpTopSellerRank !== null && g.steamJpTopSellerRank !== undefined) {
+      bits.push(`Steam日本売上${g.steamJpTopSellerRank}位`);
+    }
     if (g.steamRank !== null) bits.push(`Steam週間${g.steamRank}位`);
     if (g.steamCurrentPlayers !== null) {
       bits.push(`同接${g.steamCurrentPlayers.toLocaleString('ja-JP')}人`);
@@ -905,6 +910,7 @@ export async function generateAnimeGameArticle(params: {
   let sectionsHtml: string[] = [];
   let includesYoutubeStandalone = false;
   let sourceNotes: string[] = [];
+  let isMinimalRankingLayout = false;
 
   const hasActiveVod = getActiveVodAffiliateOffers(affiliateConfig).length > 0;
   const hasGearAffiliate = hasAmazonAffiliate(affiliateConfig) || hasYahooAffiliate(affiliateConfig);
@@ -1226,23 +1232,26 @@ export async function generateAnimeGameArticle(params: {
       imageAttrNote,
     ];
   } else if (articleType === 'anime-composite-ranking') {
+    isMinimalRankingLayout = true;
     const topName = animeRanking.entries[0]?.displayTitle ?? '集計中';
-    featuredEyecatch = findFirstRankingAnimeEyecatch();
-    const topPvVideos = pickOfficialYoutubeVideos(
-      bundle,
-      animeRanking.entries.slice(0, 5).map((e) => e.normalizedTitle),
-      1,
-    );
-    title = `今期アニメおすすめランキングTOP10｜1位は『${topName}』【${asOfDateJst}】`;
+    // Keep Livedoor's 16:9 blogimg illustration as lead og:image (no skinny banners on ranking posts!)
+    const pvByNormalizedTitle: Record<string, OfficialVideoEmbedItem> = {};
+    for (const entry of animeRanking.entries.slice(0, 3)) {
+      const matched = pickOfficialYoutubeVideos(bundle, [entry.normalizedTitle], 1);
+      if (matched[0] && matched[0].title.includes(entry.displayTitle.slice(0, 4))) {
+        pvByNormalizedTitle[entry.normalizedTitle] = matched[0];
+        break; // At most 1 embedded official PV inside TOP3 to keep page snappy
+      }
+    }
+    title = `今期アニメ人気ランキングTOP10｜1位は『${topName}』・TOP3見どころ徹底解説【${asOfDateJst}】`;
     keywords = ['アニメランキング', '今期アニメ', 'Netflix', 'ニコニコ動画'];
-    heroTitle = '今期アニメ注目ランキング TOP10';
-    heroSubtitle = '配信のロングヒットと実況コメントの盛り上がりをまとめて比較';
+    heroTitle = '今期アニメ人気ランキング TOP10';
+    heroSubtitle = 'TOP3徹底ピックアップ＆4〜10位スピードチェック';
     summaryPoints = [
-      `注目1位は『${topName}』（配信ヒットとコメント熱量の両方で高水準）`,
-      `上位作品ごとの「ここが話題」「おすすめ層」を見比べて次に観る1本を発見`,
+      `1位は『${topName}』。ロングヒットと実況熱量の両方から上位10作を厳選`,
       verifiedNetflixJp.length > 0
-        ? `Netflix日本Top 10にランクイン中のアニメ作品 ${verifiedNetflixJp.length} 作もあわせて紹介`
-        : '無料で観られる公式PV映像もあわせてチェック可能',
+        ? `Netflix日本Top 10のアニメ注目作 ${verifiedNetflixJp.length} 本もあわせて掲載`
+        : '気になる作品の見どころと最新話題回をコンパクトに整理',
     ];
     commentary = await runMediaCommentary({
       headline: title,
@@ -1250,54 +1259,32 @@ export async function generateAnimeGameArticle(params: {
       featuredItems: buildAnimeRankingFeaturedInputs(animeRanking.entries, metaByNormalizedTitle),
       newsHeadlines: bundle.feeds.animeItems.slice(0, 6).map((i) => i.title),
     });
-    tocItems = [
-      { id: 'sec-ranking', label: '今期アニメ注目ランキングTOP10' },
-      ...(topPvVideos.length > 0 ? [{ id: 'sec-video', label: '無料公式PVをチェック' }] : []),
-      ...(verifiedNetflixJp.length > 0
-        ? [{ id: 'sec-netflix', label: '参考: Netflixで観られているアニメ作品' }]
-        : []),
-      ...(hasGoodsAffiliate ? [{ id: 'sec-anime-goods', label: '話題作の原作コミック・グッズ（PR）' }] : []),
-      ...(hasActiveBuyback ? [{ id: 'sec-buyback', label: '漫画・円盤・フィギュア宅配買取（PR）' }] : []),
-    ];
-    kpis = [
-      { label: '注目1位', value: topName, accentColor: '#f59e0b' },
-      { label: '紹介作品', value: `TOP ${animeRanking.entries.length}`, accentColor: '#6366f1' },
-      { label: '集計週', value: bundle.animeSources.netflix.latestWeek ?? asOfDateJst, accentColor: '#b91c1c' },
-    ];
+    const compactAnimeFooterPr = hasActiveVod
+      ? [renderVodComparisonBox(affiliateConfig)]
+      : hasGoodsAffiliate
+        ? [renderAnimeGoodsAffiliateBox(topName === '集計中' ? '今期アニメ 原作コミック' : `${topName} 原作`, affiliateConfig)]
+        : [];
     sectionsHtml = [
-      renderSectionVisualBanner(banners.animeRanking, '今期アニメ注目ランキングTOP10', 'ANIME TREND RANKING'),
-      renderSectionHeading('今期アニメ注目ランキング TOP10', '配信人気と実況コメント熱量を総合チェック', 'sec-ranking'),
-      renderAnimeRankingCards(animeRanking.entries, affiliateConfig, {
+      renderAnimeRankingShowcase(animeRanking.entries, affiliateConfig, {
         imageByNormalizedTitle,
         metaByNormalizedTitle,
         itemReviews: commentary.itemReviews,
-        maxProminentAffiliates: 5,
+        pvByNormalizedTitle,
       }),
-      ...(topPvVideos.length > 0
-        ? [
-            `<div id="sec-video"></div>`,
-            renderOfficialVideoGallery(topPvVideos, '🎬 今チェックしたい無料公式アニメPV'),
-          ]
-        : []),
       ...(verifiedNetflixJp.length > 0
         ? [
-            renderSectionHeading('参考: Netflix日本Top 10のアニメ注目作', '実写・ドラマを除いたアニメ作品のみ抜粋', 'sec-netflix'),
+            renderSectionHeading('参考: Netflix日本Top 10のアニメ作品', `実写・ドラマ除外（集計週: ${bundle.animeSources.netflix.latestWeek ?? '最新'}）`, 'sec-netflix'),
             renderNetflixTable(
               verifiedNetflixJp,
-              `日本週間Top 10 ランクイン・アニメ（${bundle.animeSources.netflix.latestWeek ?? '最新'}）`,
+              '',
               affiliateConfig,
               { showRowAffiliates: false },
             ),
           ]
         : []),
-      ...(hasActiveVod ? [renderVodComparisonBox(affiliateConfig)] : []),
-      ...animeCommerceBlock(6, '人気アニメの原作コミック・Blu-ray・フィギュア', topName === '集計中' ? '今期アニメ 原作コミック' : `${topName} 原作`),
-      ...(hasActiveBuyback
-        ? [`<div id="sec-buyback"></div>`, renderMediaBuybackAffiliateBox('anime', affiliateConfig, banners.buybackGuide)]
-        : []),
+      ...compactAnimeFooterPr,
     ];
     sourceNotes = [
-      'ランキング算出手法: Kitsu評価に対するベイズ平均（m=50）および各ソース指標のZスコア動的重み統合',
       'データ出典: Netflix Tudum Top 10 TSV / ニコニコ動画スナップショット検索API v2 / Kitsu / 国内RSS',
       imageAttrNote,
     ];
@@ -1506,18 +1493,17 @@ export async function generateAnimeGameArticle(params: {
       imageAttrNote,
     ];
   } else if (articleType === 'game-streamer-popular') {
+    isMinimalRankingLayout = true;
     includesYoutubeStandalone = gameDiscovery.youtubeStandaloneHighlights.length > 0;
     const topGame = gameDiscovery.popularGames[0]?.title ?? '集計中';
-    const topGameWithImg = gameDiscovery.popularGames.find((g) => g.capsuleImage);
-    featuredEyecatch = makeSteamGameEyecatch(topGameWithImg?.capsuleImage, topGameWithImg?.storeUrl);
-    title = `今人気のゲームランキングTOP10｜『${topGame}』など話題作＆国内配信トレンド【${asOfDateJst}】`;
-    keywords = ['人気ゲーム', 'ゲーム配信', 'Steam同接', 'Twitch', 'YouTube'];
-    heroTitle = 'いま人気のゲーム TOP10 & 国内配信トレンド';
-    heroSubtitle = 'ジャンル・概要・評価・配信の盛り上がりをまとめてチェック';
+    // Keep Livedoor's 16:9 blogimg illustration as lead og:image (no skinny banners on ranking posts!)
+    title = `今売れてる＆高評価のゲーム人気TOP10｜1位は『${topGame}』【${asOfDateJst}】`;
+    keywords = ['人気ゲーム', 'Steam売上', 'おすすめゲーム', 'ゲーム配信'];
+    heroTitle = '今売れてる＆高評価のゲーム人気 TOP10';
+    heroSubtitle = '国内Steam売上上位・セール話題作・高評価タイトルから厳選';
     summaryPoints = [
-      `注目トップは『${topGame}』（${gameDiscovery.popularGames[0]?.playVsWatchLabel ?? '話題上昇中'}）`,
-      `各タイトルの「ジャンル・どんなゲームか・おすすめ層」をカードごとに紹介`,
-      `国内YouTube配信の最新ピックアップ ${gameDiscovery.youtubeStandaloneHighlights.length} 本も独立枠に掲載`,
+      `1位は『${topGame}』。国内Steam売上上位・高評価（好評率65%以上）・話題性で厳選`,
+      '上位3作は遊びどころと今始める理由を深掘り、4〜10位は一目で比較できる一覧に整理',
     ];
     commentary = await runMediaCommentary({
       headline: title,
@@ -1527,26 +1513,14 @@ export async function generateAnimeGameArticle(params: {
         .slice(0, 6)
         .map((v) => `${v.channelName}: ${v.title}`),
     });
-    tocItems = [
-      { id: 'sec-popular', label: '人気ゲームTOP10（見どころ・ジャンル付き）' },
-      ...(gameDiscovery.twitchActive
-        ? [{ id: 'sec-twitch', label: 'Twitch 匿名ゲーム集計＆人気クリップ' }]
-        : []),
-      { id: 'sec-yt', label: 'YouTube 国内注目配信（独立表示枠）' },
-      ...(hasGearAffiliate ? [{ id: 'sec-gear', label: '快適プレイ向け周辺機器＆ソフト（PR）' }] : []),
-      ...(hasActiveBuyback ? [{ id: 'sec-buyback', label: 'ゲームソフト・本体宅配買取（PR）' }] : []),
-    ];
-    kpis = [
-      { label: '注目1位', value: topGame, accentColor: '#0284c7' },
-      { label: '掲載タイトル', value: `TOP ${gameDiscovery.popularGames.length}`, accentColor: '#6d28d9' },
-      { label: '国内配信ピック', value: `${gameDiscovery.youtubeStandaloneHighlights.length}本`, accentColor: '#dc2626' },
-    ];
+    const compactGameFooterPr = hasActiveBuyback
+      ? [renderMediaBuybackAffiliateBox('game', affiliateConfig)]
+      : hasGearAffiliate
+        ? [renderGamingGearAffiliateBox(affiliateConfig)]
+        : [];
     sectionsHtml = [
-      renderSectionVisualBanner(banners.gameRadar, 'いま人気のゲーム＆配信トレンド', 'STREAMER × STEAM RADAR'),
-      renderSectionHeading('人気ゲームランキング（「見る専 vs 実プレイ」）', 'ジャンル・概要・評価・同時接続数をまとめて紹介', 'sec-popular'),
-      renderSteamDiscoveryCards(gameDiscovery.popularGames, affiliateConfig, {
+      renderGameRankingShowcase(gameDiscovery.popularGames, affiliateConfig, {
         itemReviews: commentary.itemReviews,
-        maxAffiliateCards: 6,
       }),
       ...(gameDiscovery.twitchActive
         ? [
@@ -1555,14 +1529,11 @@ export async function generateAnimeGameArticle(params: {
           ]
         : []),
       `<div id="sec-yt"></div>`,
-      renderYoutubeStandaloneSection(gameDiscovery.youtubeStandaloneHighlights, ytStreamerSummaryNote),
-      ...gameCommerceBlock(6),
-      ...(hasActiveBuyback
-        ? [`<div id="sec-buyback"></div>`, renderMediaBuybackAffiliateBox('game', affiliateConfig, banners.buybackGuide)]
-        : []),
+      renderYoutubeStandaloneSection(gameDiscovery.youtubeStandaloneHighlights.slice(0, 6), ytStreamerSummaryNote),
+      ...compactGameFooterPr,
     ];
     sourceNotes = [
-      'ゲームデータ出典: Steam Web API (GetMostPlayedGames / GetNumberOfCurrentPlayers) / 4Gamer・GAME Watch・インサイド・電ファミ・AUTOMATON RSS',
+      'ゲームデータ出典: Steam日本ストア売上・セール情報 / Steamレビュー集計 / 4Gamer・GAME Watch・インサイド・電ファミ・AUTOMATON RSS',
       imageAttrNote,
     ];
   } else if (articleType === 'game-hidden-gems-and-sales') {
@@ -1914,12 +1885,16 @@ export async function generateAnimeGameArticle(params: {
   const htmlBody = [
     buildPrDisclosureHtml(domain),
     headerBannerHtml,
-    `<p style="font-size:15px;line-height:1.8;color:#1e293b;margin:0 0 14px 0;">${escapeHtml(commentary.leadParagraph)}</p>`,
-    renderQuickSummaryBox(summaryPoints),
-    renderKpiGrid(kpis),
-    renderTableOfContents(tocItems),
+    `<p style="font-size:15px;line-height:1.85;color:#1e293b;margin:0 0 16px 0;">${escapeHtml(commentary.leadParagraph)}</p>`,
+    ...(isMinimalRankingLayout
+      ? []
+      : [
+          renderQuickSummaryBox(summaryPoints),
+          renderKpiGrid(kpis),
+          renderTableOfContents(tocItems),
+        ]),
     ...sectionsHtml,
-    `<div style="margin:18px 0;padding:14px 16px;background:#f8fafc;border-left:4px solid ${escapeHtml(accentHex)};border-radius:8px;font-size:13.5px;line-height:1.75;color:#1e293b;"><div style="font-weight:800;margin-bottom:4px;">✍️ 編集部まとめ</div><div>${escapeHtml(commentary.analystInsight)}</div><div style="font-size:12px;color:#64748b;margin-top:6px;">※${escapeHtml(commentary.riskNote)}</div></div>`,
+    `<div style="margin:20px 0 18px 0;padding:14px 16px;background:#f8fafc;border-left:4px solid ${escapeHtml(accentHex)};border-radius:8px;font-size:13.5px;line-height:1.75;color:#1e293b;"><div style="font-weight:800;margin-bottom:4px;">✍️ 今週の編集部まとめ</div><div>${escapeHtml(commentary.analystInsight)}</div><div style="font-size:12px;color:#64748b;margin-top:6px;">※${escapeHtml(commentary.riskNote)}</div></div>`,
     relatedArticlesHtml,
     buildMediaDisclaimerHtml({
       asOfDateJst,

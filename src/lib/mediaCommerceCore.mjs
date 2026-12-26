@@ -242,9 +242,11 @@ export function buildSpotlightWorkTargets(animeSources = {}, maxWorks = 14) {
   const pushCandidate = (rawTitle, priority = 0) => {
     if (!hasJapaneseChars(rawTitle)) return;
     if (/特別編成|特番|放送休止|声優と夜あそび|関連特番/.test(rawTitle)) return;
+    if (/^[.…・!！?？「『（(]+/.test(rawTitle.trim())) return;
     const displayTitle = extractCleanDisplayTitle(rawTitle);
     const workKey = normalizeAnimeWorkKey(displayTitle);
     if (!displayTitle || displayTitle.length < 2 || displayTitle.length > 34 || !workKey) return;
+    if (/^[.…・!！?？「『（(]+/.test(displayTitle)) return;
     if (seenKeys.has(workKey)) return;
     seenKeys.add(workKey);
     candidates.push({ workKey, displayTitle, priority });

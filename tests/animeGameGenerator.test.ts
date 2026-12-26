@@ -263,10 +263,12 @@ describe('animeGameGenerator and integrated routing', () => {
     });
     expect(validateArticleCompliance(gamePopular).valid).toBe(true);
     expect(gamePopular.htmlBody).toContain('steamstatic.com');
-    expect(gamePopular.htmlBody).toContain('data-affiliate-gallery="yahoo-commerce"');
-    expect(gamePopular.htmlBody).toContain('data-affiliate-box="media-buyback"');
-    expect(gamePopular.htmlBody).toContain('tag=blogseesaa090-22');
+    expect(gamePopular.htmlBody).toContain('data-ranking-tier="top3"');
+    expect(gamePopular.htmlBody).toContain('data-ranking-tier="sub"');
     expect(gamePopular.htmlBody).toContain('px.a8.net');
+    expect(gamePopular.htmlBody).not.toContain('ag-section-banner');
+    expect(gamePopular.htmlBody).not.toContain('30秒でわかる');
+    expect(gamePopular.htmlBody).not.toContain('この記事のもくじ');
   });
 
   it('makes anime-morning-digest 100% original (zero third-party news links) with affiliates on rankings, spotlights, and broadcast table', async () => {
@@ -296,7 +298,7 @@ describe('animeGameGenerator and integrated routing', () => {
     expect((morning.htmlBody.match(/ck\.jp\.ap\.valuecommerce\.com/g) ?? []).length).toBeGreaterThanOrEqual(8);
     expect(Buffer.byteLength(morning.htmlBody, 'utf8')).toBeLessThan(145000);
 
-    // Ranking cards carry affiliate buttons (top 5 prominent, lower compact) and editorial reviews
+    // Ranking articles use clean 5-block showcase layout (TOP3 + 4–10 list, no clutter banners)
     const ranking = await generateBlogArticle({
       articleType: 'anime-composite-ranking',
       asOfDateJst: '2026-12-24',
@@ -304,8 +306,13 @@ describe('animeGameGenerator and integrated routing', () => {
       geminiOptions: { enableAi: false },
     });
     expect(ranking.compliance.valid).toBe(true);
+    expect(ranking.htmlBody).toContain('data-ranking-tier="top3"');
+    expect(ranking.htmlBody).toContain('data-ranking-tier="sub"');
     expect(ranking.htmlBody).toContain('data-editorial-review="1"');
-    expect((ranking.htmlBody.match(/tag=blogseesaa090-22/g) ?? []).length).toBeGreaterThanOrEqual(10);
+    expect(ranking.htmlBody).not.toContain('30秒でわかる');
+    expect(ranking.htmlBody).not.toContain('この記事のもくじ');
+    expect(ranking.htmlBody).not.toContain('ag-section-banner');
+    expect((ranking.htmlBody.match(/tag=blogseesaa090-22/g) ?? []).length).toBeGreaterThanOrEqual(6);
   });
 
   it('generates individual anime-work-spotlight articles with rotation, official videos, per-anime gallery, and rejects untrusted iframes', async () => {
@@ -535,12 +542,15 @@ describe('animeGameGenerator and integrated routing', () => {
       geminiOptions: { enableAi: false },
     });
     expect(gamePopular.compliance.valid).toBe(true);
-    expect(gamePopular.eyecatchSource).toBe('featured-game');
-    expect(gamePopular.eyecatchUrl).toContain('steamstatic.com');
+    // Ranking pages keep 16:9 livedoor.blogimg.jp illustration as lead og:image
+    expect(gamePopular.eyecatchSource).toBe('fallback-illustration');
+    expect(gamePopular.eyecatchUrl).toBe(fallbackUrl);
     const firstGameImg = gamePopular.htmlBody.match(/<img\b[^>]*>/i);
     expect(firstGameImg?.[0]).toContain('ag-eyecatch-img');
-    expect(firstGameImg?.[0]).toContain('steamstatic.com');
-    expect(gamePopular.htmlBody.indexOf(gamePopular.eyecatchUrl!)).toBeLessThan(
+    expect(firstGameImg?.[0]).toContain(fallbackUrl);
+    expect(gamePopular.htmlBody).toContain('steamstatic.com');
+    expect(gamePopular.htmlBody).toContain('data-ranking-tier="top3"');
+    expect(gamePopular.htmlBody.indexOf(fallbackUrl)).toBeLessThan(
       gamePopular.htmlBody.indexOf('valuecommerce.com/servlet/gifbanner'),
     );
 

@@ -3,6 +3,7 @@ import {
   ANIME_BOT_USER_AGENT,
   cleanWikipediaSummary,
   extractAnimeTitleFromVideoTitle,
+  extractStoryPremiseFromWikiText,
   fetchWithRetryBackoff,
   filterNetflixJapanRows,
   isFreeOfficialAnimePvCandidate,
@@ -10,6 +11,7 @@ import {
   parseAnimeYoutubePvRss,
   parseKitsuTrending,
   parseKitsuWorkSearch,
+  parseMediaWikiExtractPayload,
   parseNetflixTsv,
   parseNiconicoSnapshot,
   parseSyoboiRssJson,
@@ -345,5 +347,20 @@ describe('animeSyncCore (compliant anime sources)', () => {
     expect(kitsuWork?.subtype).toBe('TV');
     expect(kitsuWork?.episodeCount).toBe(12);
     expect(kitsuWork?.genres).toEqual(['日常', 'コメディ']);
+
+    const wikiExtract = [
+      '『薬屋のひとりごと』（くすりやのひとりごと）は、日向夏による日本のライトノベル。',
+      '== 概要 ==',
+      '架空の中華風帝国、茘（リー）を舞台に、後宮に勤める官女・猫猫（マオマオ）が王宮内に巻き起こる事件の謎を薬学の専門知識で解くミステリ小説である。',
+      '2011年10月に小説投稿サイト「小説家になろう」で連載が開始された。',
+    ].join('\n');
+    expect(extractStoryPremiseFromWikiText(wikiExtract)).toContain('架空の中華風帝国');
+    expect(extractStoryPremiseFromWikiText(wikiExtract)).not.toContain('日本のライトノベル');
+
+    const mwParsed = parseMediaWikiExtractPayload({
+      query: { pages: { '1': { title: '薬屋のひとりごと', extract: wikiExtract } } },
+    });
+    expect(mwParsed?.jaSummary).toContain('猫猫');
+    expect(mwParsed?.wikipediaUrl).toContain('ja.wikipedia.org');
   });
 });

@@ -182,6 +182,114 @@ describe('gameDiscovery 3-axis engine', () => {
     expect(report.youtubeStandaloneHighlights[0].videoId).toBe('ytOnly12345');
   });
 
+  it('prioritizes Steam Japan topSellers, excludes low-rated (<65%) games, and filters DLC packs', () => {
+    const emptyStreamers: GameStreamersSnapshot = {
+      fetchedAt: '2026-12-26T00:00:00Z',
+      twitch: {
+        status: 'skipped-no-credentials',
+        language: 'ja',
+        topGames: [],
+        clips: [],
+        gameContinuityHistory: {},
+      },
+      youtubeStandalone: { status: 'ok', enrichedWithApi: false, items: [] },
+      niconicoGameVideos: { status: 'ok', byViews: [], byComments: [] },
+    };
+    const steam: SteamStoreSnapshot = {
+      fetchedAt: '2026-12-26T00:00:00Z',
+      status: 'ok',
+      specials: [],
+      topSellers: [
+        {
+          appId: 1001,
+          name: 'Monster Hunt Hit',
+          originalPriceYen: 5000,
+          finalPriceYen: 3750,
+          discountPercent: 25,
+          isFree: false,
+          storeUrl: 'https://store.steampowered.com/app/1001/?l=japanese',
+          category: 'top_sellers',
+        },
+        {
+          appId: 1002,
+          name: 'Game スピードアップセット',
+          originalPriceYen: 2500,
+          finalPriceYen: 2500,
+          discountPercent: 0,
+          isFree: false,
+          storeUrl: 'https://store.steampowered.com/app/1002/?l=japanese',
+          category: 'top_sellers',
+        },
+      ],
+      newReleases: [],
+      comingSoon: [],
+      mostPlayed: [{ rank: 1, appId: 2001, lastWeekRank: 1, peakInGame: 900000 }],
+      appDetails: [
+        {
+          appId: 1001,
+          name: 'Monster Hunt Hit',
+          releaseDate: '2026年',
+          comingSoon: false,
+          isFree: false,
+          priceYen: 3750,
+          discountPercent: 25,
+          hasDemo: false,
+          genres: ['アクション'],
+          metacriticScore: 88,
+          shortDescription: '大迫力の狩猟アクション。',
+          currentPlayers: 45000,
+          reviews: {
+            totalUp: 9000,
+            totalDown: 1000,
+            totalReviews: 10000,
+            positiveRatioPct: 90,
+            recentUp: 500,
+            recentDown: 50,
+            recentPositiveRatioPct: 90.9,
+          },
+          storeUrl: 'https://store.steampowered.com/app/1001/?l=japanese',
+        },
+        {
+          appId: 2001,
+          name: 'Low Rated Free Game',
+          releaseDate: '2026年',
+          comingSoon: false,
+          isFree: true,
+          priceYen: 0,
+          discountPercent: 0,
+          hasDemo: false,
+          genres: ['アクション'],
+          metacriticScore: null,
+          shortDescription: 'Free FPS',
+          currentPlayers: 300000,
+          reviews: {
+            totalUp: 500,
+            totalDown: 500,
+            totalReviews: 1000,
+            positiveRatioPct: 50,
+            recentUp: 50,
+            recentDown: 50,
+            recentPositiveRatioPct: 50,
+          },
+          storeUrl: 'https://store.steampowered.com/app/2001/?l=japanese',
+        },
+      ],
+    };
+    const emptyFeeds: AnimeGameFeedsSnapshot = {
+      fetchedAt: '2026-12-26T00:00:00Z',
+      sourceCount: 0,
+      statuses: [],
+      animeItems: [],
+      gameItems: [],
+    };
+    const report = buildGameDiscoveryReport(emptyStreamers, steam, emptyFeeds, '2026-12-26');
+    const names = report.popularGames.map((g) => g.title);
+    expect(names[0]).toBe('Monster Hunt Hit');
+    expect(report.popularGames[0].playVsWatchLabel).toBe('国内売上上位');
+    expect(names).not.toContain('Low Rated Free Game');
+    expect(names).not.toContain('Game スピードアップセット');
+  });
+
   it('excludes non-game utilities, normalizes scores <= 100, filters Shorts/chat YouTube entries, and matches VCR GTA titles', () => {
     expect(matchGameTitleFromText('【VCR STORY】ドゥワ貨物列車【GTA】#8')?.canonicalTitle).toBe(
       'Grand Theft Auto V',

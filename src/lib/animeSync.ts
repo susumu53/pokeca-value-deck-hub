@@ -10,6 +10,7 @@ import {
   ANIME_BOT_USER_AGENT,
   cleanWikipediaSummary as cleanWikiCore,
   extractAnimeTitleFromVideoTitle as extractAnimeTitleCore,
+  extractStoryPremiseFromWikiText as extractStoryPremiseCore,
   fetchWithRetryBackoff as fetchRetryCore,
   filterNetflixJapanRows as filterJpCore,
   isFreeOfficialAnimePvCandidate as isFreePvCore,
@@ -17,6 +18,7 @@ import {
   parseAnimeYoutubePvRss as parseAnimeYtRssCore,
   parseKitsuTrending as parseKitsuCore,
   parseKitsuWorkSearch as parseKitsuWorkSearchCore,
+  parseMediaWikiExtractPayload as parseMediaWikiExtractCore,
   parseNetflixTsv as parseNetflixCore,
   parseNiconicoSnapshot as parseNicoCore,
   parseSyoboiRssJson as parseSyoboiCore,
@@ -141,6 +143,22 @@ export function parseWikipediaSummaryPayload(
   payload: unknown,
 ): { jaSummary: string; wikipediaUrl: string | null } | null {
   return parseWikiSummaryCore(payload) as { jaSummary: string; wikipediaUrl: string | null } | null;
+}
+
+export function extractStoryPremiseFromWikiText(
+  fullExtract: string,
+  maxChars = 180,
+): string | null {
+  return extractStoryPremiseCore(fullExtract, maxChars) as string | null;
+}
+
+export function parseMediaWikiExtractPayload(
+  payload: unknown,
+): { jaSummary: string; wikipediaUrl: string | null } | null {
+  return parseMediaWikiExtractCore(payload) as {
+    jaSummary: string;
+    wikipediaUrl: string | null;
+  } | null;
 }
 
 export function parseKitsuWorkSearch(
