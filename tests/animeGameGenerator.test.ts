@@ -658,10 +658,15 @@ describe('animeGameGenerator and integrated routing', () => {
     expect(spotlight.htmlBody).toContain('data-anime-feature-card="1"');
     expect(spotlight.htmlBody).toContain('data-spotlight-spec-table="1"');
     expect(spotlight.htmlBody).toContain('data-spotlight-story="1"');
+    expect(spotlight.htmlBody).toContain('data-spotlight-viewer-reception="1"');
+    expect(spotlight.htmlBody).toContain('一般視聴者から高く評価されているポイント');
+    expect(spotlight.htmlBody).toContain('好みが分かれる点・視聴前の注意点');
     expect(spotlight.htmlBody).toContain('data-spotlight-deep-points="1"');
     expect(spotlight.htmlBody).toContain('data-spotlight-watch-guide="1"');
     expect(spotlight.htmlBody).toContain('i=instant-video');
     expect(spotlight.htmlBody).toContain('https://abema.tv/search?q=');
+    expect(spotlight.htmlBody).not.toContain('embed.nicovideo.jp/watch/so');
+    expect(spotlight.htmlBody).not.toContain('作風・制作背景メモ');
     expect(spotlight.htmlBody).not.toContain('30秒でわかる');
     expect(spotlight.htmlBody).not.toContain('この記事のもくじ');
     expect(spotlight.htmlBody).not.toContain('ag-section-banner');

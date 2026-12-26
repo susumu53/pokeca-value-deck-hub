@@ -17,6 +17,7 @@ import {
   parseMediaWikiExtractPayload,
   parseNetflixTsv,
   parseNiconicoSnapshot,
+  parseNiconicoWorkReaction,
   parseSyoboiRssJson,
   parseWikipediaSpotlightSections,
   parseWikipediaSummaryPayload,
@@ -538,5 +539,128 @@ describe('animeSyncCore (compliant anime sources)', () => {
     expect(merged.themeSongs).toHaveLength(2);
     expect(merged.seriesRelations).toHaveLength(1);
     expect(JSON.stringify(merged)).not.toContain('coverImage');
+  });
+
+  it('parses AniList viewer reception stats, skips NOT_YET_RELEASED sequels, matches honorifics, and parses Niconico episode reactions', () => {
+    // 1) Wikipedia characters scan past 8 and truncate cleanly at sentence boundary
+    const wikiLines = ['== 登場人物 =='];
+    for (let i = 1; i <= 10; i += 1) {
+      wikiLines.push(`キャラ${i}（きゃら${i}）`);
+      wikiLines.push(`声 - 声優${i}`);
+      wikiLines.push(`これは${i}番目の人物紹介文です。後宮で重要な役割を担っている。` + '非常に長い補足文章が続きます'.repeat(12));
+    }
+    wikiLines.push('阿多妃（アードゥオ）');
+    wikiLines.push('声 - 甲斐田裕子');
+    wikiLines.push('皇帝の元上級妃で威厳ある人物。現在は離宮に暮らしている。');
+    const wikiParsed = parseWikipediaSpotlightSections(wikiLines.join('\n'), '');
+    expect(wikiParsed.characters.length).toBe(11);
+    expect(wikiParsed.characters[0].description?.endsWith('。')).toBe(true);
+    expect(wikiParsed.characters[0].description?.endsWith('…')).toBe(false);
+
+    // 2) AniList skips NOT_YET_RELEASED sequel with <30 votes and picks rated main series
+    const aliParsed = parseAniListDeepDossierPayload({
+      data: {
+        Page: {
+          media: [
+            {
+              id: 222,
+              status: 'NOT_YET_RELEASED',
+              averageScore: null,
+              popularity: 1000,
+              stats: {
+                scoreDistribution: [{ score: 90, amount: 5 }],
+                statusDistribution: [{ status: 'PLANNING', amount: 900 }],
+              },
+              characters: { edges: [] },
+              staff: { edges: [] },
+              relations: { edges: [] },
+            },
+            {
+              id: 111,
+              status: 'FINISHED',
+              averageScore: 87,
+              popularity: 350000,
+              favourites: 29000,
+              rankings: [
+                { rank: 24, type: 'RATED', allTime: true, year: null, season: null },
+                { rank: 2, type: 'RATED', allTime: false, year: 2023, season: 'FALL' },
+              ],
+              tags: [
+                { name: 'Medicine', rank: 96, isMediaSpoiler: false, isGeneralSpoiler: false },
+                { name: 'Female Protagonist', rank: 96, isMediaSpoiler: false, isGeneralSpoiler: false },
+                { name: 'SecretSpoilerTag', rank: 99, isMediaSpoiler: true, isGeneralSpoiler: false },
+                { name: 'UnmappedEnglishTag', rank: 90, isMediaSpoiler: false, isGeneralSpoiler: false },
+              ],
+              stats: {
+                scoreDistribution: [
+                  { score: 100, amount: 400 },
+                  { score: 90, amount: 300 },
+                  { score: 80, amount: 200 },
+                  { score: 70, amount: 60 },
+                  { score: 60, amount: 40 },
+                ],
+                statusDistribution: [
+                  { status: 'COMPLETED', amount: 800 },
+                  { status: 'CURRENT', amount: 150 },
+                  { status: 'PAUSED', amount: 20 },
+                  { status: 'DROPPED', amount: 30 },
+                  { status: 'PLANNING', amount: 500 },
+                ],
+              },
+              characters: {
+                edges: [
+                  {
+                    role: 'SUPPORTING',
+                    node: { name: { native: '阿多' } },
+                    voiceActors: [{ name: { native: '甲斐田裕子' } }],
+                  },
+                ],
+              },
+              staff: { edges: [] },
+              relations: { edges: [] },
+            },
+          ],
+        },
+      },
+    });
+    expect(aliParsed?.viewerReception?.averageScore).toBe(87);
+    expect(aliParsed?.viewerReception?.scoredVotersCount).toBe(1000);
+    expect(aliParsed?.viewerReception?.tier90To100Pct).toBe(70);
+    expect(aliParsed?.viewerReception?.tier80sPct).toBe(20);
+    expect(aliParsed?.viewerReception?.tier70sPct).toBe(6);
+    expect(aliParsed?.viewerReception?.tier60OrBelowPct).toBe(4);
+    expect(aliParsed?.viewerReception?.completionOrContinuePct).toBe(95);
+    expect(aliParsed?.viewerReception?.dropRatePct).toBe(3);
+    expect(aliParsed?.viewerReception?.viewerTags).toEqual([
+      { label: '薬学・医療', agreementPct: 96 },
+      { label: '女性主人公', agreementPct: 96 },
+    ]);
+    expect(aliParsed?.viewerReception?.notableRankings).toEqual([
+      '歴代アニメ高評価 第24位',
+      '2023年秋アニメ高評価 第2位',
+    ]);
+
+    // 3) Niconico reaction prefers official so* episodes and strips noise
+    const nicoEps = parseNiconicoWorkReaction(
+      {
+        data: [
+          { contentId: 'sm123', title: '薬屋のひとりごと MAD 反応集', viewCounter: 99999, commentCounter: 50000, likeCounter: 100 },
+          { contentId: 'sm456', title: '薬屋のひとりごと 第4話 解説', viewCounter: 50000, commentCounter: 30000, likeCounter: 100 },
+          { contentId: 'so42937238', title: '薬屋のひとりごと 第4話「恫喝」', viewCounter: 277534, commentCounter: 22329, likeCounter: 3362 },
+          { contentId: 'so42997856', title: '薬屋のひとりごと 第6話「園遊会」', viewCounter: 305915, commentCounter: 22321, likeCounter: 3559 },
+        ],
+      },
+      '薬屋のひとりごと',
+      3,
+    );
+    expect(nicoEps).toHaveLength(2);
+    expect(nicoEps[0].contentId).toBe('so42937238');
+    expect(nicoEps[0].episodeLabel).toBe('第4話「恫喝」');
+    expect(nicoEps[0].commentRatioPct).toBe(8);
+
+    const merged = mergeSpotlightDossier(wikiParsed, aliParsed, '2026-12-27T00:00:00Z', nicoEps);
+    expect(merged.characters[0].name).toBe('阿多');
+    expect(merged.characters[0].description).toContain('皇帝の元上級妃');
+    expect(merged.viewerReception?.niconicoTopEpisodes).toHaveLength(2);
   });
 });

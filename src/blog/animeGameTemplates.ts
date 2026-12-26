@@ -1953,6 +1953,7 @@ export interface AnimeSpotlightDeepDiveViewModel {
   officialSiteUrl?: string | null;
   dossier?: AnimeSpotlightDossier | null;
   metricsSummaryText?: string | null;
+  annictWatchersCount?: number | null;
   deepDive: SpotlightDeepDiveCommentary;
   videosToEmbed: OfficialVideoEmbedItem[];
   videoHeading: string;
@@ -2063,19 +2064,167 @@ export function renderAnimeSpotlightDeepDive(
     </div>
   </section>`;
 
-  // Block 2: Spoiler-Free Story Overview
+  // Block 2: Spoiler-Free Story Overview (raw Wikipedia academic quote intentionally omitted)
   const storyParas = vm.deepDive.storyOverview
     .split(/\n{2,}/)
     .map((p) => p.trim())
     .filter(Boolean)
     .map((p) => `<p style="margin:0 0 10px 0;font-size:14px;line-height:1.85;color:#1e293b;">${escapeHtml(p)}</p>`)
     .join('');
-  const styleCallout = dossier?.styleAndBackground
-    ? `<div style="margin-top:8px;padding:10px 13px;background:#f8fafc;border-left:3px solid #6366f1;border-radius:6px;font-size:12.5px;line-height:1.7;color:#334155;"><strong style="color:#0f172a;">🎬 作風・制作背景メモ：</strong>${escapeHtml(dossier.styleAndBackground)}</div>`
-    : '';
   const storyBlock = `<section id="sec-story" data-spotlight-story="1" style="margin:0 0 22px 0;">
     <h2 style="margin:0 0 10px 0;padding:10px 14px;background:#0f172a;color:#f8fafc;border-left:5px solid #f43f5e;border-radius:6px;font-size:16.5px;font-weight:800;">📖 あらすじ・物語の導入（ネタバレなし）</h2>
-    <div style="padding:14px 16px;background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;">${storyParas}${styleCallout}</div>
+    <div style="padding:14px 16px;background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;">${storyParas}</div>
+  </section>`;
+
+  // Block 2.5: Ordinary Viewer Reception & Honest 2-Sided Review Analysis
+  const vr = dossier?.viewerReception ?? null;
+  const vrAnalysis = vm.deepDive.viewerReceptionAnalysis;
+  const receptionChips: Array<{ label: string; value: string; accent: string }> = [];
+  if (vr && vr.scoredVotersCount >= 30 && vr.averageScore !== null) {
+    receptionChips.push({
+      label: '平均評価（AniList）',
+      value: `${vr.averageScore}/100点`,
+      accent: '#0284c7',
+    });
+    receptionChips.push({
+      label: '有効投票数',
+      value: `${vr.scoredVotersCount.toLocaleString('ja-JP')}人`,
+      accent: '#4f46e5',
+    });
+  } else if (vr && vr.planningCount > 0) {
+    receptionChips.push({
+      label: '視聴予定登録',
+      value: `${vr.planningCount.toLocaleString('ja-JP')}人`,
+      accent: '#0284c7',
+    });
+  }
+  if (vr && vr.completionOrContinuePct !== null && vr.dropRatePct !== null) {
+    receptionChips.push({
+      label: '継続・完走率',
+      value: `${vr.completionOrContinuePct}%（離脱${vr.dropRatePct}%）`,
+      accent: vr.dropRatePct <= 4 ? '#059669' : '#d97706',
+    });
+  }
+  if (vm.annictWatchersCount && vm.annictWatchersCount > 0) {
+    receptionChips.push({
+      label: '国内視聴登録（Annict）',
+      value: `${vm.annictWatchersCount.toLocaleString('ja-JP')}人`,
+      accent: '#7c3aed',
+    });
+  }
+  for (const rankText of vr?.notableRankings ?? []) {
+    receptionChips.push({
+      label: 'ランキング実績',
+      value: rankText,
+      accent: '#e11d48',
+    });
+  }
+  const chipsHtml = receptionChips
+    .map(
+      (ch) =>
+        `<div style="flex:1;min-width:132px;padding:8px 10px;background:#f8fafc;border:1px solid #cbd5e1;border-top:3px solid ${ch.accent};border-radius:8px;">
+          <div style="font-size:10.5px;color:#64748b;font-weight:700;">${escapeHtml(ch.label)}</div>
+          <div style="font-size:13.5px;color:#0f172a;font-weight:900;margin-top:2px;">${escapeHtml(ch.value)}</div>
+        </div>`,
+    )
+    .join('');
+
+  const hasHistogram =
+    Boolean(vr) &&
+    (vr?.scoredVotersCount ?? 0) >= 30 &&
+    vr?.tier90To100Pct !== null &&
+    vr?.tier80sPct !== null &&
+    vr?.tier70sPct !== null &&
+    vr?.tier60OrBelowPct !== null;
+
+  const histogramRows = hasHistogram && vr
+    ? [
+        { label: '90〜100点（神作・大満足）', pct: vr.tier90To100Pct!, color: '#059669' },
+        { label: '80点台（良作・好評価）', pct: vr.tier80sPct!, color: '#0284c7' },
+        { label: '70点台（佳作・普通）', pct: vr.tier70sPct!, color: '#f59e0b' },
+        { label: '60点以下（賛否・合わない）', pct: vr.tier60OrBelowPct!, color: '#ef4444' },
+      ]
+        .map(
+          (row) =>
+            `<div style="display:flex;align-items:center;gap:8px;margin-bottom:7px;font-size:12px;">
+              <div style="width:162px;flex-shrink:0;color:#334155;font-weight:700;">${escapeHtml(row.label)}</div>
+              <div style="flex:1;height:12px;background:#e2e8f0;border-radius:999px;overflow:hidden;">
+                <div style="width:${Math.max(0, Math.min(100, row.pct))}%;height:100%;background:${row.color};border-radius:999px;"></div>
+              </div>
+              <div style="width:46px;flex-shrink:0;text-align:right;font-weight:900;color:#0f172a;">${row.pct.toFixed(1)}%</div>
+            </div>`,
+        )
+        .join('')
+    : '';
+  const histogramBlock = histogramRows
+    ? `<div style="margin-top:12px;padding:12px 14px;background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;">
+        <div style="font-size:12.5px;font-weight:800;color:#0f172a;margin-bottom:8px;">📈 視聴者スコア分布（AniList公開投票・計${(vr?.scoredVotersCount ?? 0).toLocaleString('ja-JP')}人）</div>
+        ${histogramRows}
+      </div>`
+    : '';
+
+  const tagsBlock =
+    vr?.viewerTags?.length
+      ? `<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+          <span style="font-size:11.5px;font-weight:800;color:#334155;margin-right:2px;">🏷️ 視聴者が支持した要素タグ：</span>
+          ${vr.viewerTags
+            .map(
+              (t) =>
+                `<span style="display:inline-block;padding:2px 8px;background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe;border-radius:999px;font-size:11px;font-weight:700;">#${escapeHtml(t.label)} ${t.agreementPct}%</span>`,
+            )
+            .join('')}
+        </div>`
+      : '';
+
+  const nicoRows = (vr?.niconicoTopEpisodes ?? [])
+    .filter((ep) => /^https:\/\/www\.nicovideo\.jp\/watch\//i.test(ep.watchUrl))
+    .map(
+      (ep) =>
+        `<tr style="border-bottom:1px solid #e2e8f0;">
+          <td style="padding:7px 9px;font-weight:700;color:#0f172a;">${escapeHtml(ep.episodeLabel)}</td>
+          <td style="padding:7px 9px;text-align:right;white-space:nowrap;color:#334155;">${ep.viewCounter.toLocaleString('ja-JP')}回</td>
+          <td style="padding:7px 9px;text-align:right;white-space:nowrap;font-weight:800;color:#e11d48;">${ep.commentCounter.toLocaleString('ja-JP')}件<span style="font-size:10.5px;color:#64748b;font-weight:600;">（${ep.commentRatioPct}%）</span></td>
+          <td style="padding:7px 9px;text-align:center;white-space:nowrap;"><a href="${escapeHtml(ep.watchUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:3px 8px;background:#1e293b;color:#f8fafc;border-radius:5px;font-size:11px;font-weight:700;text-decoration:none;">視聴ページ ↗</a></td>
+        </tr>`,
+    )
+    .join('');
+  const nicoBlock = nicoRows
+    ? `<div style="margin-top:12px;overflow-x:auto;">
+        <div style="font-size:12.5px;font-weight:800;color:#0f172a;margin-bottom:6px;">💬 ニコニコ公式配信で最も盛り上がった回（コメント数TOP${vr?.niconicoTopEpisodes.length ?? 0}）</div>
+        <table style="width:100%;border-collapse:collapse;font-size:12px;background:#ffffff;border:1px solid #cbd5e1;border-radius:8px;overflow:hidden;">
+          <thead><tr style="background:#f1f5f9;border-bottom:1px solid #cbd5e1;color:#334155;"><th style="padding:6px 9px;text-align:left;">エピソード</th><th style="padding:6px 9px;text-align:right;white-space:nowrap;">再生数</th><th style="padding:6px 9px;text-align:right;white-space:nowrap;">コメント（率）</th><th style="padding:6px 9px;text-align:center;white-space:nowrap;">リンク</th></tr></thead>
+          <tbody>${nicoRows}</tbody>
+        </table>
+      </div>`
+    : '';
+
+  const praisedItems = vrAnalysis.praisedPoints
+    .map((p) => `<li style="margin-bottom:5px;">${escapeHtml(p)}</li>`)
+    .join('');
+  const divisiveItems = vrAnalysis.divisiveOrCautionPoints
+    .map((p) => `<li style="margin-bottom:5px;">${escapeHtml(p)}</li>`)
+    .join('');
+
+  const receptionBlock = `<section id="sec-reception" data-spotlight-viewer-reception="1" style="margin:0 0 22px 0;">
+    <h2 style="margin:0 0 10px 0;padding:10px 14px;background:#0f172a;color:#f8fafc;border-left:5px solid #10b981;border-radius:6px;font-size:16.5px;font-weight:800;">📊 一般視聴者のリアル評価・反応データ ＆ 本音レビュー</h2>
+    <div style="padding:14px 16px;background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;">
+      <p style="margin:0 0 10px 0;font-size:13.5px;line-height:1.8;color:#1e293b;font-weight:600;">${escapeHtml(vrAnalysis.overallVerdict)}</p>
+      ${chipsHtml ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px;">${chipsHtml}</div>` : ''}
+      ${histogramBlock}
+      ${tagsBlock}
+      ${nicoBlock}
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+        <div style="flex:1;min-width:240px;padding:12px 14px;background:#ecfdf5;border:1px solid #a7f3d0;border-left:4px solid #10b981;border-radius:8px;">
+          <div style="font-size:13px;font-weight:900;color:#065f46;margin-bottom:6px;">👍 一般視聴者から高く評価されているポイント</div>
+          <ul style="margin:0;padding-left:18px;font-size:12.5px;line-height:1.7;color:#064e3b;">${praisedItems}</ul>
+        </div>
+        <div style="flex:1;min-width:240px;padding:12px 14px;background:#fffbeb;border:1px solid #fde68a;border-left:4px solid #f59e0b;border-radius:8px;">
+          <div style="font-size:13px;font-weight:900;color:#92400e;margin-bottom:6px;">⚖️ 好みが分かれる点・視聴前の注意点</div>
+          <ul style="margin:0;padding-left:18px;font-size:12.5px;line-height:1.7;color:#78350f;">${divisiveItems}</ul>
+        </div>
+      </div>
+      <div style="margin-top:10px;font-size:10.5px;line-height:1.55;color:#64748b;">※評価スコア分布・完走率はAniList公開統計、各話コメント数はニコニコ動画公式検索API、国内視聴登録数はAnnict統計の集計値です。外部レビューサイトのスクレイピング、個人感想文の無断転載、AIによる架空口コミ生成は一切行っていません。</div>
+    </div>
   </section>`;
 
   // Block 3: Official Video
@@ -2096,12 +2245,16 @@ export function renderAnimeSpotlightDeepDive(
         ? `<span style="display:inline-block;padding:1px 7px;background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe;border-radius:999px;font-size:10.5px;font-weight:700;">CV: ${escapeHtml(c.voiceActor)}</span>`
         : '';
       const readingText = c.reading ? ` <span style="font-size:10.5px;color:#64748b;font-weight:600;">（${escapeHtml(c.reading)}）</span>` : '';
+      const resolvedDesc =
+        c.description ??
+        vm.deepDive.characterBlurbs?.[c.name] ??
+        (c.role === 'MAIN' ? '物語の中心を担う主要キャラクター。' : null);
       return `<div style="padding:10px 12px;background:#ffffff;border:1px solid #e2e8f0;border-left:3px solid ${c.role === 'MAIN' ? '#f43f5e' : '#6366f1'};border-radius:8px;margin-bottom:8px;">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px;">
           <div style="font-size:13.5px;font-weight:900;color:#0f172a;">${escapeHtml(c.name)}${readingText}${roleBadge}</div>
           ${vaBadge}
         </div>
-        ${c.description ? `<div style="font-size:12.5px;line-height:1.65;color:#334155;">${escapeHtml(c.description)}</div>` : ''}
+        ${resolvedDesc ? `<div style="font-size:12.5px;line-height:1.65;color:#334155;">${escapeHtml(resolvedDesc)}</div>` : ''}
       </div>`;
     })
     .join('');
@@ -2157,7 +2310,7 @@ export function renderAnimeSpotlightDeepDive(
     </div>
   </section>`;
 
-  return `${profileBlock}${storyBlock}${videoBlock}${charBlock}${pointsBlock}${watchGuideBlock}`.replace(
+  return `${profileBlock}${storyBlock}${receptionBlock}${videoBlock}${charBlock}${pointsBlock}${watchGuideBlock}`.replace(
     />\s*\n\s*</g,
     '><',
   );

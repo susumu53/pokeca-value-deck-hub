@@ -6,6 +6,7 @@ import {
   EditorialItemReview,
   SpotlightDeepDiveCommentary,
   SpotlightDeepPoint,
+  SpotlightViewerAnalysis,
 } from '@/blog/types';
 import { AnimeSpotlightDossier } from '@/types/animeGame';
 
@@ -746,6 +747,90 @@ export function buildRuleBasedSpotlightDeepDive(
       ? '配信で外さない人気話題作から観始めたい人'
       : '物語・キャラクターの両方をじっくり味わいたいアニメファン');
 
+  // Honest, data-grounded 2-sided viewer reception analysis (no fabricated quotes)
+  const vr = dossier?.viewerReception ?? null;
+  const tagLabels = (vr?.viewerTags ?? []).map((t) => t.label);
+  const topNicoEp = vr?.niconicoTopEpisodes?.[0] ?? null;
+  let overallVerdict = '';
+  if (vr && vr.scoredVotersCount >= 30 && vr.averageScore !== null) {
+    const scoreBits = [`平均${vr.averageScore}/100点（${vr.scoredVotersCount.toLocaleString('ja-JP')}人投票）`];
+    if (vr.tier90To100Pct !== null) scoreBits.push(`90点以上が${vr.tier90To100Pct}%`);
+    if (vr.completionOrContinuePct !== null && vr.dropRatePct !== null) {
+      scoreBits.push(`継続・完走率${vr.completionOrContinuePct}%／離脱率${vr.dropRatePct}%`);
+    }
+    if (vr.tier90To100Pct !== null && vr.tier90To100Pct >= 60 && (vr.dropRatePct ?? 100) <= 3.5) {
+      overallVerdict = `AniList統計では ${scoreBits.join('・')} と突出した安定感。視聴を始めた人の大多数が離脱せず満足している、極めて評価の高い作品です。`;
+    } else if ((vr.tier60OrBelowPct ?? 0) >= 15) {
+      overallVerdict = `AniList統計では ${scoreBits.join('・')} と、熱烈な支持層がある一方で作風の合う・合わないがはっきり分かれる評価傾向です。`;
+    } else {
+      overallVerdict = `AniList統計では ${scoreBits.join('・')}。コアなファンを中心に堅実な支持を集めています。`;
+    }
+    if (topNicoEp) {
+      overallVerdict += ` 国内ニコニコでは${topNicoEp.episodeLabel}が${topNicoEp.commentCounter.toLocaleString('ja-JP')}コメントを記録し、実況の熱量も確認できます。`;
+    }
+  } else if (topNicoEp) {
+    overallVerdict = `国内ニコニコ公式配信では ${topNicoEp.episodeLabel} が ${topNicoEp.viewCounter.toLocaleString('ja-JP')}再生・${topNicoEp.commentCounter.toLocaleString('ja-JP')}コメント（コメ率${topNicoEp.commentRatioPct}%）と高い盛り上がりを見せています。`;
+  } else if (vr && vr.planningCount > 0) {
+    overallVerdict = `AniList上で視聴予定登録が ${vr.planningCount.toLocaleString('ja-JP')}人 集まっており、評価スコアは今後の視聴者投票の蓄積待ちの段階です。`;
+  } else {
+    overallVerdict = `『${title}』は現在 ${genreLabel} ジャンルで注目されている作品です。公開統計と作風の特徴から、支持されやすい点と視聴前に気をつけたい点を整理しました。`;
+  }
+
+  const praisedPoints: string[] = [];
+  if (vr && vr.viewerTags.length > 0) {
+    const topTagsText = vr.viewerTags
+      .slice(0, 3)
+      .map((t) => `${t.label}（合意率${t.agreementPct}%）`)
+      .join('・');
+    praisedPoints.push(`視聴者投票タグでは ${topTagsText} が上位に入り、作品ならではの持ち味が明確に評価されています。`);
+  }
+  if (topNicoEp) {
+    praisedPoints.push(`国内配信では ${topNicoEp.episodeLabel} に ${topNicoEp.commentCounter.toLocaleString('ja-JP')}コメント（コメ率${topNicoEp.commentRatioPct}%）が集中しており、見どころの回で視聴者の反応が大きく跳ねています。`);
+  }
+  if (studioText || mainCastNames.length > 0) {
+    praisedPoints.push(`${studioText ? `${studioText}による作画・演出` : 'テンポよくまとめられた構成'}${mainCastNames.length > 0 ? `と、${mainCastNames.slice(0, 2).join('・')}らの演技の相性` : ''}が作品の説得力を支えています。`);
+  }
+  if (praisedPoints.length < 3 && premise) {
+    praisedPoints.push(`序盤から「${premise.slice(0, 58)}${premise.length > 58 ? '…' : ''}」という明確なフックがあり、1話目の段階で方向性を掴みやすい構成です。`);
+  }
+  while (praisedPoints.length < 3) {
+    praisedPoints.push(
+      praisedPoints.length === 1
+        ? `${genreLabel}の要素を軸に、キャラクター同士の関係性や掛け合いでテンポよく観進められる点が好評です。`
+        : '放送・配信で追いかけやすく、気になったら第1話や公式PVからすぐ作品の空気感を確かめられます。',
+    );
+  }
+
+  const divisiveOrCautionPoints: string[] = [];
+  const hasTag = (re: RegExp) => tagLabels.some((l) => re.test(l));
+  if (hasTag(/お色気|下ネタ/)) {
+    divisiveOrCautionPoints.push('お色気・下ネタ寄りのギャグ描写が強めに含まれるため、王道の爽やか学園ものを期待する人や家族と一緒に観る場面では好みが分かれます。');
+  }
+  if (hasTag(/シュール|不条理|パロディ|風刺/)) {
+    divisiveOrCautionPoints.push('シュールギャグやパロディ要素が濃いため、タイトルからシリアスな王道ファンタジーを想像していると、序盤のカオスな温度感にギャップを感じやすい点に注意です。');
+  }
+  if (hasTag(/推理|謎解き|歴史|宮廷政治/) && divisiveOrCautionPoints.length < 2) {
+    divisiveOrCautionPoints.push('専門知識や人間関係の伏線を丁寧に描くため、序盤から派手なバトル展開を求める視聴者には落ち着いたテンポに映る場合があります。');
+  }
+  if (hasTag(/流血|ハード|シリアス|悲劇/) && divisiveOrCautionPoints.length < 2) {
+    divisiveOrCautionPoints.push('ハードな描写や重い展開が含まれる回もあるため、気楽に癒やされたい気分の日にはやや重く感じる可能性があります。');
+  }
+  if (vr && vr.tier60OrBelowPct !== null && vr.tier60OrBelowPct >= 15 && divisiveOrCautionPoints.length < 2) {
+    divisiveOrCautionPoints.push(`スコア投票の ${vr.tier60OrBelowPct}% が60点以下を付けており、ノリや構成が合わない層も一定数いる「人を選ぶ」側面があります。`);
+  }
+  if (divisiveOrCautionPoints.length === 0) {
+    divisiveOrCautionPoints.push(`${genreLabel}特有のテンポや会話劇のノリが合うかどうかは個人差が出やすいポイントです。`);
+  }
+  if (divisiveOrCautionPoints.length < 2) {
+    divisiveOrCautionPoints.push('設定やキャラクターが増えていく中盤以降は情報量も増えるため、まずは公式PVと第1〜2話でテンポや空気感が自分に合うか試すのが失敗しにくい見方です。');
+  }
+
+  const viewerReceptionAnalysis: SpotlightViewerAnalysis = {
+    overallVerdict,
+    praisedPoints: praisedPoints.slice(0, 3),
+    divisiveOrCautionPoints: divisiveOrCautionPoints.slice(0, 2),
+  };
+
   const analystInsight = `『${title}』は${genreLabel}の魅力を押さえつつ、${studioText ? `${studioText}による` : ''}映像・演出力と${metricBits.length > 0 ? '確かな視聴人気' : '濃密な物語性'}を兼ね備えた1本です。まずは公式PVと序盤エピソードで空気感を試してみてください。`;
   const riskNote = '各サービスの配信状況・放送日時・関連商品の価格や在庫は変動する場合があります。最新情報は必ず各公式サイトおよびストアでご確認ください。';
 
@@ -756,6 +841,7 @@ export function buildRuleBasedSpotlightDeepDive(
     characterFocus,
     watchingGuide,
     recommendedAudience,
+    viewerReceptionAnalysis,
     analystInsight,
     riskNote,
     generatedBy: 'rule-based',
@@ -779,21 +865,27 @@ export async function generateSpotlightDeepDive(
   }
 
   const prompt = [
-    `あなたはアニメ専門Webマガジンの編集長です。今回は『${input.title}』**1作品だけ**を徹底深掘りする特集記事を作成してください。`,
+    `あなたはアニメ専門Webマガジンの辛口かつ誠実な編集長です。今回は『${input.title}』**1作品だけ**を徹底深掘りし、読者が「本当に観る価値があるか・自分に合うか」を判断できるレビュー特集記事を作成してください。`,
     '【厳守ルール】',
     `1. 必ず『${input.title}』のみについて書くこと。他のアニメ作品の設定・要素（「探偵」等の無関係なモチーフ）を絶対に混ぜないこと。`,
     '2. 入力JSONに含まれていないキャラクター名・声優名・制作会社・曲名・順位・数値を絶対に捏造しないこと。',
-    '3. Wikipediaの文章をそのまま丸写しせず、読者が「観てみたい！」と思えるオリジナルのレビュー・解説文へ噛み砕いて書くこと。',
-    '4. 終盤の重大なネタバレ（黒幕・結末・死亡等）は避け、序盤〜作品の基本設定を中心に魅力を言語化すること。',
-    '5. 「ベイズ平均」「Zスコア」「API」「スクレイピング」「有効ソース」等の技術用語や断定的な投資煽り表現を使わないこと。',
-    '6. 以下のJSONスキーマのみを返すこと:',
-    '   {"leadParagraph":"...","storyOverview":"...","deepPoints":[{"heading":"...","body":"..."},{"heading":"...","body":"..."},{"heading":"...","body":"..."}],"characterFocus":"...","watchingGuide":"...","recommendedAudience":"...","analystInsight":"...","riskNote":"..."}',
-    '   - leadParagraph: 110〜180文字（作品の個性と今観るべき理由）',
+    '3. **禁止表現**：『圧倒的な世界観』『個性豊かなキャラクターたちが織りなす』『目が離せません』『今絶対に観るべき』『珠玉のエンターテインメント』のような中身のない宣伝パンフレット調の美辞麗句だけで埋めないこと。',
+    '4. **架空口コミの捏造禁止**：「『神アニメでした！』（20代男性）」のような架空の個人コメント・引用カギ括弧レビューは絶対に作らないこと。必ず提供された統計数値（スコア分布・継続/離脱率・視聴者タグ合意率・ニコニコ各話コメント数・国内視聴者数）を根拠に、一般視聴者の評価傾向を率直に言語化すること。',
+    '5. 褒めちぎるだけでなく、低評価層・途中離脱層が出やすいポイントや視聴前の注意点（例：下ネタ・お色気ノリの強さ、タイトルと実際のシュールギャグ作風のギャップ、会話劇中心で序盤がじっくり進む点、毒・事件描写の生々しさ等）を誠実に書くこと。',
+    '6. Wikipediaの文章を丸写しせず、また終盤の重大なネタバレ（黒幕・結末・死亡等）は避けること。',
+    '7. 「ベイズ平均」「Zスコア」「API」「スクレイピング」「有効ソース」等の技術用語や断定的な投資煽り表現を使わないこと。',
+    '8. 以下のJSONスキーマのみを返すこと:',
+    '   {"leadParagraph":"...","storyOverview":"...","deepPoints":[{"heading":"...","body":"..."},{"heading":"...","body":"..."},{"heading":"...","body":"..."}],"characterFocus":"...","watchingGuide":"...","recommendedAudience":"...","viewerReceptionAnalysis":{"overallVerdict":"...","praisedPoints":["...","...","..."],"divisiveOrCautionPoints":["...","..."]},"characterBlurbs":{"<キャラ名>":"40〜80文字のネタバレなし紹介"},"analystInsight":"...","riskNote":"..."}',
+    '   - leadParagraph: 110〜180文字（作品の個性と「どんな視聴者評価か」の結論）',
     '   - storyOverview: 220〜380文字（ネタバレなしの導入あらすじ。改行は\\n\\nで2段落可）',
-    '   - deepPoints: 必ず3件。各 heading は12〜28文字、body は120〜200文字（①物語・世界観 ②キャラ/声優/制作/音楽 ③今の話題度・楽しみ方 の3軸で具体的に）',
-    '   - characterFocus: 120〜220文字（主要キャラと声優の魅力）',
+    '   - deepPoints: 必ず3件。各 heading は12〜28文字、body は120〜200文字（①物語・世界観の具体像 ②キャラ/声優/制作/音楽 ③今の視聴データ・楽しみ方）',
+    '   - characterFocus: 120〜220文字（主要キャラと声優の掛け合いの特徴）',
     '   - watchingGuide: 110〜200文字（話数テンポ・関連作/シリーズ視聴順・見始めるコツ）',
     '   - recommendedAudience: 25〜70文字',
+    '   - viewerReceptionAnalysis.overallVerdict: 70〜150文字（スコア分布・離脱率・ニコニコ反応を引用した総合判定）',
+    '   - viewerReceptionAnalysis.praisedPoints: 必ず3件（各55〜115文字）。タグ合意率やコメント沸騰回など具体根拠を入れること',
+    '   - viewerReceptionAnalysis.divisiveOrCautionPoints: 必ず2件（各55〜115文字）。好みが分かれる点・視聴前の注意点を率直に書くこと',
+    '   - characterBlurbs: dossier.characters の各キャラ名（特に description が null のキャラ）について、作品の事実関係に即した40〜80文字の簡潔な人物紹介（詳細不明な場合は役柄・立ち位置のみにとどめ捏造しない）',
     '   - analystInsight: 110〜180文字',
     '   - riskNote: 45〜100文字',
     '',
@@ -851,6 +943,44 @@ export async function generateSpotlightDeepDive(
       .map((p) => ({ heading: p.heading.trim(), body: p.body.trim() }))
       .slice(0, 3);
 
+    const rawVr = parsed.viewerReceptionAnalysis;
+    const validVerdict =
+      typeof rawVr?.overallVerdict === 'string' && rawVr.overallVerdict.trim().length >= 45
+        ? rawVr.overallVerdict.trim()
+        : '';
+    const validPraised = Array.isArray(rawVr?.praisedPoints)
+      ? rawVr.praisedPoints
+          .filter((s): s is string => typeof s === 'string' && s.trim().length >= 25)
+          .map((s) => s.trim())
+          .slice(0, 3)
+      : [];
+    const validDivisive = Array.isArray(rawVr?.divisiveOrCautionPoints)
+      ? rawVr.divisiveOrCautionPoints
+          .filter((s): s is string => typeof s === 'string' && s.trim().length >= 25)
+          .map((s) => s.trim())
+          .slice(0, 2)
+      : [];
+
+    const viewerReceptionAnalysis: SpotlightViewerAnalysis =
+      validVerdict && validPraised.length >= 2 && validDivisive.length >= 1
+        ? {
+            overallVerdict: validVerdict,
+            praisedPoints: validPraised,
+            divisiveOrCautionPoints: validDivisive,
+          }
+        : fallback.viewerReceptionAnalysis;
+
+    const characterBlurbs: Record<string, string> = {};
+    if (parsed.characterBlurbs && typeof parsed.characterBlurbs === 'object') {
+      for (const [charName, blurb] of Object.entries(parsed.characterBlurbs)) {
+        const cleanName = charName.trim();
+        const cleanBlurb = typeof blurb === 'string' ? blurb.trim() : '';
+        if (cleanName && cleanBlurb.length >= 12 && cleanBlurb.length <= 160) {
+          characterBlurbs[cleanName] = cleanBlurb;
+        }
+      }
+    }
+
     if (
       !leadParagraph ||
       !storyOverview ||
@@ -869,6 +999,10 @@ export async function generateSpotlightDeepDive(
       recommendedAudience,
       analystInsight,
       riskNote,
+      viewerReceptionAnalysis.overallVerdict,
+      ...viewerReceptionAnalysis.praisedPoints,
+      ...viewerReceptionAnalysis.divisiveOrCautionPoints,
+      ...Object.values(characterBlurbs),
       ...validPoints.map((p) => `${p.heading}\n${p.body}`),
     ].join('\n');
     if (containsForbiddenClaims(allText).length > 0) {
@@ -882,6 +1016,8 @@ export async function generateSpotlightDeepDive(
       characterFocus: characterFocus || fallback.characterFocus,
       watchingGuide: watchingGuide || fallback.watchingGuide,
       recommendedAudience: recommendedAudience || fallback.recommendedAudience,
+      viewerReceptionAnalysis,
+      ...(Object.keys(characterBlurbs).length > 0 ? { characterBlurbs } : {}),
       analystInsight,
       riskNote,
       generatedBy: 'gemini',

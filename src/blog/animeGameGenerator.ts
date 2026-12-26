@@ -72,7 +72,11 @@ import {
   EditorialFeaturedItemInput,
   GeneratedArticle,
 } from '@/blog/types';
-import { buildCompositeAnimeRanking, normalizeAnimeTitle } from '@/lib/animeRanking';
+import {
+  buildCompositeAnimeRanking,
+  cleanRankingDisplayTitle,
+  normalizeAnimeTitle,
+} from '@/lib/animeRanking';
 import {
   extractAnimeTitleFromVideoTitle,
   isFreeOfficialAnimePvCandidate,
@@ -1147,15 +1151,16 @@ export async function generateAnimeGameArticle(params: {
     targetAnimeKey = picked.workKey;
     featuredEyecatch = makeAnimeProductEyecatch(picked.products[0]);
     accentHex = '#f43f5e';
-    title = `【アニメ紹介】『${picked.displayTitle}』のあらすじ・キャラ/声優＆見どころ徹底解説`;
-    keywords = [picked.displayTitle, 'アニメ紹介', 'あらすじ', '声優', '公式PV', '原作コミック'];
-    heroTitle = `『${picked.displayTitle}』徹底紹介ガイド`;
+    title = `【アニメ紹介】『${picked.displayTitle}』の一般評価・評判・あらすじ＆キャラ/声優徹底解説`;
+    keywords = [picked.displayTitle, 'アニメ評価', '評判', 'あらすじ', '声優', '公式PV'];
+    heroTitle = `『${picked.displayTitle}』評価・評判＆徹底紹介`;
     heroSubtitle =
       picked.genres.length > 0
-        ? `${picked.genres.slice(0, 3).join('・')}${picked.episodeInfo ? `｜${picked.episodeInfo}` : ''}｜あらすじ・キャラ・声優・見どころ・配信リンク`
-        : '1作品を深く掘り下げ｜あらすじ・主要キャラと声優・見どころ3選・視聴ガイド';
+        ? `${picked.genres.slice(0, 3).join('・')}${picked.episodeInfo ? `｜${picked.episodeInfo}` : ''}｜視聴者スコア分布・完走率・好評点と注意点`
+        : '1作品を深く掘り下げ｜一般視聴者の評価分布・盛り上がり回・好評点と注意点';
 
     const pickedNorm = normalizeAnimeTitle(picked.displayTitle);
+    const pickedBaseNorm = normalizeAnimeTitle(cleanRankingDisplayTitle(picked.displayTitle));
     const pickedProfile = lookupAnimeWorkProfile(picked.displayTitle, workProfilesDict);
     const dossier = pickedProfile?.dossier ?? null;
     const rankingHit = animeRanking.entries.find(
@@ -1163,9 +1168,12 @@ export async function generateAnimeGameArticle(params: {
         e.normalizedTitle === pickedNorm ||
         (pickedNorm.length >= 4 && (e.normalizedTitle.includes(pickedNorm) || pickedNorm.includes(e.normalizedTitle))),
     );
-    const annictHit = (bundle.animeSources.annict?.works ?? []).find(
-      (w) => normalizeAnimeTitle(w.title) === pickedNorm,
-    );
+    const annictHit = (bundle.animeSources.annict?.works ?? []).find((w) => {
+      const wn = normalizeAnimeTitle(w.title);
+      if (wn === pickedNorm) return true;
+      const wb = normalizeAnimeTitle(cleanRankingDisplayTitle(w.title));
+      return pickedBaseNorm.length >= 3 && wb.length >= 3 && wb === pickedBaseNorm;
+    });
     const officialSiteUrl =
       dossier?.officialSiteUrl ??
       rankingHit?.officialSiteUrl ??
@@ -1287,6 +1295,7 @@ export async function generateAnimeGameArticle(params: {
           officialSiteUrl,
           dossier,
           metricsSummaryText: metricsBits.length > 0 ? metricsBits.join(' ／ ') : null,
+          annictWatchersCount: rankingHit?.watchersCount ?? annictHit?.watchersCount ?? null,
           deepDive,
           videosToEmbed,
           videoHeading,
@@ -1310,8 +1319,8 @@ export async function generateAnimeGameArticle(params: {
       ...(hasActiveVod ? [renderVodComparisonBox(affiliateConfig)] : []),
     ];
     sourceNotes = [
-      '情報整理: Wikipedia（CC BY-SA 4.0） / AniList GraphQL API / Kitsu API / Annict API / しょぼいカレンダー / ニコニコ動画API v2 / 公式YouTube埋め込み（oEmbed検証済み）',
-      '※終盤のネタバレを避け、導入あらすじ・主要キャスト・見どころを中心に独自編集しています。',
+      '情報整理: AniList公開統計（スコア分布・完走率・投票タグ） / ニコニコ動画公式検索API v2（各話コメント反応） / Annict API（国内視聴登録集計） / Wikipedia（CC BY-SA 4.0） / Kitsu API / しょぼいカレンダー / 公式YouTube埋め込み（oEmbed検証済み）',
+      '※外部レビューサイトのスクレイピング、個人感想文の無断転載、AIによる架空口コミ生成は行わず、匿名統計データと編集部による両面分析を区分表示しています。',
       imageAttrNote,
     ];
   } else if (articleType === 'anime-morning-digest') {

@@ -121,6 +121,42 @@ export interface AnimeRelationEntry {
   episodes?: number | null;
 }
 
+export interface AnimeViewerTagEntry {
+  label: string;
+  agreementPct: number;
+}
+
+export interface AnimeNiconicoEpisodeReaction {
+  contentId: string;
+  episodeLabel: string;
+  viewCounter: number;
+  commentCounter: number;
+  likeCounter: number;
+  commentRatioPct: number;
+  watchUrl: string;
+}
+
+export interface AnimeViewerReception {
+  averageScore: number | null;
+  scoredVotersCount: number;
+  favouritesCount: number | null;
+  popularityCount: number | null;
+  tier90To100Pct: number | null;
+  tier80sPct: number | null;
+  tier70sPct: number | null;
+  tier60OrBelowPct: number | null;
+  activeViewersCount: number;
+  completedCount: number;
+  watchingCount: number;
+  planningCount: number;
+  droppedCount: number;
+  completionOrContinuePct: number | null;
+  dropRatePct: number | null;
+  viewerTags: AnimeViewerTagEntry[];
+  notableRankings: string[];
+  niconicoTopEpisodes: AnimeNiconicoEpisodeReaction[];
+}
+
 export interface AnimeSpotlightDossier {
   storyPremise?: string | null;
   styleAndBackground?: string | null;
@@ -133,6 +169,7 @@ export interface AnimeSpotlightDossier {
   officialSiteUrl?: string | null;
   netflixUrl?: string | null;
   durationMinutes?: number | null;
+  viewerReception?: AnimeViewerReception | null;
   fetchedAt: string;
 }
 

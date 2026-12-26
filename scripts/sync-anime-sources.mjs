@@ -15,6 +15,7 @@ import {
   parseMediaWikiExtractPayload,
   parseNetflixTsv,
   parseNiconicoSnapshot,
+  parseNiconicoWorkReaction,
   parseSyoboiRssJson,
   parseWikipediaSpotlightSections,
   parseWikipediaSummaryPayload,
@@ -799,6 +800,23 @@ async function fetchFullWikipediaExtract(title) {
   }
 }
 
+async function fetchNiconicoWorkReaction(title) {
+  const q = String(title ?? '')
+    .replace(/[<>〈〉《》『』「」]/g, '')
+    .replace(/\s*[~〜～][^~〜～]{8,}[~〜～]\s*/g, '')
+    .trim()
+    .slice(0, 22);
+  if (q.length < 2) return [];
+  const url = `https://snapshot.search.nicovideo.jp/api/v2/snapshot/video/contents/search?q=${encodeURIComponent(q)}&targets=title,tags&fields=contentId,title,viewCounter,commentCounter,mylistCounter,likeCounter,startTime&_sort=-commentCounter&_limit=15&_context=pokmon-doorblog-spotlight`;
+  try {
+    const res = await fetchWithRetryBackoff(url, { timeoutMs: 12000, maxRetries: 1 });
+    if (!res.ok) return [];
+    return parseNiconicoWorkReaction(await res.json(), title, 3);
+  } catch {
+    return [];
+  }
+}
+
 async function fetchAniListDeepDossier(title) {
   const flag = (process.env.ENABLE_ANILIST ?? '').trim().toLowerCase();
   if (flag === '0' || flag === 'false') return null;
@@ -808,9 +826,16 @@ async function fetchAniListDeepDossier(title) {
     .trim();
   if (search.length < 2) return null;
   const query = `query ($search: String) {
-    Page(page: 1, perPage: 1) {
+    Page(page: 1, perPage: 5) {
       media(search: $search, type: ANIME, countryOfOrigin: "JP", isAdult: false, sort: [POPULARITY_DESC]) {
-        id title { native } format episodes duration season seasonYear source isAdult
+        id title { native } status format episodes duration season seasonYear source isAdult
+        averageScore meanScore popularity favourites
+        rankings { rank type allTime year season }
+        tags { name rank isMediaSpoiler isGeneralSpoiler }
+        stats {
+          scoreDistribution { score amount }
+          statusDistribution { status amount }
+        }
         studios(isMain: true) { nodes { name } }
         externalLinks { site url type }
         characters(sort: [ROLE, RELEVANCE, ID], perPage: 6) {
@@ -905,6 +930,7 @@ async function syncSpotlightDossiers(sources, workProfiles) {
       !FORCE_REFRESH_PROFILES &&
       d?.fetchedAt &&
       nowMs - Date.parse(d.fetchedAt) <= TTL_MS &&
+      Boolean(d?.viewerReception) &&
       (Boolean(d.storyPremise) || (Array.isArray(d.characters) && d.characters.length > 0));
     if (isFresh) continue;
     targets.push(profile);
@@ -912,6 +938,7 @@ async function syncSpotlightDossiers(sources, workProfiles) {
 
   let okCount = 0;
   let charTotal = 0;
+  let receptionCount = 0;
   if (targets.length > 0) {
     await runSerialWithDelay(
       targets.map((profile) => async () => {
@@ -927,15 +954,19 @@ async function syncSpotlightDossiers(sources, workProfiles) {
           mainWiki && /===+\s*主題歌\s*===+/.test(mainWiki)
             ? ''
             : await fetchFullWikipediaExtract(`${cleanTitle} (アニメ)`);
-        const [wikiParsed, anilistParsed] = [
-          parseWikipediaSpotlightSections(mainWiki, subWiki),
-          await fetchAniListDeepDossier(cleanTitle),
-        ];
-        const merged = mergeSpotlightDossier(wikiParsed, anilistParsed, nowIso);
+        const [anilistParsed, nicoEpisodes] = await Promise.all([
+          fetchAniListDeepDossier(cleanTitle),
+          fetchNiconicoWorkReaction(cleanTitle),
+        ]);
+        const wikiParsed = parseWikipediaSpotlightSections(mainWiki, subWiki);
+        const merged = mergeSpotlightDossier(wikiParsed, anilistParsed, nowIso, nicoEpisodes);
         profile.dossier = merged;
         if (merged.storyPremise || merged.characters.length > 0 || merged.themeSongs.length > 0) {
           okCount += 1;
           charTotal += merged.characters.length;
+        }
+        if (merged.viewerReception) {
+          receptionCount += 1;
         }
       }),
       350,
@@ -943,7 +974,7 @@ async function syncSpotlightDossiers(sources, workProfiles) {
   }
 
   console.log(
-    `✓ 作品深掘りカルテ同期 (Wikipedia全文 + AniList Cast/Staff): 対象=${targets.length}件 / 充実=${okCount}件 (キャラ計${charTotal}名)`,
+    `✓ 作品深掘りカルテ同期 (Wikipedia全文 + AniList Cast/Staff/評価統計 + ニコニコ各話反応): 対象=${targets.length}件 / 充実=${okCount}件 (キャラ計${charTotal}名, 評価統計=${receptionCount}件)`,
   );
 }
 

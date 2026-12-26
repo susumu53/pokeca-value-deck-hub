@@ -116,6 +116,12 @@ export interface SpotlightDeepPoint {
   body: string;
 }
 
+export interface SpotlightViewerAnalysis {
+  overallVerdict: string;
+  praisedPoints: string[];
+  divisiveOrCautionPoints: string[];
+}
+
 export interface SpotlightDeepDiveCommentary {
   leadParagraph: string;
   storyOverview: string;
@@ -123,6 +129,8 @@ export interface SpotlightDeepDiveCommentary {
   characterFocus: string;
   watchingGuide: string;
   recommendedAudience: string;
+  viewerReceptionAnalysis: SpotlightViewerAnalysis;
+  characterBlurbs?: Record<string, string>;
   analystInsight: string;
   riskNote: string;
   generatedBy: 'gemini' | 'rule-based';

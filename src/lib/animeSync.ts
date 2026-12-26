@@ -1,5 +1,6 @@
 import {
   AniListAnimeItem,
+  AnimeNiconicoEpisodeReaction,
   AnimeSpotlightDossier,
   AnimeWorkItem,
   KitsuTrendingItem,
@@ -26,6 +27,7 @@ import {
   parseMediaWikiExtractPayload as parseMediaWikiExtractCore,
   parseNetflixTsv as parseNetflixCore,
   parseNiconicoSnapshot as parseNicoCore,
+  parseNiconicoWorkReaction as parseNicoWorkReactionCore,
   parseSyoboiRssJson as parseSyoboiCore,
   parseWikipediaSpotlightSections as parseWikiSpotlightCore,
   parseWikipediaSummaryPayload as parseWikiSummaryCore,
@@ -96,6 +98,18 @@ export function parseSyoboiRssJson(payload: unknown, maxItems = 40): SyoboiBroad
 
 export function parseNiconicoSnapshot(payload: unknown, maxItems = 15): NiconicoVideoMetric[] {
   return parseNicoCore(payload, maxItems) as NiconicoVideoMetric[];
+}
+
+export function parseNiconicoWorkReaction(
+  payload: unknown,
+  targetTitle: string,
+  maxItems = 3,
+): AnimeNiconicoEpisodeReaction[] {
+  return parseNicoWorkReactionCore(
+    payload,
+    targetTitle,
+    maxItems,
+  ) as AnimeNiconicoEpisodeReaction[];
 }
 
 export function parseKitsuTrending(payload: unknown, maxItems = 15): KitsuTrendingItem[] {
@@ -254,10 +268,12 @@ export function mergeSpotlightDossier(
   wikiParsed: ReturnType<typeof parseWikipediaSpotlightSections> | null,
   anilistParsed: ReturnType<typeof parseAniListDeepDossierPayload> | null,
   fetchedAtIso: string,
+  niconicoTopEpisodes: AnimeNiconicoEpisodeReaction[] = [],
 ): AnimeSpotlightDossier {
   return mergeSpotlightDossierCore(
     wikiParsed,
     anilistParsed,
     fetchedAtIso,
+    niconicoTopEpisodes,
   ) as AnimeSpotlightDossier;
 }

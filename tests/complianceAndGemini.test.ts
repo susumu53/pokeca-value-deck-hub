@@ -6,7 +6,11 @@ import {
   containsForbiddenClaims,
   validateArticleCompliance,
 } from '@/blog/compliance';
-import { generateEditorialCommentary } from '@/blog/geminiEnhancer';
+import {
+  buildRuleBasedSpotlightDeepDive,
+  generateEditorialCommentary,
+  generateSpotlightDeepDive,
+} from '@/blog/geminiEnhancer';
 import { EditorialContext } from '@/blog/types';
 
 const SAMPLE_CONTEXT: EditorialContext = {
@@ -238,5 +242,117 @@ describe('compliance and geminiEnhancer', () => {
     // work-b had forbidden phrases so rule-based fallback must be kept safely
     expect(result.itemReviews?.['work-b']?.summary).not.toContain('必ず儲かる');
     expect(result.itemReviews?.['work-b']?.summary).toContain('テスト作品B');
+  });
+
+  it('produces honest 2-sided viewerReceptionAnalysis and characterBlurbs in spotlight deep dives', async () => {
+    const input = {
+      asOfDateJst: '2026-12-27',
+      title: 'テストコメディ学園',
+      genres: ['コメディ', '学園'],
+      episodeInfo: 'TV・全12話',
+      dossier: {
+        studios: ['テストスタジオ'],
+        mainStaff: ['監督：山田太郎'],
+        characters: [{ name: '主人公A', voiceActor: '声優A', role: 'MAIN' as const, description: null }],
+        themeSongs: [],
+        seriesRelations: [],
+        viewerReception: {
+          averageScore: 74,
+          scoredVotersCount: 5000,
+          favouritesCount: 1200,
+          popularityCount: 60000,
+          tier90To100Pct: 35,
+          tier80sPct: 30,
+          tier70sPct: 18,
+          tier60OrBelowPct: 17,
+          activeViewersCount: 4000,
+          completedCount: 1200,
+          watchingCount: 2400,
+          planningCount: 5000,
+          droppedCount: 200,
+          completionOrContinuePct: 90,
+          dropRatePct: 5,
+          viewerTags: [
+            { label: 'お色気・下ネタ要素', agreementPct: 82 },
+            { label: 'ドタバタコメディ', agreementPct: 94 },
+          ],
+          notableRankings: [],
+          niconicoTopEpisodes: [
+            {
+              contentId: 'so123456',
+              episodeLabel: '第1話「開幕」',
+              viewCounter: 300000,
+              commentCounter: 30000,
+              likeCounter: 5000,
+              commentRatioPct: 10,
+              watchUrl: 'https://www.nicovideo.jp/watch/so123456',
+            },
+          ],
+        },
+        fetchedAt: '2026-12-27T00:00:00Z',
+      },
+      metrics: { watchersCount: 2900 },
+    };
+
+    const ruleBased = buildRuleBasedSpotlightDeepDive(input);
+    expect(ruleBased.viewerReceptionAnalysis.overallVerdict).toContain('74/100点');
+    expect(ruleBased.viewerReceptionAnalysis.overallVerdict).toContain('合う・合わないがはっきり分かれる');
+    expect(ruleBased.viewerReceptionAnalysis.praisedPoints).toHaveLength(3);
+    expect(ruleBased.viewerReceptionAnalysis.divisiveOrCautionPoints[0]).toContain('お色気・下ネタ');
+
+    const mockFetch: typeof fetch = async () =>
+      new Response(
+        JSON.stringify({
+          candidates: [
+            {
+              content: {
+                parts: [
+                  {
+                    text: JSON.stringify({
+                      leadParagraph: 'テンポの良い学園ギャグとして好みがはっきり分かれる1作です。',
+                      storyOverview: '平凡な高校生が生徒会に入り、癖の強い仲間とドタバタを繰り広げる物語です。',
+                      deepPoints: [
+                        { heading: '一話完結で笑えるギャグ構成', body: '短いテンポでボケとツッコミが畳み掛けられ、肩の力を抜いて観られるのが最大の強みです。学園コメディならではの軽快な空気感を序盤からしっかり楽しめます。' },
+                        { heading: '声優陣の振り切った演技力', body: 'テストスタジオの軽快な演出に合わせ、声優Aらの振り切った演技がキャラクターの勢いを一段と引き立て、会話のテンポ感そのものが笑いを生み出します。' },
+                        { heading: 'ニコニコ実況での高い盛り上がり', body: '第1話から30,000コメントを集めるほど実況適性が高く、画面の勢いに合わせてツッコミながら観ると面白さが倍増するタイプの作品に仕上がっています。' },
+                      ],
+                      characterFocus: '主人公A（CV: 声優A）のツッコミが全体のテンポを握っています。',
+                      watchingGuide: '1話完結寄りで気軽に第1話から試しやすい構成です。',
+                      recommendedAudience: '勢いのある学園ギャグが好きな人',
+                      viewerReceptionAnalysis: {
+                        overallVerdict: '平均74/100点・60点以下が17%と、刺さる層には熱狂される一方でノリの合う・合わないがはっきり出る評価傾向です。',
+                        praisedPoints: [
+                          '投票タグ「ドタバタコメディ」合意率94%が示す通り、ギャグの勢いとテンポの良さが強く支持されています。',
+                          'ニコニコ公式配信の第1話が30,000コメント（コメ率10%）を記録し、実況視聴での盛り上がりが際立っています。',
+                          'テストスタジオの演出と声優陣の掛け合いが噛み合い、キャラの勢いがそのまま笑いにつながっています。',
+                        ],
+                        divisiveOrCautionPoints: [
+                          'お色気・下ネタ要素の合意率が82%と高く、家族視聴や爽やかな学園ドラマを期待する人には不向きです。',
+                          '勢い重視のコメディ寄りのため、重厚なストーリー展開やシリアスな人間ドラマを求めると物足りなく感じる場合があります。',
+                        ],
+                      },
+                      characterBlurbs: {
+                        主人公A: '常識人ポジションで生徒会メンバーの暴走にツッコミを入れ続ける主人公。',
+                      },
+                      analystInsight: '実況向きの勢いがあるコメディなので、まず第1話でノリが合うか試すのが確実です。',
+                      riskNote: '配信状況は各公式サイトでご確認ください。',
+                    }),
+                  },
+                ],
+              },
+            },
+          ],
+        }),
+        { status: 200, headers: { 'Content-Type': 'application/json' } },
+      );
+
+    const aiResult = await generateSpotlightDeepDive(input, {
+      apiKey: 'dummy-key',
+      fetchImpl: mockFetch,
+    });
+    expect(aiResult.generatedBy).toBe('gemini');
+    expect(aiResult.viewerReceptionAnalysis.praisedPoints).toHaveLength(3);
+    expect(aiResult.viewerReceptionAnalysis.divisiveOrCautionPoints).toHaveLength(2);
+    expect(aiResult.characterBlurbs?.['主人公A']).toContain('ツッコミ');
   });
 });

@@ -856,6 +856,92 @@ const ANILIST_RELATION_LABEL_MAP = {
   SIDE_STORY: '関連・劇場版',
 };
 
+const ANILIST_SEASON_JA_MAP = {
+  WINTER: '冬',
+  SPRING: '春',
+  SUMMER: '夏',
+  FALL: '秋',
+};
+
+const ANILIST_TAG_JA_MAP = {
+  Medicine: '薬学・医療',
+  Drugs: '毒・薬物知識',
+  'Female Protagonist': '女性主人公',
+  'Male Protagonist': '男性主人公',
+  'Ancient China': '中華風宮廷',
+  Historical: '歴史・時代劇',
+  Detective: '推理・謎解き',
+  Politics: '宮廷政治・権謀',
+  Mystery: 'ミステリー',
+  Maids: '侍女・後宮生活',
+  'Surreal Comedy': 'シュール・不条理ギャグ',
+  Slapstick: 'ドタバタコメディ',
+  Parody: 'パロディ・メタネタ',
+  Satire: '風刺・皮肉',
+  'Found Family': '疑似家族・仲間の絆',
+  'School Club': '部活・生徒会',
+  School: '学園生活',
+  'Primarily Teen Cast': '中高生メイン',
+  Episodic: '一話完結テンポ',
+  Nudity: 'お色気・下ネタ要素',
+  'Mixed Gender Harem': 'ラブコメ・ハーレム要素',
+  'Female Harem': 'ハーレム要素',
+  Femboy: '男の娘キャラ',
+  'Ensemble Cast': '群像劇・掛け合い',
+  Delinquents: '不良・アウトロー',
+  Gangs: '抗争・裏社会',
+  Magic: '魔法・能力',
+  Swordplay: '剣戟アクション',
+  Exiled: '追放・セカンドライフ',
+  'Urban Fantasy': '現代・異能ファンタジー',
+  Isekai: '異世界',
+  Dungeon: 'ダンジョン攻略',
+  Demons: '魔族・悪魔',
+  Dragons: 'ドラゴン',
+  Psychological: '心理戦・頭脳戦',
+  Revenge: '復讐劇',
+  Survival: 'サバイバル',
+  'Time Manipulation': '時間遡行・ループ',
+  Economics: '経済・投資・商売',
+  Gambling: 'ギャンブル・勝負',
+  'Cute Girls Doing Cute Things': '日常・きらら系空気感',
+  Iyashikei: '癒やし系',
+  'Coming of Age': '青春・成長',
+  'Love Triangle': '三角関係',
+  Heterosexual: '男女恋愛',
+  Work: 'お仕事・職場',
+  Cooking: '料理・グルメ',
+  Music: '音楽・バンド',
+  Idol: 'アイドル',
+  Sports: 'スポーツ',
+  Military: '軍事・戦記',
+  Mecha: 'メカ・ロボット',
+  'Post-Apocalyptic': '終末世界',
+  Gore: '流血・ハード描写',
+  Tragedy: 'シリアス・悲劇要素',
+  Chibi: 'デフォルメ演出',
+  Shounen: '少年漫画ノリ',
+  Seinen: '青年向け作風',
+  Josei: '女性向け作風',
+  Shoujo: '少女漫画テイスト',
+};
+
+function roundOneDecimal(value) {
+  return Math.round(value * 10) / 10;
+}
+
+function truncateCompleteSentence(text, maxChars = 155) {
+  const clean = String(text ?? '').trim();
+  if (!clean) return '';
+  if (clean.length <= maxChars) return clean;
+  const slice = clean.slice(0, maxChars);
+  const lastPeriod = Math.max(slice.lastIndexOf('。'), slice.lastIndexOf('！'), slice.lastIndexOf('？'));
+  if (lastPeriod >= 16) {
+    return slice.slice(0, lastPeriod + 1);
+  }
+  return `${slice.slice(0, maxChars - 1)}…`;
+}
+
 function extractWikiSectionBody(text, headingRegex) {
   const match = text.match(headingRegex);
   if (!match) return '';
@@ -939,9 +1025,10 @@ function parseWikiCharacters(charSection) {
       if (/^==/.test(next) || /^声\s*[-–—−:]/.test(next)) break;
       if (/^(?:演|舞台|モーションアクター)\s*[-–—−:]/.test(next)) continue;
       descLines.push(cleanWikiPlainParagraph(next));
-      if (descLines.join('').length >= 115) break;
+      if (descLines.join('').length >= 155) break;
     }
-    const description = descLines.length > 0 ? truncateAtSentence(descLines.join(''), 115) : null;
+    const description =
+      descLines.length > 0 ? truncateCompleteSentence(descLines.join(''), 155) : null;
 
     if (name && !chars.some((c) => c.name.replace(/\s+/g, '') === name.replace(/\s+/g, ''))) {
       chars.push({
@@ -951,7 +1038,7 @@ function parseWikiCharacters(charSection) {
         description,
       });
     }
-    if (chars.length >= 8) break;
+    if (chars.length >= 28) break;
   }
   return chars;
 }
@@ -1063,8 +1150,20 @@ export function parseWikipediaSpotlightSections(mainExtract, animeSubExtract = '
  * Parses a single-work AniList deep dossier payload (zero image URLs stored).
  */
 export function parseAniListDeepDossierPayload(payload) {
-  const m = payload?.data?.Page?.media?.[0];
-  if (!m || typeof m !== 'object' || m.isAdult) return null;
+  const candidates = (Array.isArray(payload?.data?.Page?.media) ? payload.data.Page.media : [])
+    .filter((item) => item && typeof item === 'object' && !item.isAdult);
+  if (candidates.length === 0) return null;
+
+  const countVotes = (media) =>
+    (Array.isArray(media?.stats?.scoreDistribution) ? media.stats.scoreDistribution : []).reduce(
+      (sum, row) => sum + (Number(row?.amount) || 0),
+      0,
+    );
+
+  const m =
+    candidates.find(
+      (item) => item.status !== 'NOT_YET_RELEASED' && countVotes(item) >= 30,
+    ) ?? candidates[0];
 
   const sourceMaterialLabel = m.source ? (ANILIST_SOURCE_LABEL_MAP[m.source] ?? null) : null;
   const studios = (Array.isArray(m.studios?.nodes) ? m.studios.nodes : [])
@@ -1126,6 +1225,127 @@ export function parseAniListDeepDossierPayload(payload) {
   const durationMinutes =
     typeof m.duration === 'number' && m.duration > 0 ? m.duration : null;
 
+  // Viewer score distribution & retention statistics (anonymous aggregate counts)
+  const scoreDist = Array.isArray(m.stats?.scoreDistribution) ? m.stats.scoreDistribution : [];
+  let scoredVotersCount = 0;
+  let votes90To100 = 0;
+  let votes80s = 0;
+  let votes70s = 0;
+  let votes60OrBelow = 0;
+  for (const row of scoreDist) {
+    const score = Number(row?.score);
+    const amount = Number(row?.amount) || 0;
+    if (!Number.isFinite(score) || amount <= 0) continue;
+    scoredVotersCount += amount;
+    if (score >= 90) votes90To100 += amount;
+    else if (score === 80) votes80s += amount;
+    else if (score === 70) votes70s += amount;
+    else if (score <= 60) votes60OrBelow += amount;
+  }
+
+  const hasScoreBuckets = scoredVotersCount >= 30;
+  const tier90To100Pct = hasScoreBuckets ? roundOneDecimal((votes90To100 / scoredVotersCount) * 100) : null;
+  const tier80sPct = hasScoreBuckets ? roundOneDecimal((votes80s / scoredVotersCount) * 100) : null;
+  const tier70sPct = hasScoreBuckets ? roundOneDecimal((votes70s / scoredVotersCount) * 100) : null;
+  const tier60OrBelowPct = hasScoreBuckets ? roundOneDecimal((votes60OrBelow / scoredVotersCount) * 100) : null;
+
+  const statusCounts = {
+    COMPLETED: 0,
+    CURRENT: 0,
+    PLANNING: 0,
+    PAUSED: 0,
+    DROPPED: 0,
+  };
+  for (const row of Array.isArray(m.stats?.statusDistribution) ? m.stats.statusDistribution : []) {
+    const key = String(row?.status ?? '').toUpperCase();
+    const amount = Number(row?.amount) || 0;
+    if (key in statusCounts && amount > 0) {
+      statusCounts[key] += amount;
+    }
+  }
+  const activeViewersCount =
+    statusCounts.COMPLETED + statusCounts.CURRENT + statusCounts.PAUSED + statusCounts.DROPPED;
+  const hasRetentionStats = activeViewersCount >= 50;
+  const completionOrContinuePct = hasRetentionStats
+    ? roundOneDecimal(((statusCounts.COMPLETED + statusCounts.CURRENT) / activeViewersCount) * 100)
+    : null;
+  const dropRatePct = hasRetentionStats
+    ? roundOneDecimal((statusCounts.DROPPED / activeViewersCount) * 100)
+    : null;
+
+  const viewerTags = [];
+  const seenTagLabels = new Set();
+  for (const tag of Array.isArray(m.tags) ? m.tags : []) {
+    if (!tag || tag.isMediaSpoiler || tag.isGeneralSpoiler) continue;
+    const agreementPct = Number(tag.rank);
+    if (!Number.isFinite(agreementPct) || agreementPct < 55) continue;
+    const label = ANILIST_TAG_JA_MAP[String(tag.name ?? '').trim()];
+    if (!label || seenTagLabels.has(label)) continue;
+    seenTagLabels.add(label);
+    viewerTags.push({ label, agreementPct: Math.round(agreementPct) });
+    if (viewerTags.length >= 6) break;
+  }
+
+  const notableRankings = [];
+  for (const r of Array.isArray(m.rankings) ? m.rankings : []) {
+    if (!r || typeof r.rank !== 'number' || r.rank <= 0) continue;
+    let label = null;
+    if (r.allTime && r.type === 'RATED' && r.rank <= 200) {
+      label = `歴代アニメ高評価 第${r.rank}位`;
+    } else if (r.allTime && r.type === 'POPULAR' && r.rank <= 200) {
+      label = `歴代アニメ人気 第${r.rank}位`;
+    } else if (!r.allTime && r.year && !r.season && r.type === 'RATED' && r.rank <= 15) {
+      label = `${r.year}年アニメ高評価 第${r.rank}位`;
+    } else if (!r.allTime && r.year && r.season && r.type === 'RATED' && r.rank <= 10) {
+      const seasonJa = ANILIST_SEASON_JA_MAP[String(r.season).toUpperCase()] ?? '';
+      if (seasonJa) label = `${r.year}年${seasonJa}アニメ高評価 第${r.rank}位`;
+    }
+    if (label && !notableRankings.includes(label)) {
+      notableRankings.push(label);
+    }
+    if (notableRankings.length >= 2) break;
+  }
+
+  const rawAvg =
+    typeof m.averageScore === 'number' && m.averageScore > 0
+      ? m.averageScore
+      : typeof m.meanScore === 'number' && m.meanScore > 0
+        ? m.meanScore
+        : null;
+
+  const hasReceptionData =
+    rawAvg !== null ||
+    scoredVotersCount > 0 ||
+    activeViewersCount > 0 ||
+    statusCounts.PLANNING > 0 ||
+    viewerTags.length > 0 ||
+    notableRankings.length > 0;
+
+  const viewerReception = hasReceptionData
+    ? {
+        averageScore: rawAvg,
+        scoredVotersCount,
+        favouritesCount:
+          typeof m.favourites === 'number' && m.favourites >= 0 ? m.favourites : null,
+        popularityCount:
+          typeof m.popularity === 'number' && m.popularity >= 0 ? m.popularity : null,
+        tier90To100Pct,
+        tier80sPct,
+        tier70sPct,
+        tier60OrBelowPct,
+        activeViewersCount,
+        completedCount: statusCounts.COMPLETED,
+        watchingCount: statusCounts.CURRENT,
+        planningCount: statusCounts.PLANNING,
+        droppedCount: statusCounts.DROPPED,
+        completionOrContinuePct,
+        dropRatePct,
+        viewerTags,
+        notableRankings,
+        niconicoTopEpisodes: [],
+      }
+    : null;
+
   return {
     sourceMaterialLabel,
     studios,
@@ -1135,13 +1355,98 @@ export function parseAniListDeepDossierPayload(payload) {
     officialSiteUrl,
     netflixUrl,
     durationMinutes,
+    viewerReception,
   };
 }
 
-export function mergeSpotlightDossier(wikiParsed, anilistParsed, fetchedAtIso) {
+const NICO_NOISE_VIDEO_PATTERN =
+  /MAD|歌ってみた|踊ってみた|切り抜き|ゆっくり|反応集|まとめ|メドレー|作業用|AI|パチンコ|スロット/i;
+
+function normalizeWorkBaseForNico(raw) {
+  return String(raw ?? '')
+    .normalize('NFKC')
+    .toLowerCase()
+    .replace(/\s*[~〜～][^~〜～]{8,}[~〜～]\s*/g, '')
+    .replace(/(?:第\s*\d+\s*期|season\s*\d+|\d+期|part\s*\d+)/gi, '')
+    .replace(/[\s\u3000【】\[\]「」『』()（）!！?？.,。、・:：|｜\-ー_~〜～]/g, '')
+    .trim();
+}
+
+function formatNicoEpisodeLabel(rawVideoTitle, baseTitle) {
+  let label = String(rawVideoTitle ?? '')
+    .normalize('NFKC')
+    .replace(/\s*[~〜～][^~〜～]{10,}[~〜～]\s*/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const baseClean = String(baseTitle ?? '')
+    .normalize('NFKC')
+    .replace(/\s*[~〜～][^~〜～]{8,}[~〜～]\s*/g, '')
+    .trim();
+  if (baseClean) {
+    const escaped = baseClean.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/[！!]/g, '[!！]');
+    label = label.replace(new RegExp(`^${escaped}\\s*`), '').trim();
+  }
+  const epIdx = label.search(/(?:第\s*\d+\s*(?:期|話)|#\s*\d+)/);
+  if (epIdx > 0) {
+    label = label.slice(epIdx).trim();
+  }
+  if (!label) {
+    label = String(rawVideoTitle ?? '').trim();
+  }
+  if (label.length > 38) {
+    return `${label.slice(0, 37).replace(/[、,\s「『]+$/, '')}…`;
+  }
+  return label;
+}
+
+export function parseNiconicoWorkReaction(payload, targetTitle, maxItems = 3) {
+  const rows = Array.isArray(payload?.data) ? payload.data : [];
+  const baseNorm = normalizeWorkBaseForNico(targetTitle);
+  if (rows.length === 0 || baseNorm.length < 2) return [];
+
+  const matched = rows
+    .filter((row) => {
+      if (!row || typeof row.contentId !== 'string' || typeof row.title !== 'string') return false;
+      if (NICO_NOISE_VIDEO_PATTERN.test(row.title)) return false;
+      const titleNorm = normalizeWorkBaseForNico(row.title);
+      return titleNorm.startsWith(baseNorm) || titleNorm.includes(baseNorm);
+    })
+    .map((row) => {
+      const views = Number(row.viewCounter) || 0;
+      const comments = Number(row.commentCounter) || 0;
+      const likes = Number(row.likeCounter) || 0;
+      const commentRatioPct = views > 0 ? roundOneDecimal((comments / views) * 100) : 0;
+      return {
+        contentId: row.contentId,
+        episodeLabel: formatNicoEpisodeLabel(row.title, targetTitle),
+        viewCounter: views,
+        commentCounter: comments,
+        likeCounter: likes,
+        commentRatioPct,
+        watchUrl: `https://www.nicovideo.jp/watch/${encodeURIComponent(row.contentId)}`,
+      };
+    });
+
+  const hasOfficialSo = matched.some((m) => m.contentId.startsWith('so'));
+  const filtered = hasOfficialSo
+    ? matched.filter((m) => m.contentId.startsWith('so'))
+    : matched.filter((m) => m.viewCounter >= 5000);
+
+  return filtered
+    .sort((a, b) => b.commentCounter - a.commentCounter)
+    .slice(0, maxItems);
+}
+
+export function mergeSpotlightDossier(
+  wikiParsed,
+  anilistParsed,
+  fetchedAtIso,
+  niconicoTopEpisodes = [],
+) {
   const wikiChars = Array.isArray(wikiParsed?.characters) ? wikiParsed.characters : [];
   const aliChars = Array.isArray(anilistParsed?.characters) ? anilistParsed.characters : [];
   const normChar = (s) => String(s ?? '').normalize('NFKC').replace(/\s+/g, '').toLowerCase();
+  const stripHonorific = (s) => normChar(s).replace(/(?:妃|様|公|卿|殿)$/, '');
 
   const mergedChars = [];
   const usedKeys = new Set();
@@ -1150,7 +1455,13 @@ export function mergeSpotlightDossier(wikiParsed, anilistParsed, fetchedAtIso) {
     const key = normChar(ac.name);
     if (!key || usedKeys.has(key)) continue;
     usedKeys.add(key);
-    const wc = wikiChars.find((w) => normChar(w.name) === key);
+    const keyBase = stripHonorific(ac.name);
+    const wc = wikiChars.find((w) => {
+      const wk = normChar(w.name);
+      if (wk === key) return true;
+      const wb = stripHonorific(w.name);
+      return keyBase.length >= 2 && wb.length >= 2 && wb === keyBase;
+    });
     mergedChars.push({
       name: ac.name,
       ...(wc?.reading ? { reading: wc.reading } : {}),
@@ -1175,6 +1486,36 @@ export function mergeSpotlightDossier(wikiParsed, anilistParsed, fetchedAtIso) {
     }
   }
 
+  const safeNicoEpisodes = Array.isArray(niconicoTopEpisodes) ? niconicoTopEpisodes.slice(0, 3) : [];
+  const baseReception = anilistParsed?.viewerReception ?? null;
+  const viewerReception = baseReception
+    ? {
+        ...baseReception,
+        niconicoTopEpisodes: safeNicoEpisodes,
+      }
+    : safeNicoEpisodes.length > 0
+      ? {
+          averageScore: null,
+          scoredVotersCount: 0,
+          favouritesCount: null,
+          popularityCount: null,
+          tier90To100Pct: null,
+          tier80sPct: null,
+          tier70sPct: null,
+          tier60OrBelowPct: null,
+          activeViewersCount: 0,
+          completedCount: 0,
+          watchingCount: 0,
+          planningCount: 0,
+          droppedCount: 0,
+          completionOrContinuePct: null,
+          dropRatePct: null,
+          viewerTags: [],
+          notableRankings: [],
+          niconicoTopEpisodes: safeNicoEpisodes,
+        }
+      : null;
+
   return {
     storyPremise: wikiParsed?.storyPremise ?? null,
     styleAndBackground: wikiParsed?.styleAndBackground ?? null,
@@ -1187,6 +1528,7 @@ export function mergeSpotlightDossier(wikiParsed, anilistParsed, fetchedAtIso) {
     officialSiteUrl: anilistParsed?.officialSiteUrl ?? null,
     netflixUrl: anilistParsed?.netflixUrl ?? null,
     durationMinutes: anilistParsed?.durationMinutes ?? null,
+    viewerReception,
     fetchedAt: fetchedAtIso,
   };
 }
