@@ -392,9 +392,13 @@ export function renderBroadcastScheduleTable(
       const affCell = hasAff
         ? `<td style="padding:7px 8px;text-align:center;white-space:nowrap;">${renderInlineAffiliateButtons(`${cleanTitleForAffiliateQuery(item.title)} コミック`, config, 'compact')}</td>`
         : '';
+      const abemaLinks = resolveAbemaBroadcastLinks(item.channelName, item.title);
+      const chHtml = abemaLinks
+        ? `<a href="${escapeHtml(abemaLinks.channelUrl)}" target="_blank" rel="noopener noreferrer" style="color:#047857;font-weight:700;text-decoration:underline;text-decoration-color:#6ee7b7;">${escapeHtml(item.channelName)} ↗</a>`
+        : escapeHtml(item.channelName);
       return `<tr style="border-bottom:1px solid #e2e8f0;">
         <td style="padding:8px 10px;font-size:12px;color:#334155;white-space:nowrap;">${escapeHtml(timeLabel)}</td>
-        <td style="padding:8px 10px;font-size:12px;color:#475569;white-space:nowrap;">${escapeHtml(item.channelName)}</td>
+        <td style="padding:8px 10px;font-size:12px;color:#475569;white-space:nowrap;">${chHtml}</td>
         <td style="padding:8px 10px;font-size:12.5px;color:#0f172a;font-weight:700;">${escapeHtml(item.title)}${ep}${flagBadge}</td>
         ${affCell}
       </tr>`;
@@ -1765,6 +1769,34 @@ function isSafeOfficialAnimeUrl(url?: string | null): url is string {
   return !UNSAFE_OR_UNMONETIZED_URL_PATTERN.test(trimmed);
 }
 
+const ABEMA_CHANNEL_PATTERN =
+  /abema|アニメlive|異世界ファンタジー|ラブコメアニメ|日常青春アニメ|なつかしアニメ|深夜アニメ|アニメspecial/i;
+
+const VERIFIED_ABEMA_CHANNEL_URLS: Readonly<Record<string, string>> = {
+  Abemaアニメ: 'https://abema.tv/now-on-air/abema-anime',
+  Abemaアニメ2: 'https://abema.tv/now-on-air/abema-anime-2',
+  Abemaアニメ3: 'https://abema.tv/now-on-air/abema-anime-3',
+  アニメLIVE: 'https://abema.tv/now-on-air/anime-live',
+  アニメLIVE3: 'https://abema.tv/now-on-air/anime-live3',
+  異世界ファンタジー: 'https://abema.tv/now-on-air/isekai-anime',
+  ラブコメアニメ: 'https://abema.tv/now-on-air/lovecomedy-anime',
+};
+
+export function resolveAbemaBroadcastLinks(
+  channelName: string,
+  animeTitle: string,
+): { channelUrl: string; isDirectChannel: boolean; searchUrl: string } | null {
+  const ch = String(channelName ?? '').trim();
+  if (!ch || !ABEMA_CHANNEL_PATTERN.test(ch)) return null;
+  const direct = VERIFIED_ABEMA_CHANNEL_URLS[ch];
+  const cleanTitle = cleanTitleForAffiliateQuery(animeTitle);
+  return {
+    channelUrl: direct ?? 'https://abema.tv/timetable',
+    isDirectChannel: Boolean(direct),
+    searchUrl: `https://abema.tv/search?q=${encodeURIComponent(cleanTitle)}`,
+  };
+}
+
 function renderBroadcastFlagBadge(flagLabel?: string): string {
   if (!flagLabel) return '';
   const colorMap: Record<string, string> = {
@@ -1796,19 +1828,26 @@ export function renderBroadcastGuideShowcase(
       const timeLabel = formatSyoboiStartJst(item.startAtIso);
       const cleanTitle = cleanTitleForAffiliateQuery(item.title);
       const primeUrl = buildAffiliatePrimeVideoUrl(cleanTitle, config);
+      const abema = resolveAbemaBroadcastLinks(item.channelName, item.title);
       const epText = item.episodeNumber ? ` <span style="font-size:11px;color:#475569;font-weight:700;">#${escapeHtml(item.episodeNumber)}</span>` : '';
       const flagBadge = renderBroadcastFlagBadge(item.flagLabel);
+      const chHtml = abema
+        ? `<a href="${escapeHtml(abema.channelUrl)}" target="_blank" rel="noopener noreferrer" style="color:#047857;font-weight:800;text-decoration:underline;text-decoration-color:#6ee7b7;">${escapeHtml(item.channelName)} ↗</a>`
+        : escapeHtml(item.channelName);
       const titleHtml = isSafeOfficialAnimeUrl(item.url)
         ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" style="color:#0f172a;text-decoration:underline;text-decoration-color:#93c5fd;text-underline-offset:2px;font-weight:800;">${escapeHtml(item.title)}</a> <span style="display:inline-block;padding:0 5px;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:4px;font-size:9.5px;font-weight:800;white-space:nowrap;">公式↗</span>`
         : `<span style="color:#0f172a;font-weight:800;">${escapeHtml(item.title)}</span>`;
-      return `<tr style="border-bottom:1px solid #e2e8f0;"><td style="${tdC}">${escapeHtml(timeLabel)}</td><td style="padding:6px 8px;font-size:11.5px;color:#475569;white-space:nowrap;">${escapeHtml(item.channelName)}</td><td style="padding:6px 8px;font-size:12px;line-height:1.45;">${titleHtml}${epText}${flagBadge}</td><td style="padding:6px 8px;text-align:center;white-space:nowrap;"><a href="${escapeHtml(primeUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="display:inline-block;padding:3px 8px;background:#0284c7;color:#ffffff;border-radius:4px;font-size:10.5px;font-weight:800;text-decoration:none;">▶ Prime</a></td></tr>`;
+      const abemaBtn = abema
+        ? `<a href="${escapeHtml(abema.searchUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:3px 7px;margin-right:4px;background:#059669;color:#ffffff;border-radius:4px;font-size:10px;font-weight:800;text-decoration:none;">▶ ABEMA</a>`
+        : '';
+      return `<tr style="border-bottom:1px solid #e2e8f0;"><td style="${tdC}">${escapeHtml(timeLabel)}</td><td style="padding:6px 8px;font-size:11.5px;color:#475569;white-space:nowrap;">${chHtml}</td><td style="padding:6px 8px;font-size:12px;line-height:1.45;">${titleHtml}${epText}${flagBadge}</td><td style="padding:6px 8px;text-align:center;white-space:nowrap;">${abemaBtn}<a href="${escapeHtml(primeUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="display:inline-block;padding:3px 7px;background:#0284c7;color:#ffffff;border-radius:4px;font-size:10px;font-weight:800;text-decoration:none;">▶ Prime</a></td></tr>`;
     })
     .join('');
 
   const scheduleBlock = `<section id="sec-broadcast" data-broadcast-schedule-main="1" style="margin:6px 0 22px 0;">
-    <h2 style="margin:0 0 10px 0;padding:10px 14px;background:#0f172a;color:#f8fafc;border-left:5px solid #0284c7;border-radius:6px;font-size:16.5px;font-weight:800;">直近の国内TV・配信放送スケジュール（公式リンク付き）</h2>
-    <div style="margin:0 0 12px 0;padding:10px 13px;background:#f8fafc;border:1px solid #cbd5e1;border-left:4px solid #0284c7;border-radius:8px;font-size:12px;line-height:1.65;color:#334155;">再放送・特番を除いた直近の放送予定 ${scheduleItems.length} 枠（${escapeHtml(asOfLabel)}時点）です。<strong>番組タイトル</strong>から各アニメ公式サイトへ直接アクセスでき、<strong>「▶ Prime」</strong>で Amazon Prime Video の配信確認ができます。下のカードでは各作品の<strong>あらすじ・タップで再生できる公式PV</strong>をまとめて確認できます。</div>
-    <div style="overflow-x:auto;border:1px solid #cbd5e1;border-radius:8px;"><table style="width:100%;border-collapse:collapse;background:#ffffff;min-width:560px;"><thead><tr style="background:#0f172a;color:#f8fafc;text-align:left;"><th style="padding:7px 8px;font-size:11px;white-space:nowrap;">放送日時(JST)</th><th style="padding:7px 8px;font-size:11px;white-space:nowrap;">放送局・配信枠</th><th style="padding:7px 8px;font-size:11px;">番組タイトル（公式サイトリンク）</th><th style="padding:7px 8px;font-size:11px;text-align:center;white-space:nowrap;">確認</th></tr></thead><tbody>${tableRows}</tbody></table></div>
+    <h2 style="margin:0 0 10px 0;padding:10px 14px;background:#0f172a;color:#f8fafc;border-left:5px solid #0284c7;border-radius:6px;font-size:16.5px;font-weight:800;">直近の国内TV・配信放送スケジュール（ABEMA・公式リンク付き）</h2>
+    <div style="margin:0 0 12px 0;padding:10px 13px;background:#f8fafc;border:1px solid #cbd5e1;border-left:4px solid #0284c7;border-radius:8px;font-size:12px;line-height:1.65;color:#334155;">再放送・特番を除いた直近の放送予定 ${scheduleItems.length} 枠（${escapeHtml(asOfLabel)}時点）です。<strong>ABEMA放送枠</strong>は放送局名からチャンネル／番組表ページへ、<strong>「▶ ABEMA」</strong>からABEMA内の作品検索ページへ飛べます。<strong>番組タイトル</strong>から各アニメ公式サイトへ、<strong>「▶ Prime」</strong>で Amazon Prime Video の配信確認ができます。</div>
+    <div style="overflow-x:auto;border:1px solid #cbd5e1;border-radius:8px;"><table style="width:100%;border-collapse:collapse;background:#ffffff;min-width:600px;"><thead><tr style="background:#0f172a;color:#f8fafc;text-align:left;"><th style="padding:7px 8px;font-size:11px;white-space:nowrap;">放送日時(JST)</th><th style="padding:7px 8px;font-size:11px;white-space:nowrap;">放送局・配信枠</th><th style="padding:7px 8px;font-size:11px;">番組タイトル（公式サイトリンク）</th><th style="padding:7px 8px;font-size:11px;text-align:center;white-space:nowrap;">配信確認</th></tr></thead><tbody>${tableRows}</tbody></table></div>
   </section>`;
 
   const cardsHtml = cards
@@ -1816,14 +1855,26 @@ export function renderBroadcastGuideShowcase(
       const cleanTitle = cleanTitleForAffiliateQuery(card.displayTitle);
       const primeUrl = buildAffiliatePrimeVideoUrl(cleanTitle, config);
       const kw = `${cleanTitle} 原作`;
+      let cardAbemaSearchUrl: string | null = null;
       const slotPills = card.slots
         .slice(0, 3)
         .map((s) => {
           const ep = s.episodeNumber ? ` #${s.episodeNumber}` : '';
           const flag = s.flagLabel ? ` [${s.flagLabel}]` : '';
-          return `<span style="display:inline-block;padding:2px 7px;margin:0 4px 4px 0;background:#f1f5f9;color:#1e293b;border:1px solid #cbd5e1;border-radius:4px;font-size:10.5px;font-weight:700;">${escapeHtml(formatSyoboiStartJst(s.startAtIso))} ${escapeHtml(s.channelName)}${escapeHtml(ep)}${escapeHtml(flag)}</span>`;
+          const abemaSlot = resolveAbemaBroadcastLinks(s.channelName, card.displayTitle);
+          if (abemaSlot && !cardAbemaSearchUrl) {
+            cardAbemaSearchUrl = abemaSlot.searchUrl;
+          }
+          const label = `${formatSyoboiStartJst(s.startAtIso)} ${s.channelName}${ep}${flag}`;
+          if (abemaSlot) {
+            return `<a href="${escapeHtml(abemaSlot.channelUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:2px 7px;margin:0 4px 4px 0;background:#ecfdf5;color:#065f46;border:1px solid #6ee7b7;border-radius:4px;font-size:10.5px;font-weight:700;text-decoration:none;">${escapeHtml(label)} ↗</a>`;
+          }
+          return `<span style="display:inline-block;padding:2px 7px;margin:0 4px 4px 0;background:#f1f5f9;color:#1e293b;border:1px solid #cbd5e1;border-radius:4px;font-size:10.5px;font-weight:700;">${escapeHtml(label)}</span>`;
         })
         .join('');
+      const abemaCardBtn = cardAbemaSearchUrl
+        ? `<a href="${escapeHtml(cardAbemaSearchUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:5px 11px;background:#059669;color:#ffffff;border-radius:5px;font-weight:800;text-decoration:none;">▶ ABEMAで放送・配信を見る ↗</a>`
+        : '';
       const genrePills = (card.genres ?? [])
         .slice(0, 3)
         .map(
@@ -1873,6 +1924,7 @@ export function renderBroadcastGuideShowcase(
           </div>
         </div>
         <div style="margin-top:9px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11px;">
+          ${abemaCardBtn}
           ${officialBtn}
           <a href="${escapeHtml(primeUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="display:inline-block;padding:5px 11px;background:#0284c7;color:#ffffff;border-radius:5px;font-weight:800;text-decoration:none;">▶ Amazon Prime Videoで確認 →</a>
           ${secondaryAff ? `<span style="color:#64748b;margin-left:auto;font-size:10.5px;white-space:nowrap;">[PR 原作: ${secondaryAff}]</span>` : ''}

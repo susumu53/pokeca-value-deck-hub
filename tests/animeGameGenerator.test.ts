@@ -633,6 +633,9 @@ describe('animeGameGenerator and integrated routing', () => {
     expect(guide.htmlBody).toContain('data-broadcast-guide-card="1"');
     expect(guide.htmlBody).toContain('i=instant-video');
     expect(guide.htmlBody).toContain('公式サイトを見る');
+    expect(guide.htmlBody).toContain('https://abema.tv/search?q=');
+    expect(guide.htmlBody).toMatch(/https:\/\/abema\.tv\/(?:now-on-air\/|timetable)/);
+    expect(guide.htmlBody).toContain('ABEMAで放送・配信を見る');
     expect(guide.htmlBody).toContain('<details data-collapsible-video="youtube"');
     expect(guide.htmlBody).not.toContain('30秒でわかる');
     expect(guide.htmlBody).not.toContain('この記事のもくじ');
