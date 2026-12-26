@@ -718,6 +718,8 @@ export function parseKitsuWorkSearch(payload, targetTitle = '') {
     attr.averageRating !== null && attr.averageRating !== undefined
       ? Number(attr.averageRating)
       : null;
+  const rawYtId = typeof attr.youtubeVideoId === 'string' ? attr.youtubeVideoId.trim() : '';
+  const youtubeVideoId = /^[A-Za-z0-9_-]{11}$/.test(rawYtId) ? rawYtId : null;
 
   return {
     title: String(attr.titles?.ja_jp || attr.canonicalTitle || targetTitle).trim(),
@@ -727,6 +729,7 @@ export function parseKitsuWorkSearch(payload, targetTitle = '') {
     startDate: typeof attr.startDate === 'string' && attr.startDate.trim() ? attr.startDate.trim() : null,
     subtype: typeof attr.subtype === 'string' && attr.subtype.trim() ? attr.subtype.trim() : null,
     averageRating: Number.isFinite(avg) ? avg : null,
+    youtubeVideoId,
   };
 }
 
@@ -761,9 +764,12 @@ function pickAniListOfficialSiteUrl(externalLinks) {
  * Parses a batched AniList GraphQL payload (seasonal + trending aliases).
  * Never extracts or stores coverImage/bannerImage URLs.
  */
-export function parseAniListBatchPayload(payload, maxItems = 45) {
+export function parseAniListBatchPayload(payload, maxItems = 95) {
   const seasonal = Array.isArray(payload?.data?.seasonal?.media)
     ? payload.data.seasonal.media
+    : [];
+  const seasonalPage2 = Array.isArray(payload?.data?.seasonalPage2?.media)
+    ? payload.data.seasonalPage2.media
     : [];
   const trending = Array.isArray(payload?.data?.trending?.media)
     ? payload.data.trending.media
@@ -771,7 +777,7 @@ export function parseAniListBatchPayload(payload, maxItems = 45) {
   const seenIds = new Set();
   const items = [];
 
-  for (const m of [...seasonal, ...trending]) {
+  for (const m of [...seasonal, ...seasonalPage2, ...trending]) {
     if (!m || typeof m !== 'object') continue;
     const id = Number(m.id);
     if (!Number.isFinite(id) || id <= 0 || seenIds.has(id)) continue;
@@ -789,6 +795,11 @@ export function parseAniListBatchPayload(payload, maxItems = 45) {
         ? m.studios.nodes[0].name.trim()
         : null;
     const officialSiteUrl = pickAniListOfficialSiteUrl(m.externalLinks);
+    const rawTrailerId =
+      /^youtube$/i.test(String(m.trailer?.site ?? '')) && typeof m.trailer?.id === 'string'
+        ? m.trailer.id.trim()
+        : '';
+    const trailerYoutubeId = /^[A-Za-z0-9_-]{11}$/.test(rawTrailerId) ? rawTrailerId : null;
 
     items.push({
       id,
@@ -809,6 +820,7 @@ export function parseAniListBatchPayload(payload, maxItems = 45) {
       seasonYear: typeof m.seasonYear === 'number' ? m.seasonYear : null,
       officialSiteUrl,
       studioName,
+      trailerYoutubeId,
     });
     if (items.length >= maxItems) break;
   }

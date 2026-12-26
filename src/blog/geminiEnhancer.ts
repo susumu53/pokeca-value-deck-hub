@@ -360,7 +360,7 @@ export function buildRuleBasedCommentary(context: EditorialContext): EditorialCo
         'その日の気分で「これ観てみようかな」が見つかるように、作品ごとの話題ポイントと見どころを並べています。気になる1本が見つかったら放送枠をメモしておきましょう。';
       break;
     case 'anime-composite-ranking':
-      leadParagraph = `${context.asOfDateJst}に「いま一番観られている・話題になっているアニメ」をTOP10形式でまとめました。${highlightText}`;
+      leadParagraph = `${context.asOfDateJst}に「いま一番観られている・話題になっているアニメ」をTOP${context.metricsSummary.animeCount || 20}形式でまとめました。${highlightText}`;
       analystInsight =
         '配信での人気が長く続く作品と、コメント欄やSNSで実況が白熱している作品を両方並べて見比べると、次に観るべき1本がぐっと選びやすくなります。';
       break;

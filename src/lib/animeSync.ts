@@ -180,6 +180,7 @@ export function parseKitsuWorkSearch(
   startDate: string | null;
   subtype: string | null;
   averageRating: number | null;
+  youtubeVideoId?: string | null;
 } | null {
   return parseKitsuWorkSearchCore(payload, targetTitle) as {
     title: string;
@@ -189,6 +190,7 @@ export function parseKitsuWorkSearch(
     startDate: string | null;
     subtype: string | null;
     averageRating: number | null;
+    youtubeVideoId?: string | null;
   } | null;
 }
 
@@ -203,7 +205,7 @@ export function resolveCurrentAniListSeason(
 
 export function parseAniListBatchPayload(
   payload: unknown,
-  maxItems = 45,
+  maxItems = 95,
 ): AniListAnimeItem[] {
   return parseAniListBatchCore(payload, maxItems) as AniListAnimeItem[];
 }

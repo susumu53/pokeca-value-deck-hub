@@ -214,11 +214,20 @@ async function syncAniList() {
     };
   }
   const query = `query ($season: MediaSeason, $seasonYear: Int, $country: CountryCode) {
-    seasonal: Page(page: 1, perPage: 30) {
+    seasonal: Page(page: 1, perPage: 50) {
       media(type: ANIME, season: $season, seasonYear: $seasonYear, status_in: [RELEASING, FINISHED], sort: [POPULARITY_DESC], countryOfOrigin: $country, isAdult: false) {
         id title { native romaji english } averageScore meanScore popularity trending episodes format status season seasonYear
         externalLinks { site url type }
         studios(isMain: true) { nodes { name } }
+        trailer { id site }
+      }
+    }
+    seasonalPage2: Page(page: 2, perPage: 35) {
+      media(type: ANIME, season: $season, seasonYear: $seasonYear, status_in: [RELEASING, FINISHED], sort: [POPULARITY_DESC], countryOfOrigin: $country, isAdult: false) {
+        id title { native romaji english } averageScore meanScore popularity trending episodes format status season seasonYear
+        externalLinks { site url type }
+        studios(isMain: true) { nodes { name } }
+        trailer { id site }
       }
     }
     trending: Page(page: 1, perPage: 25) {
@@ -226,6 +235,7 @@ async function syncAniList() {
         id title { native romaji english } averageScore meanScore popularity trending episodes format status season seasonYear
         externalLinks { site url type }
         studios(isMain: true) { nodes { name } }
+        trailer { id site }
       }
     }
   }`;
@@ -244,7 +254,7 @@ async function syncAniList() {
       maxRetries: 1,
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const works = parseAniListBatchPayload(await res.json(), 45);
+    const works = parseAniListBatchPayload(await res.json(), 95);
     console.log(`✓ AniList GraphQL (${season} ${seasonYear}): ${works.length}作品取得（画像URL除外済み）`);
     return { status: 'ok', season, seasonYear, works };
   } catch (err) {
@@ -397,7 +407,7 @@ async function fetchKitsuMetadataForTitle(title) {
   return null;
 }
 
-function collectCandidateAnimeTitles(sources, maxCount = 28) {
+function collectCandidateAnimeTitles(sources, maxCount = 34) {
   const targets = [];
   const seenKeys = new Set();
 
@@ -409,12 +419,15 @@ function collectCandidateAnimeTitles(sources, maxCount = 28) {
       rawTitle.replace(/\s*(?:第\s*[\d一二三四五六七八九十百〇零]+\s*話|[\d一二三四五六七八九十百〇零]+話|#\d+|EP\.?\s*\d+)[\s\S]*$/i, ''),
     ).replace(/[\s(（\[【]+$/g, '').trim();
     const workKey = normalizeAnimeWorkKey(cleaned);
-    if (!cleaned || cleaned.length < 2 || cleaned.length > 34 || !workKey) return;
+    if (!cleaned || cleaned.length < 2 || cleaned.length > 48 || !workKey) return;
     if (seenKeys.has(workKey)) return;
     seenKeys.add(workKey);
     targets.push({ workKey, title: cleaned });
   };
 
+  for (const w of (sources.annict?.works ?? []).slice(0, 25)) {
+    push(w?.title);
+  }
   for (const v of [...(sources.niconico?.byViews ?? []), ...(sources.niconico?.byComments ?? [])]) {
     push(v?.title);
   }
@@ -441,15 +454,136 @@ function collectCandidateAnimeTitles(sources, maxCount = 28) {
   for (const w of sources.anilist?.works ?? []) {
     push(w?.nativeTitle);
   }
-  for (const w of sources.annict?.works ?? []) {
-    push(w?.title);
-  }
   return targets;
+}
+
+function normForTrailerMatch(raw) {
+  return String(raw ?? '')
+    .normalize('NFKC')
+    .toLowerCase()
+    .replace(/^(?:tv|劇場版|映画)?\s*アニメ\s*/i, '')
+    .replace(/(?:第\s*\d+\s*期|season\s*\d+|\d+期|part\s*\d+)/gi, '')
+    .replace(
+      /([\u3040-\u30ff\u3400-\u9fff])\s*(?:ii|iii|iv)(?=$|[\s\u3000【】\[\]「」『』()（）!！?？.,。、・:：])/gi,
+      '$1',
+    )
+    .replace(/\s*[~〜～][^~〜～]{16,}[~〜～]\s*/g, '')
+    .replace(/[\s\u3000【】\[\]「」『』()（）!！?？.,。、・:：|｜\-ー_~〜]/g, '')
+    .trim();
+}
+
+async function syncOfficialTrailers(sources, workProfiles) {
+  const profiles = Object.values(workProfiles);
+  const ytEntries = Array.isArray(sources.youtubePvCache?.entries)
+    ? sources.youtubePvCache.entries
+    : [];
+  const anilistWorks = Array.isArray(sources.anilist?.works)
+    ? sources.anilist.works
+    : [];
+  const themePattern = /主題歌|OP|ED|ノンクレジット|オープニング|エンディング|テーマ|MV/i;
+  const TTL_MS = 14 * 24 * 60 * 60 * 1000;
+  const nowMs = Date.now();
+  const tasks = [];
+
+  for (const profile of profiles) {
+    if (!profile?.title) continue;
+    const pNorm = normForTrailerMatch(profile.title);
+    if (!pNorm || pNorm.length < 2) continue;
+    const isMovie = /劇場版|映画/.test(profile.title);
+
+    const rssMatches = ytEntries
+      .filter((e) => {
+        if (!e?.videoId || !/^[A-Za-z0-9_-]{11}$/.test(e.videoId)) return false;
+        const mNorm = normForTrailerMatch(e.matchedTitle ?? '');
+        if (!mNorm || mNorm.length < 2) return false;
+        return mNorm === pNorm;
+      })
+      .sort((a, b) => Number(themePattern.test(b.title)) - Number(themePattern.test(a.title)));
+
+    const anilistHit = anilistWorks.find((w) => {
+      if (!w?.trailerYoutubeId || !w?.nativeTitle) return false;
+      if (/劇場版|映画/.test(w.nativeTitle) !== isMovie) return false;
+      const wNorm = normForTrailerMatch(w.nativeTitle);
+      if (!wNorm) return false;
+      if (wNorm === pNorm) return true;
+      return wNorm.length >= 6 && pNorm.length >= 6 && (wNorm.startsWith(pNorm) || pNorm.startsWith(wNorm));
+    });
+
+    const candidateIds = Array.from(
+      new Set([
+        ...rssMatches.map((e) => e.videoId),
+        ...(anilistHit?.trailerYoutubeId ? [anilistHit.trailerYoutubeId] : []),
+        ...(profile.youtubeVideoId && /^[A-Za-z0-9_-]{11}$/.test(profile.youtubeVideoId)
+          ? [profile.youtubeVideoId]
+          : []),
+      ]),
+    );
+    if (candidateIds.length === 0) continue;
+
+    const cached = profile.officialTrailer;
+    if (
+      cached?.videoId &&
+      candidateIds.includes(cached.videoId) &&
+      cached.verifiedAt &&
+      nowMs - Date.parse(cached.verifiedAt) <= TTL_MS
+    ) {
+      continue;
+    }
+
+    if (tasks.length < 28) {
+      tasks.push({ profile, candidateIds });
+    }
+  }
+
+  let verifiedCount = 0;
+  let failedCount = 0;
+  if (tasks.length > 0) {
+    await runSerialWithDelay(
+      tasks.map(({ profile, candidateIds }) => async () => {
+        let resolved = null;
+        for (const vid of candidateIds.slice(0, 2)) {
+          try {
+            const oembedUrl = `https://www.youtube.com/oembed?url=${encodeURIComponent(
+              `https://www.youtube.com/watch?v=${vid}`,
+            )}&format=json`;
+            const res = await fetchWithRetryBackoff(oembedUrl, {
+              timeoutMs: 8000,
+              maxRetries: 1,
+            });
+            if (res.ok) {
+              const data = await res.json();
+              resolved = {
+                videoId: vid,
+                title: String(data?.title || `${profile.title} 公式PV`).trim(),
+                channelName: String(data?.author_name || '公式YouTube').trim(),
+                verifiedAt: nowIso,
+              };
+              break;
+            }
+          } catch {
+            // Try next candidate ID
+          }
+        }
+        if (resolved) {
+          profile.officialTrailer = resolved;
+          verifiedCount += 1;
+        } else {
+          profile.officialTrailer = null;
+          failedCount += 1;
+        }
+      }),
+      120,
+    );
+  }
+
+  console.log(
+    `✓ 公式YouTube oEmbed 検証: チェック=${tasks.length}件 / 有効=${verifiedCount}件 / 非許可・無効=${failedCount}件`,
+  );
 }
 
 async function syncWorkProfiles(sources, prevProfiles = {}) {
   const merged = { ...(prevProfiles && typeof prevProfiles === 'object' ? prevProfiles : {}) };
-  const candidates = collectCandidateAnimeTitles(sources, 28);
+  const candidates = collectCandidateAnimeTitles(sources, 34);
   const nowMs = Date.now();
   const toFetch = [];
 
@@ -467,7 +601,7 @@ async function syncWorkProfiles(sources, prevProfiles = {}) {
     }
   }
 
-  const batch = FORCE_REFRESH_PROFILES ? toFetch.slice(0, 24) : toFetch.slice(0, 16);
+  const batch = FORCE_REFRESH_PROFILES ? toFetch.slice(0, 34) : toFetch.slice(0, 22);
   let wikiHits = 0;
   let kitsuHits = 0;
 
@@ -492,6 +626,8 @@ async function syncWorkProfiles(sources, prevProfiles = {}) {
           subtype: kitsu?.subtype ?? prevEntry?.subtype ?? null,
           averageRating: kitsu?.averageRating ?? prevEntry?.averageRating ?? null,
           wikipediaUrl: wiki?.wikipediaUrl ?? prevEntry?.wikipediaUrl ?? null,
+          youtubeVideoId: kitsu?.youtubeVideoId ?? prevEntry?.youtubeVideoId ?? null,
+          officialTrailer: prevEntry?.officialTrailer ?? null,
           fetchedAt: nowIso,
         };
       }),
@@ -519,6 +655,11 @@ const [annict, syoboi, netflix, niconico, kitsu, anilist, youtubePvCache] = awai
 const workProfiles = await syncWorkProfiles(
   { annict, syoboi, netflix, niconico, kitsu, anilist, youtubePvCache },
   prev.workProfiles ?? {},
+);
+
+await syncOfficialTrailers(
+  { annict, syoboi, netflix, niconico, kitsu, anilist, youtubePvCache },
+  workProfiles,
 );
 
 writeSnapshot(snapshotPath, {

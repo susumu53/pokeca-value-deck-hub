@@ -668,7 +668,7 @@ function buildAnimeRankingFeaturedInputs(
     { genres?: string[]; episodeInfo?: string; latestEpisode?: string; jaSummary?: string | null }
   > = {},
 ): EditorialFeaturedItemInput[] {
-  return entries.slice(0, 8).map((entry) => {
+  return entries.slice(0, 20).map((entry) => {
     const meta = metaByNormalizedTitle[entry.normalizedTitle] ?? metaByNormalizedTitle[entry.displayTitle];
     const bits: string[] = [];
     if (entry.netflixRank !== null) {
@@ -796,7 +796,13 @@ export async function generateAnimeGameArticle(params: {
   const slot = resolveSlot(articleType);
   const categoryName = CATEGORY_MAP[articleType];
 
-  const animeRanking = buildCompositeAnimeRanking(bundle.animeSources, bundle.feeds, asOfDateJst, 10);
+  const rankingLimit = articleType === 'anime-composite-ranking' ? 20 : 10;
+  const animeRanking = buildCompositeAnimeRanking(
+    bundle.animeSources,
+    bundle.feeds,
+    asOfDateJst,
+    rankingLimit,
+  );
   const spotlightProfiles = buildSpotlightAnimeProfiles(bundle);
   const workProfilesDict = bundle.animeSources.workProfiles ?? {};
   const hasWorkProfiles = Object.keys(workProfilesDict).some((k) =>
@@ -1264,24 +1270,71 @@ export async function generateAnimeGameArticle(params: {
     ];
   } else if (articleType === 'anime-composite-ranking') {
     isMinimalRankingLayout = true;
+    const rankCount = animeRanking.entries.length;
     const topName = animeRanking.entries[0]?.displayTitle ?? '集計中';
     // Keep Livedoor's 16:9 blogimg illustration as lead og:image (no skinny banners on ranking posts!)
     const pvByNormalizedTitle: Record<string, OfficialVideoEmbedItem> = {};
-    for (const entry of animeRanking.entries.slice(0, 3)) {
-      const matched = pickOfficialYoutubeVideos(bundle, [entry.normalizedTitle], 1);
-      if (matched[0] && matched[0].title.includes(entry.displayTitle.slice(0, 4))) {
-        pvByNormalizedTitle[entry.normalizedTitle] = matched[0];
-        break; // At most 1 embedded official PV inside TOP3 to keep page snappy
+    const usedPvIds = new Set<string>();
+    const anilistWorksAll = bundle.animeSources.anilist?.works ?? [];
+    for (const entry of animeRanking.entries) {
+      let picked: OfficialVideoEmbedItem | null = null;
+      const wp = lookupAnimeWorkProfile(entry.displayTitle, workProfilesDict);
+      if (wp?.officialTrailer?.videoId && !usedPvIds.has(wp.officialTrailer.videoId)) {
+        picked = {
+          platform: 'youtube',
+          id: wp.officialTrailer.videoId,
+          title: wp.officialTrailer.title,
+          channelName: wp.officialTrailer.channelName,
+        };
+      }
+      if (!picked) {
+        const rssMatched = pickOfficialYoutubeVideos(bundle, [entry.normalizedTitle], 1);
+        const entryPrefix = entry.displayTitle.slice(0, 4);
+        if (
+          rssMatched[0] &&
+          !usedPvIds.has(rssMatched[0].id) &&
+          entryPrefix.length >= 2 &&
+          rssMatched[0].title.includes(entryPrefix)
+        ) {
+          picked = rssMatched[0];
+        }
+      }
+      if (!picked) {
+        const isMovie = /劇場版|映画/.test(entry.displayTitle);
+        const aliHit = anilistWorksAll.find((w) => {
+          if (!w?.trailerYoutubeId || usedPvIds.has(w.trailerYoutubeId)) return false;
+          if (/劇場版|映画/.test(w.nativeTitle) !== isMovie) return false;
+          const wNorm = normalizeAnimeTitle(w.nativeTitle);
+          if (!wNorm) return false;
+          if (wNorm === entry.normalizedTitle) return true;
+          return (
+            wNorm.length >= 6 &&
+            entry.normalizedTitle.length >= 6 &&
+            (wNorm.startsWith(entry.normalizedTitle) || entry.normalizedTitle.startsWith(wNorm))
+          );
+        });
+        if (aliHit?.trailerYoutubeId) {
+          picked = {
+            platform: 'youtube',
+            id: aliHit.trailerYoutubeId,
+            title: `${entry.displayTitle} 公式PV`,
+            channelName: '公式YouTube',
+          };
+        }
+      }
+      if (picked) {
+        pvByNormalizedTitle[entry.normalizedTitle] = picked;
+        usedPvIds.add(picked.id);
       }
     }
-    title = `今期アニメ総合人気ランキングTOP10｜1位は『${topName}』【${asOfDateJst}集計】`;
+    title = `今期アニメ総合人気ランキングTOP${rankCount}｜1位は『${topName}』【${asOfDateJst}集計】`;
     keywords = ['アニメランキング', '今期アニメ', 'Prime Video', 'Netflix', 'ニコニコ動画', 'AniList'];
-    heroTitle = '今期アニメ 総合人気ランキング TOP10';
-    heroSubtitle = 'Netflix日本 × ニコニコ × AniList・Kitsu × 国内ニュース・放送局データで多角集計（Prime Video確認リンク付き）';
+    heroTitle = `今期アニメ 総合人気ランキング TOP${rankCount}`;
+    heroSubtitle = 'Annict・Netflix・ニコニコ・AniList・国内ニュースで多角集計｜全作Prime Videoリンク＆公式PV再生対応';
     const hasAnnictActive = animeRanking.activeSources.includes('annict');
     summaryPoints = [
       `1位は『${topName}』。Netflix日本週間Top 10（${bundle.animeSources.netflix.latestWeek ?? '最新週'}）・ニコニコ直近30日・${hasAnnictActive ? 'Annict・' : ''}AniList・Kitsu・国内アニメニュース・放送局データを統合集計`,
-      '各順位の集計根拠データ一覧とAmazon Prime Videoの確認リンクを全10作に掲載',
+      `全${rankCount}作の集計根拠データ一覧・Amazon Prime Video確認リンクに加え、タップで開く公式YouTube動画（PV・予告編）を各作品に搭載`,
     ];
     commentary = await runMediaCommentary({
       headline: title,

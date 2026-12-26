@@ -43,6 +43,9 @@ describe('animeRanking engine', () => {
     ).toBe(
       normalizeAnimeTitle('追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。'),
     );
+    expect(normalizeAnimeTitle('転生したら剣でしたII')).toBe(
+      normalizeAnimeTitle('転生したら剣でした 第2期'),
+    );
   });
 
   it('renormalizes active weights when Annict token is absent', () => {
@@ -442,5 +445,6 @@ describe('animeRanking engine', () => {
       e.displayTitle.includes('追放されたチート付与魔術師'),
     )!;
     expect(cheat.rssMentions).toBe(1);
+    expect(cheat.displayTitle).toBe('追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。');
   });
 });

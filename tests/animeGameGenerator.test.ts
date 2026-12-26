@@ -581,7 +581,7 @@ describe('animeGameGenerator and integrated routing', () => {
     expect(customOverride.eyecatchUrl).toBe(fallbackUrl);
   });
 
-  it('renders multi-source methodology box, evidence table columns, and Prime Video links on anime-composite-ranking', async () => {
+  it('renders TOP 20 multi-source methodology box, evidence table columns, collapsible YouTube embeds, and Prime Video links on anime-composite-ranking', async () => {
     const aff = loadAffiliateConfig();
     const ranking = await generateBlogArticle({
       articleType: 'anime-composite-ranking',
@@ -590,11 +590,15 @@ describe('animeGameGenerator and integrated routing', () => {
       geminiOptions: { enableAi: false },
     });
     expect(ranking.compliance.valid).toBe(true);
+    expect(ranking.title).toContain('TOP20');
     expect(ranking.htmlBody).toContain('data-ranking-methodology="1"');
     expect(ranking.htmlBody).toContain('data-ranking-evidence-table="1"');
     expect(ranking.htmlBody).toContain('DB登録・評価');
     expect(ranking.htmlBody).toContain('話題度・放送');
     expect(ranking.htmlBody).toContain('i=instant-video');
+    expect(ranking.htmlBody).toContain('20位');
+    expect(ranking.htmlBody).toContain('<details data-collapsible-video="youtube"');
+    expect(Buffer.byteLength(ranking.htmlBody, 'utf8')).toBeLessThan(130000);
     expect(ranking.htmlBody).not.toContain('ANNICT_ACCESS_TOKEN');
   });
 });

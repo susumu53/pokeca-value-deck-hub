@@ -89,6 +89,14 @@ export interface AniListAnimeItem {
   seasonYear?: number | null;
   officialSiteUrl?: string | null;
   studioName?: string | null;
+  trailerYoutubeId?: string | null;
+}
+
+export interface AnimeOfficialTrailer {
+  videoId: string;
+  title: string;
+  channelName: string;
+  verifiedAt: string;
 }
 
 export interface KitsuTrendingItem {
@@ -122,6 +130,8 @@ export interface AnimeWorkProfile {
   subtype?: string | null; // 'TV' | 'ONA' | 'movie' | ...
   averageRating?: number | null;
   wikipediaUrl?: string | null;
+  youtubeVideoId?: string | null;
+  officialTrailer?: AnimeOfficialTrailer | null;
   fetchedAt: string;
 }
 

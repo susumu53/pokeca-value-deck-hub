@@ -835,6 +835,19 @@ export function renderYoutubeOfficialEmbed(
 </div>`;
 }
 
+export function renderCollapsibleYoutubeEmbed(pv: OfficialVideoEmbedItem): string {
+  if (!/^[a-zA-Z0-9_-]{11}$/.test(pv.id)) return '';
+  const hasThemeKeyword = /主題歌|OP|ED|オープニング|エンディング|テーマ|ノンクレジット|MV|Music\s*Video/i.test(
+    pv.title,
+  );
+  const summaryAction = hasThemeKeyword
+    ? '🎵 主題歌・公式PVを再生（タップで開く）'
+    : '🎬 公式PV・予告編を再生（タップで開く）';
+  const shortTitle = pv.title.length > 48 ? `${pv.title.slice(0, 47)}…` : pv.title;
+  const chLabel = pv.channelName ?? '公式YouTube';
+  return `<details data-collapsible-video="youtube" style="margin-top:10px;border:1px solid #cbd5e1;border-radius:8px;overflow:hidden;background:#f8fafc;"><summary style="cursor:pointer;padding:8px 12px;font-size:12px;font-weight:800;color:#0f172a;background:#eff6ff;">${escapeHtml(summaryAction)} <span style="font-weight:600;color:#475569;font-size:11px;">｜${escapeHtml(shortTitle)}</span></summary><div style="padding:8px;background:#0f172a;"><div data-video-embed="youtube" style="position:relative;padding-bottom:56.25%;height:0;background:#000;"><iframe src="https://www.youtube.com/embed/${escapeHtml(pv.id)}?rel=0" title="${escapeHtml(shortTitle)}" loading="lazy" allow="encrypted-media; picture-in-picture; web-share" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"></iframe></div><div style="padding:5px 2px 0;font-size:11px;color:#cbd5e1;">🎬 ${escapeHtml(chLabel)}（公式YouTube・無料視聴OK）</div></div></details>`;
+}
+
 export function renderNiconicoOfficialEmbed(
   contentId: string,
   title: string,
@@ -1326,12 +1339,14 @@ export function renderAnimeRankingShowcase(
     </ul>
   </div>`;
 
+  const tdC = 'padding:6px 7px;text-align:center;font-size:11.5px;color:#334155;white-space:nowrap;';
+  const tdR = 'padding:6px 7px;text-align:right;font-size:11.5px;color:#334155;white-space:nowrap;';
   const evidenceRows = entries
     .map((entry) => {
       const cleanTitle = cleanTitleForAffiliateQuery(entry.displayTitle);
       const primeUrl = buildAffiliatePrimeVideoUrl(cleanTitle, config);
       const annictCell = showAnnictCol
-        ? `<td style="padding:7px 8px;text-align:right;font-size:11.5px;color:#334155;white-space:nowrap;">${entry.watchersCount && entry.watchersCount > 0 ? `${entry.watchersCount.toLocaleString('ja-JP')}人` : '-'}</td>`
+        ? `<td style="${tdR}">${entry.watchersCount && entry.watchersCount > 0 ? `${entry.watchersCount.toLocaleString('ja-JP')}人` : '-'}</td>`
         : '';
       const nfCell =
         entry.netflixRank !== null
@@ -1363,14 +1378,14 @@ export function renderAnimeRankingShowcase(
       const buzzCell = buzzParts.length > 0 ? buzzParts.join('・') : '-';
 
       return `<tr style="border-bottom:1px solid #e2e8f0;">
-        <td style="padding:7px 8px;text-align:center;font-weight:900;color:${entry.rank <= 3 ? '#b45309' : '#0f172a'};white-space:nowrap;">${entry.rank}位</td>
-        <td style="padding:7px 8px;font-weight:800;color:#0f172a;font-size:12px;">${escapeHtml(entry.displayTitle)}</td>
+        <td style="padding:6px 7px;text-align:center;font-weight:900;color:${entry.rank <= 3 ? '#b45309' : '#0f172a'};white-space:nowrap;">${entry.rank}位</td>
+        <td style="padding:6px 7px;font-weight:800;color:#0f172a;font-size:12px;">${escapeHtml(entry.displayTitle)}</td>
         ${annictCell}
-        <td style="padding:7px 8px;text-align:center;font-size:11.5px;color:#334155;white-space:nowrap;">${escapeHtml(nfCell)}</td>
-        <td style="padding:7px 8px;text-align:right;font-size:11.5px;color:#334155;white-space:nowrap;">${escapeHtml(nicoCell)}</td>
-        <td style="padding:7px 8px;text-align:center;font-size:11.5px;color:#334155;white-space:nowrap;">${escapeHtml(dbCell)}</td>
-        <td style="padding:7px 8px;text-align:center;font-size:11.5px;color:#334155;white-space:nowrap;">${escapeHtml(buzzCell)}</td>
-        <td style="padding:7px 8px;text-align:center;white-space:nowrap;"><a href="${escapeHtml(primeUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="display:inline-block;padding:3px 8px;background:#0284c7;color:#ffffff;border-radius:4px;font-size:10.5px;font-weight:800;text-decoration:none;">▶ Prime</a></td>
+        <td style="${tdC}">${escapeHtml(nfCell)}</td>
+        <td style="${tdR}">${escapeHtml(nicoCell)}</td>
+        <td style="${tdC}">${escapeHtml(dbCell)}</td>
+        <td style="${tdC}">${escapeHtml(buzzCell)}</td>
+        <td style="padding:6px 7px;text-align:center;white-space:nowrap;"><a href="${escapeHtml(primeUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="display:inline-block;padding:3px 8px;background:#0284c7;color:#ffffff;border-radius:4px;font-size:10.5px;font-weight:800;text-decoration:none;">▶ Prime</a></td>
       </tr>`;
     })
     .join('');
@@ -1439,9 +1454,7 @@ export function renderAnimeRankingShowcase(
       const whyHotText = review?.whyHot ?? achievement;
       const recText = review?.recommendedFor ?? '';
 
-      const pvHtml = pv
-        ? `<div style="margin-top:12px;">${renderYoutubeOfficialEmbed(pv.id, pv.title, pv.channelName)}</div>`
-        : '';
+      const pvHtml = pv ? renderCollapsibleYoutubeEmbed(pv) : '';
 
       const evidenceStrip =
         evidenceParts.length > 0
@@ -1488,7 +1501,7 @@ export function renderAnimeRankingShowcase(
     })
     .join('');
 
-  const subEntries = entries.slice(3, 10);
+  const subEntries = entries.slice(3);
   const subHtml =
     subEntries.length > 0
       ? `<section data-ranking-tier="sub" style="margin:24px 0 8px 0;">
@@ -1500,6 +1513,7 @@ export function renderAnimeRankingShowcase(
                 imageMap[entry.normalizedTitle] ??
                 imageMap[cleanTitleForAffiliateQuery(entry.displayTitle).toLowerCase()];
               const review = itemReviews[entry.normalizedTitle] ?? itemReviews[entry.displayTitle];
+              const pv = pvMap[entry.normalizedTitle] ?? pvMap[entry.displayTitle];
               const evidenceText = formatAnimeEvidenceParts(entry).join(' ／ ');
               const cleanTitle = cleanTitleForAffiliateQuery(entry.displayTitle);
               const kw = `${cleanTitle} 原作`;
@@ -1530,6 +1544,7 @@ export function renderAnimeRankingShowcase(
                   </div>
                   <div style="font-size:11px;color:#1e3a8a;font-weight:700;margin-bottom:3px;">${escapeHtml(evidenceText)}</div>
                   <div style="font-size:12px;line-height:1.6;color:#334155;">${genreText ? `<span style="color:#9d174d;font-weight:700;">[${escapeHtml(genreText)}]</span> ` : ''}${escapeHtml(shortSummary)}${inlineLinks ? ` <span style="font-size:10.5px;color:#64748b;margin-left:6px;white-space:nowrap;">[PR 原作: ${inlineLinks}]</span>` : ''}</div>
+                  ${pv ? renderCollapsibleYoutubeEmbed(pv) : ''}
                 </div>
               </div>`;
             })
@@ -1537,13 +1552,14 @@ export function renderAnimeRankingShowcase(
         </section>`
       : '';
 
-  return `<section id="sec-ranking" style="margin:8px 0 12px 0;">
+  const showcaseHtml = `<section id="sec-ranking" style="margin:8px 0 12px 0;">
     ${methodologyBox}
     ${evidenceTable}
     <h2 style="margin:14px 0 14px 0;padding:10px 14px;background:#0f172a;color:#f8fafc;border-left:5px solid #f59e0b;border-radius:6px;font-size:17px;font-weight:800;">今週のTOP3 徹底ピックアップ</h2>
     ${top3Html}
     ${subHtml}
   </section>`;
+  return showcaseHtml.replace(/>\s*\n\s*</g, '><');
 }
 
 function buildGameAchievementLabel(item: GameDiscoveryItem): string {

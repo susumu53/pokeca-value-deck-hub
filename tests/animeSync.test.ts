@@ -416,6 +416,7 @@ describe('animeSyncCore (compliant anime sources)', () => {
                 { site: 'Official Site', url: 'https://kusuriyanohitorigoto.jp/', type: 'INFO' },
               ],
               studios: { nodes: [{ name: 'OLM' }] },
+              trailer: { id: 'YvNvvUeCztE', site: 'youtube' },
             },
             {
               id: 1002,
@@ -445,6 +446,7 @@ describe('animeSyncCore (compliant anime sources)', () => {
     expect(parsed[0].nativeTitle).toBe('薬屋のひとりごと 第3期');
     expect(parsed[0].officialSiteUrl).toBe('https://kusuriyanohitorigoto.jp/');
     expect(parsed[0].studioName).toBe('OLM');
+    expect(parsed[0].trailerYoutubeId).toBe('YvNvvUeCztE');
     expect(JSON.stringify(parsed)).not.toContain('anilist.co/forbidden');
     expect(JSON.stringify(parsed)).not.toContain('coverImage');
   });

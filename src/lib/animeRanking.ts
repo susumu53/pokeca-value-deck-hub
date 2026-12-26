@@ -34,9 +34,22 @@ export function normalizeAnimeTitle(title: string): string {
     .toLowerCase()
     .replace(/^(?:tv|劇場版|映画)?\s*アニメ\s*/i, '')
     .replace(/(?:第\s*\d+\s*期|season\s*\d+|\d+期|part\s*\d+)/gi, '')
+    .replace(
+      /([\u3040-\u30ff\u3400-\u9fff])\s*(?:ii|iii|iv)(?=$|[\s\u3000【】\[\]「」『』()（）!！?？.,。、・:：])/gi,
+      '$1',
+    )
     .replace(/\s*[~〜～][^~〜～]{16,}[~〜～]\s*/g, '')
     .replace(/[\s\u3000【】\[\]「」『』()（）!！?？.,。、・:：|｜\-ー_~〜]/g, '')
     .trim();
+}
+
+export function cleanRankingDisplayTitle(rawTitle: string): string {
+  const trimmed = rawTitle.trim();
+  const match = trimmed.match(/^(.{6,}?)\s*[~〜～][^~〜～]{16,}[~〜～]\s*$/);
+  if (match && match[1]) {
+    return match[1].trim();
+  }
+  return trimmed;
 }
 
 const NETFLIX_ANIME_ALIAS_MAP: Readonly<Record<string, string>> = {
@@ -126,7 +139,7 @@ function getOrCreate(
   if (existing) return existing;
   const created: CandidateAccumulator = {
     normalizedTitle: norm,
-    displayTitle: rawTitle.trim(),
+    displayTitle: cleanRankingDisplayTitle(rawTitle),
     watchersCount: null,
     netflixRank: null,
     netflixWeeks: null,
@@ -336,12 +349,26 @@ export function buildCompositeAnimeRanking(
     if (!w?.nativeTitle || w.status === 'NOT_YET_RELEASED') continue;
     const norm = normalizeAnimeTitle(w.nativeTitle);
     if (!norm || norm.length < 2) continue;
+    const isMovie = /劇場版|映画/.test(w.nativeTitle);
+    let existingAcc: CandidateAccumulator | undefined = map.get(norm);
+    if (!existingAcc && norm.length >= 6) {
+      for (const accCandidate of map.values()) {
+        if (/劇場版|映画/.test(accCandidate.displayTitle) !== isMovie) continue;
+        if (
+          accCandidate.normalizedTitle.startsWith(norm) ||
+          (accCandidate.normalizedTitle.length >= 6 && norm.startsWith(accCandidate.normalizedTitle))
+        ) {
+          existingAcc = accCandidate;
+          break;
+        }
+      }
+    }
     const isLegacy = Boolean(w.seasonYear && w.seasonYear < asOfYear - 1);
-    const inDomestic = map.has(norm) || domesticAnimeKeys.has(norm);
+    const inDomestic = Boolean(existingAcc) || domesticAnimeKeys.has(norm);
     if (isLegacy && !inDomestic && (w.trending ?? 0) < 60) {
       continue;
     }
-    const acc = getOrCreate(map, w.nativeTitle);
+    const acc = existingAcc ?? getOrCreate(map, w.nativeTitle);
     if (!acc) continue;
     acc.anilistPopularity = Math.max(acc.anilistPopularity ?? 0, w.popularity);
     acc.anilistScore = w.averageScore ?? acc.anilistScore;
