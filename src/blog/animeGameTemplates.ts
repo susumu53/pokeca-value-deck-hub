@@ -1206,38 +1206,48 @@ export function renderRelatedArticlesBox(
   </div>`;
 }
 
+function formatCompactCountMan(value: number): string {
+  if (value >= 10000) {
+    return `${(value / 10000).toFixed(1)}万`;
+  }
+  return value.toLocaleString('ja-JP');
+}
+
 function buildAnimeAchievementLabel(entry: AnimeRankingEntry): string {
   const bits: string[] = [];
+  if (entry.watchersCount !== null && entry.watchersCount > 0) {
+    bits.push(`Annict視聴 ${entry.watchersCount.toLocaleString('ja-JP')}人`);
+  }
   if (entry.netflixRank !== null) {
     bits.push(
       `Netflix日本 週間${entry.netflixRank}位${entry.netflixWeeks && entry.netflixWeeks >= 2 ? `（累計${entry.netflixWeeks}週）` : ''}`,
     );
   }
   if (entry.niconicoViews !== null && entry.niconicoViews > 0) {
-    const man =
-      entry.niconicoViews >= 10000
-        ? `${(entry.niconicoViews / 10000).toFixed(1)}万`
-        : entry.niconicoViews.toLocaleString('ja-JP');
+    const man = formatCompactCountMan(entry.niconicoViews);
     const ratio =
       entry.niconicoComments !== null && entry.niconicoViews > 0
         ? `・コメ率${Math.round((entry.niconicoComments / entry.niconicoViews) * 1000) / 10}%`
         : '';
     bits.push(`ニコニコ再生 ${man}${ratio}`);
   }
-  if (bits.length === 0 && entry.bayesianScore !== null) {
-    bits.push(`海外評価目安 ${entry.bayesianScore}`);
+  if (bits.length === 0 && entry.anilistPopularity && entry.anilistPopularity > 0) {
+    bits.push(`AniList登録 ${formatCompactCountMan(entry.anilistPopularity)}人`);
   }
-  if (bits.length === 0 && entry.watchersCount !== null) {
-    bits.push(`視聴者 ${entry.watchersCount.toLocaleString('ja-JP')}人`);
+  if (bits.length === 0 && entry.bayesianScore !== null) {
+    bits.push(`作品評価 ${entry.bayesianScore}点`);
   }
   if (bits.length === 0 && entry.rssMentions > 0) {
-    bits.push(`メディア言及 ${entry.rssMentions}件`);
+    bits.push(`メディア記事 ${entry.rssMentions}件`);
   }
   return bits[0] ?? '今期話題作';
 }
 
 function formatAnimeEvidenceParts(entry: AnimeRankingEntry): string[] {
   const parts: string[] = [];
+  if (entry.watchersCount !== null && entry.watchersCount > 0) {
+    parts.push(`Annict視聴登録 ${entry.watchersCount.toLocaleString('ja-JP')}人`);
+  }
   if (entry.netflixRank !== null) {
     parts.push(
       `Netflix日本 総合${entry.netflixRank}位（累計${entry.netflixWeeks ?? 1}週Top10）`,
@@ -1246,7 +1256,7 @@ function formatAnimeEvidenceParts(entry: AnimeRankingEntry): string[] {
   if (entry.niconicoViews !== null && entry.niconicoViews > 0) {
     const ratio =
       entry.niconicoComments !== null
-        ? `（コメ率${Math.round((entry.niconicoComments / entry.niconicoViews) * 1000) / 10}%）`
+        ? `（率${Math.round((entry.niconicoComments / entry.niconicoViews) * 1000) / 10}%）`
         : '';
     const commentsText =
       entry.niconicoComments !== null
@@ -1256,14 +1266,21 @@ function formatAnimeEvidenceParts(entry: AnimeRankingEntry): string[] {
       `ニコニコ直近30日 ${entry.niconicoViews.toLocaleString('ja-JP')}再生${commentsText}`,
     );
   }
-  if (entry.rssMentions > 0) {
-    parts.push(`国内ニュース言及 ${entry.rssMentions}件`);
+  if (entry.anilistPopularity && entry.anilistPopularity > 0) {
+    parts.push(`AniList登録 ${formatCompactCountMan(entry.anilistPopularity)}人`);
   }
   if (entry.bayesianScore !== null) {
-    parts.push(`海外レビュー ${entry.bayesianScore}点/100`);
+    parts.push(`作品評価 ${entry.bayesianScore}点/100`);
   }
-  if (entry.watchersCount !== null) {
-    parts.push(`Annict視聴者 ${entry.watchersCount.toLocaleString('ja-JP')}人`);
+  if (entry.rssMentions > 0) {
+    parts.push(`国内メディア記事 ${entry.rssMentions}件`);
+  }
+  if (entry.syoboiChannels && entry.syoboiChannels > 0) {
+    const chLabel = entry.syoboiChannelSample ? `（${entry.syoboiChannelSample}）` : '';
+    parts.push(`国内TV等 ${entry.syoboiChannels}局${chLabel}`);
+  }
+  if (entry.youtubePvViews && entry.youtubePvViews > 0) {
+    parts.push(`公式YouTube PV ${formatCompactCountMan(entry.youtubePvViews)}再生（※独立参考値）`);
   }
   return parts;
 }
@@ -1281,6 +1298,8 @@ export function renderAnimeRankingShowcase(
     pvByNormalizedTitle?: Record<string, OfficialVideoEmbedItem>;
     asOfDateJst?: string;
     netflixWeek?: string;
+    activeSources?: string[];
+    annictSeason?: string;
   },
 ): string {
   if (entries.length === 0) {
@@ -1295,13 +1314,15 @@ export function renderAnimeRankingShowcase(
   const showYahoo = hasYahooAffiliate(config);
   const asOfLabel = options?.asOfDateJst ?? '最新';
   const netflixWeekLabel = options?.netflixWeek ?? '最新週';
+  const showAnnictCol = entries.some((e) => (e.watchersCount ?? 0) > 0);
+  const dbLabel = showAnnictCol ? 'Annict・AniList・Kitsu' : 'AniList・Kitsu（※Annict連携対応）';
 
   const methodologyBox = `<div data-ranking-methodology="1" style="margin:6px 0 16px 0;padding:13px 15px;background:#f8fafc;border:1px solid #cbd5e1;border-left:4px solid #0284c7;border-radius:8px;font-size:12.5px;line-height:1.7;color:#1e293b;">
-    <div style="font-size:13.5px;font-weight:900;color:#0f172a;margin-bottom:6px;">📊 このランキングについて（集計方法・順位の根拠）</div>
+    <div style="font-size:13.5px;font-weight:900;color:#0f172a;margin-bottom:6px;">📊 このランキングについて（多角的集計方法・順位の根拠）</div>
     <ul style="margin:0;padding-left:18px;">
-      <li><strong>何のランキング？</strong>：「見放題サービスの視聴人気（<strong>Netflix日本 週間Top 10</strong>）」と「最新話の盛り上がり（<strong>ニコニコ公式アニメ 直近30日の再生数・コメント数</strong>）」に国内ニュース言及・海外評価を加えた<strong>『配信視聴 × 実況熱量』週間アニメランキング</strong>です。</li>
-      <li><strong>集計対象・期間</strong>：Netflix日本（${escapeHtml(netflixWeekLabel)}集計／総合Top 10のうち実写映画・ドラマを除外したアニメ作品）／ ニコニコ公式アニメ配信（${escapeHtml(asOfLabel)}時点・直近30日公開分の合算）</li>
-      <li><strong>順位の決まり方</strong>：両サービスで同時に支持されている作品ほど上位になります。各順位の具体的な根拠データは以下の比較表と各カードに明記しています。</li>
+      <li><strong>何のランキング？</strong>：特定の1サイトに偏らないよう、<strong>①配信視聴（Netflix日本 週間Top 10） ②最新話の実況熱量（ニコニコ公式アニメ 直近30日の再生・コメント数） ③国内外アニメDBの登録者数・作品評価（${escapeHtml(dbLabel)}） ④国内アニメメディア6系統の記事話題度＆TV放送局データ（しょぼいカレンダー）</strong>を0〜100点に正規化して統合した<strong>多角的アニメ人気ランキング</strong>です。</li>
+      <li><strong>集計基準日</strong>：Netflix日本（${escapeHtml(netflixWeekLabel)}週集計・実写除外） ／ ニコニコ・アニメDB・国内ニュース・放送枠（${escapeHtml(asOfLabel)}時点）</li>
+      <li><strong>順位の決まり方と確認方法</strong>：単一サイトだけでなく複数の情報源で同時に支持されている作品ほど上位になります。各作品の生データは以下の比較表と各カードにすべて公開しており、「▶ Prime」ボタンから <strong>Amazon Prime Video</strong> の配信・作品詳細ページをすぐに確認できます。</li>
     </ul>
   </div>`;
 
@@ -1309,24 +1330,46 @@ export function renderAnimeRankingShowcase(
     .map((entry) => {
       const cleanTitle = cleanTitleForAffiliateQuery(entry.displayTitle);
       const primeUrl = buildAffiliatePrimeVideoUrl(cleanTitle, config);
+      const annictCell = showAnnictCol
+        ? `<td style="padding:7px 8px;text-align:right;font-size:11.5px;color:#334155;white-space:nowrap;">${entry.watchersCount && entry.watchersCount > 0 ? `${entry.watchersCount.toLocaleString('ja-JP')}人` : '-'}</td>`
+        : '';
       const nfCell =
         entry.netflixRank !== null
           ? `総合${entry.netflixRank}位 (${entry.netflixWeeks ?? 1}週)`
           : '-';
-      const nicoViewsCell =
+      const nicoCell =
         entry.niconicoViews !== null && entry.niconicoViews > 0
-          ? `${entry.niconicoViews.toLocaleString('ja-JP')}回`
+          ? `${formatCompactCountMan(entry.niconicoViews)}回${
+              entry.niconicoComments !== null
+                ? ` (${Math.round((entry.niconicoComments / entry.niconicoViews) * 1000) / 10}%)`
+                : ''
+            }`
           : '-';
-      const nicoCommentCell =
-        entry.niconicoComments !== null && entry.niconicoViews && entry.niconicoViews > 0
-          ? `${entry.niconicoComments.toLocaleString('ja-JP')} (${Math.round((entry.niconicoComments / entry.niconicoViews) * 1000) / 10}%)`
-          : '-';
+      const dbParts: string[] = [];
+      if (entry.anilistPopularity && entry.anilistPopularity > 0) {
+        dbParts.push(`${formatCompactCountMan(entry.anilistPopularity)}人`);
+      }
+      if (entry.bayesianScore !== null) {
+        dbParts.push(`★${entry.bayesianScore}`);
+      }
+      const dbCell = dbParts.length > 0 ? dbParts.join(' / ') : '-';
+      const buzzParts: string[] = [];
+      if (entry.rssMentions > 0) {
+        buzzParts.push(`記事${entry.rssMentions}件`);
+      }
+      if (entry.syoboiChannels && entry.syoboiChannels > 0) {
+        buzzParts.push(`${entry.syoboiChannels}局放送`);
+      }
+      const buzzCell = buzzParts.length > 0 ? buzzParts.join('・') : '-';
+
       return `<tr style="border-bottom:1px solid #e2e8f0;">
         <td style="padding:7px 8px;text-align:center;font-weight:900;color:${entry.rank <= 3 ? '#b45309' : '#0f172a'};white-space:nowrap;">${entry.rank}位</td>
         <td style="padding:7px 8px;font-weight:800;color:#0f172a;font-size:12px;">${escapeHtml(entry.displayTitle)}</td>
+        ${annictCell}
         <td style="padding:7px 8px;text-align:center;font-size:11.5px;color:#334155;white-space:nowrap;">${escapeHtml(nfCell)}</td>
-        <td style="padding:7px 8px;text-align:right;font-size:11.5px;color:#334155;white-space:nowrap;">${escapeHtml(nicoViewsCell)}</td>
-        <td style="padding:7px 8px;text-align:right;font-size:11.5px;color:#334155;white-space:nowrap;">${escapeHtml(nicoCommentCell)}</td>
+        <td style="padding:7px 8px;text-align:right;font-size:11.5px;color:#334155;white-space:nowrap;">${escapeHtml(nicoCell)}</td>
+        <td style="padding:7px 8px;text-align:center;font-size:11.5px;color:#334155;white-space:nowrap;">${escapeHtml(dbCell)}</td>
+        <td style="padding:7px 8px;text-align:center;font-size:11.5px;color:#334155;white-space:nowrap;">${escapeHtml(buzzCell)}</td>
         <td style="padding:7px 8px;text-align:center;white-space:nowrap;"><a href="${escapeHtml(primeUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="display:inline-block;padding:3px 8px;background:#0284c7;color:#ffffff;border-radius:4px;font-size:10.5px;font-weight:800;text-decoration:none;">▶ Prime</a></td>
       </tr>`;
     })
@@ -1335,13 +1378,15 @@ export function renderAnimeRankingShowcase(
   const evidenceTable = `<div data-ranking-evidence-table="1" style="margin:0 0 20px 0;">
     <div style="font-size:12.5px;font-weight:800;color:#0f172a;margin-bottom:6px;">TOP${entries.length} 集計根拠データ一覧 <span style="font-size:10.5px;font-weight:600;color:#64748b;">（[PR] 「▶ Prime」からAmazon Prime Videoの作品ページをすぐ確認できます）</span></div>
     <div style="overflow-x:auto;border:1px solid #cbd5e1;border-radius:8px;">
-      <table style="width:100%;border-collapse:collapse;background:#ffffff;min-width:540px;">
+      <table style="width:100%;border-collapse:collapse;background:#ffffff;min-width:640px;">
         <thead><tr style="background:#0f172a;color:#f8fafc;text-align:left;">
           <th style="padding:7px 8px;font-size:11px;text-align:center;">順位</th>
           <th style="padding:7px 8px;font-size:11px;">作品名</th>
+          ${showAnnictCol ? '<th style="padding:7px 8px;font-size:11px;text-align:right;white-space:nowrap;">国内視聴登録(Annict)</th>' : ''}
           <th style="padding:7px 8px;font-size:11px;text-align:center;">Netflix日本</th>
-          <th style="padding:7px 8px;font-size:11px;text-align:right;">ニコニコ再生</th>
-          <th style="padding:7px 8px;font-size:11px;text-align:right;">コメ数(率)</th>
+          <th style="padding:7px 8px;font-size:11px;text-align:right;">ニコニコ30日(コメ率)</th>
+          <th style="padding:7px 8px;font-size:11px;text-align:center;">DB登録・評価</th>
+          <th style="padding:7px 8px;font-size:11px;text-align:center;">話題度・放送</th>
           <th style="padding:7px 8px;font-size:11px;text-align:center;">確認</th>
         </tr></thead>
         <tbody>${evidenceRows}</tbody>

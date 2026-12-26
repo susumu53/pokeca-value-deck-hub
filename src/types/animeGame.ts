@@ -74,6 +74,23 @@ export interface NiconicoVideoMetric {
   url: string;
 }
 
+export interface AniListAnimeItem {
+  id: number;
+  nativeTitle: string;
+  romajiTitle?: string;
+  englishTitle?: string;
+  averageScore: number | null;
+  popularity: number;
+  trending: number;
+  episodes?: number | null;
+  format?: string;
+  status?: string;
+  season?: string;
+  seasonYear?: number | null;
+  officialSiteUrl?: string | null;
+  studioName?: string | null;
+}
+
 export interface KitsuTrendingItem {
   id: string;
   canonicalTitle: string;
@@ -141,6 +158,13 @@ export interface AnimeSourcesSnapshot {
     trending: KitsuTrendingItem[];
     error?: string;
   };
+  anilist?: {
+    status: 'ok' | 'skipped-disabled' | 'cached' | 'error';
+    season?: string;
+    seasonYear?: number;
+    works: AniListAnimeItem[];
+    error?: string;
+  };
   youtubePvCache: {
     status: 'ok' | 'skipped-no-key' | 'error';
     entries: YoutubePvCacheEntry[];
@@ -161,6 +185,12 @@ export interface AnimeRankingEntry {
   niconicoViews: number | null;
   niconicoComments: number | null;
   rssMentions: number;
+  anilistPopularity?: number | null;
+  anilistScore?: number | null;
+  anilistTrending?: number | null;
+  syoboiChannels?: number;
+  syoboiChannelSample?: string | null;
+  youtubePvViews?: number | null;
   officialSiteUrl: string | null;
   mediaText?: string;
   sourceBadges: string[];
@@ -169,7 +199,7 @@ export interface AnimeRankingEntry {
 
 export interface AnimeRankingResult {
   asOfDateJst: string;
-  activeSources: Array<'annict' | 'netflix' | 'niconico' | 'rss'>;
+  activeSources: Array<'annict' | 'netflix' | 'niconico' | 'anilist' | 'rss'>;
   appliedWeights: Record<string, number>;
   fallbackNote: string | null;
   entries: AnimeRankingEntry[];

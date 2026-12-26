@@ -827,15 +827,46 @@ export async function generateAnimeGameArticle(params: {
     metaByNormalizedTitle[p.workKey] = metaObj;
     metaByNormalizedTitle[p.displayTitle] = metaObj;
   }
+  const anilistByNorm = new Map(
+    (bundle.animeSources.anilist?.works ?? []).map((w) => [normalizeAnimeTitle(w.nativeTitle), w]),
+  );
+  const formatAniListEpisodeInfo = (w: { format?: string; episodes?: number | null; status?: string }): string | undefined => {
+    const fmt =
+      w.format === 'TV'
+        ? 'TVアニメ'
+        : w.format === 'ONA'
+          ? '配信アニメ'
+          : w.format === 'MOVIE'
+            ? '劇場版'
+            : w.format === 'OVA'
+              ? 'OVA'
+              : null;
+    const ep =
+      typeof w.episodes === 'number' && w.episodes > 0
+        ? w.status === 'RELEASING'
+          ? `全${w.episodes}話・放送中`
+          : `全${w.episodes}話`
+        : w.status === 'RELEASING'
+          ? '放送中'
+          : null;
+    const parts = [fmt, ep].filter(Boolean);
+    return parts.length > 0 ? parts.join('・') : undefined;
+  };
   for (const entry of animeRanking.entries) {
-    if (metaByNormalizedTitle[entry.normalizedTitle]) continue;
-    const wm = lookupAnimeWorkProfile(entry.displayTitle, workProfilesDict);
-    if (wm) {
-      metaByNormalizedTitle[entry.normalizedTitle] = {
-        genres: wm.genres,
-        episodeInfo: formatAnimeEpisodeInfo(wm) ?? undefined,
-        jaSummary: wm.jaSummary ?? null,
-      };
+    const existingMeta = metaByNormalizedTitle[entry.normalizedTitle];
+    const anilistHit = anilistByNorm.get(entry.normalizedTitle);
+    if (!existingMeta) {
+      const wm = lookupAnimeWorkProfile(entry.displayTitle, workProfilesDict);
+      const epInfo = (wm ? formatAnimeEpisodeInfo(wm) : null) ?? (anilistHit ? formatAniListEpisodeInfo(anilistHit) : undefined);
+      if (wm || epInfo) {
+        metaByNormalizedTitle[entry.normalizedTitle] = {
+          genres: wm?.genres ?? [],
+          episodeInfo: epInfo,
+          jaSummary: wm?.jaSummary ?? null,
+        };
+      }
+    } else if (!existingMeta.episodeInfo && anilistHit) {
+      existingMeta.episodeInfo = formatAniListEpisodeInfo(anilistHit);
     }
   }
   const gameDiscovery = buildGameDiscoveryReport(
@@ -1243,13 +1274,14 @@ export async function generateAnimeGameArticle(params: {
         break; // At most 1 embedded official PV inside TOP3 to keep page snappy
       }
     }
-    title = `今期アニメ「配信×実況」人気ランキングTOP10｜1位は『${topName}』【${asOfDateJst}集計】`;
-    keywords = ['アニメランキング', '今期アニメ', 'Prime Video', 'Netflix', 'ニコニコ動画'];
-    heroTitle = '今期アニメ「配信×実況」人気ランキング TOP10';
-    heroSubtitle = 'Netflix日本週間順位 × ニコニコ直近30日再生・コメント数で集計（根拠データ＆Prime Video確認リンク付き）';
+    title = `今期アニメ総合人気ランキングTOP10｜1位は『${topName}』【${asOfDateJst}集計】`;
+    keywords = ['アニメランキング', '今期アニメ', 'Prime Video', 'Netflix', 'ニコニコ動画', 'AniList'];
+    heroTitle = '今期アニメ 総合人気ランキング TOP10';
+    heroSubtitle = 'Netflix日本 × ニコニコ × AniList・Kitsu × 国内ニュース・放送局データで多角集計（Prime Video確認リンク付き）';
+    const hasAnnictActive = animeRanking.activeSources.includes('annict');
     summaryPoints = [
-      `1位は『${topName}』。Netflix日本週間Top 10（${bundle.animeSources.netflix.latestWeek ?? '最新週'}）とニコニコ直近30日の再生・コメント数を統合集計`,
-      '各作品の集計根拠データとAmazon Prime Video確認リンクを全10作に掲載',
+      `1位は『${topName}』。Netflix日本週間Top 10（${bundle.animeSources.netflix.latestWeek ?? '最新週'}）・ニコニコ直近30日・${hasAnnictActive ? 'Annict・' : ''}AniList・Kitsu・国内アニメニュース・放送局データを統合集計`,
+      '各順位の集計根拠データ一覧とAmazon Prime Videoの確認リンクを全10作に掲載',
     ];
     commentary = await runMediaCommentary({
       headline: title,
@@ -1270,12 +1302,15 @@ export async function generateAnimeGameArticle(params: {
         pvByNormalizedTitle,
         asOfDateJst,
         netflixWeek: bundle.animeSources.netflix.latestWeek,
+        activeSources: animeRanking.activeSources,
+        annictSeason: bundle.animeSources.annict.season,
       }),
       ...compactAnimeFooterPr,
     ];
     sourceNotes = [
-      'ランキング算出: Netflix日本週間Top 10（アニメ抜粋）およびニコニコ公式アニメ直近30日再生・コメント数を0〜100点に正規化して統合（複数ソース同時ランクイン作品を加点）',
-      'データ出典: Netflix Tudum Top 10 TSV / ニコニコ動画スナップショット検索API v2 / Kitsu / 国内RSS',
+      `ランキング算出: Netflix日本週間Top 10（アニメ抜粋）・ニコニコ公式アニメ直近30日再生/コメント・${hasAnnictActive ? 'Annict視聴登録・' : ''}AniList人気度/評価・国内メディア記事言及数を0〜100点に正規化して統合（複数ソース同時支持作品を加点・しょぼいカレンダー放送局数＆Kitsu評価を併記）`,
+      'データ出典: Netflix Tudum Top 10 TSV / ニコニコ動画スナップショット検索API v2 / AniList GraphQL API / Kitsu API / しょぼいカレンダー / 国内アニメメディアRSS（アニメ！アニメ！・コミックナタリー・GIGAZINE・Googleニュース）',
+      ...(hasAnnictActive ? ['国内視聴者数出典: Annict API（画像URL除外済み）'] : []),
       imageAttrNote,
     ];
   } else if (articleType === 'anime-vod-broadcast-guide') {

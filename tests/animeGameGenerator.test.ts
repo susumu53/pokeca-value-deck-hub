@@ -580,4 +580,21 @@ describe('animeGameGenerator and integrated routing', () => {
     expect(customOverride.eyecatchSource).toBe('custom');
     expect(customOverride.eyecatchUrl).toBe(fallbackUrl);
   });
+
+  it('renders multi-source methodology box, evidence table columns, and Prime Video links on anime-composite-ranking', async () => {
+    const aff = loadAffiliateConfig();
+    const ranking = await generateBlogArticle({
+      articleType: 'anime-composite-ranking',
+      asOfDateJst: '2026-12-26',
+      affiliateConfig: aff,
+      geminiOptions: { enableAi: false },
+    });
+    expect(ranking.compliance.valid).toBe(true);
+    expect(ranking.htmlBody).toContain('data-ranking-methodology="1"');
+    expect(ranking.htmlBody).toContain('data-ranking-evidence-table="1"');
+    expect(ranking.htmlBody).toContain('DB登録・評価');
+    expect(ranking.htmlBody).toContain('話題度・放送');
+    expect(ranking.htmlBody).toContain('i=instant-video');
+    expect(ranking.htmlBody).not.toContain('ANNICT_ACCESS_TOKEN');
+  });
 });

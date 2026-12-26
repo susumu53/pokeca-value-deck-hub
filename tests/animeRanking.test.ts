@@ -36,6 +36,13 @@ describe('animeRanking engine', () => {
     expect(normalizeAnimeTitle('TVアニメ『ホタルの嫁入り』第2期')).toBe(
       normalizeAnimeTitle('ホタルの嫁入り Season 2'),
     );
+    expect(
+      normalizeAnimeTitle(
+        '追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。 ～俺は武器だけじゃなく、あらゆるものに『強化ポイント』を付与できるし～',
+      ),
+    ).toBe(
+      normalizeAnimeTitle('追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。'),
+    );
   });
 
   it('renormalizes active weights when Annict token is absent', () => {
@@ -271,5 +278,169 @@ describe('animeRanking engine', () => {
     expect(
       order.indexOf('追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。'),
     ).toBeLessThan(order.indexOf('フールナイト'));
+  });
+
+  it('integrates AniList, Syoboi channels, workProfiles ratings, long-title RSS prefixes, and Annict weights without mixing YouTube PV views', () => {
+    const baseSources: AnimeSourcesSnapshot = {
+      fetchedAt: '2026-12-26T00:00:00Z',
+      annict: {
+        status: 'ok',
+        season: '2026-autumn',
+        works: [
+          {
+            id: 1,
+            title: '薬屋のひとりごと',
+            watchersCount: 18500,
+            officialSiteUrl: 'https://kusuriyanohitorigoto.jp/',
+          },
+        ],
+      },
+      syoboi: {
+        status: 'ok',
+        todayTomorrow: [
+          {
+            title: '薬屋のひとりごと',
+            channelName: '日本テレビ',
+            startAtIso: '2026-12-26T23:00:00+09:00',
+          },
+          {
+            title: '薬屋のひとりごと',
+            channelName: 'BS日テレ',
+            startAtIso: '2026-12-27T00:00:00+09:00',
+          },
+          {
+            title: '薬屋のひとりごと',
+            channelName: 'TOKYO MX',
+            startAtIso: '2026-12-27T22:00:00+09:00',
+            flagLabel: '再放送',
+          },
+        ],
+        highlights7Days: [],
+      },
+      netflix: {
+        status: 'ok',
+        latestWeek: '2026-12-20',
+        japanTop10: [
+          {
+            scope: 'japan',
+            week: '2026-12-20',
+            category: 'TV',
+            weeklyRank: 5,
+            showTitle: 'The Apothecary Diaries',
+            cumulativeWeeksInTop10: 11,
+          },
+        ],
+        globalNonEnglishTop10: [],
+      },
+      niconico: {
+        status: 'ok',
+        byViews: [
+          {
+            contentId: 'sm10',
+            title: '追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。 第12話',
+            viewCounter: 600000,
+            commentCounter: 70000,
+            mylistCounter: 1500,
+            commentRatioPct: 11.7,
+            startTime: '2026-12-20T00:00:00Z',
+            url: 'https://www.nicovideo.jp/watch/sm10',
+          },
+        ],
+        byComments: [],
+      },
+      kitsu: { status: 'ok', trending: [] },
+      anilist: {
+        status: 'ok',
+        season: 'FALL',
+        seasonYear: 2026,
+        works: [
+          {
+            id: 1001,
+            nativeTitle: '薬屋のひとりごと 第3期',
+            romajiTitle: 'Kusuriya no Hitorigoto 3',
+            englishTitle: 'The Apothecary Diaries',
+            averageScore: 84,
+            popularity: 128513,
+            trending: 93,
+            episodes: 24,
+            format: 'TV',
+            status: 'RELEASING',
+            season: 'FALL',
+            seasonYear: 2026,
+          },
+          {
+            id: 1002,
+            nativeTitle: '追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。 ～俺は武器だけじゃなく～',
+            averageScore: 74,
+            popularity: 66931,
+            trending: 84,
+            status: 'RELEASING',
+            seasonYear: 2026,
+          },
+        ],
+      },
+      youtubePvCache: {
+        status: 'ok',
+        entries: [
+          {
+            videoId: 'abc123',
+            title: '『薬屋のひとりごと』公式PV',
+            channelTitle: 'TOHO animation',
+            viewCount: 999999,
+            publishedAt: '2026-12-20T00:00:00Z',
+            fetchedAt: '2026-12-26T00:00:00Z',
+            matchedTitle: '薬屋のひとりごと',
+          },
+        ],
+      },
+      workProfiles: {
+        薬屋のひとりごと: {
+          workKey: '薬屋のひとりごと',
+          title: '薬屋のひとりごと',
+          genres: ['歴史', 'ミステリー'],
+          averageRating: 86,
+          fetchedAt: '2026-12-26T00:00:00Z',
+        },
+      },
+    };
+
+    const feeds: AnimeGameFeedsSnapshot = {
+      ...EMPTY_FEEDS,
+      animeItems: [
+        {
+          sourceId: 'animeanime',
+          sourceName: 'アニメ！アニメ！',
+          sourceCategory: 'anime',
+          title: '「追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。」最終回直前ビジュアル公開',
+          link: 'https://example.com/cheat',
+          publishedAt: '2026-12-26T00:00:00Z',
+        },
+      ],
+    };
+
+    const withYt = buildCompositeAnimeRanking(baseSources, feeds, '2026-12-26');
+    const withoutYt = buildCompositeAnimeRanking(
+      { ...baseSources, youtubePvCache: { status: 'ok', entries: [] } },
+      feeds,
+      '2026-12-26',
+    );
+
+    expect(withYt.activeSources).toEqual(['annict', 'netflix', 'niconico', 'anilist', 'rss']);
+    expect(withYt.fallbackNote).toBeNull();
+    const kusuriya = withYt.entries.find((e) => e.displayTitle === '薬屋のひとりごと')!;
+    const kusuriyaNoYt = withoutYt.entries.find((e) => e.displayTitle === '薬屋のひとりごと')!;
+    expect(kusuriya.watchersCount).toBe(18500);
+    expect(kusuriya.anilistPopularity).toBe(128513);
+    expect(kusuriya.syoboiChannels).toBe(2); // Excludes rerun TOKYO MX
+    expect(kusuriya.syoboiChannelSample).toBe('日本テレビ・BS日テレ');
+    expect(kusuriya.bayesianScore).toBeGreaterThan(80);
+    expect(kusuriya.youtubePvViews).toBe(999999);
+    // Strict YouTube API policy III.E.2 / III.E.4.h: PV views MUST NOT affect compositeScore
+    expect(kusuriya.compositeScore).toBe(kusuriyaNoYt.compositeScore);
+
+    const cheat = withYt.entries.find((e) =>
+      e.displayTitle.includes('追放されたチート付与魔術師'),
+    )!;
+    expect(cheat.rssMentions).toBe(1);
   });
 });

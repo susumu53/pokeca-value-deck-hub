@@ -11,12 +11,14 @@ import {
   parseAnimeYoutubePvRss,
   parseKitsuTrending,
   parseKitsuWorkSearch,
+  parseAniListBatchPayload,
   parseMediaWikiExtractPayload,
   parseNetflixTsv,
   parseNiconicoSnapshot,
   parseSyoboiRssJson,
   parseWikipediaSummaryPayload,
   purgeExpiredYoutubeCache,
+  resolveCurrentAniListSeason,
   runSerialWithDelay,
   sanitizeAnnictWorks,
   scoreAnimeYoutubePvEntry,
@@ -362,5 +364,88 @@ describe('animeSyncCore (compliant anime sources)', () => {
     });
     expect(mwParsed?.jaSummary).toContain('猫猫');
     expect(mwParsed?.wikipediaUrl).toContain('ja.wikipedia.org');
+  });
+
+  it('forwards POST method/body in fetchWithRetryBackoff and parses AniList batch payloads without images', async () => {
+    const fetchMock = vi.fn(async (_url: string, init?: RequestInit) => {
+      expect(init?.method).toBe('POST');
+      expect(init?.body).toContain('query');
+      return new Response('{"ok":true}', { status: 200 });
+    });
+    const res = await fetchWithRetryBackoff('https://graphql.anilist.co', {
+      fetchImpl: fetchMock as unknown as typeof fetch,
+      method: 'POST',
+      body: JSON.stringify({ query: '{ Viewer { id } }' }),
+      headers: { 'Content-Type': 'application/json' },
+    });
+    expect(res.status).toBe(200);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+
+    expect(resolveCurrentAniListSeason(new Date('2026-12-26T12:00:00Z'))).toEqual({
+      season: 'FALL',
+      seasonYear: 2026,
+    });
+    expect(resolveCurrentAniListSeason(new Date('2027-01-15T12:00:00Z'))).toEqual({
+      season: 'WINTER',
+      seasonYear: 2027,
+    });
+
+    const parsed = parseAniListBatchPayload({
+      data: {
+        seasonal: {
+          media: [
+            {
+              id: 1001,
+              title: {
+                native: '薬屋のひとりごと 第3期',
+                romaji: 'Kusuriya no Hitorigoto 3',
+                english: 'The Apothecary Diaries Season 3',
+              },
+              averageScore: 84,
+              popularity: 128513,
+              trending: 93,
+              episodes: 24,
+              format: 'TV',
+              status: 'RELEASING',
+              season: 'FALL',
+              seasonYear: 2026,
+              coverImage: { large: 'https://s4.anilist.co/forbidden-cover.jpg' },
+              bannerImage: 'https://s4.anilist.co/forbidden-banner.jpg',
+              externalLinks: [
+                { site: 'Official Site', url: 'https://aniplexusa.com/example/', type: 'INFO' },
+                { site: 'Official Site', url: 'https://kusuriyanohitorigoto.jp/', type: 'INFO' },
+              ],
+              studios: { nodes: [{ name: 'OLM' }] },
+            },
+            {
+              id: 1002,
+              title: { native: '未放送テストアニメ' },
+              averageScore: null,
+              popularity: 5000,
+              trending: 10,
+              status: 'NOT_YET_RELEASED',
+            },
+          ],
+        },
+        trending: {
+          media: [
+            {
+              id: 1001, // Duplicate should be deduped
+              title: { native: '薬屋のひとりごと 第3期' },
+              averageScore: 84,
+              popularity: 128513,
+              trending: 93,
+              status: 'RELEASING',
+            },
+          ],
+        },
+      },
+    });
+    expect(parsed).toHaveLength(1);
+    expect(parsed[0].nativeTitle).toBe('薬屋のひとりごと 第3期');
+    expect(parsed[0].officialSiteUrl).toBe('https://kusuriyanohitorigoto.jp/');
+    expect(parsed[0].studioName).toBe('OLM');
+    expect(JSON.stringify(parsed)).not.toContain('anilist.co/forbidden');
+    expect(JSON.stringify(parsed)).not.toContain('coverImage');
   });
 });

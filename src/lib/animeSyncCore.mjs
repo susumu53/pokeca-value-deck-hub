@@ -19,6 +19,8 @@ export async function fetchWithRetryBackoff(
   {
     fetchImpl = fetch,
     sleepImpl = DEFAULT_SLEEP,
+    method = 'GET',
+    body = undefined,
     headers = {},
     timeoutMs = 15000,
     maxRetries = 2,
@@ -27,13 +29,18 @@ export async function fetchWithRetryBackoff(
 ) {
   let attempt = 0;
   while (true) {
-    const res = await fetchImpl(url, {
+    const fetchOptions = {
+      method,
       headers: {
         'User-Agent': ANIME_BOT_USER_AGENT,
         ...headers,
       },
       signal: AbortSignal.timeout(timeoutMs),
-    });
+    };
+    if (body !== undefined) {
+      fetchOptions.body = body;
+    }
+    const res = await fetchImpl(url, fetchOptions);
 
     if (res.status !== 429 && res.status !== 503) {
       return res;
@@ -721,4 +728,90 @@ export function parseKitsuWorkSearch(payload, targetTitle = '') {
     subtype: typeof attr.subtype === 'string' && attr.subtype.trim() ? attr.subtype.trim() : null,
     averageRating: Number.isFinite(avg) ? avg : null,
   };
+}
+
+export function resolveCurrentAniListSeason(now = new Date()) {
+  const jstMs = now.getTime() + 9 * 60 * 60 * 1000;
+  const d = new Date(jstMs);
+  const seasonYear = d.getUTCFullYear();
+  const month = d.getUTCMonth() + 1;
+  if (month <= 3) return { season: 'WINTER', seasonYear };
+  if (month <= 6) return { season: 'SPRING', seasonYear };
+  if (month <= 9) return { season: 'SUMMER', seasonYear };
+  return { season: 'FALL', seasonYear };
+}
+
+function pickAniListOfficialSiteUrl(externalLinks) {
+  if (!Array.isArray(externalLinks)) return null;
+  const candidates = externalLinks.filter(
+    (link) =>
+      link &&
+      (link.type === 'INFO' || /official/i.test(String(link.site ?? ''))) &&
+      typeof link.url === 'string' &&
+      /^https?:\/\//i.test(link.url.trim()),
+  );
+  if (candidates.length === 0) return null;
+  const nonEn = candidates.find(
+    (link) => !/aniplexusa|links_eng|\/en\b/i.test(link.url),
+  );
+  return (nonEn ?? candidates[0]).url.trim();
+}
+
+/**
+ * Parses a batched AniList GraphQL payload (seasonal + trending aliases).
+ * Never extracts or stores coverImage/bannerImage URLs.
+ */
+export function parseAniListBatchPayload(payload, maxItems = 45) {
+  const seasonal = Array.isArray(payload?.data?.seasonal?.media)
+    ? payload.data.seasonal.media
+    : [];
+  const trending = Array.isArray(payload?.data?.trending?.media)
+    ? payload.data.trending.media
+    : [];
+  const seenIds = new Set();
+  const items = [];
+
+  for (const m of [...seasonal, ...trending]) {
+    if (!m || typeof m !== 'object') continue;
+    const id = Number(m.id);
+    if (!Number.isFinite(id) || id <= 0 || seenIds.has(id)) continue;
+    const status = typeof m.status === 'string' ? m.status.trim() : undefined;
+    if (status === 'NOT_YET_RELEASED') continue;
+    const nativeTitle = String(m.title?.native ?? '').trim();
+    if (!nativeTitle) continue;
+    seenIds.add(id);
+
+    const scoreRaw = m.averageScore ?? m.meanScore;
+    const parsedScore =
+      scoreRaw !== null && scoreRaw !== undefined ? Number(scoreRaw) : null;
+    const studioName =
+      typeof m.studios?.nodes?.[0]?.name === 'string' && m.studios.nodes[0].name.trim()
+        ? m.studios.nodes[0].name.trim()
+        : null;
+    const officialSiteUrl = pickAniListOfficialSiteUrl(m.externalLinks);
+
+    items.push({
+      id,
+      nativeTitle,
+      ...(typeof m.title?.romaji === 'string' && m.title.romaji.trim()
+        ? { romajiTitle: m.title.romaji.trim() }
+        : {}),
+      ...(typeof m.title?.english === 'string' && m.title.english.trim()
+        ? { englishTitle: m.title.english.trim() }
+        : {}),
+      averageScore: Number.isFinite(parsedScore) ? parsedScore : null,
+      popularity: Number(m.popularity) || 0,
+      trending: Number(m.trending) || 0,
+      episodes: typeof m.episodes === 'number' && m.episodes > 0 ? m.episodes : null,
+      ...(typeof m.format === 'string' && m.format.trim() ? { format: m.format.trim() } : {}),
+      ...(status ? { status } : {}),
+      ...(typeof m.season === 'string' && m.season.trim() ? { season: m.season.trim() } : {}),
+      seasonYear: typeof m.seasonYear === 'number' ? m.seasonYear : null,
+      officialSiteUrl,
+      studioName,
+    });
+    if (items.length >= maxItems) break;
+  }
+
+  return items;
 }

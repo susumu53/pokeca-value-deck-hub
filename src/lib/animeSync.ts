@@ -1,4 +1,5 @@
 import {
+  AniListAnimeItem,
   AnimeWorkItem,
   KitsuTrendingItem,
   NetflixTop10Entry,
@@ -15,6 +16,7 @@ import {
   filterNetflixJapanRows as filterJpCore,
   isFreeOfficialAnimePvCandidate as isFreePvCore,
   mapKitsuCategoriesToJapanese as mapKitsuCatsCore,
+  parseAniListBatchPayload as parseAniListBatchCore,
   parseAnimeYoutubePvRss as parseAnimeYtRssCore,
   parseKitsuTrending as parseKitsuCore,
   parseKitsuWorkSearch as parseKitsuWorkSearchCore,
@@ -24,6 +26,7 @@ import {
   parseSyoboiRssJson as parseSyoboiCore,
   parseWikipediaSummaryPayload as parseWikiSummaryCore,
   purgeExpiredYoutubeCache as purgeYtCore,
+  resolveCurrentAniListSeason as resolveAniListSeasonCore,
   resolveCurrentAnnictSeason as resolveSeasonCore,
   runSerialWithDelay as runSerialCore,
   sanitizeAnnictWorks as sanitizeAnnictCore,
@@ -45,13 +48,18 @@ export function fetchWithRetryBackoff(
   options?: {
     fetchImpl?: typeof fetch;
     sleepImpl?: (ms: number) => Promise<void>;
+    method?: string;
+    body?: string;
     headers?: Record<string, string>;
     timeoutMs?: number;
     maxRetries?: number;
     baseDelayMs?: number;
   },
 ): Promise<Response> {
-  return fetchRetryCore(url, options) as Promise<Response>;
+  return fetchRetryCore(
+    url,
+    options as Parameters<typeof fetchRetryCore>[1],
+  ) as Promise<Response>;
 }
 
 export function sanitizeAnnictWorks(rawWorks: unknown[]): AnimeWorkItem[] {
@@ -182,4 +190,20 @@ export function parseKitsuWorkSearch(
     subtype: string | null;
     averageRating: number | null;
   } | null;
+}
+
+export function resolveCurrentAniListSeason(
+  now: Date = new Date(),
+): { season: 'WINTER' | 'SPRING' | 'SUMMER' | 'FALL'; seasonYear: number } {
+  return resolveAniListSeasonCore(now) as {
+    season: 'WINTER' | 'SPRING' | 'SUMMER' | 'FALL';
+    seasonYear: number;
+  };
+}
+
+export function parseAniListBatchPayload(
+  payload: unknown,
+  maxItems = 45,
+): AniListAnimeItem[] {
+  return parseAniListBatchCore(payload, maxItems) as AniListAnimeItem[];
 }

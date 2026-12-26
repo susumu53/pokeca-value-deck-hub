@@ -34,6 +34,7 @@ export function normalizeAnimeTitle(title: string): string {
     .toLowerCase()
     .replace(/^(?:tv|劇場版|映画)?\s*アニメ\s*/i, '')
     .replace(/(?:第\s*\d+\s*期|season\s*\d+|\d+期|part\s*\d+)/gi, '')
+    .replace(/\s*[~〜～][^~〜～]{16,}[~〜～]\s*/g, '')
     .replace(/[\s\u3000【】\[\]「」『』()（）!！?？.,。、・:：|｜\-ー_~〜]/g, '')
     .trim();
 }
@@ -84,11 +85,12 @@ function extractAnimeSeriesTitle(rawTitle: string): string {
   return cleaned || rawTitle.replace(/【[^】]*】/g, '').trim();
 }
 
-const DEFAULT_WEIGHTS: Record<'annict' | 'netflix' | 'niconico' | 'rss', number> = {
-  annict: 0.3,
-  netflix: 0.25,
-  niconico: 0.25,
-  rss: 0.2,
+const DEFAULT_WEIGHTS: Record<'annict' | 'netflix' | 'niconico' | 'anilist' | 'rss', number> = {
+  annict: 0.28,
+  netflix: 0.22,
+  niconico: 0.24,
+  anilist: 0.14,
+  rss: 0.12,
 };
 
 interface CandidateAccumulator {
@@ -99,6 +101,13 @@ interface CandidateAccumulator {
   netflixWeeks: number | null;
   niconicoViews: number | null;
   niconicoComments: number | null;
+  anilistPopularity: number | null;
+  anilistScore: number | null;
+  anilistTrending: number | null;
+  anilistSeasonYear: number | null;
+  syoboiChannels: number;
+  syoboiChannelSample: string | null;
+  youtubePvViews: number | null;
   rssMentions: number;
   officialSiteUrl: string | null;
   mediaText?: string;
@@ -123,6 +132,13 @@ function getOrCreate(
     netflixWeeks: null,
     niconicoViews: null,
     niconicoComments: null,
+    anilistPopularity: null,
+    anilistScore: null,
+    anilistTrending: null,
+    anilistSeasonYear: null,
+    syoboiChannels: 0,
+    syoboiChannelSample: null,
+    youtubePvViews: null,
     rssMentions: 0,
     officialSiteUrl: null,
     kitsuRating: null,
@@ -131,6 +147,29 @@ function getOrCreate(
   };
   map.set(norm, created);
   return created;
+}
+
+function extractTitleSearchKeys(acc: CandidateAccumulator): string[] {
+  const keys = new Set<string>();
+  if (acc.normalizedTitle.length >= 2) {
+    keys.add(acc.normalizedTitle);
+  }
+  const primaryPrefix = acc.displayTitle.split(/[。～〜―\-\s]*(?:～|〜|―|サブタイトル)/)[0]?.split('。')[0];
+  if (primaryPrefix) {
+    const prefixNorm = normalizeAnimeTitle(primaryPrefix);
+    if (prefixNorm.length >= 5) {
+      keys.add(prefixNorm);
+    }
+  }
+  return Array.from(keys);
+}
+
+function formatSyoboiChannelSample(channels: Set<string>): string | null {
+  const list = Array.from(channels).filter(Boolean);
+  if (list.length === 0) return null;
+  if (list.length === 1) return list[0];
+  if (list.length === 2) return `${list[0]}・${list[1]}`;
+  return `${list[0]}ほか${list.length}局`;
 }
 
 export function buildCompositeAnimeRanking(
@@ -142,6 +181,9 @@ export function buildCompositeAnimeRanking(
   const map = new Map<string, CandidateAccumulator>();
   const canonicalAliasMap = new Map<string, string>();
   const knownAnimeKeys = new Set<string>();
+  const domesticAnimeKeys = new Set<string>();
+  const syoboiChannelMap = new Map<string, Set<string>>();
+  const asOfYear = Number(asOfDateJst.slice(0, 4)) || 2026;
 
   // 1) Annict works
   for (const work of sources.annict.works) {
@@ -152,6 +194,7 @@ export function buildCompositeAnimeRanking(
     acc.mediaText = acc.mediaText ?? work.mediaText;
     acc.sourceBadges.add('Annict');
     knownAnimeKeys.add(acc.normalizedTitle);
+    domesticAnimeKeys.add(acc.normalizedTitle);
   }
 
   // 2) Kitsu trending + English canonical -> Japanese title alias map
@@ -172,12 +215,38 @@ export function buildCompositeAnimeRanking(
     }
   }
 
-  // 3) Syoboi schedule titles as anime verification dictionary only (no direct score boost)
+  // 2.5) Register AniList English/Romaji -> Japanese native aliases before Netflix matching
+  const anilistWorks = sources.anilist?.works ?? [];
+  for (const w of anilistWorks) {
+    if (!w?.nativeTitle || w.status === 'NOT_YET_RELEASED') continue;
+    const nativeKey = normalizeAnimeTitle(w.nativeTitle);
+    if (nativeKey && nativeKey.length >= 2) {
+      knownAnimeKeys.add(nativeKey);
+    }
+    for (const alt of [w.englishTitle, w.romajiTitle]) {
+      if (!alt) continue;
+      const altKey = normalizeAnimeTitle(alt);
+      if (altKey && altKey.length >= 2) {
+        if (!canonicalAliasMap.has(altKey)) {
+          canonicalAliasMap.set(altKey, w.nativeTitle.trim());
+        }
+        knownAnimeKeys.add(altKey);
+      }
+    }
+  }
+
+  // 3) Syoboi schedule titles as anime verification dictionary + domestic channel coverage
   for (const item of [...sources.syoboi.todayTomorrow, ...sources.syoboi.highlights7Days]) {
-    if (!item.title || SPECIAL_PROGRAM_PATTERN.test(item.title)) continue;
+    if (!item.title || SPECIAL_PROGRAM_PATTERN.test(item.title) || item.flagLabel === '再放送') continue;
     const key = normalizeAnimeTitle(item.title);
     if (key && key.length >= 2) {
       knownAnimeKeys.add(key);
+      domesticAnimeKeys.add(key);
+      if (item.channelName) {
+        const chSet = syoboiChannelMap.get(key) ?? new Set<string>();
+        chSet.add(item.channelName.trim());
+        syoboiChannelMap.set(key, chSet);
+      }
     }
   }
 
@@ -212,6 +281,7 @@ export function buildCompositeAnimeRanking(
         acc.niconicoComments = (acc.niconicoComments ?? 0) + v.commentCounter;
         acc.sourceBadges.add('ニコニコ');
         knownAnimeKeys.add(acc.normalizedTitle);
+        domesticAnimeKeys.add(acc.normalizedTitle);
       }
     }
   }
@@ -258,13 +328,76 @@ export function buildCompositeAnimeRanking(
         : Math.min(acc.netflixRank, item.weeklyRank);
     acc.netflixWeeks = Math.max(acc.netflixWeeks ?? 0, item.cumulativeWeeksInTop10);
     acc.sourceBadges.add(item.scope === 'japan' ? 'Netflix日本' : 'Netflix世界');
+    domesticAnimeKeys.add(acc.normalizedTitle);
   }
 
-  // Count RSS mentions against finalized anime candidates
+  // 6) AniList GraphQL batch works (merged after domestic sources so Japanese display titles win)
+  for (const w of anilistWorks) {
+    if (!w?.nativeTitle || w.status === 'NOT_YET_RELEASED') continue;
+    const norm = normalizeAnimeTitle(w.nativeTitle);
+    if (!norm || norm.length < 2) continue;
+    const isLegacy = Boolean(w.seasonYear && w.seasonYear < asOfYear - 1);
+    const inDomestic = map.has(norm) || domesticAnimeKeys.has(norm);
+    if (isLegacy && !inDomestic && (w.trending ?? 0) < 60) {
+      continue;
+    }
+    const acc = getOrCreate(map, w.nativeTitle);
+    if (!acc) continue;
+    acc.anilistPopularity = Math.max(acc.anilistPopularity ?? 0, w.popularity);
+    acc.anilistScore = w.averageScore ?? acc.anilistScore;
+    acc.anilistTrending = Math.max(acc.anilistTrending ?? 0, w.trending ?? 0);
+    if (w.seasonYear) {
+      acc.anilistSeasonYear =
+        acc.anilistSeasonYear === null
+          ? w.seasonYear
+          : Math.max(acc.anilistSeasonYear, w.seasonYear);
+    }
+    acc.officialSiteUrl = acc.officialSiteUrl ?? w.officialSiteUrl ?? null;
+    acc.sourceBadges.add('AniList');
+  }
+
+  // Backfill Syoboi channels, workProfiles ratings, display-only YouTube PV views, and RSS mentions
+  const workProfilesByNorm = new Map<string, { averageRating?: number | null }>();
+  for (const profile of Object.values(sources.workProfiles ?? {})) {
+    if (!profile?.title) continue;
+    const pNorm = normalizeAnimeTitle(profile.title);
+    if (pNorm) workProfilesByNorm.set(pNorm, profile);
+  }
+
+  // Standalone YouTube PV view counts (STRICTLY display-only per YouTube API Policy III.E.2 / III.E.4.h)
+  const ytViewsByNorm = new Map<string, number>();
+  for (const pv of sources.youtubePvCache?.entries ?? []) {
+    if (typeof pv?.viewCount !== 'number' || pv.viewCount <= 0 || !pv.matchedTitle) continue;
+    const pvNorm = normalizeAnimeTitle(pv.matchedTitle);
+    if (!pvNorm) continue;
+    ytViewsByNorm.set(pvNorm, Math.max(ytViewsByNorm.get(pvNorm) ?? 0, pv.viewCount));
+  }
+
   for (const acc of map.values()) {
+    const chSet = syoboiChannelMap.get(acc.normalizedTitle);
+    if (chSet && chSet.size > 0) {
+      acc.syoboiChannels = chSet.size;
+      acc.syoboiChannelSample = formatSyoboiChannelSample(chSet);
+      acc.sourceBadges.add('国内TV放送');
+    }
+
+    if (acc.kitsuRating === null) {
+      const wp = workProfilesByNorm.get(acc.normalizedTitle);
+      if (wp && typeof wp.averageRating === 'number' && Number.isFinite(wp.averageRating)) {
+        acc.kitsuRating = wp.averageRating;
+        acc.kitsuUsers = acc.kitsuUsers ?? 150;
+      }
+    }
+
+    const ytMax = ytViewsByNorm.get(acc.normalizedTitle);
+    if (ytMax) {
+      acc.youtubePvViews = ytMax;
+    }
+
+    const searchKeys = extractTitleSearchKeys(acc);
     let mentions = 0;
     for (const hay of allRssTexts) {
-      if (acc.normalizedTitle.length >= 2 && hay.includes(acc.normalizedTitle)) {
+      if (searchKeys.some((k) => hay.includes(k))) {
         mentions += 1;
       }
     }
@@ -278,12 +411,14 @@ export function buildCompositeAnimeRanking(
   const hasAnnict = candidates.some((c) => (c.watchersCount ?? 0) > 0);
   const hasNetflix = candidates.some((c) => c.netflixRank !== null);
   const hasNiconico = candidates.some((c) => (c.niconicoViews ?? 0) > 0);
+  const hasAnilist = candidates.some((c) => (c.anilistPopularity ?? 0) > 0);
   const hasRss = candidates.some((c) => c.rssMentions > 0);
 
-  const activeSources: Array<'annict' | 'netflix' | 'niconico' | 'rss'> = [];
+  const activeSources: Array<'annict' | 'netflix' | 'niconico' | 'anilist' | 'rss'> = [];
   if (hasAnnict) activeSources.push('annict');
   if (hasNetflix) activeSources.push('netflix');
   if (hasNiconico) activeSources.push('niconico');
+  if (hasAnilist) activeSources.push('anilist');
   if (hasRss) activeSources.push('rss');
 
   const rawWeightSum = activeSources.reduce((acc, s) => acc + DEFAULT_WEIGHTS[s], 0);
@@ -307,12 +442,20 @@ export function buildCompositeAnimeRanking(
       return views > 0 ? Math.log1p(views) + Math.log1p(comments) * 0.45 : 0;
     }),
   );
+  const computeRawAnilist = (c: CandidateAccumulator): number => {
+    const rawPop = c.anilistPopularity ?? 0;
+    if (rawPop <= 0 && (c.anilistTrending ?? 0) <= 0) return 0;
+    const effPop =
+      c.anilistSeasonYear && c.anilistSeasonYear < asOfYear ? Math.min(rawPop, 80000) : rawPop;
+    return Math.log1p(effPop) * 0.55 + Math.log1p((c.anilistTrending ?? 0) * 100) * 0.45;
+  };
+  const maxRawAnilist = Math.max(0, ...candidates.map(computeRawAnilist));
   const maxRawRss = Math.max(
     0,
     ...candidates.map((c) => (c.rssMentions > 0 ? Math.log1p(c.rssMentions) : 0)),
   );
 
-  // Bayesian score computed from Kitsu averageRating (when available)
+  // Bayesian score computed from Kitsu averageRating blended with AniList score when available
   const ratedCandidates = candidates.filter((c) => c.kitsuRating !== null);
   const globalMean =
     ratedCandidates.length > 0
@@ -342,6 +485,11 @@ export function buildCompositeAnimeRanking(
       hasNiconico && rawNico > 0 && maxRawNico > 0
         ? Math.round((rawNico / maxRawNico) * 1000) / 10
         : 0;
+    const rawAnilist = computeRawAnilist(c);
+    const anilistSub =
+      hasAnilist && rawAnilist > 0 && maxRawAnilist > 0
+        ? Math.round((rawAnilist / maxRawAnilist) * 1000) / 10
+        : 0;
     const rssSub =
       hasRss && c.rssMentions > 0 && maxRawRss > 0
         ? Math.round((Math.log1p(c.rssMentions) / maxRawRss) * 1000) / 10
@@ -351,21 +499,28 @@ export function buildCompositeAnimeRanking(
       (appliedWeights.annict ?? 0) * annictSub +
       (appliedWeights.netflix ?? 0) * netflixSub +
       (appliedWeights.niconico ?? 0) * niconicoSub +
+      (appliedWeights.anilist ?? 0) * anilistSub +
       (appliedWeights.rss ?? 0) * rssSub;
 
     const activePillarHits =
       (annictSub > 0 ? 1 : 0) +
       (netflixSub > 0 ? 1 : 0) +
       (niconicoSub > 0 ? 1 : 0) +
+      (anilistSub > 0 ? 1 : 0) +
       (rssSub > 0 ? 1 : 0);
-    const multiSourceBonus = activePillarHits >= 3 ? 12 : activePillarHits >= 2 ? 8 : 0;
+    const multiSourceBonus =
+      activePillarHits >= 4 ? 14 : activePillarHits === 3 ? 11 : activePillarHits === 2 ? 7 : 0;
 
-    const bayesianScore =
+    const kitsuBayes =
       c.kitsuRating !== null
         ? Math.round(
-            computeBayesianWeightedRank(c.kitsuRating, c.kitsuUsers ?? 0, globalMean, 50) * 10,
+            computeBayesianWeightedRank(c.kitsuRating, c.kitsuUsers ?? 150, globalMean, 50) * 10,
           ) / 10
         : null;
+    const bayesianScore =
+      kitsuBayes !== null && c.anilistScore !== null
+        ? Math.round(((kitsuBayes + c.anilistScore) / 2) * 10) / 10
+        : kitsuBayes ?? c.anilistScore ?? null;
     const qualityTieBreak =
       bayesianScore !== null ? Math.max(0, Math.round((bayesianScore - 70) * 0.25 * 10) / 10) : 0;
 
@@ -386,6 +541,12 @@ export function buildCompositeAnimeRanking(
       niconicoViews: c.niconicoViews,
       niconicoComments: c.niconicoComments,
       rssMentions: c.rssMentions,
+      ...(c.anilistPopularity !== null ? { anilistPopularity: c.anilistPopularity } : {}),
+      ...(c.anilistScore !== null ? { anilistScore: c.anilistScore } : {}),
+      ...(c.anilistTrending !== null ? { anilistTrending: c.anilistTrending } : {}),
+      ...(c.syoboiChannels > 0 ? { syoboiChannels: c.syoboiChannels } : {}),
+      ...(c.syoboiChannelSample ? { syoboiChannelSample: c.syoboiChannelSample } : {}),
+      ...(c.youtubePvViews !== null ? { youtubePvViews: c.youtubePvViews } : {}),
       officialSiteUrl: c.officialSiteUrl,
       ...(c.mediaText ? { mediaText: c.mediaText } : {}),
       sourceBadges: Array.from(c.sourceBadges),
@@ -393,6 +554,7 @@ export function buildCompositeAnimeRanking(
         ...(hasAnnict ? { annictPts: annictSub } : {}),
         ...(hasNetflix ? { netflixPts: netflixSub } : {}),
         ...(hasNiconico ? { niconicoPts: niconicoSub } : {}),
+        ...(hasAnilist ? { anilistPts: anilistSub } : {}),
         ...(hasRss ? { rssPts: rssSub } : {}),
       },
     };
@@ -402,6 +564,7 @@ export function buildCompositeAnimeRanking(
     (a, b) =>
       b.compositeScore - a.compositeScore ||
       (b.niconicoViews ?? 0) - (a.niconicoViews ?? 0) ||
+      (b.anilistPopularity ?? 0) - (a.anilistPopularity ?? 0) ||
       b.rssMentions - a.rssMentions,
   );
   const topEntries = scored.slice(0, limit).map((item, i) => ({
@@ -410,7 +573,7 @@ export function buildCompositeAnimeRanking(
   }));
 
   const fallbackNote = !hasAnnict
-    ? 'Netflix・ニコニコ動画・国内アニメニュース等の公開指標で重みを最適化して集計しています（Annict視聴者数は連携準備中）。'
+    ? 'Netflix・ニコニコ動画・AniList・Kitsu・国内アニメニュース・放送局データの公開指標を統合して集計しています（Annict視聴登録者数はトークン連携時に自動追加されます）。'
     : null;
 
   return {

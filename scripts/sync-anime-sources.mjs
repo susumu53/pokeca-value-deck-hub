@@ -3,8 +3,10 @@ import path from 'node:path';
 import { readSnapshot, writeSnapshot } from './lib/syncHelpers.mjs';
 import {
   ANIME_BOT_USER_AGENT,
+  extractAnimeTitleFromVideoTitle,
   fetchWithRetryBackoff,
   filterNetflixJapanRows,
+  parseAniListBatchPayload,
   parseAnimeYoutubePvRss,
   parseKitsuTrending,
   parseKitsuWorkSearch,
@@ -14,6 +16,7 @@ import {
   parseSyoboiRssJson,
   parseWikipediaSummaryPayload,
   purgeExpiredYoutubeCache,
+  resolveCurrentAniListSeason,
   resolveCurrentAnnictSeason,
   runSerialWithDelay,
   sanitizeAnnictWorks,
@@ -198,6 +201,65 @@ async function syncKitsu() {
   }
 }
 
+async function syncAniList() {
+  const flag = (process.env.ENABLE_ANILIST ?? '').trim().toLowerCase();
+  const { season, seasonYear } = resolveCurrentAniListSeason();
+  if (flag === '0' || flag === 'false') {
+    console.log('- AniList GraphQL API: ENABLE_ANILIST 無効化設定のためスキップ');
+    return {
+      status: 'skipped-disabled',
+      season,
+      seasonYear,
+      works: prev.anilist?.works ?? [],
+    };
+  }
+  const query = `query ($season: MediaSeason, $seasonYear: Int, $country: CountryCode) {
+    seasonal: Page(page: 1, perPage: 30) {
+      media(type: ANIME, season: $season, seasonYear: $seasonYear, status_in: [RELEASING, FINISHED], sort: [POPULARITY_DESC], countryOfOrigin: $country, isAdult: false) {
+        id title { native romaji english } averageScore meanScore popularity trending episodes format status season seasonYear
+        externalLinks { site url type }
+        studios(isMain: true) { nodes { name } }
+      }
+    }
+    trending: Page(page: 1, perPage: 25) {
+      media(type: ANIME, status: RELEASING, sort: [TRENDING_DESC, POPULARITY_DESC], countryOfOrigin: $country, isAdult: false) {
+        id title { native romaji english } averageScore meanScore popularity trending episodes format status season seasonYear
+        externalLinks { site url type }
+        studios(isMain: true) { nodes { name } }
+      }
+    }
+  }`;
+  try {
+    const res = await fetchWithRetryBackoff('https://graphql.anilist.co', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify({
+        query,
+        variables: { season, seasonYear, country: 'JP' },
+      }),
+      timeoutMs: 15000,
+      maxRetries: 1,
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const works = parseAniListBatchPayload(await res.json(), 45);
+    console.log(`✓ AniList GraphQL (${season} ${seasonYear}): ${works.length}作品取得（画像URL除外済み）`);
+    return { status: 'ok', season, seasonYear, works };
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    console.warn(`✗ AniList GraphQL 失敗（既存キャッシュ保持）: ${message}`);
+    return {
+      status: prev.anilist?.works?.length ? 'cached' : 'error',
+      season,
+      seasonYear,
+      works: prev.anilist?.works ?? [],
+      error: message,
+    };
+  }
+}
+
 async function syncYoutubePvCache() {
   const purged = purgeExpiredYoutubeCache(prev.youtubePvCache?.entries ?? [], Date.now(), 30);
   const cfgPath = path.join(process.cwd(), 'config', 'anime-pv-channels.json');
@@ -236,11 +298,48 @@ async function syncYoutubePvCache() {
   const byId = new Map();
   for (const entry of [...fetchedEntries, ...purged]) {
     if (!entry?.videoId || byId.has(entry.videoId)) continue;
-    byId.set(entry.videoId, entry);
+    const matchedTitle = entry.matchedTitle ?? extractAnimeTitleFromVideoTitle(entry.title);
+    byId.set(entry.videoId, {
+      ...entry,
+      ...(matchedTitle ? { matchedTitle } : {}),
+    });
   }
   const merged = Array.from(byId.values())
     .sort((a, b) => String(b.publishedAt ?? '').localeCompare(String(a.publishedAt ?? '')))
     .slice(0, 60);
+
+  // Optional 1-unit YouTube Data API v3 batch stats enrichment (30-day TTL enforced above)
+  const ytKey = (process.env.YOUTUBE_API_KEY ?? '').trim();
+  let enrichedCount = 0;
+  if (ytKey && merged.length > 0) {
+    try {
+      const ids = merged.slice(0, 50).map((e) => e.videoId).filter(Boolean);
+      const statsUrl = `https://www.googleapis.com/youtube/v3/videos?part=statistics&id=${encodeURIComponent(ids.join(','))}&key=${encodeURIComponent(ytKey)}`;
+      const statsRes = await fetchWithRetryBackoff(statsUrl, { timeoutMs: 12000, maxRetries: 1 });
+      if (statsRes.ok) {
+        const statsJson = await statsRes.json();
+        const statsMap = new Map();
+        for (const item of Array.isArray(statsJson?.items) ? statsJson.items : []) {
+          const vc = Number(item?.statistics?.viewCount);
+          if (item?.id && Number.isFinite(vc) && vc >= 0) {
+            statsMap.set(String(item.id), vc);
+          }
+        }
+        for (const entry of merged) {
+          if (statsMap.has(entry.videoId)) {
+            entry.viewCount = statsMap.get(entry.videoId);
+            entry.fetchedAt = nowIso;
+            enrichedCount += 1;
+          }
+        }
+        console.log(`✓ YouTube Data API v3 PV再生数補完: ${enrichedCount}/${ids.length}件`);
+      } else {
+        console.warn(`✗ YouTube Data API v3 PV再生数補完スキップ: HTTP ${statsRes.status}`);
+      }
+    } catch {
+      console.warn('✗ YouTube Data API v3 PV再生数補完失敗（RSSのみ継続）');
+    }
+  }
 
   const status =
     okCount === channels.length ? 'ok' : okCount > 0 ? 'partial' : merged.length > 0 ? 'cached' : 'error';
@@ -298,7 +397,7 @@ async function fetchKitsuMetadataForTitle(title) {
   return null;
 }
 
-function collectCandidateAnimeTitles(sources, maxCount = 24) {
+function collectCandidateAnimeTitles(sources, maxCount = 28) {
   const targets = [];
   const seenKeys = new Set();
 
@@ -339,6 +438,9 @@ function collectCandidateAnimeTitles(sources, maxCount = 24) {
   for (const k of sources.kitsu?.trending ?? []) {
     if (k?.japaneseTitle) push(k.japaneseTitle);
   }
+  for (const w of sources.anilist?.works ?? []) {
+    push(w?.nativeTitle);
+  }
   for (const w of sources.annict?.works ?? []) {
     push(w?.title);
   }
@@ -347,7 +449,7 @@ function collectCandidateAnimeTitles(sources, maxCount = 24) {
 
 async function syncWorkProfiles(sources, prevProfiles = {}) {
   const merged = { ...(prevProfiles && typeof prevProfiles === 'object' ? prevProfiles : {}) };
-  const candidates = collectCandidateAnimeTitles(sources, 24);
+  const candidates = collectCandidateAnimeTitles(sources, 28);
   const nowMs = Date.now();
   const toFetch = [];
 
@@ -404,17 +506,18 @@ async function syncWorkProfiles(sources, prevProfiles = {}) {
 }
 
 console.log(`商用安全アニメデータ同期開始 (UA: ${ANIME_BOT_USER_AGENT})`);
-const [annict, syoboi, netflix, niconico, kitsu, youtubePvCache] = await Promise.all([
+const [annict, syoboi, netflix, niconico, kitsu, anilist, youtubePvCache] = await Promise.all([
   syncAnnict(),
   syncSyoboi(),
   syncNetflix(),
   syncNiconicoAnime(),
   syncKitsu(),
+  syncAniList(),
   syncYoutubePvCache(),
 ]);
 
 const workProfiles = await syncWorkProfiles(
-  { annict, syoboi, netflix, niconico, kitsu, youtubePvCache },
+  { annict, syoboi, netflix, niconico, kitsu, anilist, youtubePvCache },
   prev.workProfiles ?? {},
 );
 
@@ -425,6 +528,7 @@ writeSnapshot(snapshotPath, {
   netflix,
   niconico,
   kitsu,
+  anilist,
   youtubePvCache,
   workProfiles,
 });
