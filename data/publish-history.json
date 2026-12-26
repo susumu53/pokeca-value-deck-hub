@@ -1,6 +1,17 @@
 {
   "records": [
     {
+      "publishedAt": "2026-12-26T11:33:45.092Z",
+      "asOfDateJst": "2026-12-26",
+      "articleType": "game-streamer-popular",
+      "dedupeKey": "2026-12-26:evening:game-streamer-popular",
+      "title": "今売れてる＆高評価のゲーム人気TOP10｜1位は『ACE COMBAT 8: WINGS OF THEVE』【2026-12-26】",
+      "categoryName": "配信人気ゲーム",
+      "postId": "18540808",
+      "postUrl": "https://pokmon.doorblog.jp/archives/18540808.html",
+      "publishMode": "draft"
+    },
+    {
       "publishedAt": "2026-12-26T11:32:54.835Z",
       "asOfDateJst": "2026-12-26",
       "articleType": "anime-composite-ranking",
