@@ -1,7 +1,7 @@
 {
-  "fetchedAt": "2026-12-26T21:53:54.449Z",
+  "fetchedAt": "2026-12-26T21:56:20.145Z",
   "annict": {
-    "status": "skipped-no-token",
+    "status": "ok",
     "season": "2026-autumn",
     "works": [
       {
@@ -66,7 +66,7 @@
         "seasonName": "2026-autumn",
         "seasonNameText": "2026年秋",
         "mediaText": "TV",
-        "watchersCount": 1911,
+        "watchersCount": 1910,
         "episodesCount": 13,
         "officialSiteUrl": "https://kyoranreijo-pr.com/"
       },
@@ -338,7 +338,7 @@
   },
   "syoboi": {
     "status": "ok",
-    "fetchedAt": "2026-12-26T21:53:54.449Z",
+    "fetchedAt": "2026-12-26T21:56:20.145Z",
     "todayTomorrow": [
       {
         "title": "義風堂々!! 兼続と慶次",
@@ -659,7 +659,7 @@
     "highlights7Days": []
   },
   "netflix": {
-    "status": "partial",
+    "status": "ok",
     "latestWeek": "2026-12-20",
     "japanTop10": [
       {
@@ -978,8 +978,7 @@
         "weeklyViews": 2100000,
         "cumulativeWeeksInTop10": 1
       }
-    ],
-    "error": "japan: The operation was aborted due to timeout"
+    ]
   },
   "niconico": {
     "status": "ok",
@@ -2796,7 +2795,7 @@
         "channelTitle": "アニプレックス チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T16:00:11+00:00",
-        "fetchedAt": "2026-12-26T21:53:54.449Z",
+        "fetchedAt": "2026-12-26T21:56:20.145Z",
         "matchedTitle": "生徒会にも穴はある!"
       },
       {
@@ -2805,7 +2804,7 @@
         "channelTitle": "アニプレックス チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T15:59:26+00:00",
-        "fetchedAt": "2026-12-26T21:53:54.449Z",
+        "fetchedAt": "2026-12-26T21:56:20.145Z",
         "matchedTitle": "生徒会にも穴はある!"
       },
       {
@@ -2814,7 +2813,7 @@
         "channelTitle": "ジャンプチャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T11:00:11+00:00",
-        "fetchedAt": "2026-12-26T21:53:54.449Z",
+        "fetchedAt": "2026-12-26T21:56:20.145Z",
         "matchedTitle": "テニスの王子様"
       },
       {
@@ -2823,7 +2822,7 @@
         "channelTitle": "KADOKAWAanime",
         "viewCount": null,
         "publishedAt": "2026-12-26T09:00:37+00:00",
-        "fetchedAt": "2026-12-26T21:53:54.449Z",
+        "fetchedAt": "2026-12-26T21:56:20.145Z",
         "matchedTitle": "世界最高の暗殺者、異世界貴族に転生する Season2"
       },
       {
@@ -2832,7 +2831,7 @@
         "channelTitle": "アニプレックス チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T09:00:36+00:00",
-        "fetchedAt": "2026-12-26T21:53:54.449Z",
+        "fetchedAt": "2026-12-26T21:56:20.145Z",
         "matchedTitle": "帰還者の魔法は特別です"
       },
       {
@@ -2841,7 +2840,7 @@
         "channelTitle": "KADOKAWAanime",
         "viewCount": null,
         "publishedAt": "2026-12-26T09:00:33+00:00",
-        "fetchedAt": "2026-12-26T21:53:54.449Z",
+        "fetchedAt": "2026-12-26T21:56:20.145Z",
         "matchedTitle": "世界最高の暗殺者、異世界貴族に転生する Season2"
       },
       {
@@ -2850,7 +2849,7 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T09:00:30+00:00",
-        "fetchedAt": "2026-12-26T21:53:54.449Z",
+        "fetchedAt": "2026-12-26T21:56:20.145Z",
         "matchedTitle": "僕のヒーローアカデミア"
       },
       {
@@ -2859,7 +2858,7 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T09:00:28+00:00",
-        "fetchedAt": "2026-12-26T21:53:54.449Z",
+        "fetchedAt": "2026-12-26T21:56:20.145Z",
         "matchedTitle": "ファントムバスターズ"
       },
       {
@@ -2868,7 +2867,7 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T09:00:22+00:00",
-        "fetchedAt": "2026-12-26T21:53:54.449Z"
+        "fetchedAt": "2026-12-26T21:56:20.145Z"
       },
       {
         "videoId": "Y3MkMuGelgQ",
@@ -2876,7 +2875,7 @@
         "channelTitle": "ぽにきゃん-Anime PONY CANYON",
         "viewCount": null,
         "publishedAt": "2026-12-26T06:00:28+00:00",
-        "fetchedAt": "2026-12-26T21:53:54.449Z"
+        "fetchedAt": "2026-12-26T21:56:20.145Z"
       },
       {
         "videoId": "eWzsQL1y7HA",
@@ -2884,7 +2883,7 @@
         "channelTitle": "ぽにきゃん-Anime PONY CANYON",
         "viewCount": null,
         "publishedAt": "2026-12-26T06:00:27+00:00",
-        "fetchedAt": "2026-12-26T21:53:54.449Z"
+        "fetchedAt": "2026-12-26T21:56:20.145Z"
       },
       {
         "videoId": "bo1_6riKBII",
@@ -2892,7 +2891,7 @@
         "channelTitle": "KADOKAWAanime",
         "viewCount": null,
         "publishedAt": "2026-12-26T03:00:26+00:00",
-        "fetchedAt": "2026-12-26T21:53:54.449Z",
+        "fetchedAt": "2026-12-26T21:56:20.145Z",
         "matchedTitle": "弱気MAX令嬢なのに、辣腕婚約者様の賭けに乗ってしまった"
       },
       {
@@ -2901,7 +2900,7 @@
         "channelTitle": "アニプレックス チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T03:00:11+00:00",
-        "fetchedAt": "2026-12-26T21:53:54.449Z",
+        "fetchedAt": "2026-12-26T21:56:20.145Z",
         "matchedTitle": "バーテックスフォース"
       },
       {
@@ -2910,7 +2909,7 @@
         "channelTitle": "アニプレックス チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T00:00:27+00:00",
-        "fetchedAt": "2026-12-26T21:53:54.449Z",
+        "fetchedAt": "2026-12-26T21:56:20.145Z",
         "matchedTitle": "バーテックスフォース"
       },
       {
@@ -2919,7 +2918,7 @@
         "channelTitle": "アニプレックス チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T13:00:03+00:00",
-        "fetchedAt": "2026-12-26T21:53:54.449Z",
+        "fetchedAt": "2026-12-26T21:56:20.145Z",
         "matchedTitle": "バーテックスフォース"
       },
       {
@@ -2928,7 +2927,7 @@
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T12:00:21+00:00",
-        "fetchedAt": "2026-12-26T21:53:54.449Z"
+        "fetchedAt": "2026-12-26T21:56:20.145Z"
       },
       {
         "videoId": "ucd6ao6jtXU",
@@ -2945,7 +2944,7 @@
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T11:00:33+00:00",
-        "fetchedAt": "2026-12-26T21:53:54.449Z"
+        "fetchedAt": "2026-12-26T21:56:20.145Z"
       },
       {
         "videoId": "-5M7W2-xibM",
@@ -2953,7 +2952,7 @@
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T11:00:30+00:00",
-        "fetchedAt": "2026-12-26T21:53:54.449Z",
+        "fetchedAt": "2026-12-26T21:56:20.145Z",
         "matchedTitle": "地雷なんですか?地原さん"
       },
       {
@@ -2989,7 +2988,7 @@
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T11:00:09+00:00",
-        "fetchedAt": "2026-12-26T21:53:54.449Z"
+        "fetchedAt": "2026-12-26T21:56:20.145Z"
       },
       {
         "videoId": "I2X_A0okLMs",
@@ -2997,7 +2996,7 @@
         "channelTitle": "ジャンプチャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T11:00:07+00:00",
-        "fetchedAt": "2026-12-26T21:53:54.449Z",
+        "fetchedAt": "2026-12-26T21:56:20.145Z",
         "matchedTitle": "HUNTER×HUNTER"
       },
       {
@@ -3006,7 +3005,7 @@
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T11:00:06+00:00",
-        "fetchedAt": "2026-12-26T21:53:54.449Z"
+        "fetchedAt": "2026-12-26T21:56:20.145Z"
       },
       {
         "videoId": "I8NVOkFLJnw",
@@ -3014,7 +3013,7 @@
         "channelTitle": "KADOKAWAanime",
         "viewCount": null,
         "publishedAt": "2026-12-25T10:45:22+00:00",
-        "fetchedAt": "2026-12-26T21:53:54.449Z",
+        "fetchedAt": "2026-12-26T21:56:20.145Z",
         "matchedTitle": "死亡遊戯で飯を食う。"
       },
       {
@@ -3032,7 +3031,7 @@
         "channelTitle": "KADOKAWAanime",
         "viewCount": null,
         "publishedAt": "2026-12-25T10:00:20+00:00",
-        "fetchedAt": "2026-12-26T21:53:54.449Z",
+        "fetchedAt": "2026-12-26T21:56:20.145Z",
         "matchedTitle": "千歳くんはラムネ瓶のなか"
       },
       {
@@ -3077,7 +3076,7 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T09:00:23+00:00",
-        "fetchedAt": "2026-12-26T21:53:54.449Z",
+        "fetchedAt": "2026-12-26T21:56:20.145Z",
         "matchedTitle": "ファントムバスターズ"
       },
       {
@@ -3094,7 +3093,7 @@
         "channelTitle": "KADOKAWAanime",
         "viewCount": null,
         "publishedAt": "2026-12-25T09:00:12+00:00",
-        "fetchedAt": "2026-12-26T21:53:54.449Z",
+        "fetchedAt": "2026-12-26T21:56:20.145Z",
         "matchedTitle": "茉莉花官吏伝"
       },
       {
@@ -3112,7 +3111,7 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T09:00:03+00:00",
-        "fetchedAt": "2026-12-26T21:53:54.449Z",
+        "fetchedAt": "2026-12-26T21:56:20.145Z",
         "matchedTitle": "薬屋のひとりごと"
       },
       {
@@ -3130,7 +3129,7 @@
         "channelTitle": "ぽにきゃん-Anime PONY CANYON",
         "viewCount": null,
         "publishedAt": "2026-12-25T06:00:24+00:00",
-        "fetchedAt": "2026-12-26T21:53:54.449Z"
+        "fetchedAt": "2026-12-26T21:56:20.145Z"
       },
       {
         "videoId": "Z_TCIlhOtZ4",
@@ -3138,7 +3137,7 @@
         "channelTitle": "ぽにきゃん-Anime PONY CANYON",
         "viewCount": null,
         "publishedAt": "2026-12-25T06:00:01+00:00",
-        "fetchedAt": "2026-12-26T21:53:54.449Z"
+        "fetchedAt": "2026-12-26T21:56:20.145Z"
       },
       {
         "videoId": "8_ep1gseZgQ",
@@ -3155,7 +3154,7 @@
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T03:44:05+00:00",
-        "fetchedAt": "2026-12-26T21:53:54.449Z",
+        "fetchedAt": "2026-12-26T21:56:20.145Z",
         "matchedTitle": "地雷なんですか?地原さん"
       },
       {
@@ -3164,7 +3163,7 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T03:43:25+00:00",
-        "fetchedAt": "2026-12-26T21:53:54.449Z"
+        "fetchedAt": "2026-12-26T21:56:20.145Z"
       },
       {
         "videoId": "bCXgpEZl98Y",
@@ -3250,7 +3249,7 @@
         "channelTitle": "ジャンプチャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-24T11:00:09+00:00",
-        "fetchedAt": "2026-12-26T21:53:54.449Z",
+        "fetchedAt": "2026-12-26T21:56:20.145Z",
         "matchedTitle": "アイシールド21"
       },
       {
@@ -3259,7 +3258,7 @@
         "channelTitle": "ジャンプチャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-24T11:00:07+00:00",
-        "fetchedAt": "2026-12-26T21:53:54.449Z",
+        "fetchedAt": "2026-12-26T21:56:20.145Z",
         "matchedTitle": "呪術廻戦"
       },
       {
@@ -3892,33 +3891,74 @@
             {
               "contentId": "so47117227",
               "episodeLabel": "10話「アイドル巡査長」",
-              "viewCounter": 143438,
-              "commentCounter": 24617,
-              "likeCounter": 4035,
-              "commentRatioPct": 17.2,
+              "viewCounter": 143647,
+              "commentCounter": 24622,
+              "likeCounter": 4037,
+              "commentRatioPct": 17.1,
               "watchUrl": "https://www.nicovideo.jp/watch/so47117227"
             },
             {
               "contentId": "so47142784",
               "episodeLabel": "11話「お花屋巡査長」「恋をしたのは巡査長」",
-              "viewCounter": 87140,
-              "commentCounter": 16990,
-              "likeCounter": 2094,
-              "commentRatioPct": 19.5,
+              "viewCounter": 87485,
+              "commentCounter": 17001,
+              "likeCounter": 2097,
+              "commentRatioPct": 19.4,
               "watchUrl": "https://www.nicovideo.jp/watch/so47142784"
             },
             {
               "contentId": "so46868153",
               "episodeLabel": "1話「超能力巡査長」",
-              "viewCounter": 225938,
-              "commentCounter": 15137,
-              "likeCounter": 4905,
+              "viewCounter": 226381,
+              "commentCounter": 15160,
+              "likeCounter": 4916,
               "commentRatioPct": 6.7,
               "watchUrl": "https://www.nicovideo.jp/watch/so46868153"
             }
           ]
         },
-        "fetchedAt": "2026-12-26T21:35:16.338Z"
+        "officialVideos": [
+          {
+            "videoId": "rYpXoCdTNQI",
+            "title": "【第2弾メインPV】TVアニメ『超巡！超条先輩』2026年10月6日放送開始！",
+            "channelName": "GOOD SMILE CHANNEL",
+            "seasonLabel": "超巡！超条先輩"
+          }
+        ],
+        "glossaryTerms": [],
+        "productionNotesRaw": "読み切り版では超条はロングコートであった。3話分のネームとイメージカットを連載会議時に提出するが、その時点では読み切り版と同様にロングコートであった。連載決定後、作者の沼は「『巡査長感』が欲しいな」と考え、デザインを変更している。連載前には超条のデザイン案について迷走したが、担当編集者が編集部内で意見を募集し、「評判のよかったターコイズに」決定している。",
+        "sourceBibliographySummary": "2023年4月24日発売の『週刊少年ジャンプ』21・22合併号にて、本作の読み切りを掲載。内容は超能力巡査長の超条と新米警官の一本木直が登場するポリスコメディであった。2024年2月13日発売の同誌11号にて、連載を開始。連載開始時にはPVを公開。単行本発売前の同年5月15日、16日にはYouTubeのジャンプチャンネルにて、ボイスコミックを公開。\n同年6月4日に単行本第1巻が発売された際には、芥見下々が帯にイラストと推薦のコメントを寄せている。\n2025年5月2日に発売された単行本第5巻では宇佐崎しろが帯にコメントを寄せている。\n「次にくるマンガ大賞 2024」コミックス部門にて6位を獲得。翌年の「次にくるマンガ大賞 2025」ではコミックス部門にて3位を獲得。\n沼駿『超巡！超条先輩』集英社〈ジャンプ コミックス〉、全8巻",
+        "fanRecommendations": [
+          {
+            "title": "斉木楠雄のΨ難",
+            "votes": 25,
+            "averageScore": 83,
+            "seasonYear": 2016,
+            "format": "TV_SHORT"
+          },
+          {
+            "title": "銀魂",
+            "votes": 19,
+            "averageScore": 85,
+            "seasonYear": 2006,
+            "format": "TV"
+          },
+          {
+            "title": "ウィッチウォッチ",
+            "votes": 14,
+            "averageScore": 72,
+            "seasonYear": 2025,
+            "format": "TV"
+          },
+          {
+            "title": "吸血鬼すぐ死ぬ",
+            "votes": 10,
+            "averageScore": 70,
+            "seasonYear": 2021,
+            "format": "TV"
+          }
+        ],
+        "fetchedAt": "2026-12-26T21:56:20.145Z"
       }
     },
     "薬屋のひとりごと": {
@@ -5874,7 +5914,7 @@
         "productionNotesRaw": null,
         "sourceBibliographySummary": "棚架ユウ（著）・るろお（イラスト） 『転生したら剣でした』 マイクロマガジン社〈GCノベルズ〉、既刊20巻（2025年10月30日現在）\n棚架ユウ（原作）・るろお（キャラクター原案）・丸山朝ヲ（作画） 『転生したら剣でした』幻冬舎コミックス〈バーズコミックス〉、既刊20巻（2026年9月24日現在）",
         "fanRecommendations": [],
-        "fetchedAt": "2026-12-26T21:53:54.449Z"
+        "fetchedAt": "2026-12-26T21:56:20.145Z"
       }
     },
     "ポップパップポルタズ": {
@@ -7420,7 +7460,7 @@
             {
               "contentId": "so38990200",
               "episodeLabel": "第1話「お客様の中に、探偵の方はいらっしゃいませんか?/開幕、青春ラブコメ…",
-              "viewCounter": 202372,
+              "viewCounter": 202376,
               "commentCounter": 26294,
               "likeCounter": 1040,
               "commentRatioPct": 13,
@@ -7446,7 +7486,60 @@
             }
           ]
         },
-        "fetchedAt": "2026-12-26T21:35:16.338Z"
+        "officialVideos": [
+          {
+            "videoId": "MghFONe--0Q",
+            "title": "The Detective Is Already Dead | Official Anime PV",
+            "channelName": "Crunchyroll Dubs",
+            "seasonLabel": "探偵はもう、死んでいる。"
+          },
+          {
+            "videoId": "8AnNxEp733c",
+            "title": "TVアニメ『探偵はもう、死んでいる。Season2』第3弾PV | 2026.10.7 ONAIR",
+            "channelName": "KADOKAWAanime",
+            "seasonLabel": "探偵はもう、死んでいる。Season2"
+          },
+          {
+            "videoId": "AB_GUWHmFn8",
+            "title": "『探偵はもう、死んでいる。』1巻紹介ミニアニメ",
+            "channelName": "KADOKAWAanime",
+            "seasonLabel": "探偵はもう、死んでいる。ミニアニメ"
+          }
+        ],
+        "glossaryTerms": [],
+        "productionNotesRaw": "作者の二語十が、趣味である散歩中に思いついた「お客様の中に、探偵はいらっしゃいませんか？」という一文から作品の構想を広げていった。本作の前に応募した公募の中で、最終候補まで残った作品への「面白いけど、ライトノベルっぽさが足りない」という選評を受けて、本作ではライトノベルらしい要素を詰め込んでいった。また、二語は大事なものを失った主人公が、問題を抱えたヒロインの依頼と向き合う中で新しい自分を見つけていくことをテーマとし、一方で基本的には明るく楽しい会話劇になるよう心がけている。",
+        "sourceBibliographySummary": "二語十（著）・うみぼうず（イラスト） 『探偵はもう、死んでいる。』 KADOKAWA〈MF文庫J〉、既刊13巻（2025年7月25日現在）\n月見秋水（著）・はねこと（イラスト）・二語十（原作・監修）・うみぼうず（キャラクター原案） 『夏凪渚はまだ、女子高生でいたい。 探偵はもう、死んでいる。Ordinary Case』 KADOKAWA〈MF文庫J〉、既刊2巻（2024年2月24日現在）\nひなちひこ（著）・千種みのり（イラスト）・二語十（原作・監修）・うみぼうず（キャラクター原案） 『シャーロットはただ、事件を解きたい。 探偵はもう、死んでいる。Code:RED』 KADOKAWA〈MF文庫J〉、既刊1巻（2024年5月24日現在）\n森林梢（著）・あるみっく（イラスト）・二語十（原作・監修）・うみぼうず（キャラクター原案） 『斎川唯はでも、アイドルでいる。 探偵はもう、死んでいる。Lovely Stage』 KADOKAWA〈MF文庫J〉、既刊1巻（2024年8月23日現在）\n麦子（作画）・二語十（原作）・うみぼうず（キャラクター原案） 『探偵はもう、死んでいる。』 KADOKAWA〈MFコミックス アライブシリーズ〉、既刊6巻（2023年10月23日現在）\nPoni（作画）・二語十（原作）・うみぼうず（キャラクター原案） 『探偵はもう、死んでいる。",
+        "fanRecommendations": [
+          {
+            "title": "虚構推理",
+            "votes": 110,
+            "averageScore": 68,
+            "seasonYear": 2020,
+            "format": "TV"
+          },
+          {
+            "title": "青春ブタ野郎はバニーガール先輩の夢を見ない",
+            "votes": 63,
+            "averageScore": 81,
+            "seasonYear": 2018,
+            "format": "TV"
+          },
+          {
+            "title": "ようこそ実力至上主義の教室へ",
+            "votes": 54,
+            "averageScore": 76,
+            "seasonYear": 2017,
+            "format": "TV"
+          },
+          {
+            "title": "氷菓",
+            "votes": 38,
+            "averageScore": 79,
+            "seasonYear": 2012,
+            "format": "TV"
+          }
+        ],
+        "fetchedAt": "2026-12-26T21:56:20.145Z"
       }
     },
     "塩対応の佐藤さんが俺にだけ甘い": {
@@ -7581,7 +7674,7 @@
             {
               "contentId": "so46895312",
               "episodeLabel": "一枚目「塩対応の佐藤さん」",
-              "viewCounter": 54522,
+              "viewCounter": 54569,
               "commentCounter": 9561,
               "likeCounter": 667,
               "commentRatioPct": 17.5,
@@ -7607,7 +7700,48 @@
             }
           ]
         },
-        "fetchedAt": "2026-12-26T21:35:16.338Z"
+        "officialVideos": [
+          {
+            "videoId": "8XgKVzuLmJw",
+            "title": "【10月6日放送開始】TVアニメ「塩対応の佐藤さんが俺にだけ甘い」メインPV",
+            "channelName": "SHOCHIKU animeチャンネル【公式】",
+            "seasonLabel": "塩対応の佐藤さんが俺にだけ甘い"
+          }
+        ],
+        "glossaryTerms": [],
+        "productionNotesRaw": null,
+        "sourceBibliographySummary": "猿渡かざみ（著）・Aちき（イラスト）、小学館〈ガガガ文庫〉、既刊14巻（2026年10月16日現在）\n猿渡かざみ（原作）・Aちき（キャラクター原案）・鉄山かや（漫画） 『塩対応の佐藤さんが俺にだけ甘い@comic』 小学館〈裏少年サンデーコミックス〉、既刊11巻（2026年10月9日現在）",
+        "fanRecommendations": [
+          {
+            "title": "クラスで２番目に可愛い女の子と友だちになった",
+            "votes": 32,
+            "averageScore": 79,
+            "seasonYear": 2026,
+            "format": "TV"
+          },
+          {
+            "title": "お隣の天使様にいつの間にか駄目人間にされていた件",
+            "votes": 27,
+            "averageScore": 78,
+            "seasonYear": 2023,
+            "format": "TV"
+          },
+          {
+            "title": "古見さんは、コミュ症です。",
+            "votes": 14,
+            "averageScore": 76,
+            "seasonYear": 2021,
+            "format": "TV"
+          },
+          {
+            "title": "夫婦以上、恋人未満。",
+            "votes": 12,
+            "averageScore": 76,
+            "seasonYear": 2022,
+            "format": "TV"
+          }
+        ],
+        "fetchedAt": "2026-12-26T21:56:20.145Z"
       }
     },
     "どうも、好きな人に惚れ薬を依頼された魔女です。": {
@@ -7745,26 +7879,67 @@
               "watchUrl": "https://www.nicovideo.jp/watch/so47028875"
             },
             {
+              "contentId": "so47166091",
+              "episodeLabel": "第11話「騎士の本音と魔女の嘘」",
+              "viewCounter": 39386,
+              "commentCounter": 8379,
+              "likeCounter": 906,
+              "commentRatioPct": 21.3,
+              "watchUrl": "https://www.nicovideo.jp/watch/so47166091"
+            },
+            {
               "contentId": "so46884948",
               "episodeLabel": "第1話「魔女と失恋の惚れ薬」",
-              "viewCounter": 71436,
-              "commentCounter": 8030,
+              "viewCounter": 71548,
+              "commentCounter": 8033,
               "likeCounter": 1145,
               "commentRatioPct": 11.2,
               "watchUrl": "https://www.nicovideo.jp/watch/so46884948"
-            },
-            {
-              "contentId": "so47166091",
-              "episodeLabel": "第11話「騎士の本音と魔女の嘘」",
-              "viewCounter": 36101,
-              "commentCounter": 7719,
-              "likeCounter": 828,
-              "commentRatioPct": 21.4,
-              "watchUrl": "https://www.nicovideo.jp/watch/so47166091"
             }
           ]
         },
-        "fetchedAt": "2026-12-26T21:35:16.338Z"
+        "officialVideos": [
+          {
+            "videoId": "hGRtocAh3iw",
+            "title": "TVアニメ『どうも、好きな人に惚れ薬を依頼された魔女です。』メインPV｜2026年10月5日より放送開始",
+            "channelName": "KADOKAWAanime",
+            "seasonLabel": "どうも、好きな人に惚れ薬を依頼された魔女です。"
+          }
+        ],
+        "glossaryTerms": [],
+        "productionNotesRaw": null,
+        "sourceBibliographySummary": "六つ花えいこ（原作）・Vient（イラスト）『どうも、好きな人に惚れ薬を依頼された魔女です。』双葉社〈Mノベルスf〉、全2巻\n六つ花えいこ（原作）・釜田（漫画）・vient（キャラクター原案）『どうも、好きな人に惚れ薬を依頼された魔女です。』KADOKAWA〈FLOS COMIC〉、既刊6巻",
+        "fanRecommendations": [
+          {
+            "title": "サイレント・ウィッチ 沈黙の魔女の隠しごと",
+            "votes": 70,
+            "averageScore": 81,
+            "seasonYear": 2025,
+            "format": "TV"
+          },
+          {
+            "title": "赤髪の白雪姫",
+            "votes": 43,
+            "averageScore": 77,
+            "seasonYear": 2015,
+            "format": "TV"
+          },
+          {
+            "title": "シャンピニオンの魔女",
+            "votes": 21,
+            "averageScore": 65,
+            "seasonYear": 2026,
+            "format": "TV"
+          },
+          {
+            "title": "薬屋のひとりごと",
+            "votes": 20,
+            "averageScore": 87,
+            "seasonYear": 2023,
+            "format": "TV"
+          }
+        ],
+        "fetchedAt": "2026-12-26T21:56:20.145Z"
       }
     },
     "世界最強の魔女、始めました": {
@@ -7896,7 +8071,7 @@
             {
               "contentId": "so47062996",
               "episodeLabel": "第8話「転移してみた!」",
-              "viewCounter": 70211,
+              "viewCounter": 70212,
               "commentCounter": 16004,
               "likeCounter": 1472,
               "commentRatioPct": 22.8,
@@ -7905,7 +8080,7 @@
             {
               "contentId": "so46982448",
               "episodeLabel": "第5話「救世主をやめてみた!」",
-              "viewCounter": 67952,
+              "viewCounter": 67955,
               "commentCounter": 14933,
               "likeCounter": 1493,
               "commentRatioPct": 22,
@@ -7914,7 +8089,7 @@
             {
               "contentId": "so46889912",
               "episodeLabel": "第1話「インターネットを使ってみた!」",
-              "viewCounter": 111013,
+              "viewCounter": 111176,
               "commentCounter": 13791,
               "likeCounter": 1882,
               "commentRatioPct": 12.4,
@@ -7922,7 +8097,48 @@
             }
           ]
         },
-        "fetchedAt": "2026-12-26T21:35:16.338Z"
+        "officialVideos": [
+          {
+            "videoId": "snJZD9vxfHY",
+            "title": "【速報】TVアニメ「世界最強の魔女、始めました」本PV公開｜10月7日(水)より放送開始！",
+            "channelName": "ぽにきゃん-Anime PONY CANYON",
+            "seasonLabel": "世界最強の魔女、始めました"
+          }
+        ],
+        "glossaryTerms": [],
+        "productionNotesRaw": null,
+        "sourceBibliographySummary": "坂木持丸（著者）・riritto（イラスト） 『世界最強の魔女、始めました 〜私だけ『攻略サイト』を見れる世界で自由に生きます〜』 スクウェア・エニックス〈SQEXノベル〉、全6巻\n坂木持丸（原作）・riritto（原作）・戸賀環（漫画） 『世界最強の魔女、始めました 〜私だけ『攻略サイト』を見れる世界で自由に生きます〜』 講談社〈講談社コミックスデラックス〉、既刊15巻（2026年12月9日現在）",
+        "fanRecommendations": [
+          {
+            "title": "痛いのは嫌なので防御力に極振りしたいと思います。",
+            "votes": 58,
+            "averageScore": 73,
+            "seasonYear": 2020,
+            "format": "TV"
+          },
+          {
+            "title": "スライム倒して300年、知らないうちにレベルMAXになってました",
+            "votes": 36,
+            "averageScore": 68,
+            "seasonYear": 2021,
+            "format": "TV"
+          },
+          {
+            "title": "くまクマ熊ベアー",
+            "votes": 29,
+            "averageScore": 70,
+            "seasonYear": 2020,
+            "format": "TV"
+          },
+          {
+            "title": "私、能力は平均値でって言ったよね！",
+            "votes": 26,
+            "averageScore": 66,
+            "seasonYear": 2019,
+            "format": "TV"
+          }
+        ],
+        "fetchedAt": "2026-12-26T21:56:20.145Z"
       }
     },
     "転生貴族、鑑定スキルで成り上がる": {
@@ -8074,7 +8290,7 @@
             {
               "contentId": "so43642413",
               "episodeLabel": "第1話「転生と鑑定」",
-              "viewCounter": 90372,
+              "viewCounter": 90376,
               "commentCounter": 6998,
               "likeCounter": 933,
               "commentRatioPct": 7.7,
@@ -8100,7 +8316,60 @@
             }
           ]
         },
-        "fetchedAt": "2026-12-26T21:35:16.338Z"
+        "officialVideos": [
+          {
+            "videoId": "9-wiCnir-xQ",
+            "title": "『転生貴族、鑑定スキルで成り上がる』PV第3弾【4月7日より毎週日曜放送開始】",
+            "channelName": "isekai channel @バンダイナムコフィルムワークス",
+            "seasonLabel": "転生貴族、鑑定スキルで成り上がる"
+          },
+          {
+            "videoId": "8_Lxr7vO9l0",
+            "title": "『転生貴族、鑑定スキルで成り上がる 第3期』PV第2弾【2026年9月27日より放送開始！】",
+            "channelName": "isekai channel @バンダイナムコフィルムワークス",
+            "seasonLabel": "転生貴族、鑑定スキルで成り上がる 第3期"
+          },
+          {
+            "videoId": "FnIpoBZhEhk",
+            "title": "『転生貴族、鑑定スキルで成り上がる 第2期』PV第1弾【9月29日より毎週日曜よる11:30～放送開始】",
+            "channelName": "isekai channel @バンダイナムコフィルムワークス",
+            "seasonLabel": "転生貴族、鑑定スキルで成り上がる 第2期"
+          }
+        ],
+        "glossaryTerms": [],
+        "productionNotesRaw": null,
+        "sourceBibliographySummary": "未来人A（著）・jimmy（イラスト）『転生貴族、鑑定スキルで成り上がる 〜弱小領地を受け継いだので、優秀な人材を増やしていたら、最強領地になってた〜』講談社〈Kラノベブックス〉、既刊10巻（2026年12月2日現在）\n井上菜摘（漫画）・未来人A（原作）・jimmy（キャラクター原案）『転生貴族、鑑定スキルで成り上がる 〜弱小領地を受け継いだので、優秀な人材を増やしていたら、最強領地になってた〜』講談社〈KCデラックス〉、既刊22巻（2026年12月9日現在）",
+        "fanRecommendations": [
+          {
+            "title": "現実主義勇者の王国再建記",
+            "votes": 57,
+            "averageScore": 71,
+            "seasonYear": 2021,
+            "format": "TV"
+          },
+          {
+            "title": "お気楽領主の楽しい領地防衛～生産系魔術で名もなき村を最強の城塞都市に～",
+            "votes": 40,
+            "averageScore": 68,
+            "seasonYear": 2026,
+            "format": "ONA"
+          },
+          {
+            "title": "転生貴族の異世界冒険録 〜自重を知らない神々の使徒〜",
+            "votes": 35,
+            "averageScore": 66,
+            "seasonYear": 2023,
+            "format": "TV"
+          },
+          {
+            "title": "世界最高の暗殺者、異世界貴族に転生する",
+            "votes": 31,
+            "averageScore": 72,
+            "seasonYear": 2021,
+            "format": "TV"
+          }
+        ],
+        "fetchedAt": "2026-12-26T21:56:20.145Z"
       }
     },
     "佐々木とピちゃん": {
@@ -8284,7 +8553,71 @@
             }
           ]
         },
-        "fetchedAt": "2026-12-26T21:35:16.338Z"
+        "officialVideos": [
+          {
+            "videoId": "_rb5fEQscrc",
+            "title": "TVアニメ「佐々木とピーちゃん」PV第2弾【2024年1月5日初回1時間SPにて放送開始！】",
+            "channelName": "KADOKAWAanime",
+            "seasonLabel": "佐々木とピーちゃん"
+          },
+          {
+            "videoId": "gY0hpk9E7p8",
+            "title": "【10月7日23:00から初回1時間SP】TVアニメ「佐々木とピーちゃん」Season2メインPV",
+            "channelName": "KADOKAWAanime",
+            "seasonLabel": "佐々木とピーちゃん シーズン２"
+          }
+        ],
+        "glossaryTerms": [
+          {
+            "term": "異世界",
+            "description": "ピーちゃんが元々いた中世ヨーロッパ風の世界。科学技術が発達していない代わりに魔法が存在する。地球とは時間の経過にズレがあり当初は異世界で1日過ごしても日本では1時間ほどだった。"
+          },
+          {
+            "term": "ヘルツ王国",
+            "description": "異世界における国家の一つ。100年ほど前は魔法技術に優れた大国だったが貴族の腐敗によりほとんどの魔法使いが国を去り、唯一残った大魔法使いである星の賢者ピエルカルロ（ピーちゃん）が国を支える状態だった。"
+          },
+          {
+            "term": "異世界魔法",
+            "description": "ピーちゃんのいた世界で普及している魔法は適切な呪文を唱えた上で、脳内に十分なイメージを描くことで発動する。"
+          },
+          {
+            "term": "異能力者",
+            "description": "地球において、10万人に1人の割合で発現する超能力「異能力」を持つ者。社会の混乱を防ぐために政府によって隠蔽されているため、一般には存在が知られていない。"
+          }
+        ],
+        "productionNotesRaw": "著者はペットを飼いたいと思いつつも飼えなかった経験から、その欲求を文章の上で発散させようと思ったのが本作を執筆するきっかけだったという。\n著者は異世界側ではスローライフ感を出している代わりに現代世界側では緊張感を出せるようなストーリー展開にしたかったという。",
+        "sourceBibliographySummary": "ぶんころり（著）・カントク（イラスト）、KADOKAWA〈MF文庫J〉、既刊14巻（2026年10月23日現在）\nぶんころり（原作）・カントク（キャラクター原案）・プレジ和尚（作画） 『佐々木とピーちゃん 異世界でスローライフを楽しもうとしたら、現代で異能バトルに巻き込まれた件 〜魔法少女がアップを始めたようです〜』 KADOKAWA〈角川コミックス・エース〉、既刊6巻（2026年6月26日現在）",
+        "fanRecommendations": [
+          {
+            "title": "老後に備えて異世界で８万枚の金貨を貯めます",
+            "votes": 75,
+            "averageScore": 68,
+            "seasonYear": 2023,
+            "format": "TV"
+          },
+          {
+            "title": "異世界おじさん",
+            "votes": 57,
+            "averageScore": 76,
+            "seasonYear": 2022,
+            "format": "TV"
+          },
+          {
+            "title": "変人のサラダボウル",
+            "votes": 38,
+            "averageScore": 71,
+            "seasonYear": 2024,
+            "format": "TV"
+          },
+          {
+            "title": "アラフォー男の異世界通販生活",
+            "votes": 29,
+            "averageScore": 62,
+            "seasonYear": 2025,
+            "format": "TV"
+          }
+        ],
+        "fetchedAt": "2026-12-26T21:56:20.145Z"
       }
     },
     "ホタルの嫁入り": {
@@ -8440,18 +8773,18 @@
             {
               "contentId": "so46895311",
               "episodeLabel": "第1話「望まぬ恩返し」",
-              "viewCounter": 36824,
+              "viewCounter": 36825,
               "commentCounter": 3792,
-              "likeCounter": 561,
+              "likeCounter": 562,
               "commentRatioPct": 10.3,
               "watchUrl": "https://www.nicovideo.jp/watch/so46895311"
             },
             {
               "contentId": "so46923876",
               "episodeLabel": "第2話「天女島」",
-              "viewCounter": 25598,
+              "viewCounter": 25599,
               "commentCounter": 2691,
-              "likeCounter": 390,
+              "likeCounter": 391,
               "commentRatioPct": 10.5,
               "watchUrl": "https://www.nicovideo.jp/watch/so46923876"
             },
@@ -8460,13 +8793,66 @@
               "episodeLabel": "第9話「邪魔者の殺し方」",
               "viewCounter": 17206,
               "commentCounter": 2638,
-              "likeCounter": 261,
+              "likeCounter": 262,
               "commentRatioPct": 15.3,
               "watchUrl": "https://www.nicovideo.jp/watch/so47113413"
             }
           ]
         },
-        "fetchedAt": "2026-12-26T21:35:16.338Z"
+        "officialVideos": [
+          {
+            "videoId": "Ex9LrBK-7hk",
+            "title": "TVアニメ「ホタルの嫁入り」本PV",
+            "channelName": "【フジテレビ】アニメ公式チャンネル",
+            "seasonLabel": "ホタルの嫁入り"
+          },
+          {
+            "videoId": "A2ZuZt01_Po",
+            "title": "ミニアニメ「ホタルの嫁入り」ちょいたし｜第1話「用心棒失格」",
+            "channelName": "【フジテレビ】アニメ公式チャンネル",
+            "seasonLabel": "ホタルの嫁入り ちょいたし"
+          },
+          {
+            "videoId": "9VWwlGPIj2U",
+            "title": "TVアニメ「ホタルの嫁入り」第2期決定PV｜2027年放送開始！",
+            "channelName": "【フジテレビ】アニメ公式チャンネル",
+            "seasonLabel": "ホタルの嫁入り 第2期"
+          }
+        ],
+        "glossaryTerms": [],
+        "productionNotesRaw": null,
+        "sourceBibliographySummary": "橘オレコ『ホタルの嫁入り』小学館〈マンガワンコミックス〉、全13巻",
+        "fanRecommendations": [
+          {
+            "title": "来世は他人がいい",
+            "votes": 60,
+            "averageScore": 71,
+            "seasonYear": 2024,
+            "format": "TV"
+          },
+          {
+            "title": "殺し愛",
+            "votes": 22,
+            "averageScore": 67,
+            "seasonYear": 2022,
+            "format": "TV"
+          },
+          {
+            "title": "マリッジトキシン",
+            "votes": 16,
+            "averageScore": 76,
+            "seasonYear": 2026,
+            "format": "TV"
+          },
+          {
+            "title": "薬屋のひとりごと",
+            "votes": 15,
+            "averageScore": 87,
+            "seasonYear": 2023,
+            "format": "TV"
+          }
+        ],
+        "fetchedAt": "2026-12-26T21:56:20.145Z"
       }
     },
     "魔法少女育成計画restart": {
@@ -8613,33 +8999,84 @@
             {
               "contentId": "so46889859",
               "episodeLabel": "第1話「ハローデイジー」",
-              "viewCounter": 129599,
-              "commentCounter": 11353,
-              "likeCounter": 1228,
-              "commentRatioPct": 8.8,
+              "viewCounter": 130124,
+              "commentCounter": 11355,
+              "likeCounter": 1230,
+              "commentRatioPct": 8.7,
               "watchUrl": "https://www.nicovideo.jp/watch/so46889859"
             },
             {
               "contentId": "so47055738",
               "episodeLabel": "第7話「ネガティブとポジティブ」",
-              "viewCounter": 59300,
+              "viewCounter": 59373,
               "commentCounter": 9238,
-              "likeCounter": 780,
+              "likeCounter": 783,
               "commentRatioPct": 15.6,
               "watchUrl": "https://www.nicovideo.jp/watch/so47055738"
             },
             {
               "contentId": "so47110170",
               "episodeLabel": "第9話「もはや、なにもない」",
-              "viewCounter": 58453,
+              "viewCounter": 58566,
               "commentCounter": 9121,
-              "likeCounter": 771,
+              "likeCounter": 773,
               "commentRatioPct": 15.6,
               "watchUrl": "https://www.nicovideo.jp/watch/so47110170"
             }
           ]
         },
-        "fetchedAt": "2026-12-26T21:35:16.338Z"
+        "officialVideos": [
+          {
+            "videoId": "34ubb-j0kbI",
+            "title": "TVアニメ「魔法少女育成計画restart」PV第1弾／2026年放送予定",
+            "channelName": "TVアニメ「魔法少女育成計画restart」公式チャンネル",
+            "seasonLabel": "魔法少女育成計画 restart"
+          }
+        ],
+        "glossaryTerms": [
+          {
+            "term": "魔法少女",
+            "description": "この作品世界の魔法の国から力を授かり、世のため人のため、そしてほんの少しだけ自分のためその力を使うように命じられた、いわゆる「魔法使い」の亜種である。"
+          },
+          {
+            "term": "選抜試験",
+            "description": "魔法少女になるための試験。選抜試験は試験官となる魔法少女によって細部が異なるが、多くの場合は魔法少女候補達に一時的に魔法少女の資格を与え、その魔法や人格や能力、実際に人助けをしてもらう等で資質を見極められる。"
+          },
+          {
+            "term": "魔法のアイテム",
+            "description": "広義には魔法少女や魔法使いが扱う道具を指す。これらの魔法のアイテムは魔法少女の使用に耐えうる耐久力を持っているため、対魔法少女の戦闘でダメージを与える武器になることもある。"
+          },
+          {
+            "term": "四次元袋",
+            "description": "ひとりで持てる物ならいくつでも入れられる魔法の袋。手のひらサイズのかわいい巾着型で、持ち運びやすく、入れたものの総重量が影響しない。"
+          }
+        ],
+        "productionNotesRaw": "本作は遠藤浅蜊のデビュー作である『美少女を嫌いなこれだけの理由』の刊行後に考えられた企画のうちの一つで、当初は魔法少女の学校が舞台で、実は生徒が食料にされるというディストピア系の内容だったが、担当編集との打ち合わせで何を書きたいかという問いに対して遠藤が「魔法少女がグチャグチャになるのが書きたい」旨を伝え、そこから本作の内容が定まっていった。\nイラストレーターについては、当初はもっと異なったテイストのイラストレーターを想定していたが、スケジュールの都合で思うように決まらなかったところ、担当編集がネット上で偶然見かけたマルイノの絵に目をとめ、方向性は違うがこれはハマるのではないかと判断し、マルイノが担当するに至った。当初は一部のキャラクターのみデザインする予定だったが、打ち合わせで導入や展開について話すうちに盛り上がり、16人全員描くことになった。\n遠藤は物語の見えない部分にある「お約束」を好まないため、それらを取っ払って、少女であっても酷い目に遭う、人物視点であっても生きるか死ぬかわからないといった、読者が驚くような、禁じ手のない感じの作品にするよう心がけている。また遠藤は、少女の戦いは好きだが、最初から酷い目に遭わせることを目的とする作品は好きではなく、あくまで結果として酷い目に遭う作品が好きだと述べている。\nストーリー展開の都合や魔法の能力でキャラクターを作るケースもあれば、魔法少女ありきで展開を考えるケースもある。遠藤は、キャラクターを作成するにあたってのこだわりは特になく、色々なバリエーションやモチーフ、魔法など、逆にこだわらず幅を広くすることを意識していると述べている。キャラクターをデザインするにあたって、遠藤はシンプルな指定のみでほぼマルイノに任せており、マルイノは誰が表紙になってもいいデザインにすることや、立体になった時に映えるように、動いたときに絶対に可愛くないとダメだということを心がけている。",
+        "sourceBibliographySummary": "『このマンガがすごい!WEB』において2016年8月29日より連載。2017年10月の21話公開後に連載が中断されたが、2026年2月に再開し、同年11月の単行本5巻をもって完結した。作画は柚木涼太。原作者書き下ろしのオリジナルストーリー。",
+        "fanRecommendations": [
+          {
+            "title": "マギアレコード 魔法少女まどか☆マギカ外伝",
+            "votes": 10,
+            "averageScore": 66,
+            "seasonYear": 2020,
+            "format": "TV"
+          },
+          {
+            "title": "死亡遊戯で飯を食う。",
+            "votes": 3,
+            "averageScore": 71,
+            "seasonYear": 2026,
+            "format": "TV"
+          },
+          {
+            "title": "異修羅",
+            "votes": 1,
+            "averageScore": 65,
+            "seasonYear": 2024,
+            "format": "TV"
+          }
+        ],
+        "fetchedAt": "2026-12-26T21:56:20.145Z"
       }
     },
     "〈物語〉シリズオフ&モンスタシズン業物語かれんオウガ": {
@@ -8764,7 +9201,25 @@
           "notableRankings": [],
           "niconicoTopEpisodes": []
         },
-        "fetchedAt": "2026-12-26T21:35:16.338Z"
+        "officialVideos": [
+          {
+            "videoId": "t_SuSzu3A08",
+            "title": "『業物語 かれんオウガ』 第1弾PV｜〈物語〉シリーズ オフ&モンスターシーズン",
+            "channelName": "アニプレックス チャンネル",
+            "seasonLabel": "〈物語〉シリーズ オフ&モンスターシーズン 業物語 かれんオウガ"
+          },
+          {
+            "videoId": "LfbSFeWG9NY",
+            "title": "『〈物語〉シリーズ オフ＆モンスターシーズン』愚物語＆撫物語 PV",
+            "channelName": "アニプレックス チャンネル",
+            "seasonLabel": null
+          }
+        ],
+        "glossaryTerms": [],
+        "productionNotesRaw": null,
+        "sourceBibliographySummary": null,
+        "fanRecommendations": [],
+        "fetchedAt": "2026-12-26T21:56:20.145Z"
       }
     },
     "てつりょmeetwith鉄道むすめ": {
@@ -8883,8 +9338,8 @@
             {
               "contentId": "so46885780",
               "episodeLabel": "第1話「どんなところに、行こうかな?」",
-              "viewCounter": 83254,
-              "commentCounter": 15475,
+              "viewCounter": 83337,
+              "commentCounter": 15477,
               "likeCounter": 1362,
               "commentRatioPct": 18.6,
               "watchUrl": "https://www.nicovideo.jp/watch/so46885780"
@@ -8892,24 +9347,65 @@
             {
               "contentId": "so46995778",
               "episodeLabel": "第5話「気まずいままは、いやだから。」",
-              "viewCounter": 40920,
+              "viewCounter": 40943,
               "commentCounter": 12094,
               "likeCounter": 826,
-              "commentRatioPct": 29.6,
+              "commentRatioPct": 29.5,
               "watchUrl": "https://www.nicovideo.jp/watch/so46995778"
             },
             {
               "contentId": "so46920542",
               "episodeLabel": "第2話「てつりょー会って、なんですか?」",
-              "viewCounter": 47625,
-              "commentCounter": 12092,
-              "likeCounter": 840,
+              "viewCounter": 47648,
+              "commentCounter": 12093,
+              "likeCounter": 841,
               "commentRatioPct": 25.4,
               "watchUrl": "https://www.nicovideo.jp/watch/so46920542"
             }
           ]
         },
-        "fetchedAt": "2026-12-26T21:35:16.338Z"
+        "officialVideos": [
+          {
+            "videoId": "GixEiC7k9_4",
+            "title": "【てつりょー！】TVアニメ『てつりょー！meet with 鉄道むすめ』PV第2弾",
+            "channelName": "ぽにきゃん-Anime PONY CANYON",
+            "seasonLabel": "てつりょー！meet with 鉄道むすめ"
+          }
+        ],
+        "glossaryTerms": [],
+        "productionNotesRaw": null,
+        "sourceBibliographySummary": null,
+        "fanRecommendations": [
+          {
+            "title": "ざつ旅-That's Journey-",
+            "votes": 22,
+            "averageScore": 67,
+            "seasonYear": 2025,
+            "format": "TV"
+          },
+          {
+            "title": "日々は過ぎれど飯うまし",
+            "votes": 16,
+            "averageScore": 77,
+            "seasonYear": 2025,
+            "format": "TV"
+          },
+          {
+            "title": "ゆるキャン△",
+            "votes": 8,
+            "averageScore": 81,
+            "seasonYear": 2018,
+            "format": "TV"
+          },
+          {
+            "title": "mono",
+            "votes": 8,
+            "averageScore": 76,
+            "seasonYear": 2025,
+            "format": "TV"
+          }
+        ],
+        "fetchedAt": "2026-12-26T21:56:20.145Z"
       }
     },
     "マジカル★エクスプロラ": {
@@ -9053,9 +9549,9 @@
             {
               "contentId": "so46865646",
               "episodeLabel": "第1話「エロゲの友人キャラに転生したけど、ゲーム知識使って自由に生きる」",
-              "viewCounter": 170060,
-              "commentCounter": 11764,
-              "likeCounter": 1331,
+              "viewCounter": 170966,
+              "commentCounter": 11765,
+              "likeCounter": 1332,
               "commentRatioPct": 6.9,
               "watchUrl": "https://www.nicovideo.jp/watch/so46865646"
             },
@@ -9079,7 +9575,71 @@
             }
           ]
         },
-        "fetchedAt": "2026-12-26T21:35:16.338Z"
+        "officialVideos": [
+          {
+            "videoId": "XqrBfyUNYZs",
+            "title": "TVアニメ「マジカル★エクスプローラー」第2弾PV | 2026年10月3日(土)24:00より放送開始！！",
+            "channelName": "アニプレックス チャンネル",
+            "seasonLabel": "マジカル★エクスプローラー　エロゲの友人キャラに転生したけど、ゲーム知識使って自由に生きる"
+          },
+          {
+            "videoId": "rMWDXrCP1-U",
+            "title": "TVアニメ「マジカル★エクスプローラー」第13話 | 美少女ゲームあるあるWEB予告（ナレーション：レイザーラモンRG）",
+            "channelName": "アニプレックス チャンネル",
+            "seasonLabel": null
+          }
+        ],
+        "glossaryTerms": [
+          {
+            "term": "ツクヨミ魔法学園",
+            "description": "国が出資している魔法教育機関。国内外から数多くのエリートが入学してくる超エリート学園。"
+          },
+          {
+            "term": "三会",
+            "description": "学園内で大きな権力を持つ生徒会、風紀会、式部会の総称。会員は実力者揃いで、入会できるのはごく一部のエリートだけである。"
+          },
+          {
+            "term": "生徒会",
+            "description": "学園祭や魔法大会等のイベントを計画実行する組織。生徒たちの模範となっている。"
+          },
+          {
+            "term": "風紀会",
+            "description": "学園内の風紀を守るために活動している組織。暴力的問題があった際には、主に風紀会が動き、解決に導く。"
+          }
+        ],
+        "productionNotesRaw": "エロゲ（美少女ゲーム）がテーマのひとつとなっており、主人公が美少女ゲームのキャラクターとして転生する。2020年7月22日には、美少女ゲーム『Nursery Rhyme -ナーサリィ☆ライム-』の主題歌である楽曲「true my heart」とのコラボレーションPVが公開された。",
+        "sourceBibliographySummary": "入栖（著）・神奈月昇（イラスト）、KADOKAWA〈角川スニーカー文庫〉、既刊15巻（2026年12月1日現在）\n入栖（原作）・神奈月昇（キャラクター原案）・緋賀ゆかり（漫画） 『マジカル★エクスプローラー エロゲの友人キャラに転生したけど、ゲーム知識使って自由に生きる』 KADOKAWA〈角川コミックス・エース〉、既刊4巻（2026年10月2日現在）",
+        "fanRecommendations": [
+          {
+            "title": "乙女ゲー世界はモブに厳しい世界です",
+            "votes": 40,
+            "averageScore": 71,
+            "seasonYear": 2022,
+            "format": "TV"
+          },
+          {
+            "title": "ハイスクールDxD",
+            "votes": 15,
+            "averageScore": 69,
+            "seasonYear": 2012,
+            "format": "TV"
+          },
+          {
+            "title": "金装のヴェルメイユ～崖っぷち魔術師は最強の厄災と魔法世界を突き進む～",
+            "votes": 11,
+            "averageScore": 67,
+            "seasonYear": 2022,
+            "format": "TV"
+          },
+          {
+            "title": "目覚めたら最強装備と宇宙船持ちだったので、一戸建て目指して傭兵として自由に生きたい",
+            "votes": 9,
+            "averageScore": 68,
+            "seasonYear": 2026,
+            "format": "TV"
+          }
+        ],
+        "fetchedAt": "2026-12-26T21:56:20.145Z"
       }
     },
     "劇場版ソドアトオンラインプログレッシブ冥き夕闇のスケルツォ": {

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T21:37:05.918Z",
+  "updatedAt": "2026-12-26T21:58:10.582Z",
   "sources": [
     {
       "sourceId": "official-gnews",
@@ -96,6 +96,15 @@
       "sourceId": "note-pokeka",
       "sourceName": "note (#ポケカ)",
       "sourceCategory": "community",
+      "title": "PSA鑑定を1枚だけ出すと総額7,430円｜鑑定料4,980円のほかにかかる2つの費用",
+      "link": "https://note.com/pokeka_soba_memo/n/n8627fbe87c2d",
+      "publishedAt": "2026-12-26T21:36:22.000Z",
+      "summary": "前回は未開封BOXの買取価格の差を記録しました。今回は予告通り、PSA鑑定を1枚だけ出す場合の総額を、最新の料金表で計算します。 結論から言うと、鑑定料だけ見て予算を組むと足りません。 1枚だけ出す場合の内訳 続きをみる"
+    },
+    {
+      "sourceId": "note-pokeka",
+      "sourceName": "note (#ポケカ)",
+      "sourceCategory": "community",
       "title": "【メガリザードンで残り3枚を取り切る】Xの一撃とYの狙撃を使い分ける3つの詰め方｜最新環境対応",
       "link": "https://note.com/kaede_pokemon/n/n71eb00b2dd00",
       "publishedAt": "2026-12-26T18:29:08.000Z",
@@ -127,15 +136,6 @@
       "link": "https://note.com/kaede_pokemon/n/nce96bf0e711f",
       "publishedAt": "2026-12-26T18:28:23.000Z",
       "summary": "必要な打点だけを出して、次の攻撃につなげる メガリザードンXexで360ダメージを出して相手を倒したものの、次のターンに炎エネルギーが足りなくなってしまった。メガリザードンYexで280ダメージを与えたものの、相手のHPが10だけ残ってしまった。メガガルーラexのコインに期待し…"
-    },
-    {
-      "sourceId": "note-pokeka",
-      "sourceName": "note (#ポケカ)",
-      "sourceCategory": "community",
-      "title": "【メガリザードンでベンチを埋め切らない】次の攻撃役を残す3つの空き枠判断｜最新環境対応",
-      "link": "https://note.com/kaede_pokemon/n/nc38d4c3f0978",
-      "publishedAt": "2026-12-26T18:28:09.000Z",
-      "summary": "ベンチの最後の1枠が、次のターンの攻撃を決める メガリザードンデッキを使っていて、手札にファイアローexがあるのにベンチに出せない、メガリザードンが倒されたあとに進化元が残っていない、オドリドリexはいるのにエネルギーをつけたいポケモンがいない。このような経験はありませんか。ど…"
     },
     {
       "sourceId": "pokecabook",
