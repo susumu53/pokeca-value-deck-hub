@@ -1,6 +1,17 @@
 {
   "records": [
     {
+      "publishedAt": "2026-12-26T16:51:04.513Z",
+      "asOfDateJst": "2026-12-27",
+      "articleType": "deck-cost-analysis",
+      "dedupeKey": "2026-12-27:evening:deck-cost-analysis",
+      "title": "【デッキ構築予算比較】環境最強6デッキの最新作成費用｜最安パーツ＆直近大会メタ",
+      "categoryName": "ポケモン",
+      "postId": "18542816",
+      "postUrl": "https://pokmon.doorblog.jp/archives/18542816.html",
+      "publishMode": "publish"
+    },
+    {
       "publishedAt": "2026-12-26T12:36:03.011Z",
       "asOfDateJst": "2026-12-26",
       "articleType": "anime-composite-ranking",
