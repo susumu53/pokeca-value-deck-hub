@@ -110,3 +110,21 @@ export interface EditorialContext {
   newsHeadlines?: string[];
   streamerTopics?: string[];
 }
+
+export interface SpotlightDeepPoint {
+  heading: string;
+  body: string;
+}
+
+export interface SpotlightDeepDiveCommentary {
+  leadParagraph: string;
+  storyOverview: string;
+  deepPoints: SpotlightDeepPoint[];
+  characterFocus: string;
+  watchingGuide: string;
+  recommendedAudience: string;
+  analystInsight: string;
+  riskNote: string;
+  generatedBy: 'gemini' | 'rule-based';
+  model?: string;
+}

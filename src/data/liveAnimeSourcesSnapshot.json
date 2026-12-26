@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-26T20:34:41.983Z",
+  "fetchedAt": "2026-12-26T21:00:08.246Z",
   "annict": {
     "status": "skipped-no-token",
     "season": "2026-autumn",
@@ -338,17 +338,8 @@
   },
   "syoboi": {
     "status": "ok",
-    "fetchedAt": "2026-12-26T20:34:41.983Z",
+    "fetchedAt": "2026-12-26T21:00:08.246Z",
     "todayTomorrow": [
-      {
-        "title": "<物語>シリーズ セカンドシーズン",
-        "subTitle": "#1 猫物語(白) つばさタイガー 其ノ壹 / #2 猫物語(白) つばさタイガー 其ノ貳 / #3 猫物語(白) つばさタイガー 其ノ參 / #4 猫物語(白) つばさタイガー 其ノ肆 / #5 猫物語(白) つばさタイガー 其ノ伍 / #6 総集篇I / #7 傾物語 まよいキョンシー 其ノ壹 / #8 傾物語 まよいキョンシー 其ノ貳 / #9 傾物語 まよいキョンシー 其ノ參 / #10 傾物語 まよいキョンシー 其ノ肆 / #11 総集篇II / #12 囮物語 なでこメドゥーサ 其ノ壹 / #13 囮物語 なでこメドゥーサ 其ノ貳 / #14 囮物語 なでこメドゥーサ 其ノ參 / #15 囮物語 なでこメドゥーサ 其ノ肆 / #16 総集篇III",
-        "channelName": "ABEMA特設その他",
-        "startAtIso": "1798290000+09:00",
-        "endAtIso": "1798318800+09:00",
-        "flagLabel": "新番組",
-        "url": "http://www.monogatari-series.com/2ndseason/"
-      },
       {
         "title": "義風堂々!! 兼続と慶次",
         "subTitle": "#1 兼続と慶次 / #2 兼続の義 / #3 慶次の義 / #4 佐渡上陸 / #5 佐渡攻め / #6 上杉の義 / #7 月に語る真実 / #8 いくさ人の風 / #9 傾奇者 与六！ / #10 薄雲の傾き / #11 天下人との謁見 / #12 心の儘に… / #13 いくさ人と兵法家 / #14 漢たちの酒語り / #15 大谷吉継の仁 / #16 笛の軍師 / #17 井伊の赤鬼 / #18 伊達の死装束 / #19 動き出した忍 / #20 魔物 / #21 滅亡と絆 / #22 菩薩像の在処 / #23 武士の死に場所 / #24 いざ、高野山へ！ / #25 語れども尽きぬは漢の物語",
@@ -411,16 +402,6 @@
         "endAtIso": "1798335000+09:00",
         "flagLabel": "注意",
         "url": "https://saijonoosewa-anime.com/"
-      },
-      {
-        "title": "アン・シャーリー",
-        "subTitle": "素晴らしいことが起こると思うと、あたし想像の翼に乗って飛び上がるの",
-        "channelName": "フジテレビ",
-        "startAtIso": "1798315800+09:00",
-        "endAtIso": "1798317600+09:00",
-        "episodeNumber": "13",
-        "flagLabel": "再放送",
-        "url": "https://anime-ann-e.jp/"
       },
       {
         "title": "<物語>シリーズ セカンドシーズン",
@@ -655,6 +636,24 @@
         "startAtIso": "1798333200+09:00",
         "endAtIso": "1798334700+09:00",
         "flagLabel": "再放送"
+      },
+      {
+        "title": "野生のラスボスが現れた！(第2期)",
+        "subTitle": "#13 機動王都ブルートガングが現れた！ / #14 暴走するスコルピウスが現れた！ / #15 空飛ぶイケメンが現れた！ / #16 鍛冶王ミザールが現れた！ / #17 狩猟祭の参加者達が現れた！ / #18 十二星天サジタリウスが現れた！ / #19 七曜のメルクリウスが現れた！ / #20 『魔物』が現れた！ / #21 吸血姫ベネトナシュが現れた！ / #22 女神の手駒が現れた！ / #23 ルファス・マファールが顕現(あらわ)れた！ / #24 そして女神打倒の新たなる旅に出るのだった！",
+        "channelName": "異世界ファンタジー",
+        "startAtIso": "1798333200+09:00",
+        "endAtIso": "1798354800+09:00",
+        "flagLabel": "注意",
+        "url": "https://www.lastboss-anime.com/"
+      },
+      {
+        "title": "銀魂",
+        "subTitle": "#19 海の水がなぜしょっぱいかだと？オメーら都会人が泳ぎながら用足してくからだろーがァァ!! / #20 ベルトコンベアには気をつけろ / #21 男ならとりあえずカジキ！／扇風機つけっぱなしで寝ちゃうとお腹こわしちゃうから気を付けて / #22 結婚とは勘違いを一生涯し続けることだ / #23 困った時は笑っとけ笑っとけ / #24 カワイイ顔には必ず何かが隠れてる",
+        "channelName": "なつかしアニメ00's",
+        "startAtIso": "1798333200+09:00",
+        "endAtIso": "1798344000+09:00",
+        "flagLabel": "注意",
+        "url": "http://www.j-gintama.com/"
       }
     ],
     "highlights7Days": []
@@ -1441,7 +1440,7 @@
         "englishTitle": "Cyberpunk: Edgerunners 2",
         "averageScore": 82,
         "popularity": 138850,
-        "trending": 51,
+        "trending": 49,
         "episodes": 10,
         "format": "ONA",
         "status": "FINISHED",
@@ -1458,7 +1457,7 @@
         "englishTitle": "The Apothecary Diaries Season 3",
         "averageScore": 84,
         "popularity": 128513,
-        "trending": 148,
+        "trending": 159,
         "episodes": 12,
         "format": "TV",
         "status": "FINISHED",
@@ -1475,7 +1474,7 @@
         "englishTitle": "Black Clover Season 2",
         "averageScore": 88,
         "popularity": 123997,
-        "trending": 993,
+        "trending": 888,
         "episodes": 13,
         "format": "TV",
         "status": "FINISHED",
@@ -1492,7 +1491,7 @@
         "englishTitle": "Overgeared",
         "averageScore": 80,
         "popularity": 98017,
-        "trending": 125,
+        "trending": 117,
         "episodes": 12,
         "format": "ONA",
         "status": "FINISHED",
@@ -1526,7 +1525,7 @@
         "englishTitle": "Even the Student Council Has Its Holes!",
         "averageScore": 75,
         "popularity": 68632,
-        "trending": 615,
+        "trending": 589,
         "episodes": 12,
         "format": "TV",
         "status": "FINISHED",
@@ -1543,7 +1542,7 @@
         "englishTitle": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
         "averageScore": 74,
         "popularity": 66931,
-        "trending": 133,
+        "trending": 118,
         "episodes": 12,
         "format": "TV",
         "status": "FINISHED",
@@ -1560,7 +1559,7 @@
         "englishTitle": "Fool Night",
         "averageScore": 82,
         "popularity": 65619,
-        "trending": 95,
+        "trending": 92,
         "episodes": 12,
         "format": "ONA",
         "status": "FINISHED",
@@ -1577,7 +1576,7 @@
         "englishTitle": "Reincarnated as a Sword Season 2",
         "averageScore": 75,
         "popularity": 61942,
-        "trending": 39,
+        "trending": 37,
         "episodes": 12,
         "format": "ONA",
         "status": "FINISHED",
@@ -1594,7 +1593,7 @@
         "englishTitle": "Blue Box Season 2",
         "averageScore": 83,
         "popularity": 59698,
-        "trending": 62,
+        "trending": 55,
         "episodes": 12,
         "format": "TV",
         "status": "RELEASING",
@@ -1628,7 +1627,7 @@
         "englishTitle": "The Ramparts of Ice Season 2",
         "averageScore": 86,
         "popularity": 49647,
-        "trending": 187,
+        "trending": 203,
         "episodes": 13,
         "format": "TV",
         "status": "FINISHED",
@@ -1678,7 +1677,7 @@
         "englishTitle": "Tokyo Revengers: War of the Three Titans Arc",
         "averageScore": 77,
         "popularity": 44984,
-        "trending": 166,
+        "trending": 115,
         "episodes": 13,
         "format": "TV",
         "status": "FINISHED",
@@ -1695,7 +1694,7 @@
         "englishTitle": "Hello, I am a Witch and my Crush Wants me to Make a Love Potion!",
         "averageScore": 79,
         "popularity": 44015,
-        "trending": 56,
+        "trending": 49,
         "episodes": 12,
         "format": "TV",
         "status": "FINISHED",
@@ -1780,7 +1779,7 @@
         "englishTitle": "I'm Dating a Dark Summoner",
         "averageScore": 66,
         "popularity": 37440,
-        "trending": 25,
+        "trending": 24,
         "episodes": 12,
         "format": "TV_SHORT",
         "status": "FINISHED",
@@ -1916,7 +1915,7 @@
         "englishTitle": "A Wild Last Boss Appeared! Season 2",
         "averageScore": 76,
         "popularity": 29789,
-        "trending": 20,
+        "trending": 28,
         "episodes": 12,
         "format": "ONA",
         "status": "FINISHED",
@@ -1984,7 +1983,7 @@
         "englishTitle": "The Cold Sato-san is Only Sweet to Me",
         "averageScore": 65,
         "popularity": 28479,
-        "trending": 24,
+        "trending": 29,
         "episodes": 12,
         "format": "TV",
         "status": "FINISHED",
@@ -2137,7 +2136,7 @@
         "englishTitle": "A Certain Dark Item",
         "averageScore": 70,
         "popularity": 20681,
-        "trending": 59,
+        "trending": 64,
         "episodes": 11,
         "format": "TV",
         "status": "FINISHED",
@@ -2154,7 +2153,7 @@
         "englishTitle": "GROTESQQQUE",
         "averageScore": 74,
         "popularity": 20321,
-        "trending": 45,
+        "trending": 54,
         "episodes": 3,
         "format": "MOVIE",
         "status": "FINISHED",
@@ -2171,7 +2170,7 @@
         "englishTitle": "Chitose Is in the Ramune Bottle 2nd Cour",
         "averageScore": 78,
         "popularity": 19700,
-        "trending": 14,
+        "trending": 18,
         "episodes": 11,
         "format": "TV",
         "status": "FINISHED",
@@ -2307,7 +2306,7 @@
         "englishTitle": "My Happy Marriage Special Episodes",
         "averageScore": 75,
         "popularity": 13520,
-        "trending": 5,
+        "trending": 2,
         "episodes": 3,
         "format": "SPECIAL",
         "status": "FINISHED",
@@ -2442,10 +2441,10 @@
         "englishTitle": "HORROR COLLECTOR",
         "averageScore": 52,
         "popularity": 8465,
-        "trending": 61,
+        "trending": 44,
         "episodes": 12,
         "format": "TV",
-        "status": "RELEASING",
+        "status": "FINISHED",
         "season": "FALL",
         "seasonYear": 2026,
         "officialSiteUrl": "https://www.nhk-character.com/chara/kyoufucollector",
@@ -2526,7 +2525,7 @@
         "englishTitle": "VERTEX FORCE",
         "averageScore": 54,
         "popularity": 5668,
-        "trending": 0,
+        "trending": 3,
         "episodes": 12,
         "format": "TV",
         "status": "FINISHED",
@@ -2625,7 +2624,7 @@
         "englishTitle": "ONE PIECE",
         "averageScore": 87,
         "popularity": 780356,
-        "trending": 171,
+        "trending": 173,
         "episodes": null,
         "format": "TV",
         "status": "RELEASING",
@@ -2769,6 +2768,22 @@
         "officialSiteUrl": "https://www.konami.com/yugioh/thechronicles/ja/",
         "studioName": "KONAMI animation",
         "trailerYoutubeId": "lMZsDhwGi7o"
+      },
+      {
+        "id": 218938,
+        "nativeTitle": "ホタルの嫁入り ちょいたし",
+        "romajiTitle": "Hotaru no Yomeiri: Choitashi",
+        "averageScore": 65,
+        "popularity": 545,
+        "trending": 2,
+        "episodes": null,
+        "format": "ONA",
+        "status": "RELEASING",
+        "season": "FALL",
+        "seasonYear": 2026,
+        "officialSiteUrl": null,
+        "studioName": "NOKID",
+        "trailerYoutubeId": "A2ZuZt01_Po"
       }
     ]
   },
@@ -2781,7 +2796,7 @@
         "channelTitle": "アニプレックス チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T16:00:11+00:00",
-        "fetchedAt": "2026-12-26T20:34:41.983Z",
+        "fetchedAt": "2026-12-26T21:00:08.246Z",
         "matchedTitle": "生徒会にも穴はある!"
       },
       {
@@ -2790,7 +2805,7 @@
         "channelTitle": "アニプレックス チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T15:59:26+00:00",
-        "fetchedAt": "2026-12-26T20:34:41.983Z",
+        "fetchedAt": "2026-12-26T21:00:08.246Z",
         "matchedTitle": "生徒会にも穴はある!"
       },
       {
@@ -2799,7 +2814,7 @@
         "channelTitle": "ジャンプチャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T11:00:11+00:00",
-        "fetchedAt": "2026-12-26T20:34:41.983Z",
+        "fetchedAt": "2026-12-26T21:00:08.246Z",
         "matchedTitle": "テニスの王子様"
       },
       {
@@ -2808,7 +2823,7 @@
         "channelTitle": "KADOKAWAanime",
         "viewCount": null,
         "publishedAt": "2026-12-26T09:00:37+00:00",
-        "fetchedAt": "2026-12-26T20:34:41.983Z",
+        "fetchedAt": "2026-12-26T21:00:08.246Z",
         "matchedTitle": "世界最高の暗殺者、異世界貴族に転生する Season2"
       },
       {
@@ -2817,7 +2832,7 @@
         "channelTitle": "アニプレックス チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T09:00:36+00:00",
-        "fetchedAt": "2026-12-26T20:34:41.983Z",
+        "fetchedAt": "2026-12-26T21:00:08.246Z",
         "matchedTitle": "帰還者の魔法は特別です"
       },
       {
@@ -2826,7 +2841,7 @@
         "channelTitle": "KADOKAWAanime",
         "viewCount": null,
         "publishedAt": "2026-12-26T09:00:33+00:00",
-        "fetchedAt": "2026-12-26T20:34:41.983Z",
+        "fetchedAt": "2026-12-26T21:00:08.246Z",
         "matchedTitle": "世界最高の暗殺者、異世界貴族に転生する Season2"
       },
       {
@@ -2835,7 +2850,7 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T09:00:30+00:00",
-        "fetchedAt": "2026-12-26T20:34:41.983Z",
+        "fetchedAt": "2026-12-26T21:00:08.246Z",
         "matchedTitle": "僕のヒーローアカデミア"
       },
       {
@@ -2844,7 +2859,7 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T09:00:28+00:00",
-        "fetchedAt": "2026-12-26T20:34:41.983Z",
+        "fetchedAt": "2026-12-26T21:00:08.246Z",
         "matchedTitle": "ファントムバスターズ"
       },
       {
@@ -2853,7 +2868,7 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T09:00:22+00:00",
-        "fetchedAt": "2026-12-26T20:34:41.983Z"
+        "fetchedAt": "2026-12-26T21:00:08.246Z"
       },
       {
         "videoId": "Y3MkMuGelgQ",
@@ -2861,7 +2876,7 @@
         "channelTitle": "ぽにきゃん-Anime PONY CANYON",
         "viewCount": null,
         "publishedAt": "2026-12-26T06:00:28+00:00",
-        "fetchedAt": "2026-12-26T20:34:41.983Z"
+        "fetchedAt": "2026-12-26T21:00:08.246Z"
       },
       {
         "videoId": "eWzsQL1y7HA",
@@ -2869,7 +2884,7 @@
         "channelTitle": "ぽにきゃん-Anime PONY CANYON",
         "viewCount": null,
         "publishedAt": "2026-12-26T06:00:27+00:00",
-        "fetchedAt": "2026-12-26T20:34:41.983Z"
+        "fetchedAt": "2026-12-26T21:00:08.246Z"
       },
       {
         "videoId": "bo1_6riKBII",
@@ -2877,7 +2892,7 @@
         "channelTitle": "KADOKAWAanime",
         "viewCount": null,
         "publishedAt": "2026-12-26T03:00:26+00:00",
-        "fetchedAt": "2026-12-26T20:34:41.983Z",
+        "fetchedAt": "2026-12-26T21:00:08.246Z",
         "matchedTitle": "弱気MAX令嬢なのに、辣腕婚約者様の賭けに乗ってしまった"
       },
       {
@@ -2886,7 +2901,7 @@
         "channelTitle": "アニプレックス チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T03:00:11+00:00",
-        "fetchedAt": "2026-12-26T20:34:41.983Z",
+        "fetchedAt": "2026-12-26T21:00:08.246Z",
         "matchedTitle": "バーテックスフォース"
       },
       {
@@ -2895,7 +2910,7 @@
         "channelTitle": "アニプレックス チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T00:00:27+00:00",
-        "fetchedAt": "2026-12-26T20:34:41.983Z",
+        "fetchedAt": "2026-12-26T21:00:08.246Z",
         "matchedTitle": "バーテックスフォース"
       },
       {
@@ -2904,7 +2919,7 @@
         "channelTitle": "アニプレックス チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T13:00:03+00:00",
-        "fetchedAt": "2026-12-26T20:34:41.983Z",
+        "fetchedAt": "2026-12-26T21:00:08.246Z",
         "matchedTitle": "バーテックスフォース"
       },
       {
@@ -2913,7 +2928,7 @@
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T12:00:21+00:00",
-        "fetchedAt": "2026-12-26T20:34:41.983Z"
+        "fetchedAt": "2026-12-26T21:00:08.246Z"
       },
       {
         "videoId": "ucd6ao6jtXU",
@@ -2930,7 +2945,7 @@
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T11:00:33+00:00",
-        "fetchedAt": "2026-12-26T20:34:41.983Z"
+        "fetchedAt": "2026-12-26T21:00:08.246Z"
       },
       {
         "videoId": "-5M7W2-xibM",
@@ -2938,7 +2953,7 @@
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T11:00:30+00:00",
-        "fetchedAt": "2026-12-26T20:34:41.983Z",
+        "fetchedAt": "2026-12-26T21:00:08.246Z",
         "matchedTitle": "地雷なんですか?地原さん"
       },
       {
@@ -2974,7 +2989,7 @@
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T11:00:09+00:00",
-        "fetchedAt": "2026-12-26T20:34:41.983Z"
+        "fetchedAt": "2026-12-26T21:00:08.246Z"
       },
       {
         "videoId": "I2X_A0okLMs",
@@ -2982,7 +2997,7 @@
         "channelTitle": "ジャンプチャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T11:00:07+00:00",
-        "fetchedAt": "2026-12-26T20:34:41.983Z",
+        "fetchedAt": "2026-12-26T21:00:08.246Z",
         "matchedTitle": "HUNTER×HUNTER"
       },
       {
@@ -2991,7 +3006,7 @@
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T11:00:06+00:00",
-        "fetchedAt": "2026-12-26T20:34:41.983Z"
+        "fetchedAt": "2026-12-26T21:00:08.246Z"
       },
       {
         "videoId": "I8NVOkFLJnw",
@@ -2999,7 +3014,7 @@
         "channelTitle": "KADOKAWAanime",
         "viewCount": null,
         "publishedAt": "2026-12-25T10:45:22+00:00",
-        "fetchedAt": "2026-12-26T20:34:41.983Z",
+        "fetchedAt": "2026-12-26T21:00:08.246Z",
         "matchedTitle": "死亡遊戯で飯を食う。"
       },
       {
@@ -3017,7 +3032,7 @@
         "channelTitle": "KADOKAWAanime",
         "viewCount": null,
         "publishedAt": "2026-12-25T10:00:20+00:00",
-        "fetchedAt": "2026-12-26T20:34:41.983Z",
+        "fetchedAt": "2026-12-26T21:00:08.246Z",
         "matchedTitle": "千歳くんはラムネ瓶のなか"
       },
       {
@@ -3062,7 +3077,7 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T09:00:23+00:00",
-        "fetchedAt": "2026-12-26T20:34:41.983Z",
+        "fetchedAt": "2026-12-26T21:00:08.246Z",
         "matchedTitle": "ファントムバスターズ"
       },
       {
@@ -3079,7 +3094,7 @@
         "channelTitle": "KADOKAWAanime",
         "viewCount": null,
         "publishedAt": "2026-12-25T09:00:12+00:00",
-        "fetchedAt": "2026-12-26T20:34:41.983Z",
+        "fetchedAt": "2026-12-26T21:00:08.246Z",
         "matchedTitle": "茉莉花官吏伝"
       },
       {
@@ -3097,7 +3112,7 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T09:00:03+00:00",
-        "fetchedAt": "2026-12-26T20:34:41.983Z",
+        "fetchedAt": "2026-12-26T21:00:08.246Z",
         "matchedTitle": "薬屋のひとりごと"
       },
       {
@@ -3115,7 +3130,7 @@
         "channelTitle": "ぽにきゃん-Anime PONY CANYON",
         "viewCount": null,
         "publishedAt": "2026-12-25T06:00:24+00:00",
-        "fetchedAt": "2026-12-26T20:34:41.983Z"
+        "fetchedAt": "2026-12-26T21:00:08.246Z"
       },
       {
         "videoId": "Z_TCIlhOtZ4",
@@ -3123,7 +3138,7 @@
         "channelTitle": "ぽにきゃん-Anime PONY CANYON",
         "viewCount": null,
         "publishedAt": "2026-12-25T06:00:01+00:00",
-        "fetchedAt": "2026-12-26T20:34:41.983Z"
+        "fetchedAt": "2026-12-26T21:00:08.246Z"
       },
       {
         "videoId": "8_ep1gseZgQ",
@@ -3140,7 +3155,7 @@
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T03:44:05+00:00",
-        "fetchedAt": "2026-12-26T20:34:41.983Z",
+        "fetchedAt": "2026-12-26T21:00:08.246Z",
         "matchedTitle": "地雷なんですか?地原さん"
       },
       {
@@ -3149,7 +3164,7 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T03:43:25+00:00",
-        "fetchedAt": "2026-12-26T20:34:41.983Z"
+        "fetchedAt": "2026-12-26T21:00:08.246Z"
       },
       {
         "videoId": "bCXgpEZl98Y",
@@ -3235,7 +3250,7 @@
         "channelTitle": "ジャンプチャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-24T11:00:09+00:00",
-        "fetchedAt": "2026-12-26T20:34:41.983Z",
+        "fetchedAt": "2026-12-26T21:00:08.246Z",
         "matchedTitle": "アイシールド21"
       },
       {
@@ -3244,7 +3259,7 @@
         "channelTitle": "ジャンプチャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-24T11:00:07+00:00",
-        "fetchedAt": "2026-12-26T20:34:41.983Z",
+        "fetchedAt": "2026-12-26T21:00:08.246Z",
         "matchedTitle": "呪術廻戦"
       },
       {
@@ -3324,6 +3339,82 @@
         "title": "TVアニメ『チー付与』メインPV",
         "channelName": "SHOCHIKU animeチャンネル【公式】",
         "verifiedAt": "2026-12-26T20:01:01.150Z"
+      },
+      "dossier": {
+        "storyPremise": "大陸ビッグ5と評される冒険者ギルド「王獣の牙」で武器を強化する付与魔術士のレイン・ガーランドはある日、メンバー追放の流行に乗ったギルドマスターから一方的に解雇される。怒ったレインはギルドの武器に付与した強化ポイントを全て回収し、自由になった解放感からのんびりやろうと別のギルドを探し、同じ街の小さなギルド「青の水晶」に入る。その直後のいざこざで付与した銅の剣を振った際、軽く振っただけで店前の石畳に強烈な穴を空けた。彼がポイントを付与した量は+10000と、通常では考えられないほどの強化付与の才能を持っていた。",
+        "styleAndBackground": null,
+        "sourceMaterialLabel": "漫画原作",
+        "studios": [
+          "P.A.WORKS"
+        ],
+        "mainStaff": [
+          "原作：業務用餅",
+          "監督：本間修",
+          "シリーズ構成：米内山陽子",
+          "キャラデザイン：清澤唯人"
+        ],
+        "characters": [
+          {
+            "name": "レイン・ガーランド",
+            "voiceActor": "山下大輝",
+            "role": "MAIN",
+            "description": "本作の主人公。付与魔術師。前向きであまり悩まない。王獣の牙をクビにされた後、青の水晶に入って冒険者として活動していく。当初は10000ものポイントを持っており、武器や防具にポイントを割り振って戦う。"
+          },
+          {
+            "name": "リリィ・フラムベル",
+            "voiceActor": "Lynn",
+            "role": "MAIN",
+            "description": "金髪の女性。小説版ではギルド・星帝の盾に所属している聖剣士。S級冒険者の実力者で、幼少の時からドラゴンを討伐するなど多くの実績を残してきた。レインの噂を聞き付与の依頼をしに行き、そこで縁ができレインと冒険に同行することが多くなる。"
+          },
+          {
+            "name": "マーガレット・エルス",
+            "voiceActor": "青山吉能",
+            "role": "MAIN",
+            "description": "星帝の盾に所属している女剣士。ツインテールが特徴。活発な性格のB級冒険者で、リリィのことを慕っている。漫画版ではデフォルメが三白眼の皮肉屋の性格になった。"
+          },
+          {
+            "name": "ミラベル",
+            "voiceActor": "富田美憂",
+            "role": "MAIN",
+            "description": "暗殺者。小柄。小説版ではマイペースな性格。元々別のギルドにいたが、レインを暗殺しようとして失敗し、流れで青の水晶に加入する。漫画版では暗殺者ギルドに加入している。クールな性格。依頼によりレインたちを暗殺しようとするが失敗。"
+          },
+          {
+            "name": "エルシー・ゾラ",
+            "voiceActor": "潘めぐみ",
+            "role": "SUPPORTING",
+            "description": null
+          },
+          {
+            "name": "ニーナ",
+            "voiceActor": "小原好美",
+            "role": "SUPPORTING",
+            "description": "ギルド・青の水晶の受付嬢。黒髪の長髪。小説版ではメインヒロイン。漫画版ではギルドで留守番をしていることが多くかなり出番が減り、ヒロインの座をリリィに譲っている。"
+          }
+        ],
+        "themeSongs": [
+          {
+            "type": "OP",
+            "title": "エンバートーチ",
+            "artist": "sumika"
+          },
+          {
+            "type": "ED",
+            "title": "ロールプレイングライフ",
+            "artist": "Luov"
+          }
+        ],
+        "seriesRelations": [
+          {
+            "relationType": "続編",
+            "title": "追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。　～俺は武器だけじゃなく、あらゆるものに『強化ポイント』を付与できるし、俺の意思でいつでも効果を解除できるけど、残った人たち大丈夫？～ 半グレ編",
+            "seasonYear": null,
+            "episodes": null
+          }
+        ],
+        "officialSiteUrl": "https://sh-anime.shochiku.co.jp/chiifuyo-anime/",
+        "netflixUrl": null,
+        "durationMinutes": 24,
+        "fetchedAt": "2026-12-26T21:00:08.246Z"
       }
     },
     "生徒会にも穴はある": {
@@ -3346,6 +3437,86 @@
         "title": "TVアニメ『生徒会にも穴はある！』最終話スペシャルED映像＜規制解除版＞｜EDテーマ：ナナヲアカリ「ぴ」",
         "channelName": "アニプレックス チャンネル",
         "verifiedAt": "2026-12-26T20:01:01.150Z"
+      },
+      "dossier": {
+        "storyPremise": "私立藤成学園の高等部1年生水之江梅は、文系科目は優秀な一方、理系科目が壊滅的で、「このままでは留年する」と断言されてしまう。内申点を稼ぐために生徒会に入るが、会長の古都吹寿子が率いる生徒会の面々はいずれも個性が爆発しており、梅は彼らに振り回される日々を送ることになる。",
+        "styleAndBackground": "ライターの古林恭によると、キャラクターによるドタバタ劇は単純な構造ではなく、コメディ回の後にシリアスな話が挿入されるなど、「背景が描かれることで、登場人物の生々しさや奥行きが増してくる」作品となっている。ラブコメが本作において大きな要素となっている。古林は本作について、登場人物による笑い、シリアスな背景、ラブコメが「ショートマンガであるぶん、煮詰まって濃くなっているのかもしれない」と評している。",
+        "sourceMaterialLabel": "漫画原作",
+        "studios": [
+          "Passione"
+        ],
+        "mainStaff": [
+          "原作：むちまろ",
+          "監督：龍輪直征",
+          "シリーズ構成：横谷昌宏",
+          "キャラデザイン：今村亮"
+        ],
+        "characters": [
+          {
+            "name": "水之江梅",
+            "reading": "みずのえ うめ",
+            "voiceActor": "坂田将吾",
+            "role": "MAIN",
+            "description": "本作の主人公。文系は優秀だが、理数系の成績は進級に響くほど壊滅的。高等部1年。生徒会書記にしてメンバー内のツッコミ役を担う常識人。一人暮らしのため、料理を含め家事スキルが高い。手芸部に所属している。古都吹 寿子（ことぶき ひさこ）"
+          },
+          {
+            "name": "古都吹寿子",
+            "reading": "ことぶき ひさこ",
+            "voiceActor": "白石晴香",
+            "role": "MAIN",
+            "description": "生徒会長。成績優秀でスポーツ万能。スタイルや性格は良いが、実はムッツリスケベ。高等部3年。かつて陸上部に所属していたことから、運動部の助っ人を頼まれることがある。男らしい口調が特徴的。"
+          },
+          {
+            "name": "陸奥こまろ",
+            "reading": "みちのく こまろ",
+            "voiceActor": "富田美憂",
+            "role": "MAIN",
+            "description": "生徒会庶務。小動物系な少女。高等部1年。常に眠たげな眼をしていて、さばさばした口調で話す。口数は少ない。数学が得意で、特待生に選ばれるほど。両親は既に死別しており、その時に引き取った敏深が実質親代わりとなっている。"
+          },
+          {
+            "name": "尾鳥綻",
+            "reading": "おとり たん",
+            "voiceActor": "河野ひより",
+            "role": "MAIN",
+            "description": "生徒会広報。美少年だが、生意気な性格。中等部3年。中等部ながら高等部の理数系を把握しており、広報としてのセンスもあるなど非常に優秀。"
+          },
+          {
+            "name": "照井有栖",
+            "reading": "てるい ありす",
+            "voiceActor": "石上静香",
+            "role": "MAIN",
+            "description": "生徒会会計。美人。判断力と行動力があるが、胸はない。高等部2年。一見するとおしとやかな性格だが、かつて中等部時代には裏番長だった噂があり、たんの度が過ぎた行動には鉄拳制裁を加えている。"
+          },
+          {
+            "name": "平塚敏深",
+            "reading": "ひらつか さとみ",
+            "voiceActor": "内山夕実",
+            "role": "MAIN",
+            "description": "梅の担任。ズボラな性格。ナイスバディな美女。喫煙者であり、火災報知器が取り付けられているにも関わらず平気でトイレ喫煙をしてびしょ濡れになったことがある。"
+          }
+        ],
+        "themeSongs": [
+          {
+            "type": "OP",
+            "title": "風の中は走るっきゃないっ！",
+            "artist": "三月のパンタシア"
+          },
+          {
+            "type": "ED",
+            "title": "ぴ",
+            "artist": "ナナヲアカリ"
+          },
+          {
+            "type": "挿入歌",
+            "title": "ミスト",
+            "artist": "こうき（小林ゆう）"
+          }
+        ],
+        "seriesRelations": [],
+        "officialSiteUrl": "https://nama-anaru.com/",
+        "netflixUrl": null,
+        "durationMinutes": 24,
+        "fetchedAt": "2026-12-26T21:00:08.246Z"
       }
     },
     "超巡超条先輩": {
@@ -3393,6 +3564,81 @@
         "title": "『#薬屋のひとりごと』第3期好評放送＆配信中✨",
         "channelName": "TOHO animation チャンネル",
         "verifiedAt": "2026-12-26T20:01:01.150Z"
+      },
+      "dossier": {
+        "storyPremise": "医師である養父を手伝って薬師として花街で働く少女・猫猫は、薬草採取に出かけた森で人攫いにあって、下女として売られてしまう。そこは2000人の官女と1000人の宦官を擁する、美しき瘴気渦巻く女の園「後宮」であった。後宮の年季が明けるまで目立たぬように勤めるつもりの猫猫だったが、「皇子の衰弱事件」の謎を解いたことから美形の宦官である壬氏の目に留まり、それ以降さまざまな事件の解決を手伝わされることとなる。皇帝の4人の妃の一人である玉葉妃は、猫猫を気に入って自分の毒見役として側に置くようになる。さらに、その活躍を知った皇帝から直々に、梨花妃の病気を治すよう命じられた猫猫は、化粧の「白粉の毒」を見抜いて回復させる。また園遊会では、青魚アレルギーの里樹妃の皿に鯖が入れられたことを発端に、里樹妃の毒殺が偶然にも防がれたことを見抜く。",
+        "styleAndBackground": "ライトノベル研究を行う山口直彦は猫猫をはじめ個性の強い人物が多く登場しており、加えて街並みの背景描写や作中に出てくる薬草の知識もかなり細かいことから綿密な下調べのもとで執筆されていることが窺えると評している。少女小説研究を行う嵯峨景子は読みやすさとは裏腹に極めて緻密な計算の元に物語が展開されており、その中でも区切りとなる第4巻は物語開始から猫猫が解決してきた謎の全てが繋がって驚きの展開となることから「シリーズ屈指のドラマチックさと面白さを誇る」と評している。",
+        "sourceMaterialLabel": "ライトノベル原作",
+        "studios": [
+          "OLM",
+          "TOHO animation STUDIO"
+        ],
+        "mainStaff": [
+          "監督：長沼範裕",
+          "シリーズ構成：長沼範裕",
+          "キャラデザイン：中谷友紀子"
+        ],
+        "characters": [
+          {
+            "name": "猫猫",
+            "reading": "マオマオ",
+            "voiceActor": "悠木碧",
+            "role": "MAIN",
+            "description": "本作の主人公。17歳→21歳。身長153センチ。養父とともに花街で薬師をしていたが、物語開始の3ヶ月前に薬草採取のために1人で外出した森で人攫いにあい、後宮務めの下級女官として売り飛ばされた。"
+          },
+          {
+            "name": "壬氏",
+            "reading": "ジンシ",
+            "voiceActor": "大塚剛央",
+            "role": "MAIN",
+            "description": "後宮の管理を担当する宦官。その容貌は大変美しく、「天女の微笑み」「花の顔（かんばせ）」などの形容詞で語られるとともに「性別が違えば国さえ傾ける」とも称され、下女はその姿を見れば顔を上気させ、蜂蜜の様といわれる甘い声をかけられれば…"
+          },
+          {
+            "name": "玉葉妃",
+            "voiceActor": "種﨑敦美",
+            "role": "SUPPORTING",
+            "description": null
+          },
+          {
+            "name": "梨花妃",
+            "voiceActor": "石川由依",
+            "role": "SUPPORTING",
+            "description": null
+          },
+          {
+            "name": "里樹妃",
+            "voiceActor": "木野日菜",
+            "role": "SUPPORTING",
+            "description": null
+          },
+          {
+            "name": "阿多",
+            "voiceActor": "甲斐田裕子",
+            "role": "SUPPORTING",
+            "description": null
+          }
+        ],
+        "themeSongs": [],
+        "seriesRelations": [
+          {
+            "relationType": "関連・劇場版",
+            "title": "猫猫のひとりごと",
+            "format": "ONA",
+            "seasonYear": 2023,
+            "episodes": 24
+          },
+          {
+            "relationType": "続編",
+            "title": "薬屋のひとりごと 第2期",
+            "format": "TV",
+            "seasonYear": 2025,
+            "episodes": 24
+          }
+        ],
+        "officialSiteUrl": "https://kusuriyanohitorigoto.jp/season1/",
+        "netflixUrl": "https://www.netflix.com/title/81712068",
+        "durationMinutes": 23,
+        "fetchedAt": "2026-12-26T21:00:08.246Z"
       }
     },
     "fx戦士くるみちゃん": {
@@ -3416,6 +3662,86 @@
         "title": "TVアニメ「FX戦士くるみちゃん」メインPV【2026年10月1日放送開始!】FX Fighter Kurumi-chan Main Trailer",
         "channelName": "KADOKAWAanime",
         "verifiedAt": "2026-12-26T20:01:01.150Z"
+      },
+      "dossier": {
+        "storyPremise": "中学生の福賀くるみの母はFXで2000万円を溶かして自殺した。5年後、大学生になったくるみは2000万円を取り戻すことを目標にFXを始める。最初こそ順調であったが、窮地に立たされ父の300万円を勝手に使ってしまう。破滅は逃れたものの、FXをやっていることが父に露見し、FXを辞める。大学でFXをしている小金萌智子と知り合う。後輩の山師芽吹に助言を与える中で、くるみもFXを再開し、沼にはまり込んでいく。さらに芽吹の友人の高根やす子を加えた4人がFXの相場に参入する。",
+        "styleAndBackground": null,
+        "sourceMaterialLabel": "漫画原作",
+        "studios": [
+          "Passione"
+        ],
+        "mainStaff": [
+          "監督：小川優樹",
+          "シリーズ構成：猪原健太",
+          "キャラデザイン：植田和幸",
+          "音楽：伊賀拓郎"
+        ],
+        "characters": [
+          {
+            "name": "福賀くるみ",
+            "reading": "ふくが くるみ",
+            "voiceActor": "鈴木愛奈",
+            "role": "MAIN",
+            "description": "本作の主人公。2014年時点で20歳。ピンク色の髪で巨乳。母親の梢が自ら命を絶つ原因となった2,000万円の損失を取り戻すべく、FXの世界に飛び込む。"
+          },
+          {
+            "name": "小金萌智子",
+            "reading": "こがね もちこ",
+            "voiceActor": "瀬戸麻沙美",
+            "role": "SUPPORTING",
+            "description": "くるみの大学の同級生。紫色の髪をしたクール系美人。FXや株取引で儲ける傍ら、他人が損失を出し、苦しむ姿を見ることを楽しんでいる。その嗜好と、大きな利益を求める考え方から「安定した相場はトレーダーの敵」と言い切る。"
+          },
+          {
+            "name": "山師芽吹",
+            "reading": "やまし めぶき",
+            "voiceActor": "伊藤彩沙",
+            "role": "SUPPORTING",
+            "description": "萌智子の紹介でくるみと出会う。くるみ達の1年後輩で、金髪の巨乳。くるみの指南を受けて知識ゼロの状態でFXで利益を出すが、自らトレードをしたいと考え出したことで、大きく人生を狂わすこととなる。"
+          },
+          {
+            "name": "高根やす子",
+            "reading": "たかね やすこ",
+            "voiceActor": "岡咲美保",
+            "role": "SUPPORTING",
+            "description": "芽吹の友人。20歳だが小柄で童顔、さらに小学生のような服装のため極端に幼く見えてしまい、同年代である大学生から小学生と勘違いされ、芽吹を案じて夜の街へ飛び出したときには警官に補導されかかった。"
+          },
+          {
+            "name": "福賀梢",
+            "reading": "ふくが こずえ",
+            "voiceActor": "能登麻美子",
+            "role": "SUPPORTING",
+            "description": "くるみの母。本来は優しく家庭的で、娘とも仲が良い理想の母親だった。しかし元来数字は苦手であるにも関わらず、FXの沼にはまってからは次第に家事も疎かになっていく。"
+          },
+          {
+            "name": "福賀郁夫",
+            "reading": "ふくが いくお",
+            "voiceActor": "石川英郎",
+            "role": "SUPPORTING",
+            "description": "くるみの父。妻の梢がFXを行なっていた当時は単身赴任中であり、梢がFXの取引を行っていたことや、損失を埋めるために実家の金を持ち出していた事なども知らずにいた。"
+          }
+        ],
+        "themeSongs": [
+          {
+            "type": "OP",
+            "title": "FX戦士くるみちゃん",
+            "artist": "福賀くるみ（鈴木愛奈）"
+          },
+          {
+            "type": "ED",
+            "title": "$・¥・€",
+            "artist": "福賀くるみ（鈴木愛奈）"
+          },
+          {
+            "type": "ED",
+            "title": "$・¥・€ ~ Death Hardcore Remix~",
+            "artist": "福賀くるみ（鈴木愛奈）"
+          }
+        ],
+        "seriesRelations": [],
+        "officialSiteUrl": "https://fxkurumi-info.com/",
+        "netflixUrl": null,
+        "durationMinutes": 24,
+        "fetchedAt": "2026-12-26T21:00:08.246Z"
       }
     },
     "名探偵プリキュア": {
@@ -3727,7 +4053,14 @@
       "subtype": "TV",
       "averageRating": 77.81,
       "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E6%9D%B1%E5%B3%B6%E4%B8%B9%E4%B8%89%E9%83%8E%E3%81%AF%E4%BB%AE%E9%9D%A2%E3%83%A9%E3%82%A4%E3%83%80%E3%83%BC%E3%81%AB%E3%81%AA%E3%82%8A%E3%81%9F%E3%81%84",
-      "fetchedAt": "2026-12-26T11:29:05.469Z"
+      "fetchedAt": "2026-12-26T11:29:05.469Z",
+      "youtubeVideoId": "76c3cCV1BcU",
+      "officialTrailer": {
+        "videoId": "76c3cCV1BcU",
+        "title": "アニメ『東島丹三郎は仮面ライダーになりたい』第3弾PV｜2025年10月4日放送",
+        "channelName": "アニプレックス チャンネル",
+        "verifiedAt": "2026-12-26T21:00:08.246Z"
+      }
     },
     "あずまんが大王": {
       "workKey": "あずまんが大王",
@@ -3788,7 +4121,14 @@
       "subtype": "TV",
       "averageRating": 85.18,
       "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E3%83%80%E3%83%B3%E3%82%B8%E3%83%A7%E3%83%B3%E9%A3%AF",
-      "fetchedAt": "2026-12-26T11:29:05.469Z"
+      "fetchedAt": "2026-12-26T11:29:05.469Z",
+      "youtubeVideoId": "RtpYObV4c1Y",
+      "officialTrailer": {
+        "videoId": "RtpYObV4c1Y",
+        "title": "TVアニメ『ダンジョン飯』PV第2弾 | 1月4日より、全国28局にて連続2クール放送開始!!",
+        "channelName": "KADOKAWAanime",
+        "verifiedAt": "2026-12-26T21:00:08.246Z"
+      }
     },
     "ケロロ軍曹☆": {
       "workKey": "ケロロ軍曹☆",
@@ -3804,7 +4144,14 @@
       "subtype": "TV",
       "averageRating": null,
       "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E3%82%B1%E3%83%AD%E3%83%AD%E8%BB%8D%E6%9B%B9%E2%98%86",
-      "fetchedAt": "2026-12-26T11:29:05.469Z"
+      "fetchedAt": "2026-12-26T11:29:05.469Z",
+      "youtubeVideoId": "iMyre5xXDzE",
+      "officialTrailer": {
+        "videoId": "iMyre5xXDzE",
+        "title": "TVアニメ『ケロロ軍曹☆』本PV第2弾│10月3日(土)より放送開始！",
+        "channelName": "【公式】ケロロチャンネル",
+        "verifiedAt": "2026-12-26T21:00:08.246Z"
+      }
     },
     "鬼の花嫁": {
       "workKey": "鬼の花嫁",
@@ -3821,7 +4168,14 @@
       "subtype": "TV",
       "averageRating": 69.57,
       "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E9%AC%BC%E3%81%AE%E8%8A%B1%E5%AB%81",
-      "fetchedAt": "2026-12-26T11:29:05.469Z"
+      "fetchedAt": "2026-12-26T11:29:05.469Z",
+      "youtubeVideoId": "1hYWc5MCIPk",
+      "officialTrailer": {
+        "videoId": "1hYWc5MCIPk",
+        "title": "TVアニメ『鬼の花嫁』本PV | 2026年7月4日(土)24:30～放送開始",
+        "channelName": "アニプレックス チャンネル",
+        "verifiedAt": "2026-12-26T21:00:08.246Z"
+      }
     },
     "ロドオブミステリズ謎めきの主": {
       "workKey": "ロドオブミステリズ謎めきの主",
@@ -4099,6 +4453,82 @@
         "title": "TVアニメ『転生した大聖女は、聖女であることをひた隠す』メインPV/2026年10月3日（土）22時より放送・配信開始！",
         "channelName": "博報堂DY ミュージック&ピクチャーズ【Showgate】ch",
         "verifiedAt": "2026-12-26T20:01:01.150Z"
+      },
+      "dossier": {
+        "storyPremise": "少女・フィーア・ルードは、森で黒い鳥に回復薬を使用したところ、黒竜であったその生き物に襲われ、死にかける。死の間際、フィーアは自身の前世が300年前の大聖女・セラフィーナであったことを思い出し、聖女としての力も取り戻す。その力で自身と黒竜・ザビリアを回復させたフィーアはザビリアと契約を結ぶことになる。前世では聖女であることを理由に殺されたことから、フィーアは自身が聖女であることを隠して生きていくことを決める。騎士団に入団したフィーアは、自身の聖女としての力やザビリアの正体について隠しながら生活を続けてきた。しかしある日、強大な魔物と戦うために能力を使用し、一部の周りの人間にも秘密を公開することになる。しかしそんな中でも、周囲に危害が及ぶことを恐れ、聖女であることは告白できない。世界は、セラフィーナ不在の300年の間に「精霊との契約」が行われなくなったことで、（フィーアを除く）聖女の力は低下して傷ひとつ治すのに数人がかりとなっている。",
+        "styleAndBackground": null,
+        "sourceMaterialLabel": "ライトノベル原作",
+        "studios": [
+          "Felix Film"
+        ],
+        "mainStaff": [
+          "監督：牧野友映",
+          "シリーズ構成：三重野瞳",
+          "キャラデザイン：栗田聡美",
+          "音楽：末廣健一郎"
+        ],
+        "characters": [
+          {
+            "name": "フィーア・ルード",
+            "voiceActor": "若山詩音",
+            "role": "MAIN",
+            "description": "本作の主人公。ナーヴ王国第一騎士団に所属する少女。15歳。前世は大聖女セラフィーナであり、当時の力を受け継いでいるため、聖女が弱体化した現在では桁違いの力となっている。"
+          },
+          {
+            "name": "ザビリア",
+            "voiceActor": "徳留慎乃佑",
+            "role": "MAIN",
+            "description": "フィーアの従魔であり、絶大な力を持つ黒竜。2000年生きている。契約により繋がっているため主の心を読み取ることができ、フィーアの前世を含めた記憶の全てを知っている。"
+          },
+          {
+            "name": "サヴィス・ナーヴ",
+            "voiceActor": "梅原裕一郎",
+            "role": "SUPPORTING",
+            "description": "黒竜騎士団総長。王の弟で王位継承権一位。隻眼で、右目を髪と眼帯で隠している。厳格な性格で頭脳明晰。フィーアを圧倒する程の剣腕と絶大なカリスマ性で、騎士たちの信望を集めている。"
+          },
+          {
+            "name": "シリル・サザランド",
+            "voiceActor": "島﨑信長",
+            "role": "SUPPORTING",
+            "description": "第一騎士団長。公爵。王位継承権二位。秘密にしているが、サヴィスをも凌ぐ騎士団一の剣の達人。魔法も使えるが、戦闘以外では使わない主義。"
+          },
+          {
+            "name": "デズモンド・ローナン",
+            "voiceActor": "畠中祐",
+            "role": "SUPPORTING",
+            "description": "第二騎士団長兼憲兵司令官。かつて許婚に婚約を取り消されたことがあるとのことで、それを含めて女性を信頼していない。シリルとは飲み友達。クェンティン・アガター"
+          },
+          {
+            "name": "イーノック",
+            "voiceActor": "土岐隼一",
+            "role": "SUPPORTING",
+            "description": null
+          }
+        ],
+        "themeSongs": [
+          {
+            "type": "OP",
+            "title": "Flare of Soul",
+            "artist": "花耶"
+          },
+          {
+            "type": "ED",
+            "title": "STELLAR",
+            "artist": "ウタヒメドリーム オールスターズ"
+          }
+        ],
+        "seriesRelations": [
+          {
+            "relationType": "続編",
+            "title": "転生した大聖女は、聖女であることをひた隠す 第2期",
+            "seasonYear": null,
+            "episodes": null
+          }
+        ],
+        "officialSiteUrl": "https://daiseijo-anime.com/",
+        "netflixUrl": null,
+        "durationMinutes": 24,
+        "fetchedAt": "2026-12-26T21:00:08.246Z"
       }
     },
     "魔法騎士レイアス2026": {
@@ -4278,6 +4708,98 @@
         "title": "TVアニメ『アオのハコ』Season2 メインPV│Blue Box Season 2 | Main Trailer (2026)",
         "channelName": "TMSアニメ公式チャンネル",
         "verifiedAt": "2026-12-26T20:01:01.150Z"
+      },
+      "dossier": {
+        "storyPremise": null,
+        "styleAndBackground": null,
+        "sourceMaterialLabel": "漫画原作",
+        "studios": [
+          "Telecom Animation Film"
+        ],
+        "mainStaff": [
+          "原作：三浦糀",
+          "監督：矢野雄一郎",
+          "シリーズ構成：柿原優子",
+          "キャラデザイン：谷野美穂"
+        ],
+        "characters": [
+          {
+            "name": "鹿野千夏",
+            "reading": "かの ちなつ",
+            "voiceActor": "上田麗奈",
+            "role": "MAIN",
+            "description": "本作のヒロイン。栄明高校2年の女子生徒。クラスは2年B組→3年B組。誕生日は8月26日。血液型はA型。身長は162センチメートル。女子バスケットボール部に所属する。茶髪のミディアムヘア。一人称は「私」。"
+          },
+          {
+            "name": "猪股大喜",
+            "reading": "いのまた たいき",
+            "voiceActor": "千葉翔也",
+            "role": "MAIN",
+            "description": "本作の主人公。栄明高校1年の男子生徒。身長は170センチメートル未満。クラスは1年B組→2年A組。誕生日は1月15日。血液型はO型。バドミントン部に所属する。一人称は「俺」。"
+          },
+          {
+            "name": "蝶野雛",
+            "reading": "ちょうの ひな",
+            "voiceActor": "鬼頭明里",
+            "role": "MAIN",
+            "description": "本作のもう一人のヒロイン。栄明高校1年の女子生徒。クラスは1年B組→2年A組。誕生日は3月2日。血液型はB型。新体操部に所属する。鎖骨までの薄い赤髪を後ろでお団子で2つにまとめている。身長は150センチメートル程度。"
+          },
+          {
+            "name": "笠原匡",
+            "reading": "かさはら きょう",
+            "voiceActor": "小林千晃",
+            "role": "SUPPORTING",
+            "description": "栄明高校1年の男子生徒。クラスは1年B組→2年A組。ツーブロックのセンター分けでメガネをかけている。落ち着いていてクールな少年。左利き。大喜の一番の理解者であり、たまに厳しいアドバイスをしている。4人兄弟の長男で、厚生委員会所属。"
+          },
+          {
+            "name": "針生健吾",
+            "reading": "はりゅう けんご",
+            "voiceActor": "内田雄馬",
+            "role": "SUPPORTING",
+            "description": "栄明高校2年の男子生徒。クラスは2年B組→3年B組。髪色は濃い茶髪。千夏と同クラスで2年では共にクラス委員をしている。大喜に対しては、練習では厳しく接しながらも期待している。面倒見がいい性格。元KTSジュニアで岸と組んでいた。"
+          },
+          {
+            "name": "遊佐柊仁",
+            "voiceActor": "小野賢章",
+            "role": "SUPPORTING",
+            "description": null
+          }
+        ],
+        "themeSongs": [
+          {
+            "type": "OP",
+            "title": "Same Blue",
+            "artist": "Official髭男dism"
+          },
+          {
+            "type": "OP",
+            "title": "然らば",
+            "artist": "マカロニえんぴつ"
+          },
+          {
+            "type": "ED",
+            "title": "ティーンエイジブルー",
+            "artist": "Eve"
+          },
+          {
+            "type": "ED",
+            "title": "コントラスト",
+            "artist": "TOMOO"
+          }
+        ],
+        "seriesRelations": [
+          {
+            "relationType": "続編",
+            "title": "アオのハコ Season２",
+            "format": "TV",
+            "seasonYear": 2026,
+            "episodes": 12
+          }
+        ],
+        "officialSiteUrl": "https://aonohako-anime.com/",
+        "netflixUrl": "https://www.netflix.com/title/81663323",
+        "durationMinutes": 24,
+        "fetchedAt": "2026-12-26T21:00:08.246Z"
       }
     },
     "頭文字dfirststage": {
@@ -4356,6 +4878,75 @@
         "title": "TVアニメ「転生したら剣でしたII」PV第2弾｜ 2026年10月7日(水)放送開始",
         "channelName": "NBCUniversal Anime/Music",
         "verifiedAt": "2026-12-26T20:01:01.150Z"
+      },
+      "dossier": {
+        "storyPremise": "気が付けば人間ではなく剣として異世界に転生していた主人公。魔物を倒していたが地面に剣を挿したところ、動けなくなった。その後一人の猫獣耳少女・フランとの出会いが、剣と彼女の人生を変えていく。",
+        "styleAndBackground": null,
+        "sourceMaterialLabel": null,
+        "studios": [],
+        "mainStaff": [],
+        "characters": [
+          {
+            "name": "師匠",
+            "reading": "ししょう",
+            "voiceActor": "三木眞一郎",
+            "role": "MAIN",
+            "description": "本作の主人公。交通事故により死亡し、剣に転生した元人間の男性。転生した剣には小さな顔があり、頭の上に持ち手、顔の下に刀身が有る。前世での名前など詳細は不明。"
+          },
+          {
+            "name": "フラン",
+            "voiceActor": "加隈亜衣",
+            "role": "MAIN",
+            "description": "本作のメインヒロイン。元奴隷の黒猫族の少女。寡黙で大食らい。風呂好き。師匠の装備者。12歳。魔剣士。ランクG→D。LV3→26。"
+          },
+          {
+            "name": "ウルシ",
+            "voiceActor": "後藤ヒロキ",
+            "role": "SUPPORTING",
+            "description": "魔狼。フランの危機に師匠の眷属召喚により召喚された従魔。オス。事実上フランの弟弟子となる。元は暗黒、毒、死霊の属性を操るユニーク個体のオニキスウルフという種族であったが、ウルシという名を付けられたことによりダークネスウルフへと進…"
+          },
+          {
+            "name": "アナウンスさん",
+            "voiceActor": "藤井ゆきよ",
+            "role": "SUPPORTING",
+            "description": "師匠にスキルなどの説明をする声だけの存在。声は女性。師匠から「アナウンスさん」と呼ばれる。漫画第8巻での死霊王との戦闘で、師匠の意識内で姿を現し（顔は天使風で手足は翼）師匠がアナウンスさんと呼ぶ存在は彼女の能力の一部だと明かし、…"
+          },
+          {
+            "name": "謎の声",
+            "reading": "なぞのこえ",
+            "voiceActor": "井上和彦",
+            "role": "SUPPORTING",
+            "description": "転生した直後、師匠に語り掛けた謎の声。その正体は「魔狼の平原」の名前の由来になった魔獣フェンリルの精神。師匠の剣本体に封じられている。"
+          },
+          {
+            "name": "ネル",
+            "voiceActor": "大久保瑠美",
+            "role": "SUPPORTING",
+            "description": "アレッサ冒険者ギルドの受付嬢。清楚で人当たりがいい反面、粗暴かつ下卑た者に対しては内心で辛辣な物言いをする毒舌家の一面を持っている。"
+          }
+        ],
+        "themeSongs": [
+          {
+            "type": "OP",
+            "title": "転生したら剣でした",
+            "artist": "岸田教団&THE明星ロケッツ"
+          },
+          {
+            "type": "ED",
+            "title": "more＜STRONGLY",
+            "artist": "黒崎真音"
+          },
+          {
+            "type": "OP",
+            "title": "DREAM OF BUTTERFLY",
+            "artist": "FZMZ"
+          }
+        ],
+        "seriesRelations": [],
+        "officialSiteUrl": null,
+        "netflixUrl": null,
+        "durationMinutes": null,
+        "fetchedAt": "2026-12-26T21:00:08.246Z"
       }
     },
     "ポップパップポルタズ": {
@@ -4473,7 +5064,77 @@
         "channelName": "アニプレックス チャンネル",
         "verifiedAt": "2026-12-26T20:01:01.150Z"
       },
-      "fetchedAt": "2026-12-26T20:01:01.150Z"
+      "fetchedAt": "2026-12-26T20:01:01.150Z",
+      "dossier": {
+        "storyPremise": "高校2年生の梓川咲太は同じ高校の先輩であり、女優として有名な桜島麻衣がバニーガール姿で図書館にいるのを目撃する。だが咲太以外の図書館の利用客には彼女の姿が認識できていない。これは都市伝説として知られる思春期症候群の一種であり、彼女が女優業を休業し、学校でも孤立して空気のような存在を演じていたためと咲太は考える。この状態を解消するには、本来麻衣がやりたがっている女優の仕事を再開すればいいと咲太は麻衣に言うが、麻衣を認識できない人間はどんどん増えていき、咲太さえも麻衣のことを忘れてしまう。だが、麻衣の存在を思い出した咲太は校庭から校舎の全生徒に向かって、大声で麻衣が好きだと告白をしたことで、全校生徒が麻衣の存在を再び認識できるようになった。やがて咲太は麻衣と交際を始め、麻衣の芸能界復帰も決まる。麻衣と交際を始めた翌日、タイムスリップしたように日付が昨日に戻り、咲太以外の皆はそれに気づかない。",
+        "styleAndBackground": "企画立ち上げの原点は毎年夏に公開される映画などで描かれているような「ちょっと不思議な青春もの」のジャンルを執筆してみたいという思いからであると鴨志田は話しており、「不思議」なものの題材をどうするか熟考した結果、「思春期症候群」が浮かんだという。どんな女の子に不思議な現象が起きてしまうのかという考えから女性キャラクターの設定が行われており、例えば桜島麻衣は透明化現象が起きてしまう人物が影が薄い人間とは対極の存在に位置する国民的スターだったら意外性があるし、そんな女性との交際はきっと楽しいものになるという男性側の願望…",
+        "sourceMaterialLabel": "ライトノベル原作",
+        "studios": [
+          "CloverWorks"
+        ],
+        "mainStaff": [
+          "監督：増井壮一",
+          "キャラデザイン：田村里美",
+          "音楽：フォックス・キャプチャー・プラン"
+        ],
+        "characters": [
+          {
+            "name": "梓川咲太",
+            "reading": "あずさがわ さくた",
+            "voiceActor": "石川界人",
+            "role": "MAIN",
+            "description": "誕生日 - 4月10日、身長 - 172cm本作の主人公。初登場は1巻。峰ヶ原高校2年1組。作品タイトルの「青春ブタ野郎」とは彼のことである。最寄りが藤沢駅のマンションに妹のかえで（花楓）とふたり暮らししており家事全般を担当。"
+          },
+          {
+            "name": "桜島麻衣",
+            "reading": "さくらじま まい",
+            "voiceActor": "瀬戸麻沙美",
+            "role": "MAIN",
+            "description": "誕生日 - 12月2日、血液型 - AB型、身長 - 165cm第1巻のヒロインであり、本作のメインヒロイン。黒髪のロングヘアーで、普段はウサギの形をした髪留めとヘアピンで数カ所髪を留めている。"
+          },
+          {
+            "name": "美東美織",
+            "voiceActor": "石見舞菜香",
+            "role": "MAIN",
+            "description": null
+          },
+          {
+            "name": "梓川かえで",
+            "reading": "あずさがわ かえで",
+            "voiceActor": "久保ユリカ",
+            "role": "SUPPORTING",
+            "description": "誕生日 - 11月5日（かえで）、11月25日（花楓）、身長 - 162cm（第5巻では163cmに伸びている）初登場は1巻。第5巻（かえで）、第8巻（花楓）のヒロイン。咲太の妹。15歳。中学3年生だが不登校の状態。"
+          },
+          {
+            "name": "双葉理央",
+            "reading": "ふたば りお",
+            "voiceActor": "種﨑敦美",
+            "role": "SUPPORTING",
+            "description": "誕生日 - 10月23日、身長 - 155cm第3巻のヒロイン。初登場は1巻。峰ヶ原高校2年生で科学部所属。普段はメガネをかけているがコンタクトの時もあり、特に大学生になってからはコンタクトの割合が高い。"
+          },
+          {
+            "name": "古賀朋絵",
+            "reading": "こが ともえ",
+            "voiceActor": "東山奈央",
+            "role": "SUPPORTING",
+            "description": "誕生日 - 5月23日、身長 - 152cm第2巻のヒロイン。初登場は1巻。少し癖のあるショートヘアーで、前髪の左側を「T」の文字の形をした髪留めでまとめている。咲太の1年後輩で峰ヶ原高校1年4組所属。咲太の数少ない友人の一人。"
+          }
+        ],
+        "themeSongs": [],
+        "seriesRelations": [
+          {
+            "relationType": "前作",
+            "title": "青春ブタ野郎はサンタクロースの夢を見ない",
+            "format": "TV",
+            "seasonYear": 2025,
+            "episodes": 13
+          }
+        ],
+        "officialSiteUrl": "https://ao-buta.com/dearfriend/",
+        "netflixUrl": null,
+        "durationMinutes": 118,
+        "fetchedAt": "2026-12-26T21:00:08.246Z"
+      }
     },
     "凶乱令嬢ニアリストン病弱令嬢に転生した神殺しの武人の華麗なる無双録": {
       "workKey": "凶乱令嬢ニアリストン病弱令嬢に転生した神殺しの武人の華麗なる無双録",
@@ -4495,7 +5156,74 @@
         "channelName": "MBS Animation 公式チャンネル",
         "verifiedAt": "2026-12-26T20:01:01.150Z"
       },
-      "fetchedAt": "2026-12-26T20:01:01.150Z"
+      "fetchedAt": "2026-12-26T20:01:01.150Z",
+      "dossier": {
+        "storyPremise": "魔法が存在し、多数の浮島の間を飛行船が飛び交う世界。神をも殺した大英雄は自分を殺せるほどの強者と出会うことを望んでいたが、志半ばで死んでいった。そして目を覚ますと、病に蝕まれたリストン領の令嬢であるニア・リストンへと憑依していた。この憑依は元々のニアが病弱であり、娘を死なせたくない両親がある男を雇ったものの、手の施しようがないと悟った男が依頼金を手に入れるために「反魂の法」を使用し、ニアと大英雄の魂を交換したために起きたことだった。病に犯された身体を「氣」を操り浄化した大英雄は、ニアとして第2の人生を生きていくこととなる。",
+        "styleAndBackground": null,
+        "sourceMaterialLabel": null,
+        "studios": [],
+        "mainStaff": [],
+        "characters": [
+          {
+            "name": "ニア・リストン",
+            "voiceActor": "井上ほの花",
+            "role": "MAIN",
+            "description": "本作の主人公で、リストン領の令嬢。初登場時は4歳。正確には「ニア・リストン」の身体に蘇らされた、かつての武の偉人。性格は前世の武人から引き継いでいるが、武に関すること以外の記憶はほとんど残っていない。"
+          },
+          {
+            "name": "リノキス・ファンク / リーノ",
+            "voiceActor": "和泉風花",
+            "role": "MAIN",
+            "description": "ニアの専属侍従。彼女の護衛も兼任しているため、ニアが認めるほど高い戦闘力を誇る。ニアのことは心も体も捧げたいと思う程に慕っているが、思いが強すぎるあまり彼女に厳しくしたり冷たく接する者は徹底的に嫌う。"
+          },
+          {
+            "name": "ニール・リストン",
+            "voiceActor": "高柳知葉",
+            "role": "SUPPORTING",
+            "description": "ニアの2つ年上の実兄。ニア曰く「将来は大勢の女性を泣かせるだろう」と言われるほどの美男子。魔法映像に出演すると熱烈なファンレターが多数届くため、本心では出演したくないと考えている。"
+          },
+          {
+            "name": "リネット・ブラン",
+            "voiceActor": "漆山ゆうき",
+            "role": "SUPPORTING",
+            "description": "ニールの専属侍女兼護衛。ニールの剣術指南も努めている。ニアが初めて会った際に、リノキスよりも強いと判断する程の実力を持っている。アンゼル"
+          },
+          {
+            "name": "アンゼル",
+            "voiceActor": "八代拓",
+            "role": "SUPPORTING",
+            "description": "裏社会のボディガード。契約武装により、鉄パイプを瞬時に召喚・収納できる。マフィアの上役の命令で、子分どもをブチのめしたニアと閉店した酒場で戦う。決して弱くはないのだがニアには全く敵わず、鉄拳を38発も貰って倒された。"
+          },
+          {
+            "name": "フレッサ",
+            "voiceActor": "日笠陽子",
+            "role": "SUPPORTING",
+            "description": "酒場「薄明りの影鼠亭」のウエイトレス。裏の仕事にも手を染めているらしい。多数の暗器を使う。ガンドルフ・ローゲン"
+          }
+        ],
+        "themeSongs": [
+          {
+            "type": "OP",
+            "title": "リスポーン!!",
+            "artist": "角巻わため"
+          },
+          {
+            "type": "ED",
+            "title": "ときめきアン・ドゥ・トロワ♪",
+            "artist": "魔法映像ひろめ隊"
+          },
+          {
+            "type": "OP",
+            "title": "Deux Livres",
+            "artist": "ニア・リストン（井上ほの花）とシャロ・ホワイト（内田真礼）"
+          }
+        ],
+        "seriesRelations": [],
+        "officialSiteUrl": null,
+        "netflixUrl": null,
+        "durationMinutes": null,
+        "fetchedAt": "2026-12-26T21:00:08.246Z"
+      }
     },
     "とある暗部の少女共棲": {
       "workKey": "とある暗部の少女共棲",
@@ -4518,7 +5246,86 @@
         "channelName": "とあるプロジェクト公式toaru.project",
         "verifiedAt": "2026-12-26T20:01:01.150Z"
       },
-      "fetchedAt": "2026-12-26T20:01:01.150Z"
+      "fetchedAt": "2026-12-26T20:01:01.150Z",
+      "dossier": {
+        "storyPremise": "総人口230万人、その8割を学生が占める「学園都市」では、学生を対象とした超能力開発が行われている。この街の平和の裏には、決して表沙汰にできない仕事を請け負う暗部組織が存在している。これは、学園都市に7人しかいない「超能力者（レベル5）」の1人である麦野沈利をリーダーとする暗部組織「アイテム」の物語である。",
+        "styleAndBackground": null,
+        "sourceMaterialLabel": "ライトノベル原作",
+        "studios": [
+          "J.C.STAFF"
+        ],
+        "mainStaff": [
+          "監督：長井龍雪",
+          "キャラデザイン：木本茂樹"
+        ],
+        "characters": [
+          {
+            "name": "麦野沈利",
+            "reading": "むぎの しずり",
+            "voiceActor": "小清水亜美",
+            "role": "MAIN",
+            "description": "学園都市の暗部組織『アイテム』のリーダー。学園都市第4位の『超能力者（レベル5）』であり、電子を曖昧な状態に固定して放つ『原子崩し（メルトダウナー）』の能力を持つ。"
+          },
+          {
+            "name": "滝壺理后",
+            "reading": "たきつぼ りこう",
+            "voiceActor": "洲崎綾",
+            "role": "MAIN",
+            "description": "『大能力者（レベル4）』で、対象のAIM拡散力場を記録・検索・追跡できる『能力追跡（AIMストーカー）』の能力を持つサーチ担当。作戦の要であり切り札。温厚で大人しい性格をしており、常にピンクのジャージを着用している。"
+          },
+          {
+            "name": "フレンダ・セイヴェルン",
+            "voiceActor": "内田真礼",
+            "role": "MAIN",
+            "description": null
+          },
+          {
+            "name": "絹旗最愛",
+            "reading": "きぬはた さいあい",
+            "voiceActor": "赤﨑千夏",
+            "role": "MAIN",
+            "description": "『大能力者（レベル4）』で、空気中の窒素を自在に操る『窒素装甲（オフェンスアーマー）』の能力を持つ新入りの少女。組織内では前衛の盾役を任されており、比較的まともで気配り上手だが、B級・C級の怪しげな映画マニアという変人な側面もあ…"
+          },
+          {
+            "name": "華野超美",
+            "reading": "はなの ちょうび",
+            "voiceActor": "菱川花菜",
+            "role": "SUPPORTING",
+            "description": "『無能力者（レベル0）』の少女で、『アイテム』の「5人目」として所属することになる潜入のスペシャリスト。指紋や眼球、血液型、声色から体臭に至るまで、あらゆる要素をコピーして同一化する超絶的な変装スキルを持つ。"
+          },
+          {
+            "name": "固法美偉",
+            "voiceActor": "植田佳奈",
+            "role": "SUPPORTING",
+            "description": null
+          }
+        ],
+        "themeSongs": [
+          {
+            "type": "OP",
+            "title": "Ghost Sequence",
+            "artist": "East Of Eden"
+          },
+          {
+            "type": "ED",
+            "title": "原子崩し",
+            "artist": "岸田教団&THE明星ロケッツ"
+          }
+        ],
+        "seriesRelations": [
+          {
+            "relationType": "本編",
+            "title": "とある魔術の禁書目録",
+            "format": "TV",
+            "seasonYear": 2008,
+            "episodes": 24
+          }
+        ],
+        "officialSiteUrl": "https://toaru-project.com/item/",
+        "netflixUrl": null,
+        "durationMinutes": 23,
+        "fetchedAt": "2026-12-26T21:00:08.246Z"
+      }
     },
     "メイドインアビス目覚める神秘": {
       "workKey": "メイドインアビス目覚める神秘",
@@ -4543,7 +5350,80 @@
         "channelName": "KADOKAWAanime",
         "verifiedAt": "2026-12-26T20:01:01.150Z"
       },
-      "fetchedAt": "2026-12-26T20:01:01.150Z"
+      "fetchedAt": "2026-12-26T20:01:01.150Z",
+      "dossier": {
+        "storyPremise": null,
+        "styleAndBackground": null,
+        "sourceMaterialLabel": "漫画原作",
+        "studios": [
+          "Kinema Citrus"
+        ],
+        "mainStaff": [
+          "原作：つくしあきひと",
+          "監督：小島正幸",
+          "キャラデザイン：黄瀬和哉",
+          "キャラデザイン：黒田結花"
+        ],
+        "characters": [
+          {
+            "name": "リコ",
+            "voiceActor": "富田美憂",
+            "role": "MAIN",
+            "description": null
+          },
+          {
+            "name": "レグ",
+            "voiceActor": "伊瀬茉莉也",
+            "role": "MAIN",
+            "description": null
+          },
+          {
+            "name": "ナナチ",
+            "voiceActor": "井澤詩織",
+            "role": "MAIN",
+            "description": null
+          },
+          {
+            "name": "ファプタ",
+            "voiceActor": "久野美咲",
+            "role": "MAIN",
+            "description": null
+          },
+          {
+            "name": "テパステ",
+            "voiceActor": "諸星すみれ",
+            "role": "SUPPORTING",
+            "description": null
+          },
+          {
+            "name": "クラヴァリ",
+            "voiceActor": "星野貴紀",
+            "role": "SUPPORTING",
+            "description": null
+          }
+        ],
+        "themeSongs": [],
+        "seriesRelations": [
+          {
+            "relationType": "前作",
+            "title": "メイドインアビス 烈日の黄金郷",
+            "format": "TV",
+            "seasonYear": 2022,
+            "episodes": 12
+          },
+          {
+            "relationType": "続編",
+            "title": "メイドインアビス 目覚める神秘 第二部",
+            "format": "MOVIE",
+            "seasonYear": null,
+            "episodes": 1
+          }
+        ],
+        "officialSiteUrl": "http://miabyss.com/",
+        "netflixUrl": null,
+        "durationMinutes": 71,
+        "fetchedAt": "2026-12-26T21:00:08.246Z"
+      }
     },
     "魔法使いの夜": {
       "workKey": "魔法使いの夜",
@@ -4568,7 +5448,82 @@
         "channelName": "アニプレックス チャンネル",
         "verifiedAt": "2026-12-26T20:01:01.150Z"
       },
-      "fetchedAt": "2026-12-26T20:01:01.150Z"
+      "fetchedAt": "2026-12-26T20:01:01.150Z",
+      "dossier": {
+        "storyPremise": "1980年代後半の地方都市・三咲町。この町では、「坂の上にあるお屋敷には、2人の魔女が住んでいる」という噂があった。田舎から三咲町に引越して来た男子高校生・静希草十郎は、ある日、転校先の生徒会長・蒼崎青子が魔術を使っている所を偶然目撃してしまう。しかし、電気もない程の田舎で育った草十郎は、都会の人間ならそんなことも出来るのではないかと勘違いしてしまっていた。一方、青子は同居人・久遠寺有珠から草十郎を殺すように言われ、彼の抹殺を決意する。実は、青子と有珠こそ例の屋敷に住む魔女だったのだ。しかし、紆余曲折の末、草十郎の命は助かるが、魔術の秘匿の為、青子と有珠に監視される形で、久遠寺邸で共同生活を送る事になった。",
+        "styleAndBackground": null,
+        "sourceMaterialLabel": "ビジュアルノベル原作",
+        "studios": [
+          "ufotable"
+        ],
+        "mainStaff": [
+          "原作：奈須きのこ",
+          "総監督：近藤光",
+          "監督：竹内將",
+          "キャラデザイン：都築萌"
+        ],
+        "characters": [
+          {
+            "name": "蒼崎青子",
+            "reading": "あおざき あおこ",
+            "voiceActor": "戸松遥",
+            "role": "MAIN",
+            "description": "誕生日：7月7日 身長：163cm 体重：51kg 魔術回路 （特殊:自転、公転）/ 質：C / 量：E / 編成：正常。極めてシンプル。本作の主人公兼ヒロイン。見習い魔法使い。三咲高校2年生にして、生徒会長。"
+          },
+          {
+            "name": "久遠寺有珠",
+            "reading": "くおんじ ありす",
+            "voiceActor": "花澤香菜",
+            "role": "MAIN",
+            "description": "誕生日：9月30日 身長：152cm 体重：42kg 魔術回路 / 質：A+ / 量：A++ / 編成：異質本作のもう1人のヒロイン。屋敷に隠れ住む生粋の魔女。時計塔の創設メンバーの一人で第一魔法の使い手「ユミナ」を祖先に持つ。"
+          },
+          {
+            "name": "静希草十郎",
+            "reading": "しずき そうじゅうろう",
+            "voiceActor": "小林裕介",
+            "role": "MAIN",
+            "description": "誕生日：4月12日 身長：172cm 体重：61kg本作のもう1人の主人公。山奥にある田舎から三咲町に引越して来た少年。三咲高校2年C組在籍。堅実的で口数が少ないが、前向きで人懐っこい性格から、誰とでも仲良くなれる。"
+          },
+          {
+            "name": "蒼崎橙子",
+            "voiceActor": null,
+            "role": "SUPPORTING",
+            "description": null
+          },
+          {
+            "name": "木乃美芳助",
+            "reading": "きのみ ほうすけ",
+            "voiceActor": "梶川翔平",
+            "role": "SUPPORTING",
+            "description": "誕生日：8月30日 身長：169cm 体重：59kg草十郎のクラスメイト。美形で陽気だが、女好き。クラスの男子のまとめ役的存在でもあり、時々妙な企画を発案する事もある。"
+          },
+          {
+            "name": "周瀬唯架",
+            "voiceActor": null,
+            "role": "SUPPORTING",
+            "description": null
+          }
+        ],
+        "themeSongs": [
+          {
+            "type": "主題歌",
+            "title": "夜と青",
+            "artist": "supercell"
+          }
+        ],
+        "seriesRelations": [
+          {
+            "relationType": "続編",
+            "title": "魔法使いの夜 続編",
+            "seasonYear": null,
+            "episodes": null
+          }
+        ],
+        "officialSiteUrl": "https://mahoyo-movie.com/",
+        "netflixUrl": null,
+        "durationMinutes": 129,
+        "fetchedAt": "2026-12-26T21:00:08.246Z"
+      }
     },
     "氷の城壁": {
       "workKey": "氷の城壁",
@@ -4592,7 +5547,99 @@
         "channelName": "TBSアニメ",
         "verifiedAt": "2026-12-26T20:01:01.150Z"
       },
-      "fetchedAt": "2026-12-26T20:01:01.150Z"
+      "fetchedAt": "2026-12-26T20:01:01.150Z",
+      "dossier": {
+        "storyPremise": null,
+        "styleAndBackground": "2017年頃に当時、よく読んでいた電子漫画のアプリのインディーズの枠にて、たまたま「冬の恋愛漫画」のようなお題で作品を募集していた際になんとなく応募しようとして生まれたのが本作で、趣味の延長として描き始めた。",
+        "sourceMaterialLabel": "漫画原作",
+        "studios": [
+          "Studio KAI"
+        ],
+        "mainStaff": [
+          "原作：阿賀沢紅茶",
+          "監督：まんきゅう",
+          "シリーズ構成：中西やすひろ",
+          "キャラデザイン：荻野美希"
+        ],
+        "characters": [
+          {
+            "name": "氷川小雪",
+            "reading": "ひかわ こゆき",
+            "voiceActor": "永瀬アンナ",
+            "role": "MAIN",
+            "description": "1年2組→2年2組本作の主人公で、三白眼が特徴の女子。身長152㎝、血液型AB型。あだ名は「こゆん」。中学時代のトラウマから他人との間に壁を作りがちで、明るく振る舞うことができない。"
+          },
+          {
+            "name": "雨宮湊",
+            "reading": "あまみや みなと",
+            "voiceActor": "千葉翔也",
+            "role": "MAIN",
+            "description": "1年6組→2年2組誰とでも仲良くなれるクラスの人気者。身長176cm。他人との距離を詰めるのが得意で、いつも1人でいる小雪にも近づき、そのうちに惹かれていく。"
+          },
+          {
+            "name": "安曇美姫",
+            "reading": "あずみ みき",
+            "voiceActor": "和泉風花",
+            "role": "MAIN",
+            "description": "1年5組→2年2組小雪の幼馴染で親友。身長163cm。人気者で、明るく陽気。本来は大雑把な性格であり、高校では自らが周囲に抱かれている「アイドル」のようなイメージと、実際の性格の乖離を窮屈に感じている。"
+          },
+          {
+            "name": "日野陽太",
+            "voiceActor": "猪股慧士",
+            "role": "MAIN",
+            "description": "1年6組→2年2組湊とは中学からの親友で、小雪をナンパから助けたことで小雪と仲良くなる。温和で優しい性格。身長189cm。視力が悪く、普段はコンタクトレンズを付けている。"
+          },
+          {
+            "name": "五十嵐翼",
+            "reading": "いがらし つばさ",
+            "voiceActor": "小林千晃",
+            "role": "SUPPORTING",
+            "description": "小雪の中学時代の彼氏。周りのクラスメイトに囃し立てられる形で小雪と交際を始めるも、小雪に自身に対しての恋愛感情が無かったことからすぐに疎遠になる。"
+          },
+          {
+            "name": "霜島月子",
+            "reading": "しもじま つきこ",
+            "voiceActor": "新福桜",
+            "role": "SUPPORTING",
+            "description": "創造力豊かな美術部員。あだ名は「つっこ」。図書係として小雪と仲良くなる。2年時は小雪たちと同じクラスになり、美姫とも親しくなる。何かと勘が鋭く、小雪や美姫の背中を押すことも多い。熱川 真夏（あたがわ まなつ）"
+          }
+        ],
+        "themeSongs": [
+          {
+            "type": "OP",
+            "title": "透明",
+            "artist": "Novelbright"
+          },
+          {
+            "type": "ED",
+            "title": "逆様",
+            "artist": "ポルカドットスティングレイ"
+          },
+          {
+            "type": "OP",
+            "title": "エスコート",
+            "artist": "THE BEAT GARDEN"
+          },
+          {
+            "type": "ED",
+            "title": "花蔭",
+            "artist": "Superfly"
+          }
+        ],
+        "seriesRelations": [
+          {
+            "relationType": "続編",
+            "title": "氷の城壁 第2期",
+            "format": "TV",
+            "seasonYear": 2026,
+            "episodes": 13
+          }
+        ],
+        "officialSiteUrl": "https://korinojoheki-pr.com/",
+        "netflixUrl": "https://www.netflix.com/title/82031882",
+        "durationMinutes": 24,
+        "fetchedAt": "2026-12-26T21:00:08.246Z"
+      }
     },
     "劇場版薬屋のひとりごと亡妃の秘宝": {
       "workKey": "劇場版薬屋のひとりごと亡妃の秘宝",
@@ -4617,7 +5664,56 @@
         "channelName": "Aniplex USA",
         "verifiedAt": "2026-12-26T20:01:01.150Z"
       },
-      "fetchedAt": "2026-12-26T20:01:01.150Z"
+      "fetchedAt": "2026-12-26T20:01:01.150Z",
+      "dossier": {
+        "storyPremise": null,
+        "styleAndBackground": "日向夏は2026年10月のインタビューで、初期プロットを執筆したのは約2年前だったと述べている。初期プロットはアニメーション制作陣との意見交換を通じて改稿された。劇場用作品としての映像表現を意識し、ホラー的な描写や爆発を伴う場面なども取り入れられた。日向夏は、人物の繊細な感情表現を得意とする長沼範裕の演出に対し、自身は物語の盛り上がりを意識してプロットを補強したと述べている。",
+        "sourceMaterialLabel": null,
+        "studios": [],
+        "mainStaff": [],
+        "characters": [
+          {
+            "name": "銀山",
+            "reading": "インシャン",
+            "voiceActor": "見上愛",
+            "role": "MAIN",
+            "description": "かつて若晴妃に仕えていた侍女頭。現在は未の一族に仕え、沐清の侍女を務めている。沐清（ムーチン）"
+          },
+          {
+            "name": "沐清",
+            "reading": "ムーチン",
+            "voiceActor": "伊瀬茉莉也",
+            "role": "MAIN",
+            "description": "未南州を治める未の一族の末息子。水蛇（スイジャ）"
+          },
+          {
+            "name": "水蛇",
+            "reading": "スイジャ",
+            "voiceActor": "小野賢章",
+            "role": "SUPPORTING",
+            "description": "水賊・化蛇団の頭領。若晴（ルオチン）"
+          },
+          {
+            "name": "若晴",
+            "reading": "ルオチン",
+            "voiceActor": "沢城みゆき",
+            "role": "SUPPORTING",
+            "description": "物語の5年前に後宮で亡くなった妃。遺体が故郷の未南州へ運ばれることとなる。"
+          }
+        ],
+        "themeSongs": [
+          {
+            "type": "主題歌",
+            "title": "春が灯り",
+            "artist": "米津玄師"
+          }
+        ],
+        "seriesRelations": [],
+        "officialSiteUrl": null,
+        "netflixUrl": null,
+        "durationMinutes": null,
+        "fetchedAt": "2026-12-26T21:00:08.246Z"
+      }
     },
     "探偵はもう、死んでいる。": {
       "workKey": "探偵はもう、死んでいる。",

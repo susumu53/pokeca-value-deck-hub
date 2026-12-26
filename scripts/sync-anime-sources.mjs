@@ -6,7 +6,9 @@ import {
   extractAnimeTitleFromVideoTitle,
   fetchWithRetryBackoff,
   filterNetflixJapanRows,
+  mergeSpotlightDossier,
   parseAniListBatchPayload,
+  parseAniListDeepDossierPayload,
   parseAnimeYoutubePvRss,
   parseKitsuTrending,
   parseKitsuWorkSearch,
@@ -14,6 +16,7 @@ import {
   parseNetflixTsv,
   parseNiconicoSnapshot,
   parseSyoboiRssJson,
+  parseWikipediaSpotlightSections,
   parseWikipediaSummaryPayload,
   purgeExpiredYoutubeCache,
   resolveCurrentAniListSeason,
@@ -768,6 +771,7 @@ async function syncWorkProfiles(sources, prevProfiles = {}) {
           wikipediaUrl: wiki?.wikipediaUrl ?? prevEntry?.wikipediaUrl ?? null,
           youtubeVideoId: kitsu?.youtubeVideoId ?? prevEntry?.youtubeVideoId ?? null,
           officialTrailer: prevEntry?.officialTrailer ?? null,
+          dossier: prevEntry?.dossier ?? null,
           fetchedAt: nowIso,
         };
       }),
@@ -779,6 +783,168 @@ async function syncWorkProfiles(sources, prevProfiles = {}) {
     `✓ 作品メタデータ同期 (Wikipedia JP + Kitsu): 対象=${candidates.length} / 新規取得=${batch.length} (wiki=${wikiHits}, kitsu=${kitsuHits}) / 累計キャッシュ=${Object.keys(merged).length}件`,
   );
   return merged;
+}
+
+async function fetchFullWikipediaExtract(title) {
+  try {
+    const url = `https://ja.wikipedia.org/w/api.php?action=query&format=json&prop=extracts&explaintext=1&redirects=1&titles=${encodeURIComponent(title)}`;
+    const res = await fetchWithRetryBackoff(url, { timeoutMs: 12000, maxRetries: 1 });
+    if (!res.ok) return '';
+    const json = await res.json();
+    const page = Object.values(json?.query?.pages ?? {})[0];
+    if (!page || page.missing) return '';
+    return String(page.extract ?? '');
+  } catch {
+    return '';
+  }
+}
+
+async function fetchAniListDeepDossier(title) {
+  const flag = (process.env.ENABLE_ANILIST ?? '').trim().toLowerCase();
+  if (flag === '0' || flag === 'false') return null;
+  const search = String(title ?? '')
+    .replace(/[<>〈〉《》『』「」]/g, '')
+    .replace(/\s*[~〜～][^~〜～]{8,}[~〜～]\s*/g, '')
+    .trim();
+  if (search.length < 2) return null;
+  const query = `query ($search: String) {
+    Page(page: 1, perPage: 1) {
+      media(search: $search, type: ANIME, countryOfOrigin: "JP", isAdult: false, sort: [POPULARITY_DESC]) {
+        id title { native } format episodes duration season seasonYear source isAdult
+        studios(isMain: true) { nodes { name } }
+        externalLinks { site url type }
+        characters(sort: [ROLE, RELEVANCE, ID], perPage: 6) {
+          edges {
+            role
+            node { name { native } }
+            voiceActors(language: JAPANESE, sort: [RELEVANCE, ID]) { name { native } }
+          }
+        }
+        staff(sort: [RELEVANCE, ID], perPage: 10) {
+          edges {
+            role
+            node { name { native } }
+          }
+        }
+        relations {
+          edges {
+            relationType(version: 2)
+            node { type format title { native } seasonYear episodes status }
+          }
+        }
+      }
+    }
+  }`;
+  try {
+    const res = await fetchWithRetryBackoff('https://graphql.anilist.co', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify({ query, variables: { search } }),
+      timeoutMs: 12000,
+      maxRetries: 1,
+    });
+    if (!res.ok) return null;
+    return parseAniListDeepDossierPayload(await res.json());
+  } catch {
+    return null;
+  }
+}
+
+async function syncSpotlightDossiers(sources, workProfiles) {
+  const TTL_MS = 14 * 24 * 60 * 60 * 1000;
+  const nowMs = Date.now();
+  const priorityKeys = new Set();
+
+  // Prioritize already-published anime-work-spotlight titles from publish-history.json
+  try {
+    const histPath = path.join(process.cwd(), 'data', 'publish-history.json');
+    if (fs.existsSync(histPath)) {
+      const hist = JSON.parse(fs.readFileSync(histPath, 'utf8'));
+      for (const rec of Array.isArray(hist?.records) ? hist.records : []) {
+        if (rec?.articleType === 'anime-work-spotlight' && rec?.targetAnimeKey) {
+          priorityKeys.add(normForTrailerMatch(rec.targetAnimeKey));
+        }
+      }
+    }
+  } catch {
+    // Ignore history read failure
+  }
+  for (const w of (sources.annict?.works ?? []).slice(0, 12)) {
+    if (w?.title) priorityKeys.add(normForTrailerMatch(w.title));
+  }
+
+  const allProfiles = Object.values(workProfiles).filter((p) => p?.title);
+  const scoreProfile = (p) => {
+    const pNorm = normForTrailerMatch(p.title);
+    let score = 0;
+    for (const pk of priorityKeys) {
+      if (pk && pNorm && (pk === pNorm || (pk.length >= 4 && (pk.includes(pNorm) || pNorm.includes(pk))))) {
+        score += 100;
+        break;
+      }
+    }
+    if ((sources.annict?.works ?? []).some((w) => normForTrailerMatch(w?.title) === pNorm)) {
+      score += 40;
+    }
+    if ((sources.niconico?.byViews ?? []).some((v) => normForTrailerMatch(v?.title ?? '').includes(pNorm))) {
+      score += 20;
+    }
+    return score;
+  };
+
+  const ordered = [...allProfiles].sort((a, b) => scoreProfile(b) - scoreProfile(a));
+  const targets = [];
+  for (const profile of ordered) {
+    if (targets.length >= 14) break;
+    if (scoreProfile(profile) === 0 && targets.length >= 8) break;
+    const d = profile.dossier;
+    const isFresh =
+      !FORCE_REFRESH_PROFILES &&
+      d?.fetchedAt &&
+      nowMs - Date.parse(d.fetchedAt) <= TTL_MS &&
+      (Boolean(d.storyPremise) || (Array.isArray(d.characters) && d.characters.length > 0));
+    if (isFresh) continue;
+    targets.push(profile);
+  }
+
+  let okCount = 0;
+  let charTotal = 0;
+  if (targets.length > 0) {
+    await runSerialWithDelay(
+      targets.map((profile) => async () => {
+        const cleanTitle = extractCleanDisplayTitle(profile.title).replace(/[\s(（\[【]+$/g, '').trim();
+        let mainWiki = await fetchFullWikipediaExtract(cleanTitle);
+        if (!mainWiki) {
+          mainWiki =
+            (await fetchFullWikipediaExtract(`${cleanTitle} (漫画)`)) ||
+            (await fetchFullWikipediaExtract(`${cleanTitle} (小説)`)) ||
+            (await fetchFullWikipediaExtract(`${cleanTitle} (アニメ)`));
+        }
+        const subWiki =
+          mainWiki && /===+\s*主題歌\s*===+/.test(mainWiki)
+            ? ''
+            : await fetchFullWikipediaExtract(`${cleanTitle} (アニメ)`);
+        const [wikiParsed, anilistParsed] = [
+          parseWikipediaSpotlightSections(mainWiki, subWiki),
+          await fetchAniListDeepDossier(cleanTitle),
+        ];
+        const merged = mergeSpotlightDossier(wikiParsed, anilistParsed, nowIso);
+        profile.dossier = merged;
+        if (merged.storyPremise || merged.characters.length > 0 || merged.themeSongs.length > 0) {
+          okCount += 1;
+          charTotal += merged.characters.length;
+        }
+      }),
+      350,
+    );
+  }
+
+  console.log(
+    `✓ 作品深掘りカルテ同期 (Wikipedia全文 + AniList Cast/Staff): 対象=${targets.length}件 / 充実=${okCount}件 (キャラ計${charTotal}名)`,
+  );
 }
 
 console.log(`商用安全アニメデータ同期開始 (UA: ${ANIME_BOT_USER_AGENT})`);
@@ -803,6 +969,11 @@ await enrichMissingTrailersFromAniList(
 );
 
 await syncOfficialTrailers(
+  { annict, syoboi, netflix, niconico, kitsu, anilist, youtubePvCache },
+  workProfiles,
+);
+
+await syncSpotlightDossiers(
   { annict, syoboi, netflix, niconico, kitsu, anilist, youtubePvCache },
   workProfiles,
 );

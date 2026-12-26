@@ -827,3 +827,366 @@ export function parseAniListBatchPayload(payload, maxItems = 95) {
 
   return items;
 }
+
+const ANILIST_SOURCE_LABEL_MAP = {
+  LIGHT_NOVEL: 'ライトノベル原作',
+  MANGA: '漫画原作',
+  ORIGINAL: 'オリジナルアニメ',
+  VIDEO_GAME: 'ゲーム原作',
+  VISUAL_NOVEL: 'ビジュアルノベル原作',
+  NOVEL: '小説原作',
+  WEB_NOVEL: 'Web小説原作',
+  DOUJINSHI: '同人原作',
+  OTHER: 'メディアミックス',
+};
+
+const ANILIST_STAFF_ROLE_MAP = [
+  [/^original creator/i, '原作'],
+  [/^chief director/i, '総監督'],
+  [/^director$/i, '監督'],
+  [/^series composition/i, 'シリーズ構成'],
+  [/^character design/i, 'キャラデザイン'],
+  [/^music$/i, '音楽'],
+];
+
+const ANILIST_RELATION_LABEL_MAP = {
+  PREQUEL: '前作',
+  SEQUEL: '続編',
+  PARENT: '本編',
+  SIDE_STORY: '関連・劇場版',
+};
+
+function extractWikiSectionBody(text, headingRegex) {
+  const match = text.match(headingRegex);
+  if (!match) return '';
+  const start = match.index + match[0].length;
+  const rest = text.slice(start);
+  const nextHeading = rest.search(/\n==\s*[^=]/);
+  return (nextHeading >= 0 ? rest.slice(0, nextHeading) : rest).trim();
+}
+
+function extractWikiSubSectionBody(text, headingRegex) {
+  const match = text.match(headingRegex);
+  if (!match) return '';
+  const start = match.index + match[0].length;
+  const rest = text.slice(start);
+  const nextHeading = rest.search(/\n==+\s*[^=]/);
+  return (nextHeading >= 0 ? rest.slice(0, nextHeading) : rest).trim();
+}
+
+function cleanWikiPlainParagraph(line) {
+  return String(line ?? '')
+    .replace(/\[[^\]]*\]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function truncateAtSentence(text, maxChars) {
+  const clean = String(text ?? '').trim();
+  if (clean.length <= maxChars) return clean;
+  const slice = clean.slice(0, maxChars);
+  const lastPeriod = Math.max(slice.lastIndexOf('。'), slice.lastIndexOf('！'), slice.lastIndexOf('？'));
+  if (lastPeriod >= Math.floor(maxChars * 0.55)) {
+    return slice.slice(0, lastPeriod + 1);
+  }
+  return `${slice.slice(0, maxChars - 1)}…`;
+}
+
+function parseWikiCharacters(charSection) {
+  if (!charSection) return [];
+  const lines = charSection.split('\n').map((l) => l.trim());
+  const chars = [];
+  for (let i = 0; i < lines.length; i += 1) {
+    const voiceLine = lines[i];
+    if (!/^声\s*[-–—−:]\s*/.test(voiceLine)) continue;
+    // Find nearest preceding header line (skipping blank lines, === headings, 演 - lines)
+    let header = '';
+    for (let b = i - 1; b >= Math.max(0, i - 3); b -= 1) {
+      const prev = lines[b];
+      if (!prev || /^==/.test(prev) || /^(?:演|舞台|朗読|モーションアクター)\s*[-–—−:]/.test(prev)) {
+        continue;
+      }
+      if (prev.length <= 42 && !/[。！？]$/.test(prev)) {
+        header = prev;
+        break;
+      }
+    }
+    if (!header) continue;
+
+    // Extract clean Japanese name + reading
+    const nameMatch = header.match(/^([^（(]{1,22})(?:[（(]([^）)]{1,26})[）)])?/);
+    const name = cleanWikiPlainParagraph(nameMatch?.[1] ?? header).replace(/\s+/g, ' ');
+    const readingRaw = cleanWikiPlainParagraph(nameMatch?.[2] ?? '');
+    const reading = readingRaw && /^[\u3040-\u30ffー・\s]+$/.test(readingRaw) ? readingRaw : undefined;
+
+    // Clean TV anime voice actor (remove drama CD / edition parentheticals)
+    const rawVa = voiceLine
+      .replace(/^声\s*[-–—−:]\s*/, '')
+      .replace(/（[^）]*）/g, '')
+      .replace(/\([^)]*\)/g, '')
+      .split(/[／/、,]/)[0]
+      .trim();
+    const voiceActor = rawVa && rawVa.length <= 24 ? rawVa : null;
+
+    // Gather up to 2 short descriptive sentences following the voice/演 lines
+    const descLines = [];
+    for (let f = i + 1; f < Math.min(lines.length, i + 6); f += 1) {
+      const next = lines[f];
+      if (!next) {
+        if (descLines.length > 0) break;
+        continue;
+      }
+      if (/^==/.test(next) || /^声\s*[-–—−:]/.test(next)) break;
+      if (/^(?:演|舞台|モーションアクター)\s*[-–—−:]/.test(next)) continue;
+      descLines.push(cleanWikiPlainParagraph(next));
+      if (descLines.join('').length >= 115) break;
+    }
+    const description = descLines.length > 0 ? truncateAtSentence(descLines.join(''), 115) : null;
+
+    if (name && !chars.some((c) => c.name.replace(/\s+/g, '') === name.replace(/\s+/g, ''))) {
+      chars.push({
+        name,
+        ...(reading ? { reading } : {}),
+        voiceActor,
+        description,
+      });
+    }
+    if (chars.length >= 8) break;
+  }
+  return chars;
+}
+
+function parseWikiThemeSongs(themeSection) {
+  if (!themeSection) return [];
+  const lines = themeSection.split('\n').map((l) => l.trim()).filter(Boolean);
+  const songs = [];
+  for (let i = 0; i < lines.length; i += 1) {
+    const line = lines[i];
+    if (/^(?:各話リスト|放送局|BD|DVD|脚注|出典|外部リンク|劇場)/.test(line)) break;
+    const titleMatch = line.match(/^[「『]([^」』]{1,48})[」』]/);
+    if (!titleMatch) continue;
+    const title = titleMatch[1].trim();
+    const follow = lines[i + 1] ?? '';
+    const artistTypeMatch = follow.match(
+      /^([^\n。、]{1,36}?)による[^\n。]*?(オープニング|エンディング|挿入歌|主題歌)/,
+    );
+    if (!artistTypeMatch) continue;
+    const artist = artistTypeMatch[1].trim();
+    const rawType = artistTypeMatch[2];
+    const type =
+      rawType === 'オープニング'
+        ? 'OP'
+        : rawType === 'エンディング'
+          ? 'ED'
+          : rawType === '挿入歌'
+            ? '挿入歌'
+            : '主題歌';
+    if (!songs.some((s) => s.title === title)) {
+      songs.push({ type, title, artist });
+    }
+    if (songs.length >= 4) break;
+  }
+  return songs;
+}
+
+export function parseWikipediaSpotlightSections(mainExtract, animeSubExtract = '') {
+  const mainText = `\n${String(mainExtract ?? '').replace(/\r\n/g, '\n')}`;
+  const subText = `\n${String(animeSubExtract ?? '').replace(/\r\n/g, '\n')}`;
+  const combined = `${mainText}\n${subText}`;
+
+  // Opening story premise (first 1-3 non-heading paragraphs of あらすじ)
+  let storySection = extractWikiSectionBody(mainText, /\n==\s*あらすじ\s*==\s*\n/);
+  if (!storySection) {
+    storySection = extractWikiSectionBody(subText, /\n==\s*あらすじ\s*==\s*\n/);
+  }
+  const storyParas = storySection
+    .split('\n')
+    .map((l) => l.trim())
+    .filter(
+      (l) =>
+        l.length >= 18 &&
+        !/^==/.test(l) &&
+        !/^(?:出典|参考文献|注釈|以下の記述|ネタバレ)/.test(l),
+    )
+    .map(cleanWikiPlainParagraph)
+    .slice(0, 3);
+  let storyPremise = storyParas.length > 0 ? truncateAtSentence(storyParas.join(''), 440) : null;
+
+  // Fallback to 概要 section if あらすじ is absent
+  if (!storyPremise) {
+    const overviewSection = extractWikiSectionBody(mainText, /\n==\s*概要\s*==\s*\n/);
+    const ovParas = overviewSection
+      .split('\n')
+      .map((l) => l.trim())
+      .filter((l) => l.length >= 25 && !/^==/.test(l) && !/ISBN|発行部数|累計|販売/.test(l))
+      .map(cleanWikiPlainParagraph)
+      .slice(0, 2);
+    if (ovParas.length > 0) {
+      storyPremise = truncateAtSentence(ovParas.join(''), 340);
+    }
+  }
+
+  // Style / production / evaluation background
+  const styleRaw =
+    extractWikiSectionBody(combined, /\n==\s*作風\s*==\s*\n/) ||
+    extractWikiSectionBody(combined, /\n==\s*制作背景\s*==\s*\n/) ||
+    extractWikiSubSectionBody(combined, /\n===+\s*(?:制作|企画|演出|評価|批評)\s*===+\s*\n/);
+  const styleParas = styleRaw
+    .split('\n')
+    .map((l) => l.trim())
+    .filter((l) => l.length >= 24 && !/^==/.test(l) && !/受賞|ランキング|アワード/.test(l))
+    .map(cleanWikiPlainParagraph)
+    .slice(0, 2);
+  const styleAndBackground =
+    styleParas.length > 0 ? truncateAtSentence(styleParas.join(''), 260) : null;
+
+  // Characters & Theme Songs
+  const charSection =
+    extractWikiSectionBody(mainText, /\n==\s*登場人物\s*==\s*\n/) ||
+    extractWikiSectionBody(subText, /\n==\s*登場人物\s*==\s*\n/);
+  const characters = parseWikiCharacters(charSection);
+
+  const themeSection =
+    extractWikiSubSectionBody(subText, /\n===+\s*主題歌\s*===+\s*\n/) ||
+    extractWikiSubSectionBody(mainText, /\n===+\s*主題歌\s*===+\s*\n/);
+  const themeSongs = parseWikiThemeSongs(themeSection);
+
+  return {
+    storyPremise,
+    styleAndBackground,
+    characters,
+    themeSongs,
+  };
+}
+
+/**
+ * Parses a single-work AniList deep dossier payload (zero image URLs stored).
+ */
+export function parseAniListDeepDossierPayload(payload) {
+  const m = payload?.data?.Page?.media?.[0];
+  if (!m || typeof m !== 'object' || m.isAdult) return null;
+
+  const sourceMaterialLabel = m.source ? (ANILIST_SOURCE_LABEL_MAP[m.source] ?? null) : null;
+  const studios = (Array.isArray(m.studios?.nodes) ? m.studios.nodes : [])
+    .map((n) => (typeof n?.name === 'string' ? n.name.trim() : ''))
+    .filter(Boolean)
+    .slice(0, 3);
+
+  const staffSeen = new Set();
+  const mainStaff = [];
+  for (const edge of Array.isArray(m.staff?.edges) ? m.staff.edges : []) {
+    const rawRole = String(edge?.role ?? '').trim();
+    const name = String(edge?.node?.name?.native ?? '').trim();
+    if (!rawRole || !name) continue;
+    const matched = ANILIST_STAFF_ROLE_MAP.find(([re]) => re.test(rawRole));
+    if (!matched) continue;
+    const entry = `${matched[1]}：${name}`;
+    if (staffSeen.has(entry)) continue;
+    staffSeen.add(entry);
+    mainStaff.push(entry);
+    if (mainStaff.length >= 6) break;
+  }
+
+  const characters = [];
+  for (const edge of Array.isArray(m.characters?.edges) ? m.characters.edges : []) {
+    const name = String(edge?.node?.name?.native ?? '').trim();
+    if (!name) continue;
+    const va = String(edge?.voiceActors?.[0]?.name?.native ?? '').trim() || null;
+    characters.push({
+      name,
+      voiceActor: va,
+      role: edge?.role === 'MAIN' ? 'MAIN' : 'SUPPORTING',
+      description: null,
+    });
+    if (characters.length >= 6) break;
+  }
+
+  const seriesRelations = (Array.isArray(m.relations?.edges) ? m.relations.edges : [])
+    .filter(
+      (e) =>
+        e?.node?.type === 'ANIME' &&
+        e?.node?.title?.native &&
+        ANILIST_RELATION_LABEL_MAP[e.relationType],
+    )
+    .map((e) => ({
+      relationType: ANILIST_RELATION_LABEL_MAP[e.relationType],
+      title: String(e.node.title.native).trim(),
+      ...(e.node.format ? { format: String(e.node.format) } : {}),
+      seasonYear: typeof e.node.seasonYear === 'number' ? e.node.seasonYear : null,
+      episodes: typeof e.node.episodes === 'number' && e.node.episodes > 0 ? e.node.episodes : null,
+    }))
+    .sort((a, b) => (a.seasonYear ?? 9999) - (b.seasonYear ?? 9999))
+    .slice(0, 6);
+
+  const officialSiteUrl = pickAniListOfficialSiteUrl(m.externalLinks);
+  const netflixLink = (Array.isArray(m.externalLinks) ? m.externalLinks : []).find(
+    (l) => typeof l?.url === 'string' && /^https:\/\/www\.netflix\.com\/title\//i.test(l.url.trim()),
+  );
+  const netflixUrl = netflixLink ? netflixLink.url.trim() : null;
+  const durationMinutes =
+    typeof m.duration === 'number' && m.duration > 0 ? m.duration : null;
+
+  return {
+    sourceMaterialLabel,
+    studios,
+    mainStaff,
+    characters,
+    seriesRelations,
+    officialSiteUrl,
+    netflixUrl,
+    durationMinutes,
+  };
+}
+
+export function mergeSpotlightDossier(wikiParsed, anilistParsed, fetchedAtIso) {
+  const wikiChars = Array.isArray(wikiParsed?.characters) ? wikiParsed.characters : [];
+  const aliChars = Array.isArray(anilistParsed?.characters) ? anilistParsed.characters : [];
+  const normChar = (s) => String(s ?? '').normalize('NFKC').replace(/\s+/g, '').toLowerCase();
+
+  const mergedChars = [];
+  const usedKeys = new Set();
+
+  for (const ac of aliChars) {
+    const key = normChar(ac.name);
+    if (!key || usedKeys.has(key)) continue;
+    usedKeys.add(key);
+    const wc = wikiChars.find((w) => normChar(w.name) === key);
+    mergedChars.push({
+      name: ac.name,
+      ...(wc?.reading ? { reading: wc.reading } : {}),
+      voiceActor: ac.voiceActor ?? wc?.voiceActor ?? null,
+      role: ac.role ?? 'SUPPORTING',
+      description: wc?.description ?? null,
+    });
+  }
+  if (mergedChars.length < 4) {
+    for (const wc of wikiChars) {
+      const key = normChar(wc.name);
+      if (!key || usedKeys.has(key)) continue;
+      usedKeys.add(key);
+      mergedChars.push({
+        name: wc.name,
+        ...(wc.reading ? { reading: wc.reading } : {}),
+        voiceActor: wc.voiceActor ?? null,
+        role: mergedChars.length < 2 ? 'MAIN' : 'SUPPORTING',
+        description: wc.description ?? null,
+      });
+      if (mergedChars.length >= 6) break;
+    }
+  }
+
+  return {
+    storyPremise: wikiParsed?.storyPremise ?? null,
+    styleAndBackground: wikiParsed?.styleAndBackground ?? null,
+    sourceMaterialLabel: anilistParsed?.sourceMaterialLabel ?? null,
+    studios: Array.isArray(anilistParsed?.studios) ? anilistParsed.studios : [],
+    mainStaff: Array.isArray(anilistParsed?.mainStaff) ? anilistParsed.mainStaff : [],
+    characters: mergedChars.slice(0, 6),
+    themeSongs: Array.isArray(wikiParsed?.themeSongs) ? wikiParsed.themeSongs : [],
+    seriesRelations: Array.isArray(anilistParsed?.seriesRelations) ? anilistParsed.seriesRelations : [],
+    officialSiteUrl: anilistParsed?.officialSiteUrl ?? null,
+    netflixUrl: anilistParsed?.netflixUrl ?? null,
+    durationMinutes: anilistParsed?.durationMinutes ?? null,
+    fetchedAt: fetchedAtIso,
+  };
+}

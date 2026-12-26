@@ -11,11 +11,14 @@ import {
   parseAnimeYoutubePvRss,
   parseKitsuTrending,
   parseKitsuWorkSearch,
+  mergeSpotlightDossier,
   parseAniListBatchPayload,
+  parseAniListDeepDossierPayload,
   parseMediaWikiExtractPayload,
   parseNetflixTsv,
   parseNiconicoSnapshot,
   parseSyoboiRssJson,
+  parseWikipediaSpotlightSections,
   parseWikipediaSummaryPayload,
   purgeExpiredYoutubeCache,
   resolveCurrentAniListSeason,
@@ -449,5 +452,91 @@ describe('animeSyncCore (compliant anime sources)', () => {
     expect(parsed[0].trailerYoutubeId).toBe('YvNvvUeCztE');
     expect(JSON.stringify(parsed)).not.toContain('anilist.co/forbidden');
     expect(JSON.stringify(parsed)).not.toContain('coverImage');
+  });
+
+  it('parses Wikipedia spotlight sections, AniList deep dossiers, and merges characters without images', () => {
+    const mainWiki = [
+      '『生徒会にも穴はある!』は、むちまろによる日本の漫画。',
+      '== あらすじ ==',
+      '私立藤成学園の高等部1年生水之江梅は、理系科目が壊滅的で留年の危機に陥る。内申点を稼ぐために生徒会に入るが、会長の古都吹寿子をはじめ個性が強すぎるメンバーに振り回される日々が始まる。',
+      '== 登場人物 ==',
+      '=== 藤成学園生徒会 ===',
+      '水之江 梅（みずのえ うめ）',
+      '声 - 坂田将吾',
+      '本作の主人公。生徒会書記にしてメンバー内のツッコミ役を担う常識人。',
+      '古都吹 寿子（ことぶき ひさこ）',
+      '声 - 白石晴香',
+      '生徒会長。成績優秀でスポーツ万能だが実は少し抜けている。',
+    ].join('\n');
+    const subWiki = [
+      '=== 主題歌 ===',
+      '「風の中は走るっきゃないっ！」',
+      '三月のパンタシアによるオープニングテーマ。作詞はみあ。',
+      '「ぴ」',
+      'ナナヲアカリによるエンディングテーマ。',
+    ].join('\n');
+
+    const wikiParsed = parseWikipediaSpotlightSections(mainWiki, subWiki);
+    expect(wikiParsed.storyPremise).toContain('水之江梅');
+    expect(wikiParsed.characters).toHaveLength(2);
+    expect(wikiParsed.characters[0].voiceActor).toBe('坂田将吾');
+    expect(wikiParsed.themeSongs).toEqual([
+      { type: 'OP', title: '風の中は走るっきゃないっ！', artist: '三月のパンタシア' },
+      { type: 'ED', title: 'ぴ', artist: 'ナナヲアカリ' },
+    ]);
+
+    const aliParsed = parseAniListDeepDossierPayload({
+      data: {
+        Page: {
+          media: [
+            {
+              source: 'MANGA',
+              duration: 24,
+              studios: { nodes: [{ name: 'Passione' }] },
+              staff: {
+                edges: [
+                  { role: 'Director', node: { name: { native: '龍輪直征' } } },
+                  { role: 'Original Creator', node: { name: { native: 'むちまろ' } } },
+                ],
+              },
+              characters: {
+                edges: [
+                  {
+                    role: 'MAIN',
+                    node: { name: { native: '水之江梅' } },
+                    voiceActors: [{ name: { native: '坂田将吾' } }],
+                  },
+                ],
+              },
+              relations: {
+                edges: [
+                  {
+                    relationType: 'PREQUEL',
+                    node: { type: 'ANIME', format: 'TV', title: { native: '前作テスト' }, seasonYear: 2024, episodes: 12 },
+                  },
+                ],
+              },
+              externalLinks: [
+                { site: 'Official Site', url: 'https://nama-anaru.com/', type: 'INFO' },
+                { site: 'Netflix', url: 'https://www.netflix.com/title/99999999', type: 'STREAMING' },
+              ],
+            },
+          ],
+        },
+      },
+    });
+    expect(aliParsed?.sourceMaterialLabel).toBe('漫画原作');
+    expect(aliParsed?.studios).toEqual(['Passione']);
+    expect(aliParsed?.mainStaff).toContain('監督：龍輪直征');
+    expect(aliParsed?.netflixUrl).toBe('https://www.netflix.com/title/99999999');
+
+    const merged = mergeSpotlightDossier(wikiParsed, aliParsed, '2026-12-27T00:00:00Z');
+    expect(merged.characters[0].name).toBe('水之江梅');
+    expect(merged.characters[0].reading).toBe('みずのえ うめ');
+    expect(merged.characters[0].description).toContain('ツッコミ役');
+    expect(merged.characters).toHaveLength(2);
+    expect(merged.themeSongs).toHaveLength(2);
+    expect(merged.seriesRelations).toHaveLength(1);
+    expect(JSON.stringify(merged)).not.toContain('coverImage');
   });
 });

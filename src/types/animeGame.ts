@@ -99,6 +99,43 @@ export interface AnimeOfficialTrailer {
   verifiedAt: string;
 }
 
+export interface AnimeCharacterEntry {
+  name: string;
+  reading?: string;
+  voiceActor?: string | null;
+  role?: 'MAIN' | 'SUPPORTING';
+  description?: string | null;
+}
+
+export interface AnimeThemeSongEntry {
+  type: 'OP' | 'ED' | '挿入歌' | '主題歌';
+  title: string;
+  artist?: string | null;
+}
+
+export interface AnimeRelationEntry {
+  relationType: string;
+  title: string;
+  format?: string;
+  seasonYear?: number | null;
+  episodes?: number | null;
+}
+
+export interface AnimeSpotlightDossier {
+  storyPremise?: string | null;
+  styleAndBackground?: string | null;
+  sourceMaterialLabel?: string | null;
+  studios: string[];
+  mainStaff: string[];
+  characters: AnimeCharacterEntry[];
+  themeSongs: AnimeThemeSongEntry[];
+  seriesRelations: AnimeRelationEntry[];
+  officialSiteUrl?: string | null;
+  netflixUrl?: string | null;
+  durationMinutes?: number | null;
+  fetchedAt: string;
+}
+
 export interface KitsuTrendingItem {
   id: string;
   canonicalTitle: string;
@@ -132,6 +169,7 @@ export interface AnimeWorkProfile {
   wikipediaUrl?: string | null;
   youtubeVideoId?: string | null;
   officialTrailer?: AnimeOfficialTrailer | null;
+  dossier?: AnimeSpotlightDossier | null;
   fetchedAt: string;
 }
 

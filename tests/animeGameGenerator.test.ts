@@ -644,4 +644,31 @@ describe('animeGameGenerator and integrated routing', () => {
     expect(guide.htmlBody).not.toContain('https://animestore.docomo.ne.jp/');
     expect(Buffer.byteLength(guide.htmlBody, 'utf8')).toBeLessThan(130000);
   });
+
+  it('rebuilds anime-work-spotlight with 7-block deep dive and zero cross-work contamination', async () => {
+    const aff = loadAffiliateConfig();
+    const spotlight = await generateBlogArticle({
+      articleType: 'anime-work-spotlight',
+      asOfDateJst: '2026-12-27',
+      affiliateConfig: aff,
+      targetAnime: '薬屋のひとりごと',
+      geminiOptions: { enableAi: false },
+    });
+    expect(spotlight.compliance.valid).toBe(true);
+    expect(spotlight.htmlBody).toContain('data-anime-feature-card="1"');
+    expect(spotlight.htmlBody).toContain('data-spotlight-spec-table="1"');
+    expect(spotlight.htmlBody).toContain('data-spotlight-story="1"');
+    expect(spotlight.htmlBody).toContain('data-spotlight-deep-points="1"');
+    expect(spotlight.htmlBody).toContain('data-spotlight-watch-guide="1"');
+    expect(spotlight.htmlBody).toContain('i=instant-video');
+    expect(spotlight.htmlBody).toContain('https://abema.tv/search?q=');
+    expect(spotlight.htmlBody).not.toContain('30秒でわかる');
+    expect(spotlight.htmlBody).not.toContain('この記事のもくじ');
+    expect(spotlight.htmlBody).not.toContain('ag-section-banner');
+    const pointsSection =
+      spotlight.htmlBody.split('data-spotlight-deep-points="1"')[1]?.split('id="sec-watch-guide"')[0] ??
+      '';
+    expect(pointsSection).not.toContain('「探偵」をモチーフに');
+    expect(Buffer.byteLength(spotlight.htmlBody, 'utf8')).toBeLessThan(130000);
+  });
 });

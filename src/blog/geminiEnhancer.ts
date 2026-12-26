@@ -4,7 +4,10 @@ import {
   EditorialContext,
   EditorialFeaturedItemInput,
   EditorialItemReview,
+  SpotlightDeepDiveCommentary,
+  SpotlightDeepPoint,
 } from '@/blog/types';
+import { AnimeSpotlightDossier } from '@/types/animeGame';
 
 export interface GeminiEnhanceOptions {
   enableAi?: boolean;
@@ -595,6 +598,298 @@ export async function generateEditorialCommentary(
   } catch (err) {
     console.warn(
       `[geminiEnhancer] Gemini API failed; falling back to rule-based: ${err instanceof Error ? err.message : String(err)}`,
+    );
+    return fallback;
+  }
+}
+
+export interface SpotlightDeepDiveInput {
+  asOfDateJst: string;
+  title: string;
+  genres: string[];
+  episodeInfo?: string | null;
+  broadcastInfo?: string | null;
+  jaSummary?: string | null;
+  dossier?: AnimeSpotlightDossier | null;
+  metrics: {
+    rankingRank?: number | null;
+    watchersCount?: number | null;
+    netflixRank?: number | null;
+    netflixWeeks?: number | null;
+    niconicoViews?: number | null;
+    niconicoComments?: number | null;
+    niconicoCommentRatio?: number | null;
+    anilistPopularity?: number | null;
+    ratingScore?: number | null;
+  };
+}
+
+export function buildRuleBasedSpotlightDeepDive(
+  input: SpotlightDeepDiveInput,
+): SpotlightDeepDiveCommentary {
+  const { title, genres, episodeInfo, broadcastInfo, jaSummary, dossier, metrics } = input;
+  const genreLabel = genres.length > 0 ? genres.slice(0, 3).join('・') : '注目ジャンル';
+  const sourceLabel = dossier?.sourceMaterialLabel ?? null;
+  const studioText = dossier?.studios?.length ? dossier.studios.join('×') : null;
+  const staffList = dossier?.mainStaff ?? [];
+  const characters = dossier?.characters ?? [];
+  const themeSongs = dossier?.themeSongs ?? [];
+  const relations = dossier?.seriesRelations ?? [];
+
+  const metricBits: string[] = [];
+  if (metrics.rankingRank) metricBits.push(`当ブログ総合ランキング${metrics.rankingRank}位`);
+  if (metrics.watchersCount) metricBits.push(`Annict視聴登録 ${metrics.watchersCount.toLocaleString('ja-JP')}人`);
+  if (metrics.netflixRank) {
+    metricBits.push(
+      `Netflix日本 総合${metrics.netflixRank}位${metrics.netflixWeeks && metrics.netflixWeeks >= 2 ? `（累計${metrics.netflixWeeks}週）` : ''}`,
+    );
+  }
+  if (metrics.niconicoViews) {
+    metricBits.push(
+      `ニコニコ直近30日 ${metrics.niconicoViews.toLocaleString('ja-JP')}再生${metrics.niconicoCommentRatio ? `（コメ率${metrics.niconicoCommentRatio}%）` : ''}`,
+    );
+  }
+  if (metrics.ratingScore) metricBits.push(`作品評価 ${metrics.ratingScore}点/100`);
+
+  const leadBits = [
+    `『${title}』は、${sourceLabel ? `${sourceLabel}の` : ''}${genreLabel}作品${episodeInfo ? `（${episodeInfo}）` : ''}です。`,
+    metricBits.length > 0
+      ? `${metricBits.slice(0, 2).join('・')}と幅広い支持を集めています。`
+      : 'いま話題を集める注目タイトルとして、物語・キャスト・視聴導線まで徹底的に掘り下げます。',
+    'この記事ではネタバレを避けながら、あらすじ・主要キャラクターと声優・3つの見どころ・シリーズ視聴順を1ページでわかりやすく整理しました。',
+  ];
+  const leadParagraph = leadBits.join('');
+
+  const premise = (dossier?.storyPremise ?? '').trim();
+  const baseSummary = (jaSummary ?? '').trim();
+  let storyOverview = '';
+  if (premise && baseSummary && !premise.includes(baseSummary.slice(0, 20))) {
+    storyOverview = `${baseSummary}\n\n${premise}`;
+  } else if (premise) {
+    storyOverview = premise;
+  } else if (baseSummary) {
+    storyOverview = baseSummary;
+  } else {
+    storyOverview = `『${title}』は、${genreLabel}を軸に展開する注目作${episodeInfo ? `（${episodeInfo}）` : ''}。主人公たちの掛け合いや物語の展開、世界観の作り込みが見どころです。`;
+  }
+
+  // Point 1: World & Story
+  const point1Body = premise
+    ? `${sourceLabel ? `${sourceLabel}ならではの濃密な設定を活かし、` : ''}導入から読者・視聴者を引き込む構成が『${title}』の大きな魅力です。${premise.slice(0, 115)}${premise.length > 115 ? '…' : ''}${dossier?.styleAndBackground ? ` ${dossier.styleAndBackground.slice(0, 80)}${dossier.styleAndBackground.length > 80 ? '…' : ''}` : ''}`
+    : `${genreLabel}の王道と個性がバランスよく組み合わさった『${title}』。${baseSummary || 'キャラクターの行動原理や細かな演出まで丁寧に見ると、回を追うごとに世界観への没入感が高まっていきます。'}`;
+
+  // Point 2: Characters, Cast, Studio & Music
+  const mainCastNames = characters
+    .slice(0, 3)
+    .map((c) => (c.voiceActor ? `${c.name}（CV: ${c.voiceActor}）` : c.name));
+  const songLabels = themeSongs
+    .slice(0, 2)
+    .map((s) => `${s.type}「${s.title}」${s.artist ? `（${s.artist}）` : ''}`);
+  const point2Parts: string[] = [];
+  if (mainCastNames.length > 0) {
+    point2Parts.push(`中心人物は ${mainCastNames.join('、')} といった実力派キャスト陣。キャラクターの表情変化やテンポのいい掛け合いが物語を大きく動かします。`);
+  }
+  if (studioText || staffList.length > 0) {
+    point2Parts.push(
+      `アニメーション制作は${studioText ? ` ${studioText}` : '実力派スタッフ陣'}が担当${staffList.length > 0 ? `（${staffList.slice(0, 2).join('／')}）` : ''}。映像表現と構成の丁寧さも見逃せません。`,
+    );
+  }
+  if (songLabels.length > 0) {
+    point2Parts.push(`さらに主題歌 ${songLabels.join('、')} が作品の世界観と感情の盛り上がりを強く後押ししています。`);
+  }
+  const point2Body =
+    point2Parts.length > 0
+      ? point2Parts.join('')
+      : `『${title}』では、個性豊かな登場人物たちの関係性や声優陣の繊細な演技が見どころ。公式PVから声の雰囲気や作画テンポを確かめるだけでも魅力が伝わってきます。`;
+
+  // Point 3: Current Buzz & How to Enjoy
+  const point3Parts: string[] = [];
+  if (metricBits.length > 0) {
+    point3Parts.push(`現在の支持状況は ${metricBits.join(' ／ ')}。`);
+  }
+  if (metrics.niconicoCommentRatio && metrics.niconicoCommentRatio >= 14) {
+    point3Parts.push('コメント率が高く、視聴者同士のツッコミや考察と合わせて観るとさらに楽しめる盛り上がりを見せています。');
+  } else if (metrics.netflixRank) {
+    point3Parts.push('配信ランキングでも上位を維持しており、見放題で途中から追いかけやすい定番ヒット作になっています。');
+  } else if (broadcastInfo) {
+    point3Parts.push(`${broadcastInfo} などの放送・配信枠で追いかけやすいタイミングです。`);
+  }
+  point3Parts.push('アニメ本編が気に入ったら、原作書籍やBlu-rayで細かな心理描写や伏線まで深掘りすると二度楽しめます。');
+  const point3Body = point3Parts.join('');
+
+  const deepPoints: SpotlightDeepPoint[] = [
+    { heading: `${title}の物語・世界観の引き込み力`, body: point1Body },
+    {
+      heading: mainCastNames.length > 0 || studioText ? '豪華キャスト・制作陣・主題歌が生む完成度' : 'キャラクターの掛け合いと演出の魅力',
+      body: point2Body,
+    },
+    { heading: 'データで見る今の注目度と楽しみ方', body: point3Body },
+  ];
+
+  const characterFocus =
+    characters.length > 0
+      ? `${characters
+          .slice(0, 4)
+          .map((c) => `${c.name}${c.voiceActor ? `（CV: ${c.voiceActor}）` : ''}`)
+          .join('、')} を中心に、それぞれの立場や価値観が交差する人間ドラマが本作の推進力です。${characters[0]?.description ? `特に ${characters[0].name} は「${characters[0].description.slice(0, 75)}${characters[0].description.length > 75 ? '…' : ''}」という個性的な魅力で物語を牽引します。` : '声優陣の掛け合いにも注目して観ると、各エピソードの面白さが一段と際立ちます。'}`
+      : `『${title}』の個性豊かなキャラクターたちの距離感や成長過程に注目しながら観るのがおすすめです。`;
+
+  const durationText = dossier?.durationMinutes ? `1話あたり約${dossier.durationMinutes}分` : '1話あたり約24分前後';
+  const watchingGuide =
+    relations.length > 0
+      ? `まずは ${relations[0].seasonYear ? `${relations[0].seasonYear}年の` : ''}「${relations[0].title}」など関連作とのつながりを押さえて視聴順を確認しておくと安心です（${durationText}${episodeInfo ? `／${episodeInfo}` : ''}）。記事内のAmazon Prime Video・ABEMAリンクから最新の配信状況をチェックできます。`
+      : `まずは第1話や公式PVから雰囲気を掴んでみてください（${durationText}${episodeInfo ? `／${episodeInfo}` : ''}）。記事内のAmazon Prime Video・ABEMA・公式サイトリンクから、今すぐ視聴できる配信先や放送情報を確認できます。`;
+
+  const recommendedAudience =
+    buildAnimeAudienceFromGenres(genres) ??
+    (metrics.netflixRank
+      ? '配信で外さない人気話題作から観始めたい人'
+      : '物語・キャラクターの両方をじっくり味わいたいアニメファン');
+
+  const analystInsight = `『${title}』は${genreLabel}の魅力を押さえつつ、${studioText ? `${studioText}による` : ''}映像・演出力と${metricBits.length > 0 ? '確かな視聴人気' : '濃密な物語性'}を兼ね備えた1本です。まずは公式PVと序盤エピソードで空気感を試してみてください。`;
+  const riskNote = '各サービスの配信状況・放送日時・関連商品の価格や在庫は変動する場合があります。最新情報は必ず各公式サイトおよびストアでご確認ください。';
+
+  return {
+    leadParagraph,
+    storyOverview,
+    deepPoints,
+    characterFocus,
+    watchingGuide,
+    recommendedAudience,
+    analystInsight,
+    riskNote,
+    generatedBy: 'rule-based',
+  };
+}
+
+export async function generateSpotlightDeepDive(
+  input: SpotlightDeepDiveInput,
+  options: GeminiEnhanceOptions = {},
+): Promise<SpotlightDeepDiveCommentary> {
+  const fallback = buildRuleBasedSpotlightDeepDive(input);
+  const enableAi = options.enableAi ?? true;
+  const apiKey = (options.apiKey ?? process.env.GEMINI_API_KEY ?? '').trim();
+  const model =
+    (options.model ?? process.env.GEMINI_MODEL ?? 'gemini-2.5-flash').trim() || 'gemini-2.5-flash';
+  const fetchImpl = options.fetchImpl ?? fetch;
+  const timeoutMs = options.timeoutMs ?? 25000;
+
+  if (!enableAi || !apiKey) {
+    return fallback;
+  }
+
+  const prompt = [
+    `あなたはアニメ専門Webマガジンの編集長です。今回は『${input.title}』**1作品だけ**を徹底深掘りする特集記事を作成してください。`,
+    '【厳守ルール】',
+    `1. 必ず『${input.title}』のみについて書くこと。他のアニメ作品の設定・要素（「探偵」等の無関係なモチーフ）を絶対に混ぜないこと。`,
+    '2. 入力JSONに含まれていないキャラクター名・声優名・制作会社・曲名・順位・数値を絶対に捏造しないこと。',
+    '3. Wikipediaの文章をそのまま丸写しせず、読者が「観てみたい！」と思えるオリジナルのレビュー・解説文へ噛み砕いて書くこと。',
+    '4. 終盤の重大なネタバレ（黒幕・結末・死亡等）は避け、序盤〜作品の基本設定を中心に魅力を言語化すること。',
+    '5. 「ベイズ平均」「Zスコア」「API」「スクレイピング」「有効ソース」等の技術用語や断定的な投資煽り表現を使わないこと。',
+    '6. 以下のJSONスキーマのみを返すこと:',
+    '   {"leadParagraph":"...","storyOverview":"...","deepPoints":[{"heading":"...","body":"..."},{"heading":"...","body":"..."},{"heading":"...","body":"..."}],"characterFocus":"...","watchingGuide":"...","recommendedAudience":"...","analystInsight":"...","riskNote":"..."}',
+    '   - leadParagraph: 110〜180文字（作品の個性と今観るべき理由）',
+    '   - storyOverview: 220〜380文字（ネタバレなしの導入あらすじ。改行は\\n\\nで2段落可）',
+    '   - deepPoints: 必ず3件。各 heading は12〜28文字、body は120〜200文字（①物語・世界観 ②キャラ/声優/制作/音楽 ③今の話題度・楽しみ方 の3軸で具体的に）',
+    '   - characterFocus: 120〜220文字（主要キャラと声優の魅力）',
+    '   - watchingGuide: 110〜200文字（話数テンポ・関連作/シリーズ視聴順・見始めるコツ）',
+    '   - recommendedAudience: 25〜70文字',
+    '   - analystInsight: 110〜180文字',
+    '   - riskNote: 45〜100文字',
+    '',
+    '【対象作品データ（この1作品のみ）】',
+    JSON.stringify(input),
+  ].join('\n');
+
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+  try {
+    const res = await fetchImpl(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: {
+          temperature: 0.45,
+          responseMimeType: 'application/json',
+        },
+      }),
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+    if (!res.ok) {
+      console.warn(
+        `[geminiEnhancer] Spotlight Gemini API returned HTTP ${res.status}; falling back to rule-based.`,
+      );
+      return fallback;
+    }
+    const payload = (await res.json()) as {
+      candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
+    };
+    const rawText = payload.candidates?.[0]?.content?.parts?.[0]?.text;
+    if (!rawText) return fallback;
+    const parsed = JSON.parse(stripJsonFence(rawText)) as Partial<SpotlightDeepDiveCommentary>;
+
+    const leadParagraph = typeof parsed.leadParagraph === 'string' ? parsed.leadParagraph.trim() : '';
+    const storyOverview = typeof parsed.storyOverview === 'string' ? parsed.storyOverview.trim() : '';
+    const characterFocus = typeof parsed.characterFocus === 'string' ? parsed.characterFocus.trim() : '';
+    const watchingGuide = typeof parsed.watchingGuide === 'string' ? parsed.watchingGuide.trim() : '';
+    const recommendedAudience =
+      typeof parsed.recommendedAudience === 'string' ? parsed.recommendedAudience.trim() : '';
+    const analystInsight = typeof parsed.analystInsight === 'string' ? parsed.analystInsight.trim() : '';
+    const riskNote = typeof parsed.riskNote === 'string' ? parsed.riskNote.trim() : '';
+
+    const rawPoints = Array.isArray(parsed.deepPoints) ? parsed.deepPoints : [];
+    const validPoints: SpotlightDeepPoint[] = rawPoints
+      .filter(
+        (p): p is SpotlightDeepPoint =>
+          Boolean(p) &&
+          typeof p.heading === 'string' &&
+          p.heading.trim().length >= 6 &&
+          typeof p.body === 'string' &&
+          p.body.trim().length >= 70,
+      )
+      .map((p) => ({ heading: p.heading.trim(), body: p.body.trim() }))
+      .slice(0, 3);
+
+    if (
+      !leadParagraph ||
+      !storyOverview ||
+      !analystInsight ||
+      !riskNote ||
+      validPoints.length < 3
+    ) {
+      return fallback;
+    }
+
+    const allText = [
+      leadParagraph,
+      storyOverview,
+      characterFocus,
+      watchingGuide,
+      recommendedAudience,
+      analystInsight,
+      riskNote,
+      ...validPoints.map((p) => `${p.heading}\n${p.body}`),
+    ].join('\n');
+    if (containsForbiddenClaims(allText).length > 0) {
+      return fallback;
+    }
+
+    return {
+      leadParagraph,
+      storyOverview,
+      deepPoints: validPoints,
+      characterFocus: characterFocus || fallback.characterFocus,
+      watchingGuide: watchingGuide || fallback.watchingGuide,
+      recommendedAudience: recommendedAudience || fallback.recommendedAudience,
+      analystInsight,
+      riskNote,
+      generatedBy: 'gemini',
+      model,
+    };
+  } catch (err) {
+    console.warn(
+      `[geminiEnhancer] Spotlight Gemini API failed; falling back to rule-based: ${err instanceof Error ? err.message : String(err)}`,
     );
     return fallback;
   }

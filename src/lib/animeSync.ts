@@ -1,5 +1,6 @@
 import {
   AniListAnimeItem,
+  AnimeSpotlightDossier,
   AnimeWorkItem,
   KitsuTrendingItem,
   NetflixTop10Entry,
@@ -16,7 +17,9 @@ import {
   filterNetflixJapanRows as filterJpCore,
   isFreeOfficialAnimePvCandidate as isFreePvCore,
   mapKitsuCategoriesToJapanese as mapKitsuCatsCore,
+  mergeSpotlightDossier as mergeSpotlightDossierCore,
   parseAniListBatchPayload as parseAniListBatchCore,
+  parseAniListDeepDossierPayload as parseAniListDeepDossierCore,
   parseAnimeYoutubePvRss as parseAnimeYtRssCore,
   parseKitsuTrending as parseKitsuCore,
   parseKitsuWorkSearch as parseKitsuWorkSearchCore,
@@ -24,6 +27,7 @@ import {
   parseNetflixTsv as parseNetflixCore,
   parseNiconicoSnapshot as parseNicoCore,
   parseSyoboiRssJson as parseSyoboiCore,
+  parseWikipediaSpotlightSections as parseWikiSpotlightCore,
   parseWikipediaSummaryPayload as parseWikiSummaryCore,
   purgeExpiredYoutubeCache as purgeYtCore,
   resolveCurrentAniListSeason as resolveAniListSeasonCore,
@@ -208,4 +212,52 @@ export function parseAniListBatchPayload(
   maxItems = 95,
 ): AniListAnimeItem[] {
   return parseAniListBatchCore(payload, maxItems) as AniListAnimeItem[];
+}
+
+export function parseWikipediaSpotlightSections(
+  mainExtract: string,
+  animeSubExtract = '',
+): {
+  storyPremise: string | null;
+  styleAndBackground: string | null;
+  characters: Array<{
+    name: string;
+    reading?: string;
+    voiceActor: string | null;
+    description: string | null;
+  }>;
+  themeSongs: Array<{ type: 'OP' | 'ED' | '挿入歌' | '主題歌'; title: string; artist: string }>;
+} {
+  return parseWikiSpotlightCore(mainExtract, animeSubExtract) as {
+    storyPremise: string | null;
+    styleAndBackground: string | null;
+    characters: Array<{
+      name: string;
+      reading?: string;
+      voiceActor: string | null;
+      description: string | null;
+    }>;
+    themeSongs: Array<{ type: 'OP' | 'ED' | '挿入歌' | '主題歌'; title: string; artist: string }>;
+  };
+}
+
+export function parseAniListDeepDossierPayload(
+  payload: unknown,
+): Omit<AnimeSpotlightDossier, 'storyPremise' | 'styleAndBackground' | 'themeSongs' | 'fetchedAt'> | null {
+  return parseAniListDeepDossierCore(payload) as Omit<
+    AnimeSpotlightDossier,
+    'storyPremise' | 'styleAndBackground' | 'themeSongs' | 'fetchedAt'
+  > | null;
+}
+
+export function mergeSpotlightDossier(
+  wikiParsed: ReturnType<typeof parseWikipediaSpotlightSections> | null,
+  anilistParsed: ReturnType<typeof parseAniListDeepDossierPayload> | null,
+  fetchedAtIso: string,
+): AnimeSpotlightDossier {
+  return mergeSpotlightDossierCore(
+    wikiParsed,
+    anilistParsed,
+    fetchedAtIso,
+  ) as AnimeSpotlightDossier;
 }

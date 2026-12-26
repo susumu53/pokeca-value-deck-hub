@@ -13,11 +13,12 @@ import {
 } from '@/blog/affiliate';
 import { escapeHtml } from '@/blog/compliance';
 import { PublishRecord } from '@/blog/publishHistory';
-import { EditorialItemReview } from '@/blog/types';
+import { EditorialItemReview, SpotlightDeepDiveCommentary } from '@/blog/types';
 import { inferAnimeProductBadge } from '@/lib/mediaCommerceCore.mjs';
 import {
   AnimeGameFeedItem,
   AnimeRankingEntry,
+  AnimeSpotlightDossier,
   ContentDomain,
   GameDiscoveryItem,
   MediaCommerceItem,
@@ -1940,4 +1941,224 @@ export function renderBroadcastGuideShowcase(
   </section>`;
 
   return `${scheduleBlock}${guideBlock}`.replace(/>\s*\n\s*</g, '><');
+}
+
+export interface AnimeSpotlightDeepDiveViewModel {
+  displayTitle: string;
+  genres: string[];
+  episodeInfo?: string | null;
+  broadcastInfo?: string | null;
+  coverImageUrl?: string | null;
+  coverYahooUrl?: string | null;
+  officialSiteUrl?: string | null;
+  dossier?: AnimeSpotlightDossier | null;
+  metricsSummaryText?: string | null;
+  deepDive: SpotlightDeepDiveCommentary;
+  videosToEmbed: OfficialVideoEmbedItem[];
+  videoHeading: string;
+  scheduleItems: SyoboiBroadcastItem[];
+}
+
+export function renderAnimeSpotlightDeepDive(
+  vm: AnimeSpotlightDeepDiveViewModel,
+  config: AffiliateConfig,
+): string {
+  const cleanTitle = cleanTitleForAffiliateQuery(vm.displayTitle);
+  const primeUrl = buildAffiliatePrimeVideoUrl(cleanTitle, config);
+  const abemaSearchUrl = `https://abema.tv/search?q=${encodeURIComponent(cleanTitle)}`;
+  const kw = `${cleanTitle} 原作`;
+  const showAmazon = hasAmazonAffiliate(config);
+  const showYahoo = hasYahooAffiliate(config);
+  const dossier = vm.dossier ?? null;
+  const safeOfficialUrl = isSafeOfficialAnimeUrl(vm.officialSiteUrl ?? dossier?.officialSiteUrl)
+    ? (vm.officialSiteUrl ?? dossier?.officialSiteUrl)!
+    : null;
+  const safeNetflixUrl =
+    dossier?.netflixUrl && /^https:\/\/www\.netflix\.com\/title\//i.test(dossier.netflixUrl)
+      ? dossier.netflixUrl
+      : null;
+
+  const genrePills = vm.genres
+    .slice(0, 4)
+    .map(
+      (g) =>
+        `<span style="display:inline-block;padding:2px 9px;margin:0 5px 5px 0;background:#fdf2f8;color:#9d174d;border:1px solid #fbcfe8;border-radius:999px;font-size:11px;font-weight:700;">${escapeHtml(g)}</span>`,
+    )
+    .join('');
+  const epPill = vm.episodeInfo
+    ? `<span style="display:inline-block;padding:2px 9px;margin:0 5px 5px 0;background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe;border-radius:999px;font-size:11px;font-weight:700;">${escapeHtml(vm.episodeInfo)}</span>`
+    : '';
+
+  const coverHref = vm.coverYahooUrl
+    ? wrapYahooAffiliateUrl(vm.coverYahooUrl, config)
+    : safeOfficialUrl ?? primeUrl;
+  const coverHtml = vm.coverImageUrl
+    ? `<a href="${escapeHtml(coverHref)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="display:block;flex-shrink:0;width:136px;background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;padding:6px;text-align:center;"><img src="${escapeHtml(vm.coverImageUrl)}" alt="${escapeHtml(vm.displayTitle)}" width="124" height="170" loading="lazy" style="width:124px;height:168px;object-fit:contain;display:block;margin:0 auto;" /></a>`
+    : '';
+
+  // Block 1: Spec Table
+  const specRows: Array<[string, string]> = [];
+  if (dossier?.sourceMaterialLabel) specRows.push(['原作・区分', dossier.sourceMaterialLabel]);
+  if (dossier?.studios?.length) specRows.push(['アニメ制作', dossier.studios.join(' ／ ')]);
+  if (dossier?.mainStaff?.length) specRows.push(['主要スタッフ', dossier.mainStaff.join(' ／ ')]);
+  if (vm.episodeInfo || dossier?.durationMinutes) {
+    specRows.push([
+      '形式・尺',
+      [vm.episodeInfo, dossier?.durationMinutes ? `1話 約${dossier.durationMinutes}分` : null]
+        .filter(Boolean)
+        .join(' ／ '),
+    ]);
+  }
+  if (dossier?.themeSongs?.length) {
+    specRows.push([
+      '主題歌',
+      dossier.themeSongs
+        .map((s) => `${s.type}「${s.title}」${s.artist ? ` / ${s.artist}` : ''}`)
+        .join('、'),
+    ]);
+  }
+  if (vm.metricsSummaryText) {
+    specRows.push(['注目データ', vm.metricsSummaryText]);
+  } else if (vm.broadcastInfo) {
+    specRows.push(['直近放送', vm.broadcastInfo]);
+  }
+
+  const specTableHtml =
+    specRows.length > 0
+      ? `<table data-spotlight-spec-table="1" style="width:100%;border-collapse:collapse;margin-top:10px;font-size:12.5px;border:1px solid #cbd5e1;border-radius:8px;overflow:hidden;"><tbody>${specRows
+          .map(
+            ([label, val]) =>
+              `<tr style="border-bottom:1px solid #e2e8f0;"><th style="width:104px;padding:7px 10px;text-align:left;background:#f8fafc;color:#334155;font-weight:800;white-space:nowrap;vertical-align:top;">${escapeHtml(label)}</th><td style="padding:7px 10px;color:#0f172a;line-height:1.55;">${escapeHtml(val)}</td></tr>`,
+          )
+          .join('')}</tbody></table>`
+      : '';
+
+  const secondaryAff = [
+    showAmazon
+      ? `<a href="${escapeHtml(buildAffiliateAmazonUrl(kw, config))}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="color:#92400e;font-weight:700;text-decoration:none;">Amazon</a>`
+      : '',
+    showYahoo
+      ? `<a href="${escapeHtml(wrapYahooAffiliateUrl(`https://shopping.yahoo.co.jp/search?p=${encodeURIComponent(kw)}`, config))}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="color:#b91c1c;font-weight:700;text-decoration:none;">Yahoo!</a>`
+      : '',
+  ]
+    .filter(Boolean)
+    .join(' / ');
+
+  const profileBlock = `<section id="sec-profile" data-anime-feature-card="1" style="margin:6px 0 20px 0;padding:16px;background:#ffffff;border:1px solid #cbd5e1;border-top:4px solid #f43f5e;border-radius:12px;box-shadow:0 4px 12px rgba(15,23,42,0.05);">
+    <div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;">
+      ${coverHtml}
+      <div style="flex:1;min-width:210px;">
+        <h2 style="margin:0 0 8px 0;font-size:19px;font-weight:900;color:#0f172a;line-height:1.35;">${escapeHtml(vm.displayTitle)} 作品カルテ</h2>
+        ${genrePills || epPill ? `<div style="margin-bottom:6px;">${genrePills}${epPill}</div>` : ''}
+        <div style="font-size:13px;line-height:1.65;color:#334155;">${escapeHtml(vm.deepDive.leadParagraph)}</div>
+      </div>
+    </div>
+    ${specTableHtml}
+    <div style="margin-top:12px;padding-top:10px;border-top:1px solid #f1f5f9;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:11.5px;">
+      <a href="${escapeHtml(primeUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="display:inline-block;padding:6px 12px;background:#0284c7;color:#ffffff;border-radius:6px;font-weight:800;text-decoration:none;">▶ Amazon Prime Videoで配信・詳細 →</a>
+      <a href="${escapeHtml(abemaSearchUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:6px 11px;background:#059669;color:#ffffff;border-radius:6px;font-weight:800;text-decoration:none;">▶ ABEMAで放送・配信を探す ↗</a>
+      ${safeOfficialUrl ? `<a href="${escapeHtml(safeOfficialUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:6px 11px;background:#eef2ff;color:#1d4ed8;border:1px solid #93c5fd;border-radius:6px;font-weight:800;text-decoration:none;">🌐 公式サイト ↗</a>` : ''}
+      ${safeNetflixUrl ? `<a href="${escapeHtml(safeNetflixUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:6px 11px;background:#18181b;color:#f8fafc;border-radius:6px;font-weight:800;text-decoration:none;">Netflix ↗</a>` : ''}
+      ${secondaryAff ? `<span style="font-size:10.5px;color:#64748b;margin-left:auto;">[PR 原作: ${secondaryAff}]</span>` : ''}
+    </div>
+  </section>`;
+
+  // Block 2: Spoiler-Free Story Overview
+  const storyParas = vm.deepDive.storyOverview
+    .split(/\n{2,}/)
+    .map((p) => p.trim())
+    .filter(Boolean)
+    .map((p) => `<p style="margin:0 0 10px 0;font-size:14px;line-height:1.85;color:#1e293b;">${escapeHtml(p)}</p>`)
+    .join('');
+  const styleCallout = dossier?.styleAndBackground
+    ? `<div style="margin-top:8px;padding:10px 13px;background:#f8fafc;border-left:3px solid #6366f1;border-radius:6px;font-size:12.5px;line-height:1.7;color:#334155;"><strong style="color:#0f172a;">🎬 作風・制作背景メモ：</strong>${escapeHtml(dossier.styleAndBackground)}</div>`
+    : '';
+  const storyBlock = `<section id="sec-story" data-spotlight-story="1" style="margin:0 0 22px 0;">
+    <h2 style="margin:0 0 10px 0;padding:10px 14px;background:#0f172a;color:#f8fafc;border-left:5px solid #f43f5e;border-radius:6px;font-size:16.5px;font-weight:800;">📖 あらすじ・物語の導入（ネタバレなし）</h2>
+    <div style="padding:14px 16px;background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;">${storyParas}${styleCallout}</div>
+  </section>`;
+
+  // Block 3: Official Video
+  const videoBlock =
+    vm.videosToEmbed.length > 0
+      ? `<section id="sec-video" style="margin:0 0 22px 0;">${renderOfficialVideoGallery(vm.videosToEmbed, vm.videoHeading)}</section>`
+      : '';
+
+  // Block 4: Main Characters & Voice Actors
+  const charCards = (dossier?.characters ?? [])
+    .slice(0, 6)
+    .map((c) => {
+      const roleBadge =
+        c.role === 'MAIN'
+          ? `<span style="display:inline-block;padding:1px 6px;margin-left:6px;background:#ffe4e6;color:#9f1239;border-radius:4px;font-size:9.5px;font-weight:800;">主要</span>`
+          : '';
+      const vaBadge = c.voiceActor
+        ? `<span style="display:inline-block;padding:1px 7px;background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe;border-radius:999px;font-size:10.5px;font-weight:700;">CV: ${escapeHtml(c.voiceActor)}</span>`
+        : '';
+      const readingText = c.reading ? ` <span style="font-size:10.5px;color:#64748b;font-weight:600;">（${escapeHtml(c.reading)}）</span>` : '';
+      return `<div style="padding:10px 12px;background:#ffffff;border:1px solid #e2e8f0;border-left:3px solid ${c.role === 'MAIN' ? '#f43f5e' : '#6366f1'};border-radius:8px;margin-bottom:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px;">
+          <div style="font-size:13.5px;font-weight:900;color:#0f172a;">${escapeHtml(c.name)}${readingText}${roleBadge}</div>
+          ${vaBadge}
+        </div>
+        ${c.description ? `<div style="font-size:12.5px;line-height:1.65;color:#334155;">${escapeHtml(c.description)}</div>` : ''}
+      </div>`;
+    })
+    .join('');
+  const charBlock = charCards
+    ? `<section id="sec-characters" data-spotlight-characters="1" style="margin:0 0 22px 0;">
+        <h2 style="margin:0 0 10px 0;padding:10px 14px;background:#0f172a;color:#f8fafc;border-left:5px solid #6366f1;border-radius:6px;font-size:16.5px;font-weight:800;">👥 主要キャラクター ＆ 声優（CV）ガイド</h2>
+        ${charCards}
+        <div style="margin-top:8px;padding:10px 13px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:12.5px;line-height:1.7;color:#334155;">${escapeHtml(vm.deepDive.characterFocus)}</div>
+      </section>`
+    : '';
+
+  // Block 5: 3 Deep Highlight Points
+  const pointsHtml = vm.deepDive.deepPoints
+    .map(
+      (pt, i) =>
+        `<div style="margin:0 0 11px 0;padding:13px 15px;background:#fff1f2;border:1px solid #fecdd3;border-left:4px solid #f43f5e;border-radius:9px;">
+          <div style="font-size:14px;font-weight:900;color:#9f1239;margin-bottom:5px;">POINT ${i + 1}｜${escapeHtml(pt.heading)}</div>
+          <div style="font-size:13.5px;line-height:1.8;color:#1e293b;">${escapeHtml(pt.body)}</div>
+        </div>`,
+    )
+    .join('');
+  const pointsBlock = `<section id="sec-points" data-spotlight-deep-points="1" style="margin:0 0 22px 0;">
+    <h2 style="margin:0 0 12px 0;padding:10px 14px;background:#0f172a;color:#f8fafc;border-left:5px solid #f59e0b;border-radius:6px;font-size:16.5px;font-weight:800;">✨ 『${escapeHtml(vm.displayTitle)}』が刺さる3つの見どころ深掘り</h2>
+    ${pointsHtml}
+  </section>`;
+
+  // Block 6: Watch Order, Audience & Schedule
+  const relHtml = dossier?.seriesRelations?.length
+    ? `<div style="margin-top:10px;padding:10px 13px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;">
+        <div style="font-size:12.5px;font-weight:800;color:#0f172a;margin-bottom:6px;">🗺️ シリーズ関連作・視聴順メモ</div>
+        <ul style="margin:0;padding-left:18px;font-size:12.5px;line-height:1.7;color:#334155;">
+          ${dossier.seriesRelations
+            .map(
+              (r) =>
+                `<li><strong style="color:#0f172a;">[${escapeHtml(r.relationType)}]</strong> ${escapeHtml(r.title)}${r.seasonYear ? `（${r.seasonYear}年` : ''}${r.episodes ? `${r.seasonYear ? '・' : '（'}全${r.episodes}話` : ''}${r.seasonYear || r.episodes ? '）' : ''}</li>`,
+            )
+            .join('')}
+        </ul>
+      </div>`
+    : '';
+  const scheduleHtml =
+    vm.scheduleItems.length > 0
+      ? `<div style="margin-top:12px;"><div style="font-size:13px;font-weight:800;color:#0f172a;margin-bottom:6px;">📺 直近のTV・ABEMA放送スケジュール</div>${renderBroadcastScheduleTable(vm.scheduleItems, 4, config, { showRowAffiliates: false })}</div>`
+      : '';
+
+  const watchGuideBlock = `<section id="sec-watch-guide" data-spotlight-watch-guide="1" style="margin:0 0 22px 0;">
+    <h2 style="margin:0 0 10px 0;padding:10px 14px;background:#0f172a;color:#f8fafc;border-left:5px solid #0284c7;border-radius:6px;font-size:16.5px;font-weight:800;">🧭 どこから観る？視聴ガイド ＆ おすすめな人</h2>
+    <div style="padding:13px 15px;background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;">
+      <div style="margin-bottom:8px;padding:7px 11px;background:#eef2ff;border-left:3px solid #4338ca;border-radius:6px;font-size:13px;color:#1e293b;"><strong style="color:#3730a3;">🎯 こんな人に特におすすめ：</strong>${escapeHtml(vm.deepDive.recommendedAudience)}</div>
+      <div style="font-size:13px;line-height:1.75;color:#334155;">${escapeHtml(vm.deepDive.watchingGuide)}</div>
+      ${relHtml}
+      ${scheduleHtml}
+    </div>
+  </section>`;
+
+  return `${profileBlock}${storyBlock}${videoBlock}${charBlock}${pointsBlock}${watchGuideBlock}`.replace(
+    />\s*\n\s*</g,
+    '><',
+  );
 }
