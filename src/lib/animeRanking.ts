@@ -294,30 +294,23 @@ export function buildCompositeAnimeRanking(
     }
   }
 
-  const annictZ = hasAnnict
-    ? computeZScores(candidates.map((c) => Math.log1p(c.watchersCount ?? 0)))
-    : candidates.map(() => 0);
-  const netflixZ = hasNetflix
-    ? computeZScores(
-        candidates.map((c) =>
-          c.netflixRank !== null
-            ? Math.max(0, 12 - c.netflixRank) + Math.min(10, c.netflixWeeks ?? 1) * 0.6
-            : 0,
-        ),
-      )
-    : candidates.map(() => 0);
-  const nicoZ = hasNiconico
-    ? computeZScores(
-        candidates.map((c) => {
-          const views = c.niconicoViews ?? 0;
-          const comments = c.niconicoComments ?? 0;
-          return Math.log1p(views) + Math.log1p(comments) * 0.4;
-        }),
-      )
-    : candidates.map(() => 0);
-  const rssZ = hasRss
-    ? computeZScores(candidates.map((c) => Math.log1p(c.rssMentions)))
-    : candidates.map(() => 0);
+  // Transparent 0..100 pillar sub-scores (avoids zero-inflated Z-score bias on sparse pillars like Netflix)
+  const maxRawAnnict = Math.max(
+    0,
+    ...candidates.map((c) => ((c.watchersCount ?? 0) > 0 ? Math.log1p(c.watchersCount ?? 0) : 0)),
+  );
+  const maxRawNico = Math.max(
+    0,
+    ...candidates.map((c) => {
+      const views = c.niconicoViews ?? 0;
+      const comments = c.niconicoComments ?? 0;
+      return views > 0 ? Math.log1p(views) + Math.log1p(comments) * 0.45 : 0;
+    }),
+  );
+  const maxRawRss = Math.max(
+    0,
+    ...candidates.map((c) => (c.rssMentions > 0 ? Math.log1p(c.rssMentions) : 0)),
+  );
 
   // Bayesian score computed from Kitsu averageRating (when available)
   const ratedCandidates = candidates.filter((c) => c.kitsuRating !== null);
@@ -326,22 +319,60 @@ export function buildCompositeAnimeRanking(
       ? ratedCandidates.reduce((acc, c) => acc + (c.kitsuRating ?? 0), 0) / ratedCandidates.length
       : 72;
 
-  const scored: AnimeRankingEntry[] = candidates.map((c, idx) => {
-    const weightedZ =
-      (appliedWeights.annict ?? 0) * annictZ[idx] +
-      (appliedWeights.netflix ?? 0) * netflixZ[idx] +
-      (appliedWeights.niconico ?? 0) * nicoZ[idx] +
-      (appliedWeights.rss ?? 0) * rssZ[idx];
-    const compositeScore = Math.max(
-      0,
-      Math.min(100, Math.round((50 + weightedZ * 15) * 10) / 10),
-    );
+  const scored: AnimeRankingEntry[] = candidates.map((c) => {
+    const annictSub =
+      hasAnnict && (c.watchersCount ?? 0) > 0 && maxRawAnnict > 0
+        ? Math.round((Math.log1p(c.watchersCount ?? 0) / maxRawAnnict) * 1000) / 10
+        : 0;
+    const netflixSub =
+      hasNetflix && c.netflixRank !== null
+        ? Math.min(
+            100,
+            Math.round(
+              (Math.max(1, 11 - c.netflixRank) * 7.5 + Math.min(10, c.netflixWeeks ?? 1) * 2.5) *
+                10,
+            ) / 10,
+          )
+        : 0;
+    const rawNico =
+      (c.niconicoViews ?? 0) > 0
+        ? Math.log1p(c.niconicoViews ?? 0) + Math.log1p(c.niconicoComments ?? 0) * 0.45
+        : 0;
+    const niconicoSub =
+      hasNiconico && rawNico > 0 && maxRawNico > 0
+        ? Math.round((rawNico / maxRawNico) * 1000) / 10
+        : 0;
+    const rssSub =
+      hasRss && c.rssMentions > 0 && maxRawRss > 0
+        ? Math.round((Math.log1p(c.rssMentions) / maxRawRss) * 1000) / 10
+        : 0;
+
+    const weightedBase =
+      (appliedWeights.annict ?? 0) * annictSub +
+      (appliedWeights.netflix ?? 0) * netflixSub +
+      (appliedWeights.niconico ?? 0) * niconicoSub +
+      (appliedWeights.rss ?? 0) * rssSub;
+
+    const activePillarHits =
+      (annictSub > 0 ? 1 : 0) +
+      (netflixSub > 0 ? 1 : 0) +
+      (niconicoSub > 0 ? 1 : 0) +
+      (rssSub > 0 ? 1 : 0);
+    const multiSourceBonus = activePillarHits >= 3 ? 12 : activePillarHits >= 2 ? 8 : 0;
+
     const bayesianScore =
       c.kitsuRating !== null
         ? Math.round(
             computeBayesianWeightedRank(c.kitsuRating, c.kitsuUsers ?? 0, globalMean, 50) * 10,
           ) / 10
         : null;
+    const qualityTieBreak =
+      bayesianScore !== null ? Math.max(0, Math.round((bayesianScore - 70) * 0.25 * 10) / 10) : 0;
+
+    const compositeScore = Math.max(
+      0,
+      Math.min(100, Math.round((weightedBase + multiSourceBonus + qualityTieBreak) * 10) / 10),
+    );
 
     return {
       rank: 0,
@@ -359,15 +390,20 @@ export function buildCompositeAnimeRanking(
       ...(c.mediaText ? { mediaText: c.mediaText } : {}),
       sourceBadges: Array.from(c.sourceBadges),
       breakdown: {
-        ...(hasAnnict ? { annictZ: Math.round(annictZ[idx] * 100) / 100 } : {}),
-        ...(hasNetflix ? { netflixZ: Math.round(netflixZ[idx] * 100) / 100 } : {}),
-        ...(hasNiconico ? { niconicoZ: Math.round(nicoZ[idx] * 100) / 100 } : {}),
-        ...(hasRss ? { rssZ: Math.round(rssZ[idx] * 100) / 100 } : {}),
+        ...(hasAnnict ? { annictPts: annictSub } : {}),
+        ...(hasNetflix ? { netflixPts: netflixSub } : {}),
+        ...(hasNiconico ? { niconicoPts: niconicoSub } : {}),
+        ...(hasRss ? { rssPts: rssSub } : {}),
       },
     };
   });
 
-  scored.sort((a, b) => b.compositeScore - a.compositeScore || b.rssMentions - a.rssMentions);
+  scored.sort(
+    (a, b) =>
+      b.compositeScore - a.compositeScore ||
+      (b.niconicoViews ?? 0) - (a.niconicoViews ?? 0) ||
+      b.rssMentions - a.rssMentions,
+  );
   const topEntries = scored.slice(0, limit).map((item, i) => ({
     ...item,
     rank: i + 1,

@@ -194,4 +194,82 @@ describe('animeRanking engine', () => {
     expect(titles).toContain('生徒会にも穴はある！');
     expect(ranking.fallbackNote).not.toContain('ANNICT_ACCESS_TOKEN');
   });
+
+  it('prevents sparse single-source Netflix entries from beating high-volume Niconico hits', () => {
+    const sources: AnimeSourcesSnapshot = {
+      fetchedAt: '2026-12-26T00:00:00Z',
+      annict: { status: 'skipped-no-token', works: [] },
+      syoboi: { status: 'ok', todayTomorrow: [], highlights7Days: [] },
+      netflix: {
+        status: 'ok',
+        latestWeek: '2026-12-20',
+        japanTop10: [
+          {
+            scope: 'japan',
+            week: '2026-12-20',
+            category: 'TV',
+            weeklyRank: 5,
+            showTitle: 'The Apothecary Diaries',
+            cumulativeWeeksInTop10: 11,
+          },
+          {
+            scope: 'japan',
+            week: '2026-12-20',
+            category: 'TV',
+            weeklyRank: 7,
+            showTitle: 'Fool Night',
+            cumulativeWeeksInTop10: 4,
+          },
+        ],
+        globalNonEnglishTop10: [],
+      },
+      niconico: {
+        status: 'ok',
+        byViews: [
+          {
+            contentId: 'sm10',
+            title: '薬屋のひとりごと 第59話「宴」',
+            viewCounter: 410000,
+            commentCounter: 58000,
+            mylistCounter: 900,
+            commentRatioPct: 14.1,
+            startTime: '2026-12-20T00:00:00Z',
+            url: 'https://www.nicovideo.jp/watch/sm10',
+          },
+          {
+            contentId: 'sm11',
+            title: '生徒会にも穴はある！ 第9話「こまろと動物園」',
+            viewCounter: 460000,
+            commentCounter: 75000,
+            mylistCounter: 1200,
+            commentRatioPct: 16.3,
+            startTime: '2026-12-20T00:00:00Z',
+            url: 'https://www.nicovideo.jp/watch/sm11',
+          },
+          {
+            contentId: 'sm12',
+            title: '追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。 第12話',
+            viewCounter: 620000,
+            commentCounter: 70000,
+            mylistCounter: 1500,
+            commentRatioPct: 11.3,
+            startTime: '2026-12-20T00:00:00Z',
+            url: 'https://www.nicovideo.jp/watch/sm12',
+          },
+        ],
+        byComments: [],
+      },
+      kitsu: { status: 'ok', trending: [] },
+      youtubePvCache: { status: 'skipped-no-key', entries: [] },
+    };
+    const ranking = buildCompositeAnimeRanking(sources, EMPTY_FEEDS, '2026-12-26');
+    const order = ranking.entries.map((e) => e.displayTitle);
+    // Multi-source #1 wins cleanly
+    expect(order[0]).toBe('薬屋のひとりごと');
+    // 460k-620k Niconico hits outrank single-source Netflix #7 (4w)
+    expect(order.indexOf('生徒会にも穴はある！')).toBeLessThan(order.indexOf('フールナイト'));
+    expect(
+      order.indexOf('追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。'),
+    ).toBeLessThan(order.indexOf('フールナイト'));
+  });
 });

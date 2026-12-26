@@ -306,6 +306,10 @@ describe('animeGameGenerator and integrated routing', () => {
       geminiOptions: { enableAi: false },
     });
     expect(ranking.compliance.valid).toBe(true);
+    expect(ranking.htmlBody).toContain('data-ranking-methodology="1"');
+    expect(ranking.htmlBody).toContain('data-ranking-evidence-table="1"');
+    expect(ranking.htmlBody).toContain('i=instant-video');
+    expect(ranking.htmlBody).toContain('Prime Video');
     expect(ranking.htmlBody).toContain('data-ranking-tier="top3"');
     expect(ranking.htmlBody).toContain('data-ranking-tier="sub"');
     expect(ranking.htmlBody).toContain('data-editorial-review="1"');

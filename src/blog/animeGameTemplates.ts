@@ -1,5 +1,6 @@
 import {
   buildAffiliateAmazonUrl,
+  buildAffiliatePrimeVideoUrl,
   AffiliateConfig,
   buildIsolatedRakutenSectionHtml,
   getActiveVodAffiliateOffers,
@@ -1235,6 +1236,38 @@ function buildAnimeAchievementLabel(entry: AnimeRankingEntry): string {
   return bits[0] ?? '今期話題作';
 }
 
+function formatAnimeEvidenceParts(entry: AnimeRankingEntry): string[] {
+  const parts: string[] = [];
+  if (entry.netflixRank !== null) {
+    parts.push(
+      `Netflix日本 総合${entry.netflixRank}位（累計${entry.netflixWeeks ?? 1}週Top10）`,
+    );
+  }
+  if (entry.niconicoViews !== null && entry.niconicoViews > 0) {
+    const ratio =
+      entry.niconicoComments !== null
+        ? `（コメ率${Math.round((entry.niconicoComments / entry.niconicoViews) * 1000) / 10}%）`
+        : '';
+    const commentsText =
+      entry.niconicoComments !== null
+        ? `・${entry.niconicoComments.toLocaleString('ja-JP')}コメ${ratio}`
+        : '';
+    parts.push(
+      `ニコニコ直近30日 ${entry.niconicoViews.toLocaleString('ja-JP')}再生${commentsText}`,
+    );
+  }
+  if (entry.rssMentions > 0) {
+    parts.push(`国内ニュース言及 ${entry.rssMentions}件`);
+  }
+  if (entry.bayesianScore !== null) {
+    parts.push(`海外レビュー ${entry.bayesianScore}点/100`);
+  }
+  if (entry.watchersCount !== null) {
+    parts.push(`Annict視聴者 ${entry.watchersCount.toLocaleString('ja-JP')}人`);
+  }
+  return parts;
+}
+
 export function renderAnimeRankingShowcase(
   entries: AnimeRankingEntry[],
   config: AffiliateConfig,
@@ -1246,6 +1279,8 @@ export function renderAnimeRankingShowcase(
     >;
     itemReviews?: Record<string, EditorialItemReview>;
     pvByNormalizedTitle?: Record<string, OfficialVideoEmbedItem>;
+    asOfDateJst?: string;
+    netflixWeek?: string;
   },
 ): string {
   if (entries.length === 0) {
@@ -1258,6 +1293,61 @@ export function renderAnimeRankingShowcase(
   const pvMap = options?.pvByNormalizedTitle ?? {};
   const showAmazon = hasAmazonAffiliate(config);
   const showYahoo = hasYahooAffiliate(config);
+  const asOfLabel = options?.asOfDateJst ?? '最新';
+  const netflixWeekLabel = options?.netflixWeek ?? '最新週';
+
+  const methodologyBox = `<div data-ranking-methodology="1" style="margin:6px 0 16px 0;padding:13px 15px;background:#f8fafc;border:1px solid #cbd5e1;border-left:4px solid #0284c7;border-radius:8px;font-size:12.5px;line-height:1.7;color:#1e293b;">
+    <div style="font-size:13.5px;font-weight:900;color:#0f172a;margin-bottom:6px;">📊 このランキングについて（集計方法・順位の根拠）</div>
+    <ul style="margin:0;padding-left:18px;">
+      <li><strong>何のランキング？</strong>：「見放題サービスの視聴人気（<strong>Netflix日本 週間Top 10</strong>）」と「最新話の盛り上がり（<strong>ニコニコ公式アニメ 直近30日の再生数・コメント数</strong>）」に国内ニュース言及・海外評価を加えた<strong>『配信視聴 × 実況熱量』週間アニメランキング</strong>です。</li>
+      <li><strong>集計対象・期間</strong>：Netflix日本（${escapeHtml(netflixWeekLabel)}集計／総合Top 10のうち実写映画・ドラマを除外したアニメ作品）／ ニコニコ公式アニメ配信（${escapeHtml(asOfLabel)}時点・直近30日公開分の合算）</li>
+      <li><strong>順位の決まり方</strong>：両サービスで同時に支持されている作品ほど上位になります。各順位の具体的な根拠データは以下の比較表と各カードに明記しています。</li>
+    </ul>
+  </div>`;
+
+  const evidenceRows = entries
+    .map((entry) => {
+      const cleanTitle = cleanTitleForAffiliateQuery(entry.displayTitle);
+      const primeUrl = buildAffiliatePrimeVideoUrl(cleanTitle, config);
+      const nfCell =
+        entry.netflixRank !== null
+          ? `総合${entry.netflixRank}位 (${entry.netflixWeeks ?? 1}週)`
+          : '-';
+      const nicoViewsCell =
+        entry.niconicoViews !== null && entry.niconicoViews > 0
+          ? `${entry.niconicoViews.toLocaleString('ja-JP')}回`
+          : '-';
+      const nicoCommentCell =
+        entry.niconicoComments !== null && entry.niconicoViews && entry.niconicoViews > 0
+          ? `${entry.niconicoComments.toLocaleString('ja-JP')} (${Math.round((entry.niconicoComments / entry.niconicoViews) * 1000) / 10}%)`
+          : '-';
+      return `<tr style="border-bottom:1px solid #e2e8f0;">
+        <td style="padding:7px 8px;text-align:center;font-weight:900;color:${entry.rank <= 3 ? '#b45309' : '#0f172a'};white-space:nowrap;">${entry.rank}位</td>
+        <td style="padding:7px 8px;font-weight:800;color:#0f172a;font-size:12px;">${escapeHtml(entry.displayTitle)}</td>
+        <td style="padding:7px 8px;text-align:center;font-size:11.5px;color:#334155;white-space:nowrap;">${escapeHtml(nfCell)}</td>
+        <td style="padding:7px 8px;text-align:right;font-size:11.5px;color:#334155;white-space:nowrap;">${escapeHtml(nicoViewsCell)}</td>
+        <td style="padding:7px 8px;text-align:right;font-size:11.5px;color:#334155;white-space:nowrap;">${escapeHtml(nicoCommentCell)}</td>
+        <td style="padding:7px 8px;text-align:center;white-space:nowrap;"><a href="${escapeHtml(primeUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="display:inline-block;padding:3px 8px;background:#0284c7;color:#ffffff;border-radius:4px;font-size:10.5px;font-weight:800;text-decoration:none;">▶ Prime</a></td>
+      </tr>`;
+    })
+    .join('');
+
+  const evidenceTable = `<div data-ranking-evidence-table="1" style="margin:0 0 20px 0;">
+    <div style="font-size:12.5px;font-weight:800;color:#0f172a;margin-bottom:6px;">TOP${entries.length} 集計根拠データ一覧 <span style="font-size:10.5px;font-weight:600;color:#64748b;">（[PR] 「▶ Prime」からAmazon Prime Videoの作品ページをすぐ確認できます）</span></div>
+    <div style="overflow-x:auto;border:1px solid #cbd5e1;border-radius:8px;">
+      <table style="width:100%;border-collapse:collapse;background:#ffffff;min-width:540px;">
+        <thead><tr style="background:#0f172a;color:#f8fafc;text-align:left;">
+          <th style="padding:7px 8px;font-size:11px;text-align:center;">順位</th>
+          <th style="padding:7px 8px;font-size:11px;">作品名</th>
+          <th style="padding:7px 8px;font-size:11px;text-align:center;">Netflix日本</th>
+          <th style="padding:7px 8px;font-size:11px;text-align:right;">ニコニコ再生</th>
+          <th style="padding:7px 8px;font-size:11px;text-align:right;">コメ数(率)</th>
+          <th style="padding:7px 8px;font-size:11px;text-align:center;">確認</th>
+        </tr></thead>
+        <tbody>${evidenceRows}</tbody>
+      </table>
+    </div>
+  </div>`;
 
   const medalStyles: Record<number, { bg: string; border: string; text: string }> = {
     1: { bg: '#f59e0b', border: '#f59e0b', text: '#0f172a' },
@@ -1275,14 +1365,15 @@ export function renderAnimeRankingShowcase(
         imageMap[cleanTitleForAffiliateQuery(entry.displayTitle).toLowerCase()];
       const review = itemReviews[entry.normalizedTitle] ?? itemReviews[entry.displayTitle];
       const achievement = buildAnimeAchievementLabel(entry);
+      const evidenceParts = formatAnimeEvidenceParts(entry);
       const pv = pvMap[entry.normalizedTitle] ?? pvMap[entry.displayTitle];
-      const kw = `${cleanTitleForAffiliateQuery(entry.displayTitle)} 原作`;
+      const cleanTitle = cleanTitleForAffiliateQuery(entry.displayTitle);
+      const kw = `${cleanTitle} 原作`;
+      const primeUrl = buildAffiliatePrimeVideoUrl(cleanTitle, config);
 
       const coverHref = matchedMedia?.yahooUrl
         ? wrapYahooAffiliateUrl(matchedMedia.yahooUrl, config)
-        : showYahoo
-          ? wrapYahooAffiliateUrl(`https://shopping.yahoo.co.jp/search?p=${encodeURIComponent(kw)}`, config)
-          : buildAffiliateAmazonUrl(kw, config);
+        : primeUrl;
 
       const coverHtml = matchedMedia?.imageUrl
         ? `<a href="${escapeHtml(coverHref)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="display:block;flex-shrink:0;width:132px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:6px;text-align:center;"><img src="${escapeHtml(matchedMedia.imageUrl)}" alt="${escapeHtml(entry.displayTitle)}" width="120" height="168" loading="lazy" style="width:120px;height:166px;object-fit:contain;display:block;margin:0 auto;" /></a>`
@@ -1307,14 +1398,26 @@ export function renderAnimeRankingShowcase(
         ? `<div style="margin-top:12px;">${renderYoutubeOfficialEmbed(pv.id, pv.title, pv.channelName)}</div>`
         : '';
 
-      const linkRow =
-        showAmazon || showYahoo
-          ? `<div style="margin-top:12px;padding-top:10px;border-top:1px solid #f1f5f9;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11.5px;">
-              <span style="color:#64748b;font-weight:700;">[PR] 原作・Blu-rayをチェック:</span>
-              ${showAmazon ? `<a href="${escapeHtml(buildAffiliateAmazonUrl(kw, config))}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="padding:4px 10px;background:#fffbeb;color:#92400e;border:1px solid #f59e0b;border-radius:6px;font-weight:800;text-decoration:none;">Amazon →</a>` : ''}
-              ${showYahoo ? `<a href="${escapeHtml(wrapYahooAffiliateUrl(`https://shopping.yahoo.co.jp/search?p=${encodeURIComponent(kw)}`, config))}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="padding:4px 10px;background:#fef2f2;color:#b91c1c;border:1px solid #fca5a5;border-radius:6px;font-weight:800;text-decoration:none;">Yahoo! →</a>` : ''}
-            </div>`
+      const evidenceStrip =
+        evidenceParts.length > 0
+          ? `<div style="margin-bottom:10px;padding:7px 10px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;font-size:11.5px;line-height:1.55;color:#1e3a8a;"><strong>📊 ランクイン根拠：</strong>${escapeHtml(evidenceParts.join(' ／ '))}</div>`
           : '';
+
+      const secondaryLinks = [
+        showAmazon
+          ? `<a href="${escapeHtml(buildAffiliateAmazonUrl(kw, config))}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="color:#92400e;font-weight:700;text-decoration:none;">Amazon</a>`
+          : '',
+        showYahoo
+          ? `<a href="${escapeHtml(wrapYahooAffiliateUrl(`https://shopping.yahoo.co.jp/search?p=${encodeURIComponent(kw)}`, config))}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="color:#b91c1c;font-weight:700;text-decoration:none;">Yahoo!</a>`
+          : '',
+      ]
+        .filter(Boolean)
+        .join(' / ');
+
+      const linkRow = `<div style="margin-top:12px;padding-top:10px;border-top:1px solid #f1f5f9;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;">
+          <a href="${escapeHtml(primeUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="display:inline-block;padding:7px 14px;background:#0284c7;color:#ffffff;border-radius:6px;font-weight:800;text-decoration:none;">▶ Amazon Prime Videoで配信・詳細を見る →</a>
+          ${secondaryLinks ? `<span style="font-size:11px;color:#64748b;margin-left:auto;">[PR] 原作・円盤: ${secondaryLinks}</span>` : `<span style="font-size:10px;color:#64748b;">[PR]</span>`}
+        </div>`;
 
       return `<article data-ranking-tier="top3" style="margin:0 0 18px 0;padding:18px;background:#ffffff;border:1px solid #cbd5e1;border-top:4px solid ${medal.border};border-radius:12px;box-shadow:0 4px 14px rgba(15,23,42,0.06);">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
@@ -1324,7 +1427,8 @@ export function renderAnimeRankingShowcase(
           </div>
           <span style="display:inline-block;padding:3px 10px;border-radius:999px;background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe;font-size:11px;font-weight:800;">${escapeHtml(achievement)}</span>
         </div>
-        ${genrePills || epPill ? `<div style="margin-bottom:10px;">${genrePills}${epPill}</div>` : ''}
+        ${genrePills || epPill ? `<div style="margin-bottom:8px;">${genrePills}${epPill}</div>` : ''}
+        ${evidenceStrip}
         <div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;">
           ${coverHtml}
           <div data-editorial-review="1" style="flex:1;min-width:220px;font-size:13.5px;line-height:1.75;color:#1e293b;">
@@ -1351,11 +1455,13 @@ export function renderAnimeRankingShowcase(
                 imageMap[entry.normalizedTitle] ??
                 imageMap[cleanTitleForAffiliateQuery(entry.displayTitle).toLowerCase()];
               const review = itemReviews[entry.normalizedTitle] ?? itemReviews[entry.displayTitle];
-              const achievement = buildAnimeAchievementLabel(entry);
-              const kw = `${cleanTitleForAffiliateQuery(entry.displayTitle)} 原作`;
+              const evidenceText = formatAnimeEvidenceParts(entry).join(' ／ ');
+              const cleanTitle = cleanTitleForAffiliateQuery(entry.displayTitle);
+              const kw = `${cleanTitle} 原作`;
+              const primeUrl = buildAffiliatePrimeVideoUrl(cleanTitle, config);
               const shortSummary = (review?.summary ?? workMeta?.jaSummary ?? '').slice(0, 92);
               const miniImg = matchedMedia?.imageUrl
-                ? `<img src="${escapeHtml(matchedMedia.imageUrl)}" alt="${escapeHtml(entry.displayTitle)}" width="56" height="76" loading="lazy" style="width:54px;height:74px;object-fit:contain;border-radius:6px;border:1px solid #e2e8f0;background:#ffffff;flex-shrink:0;" />`
+                ? `<a href="${escapeHtml(primeUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="display:block;flex-shrink:0;"><img src="${escapeHtml(matchedMedia.imageUrl)}" alt="${escapeHtml(entry.displayTitle)}" width="56" height="76" loading="lazy" style="width:54px;height:74px;object-fit:contain;border-radius:6px;border:1px solid #e2e8f0;background:#ffffff;" /></a>`
                 : '';
               const genreText = (workMeta?.genres ?? []).slice(0, 2).join('・');
               const inlineLinks = [
@@ -1371,13 +1477,14 @@ export function renderAnimeRankingShowcase(
               return `<div style="display:flex;gap:11px;align-items:flex-start;padding:11px 13px;margin:0 0 9px 0;background:#ffffff;border:1px solid #e2e8f0;border-left:3px solid #6366f1;border-radius:8px;">
                 ${miniImg}
                 <div style="flex:1;min-width:190px;">
-                  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:3px;">
+                  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:2px;">
                     <div style="font-size:14px;font-weight:900;color:#0f172a;">
                       <span style="display:inline-block;padding:1px 7px;margin-right:6px;border-radius:4px;background:#0f172a;color:#f8fafc;font-size:11px;">${entry.rank}位</span>${escapeHtml(entry.displayTitle)}
                     </div>
-                    <span style="font-size:11px;color:#4338ca;font-weight:700;">${escapeHtml(achievement)}</span>
+                    <a href="${escapeHtml(primeUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="font-size:11px;color:#0284c7;font-weight:800;text-decoration:none;white-space:nowrap;">▶ Prime Videoで確認 →</a>
                   </div>
-                  <div style="font-size:12px;line-height:1.6;color:#334155;">${genreText ? `<span style="color:#9d174d;font-weight:700;">[${escapeHtml(genreText)}]</span> ` : ''}${escapeHtml(shortSummary)}${inlineLinks ? ` <span style="font-size:11px;color:#64748b;margin-left:6px;white-space:nowrap;">[PR: ${inlineLinks}]</span>` : ''}</div>
+                  <div style="font-size:11px;color:#1e3a8a;font-weight:700;margin-bottom:3px;">${escapeHtml(evidenceText)}</div>
+                  <div style="font-size:12px;line-height:1.6;color:#334155;">${genreText ? `<span style="color:#9d174d;font-weight:700;">[${escapeHtml(genreText)}]</span> ` : ''}${escapeHtml(shortSummary)}${inlineLinks ? ` <span style="font-size:10.5px;color:#64748b;margin-left:6px;white-space:nowrap;">[PR 原作: ${inlineLinks}]</span>` : ''}</div>
                 </div>
               </div>`;
             })
@@ -1386,6 +1493,8 @@ export function renderAnimeRankingShowcase(
       : '';
 
   return `<section id="sec-ranking" style="margin:8px 0 12px 0;">
+    ${methodologyBox}
+    ${evidenceTable}
     <h2 style="margin:14px 0 14px 0;padding:10px 14px;background:#0f172a;color:#f8fafc;border-left:5px solid #f59e0b;border-radius:6px;font-size:17px;font-weight:800;">今週のTOP3 徹底ピックアップ</h2>
     ${top3Html}
     ${subHtml}

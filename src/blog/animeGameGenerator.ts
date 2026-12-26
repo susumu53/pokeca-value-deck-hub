@@ -1243,15 +1243,13 @@ export async function generateAnimeGameArticle(params: {
         break; // At most 1 embedded official PV inside TOP3 to keep page snappy
       }
     }
-    title = `今期アニメ人気ランキングTOP10｜1位は『${topName}』・TOP3見どころ徹底解説【${asOfDateJst}】`;
-    keywords = ['アニメランキング', '今期アニメ', 'Netflix', 'ニコニコ動画'];
-    heroTitle = '今期アニメ人気ランキング TOP10';
-    heroSubtitle = 'TOP3徹底ピックアップ＆4〜10位スピードチェック';
+    title = `今期アニメ「配信×実況」人気ランキングTOP10｜1位は『${topName}』【${asOfDateJst}集計】`;
+    keywords = ['アニメランキング', '今期アニメ', 'Prime Video', 'Netflix', 'ニコニコ動画'];
+    heroTitle = '今期アニメ「配信×実況」人気ランキング TOP10';
+    heroSubtitle = 'Netflix日本週間順位 × ニコニコ直近30日再生・コメント数で集計（根拠データ＆Prime Video確認リンク付き）';
     summaryPoints = [
-      `1位は『${topName}』。ロングヒットと実況熱量の両方から上位10作を厳選`,
-      verifiedNetflixJp.length > 0
-        ? `Netflix日本Top 10のアニメ注目作 ${verifiedNetflixJp.length} 本もあわせて掲載`
-        : '気になる作品の見どころと最新話題回をコンパクトに整理',
+      `1位は『${topName}』。Netflix日本週間Top 10（${bundle.animeSources.netflix.latestWeek ?? '最新週'}）とニコニコ直近30日の再生・コメント数を統合集計`,
+      '各作品の集計根拠データとAmazon Prime Video確認リンクを全10作に掲載',
     ];
     commentary = await runMediaCommentary({
       headline: title,
@@ -1270,21 +1268,13 @@ export async function generateAnimeGameArticle(params: {
         metaByNormalizedTitle,
         itemReviews: commentary.itemReviews,
         pvByNormalizedTitle,
+        asOfDateJst,
+        netflixWeek: bundle.animeSources.netflix.latestWeek,
       }),
-      ...(verifiedNetflixJp.length > 0
-        ? [
-            renderSectionHeading('参考: Netflix日本Top 10のアニメ作品', `実写・ドラマ除外（集計週: ${bundle.animeSources.netflix.latestWeek ?? '最新'}）`, 'sec-netflix'),
-            renderNetflixTable(
-              verifiedNetflixJp,
-              '',
-              affiliateConfig,
-              { showRowAffiliates: false },
-            ),
-          ]
-        : []),
       ...compactAnimeFooterPr,
     ];
     sourceNotes = [
+      'ランキング算出: Netflix日本週間Top 10（アニメ抜粋）およびニコニコ公式アニメ直近30日再生・コメント数を0〜100点に正規化して統合（複数ソース同時ランクイン作品を加点）',
       'データ出典: Netflix Tudum Top 10 TSV / ニコニコ動画スナップショット検索API v2 / Kitsu / 国内RSS',
       imageAttrNote,
     ];

@@ -237,6 +237,18 @@ export function buildAffiliateAmazonUrl(keyword: string, config: AffiliateConfig
   return searchUrl;
 }
 
+export function buildAffiliatePrimeVideoUrl(animeTitle: string, config: AffiliateConfig): string {
+  const query = animeTitle.trim();
+  const searchUrl = `https://www.amazon.co.jp/s?k=${encodeURIComponent(query)}&i=instant-video`;
+  if (config.amazonAssociateTag) {
+    return `${searchUrl}&tag=${encodeURIComponent(config.amazonAssociateTag)}&linkCode=ll2&ref_=as_li_ss_tl`;
+  }
+  if (config.moshimoAmazonAId) {
+    return `https://af.moshimo.com/af/c/click?a_id=${encodeURIComponent(config.moshimoAmazonAId)}&p_id=170&pc_id=185&pl_id=4062&url=${encodeURIComponent(searchUrl)}`;
+  }
+  return searchUrl;
+}
+
 export function buildCardAffiliateLinks(
   logicalName: string,
   setCode: string,

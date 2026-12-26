@@ -4,6 +4,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   buildAffiliateAmazonUrl,
+  buildAffiliatePrimeVideoUrl,
   buildCardAffiliateLinks,
   buildIsolatedRakutenSectionHtml,
   EMPTY_AFFILIATE_CONFIG,
@@ -50,6 +51,12 @@ describe('affiliate module', () => {
     const amazonUrl = buildAffiliateAmazonUrl('ポケモンカード ブラッキーex', vcCfg);
     expect(amazonUrl).toContain('https://www.amazon.co.jp/s?k=');
     expect(amazonUrl).toContain('tag=pokeca-22');
+
+    const primeUrl = buildAffiliatePrimeVideoUrl('薬屋のひとりごと', vcCfg);
+    expect(primeUrl).toContain('https://www.amazon.co.jp/s?k=');
+    expect(primeUrl).toContain('i=instant-video');
+    expect(primeUrl).toContain('tag=pokeca-22');
+    expect(primeUrl).not.toContain('Prime-Video/');
 
     const cardLinks = buildCardAffiliateLinks(
       'ブラッキーex',
