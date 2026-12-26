@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-26T02:48:28.022Z",
+  "fetchedAt": "2026-12-26T12:34:36.680Z",
   "twitch": {
     "status": "skipped-no-credentials",
     "language": "ja",
@@ -8,20 +8,124 @@
     "gameContinuityHistory": {}
   },
   "youtubeStandalone": {
-    "status": "partial",
+    "status": "ok",
     "enrichedWithApi": false,
     "items": [
+      {
+        "videoId": "uD3vFOhv4hg",
+        "channelId": "UC6wvdADTJ88OfIbJYIpAaDA",
+        "channelName": "不破湊 (Fuwa Minato)",
+        "title": "【VCR STORY】今日も一日【不破湊/にじさんじ】",
+        "publishedAt": "2026-12-26T11:39:01+00:00",
+        "fetchedAt": "2026-12-26T12:34:36.680Z",
+        "url": "https://www.youtube.com/watch?v=uD3vFOhv4hg",
+        "concurrentViewers": null,
+        "viewCount": null,
+        "matchedGame": {
+          "canonicalTitle": "Grand Theft Auto V",
+          "matchedKeyword": "vcr story",
+          "steamAppId": 271590,
+          "confidence": "high"
+        }
+      },
+      {
+        "videoId": "FdggVjtiQKE",
+        "channelId": "UCeLzT-7b2PBcunJplmWtoDg",
+        "channelName": "周防パトラ (Patra Channel)",
+        "title": "【オリジナル楽曲】MINNA～!【周防パトラ】",
+        "publishedAt": "2026-12-26T11:00:09+00:00",
+        "fetchedAt": "2026-12-26T12:34:36.680Z",
+        "url": "https://www.youtube.com/watch?v=FdggVjtiQKE",
+        "concurrentViewers": null,
+        "viewCount": null,
+        "matchedGame": null
+      },
+      {
+        "videoId": "V4oI95jye5c",
+        "channelId": "UCeLzT-7b2PBcunJplmWtoDg",
+        "channelName": "周防パトラ (Patra Channel)",
+        "title": "【ロックマンDASH2 エピソード2 大いなる遺産 】2つ目の鍵から！ロックマンDASH2をやってみる！【周防パトラ】",
+        "publishedAt": "2026-12-26T10:56:35+00:00",
+        "fetchedAt": "2026-12-26T12:34:36.680Z",
+        "url": "https://www.youtube.com/watch?v=V4oI95jye5c",
+        "concurrentViewers": null,
+        "viewCount": null,
+        "matchedGame": null
+      },
+      {
+        "videoId": "HUWNDEPGJpk",
+        "channelId": "UCdn5BQ06XqgXoAxIhbqw5Rg",
+        "channelName": "白上フブキ (フブキCh。)",
+        "title": "未完成婚姻論 /黒上フブキ(cover)",
+        "publishedAt": "2026-12-26T10:00:08+00:00",
+        "fetchedAt": "2026-12-26T12:34:36.680Z",
+        "url": "https://www.youtube.com/watch?v=HUWNDEPGJpk",
+        "concurrentViewers": null,
+        "viewCount": null,
+        "matchedGame": null
+      },
+      {
+        "videoId": "uMx5kLobp_s",
+        "channelId": "UCSFCh5NL4qXrAy9u-u2lX3g",
+        "channelName": "葛葉 (Kuzuha Channel)",
+        "title": "【VCR STORY】Day9｜わきを赤ちゃんで夕霧レイ絶叫→藍沢エマにより処刑開始【葛葉/にじさんじ/切り抜き】",
+        "publishedAt": "2026-12-26T05:24:35+00:00",
+        "fetchedAt": "2026-12-26T12:34:36.680Z",
+        "url": "https://www.youtube.com/watch?v=uMx5kLobp_s",
+        "concurrentViewers": null,
+        "viewCount": null,
+        "matchedGame": {
+          "canonicalTitle": "Grand Theft Auto V",
+          "matchedKeyword": "vcr story",
+          "steamAppId": 271590,
+          "confidence": "high"
+        }
+      },
+      {
+        "videoId": "m-RuIOoYeeQ",
+        "channelId": "UCspv01oxUFf_MTSipURRhkA",
+        "channelName": "叶 (Kanae Channel)",
+        "title": "【#VCRSTORY】＃10 叶の説教中に二重人格“F”が現れる自認別班の光葉エニ【にじさんじ/叶/切り抜き】",
+        "publishedAt": "2026-12-26T04:36:02+00:00",
+        "fetchedAt": "2026-12-26T12:34:36.680Z",
+        "url": "https://www.youtube.com/watch?v=m-RuIOoYeeQ",
+        "concurrentViewers": null,
+        "viewCount": null,
+        "matchedGame": {
+          "canonicalTitle": "Grand Theft Auto V",
+          "matchedKeyword": "vcrstory",
+          "steamAppId": 271590,
+          "confidence": "high"
+        }
+      },
+      {
+        "videoId": "9oLBcswTYVE",
+        "channelId": "UCdn5BQ06XqgXoAxIhbqw5Rg",
+        "channelName": "白上フブキ (フブキCh。)",
+        "title": "【3D LIVE】ブラフマン/歌詞無しver【ホロライブ/白上フブキ】",
+        "publishedAt": "2026-12-26T04:23:10+00:00",
+        "fetchedAt": "2026-12-26T12:34:36.680Z",
+        "url": "https://www.youtube.com/watch?v=9oLBcswTYVE",
+        "concurrentViewers": null,
+        "viewCount": null,
+        "matchedGame": null
+      },
       {
         "videoId": "5KabKfdmbdY",
         "channelId": "UCvaTdHTWBGv3MKj3KVqJVCw",
         "channelName": "猫又おかゆ (Okayu Ch.)",
-        "title": "【】なんかやる【 猫又おかゆ/ホロライブ 】",
+        "title": "【 PUKEY GODDESS SHOT TRICK 】カワイ子ちゃんとKPPPP🥂【 猫又おかゆ/ホロライブ 】※ネタバレあり",
         "publishedAt": "2026-12-25T21:21:42+00:00",
-        "fetchedAt": "2026-12-26T02:48:28.022Z",
+        "fetchedAt": "2026-12-26T12:34:36.680Z",
         "url": "https://www.youtube.com/watch?v=5KabKfdmbdY",
         "concurrentViewers": null,
         "viewCount": null,
-        "matchedGame": null
+        "matchedGame": {
+          "canonicalTitle": "PUKEY GODDESS SHOT TRICK",
+          "matchedKeyword": "PUKEY GODDESS SHOT TRICK",
+          "steamAppId": 4150720,
+          "confidence": "high"
+        }
       },
       {
         "videoId": "9sOytMqYLG8",
@@ -29,7 +133,7 @@
         "channelName": "葛葉 (Kuzuha Channel)",
         "title": "【VCR STORY】コンテナ泥棒【GTA】#9",
         "publishedAt": "2026-12-25T20:11:40+00:00",
-        "fetchedAt": "2026-12-26T02:48:28.022Z",
+        "fetchedAt": "2026-12-26T12:34:36.680Z",
         "url": "https://www.youtube.com/watch?v=9sOytMqYLG8",
         "concurrentViewers": null,
         "viewCount": null,
@@ -46,7 +150,7 @@
         "channelName": "葛葉 (Kuzuha Channel)",
         "title": "【VCR STORY】コンテナ泥棒【GTA】#9",
         "publishedAt": "2026-12-25T18:43:43+00:00",
-        "fetchedAt": "2026-12-26T02:48:28.022Z",
+        "fetchedAt": "2026-12-26T12:34:36.680Z",
         "url": "https://www.youtube.com/watch?v=NlWyZj0gLlw",
         "concurrentViewers": null,
         "viewCount": null,
@@ -63,7 +167,7 @@
         "channelName": "叶 (Kanae Channel)",
         "title": "＃11 クリスマスだってよ今日 | #VCRSTORY【にじさんじ/叶】",
         "publishedAt": "2026-12-25T18:23:57+00:00",
-        "fetchedAt": "2026-12-26T02:48:28.022Z",
+        "fetchedAt": "2026-12-26T12:34:36.680Z",
         "url": "https://www.youtube.com/watch?v=g0tiHrdzcIA",
         "concurrentViewers": null,
         "viewCount": null,
@@ -87,24 +191,12 @@
         "matchedGame": null
       },
       {
-        "videoId": "FdggVjtiQKE",
-        "channelId": "UCeLzT-7b2PBcunJplmWtoDg",
-        "channelName": "周防パトラ (Patra Channel)",
-        "title": "【オリジナル楽曲】MINNA～!【周防パトラ】",
-        "publishedAt": "2026-12-25T17:03:35+00:00",
-        "fetchedAt": "2026-12-25T22:31:13.029Z",
-        "url": "https://www.youtube.com/watch?v=FdggVjtiQKE",
-        "concurrentViewers": null,
-        "viewCount": null,
-        "matchedGame": null
-      },
-      {
         "videoId": "smyOhN3JqTk",
         "channelId": "UC6wvdADTJ88OfIbJYIpAaDA",
         "channelName": "不破湊 (Fuwa Minato)",
         "title": "【VCR STORY】クリぼっちによるクリぼっちのためのクリスマス開催【不破湊/にじさんじ】",
         "publishedAt": "2026-12-25T15:40:35+00:00",
-        "fetchedAt": "2026-12-26T02:48:28.022Z",
+        "fetchedAt": "2026-12-26T12:34:36.680Z",
         "url": "https://www.youtube.com/watch?v=smyOhN3JqTk",
         "concurrentViewers": null,
         "viewCount": null,
@@ -121,7 +213,7 @@
         "channelName": "兎田ぺこら (Pekora Ch.)",
         "title": "チキン冷やし会場2026【ホロライブ/兎田ぺこら】",
         "publishedAt": "2026-12-25T14:47:13+00:00",
-        "fetchedAt": "2026-12-25T22:31:13.029Z",
+        "fetchedAt": "2026-12-26T12:34:36.680Z",
         "url": "https://www.youtube.com/watch?v=BMPyLDBk-q0",
         "concurrentViewers": null,
         "viewCount": null,
@@ -145,7 +237,7 @@
         "channelName": "戌神ころね (Korone Ch.)",
         "title": "【オフコラボ】フカヒレママと一緒にホラゲーやるぞ！！！！！🎄【戌神ころね/フカヒレ】",
         "publishedAt": "2026-12-25T11:20:36+00:00",
-        "fetchedAt": "2026-12-26T02:48:28.022Z",
+        "fetchedAt": "2026-12-26T12:34:36.680Z",
         "url": "https://www.youtube.com/watch?v=-StMgoLFcaY",
         "concurrentViewers": null,
         "viewCount": null,
@@ -154,18 +246,6 @@
           "matchedKeyword": "ホラゲ",
           "confidence": "medium"
         }
-      },
-      {
-        "videoId": "V4oI95jye5c",
-        "channelId": "UCeLzT-7b2PBcunJplmWtoDg",
-        "channelName": "周防パトラ (Patra Channel)",
-        "title": "【ロックマンDASH2 エピソード2 大いなる遺産 】2つ目の鍵から！ロックマンDASH2をやってみる！【周防パトラ】",
-        "publishedAt": "2026-12-25T10:43:05+00:00",
-        "fetchedAt": "2026-12-25T22:31:13.029Z",
-        "url": "https://www.youtube.com/watch?v=V4oI95jye5c",
-        "concurrentViewers": null,
-        "viewCount": null,
-        "matchedGame": null
       },
       {
         "videoId": "-iPEVGTVPOk",
@@ -279,7 +359,7 @@
         "channelName": "叶 (Kanae Channel)",
         "title": "＃10 今日は本気マジガチ | #VCRSTORY【にじさんじ/叶】",
         "publishedAt": "2026-12-24T18:37:14+00:00",
-        "fetchedAt": "2026-12-26T02:48:28.022Z",
+        "fetchedAt": "2026-12-26T12:34:36.680Z",
         "url": "https://www.youtube.com/watch?v=PVoOx3PQEUo",
         "concurrentViewers": null,
         "viewCount": null,
@@ -296,7 +376,7 @@
         "channelName": "不破湊 (Fuwa Minato)",
         "title": "【VCR STORY】新米警察そしてクリスマス【不破湊/にじさんじ】",
         "publishedAt": "2026-12-24T18:22:40+00:00",
-        "fetchedAt": "2026-12-26T02:48:28.022Z",
+        "fetchedAt": "2026-12-26T12:34:36.680Z",
         "url": "https://www.youtube.com/watch?v=7eAM226MSFY",
         "concurrentViewers": null,
         "viewCount": null,
@@ -397,7 +477,7 @@
         "channelName": "叶 (Kanae Channel)",
         "title": "【#VCRSTORY】＃9 タクシー代とアトラクション代…？ 謎の借金で大混乱のFoxy Tempest【にじさんじ/叶/切り抜き】",
         "publishedAt": "2026-12-24T08:04:38+00:00",
-        "fetchedAt": "2026-12-26T02:48:28.022Z",
+        "fetchedAt": "2026-12-26T12:34:36.680Z",
         "url": "https://www.youtube.com/watch?v=kZml5Q7YdbM",
         "concurrentViewers": null,
         "viewCount": null,
@@ -462,7 +542,7 @@
         "channelName": "不破湊 (Fuwa Minato)",
         "title": "【VCR STORY】第二章！新人警察よろしくお願いします【不破湊/にじさんじ】",
         "publishedAt": "2026-12-23T18:39:05+00:00",
-        "fetchedAt": "2026-12-26T02:48:28.022Z",
+        "fetchedAt": "2026-12-26T12:34:36.680Z",
         "url": "https://www.youtube.com/watch?v=qatQmvoPO1c",
         "concurrentViewers": null,
         "viewCount": null,
@@ -489,76 +569,6 @@
           "steamAppId": 271590,
           "confidence": "high"
         }
-      },
-      {
-        "videoId": "T67TjL6ebIg",
-        "channelId": "UCeLzT-7b2PBcunJplmWtoDg",
-        "channelName": "周防パトラ (Patra Channel)",
-        "title": "#1【リンダキューブアゲイン】クリスマスなのでリンダキューブをやります。【周防パトラ】",
-        "publishedAt": "2026-12-23T17:35:50+00:00",
-        "fetchedAt": "2026-12-25T17:32:30.199Z",
-        "url": "https://www.youtube.com/watch?v=T67TjL6ebIg",
-        "concurrentViewers": null,
-        "viewCount": null,
-        "matchedGame": null
-      },
-      {
-        "videoId": "mlrHSeY-olo",
-        "channelId": "UC1DCedRgGHBdm81E1llLhOQ",
-        "channelName": "兎田ぺこら (Pekora Ch.)",
-        "title": "【#ホロ7DTD】みんなで7 Days to Dieやる🧟最終日 ぺこ！【ホロライブ/兎田ぺこら】",
-        "publishedAt": "2026-12-23T16:46:45+00:00",
-        "fetchedAt": "2026-12-25T22:31:13.029Z",
-        "url": "https://www.youtube.com/watch?v=mlrHSeY-olo",
-        "concurrentViewers": null,
-        "viewCount": null,
-        "matchedGame": {
-          "canonicalTitle": "7 Days to Die",
-          "matchedKeyword": "7 days to die",
-          "steamAppId": 251570,
-          "confidence": "high"
-        }
-      },
-      {
-        "videoId": "N6iGl9f8GM8",
-        "channelId": "UCvaTdHTWBGv3MKj3KVqJVCw",
-        "channelName": "猫又おかゆ (Okayu Ch.)",
-        "title": "【 #ホロ7DTD/DAY7 】みんなでゾンビに立ち向かえ!!🧟🔥【 猫又おかゆ視点/ホロライブ 】",
-        "publishedAt": "2026-12-23T16:45:29+00:00",
-        "fetchedAt": "2026-12-26T02:48:28.022Z",
-        "url": "https://www.youtube.com/watch?v=N6iGl9f8GM8",
-        "concurrentViewers": null,
-        "viewCount": null,
-        "matchedGame": {
-          "canonicalTitle": "7 Days to Die",
-          "matchedKeyword": "7dtd",
-          "steamAppId": 251570,
-          "confidence": "high"
-        }
-      },
-      {
-        "videoId": "dRHhrLrLURg",
-        "channelId": "UCvaTdHTWBGv3MKj3KVqJVCw",
-        "channelName": "猫又おかゆ (Okayu Ch.)",
-        "title": "【 メンバーシップ限定 】僕と過ごすクリスマスイブ💜💜💜【 猫又おかゆ / ホロライブ 】",
-        "publishedAt": "2026-12-23T16:35:39+00:00",
-        "fetchedAt": "2026-12-24T11:08:21.604Z",
-        "url": "https://www.youtube.com/watch?v=dRHhrLrLURg",
-        "concurrentViewers": null,
-        "viewCount": null,
-        "matchedGame": null
-      },
-      {
-        "videoId": "BLsDF7j_AxU",
-        "channelId": "UChAnqc_AY5_I3Px5dig3X1Q",
-        "channelName": "戌神ころね (Korone Ch.)",
-        "title": "クリスマスイブ🎄カウントダウン！？！？",
-        "publishedAt": "2026-12-23T16:04:12+00:00",
-        "fetchedAt": "2026-12-25T17:32:30.199Z",
-        "url": "https://www.youtube.com/watch?v=BLsDF7j_AxU",
-        "concurrentViewers": null,
-        "viewCount": null,
-        "matchedGame": null
       }
     ]
   },

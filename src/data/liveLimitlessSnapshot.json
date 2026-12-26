@@ -1,8 +1,32 @@
 {
-  "updatedAt": "2026-12-26T02:48:47.711Z",
+  "updatedAt": "2026-12-26T12:34:52.131Z",
   "sampleTournaments": 8,
-  "samplePlayers": 525,
+  "samplePlayers": 439,
   "tournaments": [
+    {
+      "id": "6ab0e8dee905c1db68746c08",
+      "name": "Dark Pulse \"Saturday\" Casuals 12/26",
+      "date": "2026-12-26T08:40:00.000Z",
+      "players": 10,
+      "winnerDeck": "Lopunny Dudunsparce",
+      "url": "https://play.limitlesstcg.com/tournament/6ab0e8dee905c1db68746c08/standings"
+    },
+    {
+      "id": "6b2e4fc31778cf2281e82726",
+      "name": "PBL Prep Pods @ BK Secret Shop 12/26/2026",
+      "date": "2026-12-26T08:30:00.000Z",
+      "players": 9,
+      "winnerDeck": "Mega Excadrill",
+      "url": "https://play.limitlesstcg.com/tournament/6b2e4fc31778cf2281e82726/standings"
+    },
+    {
+      "id": "6b25e887d5f70d6bd1a1bd6e",
+      "name": "Amyverse Webcam Wonders #37 💙 Cash Prize!",
+      "date": "2026-12-25T23:00:00.000Z",
+      "players": 25,
+      "winnerDeck": "Dragapult Dusknoir",
+      "url": "https://play.limitlesstcg.com/tournament/6b25e887d5f70d6bd1a1bd6e/standings"
+    },
     {
       "id": "6b280cf7688eccc4e903e5dc",
       "name": "PokéDoha 9th Juniors/Seniors Tournament",
@@ -42,140 +66,116 @@
       "players": 187,
       "winnerDeck": "Talonflame Dusknoir",
       "url": "https://play.limitlesstcg.com/tournament/6b24a709d3a8bbad6366c74a/standings"
-    },
-    {
-      "id": "6b2abeb4ef9304f9b97aba91",
-      "name": "🐍 HAIL HYDRA 🐍 Tournament #2 - Happy Holidays!",
-      "date": "2026-12-24T17:00:00.000Z",
-      "players": 101,
-      "winnerDeck": "Raging Bolt Ogerpon",
-      "url": "https://play.limitlesstcg.com/tournament/6b2abeb4ef9304f9b97aba91/standings"
-    },
-    {
-      "id": "6b2ccd7a5f0cd3586df62c46",
-      "name": "Pokémon #278",
-      "date": "2026-12-24T15:00:00.000Z",
-      "players": 15,
-      "winnerDeck": null,
-      "url": "https://play.limitlesstcg.com/tournament/6b2ccd7a5f0cd3586df62c46/standings"
-    },
-    {
-      "id": "6b2d08be5f0cd3586df62d00",
-      "name": "Merry Christmas TCG Tour 🎄",
-      "date": "2026-12-24T13:00:00.000Z",
-      "players": 14,
-      "winnerDeck": "Basic Box",
-      "url": "https://play.limitlesstcg.com/tournament/6b2d08be5f0cd3586df62d00/standings"
     }
   ],
   "topDecks": [
     {
       "deckId": "dragapult-ex",
       "deckName": "Dragapult",
-      "count": 33,
+      "count": 28,
       "wins": 0,
-      "top8": 4,
+      "top8": 5,
       "url": "https://play.limitlesstcg.com/decks/dragapult-ex",
-      "sharePct": 6.3
-    },
-    {
-      "deckId": "slowking-scr",
-      "deckName": "Slowking",
-      "count": 29,
-      "wins": 0,
-      "top8": 4,
-      "url": "https://play.limitlesstcg.com/decks/slowking-scr",
-      "sharePct": 5.5
-    },
-    {
-      "deckId": "basic-box-m",
-      "deckName": "Basic Box",
-      "count": 29,
-      "wins": 1,
-      "top8": 3,
-      "url": "https://play.limitlesstcg.com/decks/basic-box-m",
-      "sharePct": 5.5
+      "sharePct": 6.4
     },
     {
       "deckId": "n-zoroark",
       "deckName": "N's Zoroark",
-      "count": 25,
+      "count": 27,
       "wins": 0,
-      "top8": 2,
+      "top8": 4,
       "url": "https://play.limitlesstcg.com/decks/n-zoroark",
-      "sharePct": 4.8
+      "sharePct": 6.2
     },
     {
-      "deckId": "alakazam-dudunsparce",
-      "deckName": "Alakazam Dudunsparce",
+      "deckId": "basic-box-m",
+      "deckName": "Basic Box",
       "count": 23,
       "wins": 0,
-      "top8": 2,
-      "url": "https://play.limitlesstcg.com/decks/alakazam-dudunsparce",
-      "sharePct": 4.4
+      "top8": 5,
+      "url": "https://play.limitlesstcg.com/decks/basic-box-m",
+      "sharePct": 5.2
+    },
+    {
+      "deckId": "slowking-scr",
+      "deckName": "Slowking",
+      "count": 23,
+      "wins": 0,
+      "top8": 3,
+      "url": "https://play.limitlesstcg.com/decks/slowking-scr",
+      "sharePct": 5.2
     },
     {
       "deckId": "dragapult-blaziken",
       "deckName": "Dragapult Blaziken",
-      "count": 22,
+      "count": 19,
       "wins": 0,
-      "top8": 3,
+      "top8": 4,
       "url": "https://play.limitlesstcg.com/decks/dragapult-blaziken",
-      "sharePct": 4.2
+      "sharePct": 4.3
     },
     {
-      "deckId": "mega-excadrill-ex",
-      "deckName": "Mega Excadrill",
-      "count": 21,
-      "wins": 1,
-      "top8": 2,
-      "url": "https://play.limitlesstcg.com/decks/mega-excadrill-ex",
-      "sharePct": 4
-    },
-    {
-      "deckId": "mega-venusaur-ex",
-      "deckName": "Mega Venusaur",
-      "count": 20,
+      "deckId": "alakazam-dudunsparce",
+      "deckName": "Alakazam Dudunsparce",
+      "count": 19,
       "wins": 0,
-      "top8": 1,
-      "url": "https://play.limitlesstcg.com/decks/mega-venusaur-ex",
-      "sharePct": 3.8
+      "top8": 2,
+      "url": "https://play.limitlesstcg.com/decks/alakazam-dudunsparce",
+      "sharePct": 4.3
     },
     {
       "deckId": "mega-rayquaza-ex",
       "deckName": "Mega Rayquaza",
-      "count": 18,
+      "count": 17,
       "wins": 0,
-      "top8": 0,
+      "top8": 1,
       "url": "https://play.limitlesstcg.com/decks/mega-rayquaza-ex",
+      "sharePct": 3.9
+    },
+    {
+      "deckId": "mega-excadrill-ex",
+      "deckName": "Mega Excadrill",
+      "count": 17,
+      "wins": 2,
+      "top8": 3,
+      "url": "https://play.limitlesstcg.com/decks/mega-excadrill-ex",
+      "sharePct": 3.9
+    },
+    {
+      "deckId": "mega-venusaur-ex",
+      "deckName": "Mega Venusaur",
+      "count": 15,
+      "wins": 0,
+      "top8": 1,
+      "url": "https://play.limitlesstcg.com/decks/mega-venusaur-ex",
       "sharePct": 3.4
+    },
+    {
+      "deckId": "festival-lead",
+      "deckName": "Festival Lead",
+      "count": 14,
+      "wins": 0,
+      "top8": 3,
+      "url": "https://play.limitlesstcg.com/decks/festival-lead",
+      "sharePct": 3.2
     },
     {
       "deckId": "lucario-hariyama",
       "deckName": "Lucario Hariyama",
-      "count": 15,
+      "count": 13,
       "wins": 1,
       "top8": 2,
       "url": "https://play.limitlesstcg.com/decks/lucario-hariyama",
-      "sharePct": 2.9
-    },
-    {
-      "deckId": "talonflame-dusknoir",
-      "deckName": "Talonflame Dusknoir",
-      "count": 15,
-      "wins": 1,
-      "top8": 2,
-      "url": "https://play.limitlesstcg.com/decks/talonflame-dusknoir",
-      "sharePct": 2.9
+      "sharePct": 3
     },
     {
       "deckId": "rockets-honchkrow",
       "deckName": "Rocket's Honchkrow",
-      "count": 13,
+      "count": 12,
       "wins": 0,
       "top8": 1,
       "url": "https://play.limitlesstcg.com/decks/rockets-honchkrow",
-      "sharePct": 2.5
+      "sharePct": 2.7
     }
   ]
 }

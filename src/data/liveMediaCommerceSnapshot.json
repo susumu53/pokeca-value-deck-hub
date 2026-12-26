@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-26T02:49:52.221Z",
+  "fetchedAt": "2026-12-26T12:35:54.425Z",
   "status": "error",
   "animeItems": [
     {
@@ -451,5 +451,5 @@
       }
     ]
   },
-  "error": "44 queries failed"
+  "error": "1 queries failed"
 }

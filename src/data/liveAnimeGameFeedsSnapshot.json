@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-26T12:14:15.811Z",
+  "fetchedAt": "2026-12-26T12:34:17.330Z",
   "sourceCount": 12,
   "statuses": [
     {
@@ -13,8 +13,9 @@
       "sourceId": "comic-natalie",
       "sourceName": "コミックナタリー",
       "sourceCategory": "anime",
-      "ok": true,
-      "itemCount": 25
+      "ok": false,
+      "itemCount": 0,
+      "error": "HTTP 405"
     },
     {
       "sourceId": "gnews-anime-new",
@@ -116,15 +117,6 @@
       "summary": "『鳴潮』より、「リンネー」の1/7スケール完成品フィギュアが登場。豪華版と通常版の2種類があり、ホビー通販サイト「あみあみ」で予約を受け付けている。"
     },
     {
-      "sourceId": "comic-natalie",
-      "sourceName": "コミックナタリー",
-      "sourceCategory": "anime",
-      "title": "「悠久の愚者アズリーの、賢者のすゝめ」第1話のあらすじ、先行カット公開",
-      "link": "https://natalie.mu/comic/news/705057",
-      "publishedAt": "2026-12-26T09:39:00.000Z",
-      "summary": "TVアニメ「悠久の愚者アズリーの、賢者のすゝめ」第1話のあらすじ、先行カットが公開された。"
-    },
-    {
       "sourceId": "animeanime",
       "sourceName": "アニメ！アニメ！",
       "sourceCategory": "anime",
@@ -152,24 +144,6 @@
       "summary": "映画『鬼太郎誕生 ゲゲゲの謎』より、「鬼太郎の父」と「水木」の新規録り下ろしボイスを搭載したワイヤレスイヤホンが登場。2人のボイスを切り替えられるモードチェンジ仕様で、期間限定の受注販売を実施する。"
     },
     {
-      "sourceId": "comic-natalie",
-      "sourceName": "コミックナタリー",
-      "sourceCategory": "anime",
-      "title": "「朱色の仮面」那波なばな描き下ろしのイラスト、ペルが「第2クールもヨロシク」",
-      "link": "https://natalie.mu/comic/news/705031",
-      "publishedAt": "2026-12-26T09:00:00.000Z",
-      "summary": "Dr.Poro・那波なばな原作によるTVアニメ「朱色の仮面」より、那波描き下ろしのイラストが到着。さらに那波とDr.Poroからコメントも寄せられた。"
-    },
-    {
-      "sourceId": "comic-natalie",
-      "sourceName": "コミックナタリー",
-      "sourceCategory": "anime",
-      "title": "「そんなに言うなら抱いてやる」本編映像収めた予告公開、ヒカルと忍が急接近",
-      "link": "https://natalie.mu/comic/news/705027",
-      "publishedAt": "2026-12-26T09:00:00.000Z",
-      "summary": "にやま原作によるドラマ「そんなに言うなら抱いてやる」の予告映像が公開。オープニング主題歌がWhimeyのデビュー曲「Keep a secret？」に決定した。"
-    },
-    {
       "sourceId": "animeanime",
       "sourceName": "アニメ！アニメ！",
       "sourceCategory": "anime",
@@ -186,15 +160,6 @@
       "link": "https://animeanime.jp/article/2026/12/26/105990.html",
       "publishedAt": "2026-12-26T08:30:03.000Z",
       "summary": "「サンリオキャラクターズ」がデザインされた、小物入れになる食玩「カップケーキケース サンリオキャラクターズ」が登場。2027年6月より、全国量販店の菓子売場などで発売されることがわかった。"
-    },
-    {
-      "sourceId": "comic-natalie",
-      "sourceName": "コミックナタリー",
-      "sourceCategory": "anime",
-      "title": "「千と千尋の神隠し」坊ネズミとハエドリが糸車を走る木目調のテープカッター",
-      "link": "https://natalie.mu/comic/news/705032",
-      "publishedAt": "2026-12-26T08:05:00.000Z",
-      "summary": "アニメ映画「千と千尋の神隠し」に登場する坊ネズミとハエドリをモチーフにしたテープカッターが、本日12月26日に全国のジブリがいっぱい どんぐり共和国と、オンラインショップそらのうえ店で発売された。価格は税込1万2100円。"
     },
     {
       "sourceId": "animeanime",
@@ -231,24 +196,6 @@
       "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFByQTBRTlNOOGo3SWVCQ21lX1g3V1dUaHlwbzQwWTAzdVNqb1NiSDhPQlJaVzM1ekx3Z1lQVnhuVkV3WVF5LUtvUDZyM1FEbEk?oc=5",
       "publishedAt": "2026-12-26T06:35:00.000Z",
       "summary": "休載から約５ヶ月【連載再開】決定！“アニメ化”で人気加速「え、面白すぎん？」「ヤバ」原作累計“わずか１ヶ月”で２倍増 &nbsp;&nbsp; TRILL"
-    },
-    {
-      "sourceId": "comic-natalie",
-      "sourceName": "コミックナタリー",
-      "sourceCategory": "anime",
-      "title": "「きにおと」先行上映会に伊瀬茉莉也、鬼頭明里ら 畠中祐の好きなシーンに観客は拍手",
-      "link": "https://natalie.mu/comic/news/705033",
-      "publishedAt": "2026-12-26T06:15:00.000Z",
-      "summary": "新井すみこ原作によるTVアニメ「気になってる人が男じゃなかった」の先行上映会が本日12月26日に東京・新宿バルト9で開催され、古賀みつき役の伊瀬茉莉也、大沢あや役の鬼頭明里、成田役の畠中祐が登壇した。"
-    },
-    {
-      "sourceId": "comic-natalie",
-      "sourceName": "コミックナタリー",
-      "sourceCategory": "anime",
-      "title": "資格の勉強、休日の家事…社会人の“ちゃんと”ができない不器用なヒロインの恋愛もの",
-      "link": "https://natalie.mu/comic/news/705015",
-      "publishedAt": "2026-12-26T04:58:00.000Z",
-      "summary": "「伝説のお母さん」「妻の家出」などで知られるかねもとの新連載「日も日も～育つ日も実る日も～」の先行配信が、Renta!で本日12月26日にスタートした。ほかの電子書籍サイトでは2027年3月27日に配信が開始される。"
     },
     {
       "sourceId": "gnews-anime-season",
@@ -305,33 +252,6 @@
       "summary": "『ちいかわ』の世界観を楽しめる「ちいかわベーカリー」のメニューをモチーフにした食玩「ちいかわベーカリー カフェチュアチャーム ビスケットつき」が登場。2027年2月より、全国量販店の菓子売場などにて発売される。"
     },
     {
-      "sourceId": "comic-natalie",
-      "sourceName": "コミックナタリー",
-      "sourceCategory": "anime",
-      "title": "「ペンと手錠と事実婚」言葉を発さない女子高生と生真面目な中年刑事が出会う第1話",
-      "link": "https://natalie.mu/comic/news/705001",
-      "publishedAt": "2026-12-26T03:00:00.000Z",
-      "summary": "椹木伸一・ガス山タンク原作によるTVアニメ「ペンと手錠（ワッパ）と事実婚」第1話のあらすじ、先行カットが公開された。"
-    },
-    {
-      "sourceId": "comic-natalie",
-      "sourceName": "コミックナタリー",
-      "sourceCategory": "anime",
-      "title": "本日配信開始「ヒマチの嬢王」軽トラの運転席を薔薇で彩った新ビジュアル",
-      "link": "https://natalie.mu/comic/news/704993",
-      "publishedAt": "2026-12-26T03:00:00.000Z",
-      "summary": "本日12月26日にDMM TVで独占配信がスタートした、茅原クレセ原作によるドラマ「ヒマチの嬢王」の新ビジュアルが到着した。"
-    },
-    {
-      "sourceId": "comic-natalie",
-      "sourceName": "コミックナタリー",
-      "sourceCategory": "anime",
-      "title": "「ONE PIECE」の新作リアル脱出ゲーム、2027年秋より全国のZepp9会場で開催",
-      "link": "https://natalie.mu/comic/news/704985",
-      "publishedAt": "2026-12-26T03:00:00.000Z",
-      "summary": "尾田栄一郎原作によるTVアニメ「ONE PIECE」のリアル脱出ゲーム「バスターコール迫る海底研究所からの脱出」が、2027年秋より全国のZepp9会場にてツアー開催される。"
-    },
-    {
       "sourceId": "gnews-anime-airing",
       "sourceName": "Googleニュース（放送中アニメ・話題）",
       "sourceCategory": "anime",
@@ -348,15 +268,6 @@
       "link": "https://animeanime.jp/article/2026/12/26/105983.html",
       "publishedAt": "2026-12-26T02:30:03.000Z",
       "summary": "TVアニメ『銀魂』より、銀時や桂、高杉らの「ギンッ！」とした目元をデザインしたグッズが登場。2026年12月26日（土）より、全国アニメイトやアニメイト通販にて販売される。"
-    },
-    {
-      "sourceId": "comic-natalie",
-      "sourceName": "コミックナタリー",
-      "sourceCategory": "anime",
-      "title": "「ツイステ」アンソロ第3弾、表紙は枢やな描き下ろし 参加作家にもち、秋赤音ら",
-      "link": "https://natalie.mu/comic/news/704363",
-      "publishedAt": "2026-12-26T02:11:00.000Z",
-      "summary": "「『ディズニー ツイステッドワンダーランド』アンソロジーコミック Vol.3」が、スクウェア・エニックスより発売された。"
     },
     {
       "sourceId": "gnews-anime-airing",
@@ -449,33 +360,6 @@
       "summary": "TVアニメ『ホタルの嫁入り』第2期の放送が2027年に決定。あわせて、新章開幕を予感させるティザービジュアルと新映像が公開された。"
     },
     {
-      "sourceId": "comic-natalie",
-      "sourceName": "コミックナタリー",
-      "sourceCategory": "anime",
-      "title": "「とある科学の超電磁砲」4期の特報公開 タイトルは「とある科学の超電磁砲F」",
-      "link": "https://natalie.mu/comic/news/704950",
-      "publishedAt": "2026-12-25T16:00:00.000Z",
-      "summary": "TVアニメ「とある科学の超電磁砲（レールガン）」第4期のタイトルが、「とある科学の超電磁砲F」に決定し、特報映像が公開された。"
-    },
-    {
-      "sourceId": "comic-natalie",
-      "sourceName": "コミックナタリー",
-      "sourceCategory": "anime",
-      "title": "「ホタルの嫁入り」第2期、2027年に放送決定 進平に紗都子が抱きつくビジュアル",
-      "link": "https://natalie.mu/comic/news/704900",
-      "publishedAt": "2026-12-25T15:00:00.000Z",
-      "summary": "橘オレコ原作によるTVアニメ「ホタルの嫁入り」第2期が、2027年に放送決定。この発表に伴い、ティザービジュアルと第2期決定PVが公開された。"
-    },
-    {
-      "sourceId": "comic-natalie",
-      "sourceName": "コミックナタリー",
-      "sourceCategory": "anime",
-      "title": "【今週の注目記事】ミルクボーイ内海らが「ちいかわ」を語る番組、28日18時より放送",
-      "link": "https://natalie.mu/comic/news/704836",
-      "publishedAt": "2026-12-25T15:00:00.000Z",
-      "summary": "2026年12月17日から12月23日までの期間、コミックナタリーで最も注目を集めたのは、12月28日18時よりフジテレビで放送される番組「国民的ヒットの祭典」のニュース記事だった。"
-    },
-    {
       "sourceId": "gnews-anime-airing",
       "sourceName": "Googleニュース（放送中アニメ・話題）",
       "sourceCategory": "anime",
@@ -494,15 +378,6 @@
       "summary": "新作アニメ『一騎当千 Archetype Advent』2027年放送決定 原作「董卓編」を全4話で描く &nbsp;&nbsp; アットエス"
     },
     {
-      "sourceId": "comic-natalie",
-      "sourceName": "コミックナタリー",
-      "sourceCategory": "anime",
-      "title": "「まんが日本昔ばなし」公式配信サービス提供開始 200話以上が見放題",
-      "link": "https://natalie.mu/comic/news/704953",
-      "publishedAt": "2026-12-25T12:34:00.000Z",
-      "summary": "TVアニメ「まんが日本昔ばなし」の公式動画配信サービス・まんが日本昔ばなしPlusの提供が、本日12月25日に開始された。"
-    },
-    {
       "sourceId": "gnews-anime-season",
       "sourceName": "Googleニュース（今期・映画アニメ）",
       "sourceCategory": "anime",
@@ -512,24 +387,6 @@
       "summary": "今年は“4クール連続”同一原作者の作品がアニメ化 阿賀沢紅茶アニメイヤー完走で記念イラスト（オタク総研） &nbsp;&nbsp; Yahoo!ニュース"
     },
     {
-      "sourceId": "comic-natalie",
-      "sourceName": "コミックナタリー",
-      "sourceCategory": "anime",
-      "title": "尻で刀を持つ戦士、ケツバトラーたちの新たな戦いを描く「ケツバトラー2」1巻",
-      "link": "https://natalie.mu/comic/news/704942",
-      "publishedAt": "2026-12-25T11:22:00.000Z",
-      "summary": "小学館と面白法人カヤック原作による、高出なおたか「ケツバトラー2」の1巻が本日12月25日に発売された。"
-    },
-    {
-      "sourceId": "comic-natalie",
-      "sourceName": "コミックナタリー",
-      "sourceCategory": "anime",
-      "title": "アプリゲーム「城とドラゴン」ギャグマンガ1巻が発売",
-      "link": "https://natalie.mu/comic/news/704939",
-      "publishedAt": "2026-12-25T11:10:00.000Z",
-      "summary": "アソビズム原作による早河つかさ「城とドラゴン」の1巻が、本日12月25日に発売された。"
-    },
-    {
       "sourceId": "animeanime",
       "sourceName": "アニメ！アニメ！",
       "sourceCategory": "anime",
@@ -537,15 +394,6 @@
       "link": "https://animeanime.jp/article/2026/12/25/105976.html",
       "publishedAt": "2026-12-25T11:00:03.000Z",
       "summary": "レインやリリィ、暗殺の母たちが制服姿に！描き下ろしイラストを使用したグッズや、どんぐりのダイカットクッションがラインナップされています。"
-    },
-    {
-      "sourceId": "comic-natalie",
-      "sourceName": "コミックナタリー",
-      "sourceCategory": "anime",
-      "title": "「いせれべ」2期、“聖”と“邪”の激闘を予感させるビジュアル、ラウワンでコラボも",
-      "link": "https://natalie.mu/comic/news/704923",
-      "publishedAt": "2026-12-25T11:00:00.000Z",
-      "summary": "TVアニメ「『異世界でチート能力を手にした俺は、現実世界をも無双する～レベルアップは人生を変えた～』2nd Season」のキービジュアル第2弾が公開された。"
     },
     {
       "sourceId": "animeanime",
@@ -566,24 +414,6 @@
       "summary": "新年から春まで着られる可愛らしいパジャマ全3種がラインナップします。"
     },
     {
-      "sourceId": "comic-natalie",
-      "sourceName": "コミックナタリー",
-      "sourceCategory": "anime",
-      "title": "たーしが贈る人情任侠オムニバス「おちこぼれ」新エピソード加え少年画報社から刊行",
-      "link": "https://natalie.mu/comic/news/704919",
-      "publishedAt": "2026-12-25T10:38:00.000Z",
-      "summary": "たーし「おちこぼれ」1巻が本日12月25日に発売。日本文芸社より刊行されていた同名作品が、少年画報社に版元を移し、新たに刊行された。"
-    },
-    {
-      "sourceId": "comic-natalie",
-      "sourceName": "コミックナタリー",
-      "sourceCategory": "anime",
-      "title": "新連載「三姉妹の真ん中はモブでいたい」ひっそり生きたい令嬢と執着王子の物語",
-      "link": "https://natalie.mu/comic/news/704910",
-      "publishedAt": "2026-12-25T10:35:00.000Z",
-      "summary": "おうせめいの新連載「三姉妹の真ん中はモブでいたい」が、本日12月25日にキルタイムコミュニケーションのレーベル・コミックブリーゼでスタートした。"
-    },
-    {
       "sourceId": "animeanime",
       "sourceName": "アニメ！アニメ！",
       "sourceCategory": "anime",
@@ -600,15 +430,6 @@
       "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxObnNuMVBWV0Z5QWRjVENNeWFpeWZPLTg4cHQ4R2JUcTJjVTVaTl9YSm9RWS1lczZtTHh3UTlSTWN6RzlUcmVZaTBBVU1hUzR4VkE0cjFUZkdCcHJvbHQyVGltVGlUYUdjTzZJTVhIallfYUxnOGhQMWlCMUdEYkNIR0h0dkJXcEoxSXZ1QkxSOWl4MGRUcVFYQg?oc=5",
       "publishedAt": "2026-12-25T10:27:02.000Z",
       "summary": "TVアニメ『ダイヤのA actⅡ -Second Season-』最終話のあらすじと場面写真を公開 12月27日に逢坂良太らのコメンタリーを同時配信 &nbsp;&nbsp; アットエス"
-    },
-    {
-      "sourceId": "comic-natalie",
-      "sourceName": "コミックナタリー",
-      "sourceCategory": "anime",
-      "title": "霊に好かれる青年とアラサー除霊師の怪奇バディBL譚「怪奇探偵 龍と虎」発売",
-      "link": "https://natalie.mu/comic/news/704852",
-      "publishedAt": "2026-12-25T10:19:00.000Z",
-      "summary": "阿万野ユイ「怪奇探偵 龍と虎」の上下巻が、本日12月25日に発売された。"
     },
     {
       "sourceId": "animeanime",
@@ -636,51 +457,6 @@
       "link": "https://animeanime.jp/article/2026/12/25/105971.html",
       "publishedAt": "2026-12-25T10:00:03.000Z",
       "summary": "『PEANUTS』より、スヌーピーやウッドストックをデザインしたコラボレーションウォッチが登場。遊び心あふれる姿を3モデルで表現し、2027年1月8日より発売される。2026年12月25日から予約受付を開始した。"
-    },
-    {
-      "sourceId": "comic-natalie",
-      "sourceName": "コミックナタリー",
-      "sourceCategory": "anime",
-      "title": "逢坂良太、島﨑信長、櫻井孝宏と「ダイヤのA actII」最終話を見届ける同時視聴番組",
-      "link": "https://natalie.mu/comic/news/704871",
-      "publishedAt": "2026-12-25T10:00:00.000Z",
-      "summary": "寺嶋裕二原作によるTVアニメ「ダイヤのA actII -Second Season-」の最終第25話が12月27日に放送。これに合わせ、沢村栄純役の逢坂良太、降谷暁役の島﨑信長、御幸一也役の櫻井孝宏が出演する同時視聴番組「TVアニメ『ダイヤのA actII -Second Se…"
-    },
-    {
-      "sourceId": "comic-natalie",
-      "sourceName": "コミックナタリー",
-      "sourceCategory": "anime",
-      "title": "劇場版「メダリスト」特集が2月発売のQuick Japanで、春瀬なつみ＆大塚剛央が対談",
-      "link": "https://natalie.mu/comic/news/704867",
-      "publishedAt": "2026-12-25T10:00:00.000Z",
-      "summary": "つるまいかだ原作による劇場版「メダリスト」が、2027年2月19日に発売されるQuick Japan vol.188（太田出版）のSPECIAL EDITIONで特集される。"
-    },
-    {
-      "sourceId": "comic-natalie",
-      "sourceName": "コミックナタリー",
-      "sourceCategory": "anime",
-      "title": "テイムできるのは底辺魔物のみ、底辺テイマーが一人前の冒険者を目指す物語",
-      "link": "https://natalie.mu/comic/news/704895",
-      "publishedAt": "2026-12-25T09:47:00.000Z",
-      "summary": "@aozora原作による吉岡悠の新連載「底辺魔物と底辺テイマー THE COMIC」が、本日12月25日にマグコミでスタートした。"
-    },
-    {
-      "sourceId": "comic-natalie",
-      "sourceName": "コミックナタリー",
-      "sourceCategory": "anime",
-      "title": "超男嫌いのイケメン令嬢が、かわいすぎる男子に一目惚れするハイテンションラブコメ",
-      "link": "https://natalie.mu/comic/news/704898",
-      "publishedAt": "2026-12-25T09:27:00.000Z",
-      "summary": "楠しめこ「可愛い『キミ』じゃダメですか？」1巻が、本日12月25日にforcsのレーベル・じるみてから電子書籍で発売された。"
-    },
-    {
-      "sourceId": "comic-natalie",
-      "sourceName": "コミックナタリー",
-      "sourceCategory": "anime",
-      "title": "「トゲトゲハートの処方薬」少女の愛が、青年の凍りついた心を溶かす愛の物語1巻",
-      "link": "https://natalie.mu/comic/news/704894",
-      "publishedAt": "2026-12-25T09:22:00.000Z",
-      "summary": "きゃめろん「トゲトゲハートの処方薬」1巻が、本日12月25日にforcsのレーベル・じるみてから電子書籍で発売された。"
     },
     {
       "sourceId": "gnews-anime-airing",
@@ -767,6 +543,15 @@
       "sourceId": "gnews-anime-season",
       "sourceName": "Googleニュース（今期・映画アニメ）",
       "sourceCategory": "anime",
+      "title": "アニメ化も話題の『ひらやすみ』完結11集が12月28日(月) 発売！ 東京・名古屋・新大阪・京都・博多駅に “ひらやの思い出広告” が出現！！ - PR TIMES",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFA4WV9Gd3dQWkRkeTJJNGZyRENmeGgzV0J2UFZ0SWtTcWVWelAzRm9yUExpNTJ3NU45RW1EOEZUZWNzbVl6aHhYbEcxbDQ5T2VuaEE0ZGpFN0ZBWk5OQWpFRjdqdWlFZHREcUJj?oc=5",
+      "publishedAt": "2026-12-25T03:00:02.000Z",
+      "summary": "アニメ化も話題の『ひらやすみ』完結11集が12月28日(月) 発売！ 東京・名古屋・新大阪・京都・博多駅に “ひらやの思い出広告” が出現！！ &nbsp;&nbsp; PR TIMES"
+    },
+    {
+      "sourceId": "gnews-anime-season",
+      "sourceName": "Googleニュース（今期・映画アニメ）",
+      "sourceCategory": "anime",
       "title": "「みいちゃんと山田さん」アニメ化 今後は？ プロはどう見る？ #エキスパートトピ（河村鳴紘） - エキスパート - Yahoo!ニュース",
       "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOSFplMzZ2c1VhQ2g5NG9iWjNGZU9JQkZHQklrM1V5TUkzdFlkWXlXWmN5VVQ0U1pwa2lnSEx2Y25UM0VtYi1CRmpWemlaZExkTlI5X3E5alMweGNWaGExSVVrZzg5Y2RKR0UtQ1NxWDc3WjRsT0Q0R1ZWMlU0TWJDVmtCbUxITTlo?oc=5",
       "publishedAt": "2026-12-25T01:00:57.000Z",
@@ -780,6 +565,15 @@
       "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5wcE1idEJJeFdCZ2pRVVRmZXNXNy13dGZKNzZ1Zm1wRTFIcWhOQVJic0VpWWNBS0Y0UEZOSzR2VzlqdjdoSmV1RWVnUGZHTE0w?oc=5",
       "publishedAt": "2026-12-25T00:08:32.000Z",
       "summary": "『ちいかわ』新作アニメ1月5日放送再開へ 新作エピソード初回は「甘酒／酒まんじゅう回」 &nbsp;&nbsp; Yahoo!ニュース"
+    },
+    {
+      "sourceId": "gnews-anime-new",
+      "sourceName": "Googleニュース（アニメ新作）",
+      "sourceCategory": "anime",
+      "title": "『ちいかわ』新作アニメ1月5日放送再開へ 新作エピソード「甘酒/酒まんじゅう回」場面カット公開 - オリコンニュース",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5VLXlmUDhSdEswZVdDWUpnS1dLQk1Xc2ZjOUJqVFZ1cWlhQTA3SEhTWVV0R0dqaTdJSHItVlFTSDQ2clhSWlUtYnYzSUo5dzVTWTF4Y1lqT1JGUQ?oc=5",
+      "publishedAt": "2026-12-24T22:50:44.000Z",
+      "summary": "『ちいかわ』新作アニメ1月5日放送再開へ 新作エピソード「甘酒/酒まんじゅう回」場面カット公開 &nbsp;&nbsp; オリコンニュース"
     },
     {
       "sourceId": "gnews-anime-new",
@@ -888,15 +682,6 @@
       "link": "https://news.google.com/rss/articles/CBMiPEFVX3lxTE1LS3R5VmtCMk0wMm9idGdYanE2dGJVYThHRWViWVE2QmdqMElCX1FLWW9mMGJyaGRSWi1jTw?oc=5",
       "publishedAt": "2026-12-23T05:00:00.000Z",
       "summary": "シリーズ初の学園もの 新作TVアニメ「デジモンアオノアカシ」27年4月放送開始 メインキャストに川島零士、井上麻里奈、若山詩音、早見沙織 &nbsp;&nbsp; 映画.com"
-    },
-    {
-      "sourceId": "gnews-anime-season",
-      "sourceName": "Googleニュース（今期・映画アニメ）",
-      "sourceCategory": "anime",
-      "title": "来る日もねこめ～わく＞テレビアニメ化 2027年春放送 未来の直立ネコと女の子の不思議で奇妙な日常（MANTANWEB） - Yahoo!ニュース",
-      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFB5U3pXNVhkWUpVX1Qwc2RQUzB3LUtCb1hDdU95TFctenRKWDJ5MXhuSmk1V2dxUHN4OEQyMWJKck9jd2RpWUhXSEU4eVZXM3UtaVowUUxrOVFobVkzUUtEQkM2MlpTN0FaUlh1bUo0cUNzZkpyNzFTanhiNkFPaVU?oc=5",
-      "publishedAt": "2026-12-23T03:38:00.000Z",
-      "summary": "来る日もねこめ～わく＞テレビアニメ化 2027年春放送 未来の直立ネコと女の子の不思議で奇妙な日常（MANTANWEB） &nbsp;&nbsp; Yahoo!ニュース"
     },
     {
       "sourceId": "gnews-anime-season",
@@ -1291,6 +1076,15 @@
       "publishedAt": "2026-12-26T02:30:03.000Z"
     },
     {
+      "sourceId": "gnews-game-new",
+      "sourceName": "Googleニュース（新作ゲーム）",
+      "sourceCategory": "game",
+      "title": "『Winning Post DREAMS』で“有馬記念”をシミュレーションするPS5版の実機映像が公開。クロワデュノール、ダノンデサイル、レガレイラらの勝負の行方は。発走は27日15:40！ - ファミ通",
+      "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBhZ28xZkF3cE9CbFdnSE5MS1JpVlZweDBVQjM0a3V1RzBLWkJsUEp2WUdsVzNtbFRiMkp0TjFYRTF3MVREUFRIb2JuSXZxVi1HakpaM2tyUQ?oc=5",
+      "publishedAt": "2026-12-26T02:30:00.000Z",
+      "summary": "『Winning Post DREAMS』で“有馬記念”をシミュレーションするPS5版の実機映像が公開。クロワデュノール、ダノンデサイル、レガレイラらの勝負の行方は。発走は27日15:40！ &nbsp;&nbsp; ファミ通"
+    },
+    {
       "sourceId": "denfaminicogamer",
       "sourceName": "電ファミニコゲーマー",
       "sourceCategory": "game",
@@ -1639,15 +1433,6 @@
       "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE91b1lkMmNuWi1DUzJTeFVWSlJwajVtMXBSSUF6WTVjRGZTRldDQUpMV2F6clQ5NFBsOEtIVHpTRE9zV2RuS2wtRk83akpvNF9LcTdzelRWRQ?oc=5",
       "publishedAt": "2026-12-24T13:00:00.000Z",
       "summary": "【ソフト＆ハード週間販売数】年末年始にみんなで遊べる『リズム天国 ミラクルスターズ』が首位に！ 『モンハンワイルズ』『レイトン教授』『ドラクエモンスターズ4』なども引き続きランクイン【12/14～12/20】 &nbsp;&nbsp; ファミ通"
-    },
-    {
-      "sourceId": "gnews-game-new",
-      "sourceName": "Googleニュース（新作ゲーム）",
-      "sourceCategory": "game",
-      "title": "『ゆるキャン△』新作ゲーム『わちゃキャン△』スマホ版＆Switch版を配信開始 - 電撃オンライン",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE0tY1RqVF8xbHN5UnotU0I4d2JiVkx6NjVpeUxtQW91WXhHanFGQ2VwVV8zNFA5WHppSm1sY1EwLWkzdFo0cW9kLThZNXBnc3h4R1dESnc2enRLZw?oc=5",
-      "publishedAt": "2026-12-24T05:58:00.000Z",
-      "summary": "『ゆるキャン△』新作ゲーム『わちゃキャン△』スマホ版＆Switch版を配信開始 &nbsp;&nbsp; 電撃オンライン"
     },
     {
       "sourceId": "gnews-game-new",
