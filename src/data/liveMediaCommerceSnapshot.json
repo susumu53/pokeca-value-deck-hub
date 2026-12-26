@@ -1,42 +1,42 @@
 {
-  "fetchedAt": "2026-12-26T20:46:18.745Z",
+  "fetchedAt": "2026-12-26T21:02:47.232Z",
   "status": "ok",
   "animeItems": [
     {
       "id": "anime-trend-1",
       "pillar": "anime",
+      "badge": "原作コミック",
+      "query": "義風堂々!! 兼続と慶次 コミック",
+      "title": "義風堂々直江兼続-前田慶次 酒語り- コミック 全10巻完結セット (ゼノンコミックス)",
+      "priceYen": 3748,
+      "shopName": "ぽちっとほわっと",
+      "imageUrl": "https://item-shopping.c.yimg.jp/i/l/gs-joy_20240922000705-00300us",
+      "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgs-joy%2F20240922000705-00300us.html",
+      "amazonKeyword": "義風堂々!! 兼続と慶次 コミック"
+    },
+    {
+      "id": "anime-trend-2",
+      "pillar": "anime",
       "badge": "Blu-ray・円盤",
-      "query": "<物語>シリーズ セカンドシーズン コミック",
-      "title": "ONE PIECE ワンピース 22NDシーズン エルバフ編 piece.4 [DVD]",
-      "priceYen": 8533,
-      "shopName": "ぐるぐる王国DS ヤフー店",
-      "imageUrl": "https://item-shopping.c.yimg.jp/i/l/dss_eyba-15153",
-      "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fdss%2Feyba-15153.html",
-      "amazonKeyword": "<物語>シリーズ セカンドシーズン コミック"
+      "query": "無職転生II アニメ Blu-ray",
+      "title": "『無職転生II 〜異世界行ったら本気だす〜』Chapter 3 【Blu-ray】",
+      "priceYen": 12375,
+      "shopName": "ハピネット・オンラインYahoo!ショッピング店",
+      "imageUrl": "https://item-shopping.c.yimg.jp/i/l/esdigital_10939422",
+      "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fesdigital%2F10939422.html",
+      "amazonKeyword": "無職転生II アニメ Blu-ray"
     },
     {
       "id": "anime-trend-3",
       "pillar": "anime",
-      "badge": "放送中・原作",
-      "query": "無職転生II コミック",
-      "title": "中古抱き枕カバー・シーツ ロキシー・ミグルディア(部屋着) 描き下ろし抱き枕カバー 「無職転生II 〜異世界行ったら本気だす",
-      "priceYen": 15900,
-      "shopName": "駿河屋Yahoo!店",
-      "imageUrl": "https://item-shopping.c.yimg.jp/i/l/suruga-ya_864027074001",
-      "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fsuruga-ya%2F864027074001.html",
-      "amazonKeyword": "無職転生II コミック"
-    },
-    {
-      "id": "anime-trend-4",
-      "pillar": "anime",
-      "badge": "Blu-ray・円盤",
-      "query": "トリコ アニメ Blu-ray",
-      "title": "トリコ 美食神の超食宝 劇場版 ブルーレイ【Blu-ray】",
-      "priceYen": 4980,
-      "shopName": "ツーアール",
-      "imageUrl": "https://item-shopping.c.yimg.jp/i/l/two-r_two-r-25937",
-      "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Ftwo-r%2Ftwo-r-25937.html",
-      "amazonKeyword": "トリコ アニメ Blu-ray"
+      "badge": "原作コミック",
+      "query": "トリコ コミック",
+      "title": "新品 / トリコ (1-43巻 全巻) 全巻セット",
+      "priceYen": 24618,
+      "shopName": "漫画全巻ドットコム Yahoo!ショッピング店",
+      "imageUrl": "https://item-shopping.c.yimg.jp/i/l/mangazenkan_to-51",
+      "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fmangazenkan%2Fto-51.html",
+      "amazonKeyword": "トリコ コミック"
     },
     {
       "id": "anime-comic-set",
