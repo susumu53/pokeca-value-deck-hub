@@ -13,7 +13,7 @@ import { AnimeGameArticleType, BlogArticleType } from '@/blog/types';
 loadEnvLocal(process.cwd());
 
 const args = process.argv.slice(2);
-const noAi = args.includes('--no-ai') || true;
+const noAi = args.includes('--no-ai');
 const onlyMedia = args.includes('--only-media');
 const includeDrafts = args.includes('--include-drafts');
 const isDryRun = args.includes('--dry-run');
