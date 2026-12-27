@@ -63,8 +63,8 @@ on:
         required: false
         default: ''
         type: string
-      beauty_scores:
-        description: '美人キャラのみ: 5軸スコア（知性,感性,人間性,内面,自信 各0〜20 例: 18,17,19,18,17）'
+      five_axis_scores:
+        description: '5軸スコア（各0〜20 カンマ区切り 例: 18,17,19,18,17｜最強=規模,異能,防御,技術,普遍性 / 美人=知性,感性,人間性,内面,自信）'
         required: false
         default: ''
         type: string
@@ -102,11 +102,12 @@ jobs:
           ABILITIES_OR_TAGS: ${{ inputs.abilities_or_tags }}
           WEAKNESSES_OR_VISUAL: ${{ inputs.weaknesses_or_visual }}
           TOPIC_OR_PERSONALITY: ${{ inputs.topic_or_personality }}
-          BEAUTY_SCORES: ${{ inputs.beauty_scores }}
+          FIVE_AXIS_SCORES: ${{ inputs.five_axis_scores }}
         run: |
           ARGS=("--kind=${KIND}" "--id=${CHAR_ID}" "--name=${CHAR_NAME}" "--work=${WORK_TITLE}")
           if [ -n "$CHAR_READING" ]; then ARGS+=("--reading=${CHAR_READING}"); fi
           if [ -n "$SUMMARY" ]; then ARGS+=("--summary=${SUMMARY}"); fi
+          if [ -n "$FIVE_AXIS_SCORES" ]; then ARGS+=("--scores=${FIVE_AXIS_SCORES}"); fi
           if [ "$KIND" = "strongest" ]; then
             ARGS+=("--level=${DIM_LEVEL}")
             if [ -n "$TYPE_LABEL" ]; then ARGS+=("--archetype=${TYPE_LABEL}"); fi
@@ -118,7 +119,6 @@ jobs:
             if [ -n "$ABILITIES_OR_TAGS" ]; then ARGS+=("--tags=${ABILITIES_OR_TAGS}"); fi
             if [ -n "$WEAKNESSES_OR_VISUAL" ]; then ARGS+=("--visual=${WEAKNESSES_OR_VISUAL}"); fi
             if [ -n "$TOPIC_OR_PERSONALITY" ]; then ARGS+=("--personality=${TOPIC_OR_PERSONALITY}"); fi
-            if [ -n "$BEAUTY_SCORES" ]; then ARGS+=("--scores=${BEAUTY_SCORES}"); fi
           fi
           npx tsx scripts/add-character.ts "${ARGS[@]}"
 

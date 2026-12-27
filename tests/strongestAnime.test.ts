@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { generateBlogArticle } from '@/blog/articleGenerator';
 import { PublishHistory, selectNextByArticleTypeKey } from '@/blog/publishHistory';
 import {
+  calculateStrongestTotalScore,
   getStrongestCharacterById,
+  resolveStrongestScoreRank,
   STRONGEST_ANIME_CHARACTERS,
   STRONGEST_DREAM_MATCHUPS,
   STRONGEST_RANKING_THEMES,
@@ -75,6 +77,29 @@ describe('strongest anime character knowledge base and article generators', () =
   it('generates all 3 strongest-anime article types with compliance, microdata, and non-repeating rotation', async () => {
     const emptyHistory: PublishHistory = { records: [] };
 
+    for (const c of STRONGEST_ANIME_CHARACTERS) {
+      const ev = c.powerEvaluation;
+      for (const s of [
+        ev.scale.score,
+        ev.hax.score,
+        ev.defense.score,
+        ev.combatIq.score,
+        ev.consistency.score,
+      ]) {
+        expect(s).toBeGreaterThanOrEqual(0);
+        expect(s).toBeLessThanOrEqual(20);
+      }
+      expect(calculateStrongestTotalScore(ev)).toBe(
+        ev.scale.score + ev.hax.score + ev.defense.score + ev.combatIq.score + ev.consistency.score,
+      );
+    }
+    expect(resolveStrongestScoreRank(95).rank).toBe('S+');
+    expect(resolveStrongestScoreRank(91).rank).toBe('S');
+    expect(resolveStrongestScoreRank(87).rank).toBe('A+');
+    expect(resolveStrongestScoreRank(79).rank).toBe('A');
+    expect(resolveStrongestScoreRank(68).rank).toBe('B+');
+    expect(resolveStrongestScoreRank(60).rank).toBe('B');
+
     const charArticle = await generateBlogArticle({
       articleType: 'anime-strongest-character',
       asOfDateJst: '2026-12-28',
@@ -84,7 +109,13 @@ describe('strongest anime character knowledge base and article generators', () =
     expect(charArticle.compliance.valid).toBe(true);
     expect(charArticle.categoryName).toBe('最強アニメキャラ考察');
     expect(charArticle.targetAnimeKey).toBe('rimuru-tempest');
+    expect(charArticle.title).toContain('95点（S+）');
     expect(charArticle.htmlBody).toContain('data-strongest-character="1"');
+    expect(charArticle.htmlBody).toContain('data-strongest-scorecard="1"');
+    expect(charArticle.htmlBody).toContain('data-strongest-judge-verdict="1"');
+    for (const label of ['破壊・影響規模', '異能・法則干渉', '防御・耐性・生存力', '速度・戦闘技術・対応力', '実績の再現性・普遍性']) {
+      expect(charArticle.htmlBody).toContain(label);
+    }
     expect(charArticle.htmlBody).toContain('https://schema.org/Article');
     expect(charArticle.htmlBody).toContain('https://schema.org/FAQPage');
     expect(charArticle.htmlBody).not.toMatch(/<script\b/i);
@@ -100,6 +131,7 @@ describe('strongest anime character knowledge base and article generators', () =
     expect(rankingArticle.categoryName).toBe('最強アニメキャラ考察');
     expect(rankingArticle.targetAnimeKey).toBe('four-axis-2026-master');
     expect(rankingArticle.htmlBody).toContain('data-strongest-ranking="1"');
+    expect(rankingArticle.htmlBody).toContain('data-strongest-score-table="1"');
     expect(rankingArticle.htmlBody).toContain('data-strongest-popular-table="1"');
     expect(rankingArticle.htmlBody).toContain('data-strongest-vsbw-table="1"');
     expect(rankingArticle.htmlBody).toContain('https://schema.org/ItemList');
@@ -117,6 +149,7 @@ describe('strongest anime character knowledge base and article generators', () =
     expect(matchupArticle.categoryName).toBe('最強アニメキャラ考察');
     expect(matchupArticle.targetAnimeKey).toBe('rimuru-vs-anos');
     expect(matchupArticle.htmlBody).toContain('data-strongest-matchup="1"');
+    expect(matchupArticle.htmlBody).toContain('data-matchup-score-compare="1"');
     expect(matchupArticle.htmlBody).toContain('data-matchup-verdicts="1"');
     expect(matchupArticle.htmlBody).toContain('https://schema.org/Article');
     expect(matchupArticle.htmlBody).toContain('https://schema.org/FAQPage');

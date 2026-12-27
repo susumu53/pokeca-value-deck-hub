@@ -363,19 +363,19 @@ export function buildRuleBasedCommentary(context: EditorialContext): EditorialCo
         '順位表を眺めるだけでは伝わりにくい作品の空気感や「なぜ今この作品が面白いのか」を1作ずつ掘り下げています。気になった作品は原作や関連グッズもあわせてチェックしてみてください。';
       break;
     case 'anime-strongest-character':
-      leadParagraph = `${context.headline}。日米ファン投票・日本の最強議論スレ・海外VSBWの4軸データをもとに、能力・弱点・アニメと原作の戦力差まで徹底解剖します。${highlightText}`;
+      leadParagraph = `${context.headline}。破壊規模・異能・防御・戦闘技術・実績の普遍性の5軸×各20点（計100点満点）で独自査定し、日米投票＆厳格考察の4軸データと減点ポイントまで深掘りします。${highlightText}`;
       analystInsight =
-        '同じ最強候補でも「一般投票での無敵感」と「厳格ルールの宇宙論スケール」では見え方が大きく変わります。気になる作品はPrime Videoや原作で最新の強さを確認してみてください。';
+        '100点満点に分解すると「破壊規模は控えめだが異能が極端なHax型」「技術満点の技巧派」「理論値最強だがアニメ未登場の弱点があるメタ型」など強さの質が一目で分かります。';
       break;
     case 'anime-strongest-ranking':
-      leadParagraph = `${context.headline}。単なる人気投票にとどまらず、日米投票と国内外の厳格考察ルールを並べて「なぜ順位が入れ替わるのか」まで一気読みで整理しました。${highlightText}`;
+      leadParagraph = `${context.headline}。5軸100点満点の独自P4P査定と、日米ファン投票・国内外の厳格考察ルールを並べて「なぜ順位が入れ替わるのか」まで一気読みで整理しました。${highlightText}`;
       analystInsight =
-        '最強ランキングは固定の順位表ではなく、採用する評価軸・対象媒体（アニメ版か原作完結込みか）・ギャグ補正の線引きで姿を変える鏡のような存在です。次回は個別キャラや頂上対決の深掘りもお楽しみに。';
+        '最強ランキングは固定の順位表ではなく、5軸のどこを重視するか・対象媒体（アニメ版か原作完結込みか）・ギャグ補正の線引きで姿を変える奥深い指標です。';
       break;
     case 'anime-strongest-matchup':
-      leadParagraph = `${context.headline}。永遠の論争カードについて「人気投票・TVアニメ限定・日本最強スレ・海外VSBW」の4ルール別に勝敗と決定的ポイントを検証します。${highlightText}`;
+      leadParagraph = `${context.headline}。5軸100点スコアの直接対比に加え、「人気投票・TVアニメ限定・日本最強スレ・海外VSBW」の4ルール別に勝敗と決定的ポイントを検証します。${highlightText}`;
       analystInsight =
-        'どちらが強いかを語るときは「どのルール・どの媒体で比べるか」を揃えるのが最大のコツ。ルールごとの勝敗差を見比べることで、各キャラクターの本来の持ち味がよりくっきり浮かび上がります。';
+        'どちらが強いかを語るときは「どの軸・どのルール・どの媒体で比べるか」を揃えるのが最大のコツ。数値差とルール差の両方から本来の持ち味を楽しんでください。';
       break;
     case 'anime-beauty-character':
       leadParagraph = `${context.headline}。単なる外見の好みではなく、現実のミス・ユニバース・ジャパンが掲げる5大審査要素（知性・感性・人間性・内面・自信）を参考に、各20点・計100点満点で強みと課題を徹底批評します。${highlightText}`;

@@ -65,8 +65,10 @@ import {
   resolveBeautyScoreRank,
 } from '@/data/beautyAnimeCharacters';
 import {
+  calculateStrongestTotalScore,
   getStrongestCharacterById,
   loadStrongestCharacterRegistry,
+  resolveStrongestScoreRank,
   STRONGEST_RANKING_THEMES,
 } from '@/data/strongestAnimeCharacters';
 import {
@@ -1471,14 +1473,17 @@ export async function generateAnimeGameArticle(params: {
       (c) => c.id !== picked.id && c.dimensionLevel === picked.dimensionLevel,
     ).slice(0, 3);
 
-    title = `【最強アニメキャラ】${picked.name}の強さ・能力・弱点徹底解剖｜4軸評価＆原作比較`;
-    keywords = [picked.name, picked.workTitle, '最強アニメキャラ', '強さランキング', '能力'];
-    heroTitle = `最強候補『${picked.name}』徹底解剖`;
-    heroSubtitle = `${picked.workTitle}｜${picked.archetype}・${picked.dimensionLabel}`;
+    const ev = picked.powerEvaluation;
+    const totalScore = calculateStrongestTotalScore(ev);
+    const rankInfo = resolveStrongestScoreRank(totalScore);
+    title = `【最強アニメキャラ採点】${picked.name}は${totalScore}点（${rankInfo.rank}）！5軸100点満点で徹底査定`;
+    keywords = [picked.name, picked.workTitle, '最強アニメキャラ', '強さランキング', '採点', '能力'];
+    heroTitle = `『${picked.name}』${totalScore}点／Rank ${rankInfo.rank}`;
+    heroSubtitle = `規模${ev.scale.score}・異能${ev.hax.score}・防御${ev.defense.score}・技術${ev.combatIq.score}・普遍性${ev.consistency.score}｜『${picked.workTitle}』`;
     summaryPoints = [
-      `国内投票：${picked.axisEvaluations.jpGeneralVote}`,
-      `国内最強スレ：${picked.axisEvaluations.jpStrictDebate}`,
-      `海外VSBW / Tier：${picked.axisEvaluations.globalStrictTier}`,
+      `総合スコア：${totalScore} / 100点（Rank ${rankInfo.rank}：${rankInfo.label}）`,
+      `5軸内訳：規模${ev.scale.score} / 異能${ev.hax.score} / 防御${ev.defense.score} / 技術${ev.combatIq.score} / 普遍性${ev.consistency.score}`,
+      `厳格査定の課題：${ev.deductionPoint}`,
     ];
     commentary = await runMediaCommentary({
       headline: title,
@@ -1487,8 +1492,8 @@ export async function generateAnimeGameArticle(params: {
         {
           key: picked.id,
           title: picked.name,
-          meta: `${picked.archetype} / ${picked.dimensionLabel}`,
-          description: picked.overviewSummary,
+          meta: `${totalScore}点(${rankInfo.rank}) / ${picked.archetype}`,
+          description: ev.judgeVerdict,
         },
       ],
     });
@@ -1502,12 +1507,12 @@ export async function generateAnimeGameArticle(params: {
     ];
     faqItems = [
       {
-        question: `${picked.name}は最強アニメキャラランキングでどの位置ですか？`,
-        answer: `国内一般投票では「${picked.axisEvaluations.jpGeneralVote}」、日本の厳格な最強議論スレでは「${picked.axisEvaluations.jpStrictDebate}」、海外VSBW基準では「${picked.axisEvaluations.globalStrictTier}」と評価されています。`,
+        question: `${picked.name}の5軸100点満点スコアは何点ですか？`,
+        answer: `合計${totalScore}点／100点満点（Rank ${rankInfo.rank}：${rankInfo.label}）です。内訳は規模${ev.scale.score}・異能${ev.hax.score}・防御${ev.defense.score}・技術${ev.combatIq.score}・普遍性${ev.consistency.score}です。`,
       },
       {
-        question: `${picked.name}の弱点や限界は何ですか？`,
-        answer: picked.weaknessesAndLimits[0] ?? '採用する評価ルールや対象媒体（アニメ版か原作完結込みか）によって立ち位置が変わります。',
+        question: `${picked.name}の厳格査定での減点ポイント・課題は何ですか？`,
+        answer: ev.deductionPoint,
       },
       {
         question: `『${picked.workTitle}』はどこで見れますか？`,
@@ -1536,7 +1541,11 @@ export async function generateAnimeGameArticle(params: {
       .filter((c): c is NonNullable<typeof c> => Boolean(c));
     featuredEyecatch = findFirstRankingAnimeEyecatch();
 
-    title = `${pickedTheme.titlePrefix}｜${pickedTheme.seoSubtitle}`;
+    const fullRankingTitle = `${pickedTheme.titlePrefix}｜5軸100点採点＆${pickedTheme.seoSubtitle}`;
+    title =
+      fullRankingTitle.length <= 105
+        ? fullRankingTitle
+        : `${pickedTheme.titlePrefix}｜5軸100点満点徹底比較【2026年最新】`;
     keywords = ['最強アニメキャラ', 'アニメキャラランキング', '強さ議論', '転スラ', 'ワンパンマン', 'ドラゴンボール'];
     heroTitle = pickedTheme.heroTitle;
     heroSubtitle = pickedTheme.heroSubtitle;
@@ -1569,6 +1578,11 @@ export async function generateAnimeGameArticle(params: {
         question: 'なぜ人気投票と専門的な強さ議論で順位が大きく違うのですか？',
         answer:
           '人気投票では無敵感・汎用性・最新シーズンの露出が重視されるのに対し、専門議論ではギャグ補正を排し「世界観規模（Cosmology）」と「原作最終盤の描写」で厳密に比較するためです。',
+      },
+      {
+        question: '5軸100点満点の採点基準は何ですか？',
+        answer:
+          '破壊・影響規模、異能・法則干渉、防御・耐性・生存力、速度・戦闘技術・対応力、実績の再現性・普遍性の5軸を各20点・計100点満点で独自査定し、解釈割れやアニメ未登場等の減点ポイントも明記しています。',
       },
       {
         question: 'ランキングの比較対象をどう見分ければよいですか？',
@@ -1612,12 +1626,14 @@ export async function generateAnimeGameArticle(params: {
     );
     featuredEyecatch = findFirstRankingAnimeEyecatch();
 
-    title = `【最強対決検証】${pickedMatch.matchTitle}はどっちが強い？4ルール別に徹底比較`;
+    const leftScore = calculateStrongestTotalScore(leftChar.powerEvaluation);
+    const rightScore = calculateStrongestTotalScore(rightChar.powerEvaluation);
+    title = `【最強対決検証】${pickedMatch.matchTitle}（${leftScore}点 vs ${rightScore}点）どっちが強い？`;
     keywords = [leftChar.name, rightChar.name, '最強アニメキャラ', 'どっちが強い', '強さ議論'];
     heroTitle = `${leftChar.name} VS ${rightChar.name}`;
     heroSubtitle = pickedMatch.tagline;
     summaryPoints = [
-      `一般投票視点：${pickedMatch.verdictsByRule.jpPopularVote}`,
+      `5軸総合スコア：${leftChar.name} ${leftScore}点 vs ${rightChar.name} ${rightScore}点`,
       `国内最強スレ基準：${pickedMatch.verdictsByRule.jpStrictDebate}`,
       `海外VSBW基準：${pickedMatch.verdictsByRule.globalVsbwTier}`,
     ];

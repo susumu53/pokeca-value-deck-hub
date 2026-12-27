@@ -6,6 +6,21 @@ export interface StrongestAbility {
   description: string;
 }
 
+export interface StrongestAxisScore {
+  score: number; // integer 0..20
+  comment: string;
+}
+
+export interface StrongestPowerEvaluation {
+  scale: StrongestAxisScore; // 破壊・影響規模（Scale / AP）
+  hax: StrongestAxisScore; // 異能・法則干渉（Hax / Concept）
+  defense: StrongestAxisScore; // 防御・耐性・生存力（Defense）
+  combatIq: StrongestAxisScore; // 速度・戦闘技術・対応力（Combat IQ）
+  consistency: StrongestAxisScore; // 実績の再現性・普遍性（Consistency）
+  judgeVerdict: string; // 総合査定コメント
+  deductionPoint: string; // 厳格査定での減点ポイント・課題
+}
+
 export interface StrongestCharacterProfile {
   id: string;
   name: string;
@@ -35,7 +50,51 @@ export interface StrongestCharacterProfile {
   };
   latest2025To2026Topic: string;
   overviewSummary: string;
+  powerEvaluation: StrongestPowerEvaluation;
 }
+
+export const STRONGEST_EVALUATION_CRITERIA = [
+  {
+    key: 'scale',
+    label: '破壊・影響規模',
+    shortLabel: '規模',
+    enLabel: 'Scale / AP',
+    description: '都市・惑星・銀河・単一宇宙・多元宇宙・高次元（Cosmology）まで確認された最大スケール',
+    color: '#e11d48',
+  },
+  {
+    key: 'hax',
+    label: '異能・法則干渉',
+    shortLabel: '異能',
+    enLabel: 'Hax / Concept',
+    description: '空間防御・因果リセット・即死原理・理滅・物語改変など単純パワーを覆す特殊能力',
+    color: '#7c3aed',
+  },
+  {
+    key: 'defense',
+    label: '防御・耐性・生存力',
+    shortLabel: '防御',
+    enLabel: 'Defense',
+    description: '多重耐性・根源再生・原理防御・不死性など格上や初見殺しを耐え抜くタフネス',
+    color: '#0d9488',
+  },
+  {
+    key: 'combatIq',
+    label: '速度・戦闘技術・対応力',
+    shortLabel: '技術',
+    enLabel: 'Combat IQ',
+    description: '反応速度（時間無視含む）・純粋な戦闘技量・解析力や戦闘中の成長力',
+    color: '#0284c7',
+  },
+  {
+    key: 'consistency',
+    label: '実績の再現性・普遍性',
+    shortLabel: '普遍性',
+    enLabel: 'Consistency',
+    description: 'TVアニメ単体実績・ギャグ補正や翻訳解釈に左右されない評価の揺るぎなさ',
+    color: '#d97706',
+  },
+] as const;
 
 export interface StrongestRankingTheme {
   id: string;
@@ -399,7 +458,105 @@ export const STRONGEST_RANKING_THEMES: readonly StrongestRankingTheme[] = [
   },
 ];
 
-function isValidStrongestCharacter(raw: unknown): raw is StrongestCharacterProfile {
+function clampPowerScore(raw: unknown, fallback = 15): number {
+  const num = Number(raw);
+  if (!Number.isFinite(num)) return fallback;
+  return Math.max(0, Math.min(20, Math.round(num)));
+}
+
+function normalizePowerAxis(raw: unknown, defaultComment: string): StrongestAxisScore {
+  if (raw && typeof raw === 'object') {
+    const obj = raw as Record<string, unknown>;
+    return {
+      score: clampPowerScore(obj.score, 15),
+      comment:
+        typeof obj.comment === 'string' && obj.comment.trim()
+          ? obj.comment.trim()
+          : defaultComment,
+    };
+  }
+  return { score: 15, comment: defaultComment };
+}
+
+export function createDefaultPowerEvaluation(
+  workTitle: string,
+  dimensionLevel: 1 | 2 | 3 | 4 | 5 = 3,
+): StrongestPowerEvaluation {
+  const baseScale = dimensionLevel >= 5 ? 19 : dimensionLevel === 4 ? 17 : dimensionLevel === 3 ? 17 : dimensionLevel === 2 ? 14 : 11;
+  return {
+    scale: { score: baseScale, comment: `『${workTitle}』の階層設定（Lv${dimensionLevel}）を基準に査定。` },
+    hax: { score: 15, comment: '作中で発揮される固有能力・法則干渉の決定力を評価。' },
+    defense: { score: 15, comment: '通常の攻撃や同階層以下の技に対する生存・耐性性能。' },
+    combatIq: { score: 15, comment: '実戦での状況対応力・速度・技術面を総合的に反映。' },
+    consistency: { score: 15, comment: '媒体差や解釈割れを加味した再現性スコア。' },
+    judgeVerdict: `『${workTitle}』を代表する有力候補。今後の描写や評価基準の整理で順位が変動するポテンシャルを備えています。`,
+    deductionPoint: '採用する評価ルール（TVアニメ版限定・原作最終盤・ギャグ補正有無）によって点数が上下する余地があります。',
+  };
+}
+
+function normalizePowerEvaluation(
+  raw: unknown,
+  workTitle: string,
+  dimensionLevel: 1 | 2 | 3 | 4 | 5,
+): StrongestPowerEvaluation {
+  const def = createDefaultPowerEvaluation(workTitle, dimensionLevel);
+  if (!raw || typeof raw !== 'object') return def;
+  const obj = raw as Record<string, unknown>;
+  return {
+    scale: normalizePowerAxis(obj.scale, def.scale.comment),
+    hax: normalizePowerAxis(obj.hax, def.hax.comment),
+    defense: normalizePowerAxis(obj.defense, def.defense.comment),
+    combatIq: normalizePowerAxis(obj.combatIq, def.combatIq.comment),
+    consistency: normalizePowerAxis(obj.consistency, def.consistency.comment),
+    judgeVerdict:
+      typeof obj.judgeVerdict === 'string' && obj.judgeVerdict.trim()
+        ? obj.judgeVerdict.trim()
+        : def.judgeVerdict,
+    deductionPoint:
+      typeof obj.deductionPoint === 'string' && obj.deductionPoint.trim()
+        ? obj.deductionPoint.trim()
+        : def.deductionPoint,
+  };
+}
+
+export function calculateStrongestTotalScore(ev: StrongestPowerEvaluation): number {
+  return (
+    clampPowerScore(ev.scale.score, 0) +
+    clampPowerScore(ev.hax.score, 0) +
+    clampPowerScore(ev.defense.score, 0) +
+    clampPowerScore(ev.combatIq.score, 0) +
+    clampPowerScore(ev.consistency.score, 0)
+  );
+}
+
+export function resolveStrongestScoreRank(totalScore: number): {
+  rank: 'S+' | 'S' | 'A+' | 'A' | 'B+' | 'B';
+  label: string;
+  color: string;
+} {
+  if (totalScore >= 93) {
+    return { rank: 'S+', label: '全軸トップ・絶対王者級', color: '#7c3aed' };
+  }
+  if (totalScore >= 88) {
+    return { rank: 'S', label: '神格・概念最上位級', color: '#4f46e5' };
+  }
+  if (totalScore >= 82) {
+    return { rank: 'A+', label: '宇宙・異能トップ層', color: '#0284c7' };
+  }
+  if (totalScore >= 75) {
+    return { rank: 'A', label: '規格外特化・実力上位級', color: '#0d9488' };
+  }
+  if (totalScore >= 65) {
+    return { rank: 'B+', label: '技巧極致・作品内絶対級', color: '#d97706' };
+  }
+  return { rank: 'B', label: '注目候補枠', color: '#64748b' };
+}
+
+function isValidStrongestCharacterBase(
+  raw: unknown,
+): raw is Omit<StrongestCharacterProfile, 'powerEvaluation'> & {
+  powerEvaluation?: unknown;
+} {
   if (!raw || typeof raw !== 'object') return false;
   const obj = raw as Record<string, unknown>;
   return (
@@ -434,7 +591,14 @@ export function loadStrongestCharacterRegistry(
     matchups?: unknown[];
   };
   const characters = Array.isArray(raw.characters)
-    ? raw.characters.filter(isValidStrongestCharacter)
+    ? raw.characters.filter(isValidStrongestCharacterBase).map((c) => ({
+        ...c,
+        powerEvaluation: normalizePowerEvaluation(
+          c.powerEvaluation,
+          c.workTitle,
+          ([1, 2, 3, 4, 5].includes(c.dimensionLevel) ? c.dimensionLevel : 3) as 1 | 2 | 3 | 4 | 5,
+        ),
+      }))
     : [];
   const matchups = Array.isArray(raw.matchups)
     ? raw.matchups.filter(isValidMatchupCard)

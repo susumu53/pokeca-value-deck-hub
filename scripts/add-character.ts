@@ -6,6 +6,7 @@ import {
 } from '@/data/beautyAnimeCharacters';
 import {
   addStrongestCharacterToFile,
+  createDefaultPowerEvaluation,
   StrongestCharacterProfile,
 } from '@/data/strongestAnimeCharacters';
 
@@ -81,6 +82,29 @@ function main(): void {
     ).trim();
     const weaknesses = parsePipeList(getArgValue(args, '--weaknesses='));
 
+    const defaultPowerEv = createDefaultPowerEvaluation(workTitle, level);
+    const powerScoresArg = getArgValue(args, '--scores=')?.trim();
+    if (powerScoresArg) {
+      const nums = powerScoresArg
+        .split(/[,、\s]+/)
+        .map((s) => Number(s.trim()))
+        .filter((n) => Number.isFinite(n));
+      if (nums.length !== 5) {
+        console.error('❌ --scores は「規模,異能,防御,技術,普遍性」の5つの数値（0〜20）で指定してください。');
+        process.exit(1);
+      }
+      const clamp = (n: number) => Math.max(0, Math.min(20, Math.round(n)));
+      defaultPowerEv.scale.score = clamp(nums[0]);
+      defaultPowerEv.hax.score = clamp(nums[1]);
+      defaultPowerEv.defense.score = clamp(nums[2]);
+      defaultPowerEv.combatIq.score = clamp(nums[3]);
+      defaultPowerEv.consistency.score = clamp(nums[4]);
+    }
+    const verdictArg = getArgValue(args, '--judge-verdict=')?.trim();
+    if (verdictArg) defaultPowerEv.judgeVerdict = verdictArg;
+    const deductionArg = getArgValue(args, '--deduction=')?.trim();
+    if (deductionArg) defaultPowerEv.deductionPoint = deductionArg;
+
     const entry: StrongestCharacterProfile = {
       id,
       name,
@@ -116,6 +140,7 @@ function main(): void {
         `『${workTitle}』の展開にあわせて最強候補リストへ追加されました。`
       ).trim(),
       overviewSummary: summary,
+      powerEvaluation: defaultPowerEv,
     };
 
     if (isDryRun) {
