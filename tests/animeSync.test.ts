@@ -29,6 +29,7 @@ import {
   runSerialWithDelay,
   sanitizeAnnictWorks,
   scoreAnimeYoutubePvEntry,
+  selectSpotlightDossierTargets,
 } from '@/lib/animeSync';
 
 describe('animeSyncCore (compliant anime sources)', () => {
@@ -852,5 +853,82 @@ describe('animeSyncCore (compliant anime sources)', () => {
       'にこにこず',
     );
     expect(badMatch).toBeNull();
+
+    const gundamFalseMatch = parseAniListNewsTopicMediaMatch(
+      {
+        data: {
+          Page: {
+            media: [
+              {
+                title: { native: '機動戦士ガンダム', romaji: 'Kidou Senshi Gundam' },
+                trailer: { id: 'abc12345678', site: 'youtube' },
+                externalLinks: [{ site: 'Official Site', url: 'https://www.gundam.info/', type: 'INFO' }],
+              },
+            ],
+          },
+        },
+      },
+      'ガンダムRG XARX-ZERO',
+    );
+    expect(gundamFalseMatch).toBeNull();
+  });
+
+  it('selectSpotlightDossierTargets prioritizes unposted Annict/AniList works and enforces batch/pool caps', () => {
+    const freshIso = '2026-12-26T00:00:00.000Z';
+    const profiles = [
+      {
+        title: '既公開フレッシュ作',
+        dossier: {
+          fetchedAt: freshIso,
+          viewerReception: {
+            averageScore: 80,
+            scoredVotersCount: 100,
+            favouritesCount: 10,
+            popularityCount: 1000,
+            tier90To100Pct: 30,
+            tier80sPct: 40,
+            tier70sPct: 20,
+            tier60OrBelowPct: 10,
+            activeViewersCount: 100,
+            completedCount: 50,
+            watchingCount: 40,
+            planningCount: 20,
+            droppedCount: 10,
+            completionOrContinuePct: 90,
+            dropRatePct: 10,
+            viewerTags: [],
+            notableRankings: [],
+            niconicoTopEpisodes: [],
+          },
+          fanRecommendations: [],
+          officialVideos: [],
+          storyPremise: 'あらすじあり',
+        },
+      },
+      { title: '既公開期限切れ作', dossier: { fetchedAt: '2026-11-01T00:00:00.000Z' } },
+      { title: '未紹介Annict上位作', dossier: null },
+      { title: '未紹介AniList上位作', dossier: null },
+      { title: 'その他マイナー作', dossier: null },
+    ];
+    const result = selectSpotlightDossierTargets(profiles, {
+      publishedSpotlightKeys: new Set(['既公開フレッシュ作', '既公開期限切れ作']),
+      annictKeys: new Set(['未紹介annict上位作', '既公開期限切れ作']),
+      anilistKeys: new Set(['未紹介anilist上位作']),
+      nowMs: Date.parse('2026-12-27T00:00:00.000Z'),
+      maxBatch: 2,
+      maxPoolSize: 4,
+    });
+    expect(result.freshCount).toBe(1);
+    expect(result.selected.map((p) => p.title)).toEqual(['既公開期限切れ作', '未紹介Annict上位作']);
+    // Respect maxPoolSize cap
+    const capped = selectSpotlightDossierTargets(profiles, {
+      publishedSpotlightKeys: new Set(['既公開フレッシュ作']),
+      annictKeys: new Set(['未紹介annict上位作']),
+      anilistKeys: new Set(['未紹介anilist上位作']),
+      nowMs: Date.parse('2026-12-27T00:00:00.000Z'),
+      maxBatch: 5,
+      maxPoolSize: 2,
+    });
+    expect(capped.selected).toHaveLength(1);
   });
 });

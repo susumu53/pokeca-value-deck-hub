@@ -58,6 +58,18 @@ const GENERIC_NEWS_STOP_WORDS = new Set([
   '期間限定',
 ]);
 
+const GENERIC_FRANCHISE_KEYWORDS = new Set([
+  'ガンダム',
+  '機動戦士ガンダム',
+  'ポケモン',
+  'ポケットモンスター',
+  'ワンピース',
+  'ドラゴンボール',
+  'プリキュア',
+  'ウルトラマン',
+  '仮面ライダー',
+]);
+
 const PV_NOISE_PATTERN =
   /Blu-ray\s*&\s*DVD\s*発売中\s*CM|発売中\s*CM|発売告知|ASMR版|名場面集|イッキ見|ダイジェスト|#shorts|オーディオコメンタリー/i;
 
@@ -152,11 +164,11 @@ export function extractBaseSeriesTitle(rawTitle: string): string {
     .replace(/\s+/g, ' ')
     .trim();
   clean = clean
-    .replace(/\s*[~〜～][^~〜～]{8,}[~〜～]\s*(?:第[一二三四五]幕|\d+(?:st|nd|rd|th)\s*(?:season|シーズン)|season\s*\d+|第\s*\d+\s*期)?$/i, '')
-    .replace(/\s*MERCHANT MEETS THE WISE WOLF(?:\s*\d+\s*期)?$/i, '')
+    .replace(/\s*[~〜～][^~〜～]{8,}[~〜～]\s*(?:第[一二三四五]幕|\d+(?:st|nd|rd|th)\s*(?:season|シーズン)|season\s*\d+|第\s*\d+\s*期|\d+\s*期)?$/i, '')
+    .replace(/\s*MERCHANT MEETS THE WISE WOLF(?:\s*(?:第?\s*\d+\s*期|season\s*\d+|\d+(?:st|nd|rd|th)\s*season|II|Ⅱ))?$/i, '')
     .replace(/\s*三魔対争.*$/i, '')
     .replace(/\s*最終.*編$/i, '')
-    .replace(/\s*(?:第\s*\d+\s*期(?:\s*第\s*\d+\s*クール)?|\d+(?:st|nd|rd|th)\s*(?:season|シーズン)|season\s*\d+|第[一二三四五]幕|\d+\s*期(?:\s*第\s*\d+\s*クール)?|part\s*\d+)$/i, '')
+    .replace(/\s*(?:第\s*\d+\s*期(?:\s*第\s*\d+\s*クール)?|\d+(?:st|nd|rd|th)\s*(?:season|シーズン)|season\s*\d+|第[一二三四五]幕|\d+\s*期(?:\s*第\s*\d+\s*クール)?|part\s*\d+|続編|\b(?:II|III|IV)\b|[ⅡⅢⅣ])$/i, '')
     .replace(/\s*-[A-Za-z]+-\s*$/, '')
     .replace(/^[#＃]+/, '')
     .trim();
@@ -178,25 +190,35 @@ function cleanPickedNewsKeyword(raw: string): string {
 
 export function pickSearchKeyword(headlines: string[]): string {
   const scores = new Map<string, number>();
+  const addQuoteScore = (raw: string, baseScore: number) => {
+    const isArc = /(?:編|章|回|話)$/.test(raw);
+    const cleaned = cleanPickedNewsKeyword(raw);
+    const isGeneric =
+      GENERIC_FRANCHISE_KEYWORDS.has(raw) || GENERIC_FRANCHISE_KEYWORDS.has(cleaned);
+    const weight = isArc ? Math.min(baseScore, 1) * 0.2 : isGeneric ? 0.5 : baseScore;
+    scores.set(raw, (scores.get(raw) ?? 0) + weight);
+  };
   for (const h of headlines) {
     // Prefer 『...』 titles strongly over 「...」 quotes (which are often arcs like 「董卓編」)
     for (const m of h.matchAll(/『([^』]{2,32})』/g)) {
       const raw = m[1].trim();
       if (GENERIC_NEWS_STOP_WORDS.has(raw) || /^(?:その後|その先|第\d+話|期間限定)/.test(raw)) continue;
-      const isArc = /(?:編|章|回|話)$/.test(raw);
-      scores.set(raw, (scores.get(raw) ?? 0) + (isArc ? 1 : 5));
+      addQuoteScore(raw, 5);
     }
     for (const m of h.matchAll(/「([^」]{2,32})」/g)) {
       const raw = m[1].trim();
       if (GENERIC_NEWS_STOP_WORDS.has(raw) || /^(?:その後|その先|第\d+話|期間限定)/.test(raw)) continue;
-      const isArc = /(?:編|章|回|話)$/.test(raw);
-      scores.set(raw, (scores.get(raw) ?? 0) + (isArc ? 0.5 : 2));
+      addQuoteScore(raw, 2);
     }
   }
   if (scores.size > 0) {
-    const best = Array.from(scores.entries()).sort(
-      (a, b) => b[1] - a[1] || a[0].length - b[0].length,
-    )[0][0];
+    const best = Array.from(scores.entries()).sort((a, b) => {
+      if (b[1] !== a[1]) return b[1] - a[1];
+      const na = normalizeToken(a[0]);
+      const nb = normalizeToken(b[0]);
+      if (na.includes(nb) || nb.includes(na)) return b[0].length - a[0].length;
+      return a[0].length - b[0].length;
+    })[0][0];
     const cleaned = cleanPickedNewsKeyword(best);
     if (cleaned.length >= 2) return cleaned;
   }

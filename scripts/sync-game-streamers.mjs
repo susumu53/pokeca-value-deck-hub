@@ -182,9 +182,13 @@ async function syncYoutubeStandalone(extraSteamTitles) {
           item.concurrentViewers = Number.isFinite(ccu) ? ccu : null;
         }
         enrichedWithApi = true;
+      } else {
+        console.warn(`⚠ YouTube videos.list 失敗 (HTTP ${res.status}): RSSのみで継続`);
       }
-    } catch {
-      // Keep RSS-only items safely
+    } catch (err) {
+      console.warn(
+        `⚠ YouTube videos.list 失敗 (${err instanceof Error ? err.message : String(err)}): RSSのみで継続`,
+      );
     }
   }
 
@@ -193,8 +197,23 @@ async function syncYoutubeStandalone(extraSteamTitles) {
     Date.now(),
     30,
   );
+  const existingById = new Map(existing.map((item) => [item.videoId, item]));
   const byId = new Map();
-  for (const item of [...freshItems, ...existing]) {
+  for (const item of freshItems) {
+    const prevItem = existingById.get(item.videoId);
+    if (prevItem) {
+      if (item.viewCount == null && prevItem.viewCount != null) {
+        item.viewCount = prevItem.viewCount;
+      }
+      if (item.concurrentViewers == null && prevItem.concurrentViewers != null) {
+        item.concurrentViewers = prevItem.concurrentViewers;
+      }
+    }
+    if (!byId.has(item.videoId)) {
+      byId.set(item.videoId, item);
+    }
+  }
+  for (const item of existing) {
     if (!byId.has(item.videoId)) {
       byId.set(item.videoId, item);
     }

@@ -170,5 +170,14 @@ describe('animeNewsDigest', () => {
     expect(
       pickSearchKeyword(['『#ゾンビさがしてます』最終話直前スペース生配信']),
     ).toBe('ゾンビさがしてます');
+    expect(
+      pickSearchKeyword([
+        '『ガンダム』新作、フジで27年ぶり放送 『ガンダムRG XARX-ZERO』来年4月放送開始',
+        '『機動戦士ガンダム』シリーズ最新作「ガンダムRG XARX-ZERO」発表',
+      ]),
+    ).toBe('ガンダムRG XARX-ZERO');
+    expect(
+      extractBaseSeriesTitle('狼と香辛料 MERCHANT MEETS THE WISE WOLF Season 2'),
+    ).toBe('狼と香辛料');
   });
 });

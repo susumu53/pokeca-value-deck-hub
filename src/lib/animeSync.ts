@@ -42,6 +42,7 @@ import {
   runSerialWithDelay as runSerialCore,
   sanitizeAnnictWorks as sanitizeAnnictCore,
   scoreAnimeYoutubePvEntry as scorePvCore,
+  selectSpotlightDossierTargets as selectSpotlightDossierTargetsCore,
 } from '@/lib/animeSyncCore.mjs';
 
 export { ANIME_BOT_USER_AGENT };
@@ -352,4 +353,27 @@ export function mergeSpotlightDossier(
     niconicoTopEpisodes,
     officialVideos,
   ) as AnimeSpotlightDossier;
+}
+
+export function selectSpotlightDossierTargets<
+  T extends { title: string; dossier?: Partial<AnimeSpotlightDossier> | null },
+>(
+  profiles: T[],
+  options?: {
+    publishedSpotlightKeys?: Set<string>;
+    annictKeys?: Set<string>;
+    anilistKeys?: Set<string>;
+    niconicoTitles?: string[];
+    nowMs?: number;
+    ttlMs?: number;
+    forceRefresh?: boolean;
+    maxBatch?: number;
+    maxPoolSize?: number;
+  },
+): { selected: T[]; freshCount: number; totalProfiles: number } {
+  return selectSpotlightDossierTargetsCore(profiles, options) as {
+    selected: T[];
+    freshCount: number;
+    totalProfiles: number;
+  };
 }

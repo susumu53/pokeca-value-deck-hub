@@ -932,22 +932,69 @@ function hasSharedSubstring(a, b, minLen = 4) {
   return false;
 }
 
+const GENERIC_FRANCHISE_KEYWORDS = new Set([
+  'ガンダム',
+  '機動戦士ガンダム',
+  'ポケモン',
+  'ポケットモンスター',
+  'ワンピース',
+  'ドラゴンボール',
+  'プリキュア',
+  'ウルトラマン',
+  '仮面ライダー',
+]);
+
+const GENERIC_FRANCHISE_STEMS = new Set([
+  'ガンダム',
+  '機動戦士',
+  'ポケモン',
+  'ポケット',
+  'ワンピー',
+  'ドラゴン',
+  'プリキュ',
+  '異世界',
+  '転生し',
+  '魔術師',
+]);
+
+function hasNonGenericSharedSubstring(a, b, minLen = 4) {
+  if (a.length < minLen || b.length < minLen) return false;
+  for (let i = 0; i <= a.length - minLen; i += 1) {
+    const sub = a.slice(i, i + minLen);
+    if (GENERIC_FRANCHISE_STEMS.has(sub)) continue;
+    if (b.includes(sub)) return true;
+  }
+  return false;
+}
+
 /**
  * Matches an AniList search response against a breaking-news keyword with strict anti-false-match guards.
  */
 export function parseAniListNewsTopicMediaMatch(payload, searchKeyword) {
   const keyNorm = normNewsMatchKey(searchKeyword);
   if (keyNorm.length < 2) return null;
+  const asciiTokens = keyNorm.match(/[a-z0-9]{4,}/g) ?? [];
   const candidates = (Array.isArray(payload?.data?.Page?.media) ? payload.data.Page.media : []).filter(
     (m) => m && typeof m === 'object' && !m.isAdult && typeof m.title?.native === 'string',
   );
   const matching = candidates.filter((m) => {
     const candNorm = normNewsMatchKey(m.title.native);
+    const romajiNorm = normNewsMatchKey(m.title?.romaji ?? '');
     if (candNorm.length < 2) return false;
+    if (candNorm === keyNorm) return true;
+    if (asciiTokens.length > 0 && !candNorm.includes(keyNorm)) {
+      const hasDistinctiveAscii = asciiTokens.some(
+        (tok) => candNorm.includes(tok) || romajiNorm.includes(tok),
+      );
+      if (!hasDistinctiveAscii) return false;
+    }
     if (candNorm.includes(keyNorm) || keyNorm.includes(candNorm)) {
+      if (keyNorm.includes(candNorm) && GENERIC_FRANCHISE_KEYWORDS.has(candNorm) && keyNorm.length > candNorm.length + 2) {
+        return false;
+      }
       return Math.min(candNorm.length, keyNorm.length) >= 3 || candNorm === keyNorm;
     }
-    return hasSharedSubstring(keyNorm, candNorm, 4);
+    return hasNonGenericSharedSubstring(keyNorm, candNorm, 4);
   });
   if (matching.length === 0) return null;
 
@@ -992,11 +1039,10 @@ export function extractNewsSearchKeywordsFromFeeds(animeItems, maxKeywords = 8) 
         kw = kw.split(/\s+/)[0].trim();
       }
       if (kw.length >= 2) {
-        scores.set(kw, (scores.get(kw) ?? 0) + 2);
+        const weight =
+          GENERIC_FRANCHISE_KEYWORDS.has(raw) || GENERIC_FRANCHISE_KEYWORDS.has(kw) ? 0.5 : 2;
+        scores.set(kw, (scores.get(kw) ?? 0) + weight);
       }
-    }
-    if (/ガンダム/.test(clean) && !/RG XARX/i.test(clean)) {
-      scores.set('ガンダム', (scores.get('ガンダム') ?? 0) + 0.5);
     }
   }
   return Array.from(scores.entries())
@@ -1934,4 +1980,92 @@ export function mergeSpotlightDossier(
       : [],
     fetchedAt: fetchedAtIso,
   };
+}
+
+/**
+ * Selects which work profiles should have their deep spotlight dossier created/refreshed next.
+ * Prioritizes published live spotlight articles (on expiry) and unposted Annict/AniList works
+ * so the weekly Mon/Wed/Fri rotation automatically expands beyond the initial 14 works.
+ */
+export function selectSpotlightDossierTargets(profiles, options = {}) {
+  const {
+    publishedSpotlightKeys = new Set(),
+    annictKeys = new Set(),
+    anilistKeys = new Set(),
+    niconicoTitles = [],
+    nowMs = Date.now(),
+    ttlMs = 14 * 24 * 60 * 60 * 1000,
+    forceRefresh = false,
+    maxBatch = 12,
+    maxPoolSize = 48,
+  } = options;
+
+  const normKey = (raw) =>
+    String(raw ?? '')
+      .normalize('NFKC')
+      .toLowerCase()
+      .replace(/[\s\u3000#＃【】\[\]「」『』()（）!！?？.,。、・:：|｜\-ー_~〜～]/g, '')
+      .trim();
+
+  const matchesSet = (pNorm, keySet) => {
+    if (!pNorm) return false;
+    for (const k of keySet) {
+      if (k && (k === pNorm || (k.length >= 4 && (k.includes(pNorm) || pNorm.includes(k))))) {
+        return true;
+      }
+    }
+    return false;
+  };
+
+  const isFreshDossier = (p) => {
+    const d = p?.dossier;
+    if (!d?.fetchedAt) return false;
+    const age = nowMs - Date.parse(d.fetchedAt);
+    return (
+      Number.isFinite(age) &&
+      age >= 0 &&
+      age <= ttlMs &&
+      Boolean(d.viewerReception) &&
+      Array.isArray(d.fanRecommendations) &&
+      Array.isArray(d.officialVideos) &&
+      (Boolean(d.storyPremise) || (Array.isArray(d.characters) && d.characters.length > 0))
+    );
+  };
+
+  const all = (Array.isArray(profiles) ? profiles : []).filter((p) => p?.title);
+  let freshCount = 0;
+  const candidates = [];
+  const normNico = (Array.isArray(niconicoTitles) ? niconicoTitles : []).map((t) => normKey(t));
+
+  for (const profile of all) {
+    const pNorm = normKey(profile.title);
+    const isFresh = isFreshDossier(profile);
+    if (isFresh && !forceRefresh) {
+      freshCount += 1;
+      continue;
+    }
+
+    const isPublished = matchesSet(pNorm, publishedSpotlightKeys);
+    const inAnnict = matchesSet(pNorm, annictKeys);
+    const inAniList = matchesSet(pNorm, anilistKeys);
+    const inNico = pNorm.length >= 3 && normNico.some((nt) => nt.includes(pNorm));
+
+    let score = 0;
+    if (isPublished) score += 120;
+    if ((inAnnict || inAniList) && !isPublished) score += 100;
+    else if (inAnnict || inAniList) score += 50;
+    if (inNico) score += 25;
+
+    candidates.push({ profile, score });
+  }
+
+  candidates.sort((a, b) => b.score - a.score);
+
+  const selected = [];
+  for (const item of candidates) {
+    if (selected.length >= maxBatch) break;
+    if (!forceRefresh && freshCount + selected.length >= maxPoolSize) break;
+    selected.push(item.profile);
+  }
+  return { selected, freshCount, totalProfiles: all.length };
 }

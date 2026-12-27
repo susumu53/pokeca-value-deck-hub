@@ -401,16 +401,25 @@ describe('animeGameGenerator and integrated routing', () => {
     expect(ranking.htmlBody).not.toContain('ANNICT_ACCESS_TOKEN');
     expect(ranking.htmlBody).not.toContain('相場・流動性');
     expect(ranking.htmlBody).toContain('data-internal-links="related-articles"');
+    expect(ranking.htmlBody).toContain('https://schema.org/Article');
+    expect(ranking.htmlBody).toContain('https://schema.org/ItemList');
+    expect(ranking.htmlBody).toContain('https://schema.org/FAQPage');
     expect(ranking.htmlBody).toContain('ag-eyecatch-img');
     expect(ranking.htmlBody.indexOf('ag-eyecatch-img')).toBeLessThan(
       ranking.htmlBody.indexOf('data-internal-links="related-articles"'),
     );
+    expect(ranking.compliance.valid).toBe(true);
 
     const popular = await generateBlogArticle({
       articleType: 'game-streamer-popular',
       asOfDateJst: '2026-12-24',
       geminiOptions: { enableAi: false },
     });
+    expect(popular.compliance.valid).toBe(true);
+    expect(popular.htmlBody).toContain('https://schema.org/Article');
+    expect(popular.htmlBody).toContain('https://schema.org/ItemList');
+    expect(popular.htmlBody).toContain('https://schema.org/FAQPage');
+    expect(popular.htmlBody).toContain('data-collapsible-video="youtube"');
     expect(popular.htmlBody).not.toContain('TWITCH_CLIENT_ID');
     expect(popular.htmlBody).not.toContain('TWITCH_CLIENT_SECRET');
     expect(popular.htmlBody).not.toContain('Twitch連携');

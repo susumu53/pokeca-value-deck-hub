@@ -28,6 +28,7 @@ import {
   resolveNextAniListSeason,
   runSerialWithDelay,
   sanitizeAnnictWorks,
+  selectSpotlightDossierTargets,
 } from '../src/lib/animeSyncCore.mjs';
 import {
   extractCleanDisplayTitle,
@@ -846,7 +847,7 @@ async function enrichMissingTrailersFromAniList(sources, workProfiles) {
 
 async function syncWorkProfiles(sources, prevProfiles = {}) {
   const merged = { ...(prevProfiles && typeof prevProfiles === 'object' ? prevProfiles : {}) };
-  const candidates = collectCandidateAnimeTitles(sources, 56);
+  const candidates = collectCandidateAnimeTitles(sources, 72);
   const nowMs = Date.now();
   const toFetch = [];
 
@@ -1054,7 +1055,9 @@ async function verifySpotlightOfficialVideos(candidateTrailers, fallbackProfileT
 async function syncSpotlightDossiers(sources, workProfiles) {
   const TTL_MS = 14 * 24 * 60 * 60 * 1000;
   const nowMs = Date.now();
-  const priorityKeys = new Set();
+  const publishedSpotlightKeys = new Set();
+  const annictKeys = new Set();
+  const anilistKeys = new Set();
 
   // Prioritize already-published anime-work-spotlight titles from publish-history.json
   try {
@@ -1063,53 +1066,36 @@ async function syncSpotlightDossiers(sources, workProfiles) {
       const hist = JSON.parse(fs.readFileSync(histPath, 'utf8'));
       for (const rec of Array.isArray(hist?.records) ? hist.records : []) {
         if (rec?.articleType === 'anime-work-spotlight' && rec?.targetAnimeKey) {
-          priorityKeys.add(normForTrailerMatch(rec.targetAnimeKey));
+          publishedSpotlightKeys.add(normForTrailerMatch(rec.targetAnimeKey));
         }
       }
     }
   } catch {
     // Ignore history read failure
   }
-  for (const w of (sources.annict?.works ?? []).slice(0, 12)) {
-    if (w?.title) priorityKeys.add(normForTrailerMatch(w.title));
+  for (const w of (sources.annict?.works ?? []).slice(0, 30)) {
+    if (w?.title) annictKeys.add(normForTrailerMatch(w.title));
+  }
+  for (const w of [
+    ...(sources.anilist?.works ?? []),
+    ...(sources.anilist?.nextSeasonWorks ?? []),
+  ].slice(0, 20)) {
+    const t = w?.nativeTitle ?? w?.title;
+    if (t) anilistKeys.add(normForTrailerMatch(t));
   }
 
   const allProfiles = Object.values(workProfiles).filter((p) => p?.title);
-  const scoreProfile = (p) => {
-    const pNorm = normForTrailerMatch(p.title);
-    let score = 0;
-    for (const pk of priorityKeys) {
-      if (pk && pNorm && (pk === pNorm || (pk.length >= 4 && (pk.includes(pNorm) || pNorm.includes(pk))))) {
-        score += 100;
-        break;
-      }
-    }
-    if ((sources.annict?.works ?? []).some((w) => normForTrailerMatch(w?.title) === pNorm)) {
-      score += 40;
-    }
-    if ((sources.niconico?.byViews ?? []).some((v) => normForTrailerMatch(v?.title ?? '').includes(pNorm))) {
-      score += 20;
-    }
-    return score;
-  };
-
-  const ordered = [...allProfiles].sort((a, b) => scoreProfile(b) - scoreProfile(a));
-  const targets = [];
-  for (const profile of ordered) {
-    if (targets.length >= 14) break;
-    if (scoreProfile(profile) === 0 && targets.length >= 8) break;
-    const d = profile.dossier;
-    const isFresh =
-      !FORCE_REFRESH_PROFILES &&
-      d?.fetchedAt &&
-      nowMs - Date.parse(d.fetchedAt) <= TTL_MS &&
-      Boolean(d?.viewerReception) &&
-      Array.isArray(d?.fanRecommendations) &&
-      Array.isArray(d?.officialVideos) &&
-      (Boolean(d.storyPremise) || (Array.isArray(d.characters) && d.characters.length > 0));
-    if (isFresh) continue;
-    targets.push(profile);
-  }
+  const { selected: targets, freshCount } = selectSpotlightDossierTargets(allProfiles, {
+    publishedSpotlightKeys,
+    annictKeys,
+    anilistKeys,
+    niconicoTitles: (sources.niconico?.byViews ?? []).map((v) => v?.title ?? ''),
+    nowMs,
+    ttlMs: TTL_MS,
+    forceRefresh: FORCE_REFRESH_PROFILES,
+    maxBatch: 12,
+    maxPoolSize: 48,
+  });
 
   let okCount = 0;
   let charTotal = 0;
@@ -1174,7 +1160,7 @@ async function syncSpotlightDossiers(sources, workProfiles) {
   }
 
   console.log(
-    `✓ 作品深掘りカルテ同期 (Wikipedia全文 + AniList Cast/Staff/評価統計/類似投票 + 公式複数PV + ニコニコ各話反応): 対象=${targets.length}件 / 充実=${okCount}件 (キャラ計${charTotal}名, 評価統計=${receptionCount}件, 公式PV計${pvVideoTotal}本, 類似投票=${recCount}件)`,
+    `✓ 作品深掘りカルテ同期 (Wikipedia全文 + AniList Cast/Staff/評価統計/類似投票 + 公式複数PV + ニコニコ各話反応): 新規/更新対象=${targets.length}件 / 充実=${okCount}件 / 累計有効カルテ数=${freshCount + okCount}件 (キャラ計${charTotal}名, 評価統計=${receptionCount}件, 公式PV計${pvVideoTotal}本, 類似投票=${recCount}件)`,
   );
 }
 

@@ -567,8 +567,8 @@ export function renderTwitchGameTable(
         <th style="padding:7px 10px;font-size:11.5px;text-align:center;">順位</th>
         <th style="padding:7px 10px;font-size:11.5px;">ゲームカテゴリ</th>
         <th style="padding:7px 10px;font-size:11.5px;text-align:right;">配信ch数</th>
-        <th style="padding:7px 10px;font-size:11.5px;text-align:right;">中央値CCU</th>
-        <th style="padding:7px 10px;font-size:11.5px;text-align:right;">総CCU</th>
+        <th style="padding:7px 10px;font-size:11.5px;text-align:right;">1枠あたり視聴目安</th>
+        <th style="padding:7px 10px;font-size:11.5px;text-align:right;">合計視聴者数</th>
         <th style="padding:7px 10px;font-size:11.5px;text-align:right;">継続</th>
       </tr></thead>
       <tbody>${trs}</tbody>
@@ -612,6 +612,12 @@ export function renderYoutubeStandaloneSection(
       const gamePill = item.matchedGame
         ? `<span style="display:inline-block;padding:1px 7px;margin-right:6px;border-radius:999px;background:#fee2e2;color:#b91c1c;font-size:10.5px;font-weight:700;">推定: ${escapeHtml(item.matchedGame.canonicalTitle)}</span>`
         : '';
+      const viewerBadge =
+        typeof item.concurrentViewers === 'number' && item.concurrentViewers > 0
+          ? `<span style="display:inline-block;padding:1px 7px;margin-left:4px;border-radius:999px;background:#dc2626;color:#ffffff;font-size:10.5px;font-weight:800;">🔴 LIVE ${formatCompactCountMan(item.concurrentViewers)}人視聴</span>`
+          : typeof item.viewCount === 'number' && item.viewCount > 0
+            ? `<span style="display:inline-block;padding:1px 7px;margin-left:4px;border-radius:999px;background:#f1f5f9;color:#334155;font-size:10.5px;font-weight:700;">👁 ${formatCompactCountMan(item.viewCount)}再生</span>`
+            : '';
       const dateStr = item.publishedAt.slice(0, 10);
       const canEmbed =
         embeddedCount < embedTopCount && /^[A-Za-z0-9_-]{11}$/.test(item.videoId);
@@ -625,7 +631,7 @@ export function renderYoutubeStandaloneSection(
         : '';
       if (embedHtml) embeddedCount += 1;
       return `<div style="padding:9px 11px;border-bottom:1px solid #fee2e2;background:#ffffff;">
-        <div style="font-size:11px;color:#64748b;margin-bottom:3px;">${escapeHtml(dateStr)} ／ <strong>${escapeHtml(item.channelName)}</strong> ${gamePill}</div>
+        <div style="font-size:11px;color:#64748b;margin-bottom:3px;">${escapeHtml(dateStr)} ／ <strong>${escapeHtml(item.channelName)}</strong> ${gamePill}${viewerBadge}</div>
         <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" style="font-size:13px;font-weight:700;color:#0f172a;text-decoration:none;line-height:1.45;">${escapeHtml(item.title)}</a>
         ${embedHtml}
       </div>`;
@@ -1388,8 +1394,8 @@ export function renderAnimeRankingShowcase(
     </ul>
   </div>`;
 
-  const tdC = 'padding:6px 7px;text-align:center;font-size:11.5px;color:#334155;white-space:nowrap;';
-  const tdR = 'padding:6px 7px;text-align:right;font-size:11.5px;color:#334155;white-space:nowrap;';
+  const tdC = 'padding:6px;text-align:center;white-space:nowrap;';
+  const tdR = 'padding:6px;text-align:right;white-space:nowrap;';
   const evidenceRows = entries
     .map((entry) => {
       const cleanTitle = cleanTitleForAffiliateQuery(entry.displayTitle);
@@ -1426,23 +1432,14 @@ export function renderAnimeRankingShowcase(
       }
       const buzzCell = buzzParts.length > 0 ? buzzParts.join('・') : '-';
 
-      return `<tr style="border-bottom:1px solid #e2e8f0;">
-        <td style="padding:6px 7px;text-align:center;font-weight:900;color:${entry.rank <= 3 ? '#b45309' : '#0f172a'};white-space:nowrap;">${entry.rank}位</td>
-        <td style="padding:6px 7px;font-weight:800;color:#0f172a;font-size:12px;">${escapeHtml(entry.displayTitle)}</td>
-        ${annictCell}
-        <td style="${tdC}">${escapeHtml(nfCell)}</td>
-        <td style="${tdR}">${escapeHtml(nicoCell)}</td>
-        <td style="${tdC}">${escapeHtml(dbCell)}</td>
-        <td style="${tdC}">${escapeHtml(buzzCell)}</td>
-        <td style="padding:6px 7px;text-align:center;white-space:nowrap;"><a href="${escapeHtml(primeUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="display:inline-block;padding:3px 8px;background:#0284c7;color:#ffffff;border-radius:4px;font-size:10.5px;font-weight:800;text-decoration:none;">▶ Prime</a></td>
-      </tr>`;
+      return `<tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:6px;text-align:center;font-weight:900;color:${entry.rank <= 3 ? '#b45309' : '#0f172a'};white-space:nowrap;">${entry.rank}位</td><td style="padding:6px;font-weight:800;color:#0f172a;font-size:12px;">${escapeHtml(entry.displayTitle)}</td>${annictCell}<td style="${tdC}">${escapeHtml(nfCell)}</td><td style="${tdR}">${escapeHtml(nicoCell)}</td><td style="${tdC}">${escapeHtml(dbCell)}</td><td style="${tdC}">${escapeHtml(buzzCell)}</td><td style="padding:6px;text-align:center;white-space:nowrap;"><a href="${escapeHtml(primeUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="display:inline-block;padding:3px 8px;background:#0284c7;color:#fff;border-radius:4px;font-size:10.5px;font-weight:800;text-decoration:none;">▶ Prime</a></td></tr>`;
     })
     .join('');
 
   const evidenceTable = `<div data-ranking-evidence-table="1" style="margin:0 0 20px 0;">
     <div style="font-size:12.5px;font-weight:800;color:#0f172a;margin-bottom:6px;">TOP${entries.length} 集計根拠データ一覧 <span style="font-size:10.5px;font-weight:600;color:#64748b;">（[PR] 「▶ Prime」からAmazon Prime Videoの作品ページをすぐ確認できます）</span></div>
     <div style="overflow-x:auto;border:1px solid #cbd5e1;border-radius:8px;">
-      <table style="width:100%;border-collapse:collapse;background:#ffffff;min-width:640px;">
+      <table style="width:100%;border-collapse:collapse;background:#fff;min-width:640px;font-size:11.5px;color:#334155;">
         <thead><tr style="background:#0f172a;color:#f8fafc;text-align:left;">
           <th style="padding:7px 8px;font-size:11px;text-align:center;">順位</th>
           <th style="padding:7px 8px;font-size:11px;">作品名</th>
@@ -1526,7 +1523,7 @@ export function renderAnimeRankingShowcase(
           ${secondaryLinks ? `<span style="font-size:11px;color:#64748b;margin-left:auto;">[PR] 原作・円盤: ${secondaryLinks}</span>` : `<span style="font-size:10px;color:#64748b;">[PR]</span>`}
         </div>`;
 
-      return `<article data-ranking-tier="top3" style="margin:0 0 18px 0;padding:18px;background:#ffffff;border:1px solid #cbd5e1;border-top:4px solid ${medal.border};border-radius:12px;box-shadow:0 4px 14px rgba(15,23,42,0.06);">
+      return `<article data-ranking-tier="top3" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" style="margin:0 0 18px 0;padding:18px;background:#ffffff;border:1px solid #cbd5e1;border-top:4px solid ${medal.border};border-radius:12px;box-shadow:0 4px 14px rgba(15,23,42,0.06);"><meta itemprop="position" content="${entry.rank}" /><meta itemprop="name" content="${escapeHtml(entry.displayTitle)}" />
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
             <span style="display:inline-block;padding:3px 10px;border-radius:6px;background:${medal.bg};color:${medal.text};font-size:13px;font-weight:900;">${entry.rank}位</span>
@@ -1569,39 +1566,26 @@ export function renderAnimeRankingShowcase(
               const primeUrl = buildAffiliatePrimeVideoUrl(cleanTitle, config);
               const shortSummary = (review?.summary ?? workMeta?.jaSummary ?? '').slice(0, 92);
               const miniImg = matchedMedia?.imageUrl
-                ? `<a href="${escapeHtml(primeUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="display:block;flex-shrink:0;"><img src="${escapeHtml(matchedMedia.imageUrl)}" alt="${escapeHtml(entry.displayTitle)}" width="56" height="76" loading="lazy" style="width:54px;height:74px;object-fit:contain;border-radius:6px;border:1px solid #e2e8f0;background:#ffffff;" /></a>`
+                ? `<a href="${escapeHtml(primeUrl)}" target="_blank" rel="sponsored nofollow noopener" style="flex-shrink:0"><img src="${escapeHtml(matchedMedia.imageUrl)}" alt="${escapeHtml(entry.displayTitle)}" width="56" height="76" loading="lazy" style="width:54px;height:74px;object-fit:contain;border-radius:6px;border:1px solid #e2e8f0;background:#fff"/></a>`
                 : '';
               const genreText = (workMeta?.genres ?? []).slice(0, 2).join('・');
               const inlineLinks = [
                 showAmazon
-                  ? `<a href="${escapeHtml(buildAffiliateAmazonUrl(kw, config))}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="color:#92400e;font-weight:700;text-decoration:none;">Amazon</a>`
+                  ? `<a href="${escapeHtml(buildAffiliateAmazonUrl(kw, config))}" target="_blank" rel="sponsored nofollow noopener" style="color:#92400e;font-weight:700;text-decoration:none">Amazon</a>`
                   : '',
                 showYahoo
-                  ? `<a href="${escapeHtml(wrapYahooAffiliateUrl(`https://shopping.yahoo.co.jp/search?p=${encodeURIComponent(kw)}`, config))}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="color:#b91c1c;font-weight:700;text-decoration:none;">Yahoo!</a>`
+                  ? `<a href="${escapeHtml(wrapYahooAffiliateUrl(`https://shopping.yahoo.co.jp/search?p=${encodeURIComponent(kw)}`, config))}" target="_blank" rel="sponsored nofollow noopener" style="color:#b91c1c;font-weight:700;text-decoration:none">Yahoo!</a>`
                   : '',
               ]
                 .filter(Boolean)
                 .join(' / ');
-              return `<div style="display:flex;gap:11px;align-items:flex-start;padding:11px 13px;margin:0 0 9px 0;background:#ffffff;border:1px solid #e2e8f0;border-left:3px solid #6366f1;border-radius:8px;">
-                ${miniImg}
-                <div style="flex:1;min-width:190px;">
-                  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:2px;">
-                    <div style="font-size:14px;font-weight:900;color:#0f172a;">
-                      <span style="display:inline-block;padding:1px 7px;margin-right:6px;border-radius:4px;background:#0f172a;color:#f8fafc;font-size:11px;">${entry.rank}位</span>${escapeHtml(entry.displayTitle)}
-                    </div>
-                    <a href="${escapeHtml(primeUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="font-size:11px;color:#0284c7;font-weight:800;text-decoration:none;white-space:nowrap;">▶ Prime Videoで確認 →</a>
-                  </div>
-                  <div style="font-size:11px;color:#1e3a8a;font-weight:700;margin-bottom:3px;">${escapeHtml(evidenceText)}</div>
-                  <div style="font-size:12px;line-height:1.6;color:#334155;">${genreText ? `<span style="color:#9d174d;font-weight:700;">[${escapeHtml(genreText)}]</span> ` : ''}${escapeHtml(shortSummary)}${inlineLinks ? ` <span style="font-size:10.5px;color:#64748b;margin-left:6px;white-space:nowrap;">[PR 原作: ${inlineLinks}]</span>` : ''}</div>
-                  ${pv ? renderCollapsibleYoutubeEmbed(pv) : ''}
-                </div>
-              </div>`;
+              return `<div itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" style="display:flex;gap:11px;align-items:flex-start;padding:11px 13px;margin:0 0 9px;background:#fff;border:1px solid #e2e8f0;border-left:3px solid #6366f1;border-radius:8px"><meta itemprop="position" content="${entry.rank}"/><meta itemprop="name" content="${escapeHtml(entry.displayTitle)}"/>${miniImg}<div style="flex:1;min-width:190px"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:2px"><div style="font-size:14px;font-weight:900;color:#0f172a"><span style="padding:1px 7px;margin-right:6px;border-radius:4px;background:#0f172a;color:#f8fafc;font-size:11px">${entry.rank}位</span>${escapeHtml(entry.displayTitle)}</div><a href="${escapeHtml(primeUrl)}" target="_blank" rel="sponsored nofollow noopener" style="font-size:11px;color:#0284c7;font-weight:800;text-decoration:none;white-space:nowrap">▶ Prime Videoで確認 →</a></div><div style="font-size:11px;color:#1e3a8a;font-weight:700;margin-bottom:3px">${escapeHtml(evidenceText)}</div><div style="font-size:12px;line-height:1.6;color:#334155">${genreText ? `<span style="color:#9d174d;font-weight:700">[${escapeHtml(genreText)}]</span> ` : ''}${escapeHtml(shortSummary)}${inlineLinks ? ` <span style="font-size:10.5px;color:#64748b;margin-left:6px;white-space:nowrap">[PR 原作: ${inlineLinks}]</span>` : ''}</div>${pv ? renderCollapsibleYoutubeEmbed(pv) : ''}</div></div>`;
             })
             .join('')}
         </section>`
       : '';
 
-  const showcaseHtml = `<section id="sec-ranking" style="margin:8px 0 12px 0;">
+  const showcaseHtml = `<section id="sec-ranking" itemscope itemtype="https://schema.org/ItemList" style="margin:8px 0 12px 0;"><meta itemprop="name" content="今期アニメ総合人気ランキング" />
     ${methodologyBox}
     ${evidenceTable}
     <h2 style="margin:14px 0 14px 0;padding:10px 14px;background:#0f172a;color:#f8fafc;border-left:5px solid #f59e0b;border-radius:6px;font-size:17px;font-weight:800;">今週のTOP3 徹底ピックアップ</h2>
@@ -1712,7 +1696,7 @@ export function renderGameRankingShowcase(
               .join(' / ')}</span>`
           : '';
 
-      return `<article data-ranking-tier="top3" style="margin:0 0 18px 0;padding:18px;background:#ffffff;border:1px solid #cbd5e1;border-top:4px solid ${medal.border};border-radius:12px;box-shadow:0 4px 14px rgba(15,23,42,0.06);">
+      return `<article data-ranking-tier="top3" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" style="margin:0 0 18px 0;padding:18px;background:#ffffff;border:1px solid #cbd5e1;border-top:4px solid ${medal.border};border-radius:12px;box-shadow:0 4px 14px rgba(15,23,42,0.06);"><meta itemprop="position" content="${rank}" /><meta itemprop="name" content="${escapeHtml(item.title)}" />
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
             <span style="display:inline-block;padding:3px 10px;border-radius:6px;background:${medal.bg};color:${medal.text};font-size:13px;font-weight:900;">${rank}位</span>
@@ -1771,7 +1755,7 @@ export function renderGameRankingShowcase(
                       .filter(Boolean)
                       .join(' / ')}]</span>`
                   : '';
-              return `<div style="display:flex;gap:11px;align-items:flex-start;padding:11px 13px;margin:0 0 9px 0;background:#ffffff;border:1px solid #e2e8f0;border-left:3px solid #0284c7;border-radius:8px;flex-wrap:wrap;">
+              return `<div itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" style="display:flex;gap:11px;align-items:flex-start;padding:11px 13px;margin:0 0 9px 0;background:#ffffff;border:1px solid #e2e8f0;border-left:3px solid #0284c7;border-radius:8px;flex-wrap:wrap;"><meta itemprop="position" content="${rank}" /><meta itemprop="name" content="${escapeHtml(item.title)}" />
                 ${thumb}
                 <div style="flex:1;min-width:190px;">
                   <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:3px;">
@@ -1789,7 +1773,7 @@ export function renderGameRankingShowcase(
       : '';
 
   const mainHeadingText = options?.sectionHeading ?? '今週のTOP3 徹底ピックアップ';
-  return `<section id="sec-popular" style="margin:8px 0 12px 0;">
+  return `<section id="sec-popular" itemscope itemtype="https://schema.org/ItemList" style="margin:8px 0 12px 0;"><meta itemprop="name" content="${escapeHtml(mainHeadingText)}" />
     <h2 style="margin:14px 0 14px 0;padding:10px 14px;background:#0f172a;color:#f8fafc;border-left:5px solid #f59e0b;border-radius:6px;font-size:17px;font-weight:800;">${escapeHtml(mainHeadingText)}</h2>
     ${top3Html}
     ${subHtml}
@@ -2510,6 +2494,19 @@ function normNewsMediaKey(raw: string): string {
     .trim();
 }
 
+const NEWS_MEDIA_GENERIC_STEMS = new Set([
+  'ガンダム',
+  '機動戦士',
+  'ポケモン',
+  'ポケット',
+  'ワンピー',
+  'ドラゴン',
+  'プリキュ',
+  '異世界',
+  '転生し',
+  '魔術師',
+]);
+
 function findMatchingNewsMedia(
   topic: ClusteredAnimeNewsTopic,
   newsTopicMedia: Record<string, AnimeNewsTopicMediaEntry>,
@@ -2523,20 +2520,26 @@ function findMatchingNewsMedia(
   }
   const kwNorm = normNewsMediaKey(topic.searchKeyword);
   const headNorm = normNewsMediaKey(topic.representativeHeadline);
+  const asciiTokens = kwNorm.match(/[a-z0-9]{4,}/g) ?? [];
   for (const e of entries) {
     if (!e.videoId && !e.officialSiteUrl) continue;
     const ek = normNewsMediaKey(e.keyword);
     const em = normNewsMediaKey(e.matchedNativeTitle ?? '');
+    if (asciiTokens.length > 0 && ek !== kwNorm) {
+      const hasToken = asciiTokens.some((tok) => ek.includes(tok) || em.includes(tok));
+      if (!hasToken) continue;
+    }
     if (kwNorm.length >= 3 && (ek === kwNorm || (ek.length >= 4 && kwNorm.includes(ek)) || (kwNorm.length >= 4 && ek.includes(kwNorm)))) {
       return e;
     }
     if (em.length >= 3 && ((kwNorm.length >= 3 && (em.includes(kwNorm) || kwNorm.includes(em))) || headNorm.includes(em))) {
       return e;
     }
-    // Shared 4-char franchise stem (e.g. 超かぐやメシ vs 超かぐや姫)
+    // Shared 4-char non-generic franchise stem (e.g. 超かぐやメシ vs 超かぐや姫)
     if (kwNorm.length >= 4 && ek.length >= 4) {
       for (let i = 0; i <= kwNorm.length - 4; i += 1) {
         const stem = kwNorm.slice(i, i + 4);
+        if (NEWS_MEDIA_GENERIC_STEMS.has(stem)) continue;
         if (ek.includes(stem) || em.includes(stem)) {
           return e;
         }
@@ -2579,8 +2582,8 @@ export function renderAnimeNewsWeekendShowcase(
       const whatHappened = comment?.whatHappened ?? ct.representativeHeadline;
       const whyItMatters = comment?.whyItMatters ?? '';
       const dateStr = formatShortMmDd(ct.latestPublishedAt);
-      const kw = extractBaseSeriesTitle(
-        cleanTitleForAffiliateQuery(ct.searchKeyword || headline.slice(0, 18)),
+      const kw = cleanTitleForAffiliateQuery(
+        extractBaseSeriesTitle(ct.searchKeyword || headline.slice(0, 18)),
       );
       const media = findMatchingNewsMedia(ct, newsMediaMap, vm.recentPvs);
       const validVidId =
@@ -2705,7 +2708,7 @@ export function renderAnimeNewsWeekendShowcase(
     .map((w, idx) => {
       const rank = idx + 1;
       const rankColor = rank === 1 ? '#d97706' : rank === 2 ? '#475569' : rank === 3 ? '#b45309' : '#0f172a';
-      const baseTitle = extractBaseSeriesTitle(cleanTitleForAffiliateQuery(w.nativeTitle));
+      const baseTitle = cleanTitleForAffiliateQuery(extractBaseSeriesTitle(w.nativeTitle));
       const isSequel = Boolean(w.hasPrequel);
       const primeUrl = buildAffiliatePrimeVideoUrl(baseTitle, config);
       const abemaUrl = `https://abema.tv/search?q=${encodeURIComponent(baseTitle)}`;

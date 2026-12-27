@@ -45,6 +45,11 @@ import {
   renderYoutubeStandaloneSection,
 } from '@/blog/animeGameTemplates';
 import {
+  FaqItem,
+  renderFaqMicrodataSection,
+  wrapWithArticleMicrodata,
+} from '@/blog/structuredData';
+import {
   buildMediaDisclaimerHtml,
   buildPrDisclosureHtml,
   escapeHtml,
@@ -975,6 +980,7 @@ export async function generateAnimeGameArticle(params: {
   let sectionsHtml: string[] = [];
   let includesYoutubeStandalone = false;
   let sourceNotes: string[] = [];
+  let faqItems: FaqItem[] = [];
   let isMinimalRankingLayout = false;
 
   const hasActiveVod = getActiveVodAffiliateOffers(affiliateConfig).length > 0;
@@ -1163,8 +1169,12 @@ export async function generateAnimeGameArticle(params: {
     targetAnimeKey = picked.workKey;
     featuredEyecatch = makeAnimeProductEyecatch(picked.products[0]);
     accentHex = '#f43f5e';
-    title = `【アニメ紹介】『${picked.displayTitle}』の一般評価・評判・あらすじ＆キャラ/声優徹底解説`;
-    keywords = [picked.displayTitle, 'アニメ評価', '評判', 'あらすじ', '声優', '公式PV'];
+    const fullSpotlightTitle = `【アニメ紹介】『${picked.displayTitle}』の評判・感想・あらすじ＆どこで見れる？声優/見どころ徹底解説`;
+    title =
+      fullSpotlightTitle.length <= 110
+        ? fullSpotlightTitle
+        : `【アニメ紹介】『${picked.displayTitle}』の評判・あらすじ＆どこで見れる？徹底解説`;
+    keywords = [picked.displayTitle, 'アニメ評価', '評判', 'あらすじ', '声優', '公式PV', 'どこで見れる'];
     heroTitle = `『${picked.displayTitle}』評価・評判＆徹底紹介`;
     heroSubtitle =
       picked.genres.length > 0
@@ -1353,6 +1363,53 @@ export async function generateAnimeGameArticle(params: {
         : []),
       ...(hasActiveVod ? [renderVodComparisonBox(affiliateConfig)] : []),
     ];
+    const spotlightWhereParts: string[] = [];
+    if (picked.scheduleItems.length > 0) {
+      spotlightWhereParts.push(
+        `直近の放送予定（${picked.scheduleItems[0].channelName} ほか${picked.scheduleItems.length}枠）`,
+      );
+    }
+    if (officialSiteUrl) {
+      spotlightWhereParts.push('公式サイトの配信案内');
+    }
+    spotlightWhereParts.push('Amazon Prime VideoやABEMA検索リンク');
+    const rec = dossier?.viewerReception;
+    const annictW = rankingHit?.watchersCount ?? annictHit?.watchersCount ?? null;
+    const repParts: string[] = [];
+    if (rec?.averageScore) {
+      repParts.push(`AniList平均${rec.averageScore}点`);
+    }
+    if (annictW && annictW > 0) {
+      repParts.push(`Annict視聴登録${annictW.toLocaleString('ja-JP')}人`);
+    }
+    if (rec?.completionOrContinuePct !== null && rec?.completionOrContinuePct !== undefined) {
+      repParts.push(`視聴継続・完走傾向${rec.completionOrContinuePct}%`);
+    }
+    const specParts: string[] = [];
+    if (picked.episodeInfo) specParts.push(picked.episodeInfo);
+    if (dossier?.studios?.length) specParts.push(`制作：${dossier.studios.slice(0, 2).join('・')}`);
+    if (dossier?.sourceMaterialLabel) specParts.push(dossier.sourceMaterialLabel);
+    faqItems = [
+      {
+        question: `『${picked.displayTitle}』はどこで見れますか？`,
+        answer: `${spotlightWhereParts.join('、')}から最新の配信・放送状況を確認できます。時期により配信サービスが変動するため、視聴前に各公式ページをご確認ください。`,
+      },
+      {
+        question: `『${picked.displayTitle}』の一般視聴者の評判・評価は？`,
+        answer:
+          repParts.length > 0
+            ? `${repParts.join('、')}と集計されています。本文では好評点と好みが分かれる点の両面をデータ付きで整理しています。`
+            : '本文では公開統計やニコニコ公式配信の各話コメント反応をもとに、好評点と好みが分かれる点の両面を整理しています。',
+      },
+      {
+        question: `『${picked.displayTitle}』の話数・原作・制作会社は？`,
+        answer:
+          specParts.length > 0
+            ? `${specParts.join('／')}。詳しいキャスト・スタッフ・主題歌情報は記事内の作品カルテをご覧ください。`
+            : '記事内の作品カルテおよび公式リンクから最新の話数・スタッフ・原作情報をご確認いただけます。',
+      },
+    ];
+
     sourceNotes = [
       '情報整理: AniList公開統計（スコア分布・完走率・投票タグ） / ニコニコ動画公式検索API v2（各話コメント反応） / Annict API（国内視聴登録集計） / Wikipedia（CC BY-SA 4.0） / Kitsu API / しょぼいカレンダー / 公式YouTube埋め込み（oEmbed検証済み）',
       '※外部レビューサイトのスクレイピング、個人感想文の無断転載、AIによる架空口コミ生成は行わず、匿名統計データと編集部による両面分析を区分表示しています。',
@@ -1381,8 +1438,8 @@ export async function generateAnimeGameArticle(params: {
     featuredEyecatch = findFirstRankingAnimeEyecatch();
     const leadTopicHint = clusteredTopics[0]?.searchKeyword;
     title = leadTopicHint
-      ? `【アニメ最新ニュース】${leadTopicHint}ほか大型発表＆${nextSeasonLabelJa}新作期待度TOP10・最新PV【${asOfDateJst}】`
-      : `【アニメ最新ニュース】今週の大型発表＆${nextSeasonLabelJa}新作アニメ期待度TOP10・最新PV【${asOfDateJst}】`;
+      ? `【アニメ最新ニュース】${leadTopicHint}ほか今週の大型発表＆${nextSeasonLabelJa}新作期待度TOP10・公式PV【${asOfDateJst}】`
+      : `【アニメ最新ニュース】今週の大型発表＆${nextSeasonLabelJa}新作期待度TOP10・公式PV【${asOfDateJst}】`;
     keywords = ['アニメ最新ニュース', `${nextSeasonLabelJa}アニメ`, '新作アニメ', '公式PV'];
     heroTitle = `今週のアニメ最新ニュース＆${nextSeasonLabelJa}新作期待度TOP10`;
     heroSubtitle = '厳選5大ニュース独自要約・重複なしの最新公式PV・来期注目作の開始日＆公式サイトを1ページに凝縮';
@@ -1470,8 +1527,8 @@ export async function generateAnimeGameArticle(params: {
         pvByNormalizedTitle[entry.normalizedTitle] = picked;
       }
     }
-    title = `今期アニメ総合人気ランキングTOP${rankCount}｜1位は『${topName}』【${asOfDateJst}集計】`;
-    keywords = ['アニメランキング', '今期アニメ', 'Prime Video', 'Netflix', 'ニコニコ動画', 'AniList'];
+    title = `今期アニメおすすめ人気ランキングTOP${rankCount}｜1位は『${topName}』評判・PV比較【${asOfDateJst}】`;
+    keywords = ['アニメランキング', '今期アニメ', 'おすすめアニメ', 'Prime Video', 'Netflix', '公式PV'];
     heroTitle = `今期アニメ 総合人気ランキング TOP${rankCount}`;
     heroSubtitle = 'Annict・Netflix・ニコニコ・AniList・国内ニュースで多角集計｜全作Prime Videoリンク＆公式PV再生対応';
     const hasAnnictActive = animeRanking.activeSources.includes('annict');
@@ -1502,6 +1559,21 @@ export async function generateAnimeGameArticle(params: {
         annictSeason: bundle.animeSources.annict.season,
       }),
       ...compactAnimeFooterPr,
+    ];
+    const pvCountInRanking = Object.keys(pvByNormalizedTitle).length;
+    faqItems = [
+      {
+        question: '今期アニメ総合人気ランキングの1位はどの作品ですか？',
+        answer: `${asOfDateJst}集計時点の1位は『${topName}』です。上位3作はあらすじ・注目理由・おすすめ層を深掘りし、4位〜${rankCount}位も一覧で比較できます。`,
+      },
+      {
+        question: 'このランキングの集計根拠・データ元は何ですか？',
+        answer: `Netflix日本週間Top 10・ニコニコ公式アニメ直近30日・${hasAnnictActive ? 'Annict・' : ''}AniList・Kitsu・国内アニメニュース6系統・しょぼいカレンダーを0〜100点に正規化して統合しています。`,
+      },
+      {
+        question: '公式PVや配信先はどう確認できますか？',
+        answer: `現在${pvCountInRanking}作品にタップ展開式の公式YouTube PVを埋め込んでおり、全${rankCount}作品のAmazon Prime Videoリンクから配信・詳細ページをすぐ確認できます。`,
+      },
     ];
     sourceNotes = [
       `ランキング算出: Netflix日本週間Top 10（アニメ抜粋）・ニコニコ公式アニメ直近30日再生/コメント・${hasAnnictActive ? 'Annict視聴登録・' : ''}AniList人気度/評価・国内メディア記事言及数を0〜100点に正規化して統合（複数ソース同時支持作品を加点・しょぼいカレンダー放送局数＆Kitsu評価を併記）`,
@@ -1565,8 +1637,8 @@ export async function generateAnimeGameArticle(params: {
       : findFirstRankingAnimeEyecatch();
 
     title = hasActiveVod
-      ? `今期アニメTV放送予定＆配信ガイド｜公式リンク・PV付き【${asOfDateJst}】`
-      : `今期アニメTV放送予定＆見逃しチェック｜公式リンク・PV付き【${asOfDateJst}】`;
+      ? `今期アニメTV放送予定＆どこで見れる？配信ガイド｜ABEMA・公式リンク・PV付き【${asOfDateJst}】`
+      : `今期アニメTV放送予定＆見逃し配信ガイド｜ABEMA・公式リンク・PV付き【${asOfDateJst}】`;
     keywords = hasActiveVod
       ? ['アニメ放送予定', 'アニメ配信', 'VOD比較', '公式PV']
       : ['アニメ放送予定', '今期アニメ', '見逃しチェック', '公式PV'];
@@ -1617,6 +1689,16 @@ export async function generateAnimeGameArticle(params: {
           ]
         : []),
       ...compactGuideFooterPr,
+    ];
+    faqItems = [
+      {
+        question: '直近の国内TV・ABEMA放送予定は何本掲載していますか？',
+        answer: `再放送・特番を除いた${scheduleSlots.length}枠（全${scheduleCards.length}作品）を掲載し、うち${pvAttachedCount}作品で公式YouTube PVをその場で再生できます。`,
+      },
+      {
+        question: '見逃したアニメはどこで確認できますか？',
+        answer: '各作品カードの公式サイト直リンク・ABEMA検索リンク・Amazon Prime Videoリンクから最新の配信状況をご確認ください。',
+      },
     ];
     sourceNotes = [
       '放送予定・公式サイトリンク出典: しょぼいカレンダー (cal.syoboi.jp) / Annict API / AniList GraphQL API',
@@ -1749,7 +1831,7 @@ export async function generateAnimeGameArticle(params: {
       leadGameForEyecatch?.capsuleImage,
       leadGameForEyecatch?.storeUrl,
     );
-    title = `今売れてる＆高評価のゲーム人気TOP10｜1位は『${topGame}』【${asOfDateJst}】`;
+    title = `今売れてるおすすめ人気ゲームTOP10｜1位は『${topGame}』Steam売上＆高評価厳選【${asOfDateJst}】`;
     keywords = ['人気ゲーム', 'Steam売上', 'おすすめゲーム', 'ゲーム配信'];
     heroTitle = '今売れてる＆高評価のゲーム人気 TOP10';
     heroSubtitle = '国内Steam売上上位・セール話題作・高評価タイトルから厳選';
@@ -1781,8 +1863,22 @@ export async function generateAnimeGameArticle(params: {
           ]
         : []),
       `<div id="sec-yt"></div>`,
-      renderYoutubeStandaloneSection(gameDiscovery.youtubeStandaloneHighlights.slice(0, 6), ytStreamerSummaryNote),
+      renderYoutubeStandaloneSection(gameDiscovery.youtubeStandaloneHighlights, ytStreamerSummaryNote, {
+        embedTopCount: 2,
+        maxPerChannel: 1,
+        maxItems: 6,
+      }),
       ...compactGameFooterPr,
+    ];
+    faqItems = [
+      {
+        question: '今いちばん売れているおすすめ人気ゲームは何ですか？',
+        answer: `${asOfDateJst}集計時点の1位は『${topGame}』です。上位3作は遊びどころと始める理由を詳しく紹介し、4位〜10位も一覧で比較できます。`,
+      },
+      {
+        question: 'このゲームランキングの選出基準は？',
+        answer: '国内Steamストア売上上位・セール話題性・レビュー好評率（65%以上）をもとに厳選しています。YouTube配信タイトルは規約準拠のため別枠で独立表示しています。',
+      },
     ];
     sourceNotes = [
       'ゲームデータ出典: Steam日本ストア売上・セール情報 / Steamレビュー集計 / 4Gamer・GAME Watch・インサイド・電ファミ・AUTOMATON RSS',
@@ -1806,7 +1902,7 @@ export async function generateAnimeGameArticle(params: {
         topSaleWithImg?.storeUrl,
       );
     const maxDisc = gameDiscovery.saleHighlights[0]?.discountPercent ?? 0;
-    title = `高評価＆隠れた良ゲー特集＋Steam日本セール厳選まとめ【${asOfDateJst}】`;
+    title = `おすすめ神ゲー＆隠れた良ゲー特集｜Steam日本セール高評価タイトル厳選【${asOfDateJst}】`;
     keywords = ['隠れた良ゲー', 'Steamセール', 'インディーゲーム', '好評率'];
     heroTitle = '高評価＆隠れた良ゲー発掘｜Steamセール厳選';
     heroSubtitle = 'レビュー好評率と割引率から、いま本当にハズレのない注目タイトルだけを厳選';
@@ -1859,7 +1955,7 @@ export async function generateAnimeGameArticle(params: {
         topNewWithImg?.largeCapsuleImage ?? topNewWithImg?.smallCapsuleImage,
         topNewWithImg?.storeUrl,
       );
-    title = `やってみたい新作ゲーム・無料体験版まとめ｜Steam＆注目初報【${asOfDateJst}】`;
+    title = `新作ゲーム＆無料体験版おすすめまとめ｜Steam注目作＆最新初報【${asOfDateJst}】`;
     keywords = ['新作ゲーム', '無料体験版', 'Steam新作', '期待作'];
     heroTitle = '新作ゲーム＆無料体験版レーダー';
     heroSubtitle = 'これから話題になる新作・近日登場・体験版ありタイトルとノイズ除去済み初報を厳選';
@@ -1917,7 +2013,7 @@ export async function generateAnimeGameArticle(params: {
         buzzSaleWithImg?.storeUrl,
       ) ??
       makeSteamGameEyecatch(buzzPopWithImg?.capsuleImage, buzzPopWithImg?.storeUrl);
-    title = `週末に遊びたい人気ゲーム配信＆実況動画・Steamセールまとめ【${asOfDateJst}】`;
+    title = `週末に遊びたいおすすめゲーム配信・実況トレンド＆Steamセールまとめ【${asOfDateJst}】`;
     keywords = ['ゲーム実況', 'ニコニコ実況', 'YouTube配信', '週末ゲーム'];
     heroTitle = '週末向け｜配信動画 & 実況トレンド・セール厳選';
     heroSubtitle = '国内注目ゲーム配信（タップ再生対応）・ニコニコ実況上位・Steamセールを一挙チェック';
@@ -1986,7 +2082,7 @@ export async function generateAnimeGameArticle(params: {
         pvByNormalizedTitle[entry.normalizedTitle] = picked;
       }
     }
-    title = `今週のアニメ×ゲーム×ポケカ人気トレンド総まとめ【${asOfDateJst}】`;
+    title = `今週のアニメ・ゲーム・ポケカ人気ランキング総まとめ【${asOfDateJst}】`;
     keywords = ['週次まとめ', 'アニメランキング', '人気ゲーム', 'ポケカ'];
     heroTitle = '週次トレンド総まとめ｜アニメ × ゲーム × ポケカ';
     heroSubtitle = '今週のアニメTOP5（公式PV付き）・人気ゲームTOP5・国内配信・ポケカ統合枠を一気に振り返り';
@@ -2156,7 +2252,8 @@ export async function generateAnimeGameArticle(params: {
     ? `<div data-livedoor-ogp-fallback="1" style="margin:14px 0 6px 0;text-align:center;"><img src="${escapeHtml(ogpFallbackUrl)}" alt="${escapeHtml(heroTitle)}" width="320" height="180" loading="lazy" style="display:inline-block;width:100%;max-width:320px;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px;border:1px solid #cbd5e1;" /></div>`
     : '';
 
-  const htmlBody = [
+  const faqBlock = renderFaqMicrodataSection(faqItems);
+  const innerHtmlBody = [
     buildPrDisclosureHtml(domain),
     headerBannerHtml,
     `<p style="font-size:15px;line-height:1.85;color:#1e293b;margin:0 0 16px 0;">${escapeHtml(commentary.leadParagraph)}</p>`,
@@ -2169,6 +2266,7 @@ export async function generateAnimeGameArticle(params: {
         ]),
     ...sectionsHtml,
     `<div style="margin:20px 0 18px 0;padding:14px 16px;background:#f8fafc;border-left:4px solid ${escapeHtml(accentHex)};border-radius:8px;font-size:13.5px;line-height:1.75;color:#1e293b;"><div style="font-weight:800;margin-bottom:4px;">✍️ 今週の編集部まとめ</div><div>${escapeHtml(commentary.analystInsight)}</div><div style="font-size:12px;color:#64748b;margin-top:6px;">※${escapeHtml(commentary.riskNote)}</div></div>`,
+    faqBlock,
     ogpFallbackBlock,
     relatedArticlesHtml,
     buildMediaDisclaimerHtml({
@@ -2179,6 +2277,16 @@ export async function generateAnimeGameArticle(params: {
       includesYoutubeStandalone,
     }),
   ].join('');
+
+  const htmlBody = wrapWithArticleMicrodata({
+    headline: title,
+    datePublished: asOfDateJst,
+    dateModified: asOfDateJst,
+    articleSection: categoryName,
+    description: commentary.leadParagraph,
+    imageUrl: resolvedEyecatchUrl,
+    bodyHtml: innerHtmlBody,
+  });
 
   return {
     articleType,

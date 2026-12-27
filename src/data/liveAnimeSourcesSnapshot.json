@@ -1,7 +1,7 @@
 {
-  "fetchedAt": "2026-12-27T09:20:45.905Z",
+  "fetchedAt": "2026-12-27T09:51:49.791Z",
   "annict": {
-    "status": "ok",
+    "status": "skipped-no-token",
     "season": "2026-autumn",
     "works": [
       {
@@ -338,7 +338,7 @@
   },
   "syoboi": {
     "status": "ok",
-    "fetchedAt": "2026-12-27T09:20:45.905Z",
+    "fetchedAt": "2026-12-27T09:51:49.791Z",
     "todayTomorrow": [
       {
         "title": "BLEACH",
@@ -666,7 +666,7 @@
     "highlights7Days": []
   },
   "netflix": {
-    "status": "ok",
+    "status": "partial",
     "latestWeek": "2026-12-20",
     "japanTop10": [
       {
@@ -985,7 +985,8 @@
         "weeklyViews": 2100000,
         "cumulativeWeeksInTop10": 1
       }
-    ]
+    ],
+    "error": "japan: The operation was aborted due to timeout"
   },
   "niconico": {
     "status": "ok",
@@ -1580,8 +1581,8 @@
         "nativeTitle": "転生したら剣でした 第2期",
         "romajiTitle": "Tensei Shitara Ken Deshita 2nd Season",
         "englishTitle": "Reincarnated as a Sword Season 2",
-        "averageScore": 75,
-        "popularity": 61942,
+        "averageScore": 76,
+        "popularity": 62060,
         "trending": 34,
         "episodes": 12,
         "format": "ONA",
@@ -1648,7 +1649,7 @@
         "nativeTitle": "メイドインアビス 目覚める神秘",
         "romajiTitle": "Made in Abyss: Mezameru Shinpi",
         "averageScore": 80,
-        "popularity": 47793,
+        "popularity": 47828,
         "trending": 0,
         "episodes": 1,
         "format": "MOVIE",
@@ -1665,7 +1666,7 @@
         "romajiTitle": "Mahoutsukai no Yoru",
         "englishTitle": "Witch on the Holy Night",
         "averageScore": 78,
-        "popularity": 46553,
+        "popularity": 46602,
         "trending": 1,
         "episodes": 1,
         "format": "MOVIE",
@@ -1716,7 +1717,7 @@
         "romajiTitle": "Kikansha no Mahou wa Tokubetsu desu 2nd Season",
         "englishTitle": "A Returner's Magic Should be Special Season 2",
         "averageScore": 70,
-        "popularity": 41416,
+        "popularity": 41606,
         "trending": 44,
         "episodes": 12,
         "format": "TV",
@@ -1869,7 +1870,7 @@
         "romajiTitle": "Magical★Explorer: Eroge no Yuujin Chara ni Tensei Shitakedo, Game Chishiki Tsukatte Jiyuu ni Ikiru",
         "englishTitle": "Magical Explorer",
         "averageScore": 71,
-        "popularity": 33501,
+        "popularity": 33667,
         "trending": 30,
         "episodes": 13,
         "format": "ONA",
@@ -1971,7 +1972,7 @@
         "romajiTitle": "Tantei wa Mou, Shindeiru. Season 2",
         "englishTitle": "The Detective Is Already Dead Season 2",
         "averageScore": 69,
-        "popularity": 29218,
+        "popularity": 29256,
         "trending": 7,
         "episodes": 13,
         "format": "TV",
@@ -2429,7 +2430,7 @@
         "romajiTitle": "Mahou Shoujo Ikusei Keikaku: restart",
         "englishTitle": "MAGICAL GIRL RAISING PROJECT restart",
         "averageScore": 66,
-        "popularity": 8585,
+        "popularity": 8602,
         "trending": 3,
         "episodes": 12,
         "format": "TV",
@@ -2580,7 +2581,7 @@
         "nativeTitle": "楽園追放 心のレゾナンス",
         "romajiTitle": "Rakuen Tsuihou: Kokoro no Resonance",
         "averageScore": 68,
-        "popularity": 4690,
+        "popularity": 4693,
         "trending": 0,
         "episodes": 1,
         "format": "MOVIE",
@@ -2675,6 +2676,23 @@
         "trailerYoutubeId": "qjozo1fh7OI"
       },
       {
+        "id": 219548,
+        "nativeTitle": "スピリットサークル",
+        "romajiTitle": "Spirit Circle",
+        "englishTitle": "Spirit Circle",
+        "averageScore": null,
+        "popularity": 9401,
+        "trending": 6,
+        "episodes": 18,
+        "format": "TV",
+        "status": "RELEASING",
+        "season": "WINTER",
+        "seasonYear": 2027,
+        "officialSiteUrl": "https://www.spiritcircle.jp/",
+        "studioName": "EOTA",
+        "trailerYoutubeId": "gpmQFJ8Rvh8"
+      },
+      {
         "id": 199426,
         "nativeTitle": "ホテル・インヒューマンズ 第2期",
         "romajiTitle": "Hotel Inhumans 2nd Season",
@@ -2730,7 +2748,7 @@
         "romajiTitle": "Chiikawa",
         "englishTitle": "Chiikawa",
         "averageScore": 85,
-        "popularity": 13669,
+        "popularity": 13689,
         "trending": 2,
         "episodes": null,
         "format": "TV_SHORT",
@@ -2747,7 +2765,7 @@
         "romajiTitle": "BEYBLADE X",
         "englishTitle": "BEYBLADE X",
         "averageScore": 65,
-        "popularity": 5153,
+        "popularity": 5157,
         "trending": 2,
         "episodes": null,
         "format": "TV",
@@ -2840,22 +2858,6 @@
         "officialSiteUrl": "https://odekake-kozame.com/",
         "studioName": "ENGI",
         "trailerYoutubeId": "Laf46YXDt68"
-      },
-      {
-        "id": 194207,
-        "nativeTitle": "パンどろぼう",
-        "romajiTitle": "Pan Dorobou",
-        "averageScore": 53,
-        "popularity": 653,
-        "trending": 1,
-        "episodes": 26,
-        "format": "TV_SHORT",
-        "status": "RELEASING",
-        "season": "FALL",
-        "seasonYear": 2026,
-        "officialSiteUrl": "https://pandorobo-anime.com/",
-        "studioName": "Shin-Ei Animation",
-        "trailerYoutubeId": "dUSYa-7rKpM"
       }
     ],
     "nextSeason": "WINTER",
@@ -2962,7 +2964,7 @@
       {
         "id": 169579,
         "nativeTitle": "世界最高の暗殺者、異世界貴族に転生する 2ndシーズン",
-        "popularity": 36202,
+        "popularity": 36523,
         "favourites": 460,
         "format": "TV",
         "episodes": null,
@@ -2987,7 +2989,7 @@
       {
         "id": 171630,
         "nativeTitle": "THE ONE PIECE",
-        "popularity": 36189,
+        "popularity": 36439,
         "favourites": 610,
         "format": "ONA",
         "episodes": 7,
@@ -3243,7 +3245,7 @@
         "channelTitle": "アニプレックス チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-27T09:00:29+00:00",
-        "fetchedAt": "2026-12-27T09:20:45.905Z",
+        "fetchedAt": "2026-12-27T09:51:49.791Z",
         "matchedTitle": "帰還者の魔法は特別です",
         "oembedVerified": true
       },
@@ -3253,7 +3255,7 @@
         "channelTitle": "ぽにきゃん-Anime PONY CANYON",
         "viewCount": null,
         "publishedAt": "2026-12-27T06:00:24+00:00",
-        "fetchedAt": "2026-12-27T09:20:45.905Z",
+        "fetchedAt": "2026-12-27T09:51:49.791Z",
         "oembedVerified": true
       },
       {
@@ -3262,7 +3264,7 @@
         "channelTitle": "ぽにきゃん-Anime PONY CANYON",
         "viewCount": null,
         "publishedAt": "2026-12-27T06:00:24+00:00",
-        "fetchedAt": "2026-12-27T09:20:45.905Z",
+        "fetchedAt": "2026-12-27T09:51:49.791Z",
         "oembedVerified": true
       },
       {
@@ -3271,7 +3273,7 @@
         "channelTitle": "ぽにきゃん-Anime PONY CANYON",
         "viewCount": null,
         "publishedAt": "2026-12-27T06:00:01+00:00",
-        "fetchedAt": "2026-12-27T09:20:45.905Z",
+        "fetchedAt": "2026-12-27T09:51:49.791Z",
         "oembedVerified": true
       },
       {
@@ -3280,7 +3282,7 @@
         "channelTitle": "アニプレックス チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-27T05:30:22+00:00",
-        "fetchedAt": "2026-12-27T09:20:45.905Z",
+        "fetchedAt": "2026-12-27T09:51:49.791Z",
         "oembedVerified": true
       },
       {
@@ -3289,7 +3291,7 @@
         "channelTitle": "アニプレックス チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T16:00:11+00:00",
-        "fetchedAt": "2026-12-27T09:20:45.905Z",
+        "fetchedAt": "2026-12-27T09:51:49.791Z",
         "matchedTitle": "生徒会にも穴はある!",
         "oembedVerified": true
       },
@@ -3299,7 +3301,7 @@
         "channelTitle": "アニプレックス チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T15:59:26+00:00",
-        "fetchedAt": "2026-12-27T09:20:45.905Z",
+        "fetchedAt": "2026-12-27T09:51:49.791Z",
         "matchedTitle": "生徒会にも穴はある!"
       },
       {
@@ -3308,7 +3310,7 @@
         "channelTitle": "ジャンプチャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T11:00:11+00:00",
-        "fetchedAt": "2026-12-27T09:20:45.905Z",
+        "fetchedAt": "2026-12-27T09:51:49.791Z",
         "matchedTitle": "テニスの王子様",
         "oembedVerified": true
       },
@@ -3318,7 +3320,7 @@
         "channelTitle": "KADOKAWAanime",
         "viewCount": null,
         "publishedAt": "2026-12-26T09:00:37+00:00",
-        "fetchedAt": "2026-12-27T09:20:45.905Z",
+        "fetchedAt": "2026-12-27T09:51:49.791Z",
         "matchedTitle": "世界最高の暗殺者、異世界貴族に転生する Season2",
         "oembedVerified": true
       },
@@ -3328,7 +3330,7 @@
         "channelTitle": "アニプレックス チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T09:00:36+00:00",
-        "fetchedAt": "2026-12-27T09:20:45.905Z",
+        "fetchedAt": "2026-12-27T09:51:49.791Z",
         "matchedTitle": "帰還者の魔法は特別です"
       },
       {
@@ -3337,7 +3339,7 @@
         "channelTitle": "KADOKAWAanime",
         "viewCount": null,
         "publishedAt": "2026-12-26T09:00:33+00:00",
-        "fetchedAt": "2026-12-27T09:20:45.905Z",
+        "fetchedAt": "2026-12-27T09:51:49.791Z",
         "matchedTitle": "世界最高の暗殺者、異世界貴族に転生する Season2"
       },
       {
@@ -3346,7 +3348,7 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T09:00:30+00:00",
-        "fetchedAt": "2026-12-27T09:20:45.905Z",
+        "fetchedAt": "2026-12-27T09:51:49.791Z",
         "matchedTitle": "僕のヒーローアカデミア"
       },
       {
@@ -3355,7 +3357,7 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T09:00:28+00:00",
-        "fetchedAt": "2026-12-27T09:20:45.905Z",
+        "fetchedAt": "2026-12-27T09:51:49.791Z",
         "matchedTitle": "ファントムバスターズ"
       },
       {
@@ -3364,7 +3366,7 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T09:00:22+00:00",
-        "fetchedAt": "2026-12-27T09:20:45.905Z"
+        "fetchedAt": "2026-12-27T09:51:49.791Z"
       },
       {
         "videoId": "Y3MkMuGelgQ",
@@ -3372,7 +3374,7 @@
         "channelTitle": "ぽにきゃん-Anime PONY CANYON",
         "viewCount": null,
         "publishedAt": "2026-12-26T06:00:28+00:00",
-        "fetchedAt": "2026-12-27T09:20:45.905Z"
+        "fetchedAt": "2026-12-27T09:51:49.791Z"
       },
       {
         "videoId": "eWzsQL1y7HA",
@@ -3380,7 +3382,7 @@
         "channelTitle": "ぽにきゃん-Anime PONY CANYON",
         "viewCount": null,
         "publishedAt": "2026-12-26T06:00:27+00:00",
-        "fetchedAt": "2026-12-27T09:20:45.905Z"
+        "fetchedAt": "2026-12-27T09:51:49.791Z"
       },
       {
         "videoId": "bo1_6riKBII",
@@ -3388,7 +3390,7 @@
         "channelTitle": "KADOKAWAanime",
         "viewCount": null,
         "publishedAt": "2026-12-26T03:00:26+00:00",
-        "fetchedAt": "2026-12-27T09:20:45.905Z",
+        "fetchedAt": "2026-12-27T09:51:49.791Z",
         "matchedTitle": "弱気MAX令嬢なのに、辣腕婚約者様の賭けに乗ってしまった"
       },
       {
@@ -3397,7 +3399,7 @@
         "channelTitle": "アニプレックス チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T03:00:11+00:00",
-        "fetchedAt": "2026-12-27T09:20:45.905Z",
+        "fetchedAt": "2026-12-27T09:51:49.791Z",
         "matchedTitle": "バーテックスフォース"
       },
       {
@@ -3424,7 +3426,7 @@
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T12:00:21+00:00",
-        "fetchedAt": "2026-12-27T09:20:45.905Z"
+        "fetchedAt": "2026-12-27T09:51:49.791Z"
       },
       {
         "videoId": "ucd6ao6jtXU",
@@ -3441,7 +3443,7 @@
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T11:00:33+00:00",
-        "fetchedAt": "2026-12-27T09:20:45.905Z"
+        "fetchedAt": "2026-12-27T09:51:49.791Z"
       },
       {
         "videoId": "-5M7W2-xibM",
@@ -3449,7 +3451,7 @@
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T11:00:30+00:00",
-        "fetchedAt": "2026-12-27T09:20:45.905Z",
+        "fetchedAt": "2026-12-27T09:51:49.791Z",
         "matchedTitle": "地雷なんですか?地原さん"
       },
       {
@@ -3485,7 +3487,7 @@
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T11:00:09+00:00",
-        "fetchedAt": "2026-12-27T09:20:45.905Z"
+        "fetchedAt": "2026-12-27T09:51:49.791Z"
       },
       {
         "videoId": "I2X_A0okLMs",
@@ -3493,7 +3495,7 @@
         "channelTitle": "ジャンプチャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T11:00:07+00:00",
-        "fetchedAt": "2026-12-27T09:20:45.905Z",
+        "fetchedAt": "2026-12-27T09:51:49.791Z",
         "matchedTitle": "HUNTER×HUNTER"
       },
       {
@@ -3502,7 +3504,7 @@
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T11:00:06+00:00",
-        "fetchedAt": "2026-12-27T09:20:45.905Z"
+        "fetchedAt": "2026-12-27T09:51:49.791Z"
       },
       {
         "videoId": "I8NVOkFLJnw",
@@ -3510,7 +3512,7 @@
         "channelTitle": "KADOKAWAanime",
         "viewCount": null,
         "publishedAt": "2026-12-25T10:45:22+00:00",
-        "fetchedAt": "2026-12-27T09:20:45.905Z",
+        "fetchedAt": "2026-12-27T09:51:49.791Z",
         "matchedTitle": "死亡遊戯で飯を食う。"
       },
       {
@@ -3528,7 +3530,7 @@
         "channelTitle": "KADOKAWAanime",
         "viewCount": null,
         "publishedAt": "2026-12-25T10:00:20+00:00",
-        "fetchedAt": "2026-12-27T09:20:45.905Z",
+        "fetchedAt": "2026-12-27T09:51:49.791Z",
         "matchedTitle": "千歳くんはラムネ瓶のなか"
       },
       {
@@ -3573,7 +3575,7 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T09:00:23+00:00",
-        "fetchedAt": "2026-12-27T09:20:45.905Z",
+        "fetchedAt": "2026-12-27T09:51:49.791Z",
         "matchedTitle": "ファントムバスターズ"
       },
       {
@@ -3590,7 +3592,7 @@
         "channelTitle": "KADOKAWAanime",
         "viewCount": null,
         "publishedAt": "2026-12-25T09:00:12+00:00",
-        "fetchedAt": "2026-12-27T09:20:45.905Z",
+        "fetchedAt": "2026-12-27T09:51:49.791Z",
         "matchedTitle": "茉莉花官吏伝"
       },
       {
@@ -3608,7 +3610,7 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T09:00:03+00:00",
-        "fetchedAt": "2026-12-27T09:20:45.905Z",
+        "fetchedAt": "2026-12-27T09:51:49.791Z",
         "matchedTitle": "薬屋のひとりごと"
       },
       {
@@ -3626,7 +3628,7 @@
         "channelTitle": "ぽにきゃん-Anime PONY CANYON",
         "viewCount": null,
         "publishedAt": "2026-12-25T06:00:24+00:00",
-        "fetchedAt": "2026-12-27T09:20:45.905Z"
+        "fetchedAt": "2026-12-27T09:51:49.791Z"
       },
       {
         "videoId": "Z_TCIlhOtZ4",
@@ -3651,7 +3653,7 @@
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T03:44:05+00:00",
-        "fetchedAt": "2026-12-27T09:20:45.905Z",
+        "fetchedAt": "2026-12-27T09:51:49.791Z",
         "matchedTitle": "地雷なんですか?地原さん"
       },
       {
@@ -3660,7 +3662,7 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T03:43:25+00:00",
-        "fetchedAt": "2026-12-27T09:20:45.905Z"
+        "fetchedAt": "2026-12-27T09:51:49.791Z"
       },
       {
         "videoId": "bCXgpEZl98Y",
@@ -3746,7 +3748,7 @@
         "channelTitle": "ジャンプチャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-24T11:00:09+00:00",
-        "fetchedAt": "2026-12-27T09:20:45.905Z",
+        "fetchedAt": "2026-12-27T09:51:49.791Z",
         "matchedTitle": "アイシールド21"
       },
       {
@@ -3755,7 +3757,7 @@
         "channelTitle": "ジャンプチャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-24T11:00:07+00:00",
-        "fetchedAt": "2026-12-27T09:20:45.905Z",
+        "fetchedAt": "2026-12-27T09:51:49.791Z",
         "matchedTitle": "呪術廻戦"
       },
       {
@@ -15819,7 +15821,7 @@
       "youtubeVideoId": null,
       "officialTrailer": null,
       "dossier": null,
-      "fetchedAt": "2026-12-27T09:20:45.905Z"
+      "fetchedAt": "2026-12-27T09:51:49.791Z"
     },
     "dd北斗の拳": {
       "workKey": "dd北斗の拳",
@@ -15993,6 +15995,365 @@
       },
       "dossier": null,
       "fetchedAt": "2026-12-27T08:42:18.012Z"
+    },
+    "地雷なんですか地原さん": {
+      "workKey": "地雷なんですか地原さん",
+      "title": "地雷なんですか?地原さん",
+      "jaSummary": "高校二年の春の新学期、黒木の隣の席には噂でしか聞いたことのない地原舞が座っていた。その人物は可愛いと言われ人気がある一方で、危険人物として知名度の高い女生徒だった。地味グループと自ら称し女子との接点がなかった黒木は当初は舞を警戒するものの、交流を続けるうちに噂ほどの危険人物ではなく、むしろ面白い人なのではないかと気づく。",
+      "genres": [
+        "コメディ",
+        "恋愛",
+        "日常"
+      ],
+      "episodeCount": null,
+      "status": "upcoming",
+      "startDate": "2027-01-08",
+      "subtype": "TV",
+      "averageRating": null,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E5%9C%B0%E9%9B%B7%E3%81%AA%E3%82%93%E3%81%A7%E3%81%99%E3%81%8B%3F%E5%9C%B0%E5%8E%9F%E3%81%95%E3%82%93",
+      "youtubeVideoId": null,
+      "officialTrailer": {
+        "videoId": "-5M7W2-xibM",
+        "title": "地原 舞6th Digital Single「さよならプリンセス」Music Video｜ TVアニメ「地雷なんですか？地原さん」2027年1月7日(木)放送開始！",
+        "channelName": "「KING AMUSEMENT CREATIVE」公式チャンネル",
+        "verifiedAt": "2026-12-27T09:51:49.791Z"
+      },
+      "dossier": null,
+      "fetchedAt": "2026-12-27T09:51:49.791Z"
+    },
+    "おれはお前が嫌がることぜってしない": {
+      "workKey": "おれはお前が嫌がることぜってしない",
+      "title": "......おれはお前が嫌がることぜってーしない",
+      "jaSummary": null,
+      "genres": [],
+      "episodeCount": null,
+      "status": null,
+      "startDate": null,
+      "subtype": null,
+      "averageRating": null,
+      "wikipediaUrl": null,
+      "youtubeVideoId": null,
+      "officialTrailer": {
+        "videoId": "V911Pee5R1I",
+        "title": "「……おれはお前が嫌がることぜってーしない」from「らんま1/2」第3期 #らんまアニメ #ranma #anime #shorts",
+        "channelName": "MAPPA CHANNEL",
+        "verifiedAt": "2026-12-27T09:51:49.791Z"
+      },
+      "dossier": null,
+      "fetchedAt": "2026-12-27T09:51:49.791Z"
+    },
+    "惚れ魔女": {
+      "workKey": "惚れ魔女",
+      "title": "惚れ魔女",
+      "jaSummary": "森の奥に住む「湖の魔女」と呼ばれるロゼは、騎士のハリージュに惚れ薬の調合を依頼される。以前よりロゼはハリージュに好意を持っていた。惚れ薬を求めるのは好きな女性を振り向かせたいからだと思われ、失恋に落ち込むロゼ。",
+      "genres": [],
+      "episodeCount": null,
+      "status": null,
+      "startDate": null,
+      "subtype": null,
+      "averageRating": null,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E3%81%A9%E3%81%86%E3%82%82%E3%80%81%E5%A5%BD%E3%81%8D%E3%81%AA%E4%BA%BA%E3%81%AB%E6%83%9A%E3%82%8C%E8%96%AC%E3%82%92%E4%BE%9D%E9%A0%BC%E3%81%95%E3%82%8C%E3%81%9F%E9%AD%94%E5%A5%B3%E3%81%A7%E3%81%99%E3%80%82",
+      "youtubeVideoId": null,
+      "officialTrailer": {
+        "videoId": "KzEK_QakMDQ",
+        "title": "「実は俺たちはこういうことをできる仲だったんだ」『惚れ魔女』第12話 #惚れ魔女 #小松未可子 #阿座上洋平",
+        "channelName": "KADOKAWAanime",
+        "verifiedAt": "2026-12-27T09:51:49.791Z"
+      },
+      "dossier": null,
+      "fetchedAt": "2026-12-27T09:51:49.791Z"
+    },
+    "死亡遊戯で飯を食う。": {
+      "workKey": "死亡遊戯で飯を食う。",
+      "title": "死亡遊戯で飯を食う。",
+      "jaSummary": "幽鬼にとって28回目のゲーム。メイド服を着用した6人のプレイヤーによる洋館での脱出ゲームであり、幽鬼以外のプレイヤーはほぼ初心者。幽鬼は偏ったゲームバランスを訝しみ、経験者として初めての引率に苦労しながらも他の5人と脱出を目指す。",
+      "genres": [
+        "アクション",
+        "ミステリー",
+        "ドラマ"
+      ],
+      "episodeCount": 11,
+      "status": "finished",
+      "startDate": "2026-01-07",
+      "subtype": "TV",
+      "averageRating": 71.96,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E6%AD%BB%E4%BA%A1%E9%81%8A%E6%88%AF%E3%81%A7%E9%A3%AF%E3%82%92%E9%A3%9F%E3%81%86%E3%80%82",
+      "youtubeVideoId": "wq8O-IvF35I",
+      "officialTrailer": {
+        "videoId": "I8NVOkFLJnw",
+        "title": "小説本編完結記念 『死亡遊戯で飯を食う。』99秒PV【CV.三浦千幸】",
+        "channelName": "KADOKAWAanime",
+        "verifiedAt": "2026-12-27T09:51:49.791Z"
+      },
+      "dossier": null,
+      "fetchedAt": "2026-12-27T09:51:49.791Z"
+    },
+    "偽物語": {
+      "workKey": "偽物語",
+      "title": "偽物語",
+      "jaSummary": "『偽物語』は21世紀初頭、私立直江津高校の周辺に出没する「怪異」に関わった少年少女を描いた青春怪異小説『化物語』の続編である。上巻は主人公・阿良々木暦（あららぎこよみ）の大きい方の妹・火憐（かれん）の話で第六話「かれんビー」、下巻は小さい方の妹・月火（つきひ）の話で最終話「つきひフェニックス」となっている。",
+      "genres": [
+        "お色気",
+        "ハーレム",
+        "コメディ",
+        "ミステリー"
+      ],
+      "episodeCount": 11,
+      "status": "finished",
+      "startDate": "2012-01-08",
+      "subtype": "TV",
+      "averageRating": 81.22,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E5%81%BD%E7%89%A9%E8%AA%9E",
+      "youtubeVideoId": "NnInguACMbw",
+      "officialTrailer": {
+        "videoId": "Cea00garkoc",
+        "title": "〈物語〉シリーズ 回顧録／『偽物語』つきひフェニックス 其ノ參① 2012年3月10日初回放送",
+        "channelName": "アニプレックス チャンネル",
+        "verifiedAt": "2026-12-27T09:51:49.791Z"
+      },
+      "dossier": null,
+      "fetchedAt": "2026-12-27T09:51:49.791Z"
+    },
+    "千歳くんはラムネ瓶のなか": {
+      "workKey": "千歳くんはラムネ瓶のなか",
+      "title": "千歳くんはラムネ瓶のなか",
+      "jaSummary": "「第13回小学館ライトノベル大賞」の優秀賞受賞作であり、改題前のタイトルは『ラムネの瓶に沈んだビー玉の月』。「ラノベ好き書店員大賞2020」文庫部門で2位を獲得。「このライトノベルがすごい！」文庫部門では2021年版から2年連続1位、2023年版で2位を獲得して殿堂入りを果たした。",
+      "genres": [
+        "コメディ",
+        "恋愛",
+        "青春",
+        "ハーレム"
+      ],
+      "episodeCount": 13,
+      "status": "finished",
+      "startDate": "2025-10-07",
+      "subtype": "TV",
+      "averageRating": 73.78,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E5%8D%83%E6%AD%B3%E3%81%8F%E3%82%93%E3%81%AF%E3%83%A9%E3%83%A0%E3%83%8D%E7%93%B6%E3%81%AE%E3%81%AA%E3%81%8B",
+      "youtubeVideoId": null,
+      "officialTrailer": {
+        "videoId": "DvKjQ1Jtt9Y",
+        "title": "TVアニメ『千歳くんはラムネ瓶のなか』エクストラストーリー#24「私たちの１ ｏｎ １」",
+        "channelName": "KADOKAWAanime",
+        "verifiedAt": "2026-12-27T09:51:49.791Z"
+      },
+      "dossier": null,
+      "fetchedAt": "2026-12-27T09:51:49.791Z"
+    },
+    "ディズニツイステッドワンダランド": {
+      "workKey": "ディズニツイステッドワンダランド",
+      "title": "ディズニー ツイステッドワンダーランド",
+      "jaSummary": "『ディズニー ツイステッドワンダーランド』（Disney: Twisted-Wonderland）は、f4samuraiが開発・運営し、アニプレックスより2020年3月18日から配信されているモバイルゲーム。",
+      "genres": [
+        "冒険",
+        "ファンタジー",
+        "異世界"
+      ],
+      "episodeCount": 8,
+      "status": "finished",
+      "startDate": "2025-10-29",
+      "subtype": "TV",
+      "averageRating": 68.1,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E3%83%87%E3%82%A3%E3%82%BA%E3%83%8B%E3%83%BC_%E3%83%84%E3%82%A4%E3%82%B9%E3%83%86%E3%83%83%E3%83%89%E3%83%AF%E3%83%B3%E3%83%80%E3%83%BC%E3%83%A9%E3%83%B3%E3%83%89",
+      "youtubeVideoId": "R6K9xUt-EvQ",
+      "officialTrailer": {
+        "videoId": "zlb6jVrMLXU",
+        "title": "【Twisted Radio Station #45】 『ディズニー ツイステッドワンダーランド』",
+        "channelName": "アニプレックス チャンネル",
+        "verifiedAt": "2026-12-27T09:51:49.791Z"
+      },
+      "dossier": null,
+      "fetchedAt": "2026-12-27T09:51:49.791Z"
+    },
+    "ラジオでも陰の実力者になりたくて〜interlude〜": {
+      "workKey": "ラジオでも陰の実力者になりたくて〜interlude〜",
+      "title": "ラジオでも陰の実力者になりたくて!〜interlude〜",
+      "jaSummary": null,
+      "genres": [],
+      "episodeCount": null,
+      "status": null,
+      "startDate": null,
+      "subtype": null,
+      "averageRating": null,
+      "wikipediaUrl": null,
+      "youtubeVideoId": null,
+      "officialTrailer": {
+        "videoId": "Wxb9K-fQDYU",
+        "title": "ラジオでも陰の実力者になりたくて!〜interlude〜 公式PV",
+        "channelName": "公式YouTube",
+        "verifiedAt": "2026-12-27T09:51:49.791Z"
+      },
+      "dossier": null,
+      "fetchedAt": "2026-12-27T09:51:49.791Z"
+    },
+    "テムパル": {
+      "workKey": "テムパル",
+      "title": "テムパル",
+      "jaSummary": null,
+      "genres": [
+        "アクション",
+        "冒険",
+        "ファンタジー",
+        "コメディ"
+      ],
+      "episodeCount": 12,
+      "status": "finished",
+      "startDate": "2026-09-27",
+      "subtype": "TV",
+      "averageRating": 79.71,
+      "wikipediaUrl": null,
+      "youtubeVideoId": "e1Km0FqUZl0",
+      "officialTrailer": {
+        "videoId": "e1Km0FqUZl0",
+        "title": "TVアニメ『テムパル～アイテムの力～』第3弾PV｜2026.10.2 ON AIR",
+        "channelName": "ぽにきゃん-Anime PONY CANYON",
+        "verifiedAt": "2026-12-27T09:51:49.791Z"
+      },
+      "dossier": null,
+      "fetchedAt": "2026-12-27T09:51:49.791Z"
+    },
+    "茉莉花官吏伝": {
+      "workKey": "茉莉花官吏伝",
+      "title": "茉莉花官吏伝",
+      "jaSummary": "平民として白楼国に生まれた茉莉花。そんな茉莉花には「物覚えがいい」というちょっとした特技があった。縁あって後宮で宮女として働くことになった茉莉花はとある事件で官位を持つ女官となる。",
+      "genres": [
+        "ドラマ",
+        "ファンタジー",
+        "恋愛"
+      ],
+      "episodeCount": null,
+      "status": "upcoming",
+      "startDate": "2027-01-31",
+      "subtype": "TV",
+      "averageRating": null,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E8%8C%89%E8%8E%89%E8%8A%B1%E5%AE%98%E5%90%8F%E4%BC%9D",
+      "youtubeVideoId": null,
+      "officialTrailer": {
+        "videoId": "wOxws0PpOnI",
+        "title": "【予告映像】TVアニメ『茉莉花官吏伝』第一話「本物の天才を見つけたかもしれない」【2027年1月5日(火)放送・配信開始】",
+        "channelName": "KADOKAWAanime",
+        "verifiedAt": "2026-12-27T09:51:49.791Z"
+      },
+      "dossier": null,
+      "fetchedAt": "2026-12-27T09:51:49.791Z"
+    },
+    "紫禁御猫房〜紫禁城猫警備室〜": {
+      "workKey": "紫禁御猫房〜紫禁城猫警備室〜",
+      "title": "紫禁・御猫房〜紫禁城猫警備室〜",
+      "jaSummary": null,
+      "genres": [],
+      "episodeCount": null,
+      "status": null,
+      "startDate": null,
+      "subtype": null,
+      "averageRating": null,
+      "wikipediaUrl": null,
+      "youtubeVideoId": null,
+      "officialTrailer": {
+        "videoId": "K4o5THvSH4g",
+        "title": "TVアニメ『紫禁・御猫房〜紫禁城猫警備室〜』アフレコ警備室〜第15回〜 | 出演：浦和希（ソウビ役）、川島零士（呉憂/呉慮役）",
+        "channelName": "KADOKAWAanime",
+        "verifiedAt": "2026-12-27T09:51:49.791Z"
+      },
+      "dossier": null,
+      "fetchedAt": "2026-12-27T09:51:49.791Z"
+    },
+    "崩壊世界の魔法杖職人": {
+      "workKey": "崩壊世界の魔法杖職人",
+      "title": "崩壊世界の魔法杖職人",
+      "jaSummary": "MF文庫J（KADOKAWA）より2025年9月から刊行。",
+      "genres": [],
+      "episodeCount": null,
+      "status": null,
+      "startDate": null,
+      "subtype": null,
+      "averageRating": null,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E5%B4%A9%E5%A3%8A%E4%B8%96%E7%95%8C%E3%81%AE%E9%AD%94%E6%B3%95%E6%9D%96%E8%81%B7%E4%BA%BA",
+      "youtubeVideoId": null,
+      "officialTrailer": {
+        "videoId": "2gVXd811A2M",
+        "title": "#このラノ 1位記念 『崩壊世界の魔法杖職人』PV【ナレーション：三浦千幸】",
+        "channelName": "KADOKAWAanime",
+        "verifiedAt": "2026-12-27T09:51:49.791Z"
+      },
+      "dossier": null,
+      "fetchedAt": "2026-12-27T09:51:49.791Z"
+    },
+    "ギルティクラウン": {
+      "workKey": "ギルティクラウン",
+      "title": "ギルティクラウン",
+      "jaSummary": "宇宙から飛来した未知のウイルス、通称〈アポカリプスウイルス〉の蔓延によって引き起こされた大事件「ロスト・クリスマス」から10年後の日本が物語の舞台である。荒廃し、無政府状態となった日本はアメリカ軍を中心とする超国家組織GHQの隔離統治下に置かれていた。",
+      "genres": [
+        "SF",
+        "ロボット",
+        "ディストピア",
+        "アクション"
+      ],
+      "episodeCount": 22,
+      "status": "finished",
+      "startDate": "2011-10-14",
+      "subtype": "TV",
+      "averageRating": 72.85,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E3%82%AE%E3%83%AB%E3%83%86%E3%82%A3%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%B3",
+      "youtubeVideoId": "3prqSCE767c",
+      "officialTrailer": {
+        "videoId": "UxoNLPNEBE4",
+        "title": "TVアニメ「ギルティクラウン」 ノンクレジットオープニング・エンディング映像集",
+        "channelName": "アニプレックス チャンネル",
+        "verifiedAt": "2026-12-27T09:51:49.791Z"
+      },
+      "dossier": null,
+      "fetchedAt": "2026-12-27T09:51:49.791Z"
+    },
+    "こちら葛飾区亀有公園前派出所": {
+      "workKey": "こちら葛飾区亀有公園前派出所",
+      "title": "こちら葛飾区亀有公園前派出所",
+      "jaSummary": "東京都葛飾区の亀有公園前派出所に勤務する両津勘吉（りょうつ かんきち）を主人公に、その同僚や周辺の人物が繰り広げるギャグ漫画。劇画に近い比較的リアルな絵柄（特に連載開始当初）を用いたギャグ漫画としては先駆的な作品である。",
+      "genres": [
+        "アクション",
+        "コメディ"
+      ],
+      "episodeCount": 1,
+      "status": "finished",
+      "startDate": "1985-11-23",
+      "subtype": "special",
+      "averageRating": 75.03,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E3%81%93%E3%81%A1%E3%82%89%E8%91%9B%E9%A3%BE%E5%8C%BA%E4%BA%80%E6%9C%89%E5%85%AC%E5%9C%92%E5%89%8D%E6%B4%BE%E5%87%BA%E6%89%80",
+      "youtubeVideoId": null,
+      "officialTrailer": {
+        "videoId": "skv8M_usx5Q",
+        "title": "アニメ『こちら葛飾区亀有公園前派出所』の発見",
+        "channelName": "ジャンプチャンネル",
+        "verifiedAt": "2026-12-27T09:51:49.791Z"
+      },
+      "dossier": null,
+      "fetchedAt": "2026-12-27T09:51:49.791Z"
+    },
+    "アイシルド21": {
+      "workKey": "アイシルド21",
+      "title": "アイシールド21",
+      "jaSummary": "私立泥門（でいもん）高等学校に通う気弱な高校生、小早川瀬那は入学早々ひょんなことから泥門高校アメフト部「泥門デビルバッツ」に主務として入ることになった。その帰り道、彼をパシリにしていた不良たちに絡まれ、逃れるために泥門駅まで爆走して駆け込み乗車をした。",
+      "genres": [
+        "アクション",
+        "スポーツ",
+        "コメディ",
+        "高校生活"
+      ],
+      "episodeCount": 145,
+      "status": "finished",
+      "startDate": "2005-04-06",
+      "subtype": "TV",
+      "averageRating": 78.8,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E3%82%A2%E3%82%A4%E3%82%B7%E3%83%BC%E3%83%AB%E3%83%8921",
+      "youtubeVideoId": null,
+      "officialTrailer": {
+        "videoId": "H7oJ10jXKgg",
+        "title": "【公式アニメ】『アイシールド２１』第51話～55話イッキ見！",
+        "channelName": "ジャンプチャンネル",
+        "verifiedAt": "2026-12-27T09:51:49.791Z"
+      },
+      "dossier": null,
+      "fetchedAt": "2026-12-27T09:51:49.791Z"
     }
   },
   "newsTopicMedia": {
@@ -16075,6 +16436,16 @@
       "officialSiteUrl": "https://gundam-official.com/series/mobile-suit-gundam",
       "netflixUrl": null,
       "fetchedAt": "2026-12-27T09:20:45.905Z"
+    },
+    "スピリットサークル": {
+      "keyword": "スピリットサークル",
+      "matchedNativeTitle": "スピリットサークル",
+      "videoId": "gpmQFJ8Rvh8",
+      "videoTitle": "TVアニメ『スピリットサークル』第2弾PV｜2026年12月27日18:00より第1話～第7話を一挙放送・配信　第8話以降は2027年1月より順次放送・配信",
+      "channelName": "TWIN ENGINE",
+      "officialSiteUrl": "https://www.spiritcircle.jp/",
+      "netflixUrl": null,
+      "fetchedAt": "2026-12-27T09:51:49.791Z"
     }
   }
 }
