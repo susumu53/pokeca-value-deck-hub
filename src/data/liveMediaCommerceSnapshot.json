@@ -1,65 +1,53 @@
 {
-  "fetchedAt": "2026-12-27T17:20:14.802Z",
-  "status": "error",
+  "fetchedAt": "2026-12-27T23:02:19.798Z",
+  "status": "ok",
   "animeItems": [
     {
       "id": "anime-trend-1",
       "pillar": "anime",
-      "badge": "原作コミック",
-      "query": "転生したらスライムだった件 コミック",
-      "title": "新品 / 転生したらスライムだった件 (1-33巻 最新刊) 全巻セット",
-      "priceYen": 26158,
+      "badge": "放送中・原作",
+      "query": "バンドリ! ゆめ∞みた コミック",
+      "title": "新品 / BanG Dream! バンドリ! ゆめ∞みた あられ∞あらぶレーション (1巻 最新刊)",
+      "priceYen": 1012,
       "shopName": "漫画全巻ドットコム Yahoo!ショッピング店",
-      "imageUrl": "https://item-shopping.c.yimg.jp/i/l/mangazenkan_m7360468756",
-      "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fmangazenkan%2Fm7360468756.html",
-      "amazonKeyword": "転生したらスライムだった件 コミック"
-    },
-    {
-      "id": "anime-trend-2",
-      "pillar": "anime",
-      "badge": "Blu-ray・円盤",
-      "query": "とある魔術の禁書目録II アニメ Blu-ray",
-      "title": "BD/TVアニメ/とある魔術の禁書目録II Blu-ray BOX(Blu-ray) (スペシャルプライス版)【Pアップ",
-      "priceYen": 16500,
-      "shopName": "MONO玉光堂",
-      "imageUrl": "https://item-shopping.c.yimg.jp/i/l/monoichi_gnxa-1198-p12",
-      "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fmonoichi%2Fgnxa-1198-p12.html",
-      "amazonKeyword": "とある魔術の禁書目録II アニメ Blu-ray"
+      "imageUrl": "https://item-shopping.c.yimg.jp/i/l/mangazenkan_m2940497911",
+      "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fmangazenkan%2Fm2940497911.html",
+      "amazonKeyword": "バンドリ! ゆめ∞みた コミック"
     },
     {
       "id": "anime-trend-3",
       "pillar": "anime",
-      "badge": "放送中・原作",
-      "query": "ソードアート・オンライン コミック",
-      "title": "ソードアート・オンラインユナイタル・リング 4/カネツキマサト/川原礫",
-      "priceYen": 836,
-      "shopName": "bookfanプレミアム",
-      "imageUrl": "https://item-shopping.c.yimg.jp/i/l/bookfan_bk-4041170273",
-      "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fbookfan%2Fbk-4041170273.html",
-      "amazonKeyword": "ソードアート・オンライン コミック"
+      "badge": "原作コミック",
+      "query": "スーパーの裏でヤニ吸うふたり コミック",
+      "title": "【新品・全巻セット】スーパーの裏でヤニ吸うふたり コミック　1-9巻セット　スクウェア・エニックス",
+      "priceYen": 7070,
+      "shopName": "京都 大垣書店オンライン",
+      "imageUrl": "https://item-shopping.c.yimg.jp/i/l/books-ogaki_z784301006565",
+      "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fbooks-ogaki%2Fz784301006565.html",
+      "amazonKeyword": "スーパーの裏でヤニ吸うふたり コミック"
     },
     {
       "id": "anime-trend-4",
       "pillar": "anime",
       "badge": "Blu-ray・円盤",
-      "query": "僕のヒーローアカデミア FINAL SEASON アニメ Blu-ray",
-      "title": "僕のヒーローアカデミア FINAL SEASON Vol.2 【Blu-ray】",
-      "priceYen": 14025,
-      "shopName": "ハピネット・オンラインYahoo!ショッピング店",
-      "imageUrl": "https://item-shopping.c.yimg.jp/i/l/esdigital_11019437",
-      "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fesdigital%2F11019437.html",
-      "amazonKeyword": "僕のヒーローアカデミア FINAL SEASON アニメ Blu-ray"
+      "query": "春夏秋冬代行者 春の舞 アニメ Blu-ray",
+      "title": "[枚数限定][限定版]春夏秋冬代行者 春の舞 二(完全生産限定版)【Blu-ray】/アニメーション[Blu-ray]【返品種…",
+      "priceYen": 8613,
+      "shopName": "Joshin web CDDVD Yahoo!店",
+      "imageUrl": "https://item-shopping.c.yimg.jp/i/l/joshin-cddvd_4534530163851",
+      "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fjoshin-cddvd%2F4534530163851.html",
+      "amazonKeyword": "春夏秋冬代行者 春の舞 アニメ Blu-ray"
     },
     {
       "id": "anime-comic-set",
       "pillar": "anime",
       "badge": "原作コミック",
       "query": "人気アニメ 原作コミック セット",
-      "title": "アラフォー賢者の異世界生活日記〜気ままな異世界教師ライフ〜 1巻〜18巻（最新）コミック全巻セット（新品）",
-      "priceYen": 14256,
+      "title": "薬屋のひとりごと 1巻〜17巻 コミック全巻セット（スクエニ版）（新品）",
+      "priceYen": 13090,
       "shopName": "三省堂書店 Yahoo!ショッピング店",
-      "imageUrl": "https://item-shopping.c.yimg.jp/i/l/books-sanseido_9784757560420-set",
-      "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fbooks-sanseido%2F9784757560420-set.html",
+      "imageUrl": "https://item-shopping.c.yimg.jp/i/l/books-sanseido_9784757587564-set",
+      "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fbooks-sanseido%2F9784757587564-set.html",
       "amazonKeyword": "人気アニメ 原作コミック 全巻セット"
     },
     {
@@ -166,7 +154,7 @@
       "badge": "Switch注目作",
       "query": "Nintendo Switch ゲームソフト 人気",
       "title": "【新品・在庫あり】Nintendo Switch 2 日本語・国内専用 BEE-S-KB6CA 本体 任天堂 スイッチ2 平日…",
-      "priceYen": 59708,
+      "priceYen": 59670,
       "shopName": "らいぶshop",
       "imageUrl": "https://item-shopping.c.yimg.jp/i/l/light-hikari_4902370553024",
       "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Flight-hikari%2F4902370553024.html",
@@ -846,6 +834,5 @@
         "workKey": "地雷なんですか地原さん"
       }
     ]
-  },
-  "error": "1 queries failed"
+  }
 }
