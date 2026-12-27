@@ -1,7 +1,19 @@
 {
-  "fetchedAt": "2026-12-27T02:20:38.437Z",
+  "fetchedAt": "2026-12-27T08:46:08.008Z",
   "status": "ok",
   "specials": [
+    {
+      "appId": 2909400,
+      "name": "FINAL FANTASY VII REBIRTH",
+      "originalPriceYen": 6578,
+      "finalPriceYen": 986,
+      "discountPercent": 85,
+      "isFree": false,
+      "storeUrl": "https://store.steampowered.com/app/2909400/?l=japanese",
+      "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2909400/61fda2e598f865ba6e985830661b98f3167e4ccc/capsule_184x69.jpg?t=1793774936",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2909400/c4e617a13d511a72b2787c91e0e08fbe57c99191/capsule_616x353.jpg?t=1793774936",
+      "category": "specials"
+    },
     {
       "appId": 1091500,
       "name": "サイバーパンク2077",
@@ -27,27 +39,15 @@
       "category": "specials"
     },
     {
-      "appId": 2215430,
-      "name": "Ghost of Tsushima DIRECTOR'S CUT",
-      "originalPriceYen": 7590,
-      "finalPriceYen": 3795,
+      "appId": 3240220,
+      "name": "グランド・セフト・オートV エンハンスト",
+      "originalPriceYen": 4380,
+      "finalPriceYen": 2190,
       "discountPercent": 50,
       "isFree": false,
-      "storeUrl": "https://store.steampowered.com/app/2215430/?l=japanese",
-      "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2215430/capsule_184x69.jpg?t=1763409398",
-      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2215430/capsule_616x353.jpg?t=1763409398",
-      "category": "specials"
-    },
-    {
-      "appId": 3164500,
-      "name": "Schedule I",
-      "originalPriceYen": 2300,
-      "finalPriceYen": 1380,
-      "discountPercent": 40,
-      "isFree": false,
-      "storeUrl": "https://store.steampowered.com/app/3164500/?l=japanese",
-      "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3164500/986ee9a7a25cb0e61d1530cc3cd7e3e06aa68733/capsule_184x69.jpg?t=1798107365",
-      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3164500/86e34f84a874cf1853c6b45b7b5948694c7794cb/capsule_616x353.jpg?t=1798107365",
+      "storeUrl": "https://store.steampowered.com/app/3240220/?l=japanese",
+      "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3240220/a318bd9affe8eee32984b18794b273c256e9b2d6/capsule_184x69.jpg?t=1781187782",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3240220/7a6c02b4c33ca267912cb67dfb105534c358233f/capsule_616x353_japanese.jpg?t=1781187782",
       "category": "specials"
     },
     {
@@ -87,6 +87,18 @@
       "category": "specials"
     },
     {
+      "appId": 648800,
+      "name": "Raft",
+      "originalPriceYen": 2600,
+      "finalPriceYen": 1742,
+      "discountPercent": 33,
+      "isFree": false,
+      "storeUrl": "https://store.steampowered.com/app/648800/?l=japanese",
+      "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/648800/capsule_184x69.jpg?t=1727184011",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/648800/capsule_616x353.jpg?t=1727184011",
+      "category": "specials"
+    },
+    {
       "appId": 2288340,
       "name": "ACE COMBAT 8: WINGS OF THEVE",
       "originalPriceYen": 9790,
@@ -96,18 +108,6 @@
       "storeUrl": "https://store.steampowered.com/app/2288340/?l=japanese",
       "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2288340/f72b0d0ef7d7beed96998f1ac0bdfb788a01845f/capsule_184x69.jpg?t=1797977575",
       "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2288340/3bd993fa9f94ebd60c1b05dd61a4315cde829830/capsule_616x353.jpg?t=1797977575",
-      "category": "specials"
-    },
-    {
-      "appId": 4530370,
-      "name": "Football Manager 27",
-      "originalPriceYen": 7990,
-      "finalPriceYen": 6392,
-      "discountPercent": 20,
-      "isFree": false,
-      "storeUrl": "https://store.steampowered.com/app/4530370/?l=japanese",
-      "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4530370/3d06aef381c925bb6c091f13be44dd294b205a72/capsule_184x69.jpg?t=1796173149",
-      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4530370/d4f7eff50df972fcf8e3a5e366377af405cb1853/capsule_616x353.jpg?t=1796173149",
       "category": "specials"
     },
     {
@@ -137,18 +137,6 @@
       "category": "top_sellers"
     },
     {
-      "appId": 5274480,
-      "name": "プロやきゅう好きやねん！プロ野球チーム経営シミュレーション－ボールパーク・チャンピオンズ－",
-      "originalPriceYen": 2400,
-      "finalPriceYen": 2160,
-      "discountPercent": 10,
-      "isFree": false,
-      "storeUrl": "https://store.steampowered.com/app/5274480/?l=japanese",
-      "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5274480/11ff77bf803d9dceab18bb28e5a8d90b033a2997/capsule_184x69_japanese.jpg?t=1798038022",
-      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5274480/18aa556726e0e7dfd278e0aa7f052dc1ee8cf083/capsule_616x353_japanese.jpg?t=1798038022",
-      "category": "top_sellers"
-    },
-    {
       "appId": 2288340,
       "name": "ACE COMBAT 8: WINGS OF THEVE",
       "originalPriceYen": 9790,
@@ -161,15 +149,15 @@
       "category": "top_sellers"
     },
     {
-      "appId": 4490930,
-      "name": "Escape from Tarkov: TarCoin Ingame Currency",
-      "originalPriceYen": 800,
-      "finalPriceYen": 800,
-      "discountPercent": 0,
+      "appId": 5274480,
+      "name": "プロやきゅう好きやねん！プロ野球チーム経営シミュレーション－ボールパーク・チャンピオンズ－",
+      "originalPriceYen": 2400,
+      "finalPriceYen": 2160,
+      "discountPercent": 10,
       "isFree": false,
-      "storeUrl": "https://store.steampowered.com/app/4490930/?l=japanese",
-      "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4490930/25c01a30dc220b756a5092172d524701afd50e56/capsule_184x69.jpg?t=1783946240",
-      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4490930/09024f04237ed1c01f81b50409eb0dad02314fe9/capsule_616x353.jpg?t=1783946240",
+      "storeUrl": "https://store.steampowered.com/app/5274480/?l=japanese",
+      "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5274480/11ff77bf803d9dceab18bb28e5a8d90b033a2997/capsule_184x69_japanese.jpg?t=1798038022",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5274480/18aa556726e0e7dfd278e0aa7f052dc1ee8cf083/capsule_616x353_japanese.jpg?t=1798038022",
       "category": "top_sellers"
     },
     {
@@ -183,9 +171,128 @@
       "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/96c0c85ade0c4ea7236c2613f5520b05f351807f/capsule_184x69_japanese.jpg?t=1797536596",
       "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/8dea87b52417a7c5972ca4293ef8dc2577136373/capsule_616x353_japanese.jpg?t=1797536596",
       "category": "top_sellers"
+    },
+    {
+      "appId": 3932890,
+      "name": "Escape from Tarkov",
+      "originalPriceYen": 7500,
+      "finalPriceYen": 5625,
+      "discountPercent": 25,
+      "isFree": false,
+      "storeUrl": "https://store.steampowered.com/app/3932890/?l=japanese",
+      "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3932890/74ff35208c078a966cd38d92f3b4d4bc4a97900c/capsule_184x69.jpg?t=1798297250",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3932890/467d010470fabf06dd4f1262c1fccd65b985c777/capsule_616x353.jpg?t=1798297250",
+      "category": "top_sellers"
+    },
+    {
+      "appId": 1245620,
+      "name": "ELDEN RING",
+      "originalPriceYen": 9240,
+      "finalPriceYen": 6006,
+      "discountPercent": 35,
+      "isFree": false,
+      "storeUrl": "https://store.steampowered.com/app/1245620/?l=japanese",
+      "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/capsule_184x69.jpg?t=1790290043",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/capsule_616x353.jpg?t=1790290043",
+      "category": "top_sellers"
+    },
+    {
+      "appId": 5207980,
+      "name": "OUTLIER",
+      "originalPriceYen": 880,
+      "finalPriceYen": 880,
+      "discountPercent": 0,
+      "isFree": false,
+      "storeUrl": "https://store.steampowered.com/app/5207980/?l=japanese",
+      "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5207980/8b5ac0c9b2fc075aab81cea0a3a69d525708d966/capsule_184x69.jpg?t=1797848808",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5207980/6e860077d73c274876eda72a54396f015d67d11e/capsule_616x353.jpg?t=1797848808",
+      "category": "top_sellers"
+    },
+    {
+      "appId": 74190,
+      "name": "Escape from Tarkov - The Unheard Steam Edition",
+      "originalPriceYen": 28000,
+      "finalPriceYen": 22989,
+      "discountPercent": 18,
+      "isFree": false,
+      "storeUrl": "https://store.steampowered.com/app/74190/?l=japanese",
+      "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/bundles/74190/k398z72mc0yis44x/a949ef4a766eabee5a594ab98c86cee68cc00964/capsule_184x69.jpg?t=1779266178",
+      "category": "top_sellers"
+    },
+    {
+      "appId": 2868840,
+      "name": "Slay the Spire 2",
+      "originalPriceYen": 2800,
+      "finalPriceYen": 2240,
+      "discountPercent": 20,
+      "isFree": false,
+      "storeUrl": "https://store.steampowered.com/app/2868840/?l=japanese",
+      "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2868840/fb0ad136e9eaa4297a1ab3440d88ecb7209f44a2/capsule_184x69.jpg?t=1797608977",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2868840/6a19172e7bc3045dd4625018ca82dce8a18ed0ab/capsule_616x353.jpg?t=1797608977",
+      "category": "top_sellers"
+    },
+    {
+      "appId": 2246340,
+      "name": "モンスターハンターワイルズ",
+      "originalPriceYen": 4990,
+      "finalPriceYen": 3742,
+      "discountPercent": 25,
+      "isFree": false,
+      "storeUrl": "https://store.steampowered.com/app/2246340/?l=japanese",
+      "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2246340/970508d58e4f11f6f9ff3e2921b7eec558a50af8/capsule_184x69.jpg?t=1797310963",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2246340/a1df989a3b439e15171dc7144c1ce13c32abcae6/capsule_616x353.jpg?t=1797310963",
+      "category": "top_sellers"
     }
   ],
   "newReleases": [
+    {
+      "appId": 5795260,
+      "name": "この島、ほどいちゃおう！",
+      "originalPriceYen": 420,
+      "finalPriceYen": 378,
+      "discountPercent": 10,
+      "isFree": false,
+      "storeUrl": "https://store.steampowered.com/app/5795260/?l=japanese",
+      "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5795260/8342f64ff898bb0340db3ccbb3e30b68079bae13/capsule_184x69_japanese.jpg?t=1798358520",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5795260/fe83d14eb9779aa2cbf55d9b97303c413d30931d/capsule_616x353_japanese.jpg?t=1798358520",
+      "category": "new_releases"
+    },
+    {
+      "appId": 5647400,
+      "name": "Glitch: Living Patch",
+      "originalPriceYen": 1150,
+      "finalPriceYen": 862,
+      "discountPercent": 25,
+      "isFree": false,
+      "storeUrl": "https://store.steampowered.com/app/5647400/?l=japanese",
+      "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5647400/f892eb3f54cf84498fcd1dfd7ee235b854c9463b/capsule_184x69.jpg?t=1798358447",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5647400/11be05c5cd6c39af153f314f2274a4cbe1579a05/capsule_616x353.jpg?t=1798358447",
+      "category": "new_releases"
+    },
+    {
+      "appId": 5445570,
+      "name": "The Hardest Game Ever",
+      "originalPriceYen": 560,
+      "finalPriceYen": 504,
+      "discountPercent": 10,
+      "isFree": false,
+      "storeUrl": "https://store.steampowered.com/app/5445570/?l=japanese",
+      "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5445570/d5c65d1be0bf2e69100fe5dfb6e8aaaba7ba2f6e/capsule_184x69.jpg?t=1798353959",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5445570/dbd2100cf22c244689e4a248277c3f6adce7ab7a/capsule_616x353.jpg?t=1798353959",
+      "category": "new_releases"
+    },
+    {
+      "appId": 5614050,
+      "name": "Conveni",
+      "originalPriceYen": 845,
+      "finalPriceYen": 845,
+      "discountPercent": 0,
+      "isFree": false,
+      "storeUrl": "https://store.steampowered.com/app/5614050/?l=japanese",
+      "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5614050/a4d3cb123e2a3fc4687559ccd644d4135a412aab/capsule_184x69.jpg?t=1798339550",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5614050/378aac6bdea3c9ebc8edd70737224eef5b062748/capsule_616x353.jpg?t=1798339550",
+      "category": "new_releases"
+    },
     {
       "appId": 3127090,
       "name": "SphereFront",
@@ -196,6 +303,30 @@
       "storeUrl": "https://store.steampowered.com/app/3127090/?l=japanese",
       "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3127090/b34e560765c241e652b60e42592dd6cf501d0449/capsule_184x69.jpg?t=1798332394",
       "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3127090/e036136fdf34dbdd5f8556cf2baea298da1361ad/capsule_616x353.jpg?t=1798332394",
+      "category": "new_releases"
+    },
+    {
+      "appId": 5109620,
+      "name": "Esports Dynasty Manager",
+      "originalPriceYen": 1500,
+      "finalPriceYen": 1275,
+      "discountPercent": 15,
+      "isFree": false,
+      "storeUrl": "https://store.steampowered.com/app/5109620/?l=japanese",
+      "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5109620/e2fbdc14e07cd1dfbff279c14623904c993955a0/capsule_184x69.jpg?t=1798332169",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5109620/aec0e9f549fe890ad1dffe1c17f123fccfc0d65b/capsule_616x353.jpg?t=1798332169",
+      "category": "new_releases"
+    },
+    {
+      "appId": 5607980,
+      "name": "Slender Baddie",
+      "originalPriceYen": 845,
+      "finalPriceYen": 845,
+      "discountPercent": 0,
+      "isFree": false,
+      "storeUrl": "https://store.steampowered.com/app/5607980/?l=japanese",
+      "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5607980/cb2966bd6c0bb09afd87aa3ebbaf3d3adea0ef14/capsule_184x69.jpg?t=1798323015",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5607980/f76a260138523834505f89134585500de781badf/capsule_616x353.jpg?t=1798323015",
       "category": "new_releases"
     },
     {
@@ -232,6 +363,18 @@
       "storeUrl": "https://store.steampowered.com/app/4984210/?l=japanese",
       "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4984210/455bf8e0fb22255ddaea8092e244335d280d1030/capsule_184x69.jpg?t=1798317612",
       "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4984210/6d2c02dbe09666727c714e8aba62cf8c969f8905/capsule_616x353.jpg?t=1798317612",
+      "category": "new_releases"
+    },
+    {
+      "appId": 5807630,
+      "name": "Vector Siege",
+      "originalPriceYen": 1400,
+      "finalPriceYen": 1120,
+      "discountPercent": 20,
+      "isFree": false,
+      "storeUrl": "https://store.steampowered.com/app/5807630/?l=japanese",
+      "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5807630/cc0f4b37ed9bf844c863104c8d0de9bfee761889/capsule_184x69.jpg?t=1798327850",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5807630/2cb0fe26d1f52ff8c4db8c8163aec07be4ee1956/capsule_616x353.jpg?t=1798327850",
       "category": "new_releases"
     },
     {
@@ -281,93 +424,21 @@
       "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5446640/b0cc680de08f25c533019bbeb8f9bcdb967ea9dc/capsule_184x69.jpg?t=1798315554",
       "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5446640/e304364aafe24c9f2d728ce9e276bee83cbcbb4d/capsule_616x353.jpg?t=1798315554",
       "category": "new_releases"
-    },
+    }
+  ],
+  "comingSoon": [
     {
-      "appId": 5499300,
-      "name": "White Ninja",
+      "appId": 5850630,
+      "name": "Alpha Strike",
       "originalPriceYen": 0,
       "finalPriceYen": 0,
       "discountPercent": 0,
       "isFree": true,
-      "storeUrl": "https://store.steampowered.com/app/5499300/?l=japanese",
-      "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5499300/66d692df1da4fdf71f1e9a6ac7f97537fc18520e/capsule_184x69.jpg?t=1798313367",
-      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5499300/7a98e52a1f854ea95964c19504267201fe4c5893/capsule_616x353.jpg?t=1798313367",
-      "category": "new_releases"
+      "storeUrl": "https://store.steampowered.com/app/5850630/?l=japanese",
+      "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5850630/3e5d0d150ce165ad2e89b2920d11255871fa5e16/capsule_184x69.jpg?t=1798354069",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5850630/443e100838af1e8dedfdc9fbe3be0118243ef3fc/capsule_616x353.jpg?t=1798354069",
+      "category": "coming_soon"
     },
-    {
-      "appId": 5030960,
-      "name": "PAWN SHIFT",
-      "originalPriceYen": 560,
-      "finalPriceYen": 476,
-      "discountPercent": 15,
-      "isFree": false,
-      "storeUrl": "https://store.steampowered.com/app/5030960/?l=japanese",
-      "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5030960/f39635a14134133afd84e20a331587e8e34887f3/capsule_184x69.jpg?t=1798311678",
-      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5030960/d13d4d683947ad0bd6861bf8bede029a2c46ad59/capsule_616x353.jpg?t=1798311678",
-      "category": "new_releases"
-    },
-    {
-      "appId": 5615040,
-      "name": "핵심간호술기 시뮬레이터 (CNSS)",
-      "originalPriceYen": 1410,
-      "finalPriceYen": 1127,
-      "discountPercent": 20,
-      "isFree": false,
-      "storeUrl": "https://store.steampowered.com/app/5615040/?l=japanese",
-      "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5615040/072751c17426dd7d37fc61b002c39ba349daa9ad/capsule_184x69.jpg?t=1798333067",
-      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5615040/797b678c07af70a135a19380d8001e9bc5b377e1/capsule_616x353.jpg?t=1798333067",
-      "category": "new_releases"
-    },
-    {
-      "appId": 5205550,
-      "name": "SEDUCTION GYM",
-      "originalPriceYen": 1600,
-      "finalPriceYen": 960,
-      "discountPercent": 40,
-      "isFree": false,
-      "storeUrl": "https://store.steampowered.com/app/5205550/?l=japanese",
-      "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5205550/197fa49c7f26fbff6920daaab648633f4fa60015/capsule_184x69.jpg?t=1798308446",
-      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5205550/9f9ed06af95f16d585252bdb947acd6e4f589cf0/capsule_616x353.jpg?t=1798308446",
-      "category": "new_releases"
-    },
-    {
-      "appId": 5425390,
-      "name": "Nebula",
-      "originalPriceYen": 2661,
-      "finalPriceYen": 2128,
-      "discountPercent": 20,
-      "isFree": false,
-      "storeUrl": "https://store.steampowered.com/app/5425390/?l=japanese",
-      "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5425390/52c817bcc8fbe85115737e07953fde18508588f8/capsule_184x69.jpg?t=1798308215",
-      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5425390/a43cc5e2cd6946c60a9eddef2f9a2cc51d8f539e/capsule_616x353.jpg?t=1798308215",
-      "category": "new_releases"
-    },
-    {
-      "appId": 5687070,
-      "name": "Victory's Grave: Air Cav",
-      "originalPriceYen": 1400,
-      "finalPriceYen": 1190,
-      "discountPercent": 15,
-      "isFree": false,
-      "storeUrl": "https://store.steampowered.com/app/5687070/?l=japanese",
-      "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5687070/8ffc89d782501d9c980ea029f564a83e5f362826/capsule_184x69.jpg?t=1798308087",
-      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5687070/28b644d5a09baf8aadf4b712df0d9f0bb30f8105/capsule_616x353.jpg?t=1798308087",
-      "category": "new_releases"
-    },
-    {
-      "appId": 5634740,
-      "name": "Gnomebody At Home",
-      "originalPriceYen": 1400,
-      "finalPriceYen": 840,
-      "discountPercent": 40,
-      "isFree": false,
-      "storeUrl": "https://store.steampowered.com/app/5634740/?l=japanese",
-      "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5634740/ffa76ed7e84c29178ee95b2d9a71a2c995525f14/capsule_184x69.jpg?t=1798308035",
-      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5634740/c348fc71901e845fe90f2e3c6593f42cf7d79f9b/capsule_616x353.jpg?t=1798308035",
-      "category": "new_releases"
-    }
-  ],
-  "comingSoon": [
     {
       "appId": 5460950,
       "name": "Grind With Your Friends",
@@ -376,8 +447,8 @@
       "discountPercent": 0,
       "isFree": true,
       "storeUrl": "https://store.steampowered.com/app/5460950/?l=japanese",
-      "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5460950/c47e9044d41f858a6b93b9b994be9a6abe7c03e7/capsule_184x69.jpg?t=1798332204",
-      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5460950/c26dfb007e89201c94920699eca81aae34d3642e/capsule_616x353.jpg?t=1798332204",
+      "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5460950/c47e9044d41f858a6b93b9b994be9a6abe7c03e7/capsule_184x69.jpg?t=1798351667",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5460950/c26dfb007e89201c94920699eca81aae34d3642e/capsule_616x353.jpg?t=1798351667",
       "category": "coming_soon"
     },
     {
@@ -393,18 +464,6 @@
       "category": "coming_soon"
     },
     {
-      "appId": 5867140,
-      "name": "NoBody Found Demo",
-      "originalPriceYen": 0,
-      "finalPriceYen": 0,
-      "discountPercent": 0,
-      "isFree": true,
-      "storeUrl": "https://store.steampowered.com/app/5867140/?l=japanese",
-      "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5867140/369b5357edaffca523c4fdd622892ab0403827c7/capsule_184x69.jpg?t=1797855739",
-      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5867140/34a7effd5b4601756d13d011fc99ac3548f7145a/capsule_616x353.jpg?t=1797855739",
-      "category": "coming_soon"
-    },
-    {
       "appId": 5707380,
       "name": "Australian Rules Football Manager 2027",
       "originalPriceYen": 0,
@@ -417,6 +476,18 @@
       "category": "coming_soon"
     },
     {
+      "appId": 5867140,
+      "name": "NoBody Found Demo",
+      "originalPriceYen": 0,
+      "finalPriceYen": 0,
+      "discountPercent": 0,
+      "isFree": true,
+      "storeUrl": "https://store.steampowered.com/app/5867140/?l=japanese",
+      "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5867140/369b5357edaffca523c4fdd622892ab0403827c7/capsule_184x69.jpg?t=1797855739",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5867140/34a7effd5b4601756d13d011fc99ac3548f7145a/capsule_616x353.jpg?t=1797855739",
+      "category": "coming_soon"
+    },
+    {
       "appId": 5781860,
       "name": "Shhh! Babanne's Junkyard",
       "originalPriceYen": 0,
@@ -426,18 +497,6 @@
       "storeUrl": "https://store.steampowered.com/app/5781860/?l=japanese",
       "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5781860/4ff0262ccb57facaacff1eb0730df2d5f0f8c7a1/capsule_184x69.jpg?t=1798315531",
       "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5781860/b5e8b6a18b67f4a0d7469e25654a064268f5a6ef/capsule_616x353.jpg?t=1798315531",
-      "category": "coming_soon"
-    },
-    {
-      "appId": 5830580,
-      "name": "Mineral Zone Demo",
-      "originalPriceYen": 0,
-      "finalPriceYen": 0,
-      "discountPercent": 0,
-      "isFree": true,
-      "storeUrl": "https://store.steampowered.com/app/5830580/?l=japanese",
-      "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5830580/6d89f57146878f9af4514558d355dc98c8043a28/capsule_184x69.jpg?t=1798135710",
-      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5830580/0ed286f7c587c07150f45d9b503e64e7064e609b/capsule_616x353.jpg?t=1798135710",
       "category": "coming_soon"
     },
     {
@@ -465,27 +524,27 @@
       "category": "coming_soon"
     },
     {
-      "appId": 5674030,
-      "name": "Elsher",
+      "appId": 5166720,
+      "name": "Kofu Railway",
       "originalPriceYen": 0,
       "finalPriceYen": 0,
       "discountPercent": 0,
       "isFree": true,
-      "storeUrl": "https://store.steampowered.com/app/5674030/?l=japanese",
-      "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5674030/256539b5e829c6dcb71cf827da719fd93bc494f6/capsule_184x69.jpg?t=1797731914",
-      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5674030/2533b5211abf7af3440d4b038050e09c54325cdd/capsule_616x353.jpg?t=1797731914",
+      "storeUrl": "https://store.steampowered.com/app/5166720/?l=japanese",
+      "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5166720/3c169bbf6715e1be27638c400f950ec06ee66050/capsule_184x69.jpg?t=1798355496",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5166720/89ced94ac858626d0b434a422087b079fa69f1d5/capsule_616x353.jpg?t=1798355496",
       "category": "coming_soon"
     },
     {
-      "appId": 5800290,
-      "name": "アストラ・タクティクス",
+      "appId": 5830580,
+      "name": "Mineral Zone Demo",
       "originalPriceYen": 0,
       "finalPriceYen": 0,
       "discountPercent": 0,
       "isFree": true,
-      "storeUrl": "https://store.steampowered.com/app/5800290/?l=japanese",
-      "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5800290/26b6518c83642247e007967019c261f3c41a5524/capsule_184x69.jpg?t=1797289685",
-      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5800290/9b61a15cc3c673f65048040968819eac6f2951e3/capsule_616x353.jpg?t=1797289685",
+      "storeUrl": "https://store.steampowered.com/app/5830580/?l=japanese",
+      "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5830580/6d89f57146878f9af4514558d355dc98c8043a28/capsule_184x69.jpg?t=1798135710",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5830580/0ed286f7c587c07150f45d9b503e64e7064e609b/capsule_616x353.jpg?t=1798135710",
       "category": "coming_soon"
     }
   ],
@@ -494,151 +553,151 @@
       "rank": 1,
       "appId": 730,
       "lastWeekRank": 1,
-      "peakInGame": 1280744
+      "peakInGame": 1366514
     },
     {
       "rank": 2,
       "appId": 578080,
-      "lastWeekRank": 3,
-      "peakInGame": 1094507
+      "lastWeekRank": 2,
+      "peakInGame": 927766
     },
     {
       "rank": 3,
       "appId": 570,
-      "lastWeekRank": 2,
-      "peakInGame": 809588
+      "lastWeekRank": 3,
+      "peakInGame": 862540
     },
     {
       "rank": 4,
       "appId": 431960,
       "lastWeekRank": 4,
-      "peakInGame": 116822
+      "peakInGame": 121833
     },
     {
       "rank": 5,
       "appId": 2694490,
       "lastWeekRank": 5,
-      "peakInGame": 470798
+      "peakInGame": 510832
     },
     {
       "rank": 6,
       "appId": 4262460,
       "lastWeekRank": 6,
-      "peakInGame": 364288
+      "peakInGame": 391647
     },
     {
       "rank": 7,
       "appId": 1422450,
       "lastWeekRank": 7,
-      "peakInGame": 175467
+      "peakInGame": 187262
     },
     {
       "rank": 8,
       "appId": 1172470,
       "lastWeekRank": 8,
-      "peakInGame": 198352
+      "peakInGame": 212182
     },
     {
       "rank": 9,
       "appId": 2868840,
       "lastWeekRank": 9,
-      "peakInGame": 123104
+      "peakInGame": 131014
     },
     {
       "rank": 10,
       "appId": 236390,
       "lastWeekRank": 10,
-      "peakInGame": 104126
+      "peakInGame": 115549
     },
     {
       "rank": 11,
       "appId": 359550,
       "lastWeekRank": 11,
-      "peakInGame": 85329
+      "peakInGame": 91183
     },
     {
       "rank": 12,
       "appId": 2767030,
-      "lastWeekRank": 14,
-      "peakInGame": 75009
+      "lastWeekRank": 13,
+      "peakInGame": 80534
     },
     {
       "rank": 13,
-      "appId": 381210,
-      "lastWeekRank": 18,
-      "peakInGame": 56664
+      "appId": 1938090,
+      "lastWeekRank": 12,
+      "peakInGame": 82127
     },
     {
       "rank": 14,
-      "appId": 1938090,
-      "lastWeekRank": 12,
-      "peakInGame": 75122
+      "appId": 5734740,
+      "lastWeekRank": null,
+      "peakInGame": 132010
     },
     {
       "rank": 15,
-      "appId": 322170,
+      "appId": 413150,
       "lastWeekRank": 15,
-      "peakInGame": 56495
+      "peakInGame": 116827
     },
     {
       "rank": 16,
-      "appId": 413150,
-      "lastWeekRank": 17,
-      "peakInGame": 105166
+      "appId": 381210,
+      "lastWeekRank": 19,
+      "peakInGame": 60657
     },
     {
       "rank": 17,
-      "appId": 1973530,
-      "lastWeekRank": 19,
-      "peakInGame": 62963
+      "appId": 105600,
+      "lastWeekRank": 25,
+      "peakInGame": 53769
     },
     {
       "rank": 18,
-      "appId": 252490,
-      "lastWeekRank": 20,
-      "peakInGame": 129810
+      "appId": 550,
+      "lastWeekRank": 21,
+      "peakInGame": 63147
     },
     {
       "rank": 19,
-      "appId": 230410,
-      "lastWeekRank": 13,
-      "peakInGame": 83086
+      "appId": 322170,
+      "lastWeekRank": 18,
+      "peakInGame": 55205
     },
     {
       "rank": 20,
-      "appId": 105600,
-      "lastWeekRank": 29,
-      "peakInGame": 49284
+      "appId": 252490,
+      "lastWeekRank": 17,
+      "peakInGame": 135745
     },
     {
       "rank": 21,
-      "appId": 550,
-      "lastWeekRank": 27,
-      "peakInGame": 58384
+      "appId": 230410,
+      "lastWeekRank": 16,
+      "peakInGame": 82536
     },
     {
       "rank": 22,
-      "appId": 3240220,
-      "lastWeekRank": 16,
-      "peakInGame": 83966
+      "appId": 1973530,
+      "lastWeekRank": 23,
+      "peakInGame": 57764
     },
     {
       "rank": 23,
-      "appId": 553850,
-      "lastWeekRank": 23,
-      "peakInGame": 44114
+      "appId": 3240220,
+      "lastWeekRank": 14,
+      "peakInGame": 87255
     },
     {
       "rank": 24,
       "appId": 2357570,
       "lastWeekRank": 22,
-      "peakInGame": 48830
+      "peakInGame": 51905
     },
     {
       "rank": 25,
-      "appId": 250900,
-      "lastWeekRank": 30,
-      "peakInGame": 39363
+      "appId": 553850,
+      "lastWeekRank": 27,
+      "peakInGame": 47633
     }
   ],
   "appDetails": [
@@ -656,18 +715,45 @@
       ],
       "metacriticScore": 82,
       "shortDescription": "物語を最初から最後まで体験できる、ゲーム「進撃の巨人」シリーズの集大成です。立体機動アクションもさらに進化。シリーズ最高峰の爽快でスタイリッシュなアクションをお楽しみください。",
-      "currentPlayers": 3068,
+      "currentPlayers": 3700,
       "reviews": {
-        "totalUp": 1120,
-        "totalDown": 597,
-        "totalReviews": 1717,
-        "positiveRatioPct": 65.2,
-        "recentUp": 1120,
-        "recentDown": 597,
-        "recentPositiveRatioPct": 65.2
+        "totalUp": 1126,
+        "totalDown": 598,
+        "totalReviews": 1724,
+        "positiveRatioPct": 65.3,
+        "recentUp": 1126,
+        "recentDown": 598,
+        "recentPositiveRatioPct": 65.3
       },
       "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2916700/ce59c2a6e8cd9aeccff39ef44ba4927ae26219ec/header_japanese.jpg?t=1798160410",
       "storeUrl": "https://store.steampowered.com/app/2916700/?l=japanese"
+    },
+    {
+      "appId": 2288340,
+      "name": "ACE COMBAT 8: WINGS OF THEVE",
+      "releaseDate": "2026年10月1日",
+      "comingSoon": false,
+      "isFree": false,
+      "priceYen": 6853,
+      "discountPercent": 30,
+      "hasDemo": true,
+      "genres": [
+        "アクション"
+      ],
+      "metacriticScore": null,
+      "shortDescription": "空を自由自在に飛び回る爽快感、自身の状況判断で次々と敵を撃破する快感、難局を打破し英雄となる達成感を味わうドラマティックフライトシューティング。最高峰の空・自然・都市のグラフィックと没入感の高いシネマ表現によって体感する、本物のエースパイロットとなる物語。",
+      "currentPlayers": 8140,
+      "reviews": {
+        "totalUp": 23915,
+        "totalDown": 3868,
+        "totalReviews": 27783,
+        "positiveRatioPct": 86.1,
+        "recentUp": 2013,
+        "recentDown": 253,
+        "recentPositiveRatioPct": 88.8
+      },
+      "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2288340/13dea8084135fd130605b78189c82e39bf944c35/header.jpg?t=1797977575",
+      "storeUrl": "https://store.steampowered.com/app/2288340/?l=japanese"
     },
     {
       "appId": 5274480,
@@ -686,67 +772,18 @@
       ],
       "metacriticScore": null,
       "shortDescription": "弱小球団から、時代を築く名門へ。ドラフト、選手育成、FA、トレード、球場経営を通じて、あなただけのプロ野球史を作る本格球団経営シミュレーション。二刀流への挑戦、無名選手の覚醒、予想外の移籍――毎年、新たなドラマが生まれる。",
-      "currentPlayers": 576,
+      "currentPlayers": 901,
       "reviews": {
-        "totalUp": 18,
-        "totalDown": 6,
-        "totalReviews": 24,
-        "positiveRatioPct": 75,
-        "recentUp": 18,
-        "recentDown": 6,
-        "recentPositiveRatioPct": 75
+        "totalUp": 20,
+        "totalDown": 7,
+        "totalReviews": 27,
+        "positiveRatioPct": 74.1,
+        "recentUp": 20,
+        "recentDown": 7,
+        "recentPositiveRatioPct": 74.1
       },
       "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5274480/0a82ea8f66248d277207752427e5d0cd1f9fe7ec/header_japanese.jpg?t=1798038022",
       "storeUrl": "https://store.steampowered.com/app/5274480/?l=japanese"
-    },
-    {
-      "appId": 2288340,
-      "name": "ACE COMBAT 8: WINGS OF THEVE",
-      "releaseDate": "2026年10月1日",
-      "comingSoon": false,
-      "isFree": false,
-      "priceYen": 6853,
-      "discountPercent": 30,
-      "hasDemo": true,
-      "genres": [
-        "アクション"
-      ],
-      "metacriticScore": null,
-      "shortDescription": "空を自由自在に飛び回る爽快感、自身の状況判断で次々と敵を撃破する快感、難局を打破し英雄となる達成感を味わうドラマティックフライトシューティング。最高峰の空・自然・都市のグラフィックと没入感の高いシネマ表現によって体感する、本物のエースパイロットとなる物語。",
-      "currentPlayers": 6785,
-      "reviews": {
-        "totalUp": 23873,
-        "totalDown": 3862,
-        "totalReviews": 27735,
-        "positiveRatioPct": 86.1,
-        "recentUp": 1971,
-        "recentDown": 247,
-        "recentPositiveRatioPct": 88.9
-      },
-      "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2288340/13dea8084135fd130605b78189c82e39bf944c35/header.jpg?t=1797977575",
-      "storeUrl": "https://store.steampowered.com/app/2288340/?l=japanese"
-    },
-    {
-      "appId": 4490930,
-      "name": "Escape from Tarkov: TarCoin Ingame Currency",
-      "releaseDate": "2026年7月8日",
-      "comingSoon": false,
-      "isFree": false,
-      "priceYen": 800,
-      "discountPercent": 0,
-      "hasDemo": false,
-      "genres": [
-        "アクション",
-        "MM（Massively Multiplayer）",
-        "RPG",
-        "シミュレーション"
-      ],
-      "metacriticScore": null,
-      "shortDescription": "Customize your PMC, expand your stash, grab seasonal offers. Make Tarkov uniquely yours. Bigger packs, better deals.",
-      "currentPlayers": 0,
-      "reviews": null,
-      "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4490930/0200cf85c6d46a3f2d10bd8060705c1e787fc1a7/header.jpg?t=1783946240",
-      "storeUrl": "https://store.steampowered.com/app/4490930/?l=japanese"
     },
     {
       "appId": 4150720,
@@ -764,18 +801,192 @@
       ],
       "metacriticScore": null,
       "shortDescription": "あなたを殺したいほど愛している悪魔と繰り広げる、魂を吐くか吐かせるかのロシアンルーレット飲みサバイバル。酔うほどにルールを逸脱し、死ぬほど愉しいワンナイトを味わうのだ。",
-      "currentPlayers": 11887,
+      "currentPlayers": 15516,
       "reviews": {
-        "totalUp": 56389,
-        "totalDown": 2706,
-        "totalReviews": 59095,
+        "totalUp": 56599,
+        "totalDown": 2712,
+        "totalReviews": 59311,
         "positiveRatioPct": 95.4,
-        "recentUp": 56389,
-        "recentDown": 2706,
+        "recentUp": 56599,
+        "recentDown": 2712,
         "recentPositiveRatioPct": 95.4
       },
       "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/fb0f0f178d83fba603c7ace2964ab74f88a41ee2/header_japanese.jpg?t=1797536596",
       "storeUrl": "https://store.steampowered.com/app/4150720/?l=japanese"
+    },
+    {
+      "appId": 3932890,
+      "name": "Escape from Tarkov",
+      "releaseDate": "2025年11月15日",
+      "comingSoon": false,
+      "isFree": false,
+      "priceYen": 5625,
+      "discountPercent": 25,
+      "hasDemo": false,
+      "genres": [
+        "アクション",
+        "MM（Massively Multiplayer）",
+        "RPG",
+        "シミュレーション"
+      ],
+      "metacriticScore": null,
+      "shortDescription": "『Escape from Tarkov』は、レイド毎にリスクを伴う、ハードコアな一人称のエクストラクションシューティングゲームです。プレイヤーやAIと戦い、アイテムを収集し、生還するのです。リアルな戦闘、武器のカスタマイズ、サバイバル、取引、そしてクラフトによってこの過酷なオン…",
+      "currentPlayers": 48740,
+      "reviews": {
+        "totalUp": 33318,
+        "totalDown": 34013,
+        "totalReviews": 67331,
+        "positiveRatioPct": 49.5,
+        "recentUp": 824,
+        "recentDown": 552,
+        "recentPositiveRatioPct": 59.9
+      },
+      "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3932890/388b9e19a2d0f6acda6a5c7b5b417682fab1abdf/header.jpg?t=1798297250",
+      "storeUrl": "https://store.steampowered.com/app/3932890/?l=japanese"
+    },
+    {
+      "appId": 1245620,
+      "name": "ELDEN RING",
+      "releaseDate": "2022年2月24日",
+      "comingSoon": false,
+      "isFree": false,
+      "priceYen": 6006,
+      "discountPercent": 35,
+      "hasDemo": false,
+      "genres": [
+        "アクション",
+        "RPG"
+      ],
+      "metacriticScore": 94,
+      "shortDescription": "本作は、本格的なダークファンタジーの世界を舞台にしたアクションRPGタイトルです。 広大なフィールドとダンジョン探索による未知の発見。立ちはだかる困難と、それを乗り越えた時の達成感。そして、登場人物たちの思惑が交錯する群像劇をお楽しみいただけます。",
+      "currentPlayers": 37036,
+      "reviews": {
+        "totalUp": 809237,
+        "totalDown": 88296,
+        "totalReviews": 897533,
+        "positiveRatioPct": 90.2,
+        "recentUp": 13593,
+        "recentDown": 780,
+        "recentPositiveRatioPct": 94.6
+      },
+      "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg?t=1790290043",
+      "storeUrl": "https://store.steampowered.com/app/1245620/?l=japanese"
+    },
+    {
+      "appId": 5207980,
+      "name": "OUTLIER",
+      "releaseDate": "2026年12月1日",
+      "comingSoon": false,
+      "isFree": false,
+      "priceYen": 880,
+      "discountPercent": 0,
+      "hasDemo": false,
+      "genres": [
+        "アクション",
+        "カジュアル",
+        "インディー"
+      ],
+      "metacriticScore": null,
+      "shortDescription": "NPCのふりをしろ。我慢しろ。バレたら撃たれる。おそろいの防護服を着た最大160人のNPCに紛れ、ダンス、ムーンウォーク、おならなど、こみ上げる衝動に耐えろ。銃を持った監視員が、群衆に潜むプレイヤーを探している。バックルームが舞台の、2〜16人で遊べるオンラインかくれんぼ。",
+      "currentPlayers": 909,
+      "reviews": {
+        "totalUp": 170,
+        "totalDown": 12,
+        "totalReviews": 182,
+        "positiveRatioPct": 93.4,
+        "recentUp": 101,
+        "recentDown": 6,
+        "recentPositiveRatioPct": 94.4
+      },
+      "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5207980/c50ef37cc1e9a35b026f4e7f659ef20cf8a6cd1b/header.jpg?t=1797848808",
+      "storeUrl": "https://store.steampowered.com/app/5207980/?l=japanese"
+    },
+    {
+      "appId": 2868840,
+      "name": "Slay the Spire 2",
+      "releaseDate": "2026年3月5日",
+      "comingSoon": false,
+      "isFree": false,
+      "priceYen": 2240,
+      "discountPercent": 20,
+      "hasDemo": false,
+      "genres": [
+        "インディー",
+        "ストラテジー",
+        "早期アクセス"
+      ],
+      "metacriticScore": null,
+      "shortDescription": "あの象徴的なデッキ構築型ローグライクが帰ってきた。Slay the Spire 2をプレイして、ユニークなデッキを構築し、奇怪な生物たちと出会い、圧倒的な力を秘めたレリックを発見しよう！",
+      "currentPlayers": 92898,
+      "reviews": {
+        "totalUp": 158934,
+        "totalDown": 92250,
+        "totalReviews": 251184,
+        "positiveRatioPct": 63.3,
+        "recentUp": 2116,
+        "recentDown": 406,
+        "recentPositiveRatioPct": 83.9
+      },
+      "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2868840/b0958d387dc366211e0f353443710cfcf9fdb020/header.jpg?t=1797608977",
+      "storeUrl": "https://store.steampowered.com/app/2868840/?l=japanese"
+    },
+    {
+      "appId": 2246340,
+      "name": "モンスターハンターワイルズ",
+      "releaseDate": "2025年2月27日",
+      "comingSoon": false,
+      "isFree": false,
+      "priceYen": 3742,
+      "discountPercent": 25,
+      "hasDemo": true,
+      "genres": [
+        "アクション",
+        "アドベンチャー",
+        "RPG"
+      ],
+      "metacriticScore": null,
+      "shortDescription": "荒々しく獰猛な自然が、襲い来る。 刻一刻とダイナミックにその姿を変貌させるフィールド。二面性をもつ世界に生きる、モンスターと人々の物語。 進化したハンティングアクションと、途切れることのない没入感を追求した究極の狩猟体験が、あなたを待っている。",
+      "currentPlayers": 31314,
+      "reviews": {
+        "totalUp": 113685,
+        "totalDown": 100758,
+        "totalReviews": 214443,
+        "positiveRatioPct": 53,
+        "recentUp": 1052,
+        "recentDown": 398,
+        "recentPositiveRatioPct": 72.6
+      },
+      "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2246340/header.jpg?t=1797310963",
+      "storeUrl": "https://store.steampowered.com/app/2246340/?l=japanese"
+    },
+    {
+      "appId": 2909400,
+      "name": "FINAL FANTASY VII REBIRTH",
+      "releaseDate": "2025年1月23日",
+      "comingSoon": false,
+      "isFree": false,
+      "priceYen": 986,
+      "discountPercent": 85,
+      "hasDemo": false,
+      "genres": [
+        "アクション",
+        "アドベンチャー",
+        "RPG"
+      ],
+      "metacriticScore": null,
+      "shortDescription": "魔晄都市ミッドガルを脱出したクラウドたちは広大な世界に旅立つ。 新たに語られるストーリー、広大な世界での自由な冒険、仲間との絆が深まるバトル―― 『FINAL FANTASY VII REMAKE』から、さらに進化したゲーム体験が再誕する。",
+      "currentPlayers": 4310,
+      "reviews": {
+        "totalUp": 21446,
+        "totalDown": 7940,
+        "totalReviews": 29386,
+        "positiveRatioPct": 73,
+        "recentUp": 424,
+        "recentDown": 244,
+        "recentPositiveRatioPct": 63.5
+      },
+      "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2909400/64a1006a85342c7d3e4b1e1b8e562fee2dc86578/header.jpg?t=1793774936",
+      "storeUrl": "https://store.steampowered.com/app/2909400/?l=japanese"
     },
     {
       "appId": 1091500,
@@ -791,14 +1002,14 @@
       ],
       "metacriticScore": 86,
       "shortDescription": "『サイバーパンク2077』――未来の巨大都市ナイトシティを舞台にしたオープンワールド・アクションアドベンチャーRPG",
-      "currentPlayers": 47648,
+      "currentPlayers": 47929,
       "reviews": {
-        "totalUp": 836005,
-        "totalDown": 152697,
-        "totalReviews": 988702,
+        "totalUp": 836119,
+        "totalDown": 152705,
+        "totalReviews": 988824,
         "positiveRatioPct": 84.6,
-        "recentUp": 38507,
-        "recentDown": 2597,
+        "recentUp": 38621,
+        "recentDown": 2605,
         "recentPositiveRatioPct": 93.7
       },
       "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/e9047d8ec47ae3d94bb8b464fb0fc9e9972b4ac7/header.jpg?t=1794474878",
@@ -819,105 +1030,47 @@
       ],
       "metacriticScore": 88,
       "shortDescription": "隻腕の狼、戦国に忍ぶ。 史上最も血なまぐさい時代・戦国を舞台に、孤独な忍びの戦いを描くアクション・アドベンチャー。",
-      "currentPlayers": 4410,
+      "currentPlayers": 6721,
       "reviews": {
-        "totalUp": 264096,
-        "totalDown": 17419,
-        "totalReviews": 281515,
+        "totalUp": 264113,
+        "totalDown": 17423,
+        "totalReviews": 281536,
         "positiveRatioPct": 93.8,
-        "recentUp": 5727,
-        "recentDown": 382,
+        "recentUp": 5744,
+        "recentDown": 386,
         "recentPositiveRatioPct": 93.7
       },
       "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/814380/header.jpg?t=1762888662",
       "storeUrl": "https://store.steampowered.com/app/814380/?l=japanese"
     },
     {
-      "appId": 2215430,
-      "name": "Ghost of Tsushima DIRECTOR'S CUT",
-      "releaseDate": "2024年5月16日",
+      "appId": 3240220,
+      "name": "グランド・セフト・オートV エンハンスト",
+      "releaseDate": "2025年3月4日",
       "comingSoon": false,
       "isFree": false,
-      "priceYen": 3795,
+      "priceYen": 2190,
       "discountPercent": 50,
       "hasDemo": false,
       "genres": [
         "アクション",
-        "アドベンチャー"
+        "アドベンチャー",
+        "レース"
       ],
       "metacriticScore": null,
-      "shortDescription": "嵐が、来る。『Ghost of Tsushima DIRECTOR’S CUT』のPC用完全版でオープンワールド時代劇アクションアドベンチャーへ足を踏み入れ、自身の道を切り開こう。本作はSucker Punch Productions、Nixxes Software、PlayS…",
-      "currentPlayers": 5700,
+      "shortDescription": "大ヒットの『グランド・セフト・オートV』と「GTAオンライン」を体験しよう - 新世代用に美麗なグラフィック、短縮されたロード時間、3Dオーディオなどのアップグレード。さらに、「GTAオンライン」プレイヤー用の限定コンテンツなど。",
+      "currentPlayers": 63091,
       "reviews": {
-        "totalUp": 66041,
-        "totalDown": 5128,
-        "totalReviews": 71169,
-        "positiveRatioPct": 92.8,
-        "recentUp": 3474,
-        "recentDown": 252,
-        "recentPositiveRatioPct": 93.2
+        "totalUp": 216666,
+        "totalDown": 42258,
+        "totalReviews": 258924,
+        "positiveRatioPct": 83.7,
+        "recentUp": 5384,
+        "recentDown": 515,
+        "recentPositiveRatioPct": 91.3
       },
-      "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2215430/header.jpg?t=1763409398",
-      "storeUrl": "https://store.steampowered.com/app/2215430/?l=japanese"
-    },
-    {
-      "appId": 3164500,
-      "name": "Schedule I",
-      "releaseDate": "2025年3月24日",
-      "comingSoon": false,
-      "isFree": false,
-      "priceYen": 1380,
-      "discountPercent": 40,
-      "hasDemo": true,
-      "genres": [
-        "アクション",
-        "インディー",
-        "シミュレーション",
-        "ストラテジー",
-        "早期アクセス"
-      ],
-      "metacriticScore": null,
-      "shortDescription": "うらぶれた街、ハイランド・ポイントでさまざまな麻薬を製造して売りさばき、しがない麻薬密売人から麻薬王へ。物件や店舗、手下などを増やして自分の帝国を拡大せよ。",
-      "currentPlayers": 17034,
-      "reviews": {
-        "totalUp": 299209,
-        "totalDown": 7618,
-        "totalReviews": 306827,
-        "positiveRatioPct": 97.5,
-        "recentUp": 1897,
-        "recentDown": 100,
-        "recentPositiveRatioPct": 95
-      },
-      "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3164500/header.jpg?t=1798107365",
-      "storeUrl": "https://store.steampowered.com/app/3164500/?l=japanese"
-    },
-    {
-      "appId": 1245620,
-      "name": "ELDEN RING",
-      "releaseDate": "2022年2月24日",
-      "comingSoon": false,
-      "isFree": false,
-      "priceYen": 6006,
-      "discountPercent": 35,
-      "hasDemo": false,
-      "genres": [
-        "アクション",
-        "RPG"
-      ],
-      "metacriticScore": 94,
-      "shortDescription": "本作は、本格的なダークファンタジーの世界を舞台にしたアクションRPGタイトルです。 広大なフィールドとダンジョン探索による未知の発見。立ちはだかる困難と、それを乗り越えた時の達成感。そして、登場人物たちの思惑が交錯する群像劇をお楽しみいただけます。",
-      "currentPlayers": 32877,
-      "reviews": {
-        "totalUp": 809200,
-        "totalDown": 88292,
-        "totalReviews": 897492,
-        "positiveRatioPct": 90.2,
-        "recentUp": 13556,
-        "recentDown": 776,
-        "recentPositiveRatioPct": 94.6
-      },
-      "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg?t=1790290043",
-      "storeUrl": "https://store.steampowered.com/app/1245620/?l=japanese"
+      "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3240220/header_japanese.jpg?t=1781187782",
+      "storeUrl": "https://store.steampowered.com/app/3240220/?l=japanese"
     },
     {
       "appId": 1086940,
@@ -935,14 +1088,14 @@
       ],
       "metacriticScore": 96,
       "shortDescription": "Baldur’s Gate 3 is a story-rich, party-based RPG set in the universe of Dungeons &amp; Dragons, where your choices shape a tale of fellowsh…",
-      "currentPlayers": 47560,
+      "currentPlayers": 38613,
       "reviews": {
-        "totalUp": 764241,
-        "totalDown": 35799,
-        "totalReviews": 800040,
+        "totalUp": 764279,
+        "totalDown": 35805,
+        "totalReviews": 800084,
         "positiveRatioPct": 95.5,
-        "recentUp": 16684,
-        "recentDown": 588,
+        "recentUp": 16722,
+        "recentDown": 594,
         "recentPositiveRatioPct": 96.6
       },
       "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/48a2fcbda8565bb45025e98fd8ebde8a7203f6a0/header.jpg?t=1797422384",
@@ -963,109 +1116,128 @@
       ],
       "metacriticScore": null,
       "shortDescription": "『プラグマタ』はカプコンが贈る完全新作タイトル。 パズルとアクションが融合した、新感覚のSFアクションアドベンチャーです。月で遭難した調査員&quot;ヒュー&quot;と、アンドロイドの少女&quot;ディアナ&quot;。AIに支配された近未来の月面世界を舞台に、二人は互い…",
-      "currentPlayers": 2305,
+      "currentPlayers": 2070,
       "reviews": {
-        "totalUp": 37592,
-        "totalDown": 1456,
-        "totalReviews": 39048,
+        "totalUp": 37616,
+        "totalDown": 1457,
+        "totalReviews": 39073,
         "positiveRatioPct": 96.3,
-        "recentUp": 793,
-        "recentDown": 55,
-        "recentPositiveRatioPct": 93.5
+        "recentUp": 817,
+        "recentDown": 56,
+        "recentPositiveRatioPct": 93.6
       },
       "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3357650/e32e168b25ed68a0cf6264c220c07e96c2abfb56/header.jpg?t=1797909207",
       "storeUrl": "https://store.steampowered.com/app/3357650/?l=japanese"
     },
     {
-      "appId": 3127090,
-      "name": "SphereFront",
-      "releaseDate": "2026年12月26日",
+      "appId": 648800,
+      "name": "Raft",
+      "releaseDate": "2022年6月20日",
       "comingSoon": false,
       "isFree": false,
-      "priceYen": 507,
-      "discountPercent": 40,
-      "hasDemo": true,
-      "genres": [
-        "インディー",
-        "ストラテジー"
-      ],
-      "metacriticScore": null,
-      "shortDescription": "Battle more than 100 players across globe-spanning fronts in SphereFront.",
-      "currentPlayers": 0,
-      "reviews": null,
-      "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3127090/828ae2342ea8ff844578cb4563d5eef290573217/header.jpg?t=1798332394",
-      "storeUrl": "https://store.steampowered.com/app/3127090/?l=japanese"
-    },
-    {
-      "appId": 5573650,
-      "name": "ProtoForge",
-      "releaseDate": "2026年12月26日",
-      "comingSoon": false,
-      "isFree": false,
-      "priceYen": 168,
-      "discountPercent": 40,
+      "priceYen": 1742,
+      "discountPercent": 33,
       "hasDemo": false,
       "genres": [
-        "アニメーション & モデリング",
-        "デザイン & イラストレーション",
-        "ユーティリティ"
+        "アドベンチャー",
+        "インディー",
+        "シミュレーション"
       ],
       "metacriticScore": null,
-      "shortDescription": "印刷用のパーツをミリ単位で設計。図形の追加、穴あけ、中空化、パターン配置、結合ができ、画像をレリーフに変換し、結果がビルドプレートに収まる閉じたソリッドかを確認して、STL、OBJ、GLB で書き出せます。アカウントは不要です。",
-      "currentPlayers": 1,
-      "reviews": null,
-      "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5573650/21a6aafe50a4bf879feb0cf9030a0eaa8ad00a31/header.jpg?t=1798320850",
-      "storeUrl": "https://store.steampowered.com/app/5573650/?l=japanese"
+      "shortDescription": "Raft™ throws you and your friends into an epic oceanic adventure! Alone or together, players battle to survive a perilous voyage across a v…",
+      "currentPlayers": 15527,
+      "reviews": {
+        "totalUp": 326035,
+        "totalDown": 26714,
+        "totalReviews": 352749,
+        "positiveRatioPct": 92.4,
+        "recentUp": 3877,
+        "recentDown": 544,
+        "recentPositiveRatioPct": 87.7
+      },
+      "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/648800/header.jpg?t=1727184011",
+      "storeUrl": "https://store.steampowered.com/app/648800/?l=japanese"
     },
     {
-      "appId": 4954960,
-      "name": "Train Trek",
+      "appId": 5795260,
+      "name": "この島、ほどいちゃおう！",
+      "releaseDate": "2026年12月27日",
+      "comingSoon": false,
+      "isFree": false,
+      "priceYen": 378,
+      "discountPercent": 10,
+      "hasDemo": false,
+      "genres": [
+        "カジュアル",
+        "インディー"
+      ],
+      "metacriticScore": null,
+      "shortDescription": "この島のものは、ぜんぶ編みもの。くつしたから赤いほつれ糸を1本引っぱると、1段ずつほどけていくよ。800個以上のものをほどき、小さな橋を渡ってティーコジー島へ。大きな編みものを巻いて手伝ってくれる13匹の子猫を助けて、この島が何の上に編まれているのか確かめよう。",
+      "currentPlayers": 8,
+      "reviews": null,
+      "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5795260/825321c96b2e1b4a02167a7167d76d2652a8d78b/header_japanese.jpg?t=1798358520",
+      "storeUrl": "https://store.steampowered.com/app/5795260/?l=japanese"
+    },
+    {
+      "appId": 5647400,
+      "name": "Glitch: Living Patch",
+      "releaseDate": "2026年12月27日",
+      "comingSoon": false,
+      "isFree": false,
+      "priceYen": 862,
+      "discountPercent": 25,
+      "hasDemo": false,
+      "genres": [
+        "アドベンチャー",
+        "カジュアル",
+        "インディー"
+      ],
+      "metacriticScore": null,
+      "shortDescription": "An old game's Core is deleting everything imperfect, and little Glitch is first on its list. Is he really just a bug, or something more? He…",
+      "currentPlayers": 0,
+      "reviews": null,
+      "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5647400/a32399a205bd658090c126f74d84ffa37772bf52/header.jpg?t=1798358447",
+      "storeUrl": "https://store.steampowered.com/app/5647400/?l=japanese"
+    },
+    {
+      "appId": 5445570,
+      "name": "The Hardest Game Ever",
       "releaseDate": "2026年12月26日",
       "comingSoon": false,
-      "isFree": true,
-      "priceYen": 0,
+      "isFree": false,
+      "priceYen": 504,
+      "discountPercent": 10,
+      "hasDemo": false,
+      "genres": [
+        "インディー"
+      ],
+      "metacriticScore": null,
+      "shortDescription": "The Hardest Game Ever is a brutally difficult 2d platformer game, featuring constant death, a variety of different challenging puzzles, and…",
+      "currentPlayers": 0,
+      "reviews": null,
+      "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5445570/49f8f73b8224a803638e631d4c67bda801d5f32f/header.jpg?t=1798353959",
+      "storeUrl": "https://store.steampowered.com/app/5445570/?l=japanese"
+    },
+    {
+      "appId": 5614050,
+      "name": "Conveni",
+      "releaseDate": "2026年12月26日",
+      "comingSoon": false,
+      "isFree": false,
+      "priceYen": 845,
       "discountPercent": 0,
       "hasDemo": false,
       "genres": [
-        "アクション",
         "カジュアル",
         "インディー",
-        "ストラテジー",
-        "無料プレイ"
+        "シミュレーション"
       ],
       "metacriticScore": null,
-      "shortDescription": "基本プレイ無料のレール上タワーディフェンス。最後の装甲列車を目覚めさせ、あらゆる車両の内部を歩き、タレットで埋め尽くした編成で17の生きたバイオームを駆け抜けろ。内装付きの町を制圧し、警備された洞窟の保管庫へ突入、40種のキャリアパークを解放し、10のSteamリーダーボードを…",
-      "currentPlayers": 2,
-      "reviews": {
-        "totalUp": 5,
-        "totalDown": 1,
-        "totalReviews": 6,
-        "positiveRatioPct": 83.3,
-        "recentUp": 3,
-        "recentDown": 1,
-        "recentPositiveRatioPct": 75
-      },
-      "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4954960/e74bff6e07cd0a40fa38368ffc939c72cb49a073/header.jpg?t=1798320111",
-      "storeUrl": "https://store.steampowered.com/app/4954960/?l=japanese"
-    },
-    {
-      "appId": 4984210,
-      "name": "ASCII Dungeon Crawl: Doorfall",
-      "releaseDate": "2026年12月26日",
-      "comingSoon": false,
-      "isFree": false,
-      "priceYen": 655,
-      "discountPercent": 0,
-      "hasDemo": false,
-      "genres": [
-        "RPG"
-      ],
-      "metacriticScore": null,
-      "shortDescription": "A retro party-based roguelite drawn entirely in ASCII. Pick a door and face what waits behind it: turn-based battles, treacherous traps, cu…",
+      "shortDescription": "コンビニのバイト代で、カセットや携帯ゲーム機を少しずつ集めましょう。自分で接客することも、レジを自動勤務に任せることもできます。買ったものを仕事の合間に使って楽しむ、コンビニが舞台の放置型ゲームです。",
       "currentPlayers": 0,
       "reviews": null,
-      "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4984210/f82921b81e24ef2d134d1f1e48b45ae359e79ed5/header.jpg?t=1798317612",
-      "storeUrl": "https://store.steampowered.com/app/4984210/?l=japanese"
+      "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5614050/d569e7f8c915ced68c28c91e237a27e371c68237/header.jpg?t=1798339550",
+      "storeUrl": "https://store.steampowered.com/app/5614050/?l=japanese"
     },
     {
       "appId": 730,
@@ -1082,77 +1254,18 @@
       ],
       "metacriticScore": null,
       "shortDescription": "20年以上にわたり、Couter-Strikeは世界中の何百万人ものプレイヤーに、最高の対戦エクスペリエンスを提供してきました。そして今、CSの次なるチャプターが幕を開けようとしています。それが『Counter-Strike 2』です。",
-      "currentPlayers": 592590,
+      "currentPlayers": 816128,
       "reviews": {
-        "totalUp": 9313078,
-        "totalDown": 1515598,
-        "totalReviews": 10828676,
+        "totalUp": 9313257,
+        "totalDown": 1515627,
+        "totalReviews": 10828884,
         "positiveRatioPct": 86,
-        "recentUp": 139144,
-        "recentDown": 35140,
+        "recentUp": 139323,
+        "recentDown": 35169,
         "recentPositiveRatioPct": 79.8
       },
       "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/162664aa5da85f418105350c5d67ca565f6c3713/header.jpg?t=1793054556",
       "storeUrl": "https://store.steampowered.com/app/730/?l=japanese"
-    },
-    {
-      "appId": 578080,
-      "name": "PUBG: BATTLEGROUNDS",
-      "releaseDate": "2017年12月21日",
-      "comingSoon": false,
-      "isFree": true,
-      "priceYen": 0,
-      "discountPercent": 0,
-      "hasDemo": false,
-      "genres": [
-        "アクション",
-        "アドベンチャー",
-        "MM（Massively Multiplayer）",
-        "無料プレイ"
-      ],
-      "metacriticScore": null,
-      "shortDescription": "バトルロイヤルブームの火付け役となった『PUBG:BATTLEGROUNDS』は無料でプレイすることができます！ マップに降り立ったら武器や物資を獲得し、縮小し続けるセーフゾーンのなかであなただけの生存戦略を駆使して最後まで生き残りましょう。",
-      "currentPlayers": 165360,
-      "reviews": {
-        "totalUp": 1782289,
-        "totalDown": 1210003,
-        "totalReviews": 2992292,
-        "positiveRatioPct": 59.6,
-        "recentUp": 49041,
-        "recentDown": 11813,
-        "recentPositiveRatioPct": 80.6
-      },
-      "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/578080/841ea38bc58cabb70aef65365cf50bc2d79329d9/header.jpg?t=1796284799",
-      "storeUrl": "https://store.steampowered.com/app/578080/?l=japanese"
-    },
-    {
-      "appId": 570,
-      "name": "Dota 2",
-      "releaseDate": "2013年7月9日",
-      "comingSoon": false,
-      "isFree": true,
-      "priceYen": 0,
-      "discountPercent": 0,
-      "hasDemo": false,
-      "genres": [
-        "アクション",
-        "ストラテジー",
-        "無料プレイ"
-      ],
-      "metacriticScore": 90,
-      "shortDescription": "毎日、世界中で何百万人ものプレイヤーが100種類以上のヒーローを使ってバトルに参加しています。 Dotaには10時間プレイした人にも、1000時間プレイした人にも、いつも新たな発見があります。 頻繁なアップデートによって、ゲームプレイや機能、ヒーローが常に進化し続けているDot…",
-      "currentPlayers": 413669,
-      "reviews": {
-        "totalUp": 2444849,
-        "totalDown": 631622,
-        "totalReviews": 3076471,
-        "positiveRatioPct": 79.5,
-        "recentUp": 53131,
-        "recentDown": 21152,
-        "recentPositiveRatioPct": 71.5
-      },
-      "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570/header.jpg?t=1796860592",
-      "storeUrl": "https://store.steampowered.com/app/570/?l=japanese"
     }
   ]
 }
