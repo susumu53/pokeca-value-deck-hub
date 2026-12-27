@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { buildGameDiscoveryReport } from '@/lib/gameDiscovery';
+import {
+  buildGameDiscoveryReport,
+  filterCleanGameNewsItems,
+  filterCleanNiconicoGameVideos,
+} from '@/lib/gameDiscovery';
+import { isNonGameYoutubeEntry } from '@/lib/gameStreamerSync';
 import { matchGameTitleFromText } from '@/lib/gameTitleMatcher';
 import {
   AnimeGameFeedsSnapshot,
@@ -435,5 +440,33 @@ describe('gameDiscovery 3-axis engine', () => {
     expect(report.youtubeStandaloneHighlights[0].matchedGame?.canonicalTitle).toBe(
       'Grand Theft Auto V',
     );
+  });
+
+  it('filters cosplay/Kindle/variety noise from game news, Niconico, and YouTube entries', () => {
+    expect(
+      isNonGameYoutubeEntry('【有馬記念】2026年有馬記念で大勝するぺこ！', 'https://www.youtube.com/watch?v=abc12345678', null),
+    ).toBe(true);
+    expect(
+      isNonGameYoutubeEntry('【替え歌】年末振り返り', 'https://www.youtube.com/watch?v=abc12345679', null),
+    ).toBe(true);
+    expect(
+      isNonGameYoutubeEntry('ELDEN RING ボス攻略配信', 'https://www.youtube.com/watch?v=abc12345680', null),
+    ).toBe(false);
+
+    const news = filterCleanGameNewsItems([
+      { sourceId: 's1', sourceName: 'in', sourceCategory: 'game', title: '【コスプレ】美女レイヤー10選', link: 'https://example.com/1', publishedAt: '2026-12-27T00:00:00Z', summary: '' },
+      { sourceId: 's2', sourceName: 'df', sourceCategory: 'game', title: '『金色のガッシュ！！』Kindle版が50%還元セール', link: 'https://example.com/2', publishedAt: '2026-12-27T00:00:00Z', summary: '' },
+      { sourceId: 's3', sourceName: 'df', sourceCategory: 'game', title: '『ドラえもん』伝説の回がYouTube無料公開', link: 'https://example.com/3', publishedAt: '2026-12-27T00:00:00Z', summary: '' },
+      { sourceId: 's4', sourceName: 'in', sourceCategory: 'game', title: '4人協力ホラー『破碎之地』が発表。最新テストも実施中', link: 'https://example.com/4', publishedAt: '2026-12-27T00:00:00Z', summary: '' },
+    ]);
+    expect(news).toHaveLength(1);
+    expect(news[0].title).toContain('破碎之地');
+
+    const nico = filterCleanNiconicoGameVideos([
+      { contentId: 'sm1', title: '【特別企画☆替え歌ランキング総選挙】', viewCounter: 5000, commentCounter: 2000, mylistCounter: 10, commentRatioPct: 40, startTime: '', url: 'https://www.nicovideo.jp/watch/sm1' },
+      { contentId: 'sm2', title: '◆トワイライトシンドローム 実況プレイ◆part25', viewCounter: 10000, commentCounter: 2500, mylistCounter: 20, commentRatioPct: 25, startTime: '', url: 'https://www.nicovideo.jp/watch/sm2' },
+    ]);
+    expect(nico).toHaveLength(1);
+    expect(nico[0].contentId).toBe('sm2');
   });
 });

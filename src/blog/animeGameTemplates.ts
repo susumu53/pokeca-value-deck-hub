@@ -584,18 +584,50 @@ export function renderTwitchGameTable(
 export function renderYoutubeStandaloneSection(
   items: YoutubeStreamerVideoItem[],
   summaryNote?: string,
+  options?: {
+    embedTopCount?: number;
+    maxPerChannel?: number;
+    maxItems?: number;
+  },
 ): string {
   if (items.length === 0) return '';
-  const rows = items
-    .slice(0, 10)
+  const maxPerChannel = options?.maxPerChannel ?? 2;
+  const maxItems = options?.maxItems ?? 10;
+  const embedTopCount = options?.embedTopCount ?? 0;
+
+  const channelCounts = new Map<string, number>();
+  const filtered: YoutubeStreamerVideoItem[] = [];
+  for (const item of items) {
+    const chKey = item.channelName.trim();
+    const count = channelCounts.get(chKey) ?? 0;
+    if (count >= maxPerChannel) continue;
+    channelCounts.set(chKey, count + 1);
+    filtered.push(item);
+    if (filtered.length >= maxItems) break;
+  }
+
+  let embeddedCount = 0;
+  const rows = filtered
     .map((item) => {
       const gamePill = item.matchedGame
         ? `<span style="display:inline-block;padding:1px 7px;margin-right:6px;border-radius:999px;background:#fee2e2;color:#b91c1c;font-size:10.5px;font-weight:700;">推定: ${escapeHtml(item.matchedGame.canonicalTitle)}</span>`
         : '';
       const dateStr = item.publishedAt.slice(0, 10);
+      const canEmbed =
+        embeddedCount < embedTopCount && /^[A-Za-z0-9_-]{11}$/.test(item.videoId);
+      const embedHtml = canEmbed
+        ? renderCollapsibleYoutubeEmbed({
+            platform: 'youtube',
+            id: item.videoId,
+            title: item.title,
+            channelName: item.channelName,
+          })
+        : '';
+      if (embedHtml) embeddedCount += 1;
       return `<div style="padding:9px 11px;border-bottom:1px solid #fee2e2;background:#ffffff;">
         <div style="font-size:11px;color:#64748b;margin-bottom:3px;">${escapeHtml(dateStr)} ／ <strong>${escapeHtml(item.channelName)}</strong> ${gamePill}</div>
         <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" style="font-size:13px;font-weight:700;color:#0f172a;text-decoration:none;line-height:1.45;">${escapeHtml(item.title)}</a>
+        ${embedHtml}
       </div>`;
     })
     .join('');
@@ -1603,6 +1635,9 @@ export function renderGameRankingShowcase(
   config: AffiliateConfig,
   options?: {
     itemReviews?: Record<string, EditorialItemReview>;
+    whyHotLabel?: string;
+    subHeading?: string;
+    sectionHeading?: string;
   },
 ): string {
   if (items.length === 0) {
@@ -1610,6 +1645,7 @@ export function renderGameRankingShowcase(
   }
 
   const itemReviews = options?.itemReviews ?? {};
+  const whyHotLabel = options?.whyHotLabel ?? '🔥 いま遊ぶべき理由';
   const showAmazon = hasAmazonAffiliate(config);
   const showYahoo = hasYahooAffiliate(config);
 
@@ -1689,7 +1725,7 @@ export function renderGameRankingShowcase(
         <div style="font-size:12px;font-weight:700;color:#475569;margin-bottom:10px;padding:6px 10px;background:#f1f5f9;border-radius:6px;">${escapeHtml(specBits.join(' ／ '))}</div>
         <div data-editorial-review="1" style="font-size:13.5px;line-height:1.75;color:#1e293b;">
           <div style="margin-bottom:8px;"><strong style="color:#0f172a;">🎮 どんなゲーム？</strong><br />${escapeHtml(summaryText)}</div>
-          <div style="margin-bottom:8px;padding:8px 11px;background:#f8fafc;border-left:3px solid ${medal.border};border-radius:6px;font-size:13px;color:#334155;"><strong>🔥 いま遊ぶべき理由：</strong>${escapeHtml(whyHotText)}</div>
+          <div style="margin-bottom:8px;padding:8px 11px;background:#f8fafc;border-left:3px solid ${medal.border};border-radius:6px;font-size:13px;color:#334155;"><strong>${escapeHtml(whyHotLabel)}：</strong>${escapeHtml(whyHotText)}</div>
           ${recText ? `<div style="font-size:12px;color:#0369a1;font-weight:700;">🎯 おすすめ：${escapeHtml(recText)}</div>` : ''}
         </div>
         <div style="margin-top:12px;padding-top:10px;border-top:1px solid #f1f5f9;display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -1701,10 +1737,11 @@ export function renderGameRankingShowcase(
     .join('');
 
   const subItems = items.slice(3, 10);
+  const subHeadingText = options?.subHeading ?? `4位〜${items.length}位 スピードチェック一覧`;
   const subHtml =
     subItems.length > 0
       ? `<section data-ranking-tier="sub" style="margin:24px 0 8px 0;">
-          <h2 style="margin:0 0 12px 0;padding:8px 12px;background:#0f172a;color:#f8fafc;border-left:4px solid #0284c7;border-radius:6px;font-size:15.5px;font-weight:800;">4位〜${items.length}位 スピードチェック一覧</h2>
+          <h2 style="margin:0 0 12px 0;padding:8px 12px;background:#0f172a;color:#f8fafc;border-left:4px solid #0284c7;border-radius:6px;font-size:15.5px;font-weight:800;">${escapeHtml(subHeadingText)}</h2>
           ${subItems
             .map((item, sIdx) => {
               const rank = sIdx + 4;
@@ -1751,8 +1788,9 @@ export function renderGameRankingShowcase(
         </section>`
       : '';
 
+  const mainHeadingText = options?.sectionHeading ?? '今週のTOP3 徹底ピックアップ';
   return `<section id="sec-popular" style="margin:8px 0 12px 0;">
-    <h2 style="margin:14px 0 14px 0;padding:10px 14px;background:#0f172a;color:#f8fafc;border-left:5px solid #f59e0b;border-radius:6px;font-size:17px;font-weight:800;">今週のTOP3 徹底ピックアップ</h2>
+    <h2 style="margin:14px 0 14px 0;padding:10px 14px;background:#0f172a;color:#f8fafc;border-left:5px solid #f59e0b;border-radius:6px;font-size:17px;font-weight:800;">${escapeHtml(mainHeadingText)}</h2>
     ${top3Html}
     ${subHtml}
   </section>`;

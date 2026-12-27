@@ -97,7 +97,7 @@ export function sanitizeTwitchClips(rawClips, limit = 15) {
 }
 
 const NON_GAME_YT_PATTERN =
-  /雑談|歌枠|歌ってみた|クリスマス|誕生日|生誕|記念配信|告知|ASMR|お絵描き|同時視聴|振り返り|マシュマロ|朝活|晩酌|料理|実写/i;
+  /雑談|歌枠|歌ってみた|替え歌|クリスマス|誕生日|生誕|記念配信|告知|ASMR|お絵描き|同時視聴|振り返り|マシュマロ|朝活|晩酌|料理|実写|有馬記念|競馬|ボートレース|パチンコ|パチスロ|開封|福袋|総選挙|ラジオ/i;
 
 export function isNonGameYoutubeEntry(title, url, matchedGame) {
   const safeUrl = String(url ?? '');

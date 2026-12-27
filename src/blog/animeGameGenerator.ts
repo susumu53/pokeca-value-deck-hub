@@ -90,7 +90,11 @@ import {
   resolveNextAniListSeason,
   scoreAnimeYoutubePvEntry,
 } from '@/lib/animeSync';
-import { buildGameDiscoveryReport } from '@/lib/gameDiscovery';
+import {
+  buildGameDiscoveryReport,
+  filterCleanGameNewsItems,
+  filterCleanNiconicoGameVideos,
+} from '@/lib/gameDiscovery';
 import {
   extractCleanDisplayTitle,
   isProductRelevantToWork,
@@ -1785,11 +1789,13 @@ export async function generateAnimeGameArticle(params: {
       imageAttrNote,
     ];
   } else if (articleType === 'game-hidden-gems-and-sales') {
+    isMinimalRankingLayout = true;
     const gemCount = gameDiscovery.hiddenGemsAndInteresting.filter((g) => g.isHiddenGem).length;
     const highRatedCount = gameDiscovery.hiddenGemsAndInteresting.filter(
       (g) => (g.steamPositiveRatioPct ?? 0) >= 80,
     ).length;
-    const topGemWithImg = gameDiscovery.hiddenGemsAndInteresting.find((g) => g.capsuleImage);
+    const gemsTop = gameDiscovery.hiddenGemsAndInteresting.slice(0, 8);
+    const topGemWithImg = gemsTop.find((g) => g.capsuleImage);
     const topSaleWithImg = gameDiscovery.saleHighlights.find(
       (s) => s.largeCapsuleImage || s.smallCapsuleImage,
     );
@@ -1799,45 +1805,39 @@ export async function generateAnimeGameArticle(params: {
         topSaleWithImg?.largeCapsuleImage ?? topSaleWithImg?.smallCapsuleImage,
         topSaleWithImg?.storeUrl,
       );
-    title = `面白いゲーム・隠れた良ゲー＆Steamセールおすすめ特集【${asOfDateJst}】`;
+    const maxDisc = gameDiscovery.saleHighlights[0]?.discountPercent ?? 0;
+    title = `高評価＆隠れた良ゲー特集＋Steam日本セール厳選まとめ【${asOfDateJst}】`;
     keywords = ['隠れた良ゲー', 'Steamセール', 'インディーゲーム', '好評率'];
-    heroTitle = '面白いゲーム発掘｜高評価作 & Steamセール';
-    heroSubtitle = 'ジャンル・紹介・レビュー好評率と割引額から、ハズレなしの注目作を厳選';
+    heroTitle = '高評価＆隠れた良ゲー発掘｜Steamセール厳選';
+    heroSubtitle = 'レビュー好評率と割引率から、いま本当にハズレのない注目タイトルだけを厳選';
     summaryPoints = [
       gemCount > 0
-        ? `レビュー500件以下×好評率85%以上の『隠れた良ゲー』候補 ${gemCount} 作を抽出`
-        : `好評率80%以上の高評価ゲーム ${highRatedCount} 作を厳選紹介`,
-      `現在割引中のSteamセール注目作 ${gameDiscovery.saleHighlights.length} 本を価格表付きで掲載`,
-      '週末にじっくり遊べるコスパ抜群の名作探しに最適',
+        ? `隠れた良ゲー候補 ${gemCount} 作をピックアップ`
+        : `好評率80%以上の高評価ゲーム ${highRatedCount} 作を厳選`,
+      `現在割引中のSteamセール注目作 ${gameDiscovery.saleHighlights.length} 本（最大-${maxDisc}%）`,
     ];
     commentary = await runMediaCommentary({
       headline: title,
       highlights: summaryPoints,
-      featuredItems: buildGameFeaturedInputs(gameDiscovery.hiddenGemsAndInteresting),
+      featuredItems: buildGameFeaturedInputs(gemsTop),
     });
-    tocItems = [
-      { id: 'sec-gems', label: '面白いゲーム・隠れた良ゲー発掘リスト' },
-      { id: 'sec-sales', label: 'Steam日本ストア セールお買い得一覧' },
-      ...(hasGearAffiliate ? [{ id: 'sec-gear', label: 'コントローラー・SSDなど快適環境（PR）' }] : []),
-      ...(hasActiveBuyback ? [{ id: 'sec-buyback', label: 'ゲームソフト・本体宅配買取（PR）' }] : []),
-    ];
-    kpis = [
-      { label: '良ゲー候補', value: `${gameDiscovery.hiddenGemsAndInteresting.length}作`, accentColor: '#10b981' },
-      { label: 'セール注目', value: `${gameDiscovery.saleHighlights.length}本`, accentColor: '#b91c1c' },
-      { label: '最大割引', value: gameDiscovery.saleHighlights[0] ? `-${gameDiscovery.saleHighlights[0].discountPercent}%` : '-', accentColor: '#0f172a' },
-    ];
     sectionsHtml = [
-      renderSectionVisualBanner(banners.gameRadar, '隠れた良ゲー＆セール発掘', 'HIDDEN GEMS & STEAM SALES'),
-      renderSectionHeading('面白いゲーム・隠れた良ゲー発掘リスト', 'ジャンル・紹介・好評率からハズレなしを厳選', 'sec-gems'),
-      renderSteamDiscoveryCards(gameDiscovery.hiddenGemsAndInteresting, affiliateConfig, {
+      `<div id="sec-gems" data-game-gems-showcase="1"></div>`,
+      renderGameRankingShowcase(gemsTop, affiliateConfig, {
         itemReviews: commentary.itemReviews,
-        maxAffiliateCards: 6,
+        sectionHeading: '💎 高評価＆隠れた良ゲー厳選ピックアップ',
+        whyHotLabel: '💎 評価・おすすめポイント',
+        subHeading: `4位〜${gemsTop.length}位 良ゲー＆注目作一覧`,
       }),
-      renderSectionHeading('Steam日本ストア セールお買い得一覧', '割引率降順・日本円価格（公式ストアリンク＆画像付き）', 'sec-sales'),
+      `<div id="sec-sales" data-game-sales-showcase="1"></div>`,
+      renderSectionHeading(
+        `🔥 Steam日本ストア 大幅割引セール一覧${maxDisc > 0 ? `（最大-${maxDisc}%）` : ''}`,
+        '割引率降順・日本円価格＆公式ストア直リンク',
+        'sec-sales-heading',
+      ),
       renderSteamSaleTable(gameDiscovery.saleHighlights, affiliateConfig),
-      ...gameCommerceBlock(6, 'セールと一緒に揃えたいコントローラー・SSD・ヘッドセット'),
       ...(hasActiveBuyback
-        ? [`<div id="sec-buyback"></div>`, renderMediaBuybackAffiliateBox('game', affiliateConfig, banners.buybackGuide)]
+        ? [`<div id="sec-buyback"></div>`, renderMediaBuybackAffiliateBox('game', affiliateConfig)]
         : []),
     ];
     sourceNotes = [
@@ -1845,8 +1845,11 @@ export async function generateAnimeGameArticle(params: {
       imageAttrNote,
     ];
   } else if (articleType === 'game-want-to-play-radar') {
+    isMinimalRankingLayout = true;
     accentHex = '#0d9488';
-    const topWantWithImg = gameDiscovery.wantToPlayGames.find((g) => g.capsuleImage);
+    const wantTop = gameDiscovery.wantToPlayGames.slice(0, 8);
+    const cleanGameNews = filterCleanGameNewsItems(bundle.feeds.gameItems, 8);
+    const topWantWithImg = wantTop.find((g) => g.capsuleImage);
     const topNewWithImg = bundle.steam.newReleases.find(
       (s) => s.largeCapsuleImage || s.smallCapsuleImage,
     );
@@ -1856,44 +1859,41 @@ export async function generateAnimeGameArticle(params: {
         topNewWithImg?.largeCapsuleImage ?? topNewWithImg?.smallCapsuleImage,
         topNewWithImg?.storeUrl,
       );
-    title = `やってみたい新作ゲーム・無料体験版まとめ｜Steam＆最新注目作【${asOfDateJst}】`;
+    title = `やってみたい新作ゲーム・無料体験版まとめ｜Steam＆注目初報【${asOfDateJst}】`;
     keywords = ['新作ゲーム', '無料体験版', 'Steam新作', '期待作'];
-    heroTitle = 'やってみたいゲームレーダー｜新作 & 体験版';
-    heroSubtitle = 'これから話題になりそうな新作・近日登場・無料体験版タイトルを先取り紹介';
+    heroTitle = '新作ゲーム＆無料体験版レーダー';
+    heroSubtitle = 'これから話題になる新作・近日登場・体験版ありタイトルとノイズ除去済み初報を厳選';
     summaryPoints = [
-      `注目新作・体験版ピックアップ ${gameDiscovery.wantToPlayGames.length} タイトルを概要付きで紹介`,
-      `国内主要ゲームメディア6系統から最新ニュース ${bundle.feeds.gameItems.length} 件を厳選`,
-      'Switch / PS5 / Steam 横断で次に遊ぶ候補を発見可能',
+      `注目新作・体験版ピックアップ ${wantTop.length} タイトル`,
+      `ノイズ除去済みの国内ゲーム初報 ${cleanGameNews.length} 件`,
     ];
     commentary = await runMediaCommentary({
       headline: title,
       highlights: summaryPoints,
-      featuredItems: buildGameFeaturedInputs(gameDiscovery.wantToPlayGames),
-      newsHeadlines: bundle.feeds.gameItems.slice(0, 6).map((i) => i.title),
+      featuredItems: buildGameFeaturedInputs(wantTop),
+      newsHeadlines: cleanGameNews.slice(0, 6).map((i) => i.title),
     });
-    tocItems = [
-      { id: 'sec-want', label: 'やってみたい新作・無料体験版注目作' },
-      { id: 'sec-news', label: '国内ゲームメディア最新初報' },
-      ...(hasGearAffiliate ? [{ id: 'sec-gear', label: '新作向けSSD・周辺機器＆ソフト（PR）' }] : []),
-      ...(hasActiveBuyback ? [{ id: 'sec-buyback', label: 'ゲームソフト・本体宅配買取（PR）' }] : []),
-    ];
-    kpis = [
-      { label: '注目新作', value: `${gameDiscovery.wantToPlayGames.length}作`, accentColor: '#0d9488' },
-      { label: '新着リリース', value: `${bundle.steam.newReleases.length}本`, accentColor: '#0284c7' },
-      { label: '最新ニュース', value: `${bundle.feeds.gameItems.length}件`, accentColor: '#0f172a' },
-    ];
     sectionsHtml = [
-      renderSectionVisualBanner(banners.gameRadar, '新作・無料体験版レーダー', 'NEW RELEASES & DEMOS'),
-      renderSectionHeading('やってみたい新作・無料体験版注目作', '体験版有無・近日登場・メディア注目度でピックアップ', 'sec-want'),
-      renderSteamDiscoveryCards(gameDiscovery.wantToPlayGames, affiliateConfig, {
+      `<div id="sec-want" data-game-radar-showcase="1"></div>`,
+      renderGameRankingShowcase(wantTop, affiliateConfig, {
         itemReviews: commentary.itemReviews,
-        maxAffiliateCards: 6,
+        sectionHeading: '🕹️ いまチェックしたい新作＆無料体験版ピックアップ',
+        whyHotLabel: '🕹️ 注目ポイント・体験版',
+        subHeading: `4位〜${wantTop.length}位 新作・近日登場一覧`,
       }),
-      renderSectionHeading('国内ゲームメディア最新初報', '4Gamer / GAME Watch / インサイド / 電ファミ / AUTOMATON', 'sec-news'),
-      renderNewsLinkList(bundle.feeds.gameItems, 12),
-      ...gameCommerceBlock(6, '大型新作を快適に遊ぶ準備グッズ＆注目パッケージソフト'),
+      ...(cleanGameNews.length > 0
+        ? [
+            `<div id="sec-news" data-game-news-clean="1"></div>`,
+            renderSectionHeading(
+              '📰 新作・体験版ゲームニュース厳選（ノイズ除去済み）',
+              'コスプレ・書籍セール等を除外した純ゲーム情報のみ掲載',
+              'sec-news-heading',
+            ),
+            renderNewsLinkList(cleanGameNews, 8),
+          ]
+        : []),
       ...(hasActiveBuyback
-        ? [`<div id="sec-buyback"></div>`, renderMediaBuybackAffiliateBox('game', affiliateConfig, banners.buybackGuide)]
+        ? [`<div id="sec-buyback"></div>`, renderMediaBuybackAffiliateBox('game', affiliateConfig)]
         : []),
     ];
     sourceNotes = [
@@ -1901,7 +1901,12 @@ export async function generateAnimeGameArticle(params: {
       imageAttrNote,
     ];
   } else if (articleType === 'game-streamer-buzz-digest') {
+    isMinimalRankingLayout = true;
     includesYoutubeStandalone = gameDiscovery.youtubeStandaloneHighlights.length > 0;
+    const cleanNicoGame = filterCleanNiconicoGameVideos(
+      bundle.gameStreamers.niconicoGameVideos.byComments,
+      8,
+    );
     const buzzSaleWithImg = gameDiscovery.saleHighlights.find(
       (s) => s.largeCapsuleImage || s.smallCapsuleImage,
     );
@@ -1912,14 +1917,14 @@ export async function generateAnimeGameArticle(params: {
         buzzSaleWithImg?.storeUrl,
       ) ??
       makeSteamGameEyecatch(buzzPopWithImg?.capsuleImage, buzzPopWithImg?.storeUrl);
-    title = `週末に遊びたい人気ゲーム＆実況トレンド・Steamセールまとめ【${asOfDateJst}】`;
+    title = `週末に遊びたい人気ゲーム配信＆実況動画・Steamセールまとめ【${asOfDateJst}】`;
     keywords = ['ゲーム実況', 'ニコニコ実況', 'YouTube配信', '週末ゲーム'];
-    heroTitle = '週末向け｜配信話題 & 実況トレンドまとめ';
-    heroSubtitle = '国内注目配信・ニコニコ実況動画・週末Steamセールを一挙チェック';
+    heroTitle = '週末向け｜配信動画 & 実況トレンド・セール厳選';
+    heroSubtitle = '国内注目ゲーム配信（タップ再生対応）・ニコニコ実況上位・Steamセールを一挙チェック';
     summaryPoints = [
-      `YouTube国内注目配信 ${gameDiscovery.youtubeStandaloneHighlights.length} 本を独立枠で紹介`,
-      `ニコニコ「実況プレイ動画」直近30日人気 ${bundle.gameStreamers.niconicoGameVideos.byViews.length} 件を集計`,
-      `週末の買い足し候補 Steamセール ${gameDiscovery.saleHighlights.length} 本を同時掲載`,
+      `YouTube国内注目ゲーム配信（チャンネル重複調整・タップ再生対応）`,
+      `ニコニコ「実況プレイ動画」直近30日コメント上位 ${cleanNicoGame.length} 件`,
+      `週末お買い得Steamセール ${gameDiscovery.saleHighlights.length} 本`,
     ];
     commentary = await runMediaCommentary({
       headline: title,
@@ -1928,109 +1933,118 @@ export async function generateAnimeGameArticle(params: {
       streamerTopics: gameDiscovery.youtubeStandaloneHighlights
         .slice(0, 6)
         .map((v) => `${v.channelName}: ${v.title}`),
-      newsHeadlines: bundle.feeds.gameItems.slice(0, 6).map((i) => i.title),
     });
-    tocItems = [
-      { id: 'sec-yt', label: 'YouTube 国内注目配信（独立表示枠）' },
-      { id: 'sec-nico-game', label: 'ニコニコ動画 実況プレイ動画トレンド' },
-      { id: 'sec-sales', label: '週末お買い得 Steamセール' },
-      { id: 'sec-news', label: '最新ゲームニュースピックアップ' },
-      ...(hasGearAffiliate ? [{ id: 'sec-gear', label: 'おすすめ周辺機器・ソフト（PR）' }] : []),
-    ];
-    kpis = [
-      { label: '注目配信', value: `${gameDiscovery.youtubeStandaloneHighlights.length}本`, accentColor: '#dc2626' },
-      { label: '実況トレンド', value: `${bundle.gameStreamers.niconicoGameVideos.byViews.length}件`, accentColor: '#0f172a' },
-      { label: 'Steamセール', value: `${gameDiscovery.saleHighlights.length}本`, accentColor: '#16a34a' },
-    ];
     sectionsHtml = [
-      renderSectionVisualBanner(banners.gameRadar, '週末配信トレンド＆セール', 'STREAMER BUZZ DIGEST'),
       `<div id="sec-yt"></div>`,
-      renderYoutubeStandaloneSection(gameDiscovery.youtubeStandaloneHighlights, ytStreamerSummaryNote),
-      renderSectionHeading('ニコニコ動画 実況プレイ動画トレンド', '直近30日投稿・コメント数上位', 'sec-nico-game'),
-      renderNiconicoTable(bundle.gameStreamers.niconicoGameVideos.byComments, '実況動画 コメント数上位', affiliateConfig, { showRowAffiliates: false }),
-      renderSectionHeading('週末お買い得 Steamセール', '日本ストア割引率順（画像・公式リンク付き）', 'sec-sales'),
+      renderYoutubeStandaloneSection(
+        gameDiscovery.youtubeStandaloneHighlights,
+        ytStreamerSummaryNote,
+        { embedTopCount: 3, maxPerChannel: 2, maxItems: 8 },
+      ),
+      renderSectionHeading(
+        '💬 ニコニコ動画 実況プレイ動画トレンド',
+        '直近30日投稿・コメント数上位（雑談・歌系ノイズ除外済み）',
+        'sec-nico-game',
+      ),
+      renderNiconicoTable(cleanNicoGame, '実況動画 コメント数上位', affiliateConfig, {
+        showRowAffiliates: false,
+      }),
+      renderSectionHeading(
+        '🔥 週末お買い得 Steam日本ストア セール注目作',
+        '日本ストア割引率順（画像・公式リンク付き）',
+        'sec-sales',
+      ),
       renderSteamSaleTable(gameDiscovery.saleHighlights, affiliateConfig),
-      renderSectionHeading('最新ゲームニュースピックアップ', '主要メディア見出し・リンクまとめ', 'sec-news'),
-      renderNewsLinkList(bundle.feeds.gameItems, 8),
-      ...gameCommerceBlock(6, '週末の配信視聴・ゲームプレイにおすすめの周辺機器＆ソフト'),
       ...(hasActiveBuyback
-        ? [renderMediaBuybackAffiliateBox('game', affiliateConfig, banners.buybackGuide)]
+        ? [renderMediaBuybackAffiliateBox('game', affiliateConfig)]
         : []),
     ];
     sourceNotes = [
-      '出典: YouTube無料RSS (独立表示) / ニコニコ動画スナップショットAPI v2 / Steam公式API / ゲームRSS',
+      '出典: YouTube無料RSS (独立表示) / ニコニコ動画スナップショットAPI v2 / Steam公式API',
       imageAttrNote,
     ];
   } else {
     // weekly-anime-game-wrapup
+    isMinimalRankingLayout = true;
     includesYoutubeStandalone = gameDiscovery.youtubeStandaloneHighlights.length > 0;
     const wrapupGameWithImg = gameDiscovery.popularGames.find((g) => g.capsuleImage);
     featuredEyecatch =
       makeSteamGameEyecatch(wrapupGameWithImg?.capsuleImage, wrapupGameWithImg?.storeUrl) ??
       findFirstRankingAnimeEyecatch();
     accentHex = '#f59e0b';
+    const wrapupAnimeTop = animeRanking.entries.slice(0, 5);
+    const wrapupGameTop = gameDiscovery.popularGames.slice(0, 5);
+    const pvByNormalizedTitle: Record<string, OfficialVideoEmbedItem> = {};
+    const usedWrapupPvIds = new Set<string>();
+    for (const entry of wrapupAnimeTop) {
+      const picked = resolveOfficialPvForWork(
+        entry.displayTitle,
+        entry.normalizedTitle,
+        usedWrapupPvIds,
+      );
+      if (picked) {
+        pvByNormalizedTitle[entry.normalizedTitle] = picked;
+      }
+    }
     title = `今週のアニメ×ゲーム×ポケカ人気トレンド総まとめ【${asOfDateJst}】`;
     keywords = ['週次まとめ', 'アニメランキング', '人気ゲーム', 'ポケカ'];
     heroTitle = '週次トレンド総まとめ｜アニメ × ゲーム × ポケカ';
-    heroSubtitle = '今週の注目アニメTOP5・人気ゲームTOP5・国内配信・ポケカ統合コーナーを一気に振り返り';
+    heroSubtitle = '今週のアニメTOP5（公式PV付き）・人気ゲームTOP5・国内配信・ポケカ統合枠を一気に振り返り';
     summaryPoints = [
-      `アニメ注目1位: 『${animeRanking.entries[0]?.displayTitle ?? '集計中'}』`,
-      `ゲーム注目1位: 『${gameDiscovery.popularGames[0]?.title ?? '集計中'}』`,
+      `アニメ注目1位: 『${wrapupAnimeTop[0]?.displayTitle ?? '集計中'}』`,
+      `ゲーム注目1位: 『${wrapupGameTop[0]?.title ?? '集計中'}』`,
       params.pokecaHighlightSummary ?? 'ポケカ（ゲーム統合枠）も毎週水・日にカテゴリ「ポケモン」で更新中',
     ];
     commentary = await runMediaCommentary({
       headline: title,
       highlights: summaryPoints,
       featuredItems: [
-        ...buildAnimeRankingFeaturedInputs(animeRanking.entries.slice(0, 4), metaByNormalizedTitle),
-        ...buildGameFeaturedInputs(gameDiscovery.popularGames.slice(0, 4)),
+        ...buildAnimeRankingFeaturedInputs(wrapupAnimeTop.slice(0, 4), metaByNormalizedTitle),
+        ...buildGameFeaturedInputs(wrapupGameTop.slice(0, 4)),
       ],
       streamerTopics: gameDiscovery.youtubeStandaloneHighlights
         .slice(0, 4)
         .map((v) => `${v.channelName}: ${v.title}`),
     });
-    tocItems = [
-      { id: 'sec-anime-top', label: '今週の注目アニメTOP5' },
-      { id: 'sec-game-top', label: '今週の配信人気ゲームTOP5' },
-      { id: 'sec-yt', label: 'YouTube 国内注目配信（独立枠）' },
-      { id: 'sec-pokeca', label: 'ポケモンカード注目相場＆カード写真' },
-      ...(hasGoodsAffiliate ? [{ id: 'sec-anime-goods', label: '今週のおすすめアニメ・ゲーム商品（PR）' }] : []),
-      ...(hasActiveBuyback ? [{ id: 'sec-buyback', label: '漫画・ゲーム・ポケカ宅配買取（PR）' }] : []),
-    ];
-    kpis = [
-      { label: 'アニメTOP1', value: animeRanking.entries[0]?.displayTitle ?? '-', accentColor: '#6366f1' },
-      { label: 'ゲームTOP1', value: gameDiscovery.popularGames[0]?.title ?? '-', accentColor: '#0284c7' },
-      { label: 'セール注目', value: `${gameDiscovery.saleHighlights.length}本`, accentColor: '#f59e0b' },
-    ];
     sectionsHtml = [
-      renderSectionVisualBanner(banners.animeRanking, '週次注目アニメTOP5', 'WEEKLY ANIME TOP 5'),
-      renderSectionHeading('今週の注目アニメTOP5', '配信ヒット＆コメント熱量をまとめてチェック', 'sec-anime-top'),
-      renderAnimeRankingCards(animeRanking.entries.slice(0, 5), affiliateConfig, {
+      `<div id="sec-anime-top" data-wrapup-anime="1"></div>`,
+      renderSectionHeading(
+        '🏆 今週のアニメ総合人気ランキングTOP5（公式PV＆Prime Video付き）',
+        '複数ソース総合集計・タップ再生できる公式PV搭載',
+        'sec-anime-top-heading',
+      ),
+      renderAnimeRankingShowcase(wrapupAnimeTop, affiliateConfig, {
         imageByNormalizedTitle,
         metaByNormalizedTitle,
         itemReviews: commentary.itemReviews,
-        maxProminentAffiliates: 3,
+        pvByNormalizedTitle,
+        asOfDateJst,
+        activeSources: animeRanking.activeSources,
       }),
-      renderSectionVisualBanner(banners.gameRadar, '週次配信人気ゲームTOP5', 'WEEKLY GAME TOP 5'),
-      renderSectionHeading('今週の配信人気ゲームTOP5', 'ジャンル・概要・同時接続数をまとめて紹介', 'sec-game-top'),
-      renderSteamDiscoveryCards(gameDiscovery.popularGames.slice(0, 5), affiliateConfig, {
+      `<div id="sec-game-top" data-wrapup-game="1"></div>`,
+      renderGameRankingShowcase(wrapupGameTop, affiliateConfig, {
         itemReviews: commentary.itemReviews,
-        maxAffiliateCards: 3,
+        sectionHeading: '🎮 今週の人気ゲームTOP5（Steam売上・評価＆公式ストア）',
+        subHeading: '4位〜5位 スピードチェック一覧',
       }),
       `<div id="sec-yt"></div>`,
       renderYoutubeStandaloneSection(
-        gameDiscovery.youtubeStandaloneHighlights.slice(0, 6),
+        gameDiscovery.youtubeStandaloneHighlights,
         ytStreamerSummaryNote,
+        { embedTopCount: 2, maxPerChannel: 2, maxItems: 6 },
       ),
-      renderSectionHeading('ポケモンカード（ゲーム統合コーナー）', '毎週 水・日の夜便で相場・デッキ構築・注目カードを自動公開', 'sec-pokeca'),
+      renderSectionHeading(
+        '🃏 ポケモンカード統合ハイライト',
+        '毎週 水・日の夜便で相場・デッキ構築・注目カードを自動公開',
+        'sec-pokeca',
+      ),
       `<div style="padding:14px 16px;background:#fffbeb;border:1px solid #fcd34d;border-left:4px solid #f59e0b;border-radius:8px;font-size:13px;line-height:1.7;color:#78350f;">${escapeHtml(params.pokecaHighlightSummary ?? 'ポケモンカード記事はカテゴリ「ポケモン」に統合し、週2回（水・日）で厳選更新しています。')}</div>`,
       renderPokecaPhotoGallery(pokecaCards, affiliateConfig),
       ...(hasGoodsAffiliate && (animeCommerce.length > 0 || gameCommerce.length > 0)
         ? [
-            renderSectionHeading('今週の注目アニメ関連＆ゲーミング商品', 'PR: Yahoo!ショッピング実測＆Amazon', 'sec-anime-goods'),
             renderCommerceProductGallery(
               [...animeCommerce.slice(0, 3), ...gameCommerce.slice(0, 3)],
-              'アニメ×ゲーム今週のおすすめピックアップ',
+              '今週のおすすめアニメ・ゲーム商品',
               affiliateConfig,
               '#f59e0b',
             ),
@@ -2039,12 +2053,12 @@ export async function generateAnimeGameArticle(params: {
           ? [renderAnimeGoodsAffiliateBox('今期アニメ 原作コミック', affiliateConfig)]
           : []),
       ...(hasActiveBuyback
-        ? [`<div id="sec-buyback"></div>`, renderMediaBuybackAffiliateBox('cross', affiliateConfig, banners.buybackGuide)]
+        ? [`<div id="sec-buyback"></div>`, renderMediaBuybackAffiliateBox('cross', affiliateConfig)]
         : []),
       ...(hasActiveVod ? [renderVodComparisonBox(affiliateConfig)] : []),
     ];
     sourceNotes = [
-      '出典: Netflix Tudum TSV / しょぼいカレンダー / ニコニコ動画API v2 / Steam公式API / 国内外RSS / ポケカ統合データベース',
+      '出典: Annict / AniList / Netflix Tudum / ニコニコ動画API v2 / しょぼいカレンダー / Steam公式API / ポケカ統合データベース',
       imageAttrNote,
     ];
   }

@@ -5,10 +5,12 @@ import {
   matchGameTitleFromText,
 } from '@/lib/gameTitleMatcher';
 import {
+  AnimeGameFeedItem,
   AnimeGameFeedsSnapshot,
   GameDiscoveryItem,
   GameDiscoveryResult,
   GameStreamersSnapshot,
+  NiconicoVideoMetric,
   PlayVsWatchLabel,
   SteamStoreSnapshot,
 } from '@/types/animeGame';
@@ -356,4 +358,37 @@ export function buildGameDiscoveryReport(
     // Strictly standalone per YouTube API policy — NEVER mixed into scores above
     youtubeStandaloneHighlights,
   };
+}
+
+const NON_GAME_NEWS_NOISE_PATTERN =
+  /【コスプレ】|コスプレ|レイヤー|Kindle|電子書籍|マンガ|漫画|コミック|プライズ|ぬいぐるみ|マスコット|ドラえもん|仮面ライダー|戦隊|一番くじ|フィギュア|カプセルトイ|ガチャガチャ/i;
+
+export function filterCleanGameNewsItems(
+  items: AnimeGameFeedItem[],
+  maxCount = 8,
+): AnimeGameFeedItem[] {
+  const seen = new Set<string>();
+  const cleaned: AnimeGameFeedItem[] = [];
+  for (const item of Array.isArray(items) ? items : []) {
+    if (!item || typeof item.title !== 'string') continue;
+    if (NON_GAME_NEWS_NOISE_PATTERN.test(item.title)) continue;
+    const key = normalizeGameKey(item.title).slice(0, 16);
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    cleaned.push(item);
+    if (cleaned.length >= maxCount) break;
+  }
+  return cleaned;
+}
+
+const NON_GAME_NICO_VIDEO_PATTERN =
+  /替え歌|歌ってみた|総選挙|ラジオ|雑談|クリスマス特別企画/i;
+
+export function filterCleanNiconicoGameVideos(
+  items: NiconicoVideoMetric[],
+  maxCount = 10,
+): NiconicoVideoMetric[] {
+  return (Array.isArray(items) ? items : [])
+    .filter((item) => item && typeof item.title === 'string' && !NON_GAME_NICO_VIDEO_PATTERN.test(item.title))
+    .slice(0, maxCount);
 }

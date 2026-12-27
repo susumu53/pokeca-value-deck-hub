@@ -422,9 +422,59 @@ describe('animeGameGenerator and integrated routing', () => {
       asOfDateJst: '2026-12-24',
       geminiOptions: { enableAi: false },
     });
+    expect(gems.compliance.valid).toBe(true);
+    expect(gems.htmlBody).toContain('data-game-gems-showcase="1"');
+    expect(gems.htmlBody).toContain('data-game-sales-showcase="1"');
+    expect(gems.htmlBody).not.toContain('30秒でわかる');
+    expect(gems.htmlBody).not.toContain('この記事のもくじ');
+    expect(gems.htmlBody).not.toContain('ag-section-banner');
     expect(gems.htmlBody).not.toContain('候補 0 作');
     expect(gems.htmlBody).not.toContain('Wallpaper Engine');
     expect(gems.htmlBody).toContain('data-internal-links="related-articles"');
+    expect(Buffer.byteLength(gems.htmlBody, 'utf8')).toBeLessThan(130000);
+
+    const radar = await generateBlogArticle({
+      articleType: 'game-want-to-play-radar',
+      asOfDateJst: '2026-12-24',
+      geminiOptions: { enableAi: false },
+    });
+    expect(radar.compliance.valid).toBe(true);
+    expect(radar.htmlBody).toContain('data-game-radar-showcase="1"');
+    expect(radar.htmlBody).not.toContain('30秒でわかる');
+    expect(radar.htmlBody).not.toContain('この記事のもくじ');
+    expect(radar.htmlBody).not.toContain('ag-section-banner');
+    expect(radar.htmlBody).not.toContain('【コスプレ】');
+    expect(radar.htmlBody).not.toContain('Kindle版');
+    expect(Buffer.byteLength(radar.htmlBody, 'utf8')).toBeLessThan(130000);
+
+    const buzz = await generateBlogArticle({
+      articleType: 'game-streamer-buzz-digest',
+      asOfDateJst: '2026-12-24',
+      geminiOptions: { enableAi: false },
+    });
+    expect(buzz.compliance.valid).toBe(true);
+    expect(buzz.htmlBody).toContain('data-youtube-section="standalone"');
+    expect(buzz.htmlBody).toContain('data-collapsible-video="youtube"');
+    expect(buzz.htmlBody).not.toContain('有馬記念');
+    expect(buzz.htmlBody).not.toContain('替え歌ランキング');
+    expect(buzz.htmlBody).not.toContain('30秒でわかる');
+    expect(buzz.htmlBody).not.toContain('この記事のもくじ');
+    expect(buzz.htmlBody).not.toContain('ag-section-banner');
+    expect(Buffer.byteLength(buzz.htmlBody, 'utf8')).toBeLessThan(130000);
+
+    const wrap = await generateBlogArticle({
+      articleType: 'weekly-anime-game-wrapup',
+      asOfDateJst: '2026-12-24',
+      geminiOptions: { enableAi: false },
+    });
+    expect(wrap.compliance.valid).toBe(true);
+    expect(wrap.htmlBody).toContain('data-wrapup-anime="1"');
+    expect(wrap.htmlBody).toContain('data-wrapup-game="1"');
+    expect(wrap.htmlBody).toContain('data-collapsible-video="youtube"');
+    expect(wrap.htmlBody).not.toContain('30秒でわかる');
+    expect(wrap.htmlBody).not.toContain('この記事のもくじ');
+    expect(wrap.htmlBody).not.toContain('ag-section-banner');
+    expect(Buffer.byteLength(wrap.htmlBody, 'utf8')).toBeLessThan(130000);
   });
 
   it('uses real work metadata, removes boilerplate/unrelated products, and summarizes English game descriptions in Japanese', async () => {
