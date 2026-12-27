@@ -1,42 +1,54 @@
 {
-  "fetchedAt": "2026-12-27T09:23:24.736Z",
-  "status": "error",
+  "fetchedAt": "2026-12-27T09:53:44.007Z",
+  "status": "ok",
   "animeItems": [
     {
       "id": "anime-trend-1",
       "pillar": "anime",
       "badge": "原作コミック",
-      "query": "義風堂々!! 兼続と慶次 コミック",
-      "title": "義風堂々直江兼続-前田慶次 酒語り- コミック 全10巻完結セット (ゼノンコミックス)",
-      "priceYen": 3748,
-      "shopName": "ぽちっとほわっと",
-      "imageUrl": "https://item-shopping.c.yimg.jp/i/l/gs-joy_20240922000705-00300us",
-      "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fgs-joy%2F20240922000705-00300us.html",
-      "amazonKeyword": "義風堂々!! 兼続と慶次 コミック"
+      "query": "転生したらスライムだった件 コミック",
+      "title": "新品 / 転生したらスライムだった件 (1-33巻 最新刊) 全巻セット",
+      "priceYen": 26158,
+      "shopName": "漫画全巻ドットコム Yahoo!ショッピング店",
+      "imageUrl": "https://item-shopping.c.yimg.jp/i/l/mangazenkan_m7360468756",
+      "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fmangazenkan%2Fm7360468756.html",
+      "amazonKeyword": "転生したらスライムだった件 コミック"
     },
     {
       "id": "anime-trend-2",
       "pillar": "anime",
       "badge": "Blu-ray・円盤",
-      "query": "無職転生II アニメ Blu-ray",
-      "title": "『無職転生II 〜異世界行ったら本気だす〜』Chapter 3 【Blu-ray】",
-      "priceYen": 12375,
-      "shopName": "ハピネット・オンラインYahoo!ショッピング店",
-      "imageUrl": "https://item-shopping.c.yimg.jp/i/l/esdigital_10939422",
-      "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fesdigital%2F10939422.html",
-      "amazonKeyword": "無職転生II アニメ Blu-ray"
+      "query": "とある魔術の禁書目録II アニメ Blu-ray",
+      "title": "BD/TVアニメ/とある魔術の禁書目録II Blu-ray BOX(Blu-ray) (スペシャルプライス版)【Pアップ",
+      "priceYen": 16500,
+      "shopName": "MONO玉光堂",
+      "imageUrl": "https://item-shopping.c.yimg.jp/i/l/monoichi_gnxa-1198-p12",
+      "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fmonoichi%2Fgnxa-1198-p12.html",
+      "amazonKeyword": "とある魔術の禁書目録II アニメ Blu-ray"
     },
     {
       "id": "anime-trend-3",
       "pillar": "anime",
-      "badge": "原作コミック",
-      "query": "トリコ コミック",
-      "title": "新品 / トリコ (1-43巻 全巻) 全巻セット",
-      "priceYen": 24618,
-      "shopName": "漫画全巻ドットコム Yahoo!ショッピング店",
-      "imageUrl": "https://item-shopping.c.yimg.jp/i/l/mangazenkan_to-51",
-      "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fmangazenkan%2Fto-51.html",
-      "amazonKeyword": "トリコ コミック"
+      "badge": "放送中・原作",
+      "query": "ソードアート・オンライン コミック",
+      "title": "ソードアート・オンラインユナイタル・リング 4/カネツキマサト/川原礫",
+      "priceYen": 836,
+      "shopName": "bookfanプレミアム",
+      "imageUrl": "https://item-shopping.c.yimg.jp/i/l/bookfan_bk-4041170273",
+      "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fbookfan%2Fbk-4041170273.html",
+      "amazonKeyword": "ソードアート・オンライン コミック"
+    },
+    {
+      "id": "anime-trend-4",
+      "pillar": "anime",
+      "badge": "Blu-ray・円盤",
+      "query": "僕のヒーローアカデミア FINAL SEASON アニメ Blu-ray",
+      "title": "僕のヒーローアカデミア FINAL SEASON Vol.2 【Blu-ray】",
+      "priceYen": 14025,
+      "shopName": "ハピネット・オンラインYahoo!ショッピング店",
+      "imageUrl": "https://item-shopping.c.yimg.jp/i/l/esdigital_11019437",
+      "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Fesdigital%2F11019437.html",
+      "amazonKeyword": "僕のヒーローアカデミア FINAL SEASON アニメ Blu-ray"
     },
     {
       "id": "anime-comic-set",
@@ -154,7 +166,7 @@
       "badge": "Switch注目作",
       "query": "Nintendo Switch ゲームソフト 人気",
       "title": "【新品・在庫あり】Nintendo Switch 2 日本語・国内専用 BEE-S-KB6CA 本体 任天堂 スイッチ2 平日…",
-      "priceYen": 59770,
+      "priceYen": 59708,
       "shopName": "らいぶshop",
       "imageUrl": "https://item-shopping.c.yimg.jp/i/l/light-hikari_4902370553024",
       "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Flight-hikari%2F4902370553024.html",
@@ -166,7 +178,7 @@
       "badge": "PS5注目作",
       "query": "PS5 ゲームソフト 人気",
       "title": "鬼武者 Way of the Sword PS5用ソフト（パッケージ版）",
-      "priceYen": 7557,
+      "priceYen": 7719,
       "shopName": "らいぶshop",
       "imageUrl": "https://item-shopping.c.yimg.jp/i/l/light-hikari_4976219137751",
       "yahooUrl": "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791170&pid=892765216&vc_url=https%3A%2F%2Fstore.shopping.yahoo.co.jp%2Flight-hikari%2F4976219137751.html",
@@ -834,6 +846,5 @@
         "workKey": "地雷なんですか地原さん"
       }
     ]
-  },
-  "error": "1 queries failed"
+  }
 }
