@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-27T08:45:02.789Z",
+  "fetchedAt": "2026-12-27T09:03:37.583Z",
   "sourceCount": 12,
   "statuses": [
     {
@@ -85,10 +85,19 @@
       "sourceName": "GIGAZINE",
       "sourceCategory": "mixed",
       "ok": true,
-      "itemCount": 3
+      "itemCount": 2
     }
   ],
   "animeItems": [
+    {
+      "sourceId": "animeanime",
+      "sourceName": "アニメ！アニメ！",
+      "sourceCategory": "anime",
+      "title": "永瀬アンナの落語、ファイルーズあいの「お師様！」、高橋伸也の“心の声”…2026年、声優の演技に震えたアニメ名シーン【ライター3選②】「あかね噺」「リゼロ」「ヤニすう」",
+      "link": "https://animeanime.jp/article/2026/12/27/106011.html",
+      "publishedAt": "2026-12-27T09:00:03.000Z",
+      "summary": "声だけで笑わせ、泣かせる。2026年のアニメから、ライターが震えた声優の名演を3つ紹介。『あかね噺』永瀬アンナさん、『リゼロ』ファイルーズあいさん、『ヤニすう』高橋伸也さんの名シーンを振り返る。"
+    },
     {
       "sourceId": "animeanime",
       "sourceName": "アニメ！アニメ！",
@@ -97,6 +106,15 @@
       "link": "https://animeanime.jp/article/2026/12/27/106010.html",
       "publishedAt": "2026-12-27T08:30:03.000Z",
       "summary": "浦飯幽助、桑原和真、飛影、蔵馬、妖狐蔵馬、朱雀、陣、鴉、刃霧要の9人が「幽☆遊☆白書WEBくじ第16弾～Reach ＆ Strike～」に登場♪"
+    },
+    {
+      "sourceId": "gnews-anime-airing",
+      "sourceName": "Googleニュース（放送中アニメ・話題）",
+      "sourceCategory": "anime",
+      "title": "【アオのハコ】TVアニメSeason3の制作決定！ 新キャストに小林裕介と小原好美が決定 - アニメージュプラス",
+      "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5iNUI2a0FSUmh2ZnV2TmVFcU1fUDE1NmxEaGtvU2tILTRtYWJUd2lDWE5pNm5JOG1UaHYwR0ZfYWZRYTk2bG9mcl9GQkI3b1F6QWZVTHlWMA?oc=5",
+      "publishedAt": "2026-12-27T08:02:43.000Z",
+      "summary": "【アオのハコ】TVアニメSeason3の制作決定！ 新キャストに小林裕介と小原好美が決定 &nbsp;&nbsp; アニメージュプラス"
     },
     {
       "sourceId": "animeanime",
@@ -108,15 +126,6 @@
       "summary": "『ONE PIECE』より、NBAとのスペシャルコラボアイテムが登場。描き起こしイラストをデザインしたバスケットボールやバッグなど全3アイテムが、2026年12月25日より予約受付を開始した。"
     },
     {
-      "sourceId": "gnews-anime-airing",
-      "sourceName": "Googleニュース（放送中アニメ・話題）",
-      "sourceCategory": "anime",
-      "title": "【アオのハコ】TVアニメSeason3の制作決定！ 新キャストに小林裕介と小原好美が決定 - Excite エキサイト",
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE44NFl0UFpXeW9ZaU54SGxaOFFXNml2VVgyS0dCVGJlMEVhR3dTMXdPU21tWWlYaExTRVpOMUo0TjhTUTgxRDl3VGNFbF9fYl9ZM0JHWGliak5tT2xnYngzdGVOajYwcEpqQXNjbUxB?oc=5",
-      "publishedAt": "2026-12-27T08:00:00.000Z",
-      "summary": "【アオのハコ】TVアニメSeason3の制作決定！ 新キャストに小林裕介と小原好美が決定 &nbsp;&nbsp; Excite エキサイト"
-    },
-    {
       "sourceId": "animeanime",
       "sourceName": "アニメ！アニメ！",
       "sourceCategory": "anime",
@@ -124,6 +133,15 @@
       "link": "https://animeanime.jp/article/2026/12/27/106008.html",
       "publishedAt": "2026-12-27T07:30:03.000Z",
       "summary": "『ポケパーク カントー』開業1周年を記念したイベント「カントー地方のポケモン大集合！inよみうりランド＆HANA・BIYORI」の開催が決定。12月28日（月）より、「よみうりランド」と新感覚フラワーパーク「HANA・BIYORI」にて行われる。"
+    },
+    {
+      "sourceId": "gnews-anime-season",
+      "sourceName": "Googleニュース（今期・映画アニメ）",
+      "sourceCategory": "anime",
+      "title": "「最高のアニメ化」 劇場版「鬼滅の刃」無限列車編 蒼澄あすかさんの映画レビュー（感想・評価） - 映画.com",
+      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5CTi1MVEsyNUFZT1BMUVQ2cDVKMDB2RGlyYmZVaEd1a2FZYW9qc052a2R0Vk1tWTA4S3NrZHlrNkdzRVA4U2dGVGNodjA5YVFpUnZPVHBEaUo?oc=5",
+      "publishedAt": "2026-12-27T07:18:18.000Z",
+      "summary": "「最高のアニメ化」 劇場版「鬼滅の刃」無限列車編 蒼澄あすかさんの映画レビュー（感想・評価） &nbsp;&nbsp; 映画.com"
     },
     {
       "sourceId": "animeanime",
@@ -513,15 +531,6 @@
       "summary": "「ピングー」のおちゃめで愛らしいアートをデザインしたコラボコレクションが登場。2026年12月26日（土）より、全国のポンポネット ジュニア直営店および公式オンラインショップ「NARUMIYA ONLINE」にて販売される。"
     },
     {
-      "sourceId": "animeanime",
-      "sourceName": "アニメ！アニメ！",
-      "sourceCategory": "anime",
-      "title": "2026年一番“推せた”男性声優は？ 内山昂輝、宮野真守、石田彰…ひと声で恋に落ちたファンも！【最終結果発表】",
-      "link": "https://animeanime.jp/article/2026/12/26/105986.html",
-      "publishedAt": "2026-12-26T03:30:03.000Z",
-      "summary": "アニメ！アニメ！では年末恒例の【アニメ！アニメ！総選挙】を実施しました。本記事では「2026年 一番“推せた”男性声優」の結果を発表します。"
-    },
-    {
       "sourceId": "gnews-anime-airing",
       "sourceName": "Googleニュース（放送中アニメ・話題）",
       "sourceCategory": "anime",
@@ -610,15 +619,6 @@
       "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQYUZIVTREUnk5b2drMUdoMEpHdkJuOENWS3dSNTY3VUttX0ZROEJTaUY1bS04N0F6TVBqeWh2NGJXeHVmcmxfLVlTNl9vRXVZRmZfOXRfcERXNzgwa3p6VmNWc05fSnRES2xMMTVfUUxzX0pxeFliX1pFenBLY2lyNkNn?oc=5",
       "publishedAt": "2026-12-25T05:36:24.000Z",
       "summary": "TVアニメ『アオのハコ』Season2、第37話（最終話）「私の彼氏は」のあらすじと先行カットを公開 &nbsp;&nbsp; アットエス"
-    },
-    {
-      "sourceId": "gnews-anime-season",
-      "sourceName": "Googleニュース（今期・映画アニメ）",
-      "sourceCategory": "anime",
-      "title": "イラストレーター・わかるのキャラクター「にこにこず」初のTVアニメ化（動画あり） - キャラなた - ナタリー",
-      "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5wSndNSy1hTHA2a19wVlVfN3lhc0d3LUtzYUw3amViOFhzYkwtYWdWSXVxTHc4NlpLUF9Lb1o4Q1l4N1hfUGQ0OGxxV2U?oc=5",
-      "publishedAt": "2026-12-25T04:26:00.000Z",
-      "summary": "イラストレーター・わかるのキャラクター「にこにこず」初のTVアニメ化（動画あり） - キャラなた &nbsp;&nbsp; ナタリー"
     },
     {
       "sourceId": "gnews-anime-season",
@@ -860,7 +860,7 @@
       "sourceId": "denfaminicogamer",
       "sourceName": "電ファミニコゲーマー",
       "sourceCategory": "game",
-      "title": "『グラブル』新リミテッドシリーズ「マプラ（CV:内山昂輝）」が12月28日実装へ！",
+      "title": "『グラブル』新リミテッドシリーズ「マプラ（CV:内山昂輝）」が12月28日実装へ！「ミアミント（CV:大橋彩香）」のイラストも先行公開",
       "link": "https://news.denfaminicogamer.jp/news/261227e",
       "publishedAt": "2026-12-27T08:37:45.000Z",
       "summary": "『グラブル』新リミテッドシリーズ「マプラ（CV:内山昂輝）」が12月28日実装へ！"
@@ -1396,16 +1396,6 @@
       "link": "https://game.watch.impress.co.jp/docs/news/2168178.html",
       "publishedAt": "2026-12-25T07:27:06.000Z",
       "summary": "セカンドリテイリングは12月25日、「不正アクセスによる個人情報漏えいに関するお詫びとお知らせ」を発表した。"
-    },
-    {
-      "sourceId": "gigazine-mixed",
-      "sourceName": "GIGAZINE",
-      "sourceCategory": "mixed",
-      "title": "妊娠検査薬に使われる160✕80ピクセルという極小液晶パネルで『GTA6』をプレイすることに成功",
-      "link": "https://gigazine.net/news/20261225-gta6-on-pregnancy-test/",
-      "publishedAt": "2026-12-25T06:00:00.000Z",
-      "category": "動画, ハードウェア, ゲーム,",
-      "summary": "世界的な人気を誇るオープンワールドゲームシリーズの最新作『グランド・セフト・オートVI(GTA6)』は、記事作成時点ではPlayStation 5とXbox Series X|Sでのみプレイ可能で、PC版の発売は発表されていません。YouTuberのMorph氏がそんな『GTA…"
     },
     {
       "sourceId": "gnews-game-new",

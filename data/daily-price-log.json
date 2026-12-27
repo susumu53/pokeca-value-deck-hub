@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T08:47:34.937Z",
+  "updatedAt": "2026-12-27T09:06:11.153Z",
   "cards": {
     "sv8a-217-umbreon-sar": [
       {
@@ -4384,7 +4384,7 @@
         "date": "2026-12-27",
         "shopMinPrice": null,
         "stockCount": null,
-        "cardmarketTrendEur": 0.08,
+        "cardmarketTrendEur": 0.11,
         "sourceType": "tcgdex"
       }
     ],
@@ -4705,7 +4705,7 @@
         "date": "2026-12-27",
         "shopMinPrice": 70,
         "stockCount": 2,
-        "cardmarketTrendEur": 0.18,
+        "cardmarketTrendEur": 0.21,
         "sourceType": "yahoo_api"
       }
     ],
@@ -5454,7 +5454,7 @@
         "date": "2026-12-27",
         "shopMinPrice": null,
         "stockCount": null,
-        "cardmarketTrendEur": 0.37,
+        "cardmarketTrendEur": 0.38,
         "sourceType": "tcgdex"
       }
     ],

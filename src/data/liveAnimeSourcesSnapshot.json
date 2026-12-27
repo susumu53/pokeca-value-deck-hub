@@ -1,7 +1,7 @@
 {
-  "fetchedAt": "2026-12-27T09:01:14.559Z",
+  "fetchedAt": "2026-12-27T09:03:38.109Z",
   "annict": {
-    "status": "skipped-no-token",
+    "status": "ok",
     "season": "2026-autumn",
     "works": [
       {
@@ -132,7 +132,7 @@
         "seasonName": "2026-autumn",
         "seasonNameText": "2026年秋",
         "mediaText": "映画",
-        "watchersCount": 1578,
+        "watchersCount": 1579,
         "episodesCount": 0,
         "officialSiteUrl": "https://kusuriyanohitorigoto.jp/movie/"
       },
@@ -338,7 +338,7 @@
   },
   "syoboi": {
     "status": "ok",
-    "fetchedAt": "2026-12-27T09:01:14.559Z",
+    "fetchedAt": "2026-12-27T09:03:38.109Z",
     "todayTomorrow": [
       {
         "title": "BLEACH",
@@ -1496,7 +1496,7 @@
         "romajiTitle": "Tempal: Item no Chikara",
         "englishTitle": "Overgeared",
         "averageScore": 80,
-        "popularity": 98017,
+        "popularity": 98570,
         "trending": 91,
         "episodes": 12,
         "format": "ONA",
@@ -1564,7 +1564,7 @@
         "romajiTitle": "Fool Night",
         "englishTitle": "Fool Night",
         "averageScore": 82,
-        "popularity": 65619,
+        "popularity": 66276,
         "trending": 52,
         "episodes": 12,
         "format": "ONA",
@@ -1632,7 +1632,7 @@
         "romajiTitle": "Koori no Jouheki 2nd Season",
         "englishTitle": "The Ramparts of Ice Season 2",
         "averageScore": 86,
-        "popularity": 49647,
+        "popularity": 50157,
         "trending": 107,
         "episodes": 13,
         "format": "TV",
@@ -2022,7 +2022,7 @@
         "romajiTitle": "Hyouken no Majutsushi ga Sekai wo Suberu II",
         "englishTitle": "The Iceblade Sorcerer Shall Rule the World II",
         "averageScore": 64,
-        "popularity": 27924,
+        "popularity": 28055,
         "trending": 40,
         "episodes": 12,
         "format": "TV",
@@ -2328,7 +2328,7 @@
         "romajiTitle": "Yozakura-san Chi no Daisakusen 2nd Season Part 2",
         "englishTitle": "Mission: Yozakura Family Season 2 Part 2",
         "averageScore": 73,
-        "popularity": 12509,
+        "popularity": 12558,
         "trending": 8,
         "episodes": 12,
         "format": "TV",
@@ -2361,7 +2361,7 @@
         "nativeTitle": "デヴァンプス",
         "romajiTitle": "DemVAMPS",
         "averageScore": 66,
-        "popularity": 9217,
+        "popularity": 9270,
         "trending": 2,
         "episodes": null,
         "format": "ONA",
@@ -2378,7 +2378,7 @@
         "romajiTitle": "Marronnier Oukoku no Shichinin no Kishi",
         "englishTitle": "The Seven Knights of the Marronnier Kingdom",
         "averageScore": 72,
-        "popularity": 8992,
+        "popularity": 9079,
         "trending": 14,
         "episodes": 20,
         "format": "TV",
@@ -2496,7 +2496,7 @@
         "nativeTitle": "タコピーの原罪 -ありがとう、また明日-",
         "romajiTitle": "Takopii no Genzai: Arigatou, Mata Ashita",
         "averageScore": 75,
-        "popularity": 6954,
+        "popularity": 6964,
         "trending": 0,
         "episodes": 1,
         "format": "MOVIE",
@@ -2513,7 +2513,7 @@
         "romajiTitle": "Aoki Denshou: Welsh & Shedar",
         "englishTitle": "Welsh & Shedar",
         "averageScore": 59,
-        "popularity": 6535,
+        "popularity": 6565,
         "trending": 2,
         "episodes": 12,
         "format": "TV",
@@ -2546,8 +2546,8 @@
         "nativeTitle": "ダイヤのA actⅡ -Second Season- 第2クール",
         "romajiTitle": "Diamond no Ace act II: Second Season Part 2",
         "englishTitle": "Ace of the Diamond act II -Second Season-",
-        "averageScore": 84,
-        "popularity": 5637,
+        "averageScore": 83,
+        "popularity": 5652,
         "trending": 2,
         "episodes": 12,
         "format": "TV",
@@ -2779,7 +2779,7 @@
         "nativeTitle": "うまゆるふるげ〜と!",
         "romajiTitle": "Umayuru: Full Gate!",
         "averageScore": 71,
-        "popularity": 3454,
+        "popularity": 3462,
         "trending": 1,
         "episodes": 26,
         "format": "ONA",
@@ -3110,7 +3110,7 @@
       {
         "id": 213752,
         "nativeTitle": "マリッジトキシン 第2期",
-        "popularity": 19336,
+        "popularity": 19520,
         "favourites": 168,
         "format": "TV",
         "episodes": null,
@@ -3185,7 +3185,7 @@
       {
         "id": 217070,
         "nativeTitle": "ふつつかな悪女ではございますが ～雛宮蝶鼠とりかえ伝～ 第二幕",
-        "popularity": 14511,
+        "popularity": 14693,
         "favourites": 139,
         "format": "TV",
         "episodes": null,
@@ -3210,7 +3210,7 @@
       {
         "id": 216624,
         "nativeTitle": "死して生きるSSS級ハンター",
-        "popularity": 14106,
+        "popularity": 14398,
         "favourites": 175,
         "format": "TV",
         "episodes": null,
@@ -3238,12 +3238,22 @@
     "status": "ok",
     "entries": [
       {
+        "videoId": "vLJakEtk6as",
+        "title": "【第24話】「オレたちはもっと強くなる…… この世界を守るために」｜TVアニメ「帰還者の魔法は特別です」第二期",
+        "channelTitle": "アニプレックス チャンネル",
+        "viewCount": null,
+        "publishedAt": "2026-12-27T09:00:29+00:00",
+        "fetchedAt": "2026-12-27T09:03:38.109Z",
+        "matchedTitle": "帰還者の魔法は特別です",
+        "oembedVerified": true
+      },
+      {
         "videoId": "qjy0pf2JbCs",
         "title": "「オープンハートフルボリューム」/ TVアニメ『しゅごキャラ!! どきっ』名場面集",
         "channelTitle": "ぽにきゃん-Anime PONY CANYON",
         "viewCount": null,
         "publishedAt": "2026-12-27T06:00:24+00:00",
-        "fetchedAt": "2026-12-27T09:01:14.559Z",
+        "fetchedAt": "2026-12-27T09:03:38.109Z",
         "oembedVerified": true
       },
       {
@@ -3252,7 +3262,7 @@
         "channelTitle": "ぽにきゃん-Anime PONY CANYON",
         "viewCount": null,
         "publishedAt": "2026-12-27T06:00:24+00:00",
-        "fetchedAt": "2026-12-27T09:01:14.559Z",
+        "fetchedAt": "2026-12-27T09:03:38.109Z",
         "oembedVerified": true
       },
       {
@@ -3261,7 +3271,7 @@
         "channelTitle": "ぽにきゃん-Anime PONY CANYON",
         "viewCount": null,
         "publishedAt": "2026-12-27T06:00:01+00:00",
-        "fetchedAt": "2026-12-27T09:01:14.559Z",
+        "fetchedAt": "2026-12-27T09:03:38.109Z",
         "oembedVerified": true
       },
       {
@@ -3270,7 +3280,7 @@
         "channelTitle": "アニプレックス チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-27T05:30:22+00:00",
-        "fetchedAt": "2026-12-27T09:01:14.559Z",
+        "fetchedAt": "2026-12-27T09:03:38.109Z",
         "oembedVerified": true
       },
       {
@@ -3279,7 +3289,7 @@
         "channelTitle": "アニプレックス チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T16:00:11+00:00",
-        "fetchedAt": "2026-12-27T09:01:14.559Z",
+        "fetchedAt": "2026-12-27T09:03:38.109Z",
         "matchedTitle": "生徒会にも穴はある!",
         "oembedVerified": true
       },
@@ -3289,7 +3299,7 @@
         "channelTitle": "アニプレックス チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T15:59:26+00:00",
-        "fetchedAt": "2026-12-27T09:01:14.559Z",
+        "fetchedAt": "2026-12-27T09:03:38.109Z",
         "matchedTitle": "生徒会にも穴はある!"
       },
       {
@@ -3298,7 +3308,7 @@
         "channelTitle": "ジャンプチャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T11:00:11+00:00",
-        "fetchedAt": "2026-12-27T09:01:14.559Z",
+        "fetchedAt": "2026-12-27T09:03:38.109Z",
         "matchedTitle": "テニスの王子様",
         "oembedVerified": true
       },
@@ -3308,7 +3318,7 @@
         "channelTitle": "KADOKAWAanime",
         "viewCount": null,
         "publishedAt": "2026-12-26T09:00:37+00:00",
-        "fetchedAt": "2026-12-27T09:01:14.559Z",
+        "fetchedAt": "2026-12-27T09:03:38.109Z",
         "matchedTitle": "世界最高の暗殺者、異世界貴族に転生する Season2",
         "oembedVerified": true
       },
@@ -3318,9 +3328,8 @@
         "channelTitle": "アニプレックス チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T09:00:36+00:00",
-        "fetchedAt": "2026-12-27T09:01:14.559Z",
-        "matchedTitle": "帰還者の魔法は特別です",
-        "oembedVerified": true
+        "fetchedAt": "2026-12-27T09:03:38.109Z",
+        "matchedTitle": "帰還者の魔法は特別です"
       },
       {
         "videoId": "qFLKwQUB8U4",
@@ -3328,7 +3337,7 @@
         "channelTitle": "KADOKAWAanime",
         "viewCount": null,
         "publishedAt": "2026-12-26T09:00:33+00:00",
-        "fetchedAt": "2026-12-27T09:01:14.559Z",
+        "fetchedAt": "2026-12-27T09:03:38.109Z",
         "matchedTitle": "世界最高の暗殺者、異世界貴族に転生する Season2"
       },
       {
@@ -3337,7 +3346,7 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T09:00:30+00:00",
-        "fetchedAt": "2026-12-27T09:01:14.559Z",
+        "fetchedAt": "2026-12-27T09:03:38.109Z",
         "matchedTitle": "僕のヒーローアカデミア"
       },
       {
@@ -3346,7 +3355,7 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T09:00:28+00:00",
-        "fetchedAt": "2026-12-27T09:01:14.559Z",
+        "fetchedAt": "2026-12-27T09:03:38.109Z",
         "matchedTitle": "ファントムバスターズ"
       },
       {
@@ -3355,7 +3364,7 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T09:00:22+00:00",
-        "fetchedAt": "2026-12-27T09:01:14.559Z"
+        "fetchedAt": "2026-12-27T09:03:38.109Z"
       },
       {
         "videoId": "Y3MkMuGelgQ",
@@ -3363,7 +3372,7 @@
         "channelTitle": "ぽにきゃん-Anime PONY CANYON",
         "viewCount": null,
         "publishedAt": "2026-12-26T06:00:28+00:00",
-        "fetchedAt": "2026-12-27T09:01:14.559Z"
+        "fetchedAt": "2026-12-27T09:03:38.109Z"
       },
       {
         "videoId": "eWzsQL1y7HA",
@@ -3371,7 +3380,7 @@
         "channelTitle": "ぽにきゃん-Anime PONY CANYON",
         "viewCount": null,
         "publishedAt": "2026-12-26T06:00:27+00:00",
-        "fetchedAt": "2026-12-27T09:01:14.559Z"
+        "fetchedAt": "2026-12-27T09:03:38.109Z"
       },
       {
         "videoId": "bo1_6riKBII",
@@ -3379,7 +3388,7 @@
         "channelTitle": "KADOKAWAanime",
         "viewCount": null,
         "publishedAt": "2026-12-26T03:00:26+00:00",
-        "fetchedAt": "2026-12-27T09:01:14.559Z",
+        "fetchedAt": "2026-12-27T09:03:38.109Z",
         "matchedTitle": "弱気MAX令嬢なのに、辣腕婚約者様の賭けに乗ってしまった"
       },
       {
@@ -3388,7 +3397,7 @@
         "channelTitle": "アニプレックス チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T03:00:11+00:00",
-        "fetchedAt": "2026-12-27T09:01:14.559Z",
+        "fetchedAt": "2026-12-27T09:03:38.109Z",
         "matchedTitle": "バーテックスフォース"
       },
       {
@@ -3415,7 +3424,7 @@
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T12:00:21+00:00",
-        "fetchedAt": "2026-12-27T09:01:14.559Z"
+        "fetchedAt": "2026-12-27T09:03:38.109Z"
       },
       {
         "videoId": "ucd6ao6jtXU",
@@ -3432,7 +3441,7 @@
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T11:00:33+00:00",
-        "fetchedAt": "2026-12-27T09:01:14.559Z"
+        "fetchedAt": "2026-12-27T09:03:38.109Z"
       },
       {
         "videoId": "-5M7W2-xibM",
@@ -3440,7 +3449,7 @@
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T11:00:30+00:00",
-        "fetchedAt": "2026-12-27T09:01:14.559Z",
+        "fetchedAt": "2026-12-27T09:03:38.109Z",
         "matchedTitle": "地雷なんですか?地原さん"
       },
       {
@@ -3476,7 +3485,7 @@
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T11:00:09+00:00",
-        "fetchedAt": "2026-12-27T09:01:14.559Z"
+        "fetchedAt": "2026-12-27T09:03:38.109Z"
       },
       {
         "videoId": "I2X_A0okLMs",
@@ -3484,7 +3493,7 @@
         "channelTitle": "ジャンプチャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T11:00:07+00:00",
-        "fetchedAt": "2026-12-27T09:01:14.559Z",
+        "fetchedAt": "2026-12-27T09:03:38.109Z",
         "matchedTitle": "HUNTER×HUNTER"
       },
       {
@@ -3493,7 +3502,7 @@
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T11:00:06+00:00",
-        "fetchedAt": "2026-12-27T09:01:14.559Z"
+        "fetchedAt": "2026-12-27T09:03:38.109Z"
       },
       {
         "videoId": "I8NVOkFLJnw",
@@ -3501,7 +3510,7 @@
         "channelTitle": "KADOKAWAanime",
         "viewCount": null,
         "publishedAt": "2026-12-25T10:45:22+00:00",
-        "fetchedAt": "2026-12-27T09:01:14.559Z",
+        "fetchedAt": "2026-12-27T09:03:38.109Z",
         "matchedTitle": "死亡遊戯で飯を食う。"
       },
       {
@@ -3519,7 +3528,7 @@
         "channelTitle": "KADOKAWAanime",
         "viewCount": null,
         "publishedAt": "2026-12-25T10:00:20+00:00",
-        "fetchedAt": "2026-12-27T09:01:14.559Z",
+        "fetchedAt": "2026-12-27T09:03:38.109Z",
         "matchedTitle": "千歳くんはラムネ瓶のなか"
       },
       {
@@ -3564,7 +3573,7 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T09:00:23+00:00",
-        "fetchedAt": "2026-12-27T09:01:14.559Z",
+        "fetchedAt": "2026-12-27T09:03:38.109Z",
         "matchedTitle": "ファントムバスターズ"
       },
       {
@@ -3581,7 +3590,7 @@
         "channelTitle": "KADOKAWAanime",
         "viewCount": null,
         "publishedAt": "2026-12-25T09:00:12+00:00",
-        "fetchedAt": "2026-12-27T09:01:14.559Z",
+        "fetchedAt": "2026-12-27T09:03:38.109Z",
         "matchedTitle": "茉莉花官吏伝"
       },
       {
@@ -3599,7 +3608,7 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T09:00:03+00:00",
-        "fetchedAt": "2026-12-27T09:01:14.559Z",
+        "fetchedAt": "2026-12-27T09:03:38.109Z",
         "matchedTitle": "薬屋のひとりごと"
       },
       {
@@ -3617,7 +3626,7 @@
         "channelTitle": "ぽにきゃん-Anime PONY CANYON",
         "viewCount": null,
         "publishedAt": "2026-12-25T06:00:24+00:00",
-        "fetchedAt": "2026-12-27T09:01:14.559Z"
+        "fetchedAt": "2026-12-27T09:03:38.109Z"
       },
       {
         "videoId": "Z_TCIlhOtZ4",
@@ -3642,7 +3651,7 @@
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T03:44:05+00:00",
-        "fetchedAt": "2026-12-27T09:01:14.559Z",
+        "fetchedAt": "2026-12-27T09:03:38.109Z",
         "matchedTitle": "地雷なんですか?地原さん"
       },
       {
@@ -3651,7 +3660,7 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T03:43:25+00:00",
-        "fetchedAt": "2026-12-27T09:01:14.559Z"
+        "fetchedAt": "2026-12-27T09:03:38.109Z"
       },
       {
         "videoId": "bCXgpEZl98Y",
@@ -3737,7 +3746,7 @@
         "channelTitle": "ジャンプチャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-24T11:00:09+00:00",
-        "fetchedAt": "2026-12-27T09:01:14.559Z",
+        "fetchedAt": "2026-12-27T09:03:38.109Z",
         "matchedTitle": "アイシールド21"
       },
       {
@@ -3746,7 +3755,7 @@
         "channelTitle": "ジャンプチャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-24T11:00:07+00:00",
-        "fetchedAt": "2026-12-27T09:01:14.559Z",
+        "fetchedAt": "2026-12-27T09:03:38.109Z",
         "matchedTitle": "呪術廻戦"
       },
       {
@@ -3757,15 +3766,6 @@
         "publishedAt": "2026-12-24T10:14:27+00:00",
         "fetchedAt": "2026-12-24T17:36:19.490Z",
         "matchedTitle": "骨ドラゴンのマナ娘"
-      },
-      {
-        "videoId": "lwF-D_dmdv8",
-        "title": "あきらめちゃダメだよ！僕たちはまだ生きてるじゃないか！｜TVアニメ「バーテックスフォース」第12話 究極の力（バーテックスフォース）｜#バーテックスフォース #VF  #アニメ #anime",
-        "channelTitle": "アニプレックス チャンネル",
-        "viewCount": null,
-        "publishedAt": "2026-12-24T10:00:33+00:00",
-        "fetchedAt": "2026-12-25T02:55:33.128Z",
-        "matchedTitle": "バーテックスフォース"
       }
     ]
   },
@@ -9146,7 +9146,7 @@
         "productionNotesRaw": null,
         "sourceBibliographySummary": null,
         "fanRecommendations": [],
-        "fetchedAt": "2026-12-27T09:01:14.559Z"
+        "fetchedAt": "2026-12-27T09:03:38.109Z"
       }
     },
     "火の鳥": {
@@ -9165,7 +9165,160 @@
       "subtype": "TV",
       "averageRating": 71.34,
       "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E7%81%AB%E3%81%AE%E9%B3%A5",
-      "fetchedAt": "2026-12-26T11:29:05.469Z"
+      "fetchedAt": "2026-12-26T11:29:05.469Z",
+      "officialTrailer": {
+        "videoId": "U2TVBaC6Sqo",
+        "title": "火の鳥鳳凰編",
+        "channelName": "手塚プロダクション公式チャンネル",
+        "verifiedAt": "2026-12-27T09:03:38.109Z"
+      },
+      "dossier": {
+        "storyPremise": null,
+        "styleAndBackground": null,
+        "sourceMaterialLabel": "漫画原作",
+        "studios": [],
+        "mainStaff": [
+          "原作：手塚治虫",
+          "監督：高橋良輔",
+          "キャラデザイン：西田正義",
+          "音楽：野見祐二"
+        ],
+        "characters": [
+          {
+            "name": "ナギ",
+            "voiceActor": "竹内順子",
+            "role": "MAIN",
+            "description": null
+          },
+          {
+            "name": "猿田彦",
+            "voiceActor": "小村哲生",
+            "role": "MAIN",
+            "description": null
+          },
+          {
+            "name": "火の鳥",
+            "voiceActor": "竹下景子",
+            "role": "MAIN",
+            "description": null
+          },
+          {
+            "name": "ロック・ホーム",
+            "voiceActor": "桐本拓哉",
+            "role": "SUPPORTING",
+            "description": null
+          },
+          {
+            "name": "アセチレン・ランプ",
+            "voiceActor": "広瀬正志",
+            "role": "SUPPORTING",
+            "description": null
+          },
+          {
+            "name": "ナレーター",
+            "voiceActor": "明久米",
+            "role": "SUPPORTING",
+            "description": null
+          }
+        ],
+        "themeSongs": [],
+        "seriesRelations": [],
+        "officialSiteUrl": null,
+        "netflixUrl": null,
+        "durationMinutes": 25,
+        "viewerReception": {
+          "averageScore": 66,
+          "scoredVotersCount": 857,
+          "favouritesCount": 34,
+          "popularityCount": 3586,
+          "tier90To100Pct": 22.4,
+          "tier80sPct": 18,
+          "tier70sPct": 24,
+          "tier60OrBelowPct": 35.6,
+          "activeViewersCount": 1435,
+          "completedCount": 1042,
+          "watchingCount": 146,
+          "planningCount": 2151,
+          "droppedCount": 155,
+          "completionOrContinuePct": 82.8,
+          "dropRatePct": 10.8,
+          "viewerTags": [
+            {
+              "label": "歴史・時代劇",
+              "agreementPct": 79
+            }
+          ],
+          "notableRankings": [],
+          "niconicoTopEpisodes": [
+            {
+              "contentId": "sm38904231",
+              "episodeLabel": "#31「火の鳥 鳳凰編 我王の冒険」【VOICEROID実況】",
+              "viewCounter": 342724,
+              "commentCounter": 4816,
+              "likeCounter": 2475,
+              "commentRatioPct": 1.4,
+              "watchUrl": "https://www.nicovideo.jp/watch/sm38904231"
+            },
+            {
+              "contentId": "sm6265",
+              "episodeLabel": "鳳凰編 -我王の冒険- タイムアタック (14:23)",
+              "viewCounter": 97231,
+              "commentCounter": 2955,
+              "likeCounter": 16,
+              "commentRatioPct": 3,
+              "watchUrl": "https://www.nicovideo.jp/watch/sm6265"
+            }
+          ]
+        },
+        "officialVideos": [
+          {
+            "videoId": "U2TVBaC6Sqo",
+            "title": "火の鳥鳳凰編",
+            "channelName": "手塚プロダクション公式チャンネル",
+            "seasonLabel": "火の鳥・鳳凰編"
+          },
+          {
+            "videoId": "R6W4a4XY6xw",
+            "title": "火の鳥 エデンの宙｜本予告｜手塚治虫原作×STUDIO4℃制作×宮沢りえ主演で不朽の名作を初の映像化！｜Disney+ (ディズニープラス）",
+            "channelName": "ディズニープラス",
+            "seasonLabel": "火の鳥 エデンの宙"
+          }
+        ],
+        "glossaryTerms": [],
+        "productionNotesRaw": null,
+        "sourceBibliographySummary": null,
+        "fanRecommendations": [
+          {
+            "title": "不滅のあなたへ",
+            "votes": 7,
+            "averageScore": 81,
+            "seasonYear": 2021,
+            "format": "TV"
+          },
+          {
+            "title": "PLUTO",
+            "votes": 7,
+            "averageScore": 84,
+            "seasonYear": 2023,
+            "format": "ONA"
+          },
+          {
+            "title": "手塚治虫の旧約聖書物語 In The Beginning",
+            "votes": 6,
+            "averageScore": 65,
+            "seasonYear": 1997,
+            "format": "TV"
+          },
+          {
+            "title": "怪～ayakashi～ Japanese Classic Horror",
+            "votes": 6,
+            "averageScore": 69,
+            "seasonYear": 2006,
+            "format": "TV"
+          }
+        ],
+        "fetchedAt": "2026-12-27T09:03:38.109Z"
+      }
     },
     "名探偵コナン": {
       "workKey": "名探偵コナン",
@@ -9183,7 +9336,215 @@
       "subtype": "TV",
       "averageRating": 81.72,
       "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E5%90%8D%E6%8E%A2%E5%81%B5%E3%82%B3%E3%83%8A%E3%83%B3",
-      "fetchedAt": "2026-12-26T11:29:05.469Z"
+      "fetchedAt": "2026-12-26T11:29:05.469Z",
+      "dossier": {
+        "storyPremise": "推理作家の父と元女優の母を持ち、シャーロック・ホームズを敬愛する高校生探偵工藤新一は、大人顔負けの推理力を発揮し、「日本警察の救世主」と評されるまでの活躍をみせていた。ある日、新一は幼なじみの毛利蘭と遊園地に遊びに行くが、そこで謎の組織の取引現場を目撃する。取引の模様を見るのに夢中になっていた新一は、組織のもう1人の仲間によって背後から殴り倒され、口封じのために毒薬（APTX4869）を飲まされる。結果、組織も知らなかった薬の副作用によって神経組織を除いたすべての組織が幼児期の頃まで後退し、小学1年生の体となってしまう。新一は自分が生きていることを組織に知られたら再び命を狙われ、周囲の人間にも危害が及んでしまうと隣人の阿笠博士から助言を受ける。そのため、正体を隠して江戸川コナンと名乗り、蘭の父・毛利小五郎が探偵であることから謎の組織の情報が得られると考え、蘭の家に居候する。",
+        "styleAndBackground": null,
+        "sourceMaterialLabel": "漫画原作",
+        "studios": [
+          "TMS Entertainment"
+        ],
+        "mainStaff": [
+          "原作：青山剛昌",
+          "音楽：大野克夫"
+        ],
+        "characters": [
+          {
+            "name": "江戸川コナン",
+            "voiceActor": "高山みなみ",
+            "role": "MAIN",
+            "description": null
+          },
+          {
+            "name": "毛利小五郎",
+            "voiceActor": "小山力也",
+            "role": "MAIN",
+            "description": null
+          },
+          {
+            "name": "毛利蘭",
+            "voiceActor": "山崎和佳奈",
+            "role": "MAIN",
+            "description": null
+          },
+          {
+            "name": "灰原哀",
+            "voiceActor": "林原めぐみ",
+            "role": "SUPPORTING",
+            "description": null
+          },
+          {
+            "name": "妃英理",
+            "voiceActor": "高島雅羅",
+            "role": "SUPPORTING",
+            "description": null
+          },
+          {
+            "name": "服部平次",
+            "voiceActor": "堀川りょう",
+            "role": "SUPPORTING",
+            "description": null
+          }
+        ],
+        "themeSongs": [],
+        "seriesRelations": [
+          {
+            "relationType": "関連・劇場版",
+            "title": "名探偵コナン 時計じかけの摩天楼",
+            "format": "MOVIE",
+            "seasonYear": 1997,
+            "episodes": 1
+          },
+          {
+            "relationType": "関連・劇場版",
+            "title": "名探偵コナン 14番目の標的(ターゲット)",
+            "format": "MOVIE",
+            "seasonYear": 1998,
+            "episodes": 1
+          },
+          {
+            "relationType": "関連・劇場版",
+            "title": "名探偵コナン 世紀末の魔術師",
+            "format": "MOVIE",
+            "seasonYear": 1999,
+            "episodes": 1
+          },
+          {
+            "relationType": "関連・劇場版",
+            "title": "名探偵コナン 瞳の中の暗殺者",
+            "format": "MOVIE",
+            "seasonYear": 2000,
+            "episodes": 1
+          },
+          {
+            "relationType": "関連・劇場版",
+            "title": "名探偵コナン: Conan VS KID VS YAIBA",
+            "format": "OVA",
+            "seasonYear": 2000,
+            "episodes": 1
+          },
+          {
+            "relationType": "関連・劇場版",
+            "title": "名探偵コナン 天国へのカウントダウン",
+            "format": "MOVIE",
+            "seasonYear": 2001,
+            "episodes": 1
+          }
+        ],
+        "officialSiteUrl": "https://www.ytv.co.jp/conan/",
+        "netflixUrl": null,
+        "durationMinutes": 25,
+        "viewerReception": {
+          "averageScore": 82,
+          "scoredVotersCount": 25361,
+          "favouritesCount": 6073,
+          "popularityCount": 82672,
+          "tier90To100Pct": 49.5,
+          "tier80sPct": 24,
+          "tier70sPct": 15.6,
+          "tier60OrBelowPct": 11,
+          "activeViewersCount": 62734,
+          "completedCount": 4187,
+          "watchingCount": 32737,
+          "planningCount": 19938,
+          "droppedCount": 9050,
+          "completionOrContinuePct": 58.9,
+          "dropRatePct": 14.4,
+          "viewerTags": [
+            {
+              "label": "推理・謎解き",
+              "agreementPct": 100
+            },
+            {
+              "label": "男性主人公",
+              "agreementPct": 87
+            },
+            {
+              "label": "一話完結テンポ",
+              "agreementPct": 81
+            },
+            {
+              "label": "群像劇・掛け合い",
+              "agreementPct": 81
+            },
+            {
+              "label": "男女恋愛",
+              "agreementPct": 77
+            },
+            {
+              "label": "中高生メイン",
+              "agreementPct": 76
+            }
+          ],
+          "notableRankings": [
+            "1996年アニメ高評価 第1位"
+          ],
+          "niconicoTopEpisodes": [
+            {
+              "contentId": "sm14336274",
+              "episodeLabel": "【実況】全く推理しない名探偵コナン Part1",
+              "viewCounter": 3465883,
+              "commentCounter": 301029,
+              "likeCounter": 1212,
+              "commentRatioPct": 8.7,
+              "watchUrl": "https://www.nicovideo.jp/watch/sm14336274"
+            },
+            {
+              "contentId": "sm14379371",
+              "episodeLabel": "【実況】全く推理しない名探偵コナン Part2",
+              "viewCounter": 1536743,
+              "commentCounter": 234774,
+              "likeCounter": 250,
+              "commentRatioPct": 15.3,
+              "watchUrl": "https://www.nicovideo.jp/watch/sm14379371"
+            },
+            {
+              "contentId": "sm14681632",
+              "episodeLabel": "【実況】誰も死なない名探偵コナン Part1",
+              "viewCounter": 1465369,
+              "commentCounter": 177143,
+              "likeCounter": 199,
+              "commentRatioPct": 12.1,
+              "watchUrl": "https://www.nicovideo.jp/watch/sm14681632"
+            }
+          ]
+        },
+        "officialVideos": [],
+        "glossaryTerms": [],
+        "productionNotesRaw": null,
+        "sourceBibliographySummary": "黒ずくめの組織によって幼児化させられた高校生探偵・工藤新一が江戸川コナンと名乗り、組織の行方を追いながら数々の事件を解決していく推理漫画。『週刊少年サンデー』（以下、『サンデー』）にて1994年5号より連載が開始された。2017年37-38合併号で1,000話目を迎え、『サンデー』史上最長の連載期間となっている。2024年5号で連載30周年を迎えた。話数カウントは「FILE.」。掲載時にはエピソードごとの区切りとして、扉絵のページに「シリーズ第何話（解決編の場合は「シリーズ解決編」）」と表記されている。事件の傍らで登場人物たちの恋模様が描かれることも多く、作者は本作のジャンルを「殺人ラブコメ漫画」と定義している。\n1996年からテレビアニメ版が放送開始され、1997年から毎年4月に劇場版映画が公開されている。\n2001年、第46回（平成12年度）小学館漫画賞少年部門受賞。2015年7月時点で単行本の国内累計発行部数は1億4900万部を、2023年2月時点で単行本の全世界累計発行部数は2億7000万部をそれぞれ突破している。なお、2018年6月の時点で漫画は25の国と地域で翻訳・販売され、アニメは40ヵ国で放送されている。\n『名探偵コナン』（青山剛昌）は小学館・少年サンデーコミックスから発売されている。既刊109巻（2026年10月現在）。裏表紙では、鍵穴の中にキャラクターが描かれている。",
+        "fanRecommendations": [
+          {
+            "title": "まじっく快斗1412",
+            "votes": 125,
+            "averageScore": 77,
+            "seasonYear": 2014,
+            "format": "TV"
+          },
+          {
+            "title": "まじっく快斗",
+            "votes": 87,
+            "averageScore": 76,
+            "seasonYear": 2010,
+            "format": "SPECIAL"
+          },
+          {
+            "title": "金田一少年の事件簿 (TV)",
+            "votes": 62,
+            "averageScore": 76,
+            "seasonYear": 1997,
+            "format": "TV"
+          },
+          {
+            "title": "ルパン三世",
+            "votes": 54,
+            "averageScore": 74,
+            "seasonYear": 1971,
+            "format": "TV"
+          }
+        ],
+        "fetchedAt": "2026-12-27T09:03:38.109Z"
+      }
     },
     "猫物語黒": {
       "workKey": "猫物語黒",
@@ -9208,6 +9569,189 @@
         "title": "Nekomonogatari ＜Black＞ Coming to Blu-ray",
         "channelName": "Aniplex USA",
         "verifiedAt": "2026-12-26T21:32:44.334Z"
+      },
+      "dossier": {
+        "storyPremise": null,
+        "styleAndBackground": null,
+        "sourceMaterialLabel": "ライトノベル原作",
+        "studios": [
+          "Shaft"
+        ],
+        "mainStaff": [
+          "原作：西尾維新",
+          "総監督：新房昭之",
+          "監督：板村智幸",
+          "シリーズ構成：新房昭之",
+          "シリーズ構成：東冨耶子",
+          "キャラデザイン：渡辺明夫"
+        ],
+        "characters": [
+          {
+            "name": "阿良々木暦",
+            "voiceActor": "神谷浩史",
+            "role": "MAIN",
+            "description": null
+          },
+          {
+            "name": "羽川翼",
+            "voiceActor": "堀江由衣",
+            "role": "MAIN",
+            "description": null
+          },
+          {
+            "name": "忍野メメ",
+            "voiceActor": "櫻井孝宏",
+            "role": "SUPPORTING",
+            "description": null
+          },
+          {
+            "name": "忍野忍",
+            "voiceActor": "坂本真綾",
+            "role": "SUPPORTING",
+            "description": null
+          },
+          {
+            "name": "阿良々木火憐",
+            "voiceActor": "喜多村英梨",
+            "role": "SUPPORTING",
+            "description": null
+          },
+          {
+            "name": "阿良々木月火",
+            "voiceActor": "井口裕香",
+            "role": "SUPPORTING",
+            "description": null
+          }
+        ],
+        "themeSongs": [],
+        "seriesRelations": [
+          {
+            "relationType": "続編",
+            "title": "化物語",
+            "format": "TV",
+            "seasonYear": 2009,
+            "episodes": 15
+          },
+          {
+            "relationType": "前作",
+            "title": "傷物語〈Ⅲ冷血篇〉",
+            "format": "MOVIE",
+            "seasonYear": 2017,
+            "episodes": 1
+          }
+        ],
+        "officialSiteUrl": "http://www.nekomonogatarikuro-anime.com/",
+        "netflixUrl": null,
+        "durationMinutes": 27,
+        "viewerReception": {
+          "averageScore": 77,
+          "scoredVotersCount": 83654,
+          "favouritesCount": 1788,
+          "popularityCount": 153903,
+          "tier90To100Pct": 29.1,
+          "tier80sPct": 36.5,
+          "tier70sPct": 22.6,
+          "tier60OrBelowPct": 11.8,
+          "activeViewersCount": 126632,
+          "completedCount": 122279,
+          "watchingCount": 2690,
+          "planningCount": 27271,
+          "droppedCount": 579,
+          "completionOrContinuePct": 98.7,
+          "dropRatePct": 0.5,
+          "viewerTags": [
+            {
+              "label": "現代・異能ファンタジー",
+              "agreementPct": 91
+            },
+            {
+              "label": "女性主人公",
+              "agreementPct": 79
+            },
+            {
+              "label": "中高生メイン",
+              "agreementPct": 70
+            },
+            {
+              "label": "男性主人公",
+              "agreementPct": 69
+            }
+          ],
+          "notableRankings": [
+            "2012年秋アニメ高評価 第10位"
+          ],
+          "niconicoTopEpisodes": [
+            {
+              "contentId": "so19522987",
+              "episodeLabel": "PV",
+              "viewCounter": 438073,
+              "commentCounter": 3974,
+              "likeCounter": 22,
+              "commentRatioPct": 0.9,
+              "watchUrl": "https://www.nicovideo.jp/watch/so19522987"
+            },
+            {
+              "contentId": "so21948720",
+              "episodeLabel": "第一話「つばさファミリー 其ノ壹」",
+              "viewCounter": 117124,
+              "commentCounter": 3199,
+              "likeCounter": 19,
+              "commentRatioPct": 2.7,
+              "watchUrl": "https://www.nicovideo.jp/watch/so21948720"
+            },
+            {
+              "contentId": "so21948744",
+              "episodeLabel": "第四話「つばさファミリー 其ノ肆」",
+              "viewCounter": 62337,
+              "commentCounter": 1571,
+              "likeCounter": 15,
+              "commentRatioPct": 2.5,
+              "watchUrl": "https://www.nicovideo.jp/watch/so21948744"
+            }
+          ]
+        },
+        "officialVideos": [
+          {
+            "videoId": "bHef90RByXI",
+            "title": "Nekomonogatari ＜Black＞ Coming to Blu-ray",
+            "channelName": "Aniplex USA",
+            "seasonLabel": "猫物語（黒）"
+          }
+        ],
+        "glossaryTerms": [],
+        "productionNotesRaw": null,
+        "sourceBibliographySummary": null,
+        "fanRecommendations": [
+          {
+            "title": "青春ブタ野郎はバニーガール先輩の夢を見ない",
+            "votes": 41,
+            "averageScore": 81,
+            "seasonYear": 2018,
+            "format": "TV"
+          },
+          {
+            "title": "青春ブタ野郎はゆめみる少女の夢を見ない",
+            "votes": 8,
+            "averageScore": 84,
+            "seasonYear": 2019,
+            "format": "MOVIE"
+          },
+          {
+            "title": "さんかれあ",
+            "votes": 7,
+            "averageScore": 70,
+            "seasonYear": 2012,
+            "format": "TV"
+          },
+          {
+            "title": "シュタインズ・ゲート",
+            "votes": 7,
+            "averageScore": 89,
+            "seasonYear": 2011,
+            "format": "TV"
+          }
+        ],
+        "fetchedAt": "2026-12-27T09:03:38.109Z"
       }
     },
     "魔術を極めて旅に出た転生エルフ、持て余した寿命で生ける伝説となる": {
@@ -9233,6 +9777,111 @@
         "title": "TVアニメ「魔術を極めて旅に出た転生エルフ、持て余した寿命で生ける伝説となる」メインPV | 2027年1月6日(水)より放送開始",
         "channelName": "Asmik Ace Anime Channel",
         "verifiedAt": "2026-12-26T21:32:44.334Z"
+      },
+      "dossier": {
+        "storyPremise": null,
+        "styleAndBackground": null,
+        "sourceMaterialLabel": "メディアミックス",
+        "studios": [
+          "Studio Palette"
+        ],
+        "mainStaff": [
+          "監督：稲葉友紀",
+          "シリーズ構成：稲葉友紀",
+          "キャラデザイン：吉川佳織"
+        ],
+        "characters": [
+          {
+            "name": "リース・クライン",
+            "voiceActor": "山下大輝",
+            "role": "MAIN",
+            "description": null
+          },
+          {
+            "name": "ミノリ",
+            "voiceActor": "菱川花菜",
+            "role": "MAIN",
+            "description": "幼少期にリースによって命を救われた少女。後にリースと再会し、「ミノリ」という名前を貰って、共に旅に出る。ジン特別な運命で生まれ育った少年。しかし、才能をまだ開花していない。ラハブ"
+          },
+          {
+            "name": "ラハブ",
+            "voiceActor": "照井春佳",
+            "role": "SUPPORTING",
+            "description": "600歳に達したエルフ。リースの大先輩かつ師匠で、リースがエルフの里を離れた時に試験管を務めている。魔王破滅魔法を使う能力を持つ魔王。700年周期の復活が間もないと言われている。"
+          },
+          {
+            "name": "グリレット",
+            "voiceActor": "檜山修之",
+            "role": "SUPPORTING",
+            "description": null
+          },
+          {
+            "name": "ガリウス",
+            "voiceActor": "下野紘",
+            "role": "SUPPORTING",
+            "description": null
+          },
+          {
+            "name": "シルファ",
+            "voiceActor": "緒方恵美",
+            "role": "SUPPORTING",
+            "description": null
+          }
+        ],
+        "themeSongs": [
+          {
+            "type": "OP",
+            "title": "ブレス",
+            "artist": "ao"
+          },
+          {
+            "type": "ED",
+            "title": "じゃあまた、来世でも",
+            "artist": "moon drop"
+          }
+        ],
+        "seriesRelations": [],
+        "officialSiteUrl": "https://tenseielf.asmik-ace.co.jp/",
+        "netflixUrl": null,
+        "durationMinutes": null,
+        "viewerReception": {
+          "averageScore": null,
+          "scoredVotersCount": 28,
+          "favouritesCount": 80,
+          "popularityCount": 6656,
+          "tier90To100Pct": null,
+          "tier80sPct": null,
+          "tier70sPct": null,
+          "tier60OrBelowPct": null,
+          "activeViewersCount": 856,
+          "completedCount": 10,
+          "watchingCount": 755,
+          "planningCount": 5800,
+          "droppedCount": 27,
+          "completionOrContinuePct": 89.4,
+          "dropRatePct": 3.2,
+          "viewerTags": [
+            {
+              "label": "魔法・能力",
+              "agreementPct": 60
+            }
+          ],
+          "notableRankings": [],
+          "niconicoTopEpisodes": []
+        },
+        "officialVideos": [
+          {
+            "videoId": "zRvOQb5Vic8",
+            "title": "TVアニメ「魔術を極めて旅に出た転生エルフ、持て余した寿命で生ける伝説となる」メインPV | 2027年1月6日(水)より放送開始",
+            "channelName": "Asmik Ace Anime Channel",
+            "seasonLabel": "魔術を極めて旅に出た転生エルフ、持て余した寿命で生ける伝説となる"
+          }
+        ],
+        "glossaryTerms": [],
+        "productionNotesRaw": null,
+        "sourceBibliographySummary": "榊原モンショー（著）・kanco（イラスト） 『魔術を極めて旅に出た転生エルフ、持て余した寿命で生ける伝説となる』 スターツ出版〈グラストNOVELS〉、既刊2巻（2026年12月25日現在）\nkanco（作画）・榊原モンショー（原作） 『魔術を極めて旅に出た転生エルフ、持て余した寿命で生ける伝説となる』 スターツ出版〈グラストCOMICS〉、既刊6巻（2026年6月26日現在）",
+        "fanRecommendations": [],
+        "fetchedAt": "2026-12-27T09:03:38.109Z"
       }
     },
     "a&gtribalradioエジソン": {
@@ -9251,7 +9900,27 @@
       "subtype": "TV",
       "averageRating": 62.87,
       "wikipediaUrl": "https://ja.wikipedia.org/wiki/A%26G_TRIBAL_RADIO_%E3%82%A8%E3%82%B8%E3%82%BD%E3%83%B3",
-      "fetchedAt": "2026-12-26T11:29:05.469Z"
+      "fetchedAt": "2026-12-26T11:29:05.469Z",
+      "dossier": {
+        "storyPremise": "2010年以降、「アニメファン」におけるマーケットが「巨大」と化し、主な企業も「アニラジ」に注目し始めるなど、過渡期を迎えている中で、これまで文化放送A&Gゾーンの中核ワイド番組として放送してきた『A&G 超RADIO SHOW〜アニスパ!〜』の放送枠と番組内容を受け継ぎ、新しく文化放送A&Gゾーンの中核ワイド番組としてスタート。内容はその週に入ってきたアニメとゲームに関するニュースを伝えるほか、アニスパから受け継いだゲストコーナーに加え、アニメや、いわゆる「オタクトレンド」を番組の中で取り上げて、いわゆる次世代の「エジソン」を作り出す、いわばリスナーとの橋渡しの役割を果たすものである。",
+        "styleAndBackground": null,
+        "sourceMaterialLabel": null,
+        "studios": [],
+        "mainStaff": [],
+        "characters": [],
+        "themeSongs": [],
+        "seriesRelations": [],
+        "officialSiteUrl": null,
+        "netflixUrl": null,
+        "durationMinutes": null,
+        "viewerReception": null,
+        "officialVideos": [],
+        "glossaryTerms": [],
+        "productionNotesRaw": null,
+        "sourceBibliographySummary": null,
+        "fanRecommendations": [],
+        "fetchedAt": "2026-12-27T09:03:38.109Z"
+      }
     },
     "ビストロボイス": {
       "workKey": "ビストロボイス",
@@ -9264,7 +9933,27 @@
       "subtype": null,
       "averageRating": null,
       "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E3%83%93%E3%82%B9%E3%83%88%E3%83%AD%E3%83%9C%E3%82%A4%E3%82%B9",
-      "fetchedAt": "2026-12-26T11:29:05.469Z"
+      "fetchedAt": "2026-12-26T11:29:05.469Z",
+      "dossier": {
+        "storyPremise": "「声を味わうレストラン」をコンセプトに、MCの山寺宏一が声優、俳優、歌手など各界を代表する声のスペシャリストを招き、ゲストの表現技術や哲学、声の科学的な魅力を掘り下げるトーク番組である。2024年にパイロット版が2回放送され、2025年10月4日からレギュラー放送が開始された。",
+        "styleAndBackground": null,
+        "sourceMaterialLabel": null,
+        "studios": [],
+        "mainStaff": [],
+        "characters": [],
+        "themeSongs": [],
+        "seriesRelations": [],
+        "officialSiteUrl": null,
+        "netflixUrl": null,
+        "durationMinutes": null,
+        "viewerReception": null,
+        "officialVideos": [],
+        "glossaryTerms": [],
+        "productionNotesRaw": null,
+        "sourceBibliographySummary": null,
+        "fanRecommendations": [],
+        "fetchedAt": "2026-12-27T09:03:38.109Z"
+      }
     },
     "東京リベンジャズ三天戦争編": {
       "workKey": "東京リベンジャズ三天戦争編",
@@ -10217,7 +10906,7 @@
         "productionNotesRaw": null,
         "sourceBibliographySummary": "棚架ユウ（著）・るろお（イラスト） 『転生したら剣でした』 マイクロマガジン社〈GCノベルズ〉、既刊20巻（2025年10月30日現在）\n棚架ユウ（原作）・るろお（キャラクター原案）・丸山朝ヲ（作画） 『転生したら剣でした』幻冬舎コミックス〈バーズコミックス〉、既刊20巻（2026年9月24日現在）",
         "fanRecommendations": [],
-        "fetchedAt": "2026-12-27T09:01:14.559Z"
+        "fetchedAt": "2026-12-27T09:03:38.109Z"
       }
     },
     "ポップパップポルタズ": {
@@ -14704,7 +15393,7 @@
       "youtubeVideoId": null,
       "officialTrailer": null,
       "dossier": null,
-      "fetchedAt": "2026-12-27T09:01:14.559Z"
+      "fetchedAt": "2026-12-27T09:03:38.109Z"
     },
     "dd北斗の拳": {
       "workKey": "dd北斗の拳",
@@ -14959,7 +15648,7 @@
       "channelName": null,
       "officialSiteUrl": "https://gundam-official.com/series/mobile-suit-gundam",
       "netflixUrl": null,
-      "fetchedAt": "2026-12-27T09:01:14.559Z"
+      "fetchedAt": "2026-12-27T09:03:38.109Z"
     }
   }
 }
