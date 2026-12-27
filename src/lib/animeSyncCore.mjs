@@ -828,6 +828,85 @@ export function parseAniListBatchPayload(payload, maxItems = 95) {
   return items;
 }
 
+export function resolveNextAniListSeason(now = new Date()) {
+  const { season, seasonYear } = resolveCurrentAniListSeason(now);
+  switch (season) {
+    case 'WINTER':
+      return { season: 'SPRING', seasonYear, labelJa: `${seasonYear}年春` };
+    case 'SPRING':
+      return { season: 'SUMMER', seasonYear, labelJa: `${seasonYear}年夏` };
+    case 'SUMMER':
+      return { season: 'FALL', seasonYear, labelJa: `${seasonYear}年秋` };
+    case 'FALL':
+    default:
+      return { season: 'WINTER', seasonYear: seasonYear + 1, labelJa: `${seasonYear + 1}年冬` };
+  }
+}
+
+function formatAniListStartDateLabel(startDate) {
+  if (!startDate || typeof startDate !== 'object') return null;
+  const y = Number(startDate.year);
+  const m = Number(startDate.month);
+  const d = Number(startDate.day);
+  if (!Number.isFinite(y) || y <= 0) return null;
+  if (Number.isFinite(m) && m >= 1 && m <= 12) {
+    if (Number.isFinite(d) && d >= 1 && d <= 31) {
+      return `${y}年${m}月${d}日〜`;
+    }
+    return `${y}年${m}月〜`;
+  }
+  return `${y}年予定`;
+}
+
+/**
+ * Parses AniList `nextSeason` alias payload (zero cover/banner image URLs stored).
+ */
+export function parseAniListNextSeasonPayload(payload, maxItems = 15) {
+  const rawList = Array.isArray(payload?.data?.nextSeason?.media)
+    ? payload.data.nextSeason.media
+    : [];
+  const seenIds = new Set();
+  const items = [];
+  for (const m of rawList) {
+    if (!m || typeof m !== 'object' || m.isAdult) continue;
+    const id = Number(m.id);
+    if (!Number.isFinite(id) || id <= 0 || seenIds.has(id)) continue;
+    const nativeTitle = String(m.title?.native ?? '').trim();
+    if (!nativeTitle) continue;
+    seenIds.add(id);
+
+    const rawTrailerId =
+      /^youtube$/i.test(String(m.trailer?.site ?? '')) && typeof m.trailer?.id === 'string'
+        ? m.trailer.id.trim()
+        : '';
+    const trailerYoutubeId = /^[A-Za-z0-9_-]{11}$/.test(rawTrailerId) ? rawTrailerId : null;
+    const studioName =
+      typeof m.studios?.nodes?.[0]?.name === 'string' && m.studios.nodes[0].name.trim()
+        ? m.studios.nodes[0].name.trim()
+        : null;
+    const sourceLabel = m.source ? (ANILIST_SOURCE_LABEL_MAP[m.source] ?? null) : null;
+    const genres = mapKitsuCategoriesToJapanese(Array.isArray(m.genres) ? m.genres : [], 3);
+
+    items.push({
+      id,
+      nativeTitle,
+      popularity: Number(m.popularity) || 0,
+      favourites: Number(m.favourites) || 0,
+      ...(typeof m.format === 'string' && m.format.trim() ? { format: m.format.trim() } : {}),
+      episodes: typeof m.episodes === 'number' && m.episodes > 0 ? m.episodes : null,
+      sourceLabel,
+      genres,
+      startDateLabel: formatAniListStartDateLabel(m.startDate),
+      studioName,
+      officialSiteUrl: pickAniListOfficialSiteUrl(m.externalLinks),
+      trailerYoutubeId,
+      verifiedTrailer: null,
+    });
+  }
+
+  return items.sort((a, b) => b.popularity - a.popularity).slice(0, maxItems);
+}
+
 const ANILIST_SOURCE_LABEL_MAP = {
   LIGHT_NOVEL: 'ライトノベル原作',
   MANGA: '漫画原作',

@@ -286,17 +286,22 @@ describe('animeGameGenerator and integrated routing', () => {
     expect(morning.htmlBody).not.toContain('natalie.mu');
     expect(morning.htmlBody).not.toContain('gigazine.net');
     expect(morning.htmlBody).not.toContain('news.google.com');
-    // Zero official external links in morning ranking cards
+    // Zero official external links in morning news cards
     expect(morning.htmlBody).not.toContain('公式サイトへ →');
-    // Original visual feature cards & embedded official PV videos (no ranking table)
-    expect(morning.htmlBody).toContain('data-anime-feature-card="1"');
+    // Rebuilt weekend news digest + distinct official PVs + next-season expectation TOP 10
+    expect(morning.htmlBody).toContain('data-anime-news-digest="1"');
+    expect(morning.htmlBody).toContain('data-anime-new-pvs="1"');
+    expect(morning.htmlBody).toContain('data-anime-next-season="1"');
     expect(morning.htmlBody).toContain('data-video-embed="youtube"');
+    expect(morning.htmlBody).not.toContain('30秒でわかる');
+    expect(morning.htmlBody).not.toContain('この記事のもくじ');
+    expect(morning.htmlBody).not.toContain('ag-section-banner');
     expect(morning.htmlBody).not.toContain('独自アニメ総合ランキング TOP10');
     expect(morning.htmlBody).not.toMatch(/179\d{7}/);
-    // Affiliates present on feature cards and commerce gallery (trimmed from schedule table rows)
+    // Affiliates present on news and next-season cards
     expect((morning.htmlBody.match(/tag=blogseesaa090-22/g) ?? []).length).toBeGreaterThanOrEqual(8);
     expect((morning.htmlBody.match(/ck\.jp\.ap\.valuecommerce\.com/g) ?? []).length).toBeGreaterThanOrEqual(8);
-    expect(Buffer.byteLength(morning.htmlBody, 'utf8')).toBeLessThan(145000);
+    expect(Buffer.byteLength(morning.htmlBody, 'utf8')).toBeLessThan(130000);
 
     // Ranking articles use clean 5-block showcase layout (TOP3 + 4–10 list, no clutter banners)
     const ranking = await generateBlogArticle({

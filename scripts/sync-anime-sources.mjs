@@ -9,6 +9,7 @@ import {
   mergeSpotlightDossier,
   parseAniListBatchPayload,
   parseAniListDeepDossierPayload,
+  parseAniListNextSeasonPayload,
   parseAnimeYoutubePvRss,
   parseKitsuTrending,
   parseKitsuWorkSearch,
@@ -22,6 +23,7 @@ import {
   purgeExpiredYoutubeCache,
   resolveCurrentAniListSeason,
   resolveCurrentAnnictSeason,
+  resolveNextAniListSeason,
   runSerialWithDelay,
   sanitizeAnnictWorks,
 } from '../src/lib/animeSyncCore.mjs';
@@ -208,6 +210,7 @@ async function syncKitsu() {
 async function syncAniList() {
   const flag = (process.env.ENABLE_ANILIST ?? '').trim().toLowerCase();
   const { season, seasonYear } = resolveCurrentAniListSeason();
+  const next = resolveNextAniListSeason();
   if (flag === '0' || flag === 'false') {
     console.log('- AniList GraphQL API: ENABLE_ANILIST 無効化設定のためスキップ');
     return {
@@ -215,9 +218,12 @@ async function syncAniList() {
       season,
       seasonYear,
       works: prev.anilist?.works ?? [],
+      nextSeason: prev.anilist?.nextSeason ?? next.season,
+      nextSeasonYear: prev.anilist?.nextSeasonYear ?? next.seasonYear,
+      nextSeasonWorks: prev.anilist?.nextSeasonWorks ?? [],
     };
   }
-  const query = `query ($season: MediaSeason, $seasonYear: Int, $country: CountryCode) {
+  const query = `query ($season: MediaSeason, $seasonYear: Int, $nextSeason: MediaSeason, $nextSeasonYear: Int, $country: CountryCode) {
     seasonal: Page(page: 1, perPage: 50) {
       media(type: ANIME, season: $season, seasonYear: $seasonYear, status_in: [RELEASING, FINISHED], sort: [POPULARITY_DESC], countryOfOrigin: $country, isAdult: false) {
         id title { native romaji english } averageScore meanScore popularity trending episodes format status season seasonYear
@@ -242,6 +248,15 @@ async function syncAniList() {
         trailer { id site }
       }
     }
+    nextSeason: Page(page: 1, perPage: 15) {
+      media(type: ANIME, season: $nextSeason, seasonYear: $nextSeasonYear, sort: [POPULARITY_DESC], countryOfOrigin: $country, isAdult: false) {
+        id title { native } popularity favourites episodes format source genres
+        startDate { year month day }
+        studios(isMain: true) { nodes { name } }
+        trailer { id site }
+        externalLinks { site url type }
+      }
+    }
   }`;
   try {
     const res = await fetchWithRetryBackoff('https://graphql.anilist.co', {
@@ -252,15 +267,79 @@ async function syncAniList() {
       },
       body: JSON.stringify({
         query,
-        variables: { season, seasonYear, country: 'JP' },
+        variables: {
+          season,
+          seasonYear,
+          nextSeason: next.season,
+          nextSeasonYear: next.seasonYear,
+          country: 'JP',
+        },
       }),
       timeoutMs: 15000,
       maxRetries: 1,
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const works = parseAniListBatchPayload(await res.json(), 95);
-    console.log(`✓ AniList GraphQL (${season} ${seasonYear}): ${works.length}作品取得（画像URL除外済み）`);
-    return { status: 'ok', season, seasonYear, works };
+    const payload = await res.json();
+    const works = parseAniListBatchPayload(payload, 95);
+    const nextSeasonWorks = parseAniListNextSeasonPayload(payload, 15);
+
+    // Verify up to 10 next-season trailers via YouTube oEmbed (14-day cache reuse)
+    const prevNextById = new Map(
+      (prev.anilist?.nextSeasonWorks ?? []).map((w) => [w.id, w]),
+    );
+    const TTL_MS = 14 * 24 * 60 * 60 * 1000;
+    const nowMs = Date.now();
+    let nextVerifiedCount = 0;
+    let checks = 0;
+    for (const item of nextSeasonWorks) {
+      if (!item.trailerYoutubeId) continue;
+      const prevItem = prevNextById.get(item.id);
+      if (
+        prevItem?.verifiedTrailer?.videoId === item.trailerYoutubeId &&
+        prevItem.verifiedTrailer.verifiedAt &&
+        nowMs - Date.parse(prevItem.verifiedTrailer.verifiedAt) <= TTL_MS
+      ) {
+        item.verifiedTrailer = prevItem.verifiedTrailer;
+        nextVerifiedCount += 1;
+        continue;
+      }
+      if (checks >= 10) continue;
+      checks += 1;
+      try {
+        const oembedUrl = `https://www.youtube.com/oembed?url=${encodeURIComponent(
+          `https://www.youtube.com/watch?v=${item.trailerYoutubeId}`,
+        )}&format=json`;
+        const oeRes = await fetchWithRetryBackoff(oembedUrl, {
+          timeoutMs: 8000,
+          maxRetries: 1,
+        });
+        if (oeRes.ok) {
+          const oe = await oeRes.json();
+          item.verifiedTrailer = {
+            videoId: item.trailerYoutubeId,
+            title: String(oe?.title || `${item.nativeTitle} 公式PV`).trim(),
+            channelName: String(oe?.author_name || '公式YouTube').trim(),
+            verifiedAt: nowIso,
+          };
+          nextVerifiedCount += 1;
+        }
+      } catch {
+        // Leave verifiedTrailer null
+      }
+    }
+
+    console.log(
+      `✓ AniList GraphQL (${season} ${seasonYear}): 今期=${works.length}作品 / 来期(${next.season} ${next.seasonYear})=${nextSeasonWorks.length}作品 (PV検証=${nextVerifiedCount}本・画像URL除外済み)`,
+    );
+    return {
+      status: 'ok',
+      season,
+      seasonYear,
+      works,
+      nextSeason: next.season,
+      nextSeasonYear: next.seasonYear,
+      nextSeasonWorks,
+    };
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
     console.warn(`✗ AniList GraphQL 失敗（既存キャッシュ保持）: ${message}`);
@@ -269,6 +348,9 @@ async function syncAniList() {
       season,
       seasonYear,
       works: prev.anilist?.works ?? [],
+      nextSeason: prev.anilist?.nextSeason ?? next.season,
+      nextSeasonYear: prev.anilist?.nextSeasonYear ?? next.seasonYear,
+      nextSeasonWorks: prev.anilist?.nextSeasonWorks ?? [],
       error: message,
     };
   }
@@ -355,10 +437,44 @@ async function syncYoutubePvCache() {
     }
   }
 
+  // Verify up to 8 newest distinct-work entries via YouTube oEmbed (drop unembeddable 401/403/404)
+  const seenWorkNorms = new Set();
+  const droppedIds = new Set();
+  let oembedChecks = 0;
+  for (const entry of merged) {
+    if (oembedChecks >= 8) break;
+    if (entry.oembedVerified === true) {
+      const k = normForTrailerMatch(entry.matchedTitle ?? entry.title);
+      if (k) seenWorkNorms.add(k);
+      continue;
+    }
+    const workKey = normForTrailerMatch(entry.matchedTitle ?? entry.title);
+    if (workKey && seenWorkNorms.has(workKey)) continue;
+    if (workKey) seenWorkNorms.add(workKey);
+    oembedChecks += 1;
+    try {
+      const oeRes = await fetchWithRetryBackoff(
+        `https://www.youtube.com/oembed?url=${encodeURIComponent(
+          `https://www.youtube.com/watch?v=${entry.videoId}`,
+        )}&format=json`,
+        { timeoutMs: 8000, maxRetries: 0 },
+      );
+      if (oeRes.ok) {
+        entry.oembedVerified = true;
+      } else if (oeRes.status === 401 || oeRes.status === 403 || oeRes.status === 404) {
+        droppedIds.add(entry.videoId);
+      }
+    } catch {
+      // Leave unverified on transient network error
+    }
+  }
+  const finalMerged =
+    droppedIds.size > 0 ? merged.filter((e) => !droppedIds.has(e.videoId)) : merged;
+
   const status =
-    okCount === channels.length ? 'ok' : okCount > 0 ? 'partial' : merged.length > 0 ? 'cached' : 'error';
-  console.log(`✓ 公式アニメYouTube PV RSS (${status}): ${okCount}/${channels.length}ch / 合計${merged.length}動画`);
-  return { status, entries: merged };
+    okCount === channels.length ? 'ok' : okCount > 0 ? 'partial' : finalMerged.length > 0 ? 'cached' : 'error';
+  console.log(`✓ 公式アニメYouTube PV RSS (${status}): ${okCount}/${channels.length}ch / 合計${finalMerged.length}動画`);
+  return { status, entries: finalMerged };
 }
 
 const WORK_PROFILE_SKIP_PATTERN = /特別編成|特番|放送休止|声優と夜あそび|関連特番|X年後の関係者たち|WEBラジオ|生配信|大忘年会/i;

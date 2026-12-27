@@ -1,5 +1,6 @@
 import {
   AniListAnimeItem,
+  AniListNextSeasonItem,
   AnimeNiconicoEpisodeReaction,
   AnimeOfficialVideoEntry,
   AnimeSpotlightDossier,
@@ -22,6 +23,7 @@ import {
   mergeSpotlightDossier as mergeSpotlightDossierCore,
   parseAniListBatchPayload as parseAniListBatchCore,
   parseAniListDeepDossierPayload as parseAniListDeepDossierCore,
+  parseAniListNextSeasonPayload as parseAniListNextSeasonCore,
   parseAnimeYoutubePvRss as parseAnimeYtRssCore,
   parseKitsuTrending as parseKitsuCore,
   parseKitsuWorkSearch as parseKitsuWorkSearchCore,
@@ -35,6 +37,7 @@ import {
   purgeExpiredYoutubeCache as purgeYtCore,
   resolveCurrentAniListSeason as resolveAniListSeasonCore,
   resolveCurrentAnnictSeason as resolveSeasonCore,
+  resolveNextAniListSeason as resolveNextAniListSeasonCore,
   runSerialWithDelay as runSerialCore,
   sanitizeAnnictWorks as sanitizeAnnictCore,
   scoreAnimeYoutubePvEntry as scorePvCore,
@@ -227,6 +230,27 @@ export function parseAniListBatchPayload(
   maxItems = 95,
 ): AniListAnimeItem[] {
   return parseAniListBatchCore(payload, maxItems) as AniListAnimeItem[];
+}
+
+export function resolveNextAniListSeason(
+  now: Date = new Date(),
+): {
+  season: 'WINTER' | 'SPRING' | 'SUMMER' | 'FALL';
+  seasonYear: number;
+  labelJa: string;
+} {
+  return resolveNextAniListSeasonCore(now) as {
+    season: 'WINTER' | 'SPRING' | 'SUMMER' | 'FALL';
+    seasonYear: number;
+    labelJa: string;
+  };
+}
+
+export function parseAniListNextSeasonPayload(
+  payload: unknown,
+  maxItems = 15,
+): AniListNextSeasonItem[] {
+  return parseAniListNextSeasonCore(payload, maxItems) as AniListNextSeasonItem[];
 }
 
 export function parseWikipediaSpotlightSections(

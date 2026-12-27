@@ -16,6 +16,7 @@ import {
   OfficialVideoEmbedItem,
   PokecaHighlightCard,
   renderAnimeGoodsAffiliateBox,
+  renderAnimeNewsWeekendShowcase,
   renderAnimeRankingCards,
   renderAnimeRankingShowcase,
   renderAnimeSpotlightCards,
@@ -51,6 +52,7 @@ import {
 import {
   buildRuleBasedCommentary,
   GeminiEnhanceOptions,
+  generateAnimeNewsDigest,
   generateEditorialCommentary,
   generateSpotlightDeepDive,
 } from '@/blog/geminiEnhancer';
@@ -74,6 +76,10 @@ import {
   GeneratedArticle,
 } from '@/blog/types';
 import {
+  clusterAnimeNewsTopics,
+  pickDistinctRecentOfficialPvs,
+} from '@/lib/animeNewsDigest';
+import {
   buildCompositeAnimeRanking,
   cleanRankingDisplayTitle,
   normalizeAnimeTitle,
@@ -81,6 +87,7 @@ import {
 import {
   extractAnimeTitleFromVideoTitle,
   isFreeOfficialAnimePvCandidate,
+  resolveNextAniListSeason,
   scoreAnimeYoutubePvEntry,
 } from '@/lib/animeSync';
 import { buildGameDiscoveryReport } from '@/lib/gameDiscovery';
@@ -1348,69 +1355,97 @@ export async function generateAnimeGameArticle(params: {
       imageAttrNote,
     ];
   } else if (articleType === 'anime-morning-digest') {
-    const featuredWorks = spotlightProfiles.slice(0, 6);
-    featuredEyecatch = makeAnimeProductEyecatch(featuredWorks.find((w) => w.products[0])?.products[0]);
-    const pvVideos = pickOfficialYoutubeVideos(
-      bundle,
-      featuredWorks.map((w) => w.workKey),
-      2,
+    isMinimalRankingLayout = true;
+    const clusteredTopics = clusterAnimeNewsTopics(bundle.feeds.animeItems, 5);
+    const recentPvs = pickDistinctRecentOfficialPvs(
+      bundle.animeSources.youtubePvCache?.entries ?? [],
+      5,
     );
-    title = `今チェックしたい注目アニメ特集＆無料公式PVまとめ【${asOfDateJst}】`;
-    keywords = ['アニメ紹介', '注目アニメ', '公式PV', '放送予定'];
-    heroTitle = '注目アニメ作品特集＆無料公式PV';
-    heroSubtitle = 'いま観たいアニメを1作品ずつビジュアル・見どころ・無料公式映像付きでピックアップ';
-    summaryPoints = [
-      `注目アニメ ${featuredWorks.length} 作品を画像・見どころ・おすすめ層付きで1作ずつ紹介`,
-      pvVideos.length > 0
-        ? `無料視聴OKの公式YouTube最新PV ${pvVideos.length} 本をそのまま記事内で再生可能`
-        : '直近のTV放送予定とあわせて見逃しチェックを1記事に整理',
-      '再放送やバラエティ番組を除いた、いま追いかけたい注目作品を中心に厳選',
-    ];
-    commentary = await runMediaCommentary({
-      headline: title,
-      highlights: summaryPoints,
-      featuredItems: buildSpotlightFeaturedInputs(featuredWorks),
-    });
-    tocItems = [
-      { id: 'sec-features', label: '今日チェックしたい注目アニメ1作ずつ紹介' },
-      ...(pvVideos.length > 0 ? [{ id: 'sec-video', label: '無料公式アニメPV（埋め込み再生）' }] : []),
-      { id: 'sec-broadcast', label: '今日・明日の国内TV放送スケジュール' },
-      ...(hasGoodsAffiliate ? [{ id: 'sec-anime-goods', label: '原作コミック・関連グッズ（PR）' }] : []),
-      ...(hasActiveBuyback ? [{ id: 'sec-buyback', label: '漫画・円盤・フィギュア宅配買取（PR）' }] : []),
-      ...(hasActiveVod ? [{ id: 'sec-vod', label: '見逃し視聴におすすめのVOD比較（PR）' }] : []),
-    ];
-    kpis = [
-      { label: 'ピックアップ', value: `${featuredWorks.length}作品`, accentColor: '#6366f1' },
-      { label: '無料公式PV', value: `${pvVideos.length}本`, accentColor: '#f43f5e' },
-      { label: '注目放送枠', value: `${cleanTodayTomorrow.length}枠`, accentColor: '#0f172a' },
-    ];
+    const nextMeta = resolveNextAniListSeason(new Date(`${asOfDateJst}T00:00:00+09:00`));
+    const seasonJaLabelMap: Record<string, string> = {
+      WINTER: '冬',
+      SPRING: '春',
+      SUMMER: '夏',
+      FALL: '秋',
+    };
+    const nextSeasonLabelJa =
+      bundle.animeSources.anilist?.nextSeason && bundle.animeSources.anilist?.nextSeasonYear
+        ? `${bundle.animeSources.anilist.nextSeasonYear}年${seasonJaLabelMap[bundle.animeSources.anilist.nextSeason] ?? '次期'}`
+        : nextMeta.labelJa;
+    const nextSeasonWorks = (bundle.animeSources.anilist?.nextSeasonWorks ?? []).slice(0, 10);
+
+    featuredEyecatch = findFirstRankingAnimeEyecatch();
+    const leadTopicHint = clusteredTopics[0]?.searchKeyword;
+    title = leadTopicHint
+      ? `【アニメ最新ニュース】${leadTopicHint}ほか大型発表＆${nextSeasonLabelJa}新作期待度TOP10・最新PV【${asOfDateJst}】`
+      : `【アニメ最新ニュース】今週の大型発表＆${nextSeasonLabelJa}新作アニメ期待度TOP10・最新PV【${asOfDateJst}】`;
+    keywords = ['アニメ最新ニュース', `${nextSeasonLabelJa}アニメ`, '新作アニメ', '公式PV'];
+    heroTitle = `今週のアニメ最新ニュース＆${nextSeasonLabelJa}新作期待度TOP10`;
+    heroSubtitle = '厳選5大ニュース独自要約・重複なしの最新公式PV・来期注目作の開始日＆公式サイトを1ページに凝縮';
+
+    const digest = await generateAnimeNewsDigest(
+      {
+        asOfDateJst,
+        nextSeasonLabelJa,
+        clusteredTopics: clusteredTopics.map((t) => ({
+          topicKey: t.topicKey,
+          categoryBadge: t.categoryBadge,
+          coverageCount: t.coverageCount,
+          representativeHeadline: t.representativeHeadline,
+          factualHeadlines: t.factualHeadlines,
+        })),
+        recentPvs: recentPvs.map((pv) => ({
+          videoId: pv.videoId,
+          title: pv.title,
+          channelTitle: pv.channelTitle,
+          matchedTitle: pv.matchedTitle,
+          publishedAt: pv.publishedAt,
+        })),
+        nextSeasonWorks: nextSeasonWorks.map((w) => ({
+          nativeTitle: w.nativeTitle,
+          popularity: w.popularity,
+          startDateLabel: w.startDateLabel,
+          studioName: w.studioName,
+          sourceLabel: w.sourceLabel,
+          genres: w.genres,
+          trailerTitle: w.verifiedTrailer?.title ?? null,
+        })),
+      },
+      geminiOptions,
+    );
+
+    commentary = {
+      leadParagraph: digest.leadParagraph,
+      analystInsight: digest.analystInsight,
+      riskNote: digest.riskNote,
+      generatedBy: digest.generatedBy,
+      model: digest.model,
+    };
+
     sectionsHtml = [
-      renderSectionHeading('今日チェックしたい注目アニメ作品特集', '1作品ずつビジュアル＆見どころで紹介', 'sec-features'),
-      renderAnimeVisualFeatureCards(
-        toVisualFeatureCards(featuredWorks, commentary.itemReviews),
+      renderAnimeNewsWeekendShowcase(
+        {
+          asOfDateJst,
+          nextSeasonLabelJa,
+          clusteredTopics,
+          recentPvs,
+          nextSeasonWorks,
+          digest,
+        },
         affiliateConfig,
       ),
-      ...(pvVideos.length > 0
-        ? [
-            renderSectionHeading('無料公式アニメPV・最新映像ピックアップ', 'YouTube公式チャンネル埋め込みプレーヤー', 'sec-video'),
-            renderOfficialVideoGallery(pvVideos, '🎬 いま観たい無料公式アニメPV'),
-          ]
-        : []),
-      renderSectionHeading('今日・明日の国内TV放送スケジュール', '再放送・特番を除いた直近の放送予定', 'sec-broadcast'),
-      renderBroadcastScheduleTable(cleanTodayTomorrow, 12, affiliateConfig, { showRowAffiliates: false }),
-      ...animeCommerceBlock(6),
       ...(hasActiveBuyback
-        ? [`<div id="sec-buyback"></div>`, renderMediaBuybackAffiliateBox('anime', affiliateConfig, banners.buybackGuide)]
+        ? [`<div id="sec-buyback"></div>`, renderMediaBuybackAffiliateBox('anime', affiliateConfig)]
         : []),
       ...(hasActiveVod
         ? [
-            renderSectionHeading('見逃し視聴におすすめのVODサービス', 'PR: 動画配信サービス', 'sec-vod'),
+            renderSectionHeading('見逃し・前作予習におすすめのVODサービス', 'PR: 動画配信サービス', 'sec-vod'),
             renderVodComparisonBox(affiliateConfig),
           ]
         : []),
     ];
     sourceNotes = [
-      'データ集計元: しょぼいカレンダー / ニコニコ動画スナップショット集計 / 公式YouTubeチャンネルRSS（独自編集・他社ニュースサイトへの外部リンク非掲載）',
+      '情報整理: 国内アニメニュースRSS集計（重複統合・他社ニュースサイトへの外部リンク非掲載・独自要約） / 公式YouTubeチャンネルRSS（oEmbed検証済み） / AniList GraphQL API（来期新作期待度・開始日・公式PV）',
       imageAttrNote,
     ];
   } else if (articleType === 'anime-composite-ranking') {

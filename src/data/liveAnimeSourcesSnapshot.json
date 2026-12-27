@@ -1,7 +1,7 @@
 {
-  "fetchedAt": "2026-12-27T02:19:35.435Z",
+  "fetchedAt": "2026-12-27T08:42:18.012Z",
   "annict": {
-    "status": "ok",
+    "status": "skipped-no-token",
     "season": "2026-autumn",
     "works": [
       {
@@ -22,7 +22,7 @@
         "seasonName": "2026-autumn",
         "seasonNameText": "2026年秋",
         "mediaText": "TV",
-        "watchersCount": 2984,
+        "watchersCount": 2978,
         "episodesCount": 12,
         "officialSiteUrl": "https://nama-anaru.com/"
       },
@@ -44,7 +44,7 @@
         "seasonName": "2026-autumn",
         "seasonNameText": "2026年秋",
         "mediaText": "映画",
-        "watchersCount": 2043,
+        "watchersCount": 2042,
         "episodesCount": 0,
         "officialSiteUrl": "https://ao-buta.com/dearfriend/"
       },
@@ -55,7 +55,7 @@
         "seasonName": "2026-autumn",
         "seasonNameText": "2026年秋",
         "mediaText": "TV",
-        "watchersCount": 1971,
+        "watchersCount": 1969,
         "episodesCount": 12,
         "officialSiteUrl": "https://sh-anime.shochiku.co.jp/chiifuyo-anime/"
       },
@@ -77,7 +77,7 @@
         "seasonName": "2026-autumn",
         "seasonNameText": "2026年秋",
         "mediaText": "TV",
-        "watchersCount": 1901,
+        "watchersCount": 1900,
         "episodesCount": 11,
         "officialSiteUrl": "https://toaru-project.com/item/"
       },
@@ -88,7 +88,7 @@
         "seasonName": "2026-autumn",
         "seasonNameText": "2026年秋",
         "mediaText": "映画",
-        "watchersCount": 1759,
+        "watchersCount": 1758,
         "episodesCount": 0,
         "officialSiteUrl": "https://miabyss.com/"
       },
@@ -99,7 +99,7 @@
         "seasonName": "2026-autumn",
         "seasonNameText": "2026年秋",
         "mediaText": "TV",
-        "watchersCount": 1699,
+        "watchersCount": 1697,
         "episodesCount": 12,
         "officialSiteUrl": "https://aonohako-anime.com/"
       },
@@ -110,7 +110,7 @@
         "seasonName": "2026-autumn",
         "seasonNameText": "2026年秋",
         "mediaText": "映画",
-        "watchersCount": 1652,
+        "watchersCount": 1651,
         "episodesCount": 0,
         "officialSiteUrl": "https://mahoyo-movie.com/"
       },
@@ -121,7 +121,7 @@
         "seasonName": "2026-autumn",
         "seasonNameText": "2026年秋",
         "mediaText": "TV",
-        "watchersCount": 1610,
+        "watchersCount": 1609,
         "episodesCount": 13,
         "officialSiteUrl": "https://korinojoheki-pr.com/"
       },
@@ -132,7 +132,7 @@
         "seasonName": "2026-autumn",
         "seasonNameText": "2026年秋",
         "mediaText": "映画",
-        "watchersCount": 1574,
+        "watchersCount": 1572,
         "episodesCount": 0,
         "officialSiteUrl": "https://kusuriyanohitorigoto.jp/movie/"
       },
@@ -154,7 +154,7 @@
         "seasonName": "2026-autumn",
         "seasonNameText": "2026年秋",
         "mediaText": "TV",
-        "watchersCount": 1363,
+        "watchersCount": 1362,
         "episodesCount": 12,
         "officialSiteUrl": "https://shioama-anime.com/"
       },
@@ -165,7 +165,7 @@
         "seasonName": "2026-autumn",
         "seasonNameText": "2026年秋",
         "mediaText": "TV",
-        "watchersCount": 1304,
+        "watchersCount": 1301,
         "episodesCount": 12,
         "officialSiteUrl": "https://horemajo-anime.com/"
       },
@@ -176,7 +176,7 @@
         "seasonName": "2026-autumn",
         "seasonNameText": "2026年秋",
         "mediaText": "TV",
-        "watchersCount": 1263,
+        "watchersCount": 1262,
         "episodesCount": 12,
         "officialSiteUrl": "https://sekamajo-anime.com/"
       },
@@ -187,7 +187,7 @@
         "seasonName": "2026-autumn",
         "seasonNameText": "2026年秋",
         "mediaText": "TV",
-        "watchersCount": 1228,
+        "watchersCount": 1227,
         "episodesCount": 12,
         "officialSiteUrl": "https://kanteiskill.com/"
       },
@@ -198,7 +198,7 @@
         "seasonName": "2026-autumn",
         "seasonNameText": "2026年秋",
         "mediaText": "TV",
-        "watchersCount": 1223,
+        "watchersCount": 1222,
         "episodesCount": 12,
         "officialSiteUrl": "https://tenken-anime.com/"
       },
@@ -209,7 +209,7 @@
         "seasonName": "2026-autumn",
         "seasonNameText": "2026年秋",
         "mediaText": "TV",
-        "watchersCount": 1153,
+        "watchersCount": 1152,
         "episodesCount": 12,
         "officialSiteUrl": "https://sasapi-anime.com/"
       },
@@ -220,7 +220,7 @@
         "seasonName": "2026-autumn",
         "seasonNameText": "2026年秋",
         "mediaText": "TV",
-        "watchersCount": 1145,
+        "watchersCount": 1143,
         "episodesCount": 12,
         "officialSiteUrl": "https://hotaru-anime.com/"
       },
@@ -242,7 +242,7 @@
         "seasonName": "2026-autumn",
         "seasonNameText": "2026年秋",
         "mediaText": "TV",
-        "watchersCount": 1100,
+        "watchersCount": 1099,
         "episodesCount": 0,
         "officialSiteUrl": "https://www.monogatari-series.com/oms/"
       },
@@ -253,7 +253,7 @@
         "seasonName": "2026-autumn",
         "seasonNameText": "2026年秋",
         "mediaText": "TV",
-        "watchersCount": 1062,
+        "watchersCount": 1059,
         "episodesCount": 13,
         "officialSiteUrl": "https://daiseijo-anime.com/"
       },
@@ -264,7 +264,7 @@
         "seasonName": "2026-autumn",
         "seasonNameText": "2026年秋",
         "mediaText": "TV",
-        "watchersCount": 1059,
+        "watchersCount": 1058,
         "episodesCount": 12,
         "officialSiteUrl": "https://tetsuryo-anime.com/"
       },
@@ -275,7 +275,7 @@
         "seasonName": "2026-autumn",
         "seasonNameText": "2026年秋",
         "mediaText": "TV",
-        "watchersCount": 1050,
+        "watchersCount": 1049,
         "episodesCount": 13,
         "officialSiteUrl": "https://majieku.com/"
       },
@@ -286,7 +286,7 @@
         "seasonName": "2026-autumn",
         "seasonNameText": "2026年秋",
         "mediaText": "Web",
-        "watchersCount": 986,
+        "watchersCount": 984,
         "episodesCount": 10,
         "officialSiteUrl": "https://www.cyberpunk.net/ja/edgerunners2"
       },
@@ -308,7 +308,7 @@
         "seasonName": "2026-autumn",
         "seasonNameText": "2026年秋",
         "mediaText": "TV",
-        "watchersCount": 970,
+        "watchersCount": 969,
         "episodesCount": 12,
         "officialSiteUrl": "https://zommasu.com/"
       },
@@ -319,7 +319,7 @@
         "seasonName": "2026-autumn",
         "seasonNameText": "2026年秋",
         "mediaText": "TV",
-        "watchersCount": 964,
+        "watchersCount": 963,
         "episodesCount": 12,
         "officialSiteUrl": "https://chiramune.com/"
       },
@@ -330,7 +330,7 @@
         "seasonName": "2026-autumn",
         "seasonNameText": "2026年秋",
         "mediaText": "TV",
-        "watchersCount": 943,
+        "watchersCount": 942,
         "episodesCount": 13,
         "officialSiteUrl": "https://saikyosoubi.com/"
       }
@@ -338,7 +338,7 @@
   },
   "syoboi": {
     "status": "ok",
-    "fetchedAt": "2026-12-27T02:19:35.435Z",
+    "fetchedAt": "2026-12-27T08:42:18.012Z",
     "todayTomorrow": [
       {
         "title": "BLEACH",
@@ -350,51 +350,6 @@
         "url": "http://www.tv-tokyo.co.jp/anime/bleach/"
       },
       {
-        "title": "<物語>シリーズ セカンドシーズン",
-        "subTitle": "#17 鬼物語 しのぶタイム 其ノ壹 / #18 鬼物語 しのぶタイム 其ノ貳 / #19 鬼物語 しのぶタイム 其ノ參 / #20 鬼物語 しのぶタイム 其ノ肆 / #21 恋物語 ひたぎエンド 其ノ壹 / #22 恋物語 ひたぎエンド 其ノ貳 / #23 恋物語 ひたぎエンド 其ノ參 / #24 恋物語 ひたぎエンド 其ノ肆 / #25 恋物語 ひたぎエンド 其ノ伍 / #26 恋物語 ひたぎエンド 其ノ陸 / #27 花物語 するがデビル 其ノ壹 / #28 花物語 するがデビル 其ノ貳 / #29 花物語 するがデビル 其ノ參 / #30 花物語 するがデビル 其ノ肆 / #31 花物語 するがデビル 其ノ伍",
-        "channelName": "ABEMA特設その他",
-        "startAtIso": "1798318800+09:00",
-        "endAtIso": "1798345800+09:00",
-        "flagLabel": "最終回",
-        "url": "http://www.monogatari-series.com/2ndseason/"
-      },
-      {
-        "title": "アオのハコ Season2",
-        "subTitle": "#26 デジャブ / #27 憧れ / #28 1つのことだよ / #29 好きは最強の感情 / #30 戻ってきたよ / #31 クリスマスイヴ / #32 話したいことが あるから / #33 1月4日 / #34 秘密にしよう / #35 ふたりきり / #36 時間が経てば",
-        "channelName": "Abemaアニメ3",
-        "startAtIso": "1798320600+09:00",
-        "endAtIso": "1798340400+09:00",
-        "flagLabel": "注意",
-        "url": "https://aonohako-anime.com/"
-      },
-      {
-        "title": "WORKING'!!",
-        "subTitle": "#1 ぽぷらの意地 / #2 理想の家族計画 / #3 スランプの理由(わけ) / #4 マンホールスパイラル / #5 ワグナリアの巨大な胃袋 / #6 就任、解任、もう堪忍 / #7 恋のバッドチューニング / #8 嗚呼、妹よ / #9 愛はこんなにグローバル / #10 ケータイ無問題(モーマンタイ) / #11 決意ですが、何か？ / #12 デイジー死す / #13 さよならぽぷら",
-        "channelName": "日常青春アニメ",
-        "startAtIso": "1798324200+09:00",
-        "endAtIso": "1798347600+09:00",
-        "flagLabel": "注意",
-        "url": "http://www.wagnaria.com/2nd/"
-      },
-      {
-        "title": "SLAM DUNK",
-        "subTitle": "#43 三井、限界か!? / #44 三井！嵐の3ポイント / #45 退場目前!?花道ピンチ / #46 花道、熱きダンク / #47 ライバルからの挑戦状 / #48 打倒海南を誓う男 / #49 武園・最後の闘志 / #50 王者への挑戦",
-        "channelName": "なつかしアニメ90's",
-        "startAtIso": "1798326000+09:00",
-        "endAtIso": "1798340400+09:00",
-        "flagLabel": "注意",
-        "url": "http://www.toei-video.co.jp/BD/slamdunk.html"
-      },
-      {
-        "title": "転生したら剣でしたⅡ",
-        "subTitle": "#1 空に浮かんでるのは島でした / #2 ジャン・ドゥービーは優秀でした / #3 アンデッドはガチガチでした / #4 死霊の王は絶望でした / #5 別れの時は笑顔でした / #6 初めての砂浜は塩味でした / #7 海の魔獣はデカすぎでした / #8 海洋国家はフクザツでした / #9 救出作戦は予想外でした / #10 王女の言葉がキッカケでした / #11 師匠の天敵は剣でした / #12 最後の晩餐はカレーでした",
-        "channelName": "Abemaアニメ",
-        "startAtIso": "1798327800+09:00",
-        "endAtIso": "1798349400+09:00",
-        "flagLabel": "注意",
-        "url": "https://tenken-anime.com/"
-      },
-      {
         "title": "転生したらスライムだった件",
         "subTitle": "#1 暴風竜ヴェルドラ / #2 ゴブリンたちとの出会い / #3 ゴブリン村での戦い / #4 ドワーフの王国にて / #5 英雄王ガゼル・ドワルゴ / #6 シズ / #7 爆炎の支配者 / #8 受け継がれる想い / #9 大鬼族(オーガ)の襲撃 / #10 オークロード / #11 ガビル参上！ / #12 狂いゆく歯車 / #13 大激突 / #14 全てを喰らう者 / #15 ジュラの森大同盟 / #16 魔王ミリム来襲 / #17 集う者達 / #18 忍び寄る悪意 / #19 暴風大妖渦(カリュブディス) / #20 ユウキ・カグラザカ / #21 シズさんの教え子達 / #22 迷宮攻略 / #23 救われる魂 / #24 外伝:黒と仮面",
         "channelName": "ABEMA特設その他",
@@ -404,24 +359,6 @@
         "url": "http://www.ten-sura.com/"
       },
       {
-        "title": "野生のラスボスが現れた！(第2期)",
-        "subTitle": "#13 機動王都ブルートガングが現れた！ / #14 暴走するスコルピウスが現れた！ / #15 空飛ぶイケメンが現れた！ / #16 鍛冶王ミザールが現れた！ / #17 狩猟祭の参加者達が現れた！ / #18 十二星天サジタリウスが現れた！ / #19 七曜のメルクリウスが現れた！ / #20 『魔物』が現れた！ / #21 吸血姫ベネトナシュが現れた！ / #22 女神の手駒が現れた！ / #23 ルファス・マファールが顕現(あらわ)れた！ / #24 そして女神打倒の新たなる旅に出るのだった！",
-        "channelName": "異世界ファンタジー",
-        "startAtIso": "1798333200+09:00",
-        "endAtIso": "1798354800+09:00",
-        "flagLabel": "注意",
-        "url": "https://www.lastboss-anime.com/"
-      },
-      {
-        "title": "銀魂",
-        "subTitle": "#19 海の水がなぜしょっぱいかだと？オメーら都会人が泳ぎながら用足してくからだろーがァァ!! / #20 ベルトコンベアには気をつけろ / #21 男ならとりあえずカジキ！／扇風機つけっぱなしで寝ちゃうとお腹こわしちゃうから気を付けて / #22 結婚とは勘違いを一生涯し続けることだ / #23 困った時は笑っとけ笑っとけ / #24 カワイイ顔には必ず何かが隠れてる",
-        "channelName": "なつかしアニメ00's",
-        "startAtIso": "1798333200+09:00",
-        "endAtIso": "1798344000+09:00",
-        "flagLabel": "注意",
-        "url": "http://www.j-gintama.com/"
-      },
-      {
         "title": "とある魔術の禁書目録II",
         "subTitle": "#1 8月31日(さいごのひ) / #2 法の書 / #3 天草式 / #4 魔滅の声(シェオールフィア) / #5 蓮の杖(ロータスワンド) / #6 残骸(レムナント) / #7 座標移動(ムーブポイント) / #8 大覇星祭 / #9 追跡封じ(ルートディスターブ) / #10 速記原典(ショートハンド) / #11 刺突抗剣(スタブソード) / #12 天文台(ベルヴェデーレ) / #13 使徒十字(クローチェディピエトロ) / #14 水の都 / #15 女王艦隊 / #16 刻限のロザリオ / #17 罰ゲーム / #18 検体番号(シリアルナンバー) / #19 木原数多(けんきゅうしゃ) / #20 猟犬部隊(ハウンドドッグ) / #21 学習装置(テスタメント) / #22 天罰術式 / #23 開戦前 / #24 武装集団(スキルアウト)",
         "channelName": "ABEMA特設その他",
@@ -429,24 +366,6 @@
         "endAtIso": "1798378200+09:00",
         "flagLabel": "注意",
         "url": "http://toaru-project.com/index_1_2/"
-      },
-      {
-        "title": "無職転生Ⅲ ～異世界行ったら本気だす～",
-        "subTitle": "#1 燃えよ狂犬 / #2 吠えよ狂犬 / #3 帰ってきた日常 / #4 水王級魔術師 / #5 お祝い / #6 修羅場再び？ / #7 第四段階 / #8 空中城塞 / #9 慟哭 / #10 不死魔王との謁見 / #11 ターニングポイント4 / #12 終わりと始まり / #13 日記 / #14 覚悟",
-        "channelName": "ABEMA特設その他",
-        "startAtIso": "1798336800+09:00",
-        "endAtIso": "1798360200+09:00",
-        "flagLabel": "注意",
-        "url": "https://mushokutensei.jp/"
-      },
-      {
-        "title": "天幕のジャードゥーガル",
-        "subTitle": "#1 天にあるもの 地にあるもの / #2 サファルに咲く薔薇 / #3 消しえぬ炎 / #4 炉の主(オッチギン) / #5 蛇のまだらは外側に 人のまだらは内側に / #6 メルゲンの民 / #7 兄弟 / #8 大カトゥン ボラクチン / #9 天(テングリ) / #10 知恵 / #11 不器用な石 / #12 いつもと変わらない草原",
-        "channelName": "深夜アニメ",
-        "startAtIso": "1798338600+09:00",
-        "endAtIso": "1798360200+09:00",
-        "flagLabel": "注意",
-        "url": "https://anime-jaadugar.com/"
       },
       {
         "title": "ソードアート・オンライン",
@@ -485,15 +404,6 @@
         "url": "http://www.ytv.co.jp/conan/"
       },
       {
-        "title": "ANIME SANCTUARIES ニッポンアニメ聖地巡礼",
-        "subTitle": "^Anime Pilgrims \"Kumamoto: NATSUME'S BOOK OF FRIENDS(TV animation)\"",
-        "channelName": "NHKワールドJAPAN",
-        "startAtIso": "1798348200+09:00",
-        "endAtIso": "1798349100+09:00",
-        "flagLabel": "注意",
-        "url": "https://www3.nhk.or.jp/nhkworld/en/shows/animesanctuaries/"
-      },
-      {
         "title": "新世紀エヴァンゲリオン",
         "subTitle": "#14 ゼーレ、魂の座 / #15 嘘と沈黙 / #16 死に至る病、そして / #17 四人目の適格者 / #18 命の選択を / #19 男の戰い / #20 心のかたち 人のかたち / #21 ネルフ、誕生 / #22 せめて、人間らしく / #23 涙 / #24 最後のシ者 / #25 終わる世界 / #26 世界の中心でアイを叫んだけもの",
         "channelName": "Abemaアニメ",
@@ -503,25 +413,6 @@
         "url": "http://www.eva-info.jp/"
       },
       {
-        "title": "結界師の一輪華",
-        "subTitle": "^【結界師の一輪華】「第1話1時間SP劇場先行上映イベント」キャストトークパート生配信",
-        "channelName": "YouTube",
-        "startAtIso": "1798355700+09:00",
-        "endAtIso": "1798357500+09:00",
-        "flagLabel": "注意",
-        "url": "https://kekkaishi-ichirinka-anime.com/"
-      },
-      {
-        "title": "アオのハコ Season2",
-        "subTitle": "私の彼氏は",
-        "channelName": "TBS",
-        "startAtIso": "1798356600+09:00",
-        "endAtIso": "1798358400+09:00",
-        "episodeNumber": "37",
-        "flagLabel": "最終回",
-        "url": "https://aonohako-anime.com/"
-      },
-      {
         "title": "葬送のフリーレン(第2期)",
         "subTitle": "#29 じゃあ行こうか / #30 南の勇者 / #31 好きな場所 / #32 誰かの故郷 / #33 北部高原の物流 / #34 討伐要請 / #35 神技のレヴォルテ / #36 立派な最期 / #37 ヒンメルの自伝 / #38 美しい光景",
         "channelName": "アニメLIVE",
@@ -529,16 +420,6 @@
         "endAtIso": "1798374600+09:00",
         "flagLabel": "注意",
         "url": "https://frieren-anime.jp/"
-      },
-      {
-        "title": "夜桜さんちの大作戦(第2期)第2クール",
-        "subTitle": "夜桜さんちの大作戦",
-        "channelName": "TBS",
-        "startAtIso": "1798358400+09:00",
-        "endAtIso": "1798360200+09:00",
-        "episodeNumber": "51",
-        "flagLabel": "最終回",
-        "url": "https://mission-yozakura-family.com/"
       },
       {
         "title": "ダイヤのA actII -Second Season-(第2クール)",
@@ -653,6 +534,129 @@
         "channelName": "Abemaアニメ",
         "startAtIso": "1798374600+09:00",
         "endAtIso": "1798376400+09:00",
+        "episodeNumber": "13",
+        "flagLabel": "最終回",
+        "url": "https://saikyosoubi.com/"
+      },
+      {
+        "title": "目覚めたら最強装備と宇宙船持ちだったので、一戸建て目指して傭兵として自由に生きたい",
+        "subTitle": "決着",
+        "channelName": "TOKYO MX",
+        "startAtIso": "1798374600+09:00",
+        "endAtIso": "1798376400+09:00",
+        "episodeNumber": "13",
+        "flagLabel": "最終回",
+        "url": "https://saikyosoubi.com/"
+      },
+      {
+        "title": "ざんねんないきもの事典(第3シリーズ)",
+        "subTitle": "#21 動物園から逃げ出せる!?フラミンゴ／ホッキョクグマ 白く見えるけれど…／♪インドコブラとへびつかい / #22 決死のダイブ！カオジロガン／トビウオ 危険な得意技？／♪チンチラ ぬれちゃったら",
+        "channelName": "BS12トゥエルビ",
+        "startAtIso": "1798375500+09:00",
+        "endAtIso": "1798376400+09:00",
+        "flagLabel": "注意",
+        "url": "https://www.nhk.jp/p/zannenikimono/ts/EPMZWJ9XKG/"
+      },
+      {
+        "title": "DD北斗の拳",
+        "subTitle": "#1 世紀末なんてフツーだ ケンシロウ登場！／歌えケンシロウ 愛を取り戻すために!! / #2 ゼニは滅びぬ！南斗は敵だっひゃー！／眠るな!!墓標なきコンビニで!! / #3 卑劣！ストーカーには地獄すら生ぬるい！／バナナがない！ケンシロウはじめてのおつかい / #4 オレオレ！オレだよ！ラオウと小さいばあさん／健やか！健康人生!!トキさんの場合 / #5 結婚したい女 愛はこんがらがったったー／雲のジュウザだ 三兄弟あぶなし / #6 ホワッチャーネーム!! サウザーの英語塾／ひと夏の拳 波の数だけアタタタタっ！ / #7 宿なし救世主！ ならば家を建てるまでっ！／マーズアタタック！ あの日のユリアが歌ってた / #8 ラオウさらわれる！ ラブストーリーはトウトツに／ジャギ主役！ この時を待っていたのだ / #9 ユリアを取りもどせ！ ケンシロウ 対 シン 対 横浜ギャング 前編／ユリアを取りもどせ！ ケンシロウ 対 シン 対 横浜観光 後編 / #10 動かざることヤマのごとし フドウ動く！／女子会とは何か！ おまえたちに問うてみたい / #11 ヨロレイヨロレイ！ レイよ愛をとりもどせ／その時は来た！ ケンシロウvsラオウ しびれる決戦！ / #12 ラオウ 風邪をひく！／ケンシロウ 酔っぱらう！ / #13 死闘！ 南斗対北斗！／最後のたたかい ケンシロウvsユリア!?",
+        "channelName": "ABEMA特設その他",
+        "startAtIso": "1798376400+09:00",
+        "endAtIso": "1798398000+09:00",
+        "flagLabel": "注意",
+        "url": "http://www.ddhokuto.com/"
+      },
+      {
+        "title": "おじさんはカワイイものがお好き。",
+        "subTitle": "小路課長とカワイイもの",
+        "channelName": "TOKYO MX",
+        "startAtIso": "1798376400+09:00",
+        "endAtIso": "1798378200+09:00",
+        "episodeNumber": "1",
+        "flagLabel": "再放送",
+        "url": "https://ojikawa.com/"
+      },
+      {
+        "title": "新テニスの王子様 U-17 WORLD CUP 決勝メンバー決定戦",
+        "subTitle": "ベストメンバー",
+        "channelName": "AT-X",
+        "startAtIso": "1798376400+09:00",
+        "endAtIso": "1798378200+09:00",
+        "episodeNumber": "13",
+        "flagLabel": "最終回",
+        "url": "https://tenipuri.jp/u17/selection-match/"
+      },
+      {
+        "title": "水瀬いのり MELODY FLAG",
+        "channelName": "文化放送(1134)",
+        "startAtIso": "1798376400+09:00",
+        "endAtIso": "1798378200+09:00",
+        "episodeNumber": "535"
+      },
+      {
+        "title": "帰還者の魔法は特別です(第二期)",
+        "subTitle": "皇剣「ロイヤルガード」",
+        "channelName": "Abemaアニメ",
+        "startAtIso": "1798378200+09:00",
+        "endAtIso": "1798380000+09:00",
+        "episodeNumber": "24",
+        "flagLabel": "最終回",
+        "url": "https://returners-magic.com/"
+      },
+      {
+        "title": "氷の城壁(第2期)",
+        "subTitle": "解氷",
+        "channelName": "AT-X",
+        "startAtIso": "1798378200+09:00",
+        "endAtIso": "1798380000+09:00",
+        "episodeNumber": "27",
+        "flagLabel": "最終回",
+        "url": "https://korinojoheki-pr.com/"
+      },
+      {
+        "title": "魔法の姉妹ルルットリリィ",
+        "subTitle": "^魔法の姉妹ルルットリリィ 近くて遠いふたりの距離",
+        "channelName": "TOKYO MX",
+        "startAtIso": "1798378200+09:00",
+        "endAtIso": "1798381800+09:00",
+        "flagLabel": "再放送",
+        "url": "https://www.luluttolilly.com/"
+      },
+      {
+        "title": "【推しの子】",
+        "subTitle": "#1 Mother and Children / #2 三つ目の選択肢 / #3 漫画原作ドラマ / #4 役者 / #5 恋愛リアリティショー / #6 エゴサーチ / #7 バズ / #8 初めて / #9 B小町 / #10 プレッシャー / #11 アイドル",
+        "channelName": "Abemaアニメ2",
+        "startAtIso": "1798380000+09:00",
+        "endAtIso": "1798403400+09:00",
+        "flagLabel": "注意",
+        "url": "https://ichigoproduction.com/"
+      },
+      {
+        "title": "てつりょー！ meet with 鉄道むすめ",
+        "subTitle": "てつりょー会に、会えたから。",
+        "channelName": "AT-X",
+        "startAtIso": "1798380000+09:00",
+        "endAtIso": "1798381800+09:00",
+        "episodeNumber": "12",
+        "flagLabel": "最終回",
+        "url": "https://tetsuryo-anime.com/"
+      },
+      {
+        "title": "朱色の仮面",
+        "subTitle": "秤聯隊",
+        "channelName": "BS日テレ",
+        "startAtIso": "1798380000+09:00",
+        "endAtIso": "1798381800+09:00",
+        "episodeNumber": "12",
+        "flagLabel": "最終回",
+        "url": "https://the-vermilion-mask.com/"
+      },
+      {
+        "title": "目覚めたら最強装備と宇宙船持ちだったので、一戸建て目指して傭兵として自由に生きたい",
+        "subTitle": "決着",
+        "channelName": "BS11イレブン",
+        "startAtIso": "1798380000+09:00",
+        "endAtIso": "1798381800+09:00",
         "episodeNumber": "13",
         "flagLabel": "最終回",
         "url": "https://saikyosoubi.com/"
@@ -1359,7 +1363,7 @@
         "id": "50743",
         "canonicalTitle": "Temppal: Item no Chikara",
         "japaneseTitle": "テムパル～アイテムの力～",
-        "averageRating": 79.67,
+        "averageRating": 79.71,
         "userCount": 1119,
         "subtype": "TV",
         "slug": "temppal-item-no-chikara"
@@ -1368,7 +1372,7 @@
         "id": "49877",
         "canonicalTitle": "Seitokai ni mo Ana wa Aru!",
         "japaneseTitle": "生徒会にも穴はある！",
-        "averageRating": 79.12,
+        "averageRating": 79.22,
         "userCount": 1014,
         "subtype": "TV",
         "slug": "seitokai-ni-mo-ana-wa-aru"
@@ -1441,7 +1445,7 @@
         "englishTitle": "Cyberpunk: Edgerunners 2",
         "averageScore": 82,
         "popularity": 138850,
-        "trending": 38,
+        "trending": 18,
         "episodes": 10,
         "format": "ONA",
         "status": "FINISHED",
@@ -1458,7 +1462,7 @@
         "englishTitle": "The Apothecary Diaries Season 3",
         "averageScore": 84,
         "popularity": 128513,
-        "trending": 122,
+        "trending": 82,
         "episodes": 12,
         "format": "TV",
         "status": "FINISHED",
@@ -1475,7 +1479,7 @@
         "englishTitle": "Black Clover Season 2",
         "averageScore": 88,
         "popularity": 123997,
-        "trending": 537,
+        "trending": 402,
         "episodes": 13,
         "format": "TV",
         "status": "FINISHED",
@@ -1492,7 +1496,7 @@
         "englishTitle": "Overgeared",
         "averageScore": 80,
         "popularity": 98017,
-        "trending": 92,
+        "trending": 91,
         "episodes": 12,
         "format": "ONA",
         "status": "FINISHED",
@@ -1509,7 +1513,7 @@
         "englishTitle": "Firefly Wedding",
         "averageScore": 77,
         "popularity": 73249,
-        "trending": 170,
+        "trending": 117,
         "episodes": 12,
         "format": "TV",
         "status": "FINISHED",
@@ -1526,7 +1530,7 @@
         "englishTitle": "Even the Student Council Has Its Holes!",
         "averageScore": 75,
         "popularity": 68632,
-        "trending": 400,
+        "trending": 280,
         "episodes": 12,
         "format": "TV",
         "status": "FINISHED",
@@ -1543,7 +1547,7 @@
         "englishTitle": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
         "averageScore": 74,
         "popularity": 66931,
-        "trending": 116,
+        "trending": 79,
         "episodes": 12,
         "format": "TV",
         "status": "FINISHED",
@@ -1560,7 +1564,7 @@
         "englishTitle": "Fool Night",
         "averageScore": 82,
         "popularity": 65619,
-        "trending": 105,
+        "trending": 52,
         "episodes": 12,
         "format": "ONA",
         "status": "FINISHED",
@@ -1577,7 +1581,7 @@
         "englishTitle": "Reincarnated as a Sword Season 2",
         "averageScore": 75,
         "popularity": 61942,
-        "trending": 51,
+        "trending": 34,
         "episodes": 12,
         "format": "ONA",
         "status": "FINISHED",
@@ -1594,10 +1598,10 @@
         "englishTitle": "Blue Box Season 2",
         "averageScore": 83,
         "popularity": 59698,
-        "trending": 51,
+        "trending": 63,
         "episodes": 12,
         "format": "TV",
-        "status": "RELEASING",
+        "status": "FINISHED",
         "season": "FALL",
         "seasonYear": 2026,
         "officialSiteUrl": "https://aonohako-anime.com/",
@@ -1611,7 +1615,7 @@
         "englishTitle": "STEEL BALL RUN JoJo's Bizarre Adventure 2nd - 3rd STAGE",
         "averageScore": 86,
         "popularity": 59004,
-        "trending": 33,
+        "trending": 19,
         "episodes": 11,
         "format": "ONA",
         "status": "FINISHED",
@@ -1628,7 +1632,7 @@
         "englishTitle": "The Ramparts of Ice Season 2",
         "averageScore": 86,
         "popularity": 49647,
-        "trending": 145,
+        "trending": 107,
         "episodes": 13,
         "format": "TV",
         "status": "FINISHED",
@@ -1644,7 +1648,7 @@
         "romajiTitle": "Made in Abyss: Mezameru Shinpi",
         "averageScore": 80,
         "popularity": 47793,
-        "trending": 2,
+        "trending": 0,
         "episodes": 1,
         "format": "MOVIE",
         "status": "FINISHED",
@@ -1661,7 +1665,7 @@
         "englishTitle": "Witch on the Holy Night",
         "averageScore": 78,
         "popularity": 46553,
-        "trending": 5,
+        "trending": 1,
         "episodes": 1,
         "format": "MOVIE",
         "status": "FINISHED",
@@ -1678,7 +1682,7 @@
         "englishTitle": "Tokyo Revengers: War of the Three Titans Arc",
         "averageScore": 77,
         "popularity": 44984,
-        "trending": 93,
+        "trending": 69,
         "episodes": 13,
         "format": "TV",
         "status": "FINISHED",
@@ -1695,7 +1699,7 @@
         "englishTitle": "Hello, I am a Witch and my Crush Wants me to Make a Love Potion!",
         "averageScore": 79,
         "popularity": 44015,
-        "trending": 51,
+        "trending": 35,
         "episodes": 12,
         "format": "TV",
         "status": "FINISHED",
@@ -1712,7 +1716,7 @@
         "englishTitle": "A Returner's Magic Should be Special Season 2",
         "averageScore": 70,
         "popularity": 41416,
-        "trending": 62,
+        "trending": 44,
         "episodes": 12,
         "format": "TV",
         "status": "FINISHED",
@@ -1729,7 +1733,7 @@
         "englishTitle": "Nia Liston: The Merciless Maiden",
         "averageScore": 73,
         "popularity": 39159,
-        "trending": 44,
+        "trending": 30,
         "episodes": 25,
         "format": "TV",
         "status": "RELEASING",
@@ -1746,7 +1750,7 @@
         "englishTitle": "Rascal Does Not Dream of a Dear Friend",
         "averageScore": 85,
         "popularity": 38198,
-        "trending": 4,
+        "trending": 3,
         "episodes": 1,
         "format": "MOVIE",
         "status": "FINISHED",
@@ -1763,7 +1767,7 @@
         "englishTitle": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!",
         "averageScore": 68,
         "popularity": 37991,
-        "trending": 32,
+        "trending": 37,
         "episodes": 13,
         "format": "TV",
         "status": "RELEASING",
@@ -1780,7 +1784,7 @@
         "englishTitle": "I'm Dating a Dark Summoner",
         "averageScore": 66,
         "popularity": 37440,
-        "trending": 27,
+        "trending": 17,
         "episodes": 12,
         "format": "TV_SHORT",
         "status": "FINISHED",
@@ -1797,7 +1801,7 @@
         "englishTitle": "The Apothecary Diaries: The Late Lady’s Treasure",
         "averageScore": 77,
         "popularity": 36758,
-        "trending": 0,
+        "trending": 3,
         "episodes": 1,
         "format": "MOVIE",
         "status": "FINISHED",
@@ -1814,7 +1818,7 @@
         "englishTitle": "Dragon Ball Super: Beerus",
         "averageScore": 79,
         "popularity": 35960,
-        "trending": 22,
+        "trending": 17,
         "episodes": null,
         "format": "TV",
         "status": "RELEASING",
@@ -1831,7 +1835,7 @@
         "englishTitle": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World Season 3",
         "averageScore": 71,
         "popularity": 35925,
-        "trending": 30,
+        "trending": 17,
         "episodes": 12,
         "format": "TV",
         "status": "FINISHED",
@@ -1848,7 +1852,7 @@
         "englishTitle": "Magic Repo Man: Dumped by My Party, I’ll Cash In With a Cute Support Fairy to Become the Strongest!",
         "averageScore": 63,
         "popularity": 34840,
-        "trending": 45,
+        "trending": 23,
         "episodes": 12,
         "format": "TV",
         "status": "FINISHED",
@@ -1865,7 +1869,7 @@
         "englishTitle": "Magical Explorer",
         "averageScore": 71,
         "popularity": 33501,
-        "trending": 34,
+        "trending": 30,
         "episodes": 13,
         "format": "ONA",
         "status": "FINISHED",
@@ -1882,7 +1886,7 @@
         "englishTitle": "Full Clearing Another World under a Goddess with Zero Believers",
         "averageScore": 65,
         "popularity": 32410,
-        "trending": 37,
+        "trending": 20,
         "episodes": 12,
         "format": "TV",
         "status": "RELEASING",
@@ -1899,7 +1903,7 @@
         "englishTitle": "Aoashi Season 2",
         "averageScore": 84,
         "popularity": 32255,
-        "trending": 38,
+        "trending": 17,
         "episodes": 12,
         "format": "TV",
         "status": "FINISHED",
@@ -1916,7 +1920,7 @@
         "englishTitle": "A Wild Last Boss Appeared! Season 2",
         "averageScore": 76,
         "popularity": 29789,
-        "trending": 24,
+        "trending": 16,
         "episodes": 12,
         "format": "ONA",
         "status": "FINISHED",
@@ -1933,7 +1937,7 @@
         "englishTitle": "The Detective Is Already Dead Season 2",
         "averageScore": 69,
         "popularity": 29218,
-        "trending": 10,
+        "trending": 7,
         "episodes": 13,
         "format": "TV",
         "status": "RELEASING",
@@ -1950,7 +1954,7 @@
         "englishTitle": "So What's Wrong with Getting Reborn as a Goblin?",
         "averageScore": 66,
         "popularity": 29208,
-        "trending": 27,
+        "trending": 19,
         "episodes": 12,
         "format": "ONA",
         "status": "FINISHED",
@@ -1967,7 +1971,7 @@
         "englishTitle": "The World's Strongest Witch",
         "averageScore": 72,
         "popularity": 29204,
-        "trending": 46,
+        "trending": 28,
         "episodes": 12,
         "format": "TV",
         "status": "FINISHED",
@@ -1984,7 +1988,7 @@
         "englishTitle": "The Cold Sato-san is Only Sweet to Me",
         "averageScore": 65,
         "popularity": 28479,
-        "trending": 30,
+        "trending": 21,
         "episodes": 12,
         "format": "TV",
         "status": "FINISHED",
@@ -2001,7 +2005,7 @@
         "englishTitle": "PSYREN",
         "averageScore": 69,
         "popularity": 28109,
-        "trending": 20,
+        "trending": 8,
         "episodes": 10,
         "format": "TV",
         "status": "RELEASING",
@@ -2018,7 +2022,7 @@
         "englishTitle": "The Iceblade Sorcerer Shall Rule the World II",
         "averageScore": 64,
         "popularity": 27924,
-        "trending": 41,
+        "trending": 40,
         "episodes": 12,
         "format": "TV",
         "status": "FINISHED",
@@ -2035,7 +2039,7 @@
         "englishTitle": "TOUGEN ANKI: Nikko Kegon Falls Arc",
         "averageScore": 72,
         "popularity": 26099,
-        "trending": 17,
+        "trending": 6,
         "episodes": 12,
         "format": "TV",
         "status": "FINISHED",
@@ -2052,7 +2056,7 @@
         "englishTitle": "Romelia War Chronicle",
         "averageScore": 75,
         "popularity": 26096,
-        "trending": 28,
+        "trending": 21,
         "episodes": 12,
         "format": "ONA",
         "status": "FINISHED",
@@ -2069,7 +2073,7 @@
         "englishTitle": "A Tale of the Secret Saint",
         "averageScore": 70,
         "popularity": 24108,
-        "trending": 28,
+        "trending": 22,
         "episodes": 13,
         "format": "ONA",
         "status": "FINISHED",
@@ -2086,7 +2090,7 @@
         "englishTitle": "FX Fighter Kurumi-chan",
         "averageScore": 69,
         "popularity": 22738,
-        "trending": 10,
+        "trending": 6,
         "episodes": 12,
         "format": "TV",
         "status": "FINISHED",
@@ -2103,7 +2107,7 @@
         "englishTitle": "The Vermilion Mask",
         "averageScore": 68,
         "popularity": 21797,
-        "trending": 86,
+        "trending": 58,
         "episodes": 12,
         "format": "TV",
         "status": "FINISHED",
@@ -2120,7 +2124,7 @@
         "englishTitle": "Ranma1/2 (2024) Season 3",
         "averageScore": 79,
         "popularity": 21021,
-        "trending": 22,
+        "trending": 7,
         "episodes": 12,
         "format": "TV",
         "status": "FINISHED",
@@ -2137,7 +2141,7 @@
         "englishTitle": "A Certain Dark Item",
         "averageScore": 70,
         "popularity": 20681,
-        "trending": 43,
+        "trending": 23,
         "episodes": 11,
         "format": "TV",
         "status": "FINISHED",
@@ -2154,7 +2158,7 @@
         "englishTitle": "GROTESQQQUE",
         "averageScore": 74,
         "popularity": 20321,
-        "trending": 56,
+        "trending": 28,
         "episodes": 3,
         "format": "MOVIE",
         "status": "FINISHED",
@@ -2171,7 +2175,7 @@
         "englishTitle": "Chitose Is in the Ramune Bottle 2nd Cour",
         "averageScore": 78,
         "popularity": 19700,
-        "trending": 23,
+        "trending": 24,
         "episodes": 11,
         "format": "TV",
         "status": "FINISHED",
@@ -2188,7 +2192,7 @@
         "englishTitle": "Sasaki and Peeps Season 2",
         "averageScore": 71,
         "popularity": 18530,
-        "trending": 21,
+        "trending": 22,
         "episodes": 12,
         "format": "TV",
         "status": "FINISHED",
@@ -2205,7 +2209,7 @@
         "englishTitle": "Even Though I'm a Super Timid Noble Girl, I Accepted the Bet From My Cunning Fiancé",
         "averageScore": 68,
         "popularity": 17723,
-        "trending": 18,
+        "trending": 10,
         "episodes": 12,
         "format": "TV",
         "status": "FINISHED",
@@ -2222,7 +2226,7 @@
         "englishTitle": "My Girlfriend's Friend",
         "averageScore": 47,
         "popularity": 16964,
-        "trending": 13,
+        "trending": 11,
         "episodes": 12,
         "format": "TV_SHORT",
         "status": "FINISHED",
@@ -2239,7 +2243,7 @@
         "englishTitle": "Devils' Crest",
         "averageScore": 52,
         "popularity": 16038,
-        "trending": 15,
+        "trending": 26,
         "episodes": null,
         "format": "ONA",
         "status": "RELEASING",
@@ -2256,7 +2260,7 @@
         "englishTitle": "To You in the Beyond",
         "averageScore": 69,
         "popularity": 14513,
-        "trending": 1,
+        "trending": 0,
         "episodes": 1,
         "format": "MOVIE",
         "status": "FINISHED",
@@ -2273,7 +2277,7 @@
         "englishTitle": "#I'm Looking For a Zombie",
         "averageScore": 57,
         "popularity": 13905,
-        "trending": 75,
+        "trending": 47,
         "episodes": 12,
         "format": "TV",
         "status": "FINISHED",
@@ -2290,7 +2294,7 @@
         "englishTitle": "Magic Knight Rayearth (2026)",
         "averageScore": 69,
         "popularity": 13696,
-        "trending": 6,
+        "trending": 0,
         "episodes": null,
         "format": "TV",
         "status": "RELEASING",
@@ -2307,7 +2311,7 @@
         "englishTitle": "My Happy Marriage Special Episodes",
         "averageScore": 75,
         "popularity": 13520,
-        "trending": 0,
+        "trending": 4,
         "episodes": 3,
         "format": "SPECIAL",
         "status": "FINISHED",
@@ -2327,7 +2331,7 @@
         "trending": 8,
         "episodes": 12,
         "format": "TV",
-        "status": "RELEASING",
+        "status": "FINISHED",
         "season": "FALL",
         "seasonYear": 2026,
         "officialSiteUrl": "https://mission-yozakura-family.com/",
@@ -2341,7 +2345,7 @@
         "englishTitle": "TANK CHAIR",
         "averageScore": 64,
         "popularity": 11407,
-        "trending": 6,
+        "trending": 3,
         "episodes": 12,
         "format": "TV",
         "status": "FINISHED",
@@ -2357,7 +2361,7 @@
         "romajiTitle": "DemVAMPS",
         "averageScore": 66,
         "popularity": 9217,
-        "trending": 4,
+        "trending": 2,
         "episodes": null,
         "format": "ONA",
         "status": "RELEASING",
@@ -2374,7 +2378,7 @@
         "englishTitle": "The Seven Knights of the Marronnier Kingdom",
         "averageScore": 72,
         "popularity": 8992,
-        "trending": 31,
+        "trending": 14,
         "episodes": 20,
         "format": "TV",
         "status": "RELEASING",
@@ -2391,7 +2395,7 @@
         "englishTitle": "Super Psychic Policeman Chojo",
         "averageScore": 68,
         "popularity": 8898,
-        "trending": 11,
+        "trending": 5,
         "episodes": 12,
         "format": "TV",
         "status": "FINISHED",
@@ -2425,7 +2429,7 @@
         "englishTitle": "MAGICAL GIRL RAISING PROJECT restart",
         "averageScore": 66,
         "popularity": 8585,
-        "trending": 7,
+        "trending": 3,
         "episodes": 12,
         "format": "TV",
         "status": "FINISHED",
@@ -2442,7 +2446,7 @@
         "englishTitle": "HORROR COLLECTOR",
         "averageScore": 52,
         "popularity": 8465,
-        "trending": 26,
+        "trending": 15,
         "episodes": 12,
         "format": "TV",
         "status": "FINISHED",
@@ -2459,7 +2463,7 @@
         "englishTitle": "Uncle's Obsession with Cute Things",
         "averageScore": 65,
         "popularity": 7394,
-        "trending": 9,
+        "trending": 3,
         "episodes": 12,
         "format": "TV",
         "status": "FINISHED",
@@ -2476,7 +2480,7 @@
         "englishTitle": "From Far Away",
         "averageScore": 70,
         "popularity": 7225,
-        "trending": 2,
+        "trending": 1,
         "episodes": null,
         "format": "TV",
         "status": "RELEASING",
@@ -2492,7 +2496,7 @@
         "romajiTitle": "Takopii no Genzai: Arigatou, Mata Ashita",
         "averageScore": 75,
         "popularity": 6954,
-        "trending": 3,
+        "trending": 0,
         "episodes": 1,
         "format": "MOVIE",
         "status": "FINISHED",
@@ -2509,7 +2513,7 @@
         "englishTitle": "Welsh & Shedar",
         "averageScore": 59,
         "popularity": 6535,
-        "trending": 6,
+        "trending": 2,
         "episodes": 12,
         "format": "TV",
         "status": "FINISHED",
@@ -2526,7 +2530,7 @@
         "englishTitle": "VERTEX FORCE",
         "averageScore": 54,
         "popularity": 5668,
-        "trending": 2,
+        "trending": 1,
         "episodes": 12,
         "format": "TV",
         "status": "FINISHED",
@@ -2543,10 +2547,10 @@
         "englishTitle": "Ace of the Diamond act II -Second Season-",
         "averageScore": 84,
         "popularity": 5637,
-        "trending": 4,
+        "trending": 2,
         "episodes": 12,
         "format": "TV",
-        "status": "RELEASING",
+        "status": "FINISHED",
         "season": "FALL",
         "seasonYear": 2026,
         "officialSiteUrl": "https://diaace.com/",
@@ -2560,7 +2564,7 @@
         "englishTitle": "TETSURYO! Meet With Tetsudou Musume",
         "averageScore": 63,
         "popularity": 5028,
-        "trending": 2,
+        "trending": 5,
         "episodes": 12,
         "format": "TV",
         "status": "FINISHED",
@@ -2592,7 +2596,7 @@
         "romajiTitle": "Girls und Panzer: Motto Love Love Sakusen desu!",
         "averageScore": 75,
         "popularity": 4452,
-        "trending": 1,
+        "trending": 2,
         "episodes": 12,
         "format": "TV",
         "status": "FINISHED",
@@ -2608,7 +2612,7 @@
         "romajiTitle": "Girls und Panzer: Saishuushou 5",
         "averageScore": 73,
         "popularity": 4431,
-        "trending": 1,
+        "trending": 0,
         "episodes": 1,
         "format": "MOVIE",
         "status": "FINISHED",
@@ -2625,7 +2629,7 @@
         "englishTitle": "ONE PIECE",
         "averageScore": 87,
         "popularity": 780356,
-        "trending": 145,
+        "trending": 126,
         "episodes": null,
         "format": "TV",
         "status": "RELEASING",
@@ -2642,7 +2646,7 @@
         "englishTitle": "Detective Conan",
         "averageScore": 82,
         "popularity": 82672,
-        "trending": 21,
+        "trending": 22,
         "episodes": null,
         "format": "TV",
         "status": "RELEASING",
@@ -2670,96 +2674,13 @@
         "trailerYoutubeId": "qjozo1fh7OI"
       },
       {
-        "id": 202282,
-        "nativeTitle": "ディズニー ツイステッドワンダーランド ザ アニメーション シーズン2「エピソード オブ サバナクロー」",
-        "romajiTitle": "Disney Twisted-Wonderland: THE ANIMATION - Season 2: EPISODE of SAVANACLAW",
-        "englishTitle": "Disney Twisted-Wonderland: The Animation - Episode of Savanaclaw",
-        "averageScore": 68,
-        "popularity": 4600,
-        "trending": 8,
-        "episodes": 8,
-        "format": "ONA",
-        "status": "RELEASING",
-        "season": "WINTER",
-        "seasonYear": 2027,
-        "officialSiteUrl": null,
-        "studioName": "Yumeta Company",
-        "trailerYoutubeId": "-NF3hbmXclE"
-      },
-      {
-        "id": 206523,
-        "nativeTitle": "おねがいアイプリ",
-        "romajiTitle": "Onegai AiPri",
-        "averageScore": 58,
-        "popularity": 894,
-        "trending": 6,
-        "episodes": null,
-        "format": "TV",
-        "status": "RELEASING",
-        "season": "SPRING",
-        "seasonYear": 2026,
-        "officialSiteUrl": "https://aipri.jp/anime/special/onegai/",
-        "studioName": "OLM",
-        "trailerYoutubeId": "j5MgjyhhUBc"
-      },
-      {
-        "id": 185646,
-        "nativeTitle": "コウペンちゃん",
-        "romajiTitle": "Koupen-chan",
-        "averageScore": 70,
-        "popularity": 3468,
-        "trending": 4,
-        "episodes": null,
-        "format": "TV_SHORT",
-        "status": "RELEASING",
-        "season": "SPRING",
-        "seasonYear": 2025,
-        "officialSiteUrl": "https://www.koupenchan-anime.jp/",
-        "studioName": "Lesprit",
-        "trailerYoutubeId": "L4wurjkd0JM"
-      },
-      {
-        "id": 183231,
-        "nativeTitle": "リラックマ",
-        "romajiTitle": "Rilakkuma",
-        "englishTitle": "RILAKKUMA",
-        "averageScore": 65,
-        "popularity": 1904,
-        "trending": 4,
-        "episodes": null,
-        "format": "TV_SHORT",
-        "status": "RELEASING",
-        "season": "SPRING",
-        "seasonYear": 2026,
-        "officialSiteUrl": "https://rilakkuma-anime.com/",
-        "studioName": "Production I.G",
-        "trailerYoutubeId": "rV-fcFL5vtU"
-      },
-      {
-        "id": 140842,
-        "nativeTitle": "ちいかわ",
-        "romajiTitle": "Chiikawa",
-        "englishTitle": "Chiikawa",
-        "averageScore": 85,
-        "popularity": 13669,
-        "trending": 3,
-        "episodes": null,
-        "format": "TV_SHORT",
-        "status": "RELEASING",
-        "season": "SPRING",
-        "seasonYear": 2022,
-        "officialSiteUrl": "https://www.anime-chiikawa.jp/",
-        "studioName": "Doga Kobo",
-        "trailerYoutubeId": "m4yfCS_YBUU"
-      },
-      {
         "id": 199426,
         "nativeTitle": "ホテル・インヒューマンズ 第2期",
         "romajiTitle": "Hotel Inhumans 2nd Season",
         "englishTitle": "HOTEL INHUMANS Season 2",
         "averageScore": 62,
         "popularity": 4371,
-        "trending": 3,
+        "trending": 5,
         "episodes": 13,
         "format": "TV",
         "status": "RELEASING",
@@ -2770,37 +2691,505 @@
         "trailerYoutubeId": null
       },
       {
-        "id": 216557,
-        "nativeTitle": "ケロロ軍曹☆",
-        "romajiTitle": "Keroro Gunsou☆",
-        "englishTitle": "KERORO☆",
-        "averageScore": 59,
-        "popularity": 2178,
-        "trending": 3,
-        "episodes": null,
-        "format": "TV",
+        "id": 202282,
+        "nativeTitle": "ディズニー ツイステッドワンダーランド ザ アニメーション シーズン2「エピソード オブ サバナクロー」",
+        "romajiTitle": "Disney Twisted-Wonderland: THE ANIMATION - Season 2: EPISODE of SAVANACLAW",
+        "englishTitle": "Disney Twisted-Wonderland: The Animation - Episode of Savanaclaw",
+        "averageScore": 68,
+        "popularity": 4600,
+        "trending": 4,
+        "episodes": 8,
+        "format": "ONA",
         "status": "RELEASING",
-        "season": "FALL",
-        "seasonYear": 2026,
-        "officialSiteUrl": "https://www.bn-pictures.co.jp/keroro-anime/tv/",
-        "studioName": "Bandai Namco Pictures",
-        "trailerYoutubeId": "iMyre5xXDzE"
+        "season": "WINTER",
+        "seasonYear": 2027,
+        "officialSiteUrl": null,
+        "studioName": "Yumeta Company",
+        "trailerYoutubeId": "-NF3hbmXclE"
       },
       {
-        "id": 8687,
-        "nativeTitle": "ドラえもん (2005)",
-        "romajiTitle": "Doraemon (2005)",
-        "averageScore": 77,
-        "popularity": 8253,
+        "id": 185646,
+        "nativeTitle": "コウペンちゃん",
+        "romajiTitle": "Koupen-chan",
+        "averageScore": 70,
+        "popularity": 3468,
+        "trending": 3,
+        "episodes": null,
+        "format": "TV_SHORT",
+        "status": "RELEASING",
+        "season": "SPRING",
+        "seasonYear": 2025,
+        "officialSiteUrl": "https://www.koupenchan-anime.jp/",
+        "studioName": "Lesprit",
+        "trailerYoutubeId": "L4wurjkd0JM"
+      },
+      {
+        "id": 140842,
+        "nativeTitle": "ちいかわ",
+        "romajiTitle": "Chiikawa",
+        "englishTitle": "Chiikawa",
+        "averageScore": 85,
+        "popularity": 13669,
+        "trending": 2,
+        "episodes": null,
+        "format": "TV_SHORT",
+        "status": "RELEASING",
+        "season": "SPRING",
+        "seasonYear": 2022,
+        "officialSiteUrl": "https://www.anime-chiikawa.jp/",
+        "studioName": "Doga Kobo",
+        "trailerYoutubeId": "m4yfCS_YBUU"
+      },
+      {
+        "id": 165159,
+        "nativeTitle": "BEYBLADE X",
+        "romajiTitle": "BEYBLADE X",
+        "englishTitle": "BEYBLADE X",
+        "averageScore": 65,
+        "popularity": 5153,
         "trending": 2,
         "episodes": null,
         "format": "TV",
         "status": "RELEASING",
+        "season": "FALL",
+        "seasonYear": 2023,
+        "officialSiteUrl": "https://beyblade.takaratomy.co.jp/anime/",
+        "studioName": "OLM",
+        "trailerYoutubeId": "SXdTmFshlFs"
+      },
+      {
+        "id": 204656,
+        "nativeTitle": "mofusand",
+        "romajiTitle": "mofusand",
+        "averageScore": 65,
+        "popularity": 999,
+        "trending": 2,
+        "episodes": null,
+        "format": "ONA",
+        "status": "RELEASING",
+        "season": "WINTER",
+        "seasonYear": 2026,
+        "officialSiteUrl": "https://mofusand-anime.jp/",
+        "studioName": "Monster's Egg",
+        "trailerYoutubeId": "Svh_xgdMWlU"
+      },
+      {
+        "id": 215835,
+        "nativeTitle": "うまゆるふるげ〜と!",
+        "romajiTitle": "Umayuru: Full Gate!",
+        "averageScore": 71,
+        "popularity": 3454,
+        "trending": 1,
+        "episodes": 26,
+        "format": "ONA",
+        "status": "RELEASING",
+        "season": "FALL",
+        "seasonYear": 2026,
+        "officialSiteUrl": null,
+        "studioName": "AtoriE",
+        "trailerYoutubeId": "rUHYbwZDVVI"
+      },
+      {
+        "id": 187990,
+        "nativeTitle": "Battle Spirits [Re] 絶界の空",
+        "romajiTitle": "Battle Spirits [Re] Zekkai no Kuu",
+        "englishTitle": "Battle Spirits [Re] Zekkai No Ku",
+        "averageScore": 52,
+        "popularity": 2264,
+        "trending": 1,
+        "episodes": 12,
+        "format": "TV",
+        "status": "RELEASING",
+        "season": "FALL",
+        "seasonYear": 2026,
+        "officialSiteUrl": "https://www.bn-pictures.co.jp/battlespirits/",
+        "studioName": "Bandai Namco Pictures",
+        "trailerYoutubeId": "cXd4pKTx2pI"
+      },
+      {
+        "id": 183231,
+        "nativeTitle": "リラックマ",
+        "romajiTitle": "Rilakkuma",
+        "englishTitle": "RILAKKUMA",
+        "averageScore": 65,
+        "popularity": 1904,
+        "trending": 1,
+        "episodes": null,
+        "format": "TV_SHORT",
+        "status": "RELEASING",
         "season": "SPRING",
-        "seasonYear": 2005,
-        "officialSiteUrl": "https://www.tv-asahi.co.jp/doraemon/",
+        "seasonYear": 2026,
+        "officialSiteUrl": "https://rilakkuma-anime.com/",
+        "studioName": "Production I.G",
+        "trailerYoutubeId": "rV-fcFL5vtU"
+      },
+      {
+        "id": 204269,
+        "nativeTitle": "おでかけ子ザメ シーズン2",
+        "romajiTitle": "Odekake Kozame Season 2",
+        "englishTitle": "Little Shark's Day Out Season 2",
+        "averageScore": 77,
+        "popularity": 718,
+        "trending": 1,
+        "episodes": 72,
+        "format": "TV_SHORT",
+        "status": "RELEASING",
+        "season": "SPRING",
+        "seasonYear": 2026,
+        "officialSiteUrl": "https://odekake-kozame.com/",
+        "studioName": "ENGI",
+        "trailerYoutubeId": "Laf46YXDt68"
+      },
+      {
+        "id": 194207,
+        "nativeTitle": "パンどろぼう",
+        "romajiTitle": "Pan Dorobou",
+        "averageScore": 53,
+        "popularity": 650,
+        "trending": 1,
+        "episodes": 26,
+        "format": "TV_SHORT",
+        "status": "RELEASING",
+        "season": "FALL",
+        "seasonYear": 2026,
+        "officialSiteUrl": "https://pandorobo-anime.com/",
         "studioName": "Shin-Ei Animation",
-        "trailerYoutubeId": null
+        "trailerYoutubeId": "dUSYa-7rKpM"
+      }
+    ],
+    "nextSeason": "WINTER",
+    "nextSeasonYear": 2027,
+    "nextSeasonWorks": [
+      {
+        "id": 177704,
+        "nativeTitle": "マッシュル-MASHLE- 三魔対争神覚者最終試験編",
+        "popularity": 52411,
+        "favourites": 726,
+        "format": "TV",
+        "episodes": null,
+        "sourceLabel": "漫画原作",
+        "genres": [
+          "アクション",
+          "コメディ",
+          "ファンタジー"
+        ],
+        "startDateLabel": "2027年1月10日〜",
+        "studioName": "A-1 Pictures",
+        "officialSiteUrl": "https://mashle.pw/",
+        "trailerYoutubeId": "R67NmkIwhco",
+        "verifiedTrailer": {
+          "videoId": "R67NmkIwhco",
+          "title": "MASHLE: MAGIC AND MUSCLES The Tri-Magicathlon Divine Visionary Final Exam Arc | Official Trailer 2",
+          "channelName": "Crunchyroll",
+          "verifiedAt": "2026-12-27T08:42:18.012Z"
+        }
+      },
+      {
+        "id": 186822,
+        "nativeTitle": "気になってる人が男じゃなかった",
+        "popularity": 47591,
+        "favourites": 809,
+        "format": "TV",
+        "episodes": 12,
+        "sourceLabel": "漫画原作",
+        "genres": [
+          "音楽",
+          "恋愛"
+        ],
+        "startDateLabel": "2027年1月8日〜",
+        "studioName": "CloverWorks",
+        "officialSiteUrl": "https://kinioto-anime.com/",
+        "trailerYoutubeId": "XXZx-Qpyja4",
+        "verifiedTrailer": {
+          "videoId": "XXZx-Qpyja4",
+          "title": "The Guy She Was Interested In Wasn't a Guy at All | Main Trailer | Crunchyroll",
+          "channelName": "Crunchyroll",
+          "verifiedAt": "2026-12-27T08:42:18.012Z"
+        }
+      },
+      {
+        "id": 189323,
+        "nativeTitle": "シャングリラ・フロンティア 3rd season",
+        "popularity": 47050,
+        "favourites": 787,
+        "format": "TV",
+        "episodes": null,
+        "sourceLabel": "漫画原作",
+        "genres": [
+          "アクション",
+          "冒険",
+          "コメディ"
+        ],
+        "startDateLabel": "2027年1月10日〜",
+        "studioName": "C2C",
+        "officialSiteUrl": "https://anime.shangrilafrontier.com/",
+        "trailerYoutubeId": "r9DnqHnNDh4",
+        "verifiedTrailer": {
+          "videoId": "r9DnqHnNDh4",
+          "title": "TVアニメ『シャングリラ・フロンティア』3rd Season メインPV｜1月10日放送開始｜OP：ポルノグラフィティ「THE WAY OF THE WOLF」",
+          "channelName": "TVアニメ「シャングリラ・フロンティア」公式",
+          "verifiedAt": "2026-12-27T08:42:18.012Z"
+        }
+      },
+      {
+        "id": 204363,
+        "nativeTitle": "SAKAMOTO DAYS 第2期",
+        "popularity": 37134,
+        "favourites": 408,
+        "format": "TV",
+        "episodes": null,
+        "sourceLabel": "漫画原作",
+        "genres": [
+          "アクション",
+          "コメディ"
+        ],
+        "startDateLabel": "2027年1月19日〜",
+        "studioName": "TMS Entertainment",
+        "officialSiteUrl": "https://sakamotodays.jp/",
+        "trailerYoutubeId": "mBHmbRKY7LE",
+        "verifiedTrailer": {
+          "videoId": "mBHmbRKY7LE",
+          "title": "TVアニメ『SAKAMOTO DAYS』第2期 メインPV第2弾｜Season 2 Main Trailer 2｜2027.01.18 ON AIR",
+          "channelName": "TMSアニメ公式チャンネル",
+          "verifiedAt": "2026-12-27T08:42:18.012Z"
+        }
+      },
+      {
+        "id": 169579,
+        "nativeTitle": "世界最高の暗殺者、異世界貴族に転生する 2ndシーズン",
+        "popularity": 36202,
+        "favourites": 460,
+        "format": "TV",
+        "episodes": null,
+        "sourceLabel": "ライトノベル原作",
+        "genres": [
+          "アクション",
+          "冒険",
+          "ドラマ"
+        ],
+        "startDateLabel": "2027年1月13日〜",
+        "studioName": "SILVER LINK.",
+        "officialSiteUrl": "https://ansatsu-kizoku.jp/",
+        "trailerYoutubeId": "DAXn92SSHIo",
+        "verifiedTrailer": {
+          "videoId": "DAXn92SSHIo",
+          "title": "TVアニメ『世界最高の暗殺者、異世界貴族に転生する』メインPV第1弾｜Season2 2027年1月放送決定！",
+          "channelName": "KADOKAWAanime",
+          "verifiedAt": "2026-12-27T08:42:18.012Z"
+        }
+      },
+      {
+        "id": 171630,
+        "nativeTitle": "THE ONE PIECE",
+        "popularity": 36189,
+        "favourites": 610,
+        "format": "ONA",
+        "episodes": 7,
+        "sourceLabel": "漫画原作",
+        "genres": [
+          "冒険"
+        ],
+        "startDateLabel": "2027年2月4日〜",
+        "studioName": "WIT STUDIO",
+        "officialSiteUrl": "https://the-one-piece.net/",
+        "trailerYoutubeId": "hafbo5FetlY",
+        "verifiedTrailer": {
+          "videoId": "hafbo5FetlY",
+          "title": "【THE ONE PIECE】本予告",
+          "channelName": "ONE PIECE公式YouTubeチャンネル",
+          "verifiedAt": "2026-12-27T08:42:18.012Z"
+        }
+      },
+      {
+        "id": 197620,
+        "nativeTitle": "SEKIRO: NO DEFEAT",
+        "popularity": 27897,
+        "favourites": 235,
+        "format": "TV",
+        "episodes": 8,
+        "sourceLabel": "ゲーム原作",
+        "genres": [
+          "アクション",
+          "冒険",
+          "ファンタジー"
+        ],
+        "startDateLabel": "2027年1月6日〜",
+        "studioName": "Qzil.la",
+        "officialSiteUrl": "https://sekiro-anime.jp/",
+        "trailerYoutubeId": "oKWrL9A-F4E",
+        "verifiedTrailer": {
+          "videoId": "oKWrL9A-F4E",
+          "title": "TVアニメ「SEKIRO: NO DEFEAT」メインPV｜2027.1.6 ON AIR",
+          "channelName": "KADOKAWAanime",
+          "verifiedAt": "2026-12-27T08:42:18.012Z"
+        }
+      },
+      {
+        "id": 204747,
+        "nativeTitle": "ワンパンマン 第3期第2クール",
+        "popularity": 22972,
+        "favourites": 223,
+        "format": "TV",
+        "episodes": null,
+        "sourceLabel": "漫画原作",
+        "genres": [
+          "アクション",
+          "コメディ",
+          "SF"
+        ],
+        "startDateLabel": "2027年1月9日〜",
+        "studioName": "J.C.STAFF",
+        "officialSiteUrl": "https://onepunchman-anime.net/",
+        "trailerYoutubeId": "VR9MRmP2GF8",
+        "verifiedTrailer": {
+          "videoId": "VR9MRmP2GF8",
+          "title": "アニメ『ワンパンマン』第3期第2クールPV第1弾 | One-Punch Man Season 3 Part 2 PV1 [English sub]",
+          "channelName": "バンダイナムコフィルムワークス チャンネル",
+          "verifiedAt": "2026-12-27T08:42:18.012Z"
+        }
+      },
+      {
+        "id": 181951,
+        "nativeTitle": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2期",
+        "popularity": 20903,
+        "favourites": 220,
+        "format": "TV",
+        "episodes": null,
+        "sourceLabel": "ライトノベル原作",
+        "genres": [
+          "冒険",
+          "ファンタジー",
+          "恋愛"
+        ],
+        "startDateLabel": "2027年1月14日〜",
+        "studioName": "Passione",
+        "officialSiteUrl": "https://spice-and-wolf.com/",
+        "trailerYoutubeId": "f57L5B90WSM",
+        "verifiedTrailer": {
+          "videoId": "f57L5B90WSM",
+          "title": "【主題歌解禁】TVアニメ『狼と香辛料 MERCHANT MEETS THE WISE WOLF』第2期 本予告／2027.01.13 24:00～ ON AIR",
+          "channelName": "TOHO animation チャンネル",
+          "verifiedAt": "2026-12-27T08:42:18.012Z"
+        }
+      },
+      {
+        "id": 202564,
+        "nativeTitle": "描くなるうえは",
+        "popularity": 19954,
+        "favourites": 211,
+        "format": "TV",
+        "episodes": null,
+        "sourceLabel": "漫画原作",
+        "genres": [
+          "コメディ",
+          "お色気",
+          "恋愛"
+        ],
+        "startDateLabel": "2027年1月9日〜",
+        "studioName": "ROLL2",
+        "officialSiteUrl": "https://kakunaru-anime.com/",
+        "trailerYoutubeId": "95LE9JQNpRI",
+        "verifiedTrailer": {
+          "videoId": "95LE9JQNpRI",
+          "title": "TVアニメ「描くなるうえは」メインPV【2027年1月8日より毎週金曜24:30から放送】",
+          "channelName": "株式会社インフィニット",
+          "verifiedAt": "2026-12-27T08:42:18.012Z"
+        }
+      },
+      {
+        "id": 213752,
+        "nativeTitle": "マリッジトキシン 第2期",
+        "popularity": 19336,
+        "favourites": 168,
+        "format": "TV",
+        "episodes": null,
+        "sourceLabel": "漫画原作",
+        "genres": [
+          "アクション",
+          "コメディ",
+          "ドラマ"
+        ],
+        "startDateLabel": "2027年1月5日〜",
+        "studioName": "bones film",
+        "officialSiteUrl": "https://www.marriagetoxin-anime.com/",
+        "trailerYoutubeId": "t5yAqJSRak8",
+        "verifiedTrailer": null
+      },
+      {
+        "id": 204579,
+        "nativeTitle": "地雷なんですか？地原さん",
+        "popularity": 17657,
+        "favourites": 184,
+        "format": "TV",
+        "episodes": null,
+        "sourceLabel": "漫画原作",
+        "genres": [
+          "コメディ",
+          "恋愛",
+          "日常"
+        ],
+        "startDateLabel": "2027年1月8日〜",
+        "studioName": "SynergySP",
+        "officialSiteUrl": "https://chiharasan-anime.com/",
+        "trailerYoutubeId": "7E3wnk_UAy0",
+        "verifiedTrailer": null
+      },
+      {
+        "id": 209980,
+        "nativeTitle": "異世界でチート能力を手にした俺は、現実世界をも無双する ～レベルアップは人生を変えた～ 2nd Season",
+        "popularity": 16801,
+        "favourites": 231,
+        "format": "TV",
+        "episodes": null,
+        "sourceLabel": "ライトノベル原作",
+        "genres": [
+          "アクション",
+          "冒険",
+          "ファンタジー"
+        ],
+        "startDateLabel": "2027年1月13日〜",
+        "studioName": "Millepensee",
+        "officialSiteUrl": "https://www.iseleve.com/",
+        "trailerYoutubeId": "Ym-Wgdx_hvk",
+        "verifiedTrailer": null
+      },
+      {
+        "id": 217070,
+        "nativeTitle": "ふつつかな悪女ではございますが ～雛宮蝶鼠とりかえ伝～ 第二幕",
+        "popularity": 14511,
+        "favourites": 139,
+        "format": "TV",
+        "episodes": null,
+        "sourceLabel": "ライトノベル原作",
+        "genres": [
+          "ドラマ",
+          "ファンタジー",
+          "恋愛"
+        ],
+        "startDateLabel": "2027年1月10日〜",
+        "studioName": "Doga Kobo",
+        "officialSiteUrl": "https://futsutsuka.net/",
+        "trailerYoutubeId": "qtIKkR-RIm4",
+        "verifiedTrailer": null
+      },
+      {
+        "id": 216624,
+        "nativeTitle": "死して生きるSSS級ハンター",
+        "popularity": 14106,
+        "favourites": 175,
+        "format": "TV",
+        "episodes": null,
+        "sourceLabel": "メディアミックス",
+        "genres": [
+          "アクション",
+          "冒険",
+          "ファンタジー"
+        ],
+        "startDateLabel": "2027年1月7日〜",
+        "studioName": "STUDIO fu",
+        "officialSiteUrl": "https://sss-revival.com/",
+        "trailerYoutubeId": "AcUK2UCwxrk",
+        "verifiedTrailer": null
       }
     ]
   },
@@ -2808,13 +3197,50 @@
     "status": "ok",
     "entries": [
       {
+        "videoId": "qjy0pf2JbCs",
+        "title": "「オープンハートフルボリューム」/ TVアニメ『しゅごキャラ!! どきっ』名場面集",
+        "channelTitle": "ぽにきゃん-Anime PONY CANYON",
+        "viewCount": null,
+        "publishedAt": "2026-12-27T06:00:24+00:00",
+        "fetchedAt": "2026-12-27T08:42:18.012Z",
+        "oembedVerified": true
+      },
+      {
+        "videoId": "xi9vIPLnW68",
+        "title": "「セブンシーズトレジャー」/ TVアニメ『しゅごキャラ!! どきっ』名場面集",
+        "channelTitle": "ぽにきゃん-Anime PONY CANYON",
+        "viewCount": null,
+        "publishedAt": "2026-12-27T06:00:24+00:00",
+        "fetchedAt": "2026-12-27T08:42:18.012Z",
+        "oembedVerified": true
+      },
+      {
+        "videoId": "R3QSyFwmpds",
+        "title": "「アミュレットフォーチュン」/ TVアニメ『しゅごキャラ!! どきっ』名場面集",
+        "channelTitle": "ぽにきゃん-Anime PONY CANYON",
+        "viewCount": null,
+        "publishedAt": "2026-12-27T06:00:01+00:00",
+        "fetchedAt": "2026-12-27T08:42:18.012Z",
+        "oembedVerified": true
+      },
+      {
+        "videoId": "awxr17EB2Es",
+        "title": "TVアニメ「目覚めたら最強装備と宇宙船持ちだったので、一戸建て目指して傭兵として自由に生きたい」Chapter.13 予告 #めざめざ",
+        "channelTitle": "アニプレックス チャンネル",
+        "viewCount": null,
+        "publishedAt": "2026-12-27T05:30:22+00:00",
+        "fetchedAt": "2026-12-27T08:42:18.012Z",
+        "oembedVerified": true
+      },
+      {
         "videoId": "q5b27E3pDxE",
         "title": "【ASMR版！？】TVアニメ『生徒会にも穴はある！』Blu-ray&DVD発売中CM",
         "channelTitle": "アニプレックス チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T16:00:11+00:00",
-        "fetchedAt": "2026-12-27T02:19:35.435Z",
-        "matchedTitle": "生徒会にも穴はある!"
+        "fetchedAt": "2026-12-27T08:42:18.012Z",
+        "matchedTitle": "生徒会にも穴はある!",
+        "oembedVerified": true
       },
       {
         "videoId": "0rMXxtrVJ-A",
@@ -2822,7 +3248,7 @@
         "channelTitle": "アニプレックス チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T15:59:26+00:00",
-        "fetchedAt": "2026-12-27T02:19:35.435Z",
+        "fetchedAt": "2026-12-27T08:42:18.012Z",
         "matchedTitle": "生徒会にも穴はある!"
       },
       {
@@ -2831,8 +3257,9 @@
         "channelTitle": "ジャンプチャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T11:00:11+00:00",
-        "fetchedAt": "2026-12-27T02:19:35.435Z",
-        "matchedTitle": "テニスの王子様"
+        "fetchedAt": "2026-12-27T08:42:18.012Z",
+        "matchedTitle": "テニスの王子様",
+        "oembedVerified": true
       },
       {
         "videoId": "I-2wWVZ_YNE",
@@ -2840,8 +3267,9 @@
         "channelTitle": "KADOKAWAanime",
         "viewCount": null,
         "publishedAt": "2026-12-26T09:00:37+00:00",
-        "fetchedAt": "2026-12-27T02:19:35.435Z",
-        "matchedTitle": "世界最高の暗殺者、異世界貴族に転生する Season2"
+        "fetchedAt": "2026-12-27T08:42:18.012Z",
+        "matchedTitle": "世界最高の暗殺者、異世界貴族に転生する Season2",
+        "oembedVerified": true
       },
       {
         "videoId": "RyyyhVYTZSI",
@@ -2849,8 +3277,9 @@
         "channelTitle": "アニプレックス チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T09:00:36+00:00",
-        "fetchedAt": "2026-12-27T02:19:35.435Z",
-        "matchedTitle": "帰還者の魔法は特別です"
+        "fetchedAt": "2026-12-27T08:42:18.012Z",
+        "matchedTitle": "帰還者の魔法は特別です",
+        "oembedVerified": true
       },
       {
         "videoId": "qFLKwQUB8U4",
@@ -2858,7 +3287,7 @@
         "channelTitle": "KADOKAWAanime",
         "viewCount": null,
         "publishedAt": "2026-12-26T09:00:33+00:00",
-        "fetchedAt": "2026-12-27T02:19:35.435Z",
+        "fetchedAt": "2026-12-27T08:42:18.012Z",
         "matchedTitle": "世界最高の暗殺者、異世界貴族に転生する Season2"
       },
       {
@@ -2867,7 +3296,7 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T09:00:30+00:00",
-        "fetchedAt": "2026-12-27T02:19:35.435Z",
+        "fetchedAt": "2026-12-27T08:42:18.012Z",
         "matchedTitle": "僕のヒーローアカデミア"
       },
       {
@@ -2876,7 +3305,7 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T09:00:28+00:00",
-        "fetchedAt": "2026-12-27T02:19:35.435Z",
+        "fetchedAt": "2026-12-27T08:42:18.012Z",
         "matchedTitle": "ファントムバスターズ"
       },
       {
@@ -2885,7 +3314,7 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T09:00:22+00:00",
-        "fetchedAt": "2026-12-27T02:19:35.435Z"
+        "fetchedAt": "2026-12-27T08:42:18.012Z"
       },
       {
         "videoId": "Y3MkMuGelgQ",
@@ -2893,7 +3322,7 @@
         "channelTitle": "ぽにきゃん-Anime PONY CANYON",
         "viewCount": null,
         "publishedAt": "2026-12-26T06:00:28+00:00",
-        "fetchedAt": "2026-12-27T02:19:35.435Z"
+        "fetchedAt": "2026-12-27T08:42:18.012Z"
       },
       {
         "videoId": "eWzsQL1y7HA",
@@ -2901,7 +3330,7 @@
         "channelTitle": "ぽにきゃん-Anime PONY CANYON",
         "viewCount": null,
         "publishedAt": "2026-12-26T06:00:27+00:00",
-        "fetchedAt": "2026-12-27T02:19:35.435Z"
+        "fetchedAt": "2026-12-27T08:42:18.012Z"
       },
       {
         "videoId": "bo1_6riKBII",
@@ -2909,7 +3338,7 @@
         "channelTitle": "KADOKAWAanime",
         "viewCount": null,
         "publishedAt": "2026-12-26T03:00:26+00:00",
-        "fetchedAt": "2026-12-27T02:19:35.435Z",
+        "fetchedAt": "2026-12-27T08:42:18.012Z",
         "matchedTitle": "弱気MAX令嬢なのに、辣腕婚約者様の賭けに乗ってしまった"
       },
       {
@@ -2918,7 +3347,7 @@
         "channelTitle": "アニプレックス チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T03:00:11+00:00",
-        "fetchedAt": "2026-12-27T02:19:35.435Z",
+        "fetchedAt": "2026-12-27T08:42:18.012Z",
         "matchedTitle": "バーテックスフォース"
       },
       {
@@ -2927,7 +3356,7 @@
         "channelTitle": "アニプレックス チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-26T00:00:27+00:00",
-        "fetchedAt": "2026-12-27T02:19:35.435Z",
+        "fetchedAt": "2026-12-27T08:42:18.012Z",
         "matchedTitle": "バーテックスフォース"
       },
       {
@@ -2936,7 +3365,7 @@
         "channelTitle": "アニプレックス チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T13:00:03+00:00",
-        "fetchedAt": "2026-12-27T02:19:35.435Z",
+        "fetchedAt": "2026-12-26T21:56:20.145Z",
         "matchedTitle": "バーテックスフォース"
       },
       {
@@ -2945,7 +3374,7 @@
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T12:00:21+00:00",
-        "fetchedAt": "2026-12-27T02:19:35.435Z"
+        "fetchedAt": "2026-12-27T08:42:18.012Z"
       },
       {
         "videoId": "ucd6ao6jtXU",
@@ -2962,7 +3391,7 @@
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T11:00:33+00:00",
-        "fetchedAt": "2026-12-27T02:19:35.435Z"
+        "fetchedAt": "2026-12-27T08:42:18.012Z"
       },
       {
         "videoId": "-5M7W2-xibM",
@@ -2970,7 +3399,7 @@
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T11:00:30+00:00",
-        "fetchedAt": "2026-12-27T02:19:35.435Z",
+        "fetchedAt": "2026-12-27T08:42:18.012Z",
         "matchedTitle": "地雷なんですか?地原さん"
       },
       {
@@ -3006,7 +3435,7 @@
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T11:00:09+00:00",
-        "fetchedAt": "2026-12-27T02:19:35.435Z"
+        "fetchedAt": "2026-12-27T08:42:18.012Z"
       },
       {
         "videoId": "I2X_A0okLMs",
@@ -3014,7 +3443,7 @@
         "channelTitle": "ジャンプチャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T11:00:07+00:00",
-        "fetchedAt": "2026-12-27T02:19:35.435Z",
+        "fetchedAt": "2026-12-27T08:42:18.012Z",
         "matchedTitle": "HUNTER×HUNTER"
       },
       {
@@ -3023,7 +3452,7 @@
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T11:00:06+00:00",
-        "fetchedAt": "2026-12-27T02:19:35.435Z"
+        "fetchedAt": "2026-12-27T08:42:18.012Z"
       },
       {
         "videoId": "I8NVOkFLJnw",
@@ -3031,7 +3460,7 @@
         "channelTitle": "KADOKAWAanime",
         "viewCount": null,
         "publishedAt": "2026-12-25T10:45:22+00:00",
-        "fetchedAt": "2026-12-27T02:19:35.435Z",
+        "fetchedAt": "2026-12-27T08:42:18.012Z",
         "matchedTitle": "死亡遊戯で飯を食う。"
       },
       {
@@ -3049,7 +3478,7 @@
         "channelTitle": "KADOKAWAanime",
         "viewCount": null,
         "publishedAt": "2026-12-25T10:00:20+00:00",
-        "fetchedAt": "2026-12-27T02:19:35.435Z",
+        "fetchedAt": "2026-12-27T08:42:18.012Z",
         "matchedTitle": "千歳くんはラムネ瓶のなか"
       },
       {
@@ -3094,7 +3523,7 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T09:00:23+00:00",
-        "fetchedAt": "2026-12-27T02:19:35.435Z",
+        "fetchedAt": "2026-12-27T08:42:18.012Z",
         "matchedTitle": "ファントムバスターズ"
       },
       {
@@ -3111,7 +3540,7 @@
         "channelTitle": "KADOKAWAanime",
         "viewCount": null,
         "publishedAt": "2026-12-25T09:00:12+00:00",
-        "fetchedAt": "2026-12-27T02:19:35.435Z",
+        "fetchedAt": "2026-12-27T08:42:18.012Z",
         "matchedTitle": "茉莉花官吏伝"
       },
       {
@@ -3129,7 +3558,7 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T09:00:03+00:00",
-        "fetchedAt": "2026-12-27T02:19:35.435Z",
+        "fetchedAt": "2026-12-27T08:42:18.012Z",
         "matchedTitle": "薬屋のひとりごと"
       },
       {
@@ -3147,7 +3576,7 @@
         "channelTitle": "ぽにきゃん-Anime PONY CANYON",
         "viewCount": null,
         "publishedAt": "2026-12-25T06:00:24+00:00",
-        "fetchedAt": "2026-12-27T02:19:35.435Z"
+        "fetchedAt": "2026-12-27T08:42:18.012Z"
       },
       {
         "videoId": "Z_TCIlhOtZ4",
@@ -3155,7 +3584,7 @@
         "channelTitle": "ぽにきゃん-Anime PONY CANYON",
         "viewCount": null,
         "publishedAt": "2026-12-25T06:00:01+00:00",
-        "fetchedAt": "2026-12-27T02:19:35.435Z"
+        "fetchedAt": "2026-12-26T21:56:20.145Z"
       },
       {
         "videoId": "8_ep1gseZgQ",
@@ -3172,7 +3601,7 @@
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T03:44:05+00:00",
-        "fetchedAt": "2026-12-27T02:19:35.435Z",
+        "fetchedAt": "2026-12-27T08:42:18.012Z",
         "matchedTitle": "地雷なんですか?地原さん"
       },
       {
@@ -3181,7 +3610,7 @@
         "channelTitle": "TOHO animation チャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-25T03:43:25+00:00",
-        "fetchedAt": "2026-12-27T02:19:35.435Z"
+        "fetchedAt": "2026-12-27T08:42:18.012Z"
       },
       {
         "videoId": "bCXgpEZl98Y",
@@ -3267,7 +3696,7 @@
         "channelTitle": "ジャンプチャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-24T11:00:09+00:00",
-        "fetchedAt": "2026-12-27T02:19:35.435Z",
+        "fetchedAt": "2026-12-27T08:42:18.012Z",
         "matchedTitle": "アイシールド21"
       },
       {
@@ -3276,7 +3705,7 @@
         "channelTitle": "ジャンプチャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-24T11:00:07+00:00",
-        "fetchedAt": "2026-12-27T02:19:35.435Z",
+        "fetchedAt": "2026-12-27T08:42:18.012Z",
         "matchedTitle": "呪術廻戦"
       },
       {
@@ -3296,41 +3725,6 @@
         "publishedAt": "2026-12-24T10:00:33+00:00",
         "fetchedAt": "2026-12-25T02:55:33.128Z",
         "matchedTitle": "バーテックスフォース"
-      },
-      {
-        "videoId": "1-hNQM-L45k",
-        "title": "『千歳くんはラムネ瓶のなか』第24話アフレコアフタートーク｜坂田将吾×大久保瑠美",
-        "channelTitle": "KADOKAWAanime",
-        "viewCount": null,
-        "publishedAt": "2026-12-24T10:00:28+00:00",
-        "fetchedAt": "2026-12-24T17:36:19.490Z",
-        "matchedTitle": "千歳くんはラムネ瓶のなか"
-      },
-      {
-        "videoId": "4yucQSsr39k",
-        "title": "〈物語〉シリーズ 回顧録／『偽物語』つきひフェニックス 其ノ貳③ 2012年3月3日初回放送",
-        "channelTitle": "アニプレックス チャンネル",
-        "viewCount": null,
-        "publishedAt": "2026-12-24T10:00:09+00:00",
-        "fetchedAt": "2026-12-25T02:55:33.128Z",
-        "matchedTitle": "偽物語"
-      },
-      {
-        "videoId": "WcE_FRyLuhk",
-        "title": "第11回「生徒会にも穴はある！ラジオ～Perfect Tan on Air～」",
-        "channelTitle": "アニプレックス チャンネル",
-        "viewCount": null,
-        "publishedAt": "2026-12-24T09:00:41+00:00",
-        "fetchedAt": "2026-12-25T02:55:33.128Z"
-      },
-      {
-        "videoId": "6YFTcrZqAVU",
-        "title": "『ファントムバスターズ』キャラクター解禁PV【コレシキ（CV.花江夏樹）】TVアニメ2027年放送開始！",
-        "channelTitle": "TOHO animation チャンネル",
-        "viewCount": null,
-        "publishedAt": "2026-12-24T09:00:39+00:00",
-        "fetchedAt": "2026-12-25T22:21:57.190Z",
-        "matchedTitle": "ファントムバスターズ"
       }
     ]
   },
@@ -4657,7 +5051,7 @@
             "format": "TV"
           }
         ],
-        "fetchedAt": "2026-12-27T02:19:35.435Z"
+        "fetchedAt": "2026-12-27T08:42:18.012Z"
       }
     },
     "フルナイト": {
@@ -4841,7 +5235,7 @@
             "format": "TV"
           }
         ],
-        "fetchedAt": "2026-12-27T02:19:35.435Z"
+        "fetchedAt": "2026-12-27T08:42:18.012Z"
       }
     },
     "暗殺教室": {
@@ -4863,7 +5257,7 @@
         "videoId": "vAuTJFzjNLs",
         "title": "Assassination Classroom",
         "channelName": "AnimaxAsia",
-        "verifiedAt": "2026-12-27T02:19:35.435Z"
+        "verifiedAt": "2026-12-27T08:42:18.012Z"
       },
       "dossier": {
         "storyPremise": "ある日突然、進学校「椚ヶ丘中学校」の成績・素行不良者を集めた3年E組の元に防衛省の人間と、異形な姿をした謎の生物がやって来た。マッハ20で空を飛び、月の7割を破壊して常時三日月の状態にしてしまった危険な生物は「来年3月までに自分を殺せなければ地球を破壊する」ことを宣言したうえ、「椚ヶ丘中学校3年E組」の担任教師となることを希望した。意味の分からない要望に政府は戸惑いつつも、3年E組の生徒に「謎の生物の暗殺」を依頼。生徒たちは最初こそ戸惑うが、「成功報酬：100億円」のために殺る気を出す。その生物＝殺せんせー（ころせんせー）の存在とその目的を把握しているのは日本をはじめ各国の首脳陣といったほんの一部の人間のみで、「殺せんせーの存在や殺せんせーの暗殺に携わっていることを、家族を含めた第三者へ絶対に口外してはならない。口外した場合は“記憶消去処置”を施される」「殺せんせーは、3年E組の生徒に絶対に危害を加えてはいけない。",
@@ -5089,7 +5483,7 @@
             "format": "TV"
           }
         ],
-        "fetchedAt": "2026-12-27T02:19:35.435Z"
+        "fetchedAt": "2026-12-27T08:42:18.012Z"
       }
     },
     "宇宙兄弟": {
@@ -5312,7 +5706,7 @@
             "format": "TV"
           }
         ],
-        "fetchedAt": "2026-12-27T02:19:35.435Z"
+        "fetchedAt": "2026-12-27T08:42:18.012Z"
       }
     },
     "ポプテピピック": {
@@ -5334,7 +5728,7 @@
         "videoId": "ZPV_toAr1ZU",
         "title": "ポプテピピック TVアニメ―ション作品第二シリーズ｜特報映像",
         "channelName": "「KING AMUSEMENT CREATIVE」公式チャンネル",
-        "verifiedAt": "2026-12-27T02:19:35.435Z"
+        "verifiedAt": "2026-12-27T08:42:18.012Z"
       },
       "dossier": {
         "storyPremise": "竹書房のウェブコミック配信サイト『まんがライフWIN』にて2014年11月29日より連載され、SNSを中心に人気を獲得する。同社の『まんがライフ』2015年1月号および2月号では、巻末の目次ページに4コマ各1本が掲載された。2015年11月7日に打ち切りとなったが、単行本発売に合わせて同年12月7日に新作エピソード『ポプテピ劇場版』を限定公開した。しかし、アクセスが集中しすぎたため、同年12月24日に再公開された。",
@@ -5522,7 +5916,7 @@
             "format": "TV_SHORT"
           }
         ],
-        "fetchedAt": "2026-12-27T02:19:35.435Z"
+        "fetchedAt": "2026-12-27T08:42:18.012Z"
       }
     },
     "月が導く異世界道中第二幕": {
@@ -5757,7 +6151,7 @@
             "format": "TV"
           }
         ],
-        "fetchedAt": "2026-12-27T02:19:35.435Z"
+        "fetchedAt": "2026-12-27T08:42:18.012Z"
       }
     },
     "銀魂": {
@@ -6992,7 +7386,13 @@
       "subtype": "TV",
       "averageRating": 74.34,
       "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E3%81%8A%E3%81%A7%E3%81%8B%E3%81%91%E5%AD%90%E3%82%B6%E3%83%A1",
-      "fetchedAt": "2026-12-26T16:48:45.234Z"
+      "fetchedAt": "2026-12-26T16:48:45.234Z",
+      "officialTrailer": {
+        "videoId": "Laf46YXDt68",
+        "title": "アニメ『おでかけ子ザメ』シーズン2メインPV｜2026年4月12日（日）より放送&配信開始",
+        "channelName": "アニメ『おでかけ子ザメ』チャンネル",
+        "verifiedAt": "2026-12-27T08:42:18.012Z"
+      }
     },
     "コウペンちゃん": {
       "workKey": "コウペンちゃん",
@@ -7118,7 +7518,7 @@
         "productionNotesRaw": null,
         "sourceBibliographySummary": "棚架ユウ（著）・るろお（イラスト） 『転生したら剣でした』 マイクロマガジン社〈GCノベルズ〉、既刊20巻（2025年10月30日現在）\n棚架ユウ（原作）・るろお（キャラクター原案）・丸山朝ヲ（作画） 『転生したら剣でした』幻冬舎コミックス〈バーズコミックス〉、既刊20巻（2026年9月24日現在）",
         "fanRecommendations": [],
-        "fetchedAt": "2026-12-27T02:19:35.435Z"
+        "fetchedAt": "2026-12-27T08:42:18.012Z"
       }
     },
     "ポップパップポルタズ": {
@@ -11167,62 +11567,10 @@
         "videoId": "sI2ZsiKhLxk",
         "title": "A Certain Magical Index II, Part 1 - Available Now - Trailer",
         "channelName": "Crunchyroll Dubs",
-        "verifiedAt": "2026-12-27T02:19:35.435Z"
+        "verifiedAt": "2026-12-27T08:42:18.012Z"
       },
       "dossier": null,
-      "fetchedAt": "2026-12-27T02:19:35.435Z"
-    },
-    "無職転生iii": {
-      "workKey": "無職転生iii",
-      "title": "無職転生III",
-      "jaSummary": null,
-      "genres": [
-        "異世界",
-        "冒険",
-        "ファンタジー",
-        "お色気"
-      ],
-      "episodeCount": null,
-      "status": "unreleased",
-      "startDate": "2027-12-31",
-      "subtype": "TV",
-      "averageRating": null,
-      "wikipediaUrl": null,
-      "youtubeVideoId": "3j1hZPaBynA",
-      "officialTrailer": {
-        "videoId": "3j1hZPaBynA",
-        "title": "『無職転生Ⅲ ～異世界行ったら本気だす～』第2クール 2027年放送決定 発表映像",
-        "channelName": "TOHO animation チャンネル",
-        "verifiedAt": "2026-12-27T02:19:35.435Z"
-      },
-      "dossier": null,
-      "fetchedAt": "2026-12-27T02:19:35.435Z"
-    },
-    "天幕のジャドゥガル": {
-      "workKey": "天幕のジャドゥガル",
-      "title": "天幕のジャードゥーガル",
-      "jaSummary": "『天幕のジャードゥーガル』（てんまくのジャードゥーガル、A Witch's Life in Mongol）は、トマトスープによる日本の漫画。月刊少女漫画雑誌『ミステリーボニータ』でも2025年4月号から出張連載中。",
-      "genres": [
-        "ドラマ",
-        "歴史",
-        "女性向け",
-        "青春"
-      ],
-      "episodeCount": 12,
-      "status": "finished",
-      "startDate": "2026-07-04",
-      "subtype": "TV",
-      "averageRating": 82.1,
-      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E5%A4%A9%E5%B9%95%E3%81%AE%E3%82%B8%E3%83%A3%E3%83%BC%E3%83%89%E3%82%A5%E3%83%BC%E3%82%AC%E3%83%AB",
-      "youtubeVideoId": "GBHYXPp1lt8",
-      "officialTrailer": {
-        "videoId": "GBHYXPp1lt8",
-        "title": "TVアニメ『天幕のジャードゥーガル』第2弾PV｜2026年7月4 日（土）初回2話連続1時間スペシャル！",
-        "channelName": "tv asahi  animation YouTubeチャンネル",
-        "verifiedAt": "2026-12-27T02:19:35.435Z"
-      },
-      "dossier": null,
-      "fetchedAt": "2026-12-27T02:19:35.435Z"
+      "fetchedAt": "2026-12-27T08:42:18.012Z"
     },
     "ソドアトオンライン": {
       "workKey": "ソドアトオンライン",
@@ -11245,10 +11593,10 @@
         "videoId": "C8Jl_-b7ju0",
         "title": "Sword Art Online English Dub Trailer",
         "channelName": "Aniplex USA",
-        "verifiedAt": "2026-12-27T02:19:35.435Z"
+        "verifiedAt": "2026-12-27T08:42:18.012Z"
       },
       "dossier": null,
-      "fetchedAt": "2026-12-27T02:19:35.435Z"
+      "fetchedAt": "2026-12-27T08:42:18.012Z"
     },
     "僕のヒロアカデミアfinalseason": {
       "workKey": "僕のヒロアカデミアfinalseason",
@@ -11270,33 +11618,10 @@
         "videoId": "wQgQij8Ry4g",
         "title": "『僕のヒーローアカデミア FINAL SEASON』本PV／OPテーマ：「THE REVO」ポルノグラフィティ／10月4日放送開始・毎週土曜夕方5:30／ヒロアカファイナル",
         "channelName": "TOHO animation チャンネル",
-        "verifiedAt": "2026-12-27T02:19:35.435Z"
+        "verifiedAt": "2026-12-27T08:42:18.012Z"
       },
       "dossier": null,
-      "fetchedAt": "2026-12-27T02:19:35.435Z"
-    },
-    "animesanctuariesニッポンアニメ聖地巡礼": {
-      "workKey": "animesanctuariesニッポンアニメ聖地巡礼",
-      "title": "ANIME SANCTUARIES ニッポンアニメ聖地巡礼",
-      "jaSummary": null,
-      "genres": [
-        "コメディ"
-      ],
-      "episodeCount": 12,
-      "status": "finished",
-      "startDate": "2017-10-08",
-      "subtype": "TV",
-      "averageRating": 64.85,
-      "wikipediaUrl": null,
-      "youtubeVideoId": "arm9_x32KV0",
-      "officialTrailer": {
-        "videoId": "arm9_x32KV0",
-        "title": "TVアニメ「アニメガタリズ」ティザーPV",
-        "channelName": "DMM pictures",
-        "verifiedAt": "2026-12-27T02:19:35.435Z"
-      },
-      "dossier": null,
-      "fetchedAt": "2026-12-27T02:19:35.435Z"
+      "fetchedAt": "2026-12-27T08:42:18.012Z"
     },
     "新世紀エヴァンゲリオン": {
       "workKey": "新世紀エヴァンゲリオン",
@@ -11319,61 +11644,10 @@
         "videoId": "kOH2_8MkgZY",
         "title": "『新世紀エヴァンゲリオン』PV - Netflix [HD]",
         "channelName": "Netflix Japan",
-        "verifiedAt": "2026-12-27T02:19:35.435Z"
+        "verifiedAt": "2026-12-27T08:42:18.012Z"
       },
       "dossier": null,
-      "fetchedAt": "2026-12-27T02:19:35.435Z"
-    },
-    "結界師の一輪華": {
-      "workKey": "結界師の一輪華",
-      "title": "結界師の一輪華",
-      "jaSummary": "遥か昔より5つの柱石とそれを守護する5つの術者の家系によって厄災から守られている現代の日本。その5つの家系の分家に属する一瀬家の娘の一瀬華は優秀な双子の姉の一瀬葉月に比べて弱いことを理由に両親から冷遇され、周囲の人間からも「葉月の出涸らし」・「一瀬の残りカス」などと馬鹿にされる日々を過ごしていた。",
-      "genres": [
-        "ドラマ",
-        "ファンタジー",
-        "恋愛"
-      ],
-      "episodeCount": null,
-      "status": "tba",
-      "startDate": null,
-      "subtype": "TV",
-      "averageRating": null,
-      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E7%B5%90%E7%95%8C%E5%B8%AB%E3%81%AE%E4%B8%80%E8%BC%AA%E8%8F%AF",
-      "youtubeVideoId": "9M6Cojmg67g",
-      "officialTrailer": {
-        "videoId": "9M6Cojmg67g",
-        "title": "【結界師の一輪華】メインPV第2弾｜ED主題歌 MAISONdes『恋してる、feat.ダズビー,神山羊』",
-        "channelName": "KADOKAWAanime",
-        "verifiedAt": "2026-12-27T02:19:35.435Z"
-      },
-      "dossier": null,
-      "fetchedAt": "2026-12-27T02:19:35.435Z"
-    },
-    "夜桜さんちの大作戦": {
-      "workKey": "夜桜さんちの大作戦",
-      "title": "夜桜さんちの大作戦",
-      "jaSummary": "高校生である朝野太陽は、幼少期に家族を失ったショックから幼馴染の夜桜六美以外の他人と関わることを避けていた。ある日、ひょんなことから六美がスパイ一家・夜桜家の10代目当主である事実を知らされる。",
-      "genres": [
-        "アクション",
-        "コメディ",
-        "恋愛",
-        "少年向け"
-      ],
-      "episodeCount": 27,
-      "status": "finished",
-      "startDate": "2024-04-07",
-      "subtype": "TV",
-      "averageRating": 74.64,
-      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E5%A4%9C%E6%A1%9C%E3%81%95%E3%82%93%E3%81%A1%E3%81%AE%E5%A4%A7%E4%BD%9C%E6%88%A6",
-      "youtubeVideoId": "xT3AryUklAk",
-      "officialTrailer": {
-        "videoId": "059cJjeY19Y",
-        "title": "TVアニメ『夜桜さんちの大作戦』第2期 第2クールPV｜2026年10月11日放送スタート！",
-        "channelName": "NBCUniversal Anime/Music",
-        "verifiedAt": "2026-12-27T02:19:35.435Z"
-      },
-      "dossier": null,
-      "fetchedAt": "2026-12-27T02:19:35.435Z"
+      "fetchedAt": "2026-12-27T08:42:18.012Z"
     },
     "ダイヤのaactiisecondseason第2クル": {
       "workKey": "ダイヤのaactiisecondseason第2クル",
@@ -11396,10 +11670,10 @@
         "videoId": "kLbI4teuPTc",
         "title": "TVアニメ『ダイヤのA actⅡ -Second Season-』第2クールメインPV｜10月11日より放送開始！",
         "channelName": "TVアニメ「ダイヤのA」シリーズ",
-        "verifiedAt": "2026-12-27T02:19:35.435Z"
+        "verifiedAt": "2026-12-27T08:42:18.012Z"
       },
       "dossier": null,
-      "fetchedAt": "2026-12-27T02:19:35.435Z"
+      "fetchedAt": "2026-12-27T08:42:18.012Z"
     },
     "スピリットサクル": {
       "workKey": "スピリットサクル",
@@ -11422,10 +11696,10 @@
         "videoId": "gpmQFJ8Rvh8",
         "title": "TVアニメ『スピリットサークル』第2弾PV｜2026年12月27日18:00より第1話～第7話を一挙放送・配信　第8話以降は2027年1月より順次放送・配信",
         "channelName": "TWIN ENGINE",
-        "verifiedAt": "2026-12-27T02:19:35.435Z"
+        "verifiedAt": "2026-12-27T08:42:18.012Z"
       },
       "dossier": null,
-      "fetchedAt": "2026-12-27T02:19:35.435Z"
+      "fetchedAt": "2026-12-27T08:42:18.012Z"
     },
     "バンドリゆめ∞みた": {
       "workKey": "バンドリゆめ∞みた",
@@ -11445,10 +11719,10 @@
         "videoId": "sMcHl3g6aS4",
         "title": "TVアニメ『バンドリ！ ゆめ∞みた』PV第2弾｜2026年7月2日(木)23:00〜放送開始！初回3話一挙放送！",
         "channelName": "バンドリちゃんねる☆",
-        "verifiedAt": "2026-12-27T02:19:35.435Z"
+        "verifiedAt": "2026-12-27T08:42:18.012Z"
       },
       "dossier": null,
-      "fetchedAt": "2026-12-27T02:19:35.435Z"
+      "fetchedAt": "2026-12-27T08:42:18.012Z"
     },
     "うまゆるふるげ~と": {
       "workKey": "うまゆるふるげ~と",
@@ -11464,15 +11738,15 @@
       "subtype": "TV",
       "averageRating": 75.4,
       "wikipediaUrl": null,
-      "youtubeVideoId": "rUHYbwZDVVI",
+      "youtubeVideoId": "twE-st91wbU",
       "officialTrailer": {
         "videoId": "rUHYbwZDVVI",
         "title": "アニメ『うまゆる ふるげ～と！』第1弾主題歌「芝生えるわ～」ノンテロップ映像",
         "channelName": "ぱかチューブっ!【ウマ娘公式】",
-        "verifiedAt": "2026-12-27T02:19:35.435Z"
+        "verifiedAt": "2026-12-27T08:42:18.012Z"
       },
       "dossier": null,
-      "fetchedAt": "2026-12-27T02:19:35.435Z"
+      "fetchedAt": "2026-12-27T08:42:18.012Z"
     },
     "アンデッドアンラックwinter編": {
       "workKey": "アンデッドアンラックwinter編",
@@ -11495,10 +11769,10 @@
         "videoId": "dCmNVtLsYzA",
         "title": "TVSP『アンデッドアンラック』Winter編 メインPV／Undead Unluck |Main Trailer",
         "channelName": "TMSアニメ公式チャンネル",
-        "verifiedAt": "2026-12-27T02:19:35.435Z"
+        "verifiedAt": "2026-12-27T08:42:18.012Z"
       },
       "dossier": null,
-      "fetchedAt": "2026-12-27T02:19:35.435Z"
+      "fetchedAt": "2026-12-27T08:42:18.012Z"
     },
     "目覚めたら最強装備と宇宙船持ちだったので、一戸建て目指して傭兵として自由に生きたい": {
       "workKey": "目覚めたら最強装備と宇宙船持ちだったので、一戸建て目指して傭兵として自由に生きたい",
@@ -11516,7 +11790,7 @@
         "videoId": "Z9ofT53sz2U",
         "title": "【めざめざ】TVアニメ『目覚めたら最強装備と宇宙船持ちだったので、一戸建て目指して傭兵として自由に生きたい』メインPV",
         "channelName": "アニプレックス チャンネル",
-        "verifiedAt": "2026-12-27T02:19:35.435Z"
+        "verifiedAt": "2026-12-27T08:42:18.012Z"
       },
       "dossier": {
         "storyPremise": "寒さで目が覚めた途端、俺…佐藤孝弘は宇宙船のコックピット内にいた。そしてここが、これまでやり込んでいたオンラインゲーム『Stella Online（ステラオンライン、SOL）』で手に入れた最強宇宙船『クリシュナ』の中だと知る。しかし、カーゴ内の積み荷として大量のレアメタル・弾薬・最低限の食料が積載されていたものの、船内にデータが一切残されていなかった。そこに現れた宙賊をクリシュナで撃墜するも、こっちはデータの無い宇宙船。撃墜した宙賊から鹵獲したマップデータを基に、一番近いコロニーで賞金受け取りとデータやレアメタルの換金をするために向かった俺は、SOLで名乗っていたゲーム内ネーム『キャプテン・ヒロ』を名乗り始め、この世界で愛機クリシュナと自身の腕とともに傭兵として生きることを決める。その後、紆余曲折を経て出会った『エルマ』や『ミミ』をクルーとして受け入れ、傭兵として宙賊撃墜の賞金稼ぎや星系軍からの依頼などをこなしつつ、時に人助けもして、この世界で自由な生活を謳歌する。",
@@ -11713,9 +11987,198 @@
             "format": "TV"
           }
         ],
-        "fetchedAt": "2026-12-27T02:19:35.435Z"
+        "fetchedAt": "2026-12-27T08:42:18.012Z"
       },
-      "fetchedAt": "2026-12-27T02:19:35.435Z"
+      "fetchedAt": "2026-12-27T08:42:18.012Z"
+    },
+    "ざんねんないきもの事典第3シリズ": {
+      "workKey": "ざんねんないきもの事典第3シリズ",
+      "title": "ざんねんないきもの事典(第3シリーズ)",
+      "jaSummary": null,
+      "genres": [],
+      "episodeCount": 10,
+      "status": "finished",
+      "startDate": "2018-08-06",
+      "subtype": "special",
+      "averageRating": null,
+      "wikipediaUrl": null,
+      "youtubeVideoId": null,
+      "officialTrailer": null,
+      "dossier": null,
+      "fetchedAt": "2026-12-27T08:42:18.012Z"
+    },
+    "dd北斗の拳": {
+      "workKey": "dd北斗の拳",
+      "title": "DD北斗の拳",
+      "jaSummary": "西暦199X年、地球は核の炎に包まれ……ることがなかった…。平和な世の中では北斗神拳は役に立たず…。ケンシロウはアルバイトに明け暮れてアパート暮らし、トキは接骨院を経営。ラオウは建設現場で働いていた。",
+      "genres": [
+        "コメディ",
+        "パロディ",
+        "日常",
+        "格闘"
+      ],
+      "episodeCount": 13,
+      "status": "finished",
+      "startDate": "2013-04-03",
+      "subtype": "TV",
+      "averageRating": 65.76,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/DD%E5%8C%97%E6%96%97%E3%81%AE%E6%8B%B3",
+      "youtubeVideoId": "bKjHUnqRa10",
+      "officialTrailer": {
+        "videoId": "bKjHUnqRa10",
+        "title": "アニメ「DD北斗の拳２」いよいよ放送！",
+        "channelName": "コミックゼノンCOMICZENON",
+        "verifiedAt": "2026-12-27T08:42:18.012Z"
+      },
+      "dossier": null,
+      "fetchedAt": "2026-12-27T08:42:18.012Z"
+    },
+    "新テニスの王子様u17worldcup決勝メンバ決定戦": {
+      "workKey": "新テニスの王子様u17worldcup決勝メンバ決定戦",
+      "title": "新テニスの王子様 U-17 WORLD CUP 決勝メンバー決定戦",
+      "jaSummary": "テレビアニメ版は、2001年10月10日から2005年3月30日までテレビ東京とその系列局で水曜19時00分から19時27分に放送。テレビ岩手や独立UHF局などの系列外局でも放送された。",
+      "genres": [
+        "スポーツ",
+        "コメディ",
+        "アクション"
+      ],
+      "episodeCount": 12,
+      "status": "finished",
+      "startDate": "2026-10-01",
+      "subtype": "TV",
+      "averageRating": null,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E3%83%86%E3%83%8B%E3%82%B9%E3%81%AE%E7%8E%8B%E5%AD%90%E6%A7%98_(%E3%82%A2%E3%83%8B%E3%83%A1)",
+      "youtubeVideoId": "bsNeADDQFD4",
+      "officialTrailer": {
+        "videoId": "bsNeADDQFD4",
+        "title": "『新テニスの王子様 U-17 WORLD CUP 決勝メンバー決定戦』ティザー映像第2弾",
+        "channelName": "アニメ 新テニスの王子様 オフィシャルチャンネル",
+        "verifiedAt": "2026-12-27T08:42:18.012Z"
+      },
+      "dossier": null,
+      "fetchedAt": "2026-12-27T08:42:18.012Z"
+    },
+    "水瀬いのりmelodyflag": {
+      "workKey": "水瀬いのりmelodyflag",
+      "title": "水瀬いのり MELODY FLAG",
+      "jaSummary": "『水瀬いのり MELODY FLAG』（みなせいのり メロディーフラッグ）は、2016年10月2日から文化放送で放送されているラジオ番組である。",
+      "genres": [
+        "SF",
+        "アクション",
+        "戦争",
+        "宇宙"
+      ],
+      "episodeCount": 13,
+      "status": "finished",
+      "startDate": "2000-04-14",
+      "subtype": "TV",
+      "averageRating": 77.02,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E6%B0%B4%E7%80%AC%E3%81%84%E3%81%AE%E3%82%8A_MELODY_FLAG",
+      "youtubeVideoId": "iANf6R4q8kg",
+      "officialTrailer": {
+        "videoId": "iANf6R4q8kg",
+        "title": "Banner of the Stars Trailer",
+        "channelName": "Uzumaki Naruto",
+        "verifiedAt": "2026-12-27T08:42:18.012Z"
+      },
+      "dossier": null,
+      "fetchedAt": "2026-12-27T08:42:18.012Z"
+    },
+    "僕のヒロアカデミア": {
+      "workKey": "僕のヒロアカデミア",
+      "title": "僕のヒーローアカデミア",
+      "jaSummary": "『僕のヒーローアカデミア』（ぼくのヒーローアカデミア、My Hero Academia）は、堀越耕平による日本の漫画。『週刊少年ジャンプ』（集英社）において、2014年32号から2024年36・37合併号まで連載された。",
+      "genres": [
+        "アクション",
+        "高校生活",
+        "コメディ",
+        "少年向け"
+      ],
+      "episodeCount": 13,
+      "status": "finished",
+      "startDate": "2016-04-03",
+      "subtype": "TV",
+      "averageRating": 82.98,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E5%83%95%E3%81%AE%E3%83%92%E3%83%BC%E3%83%AD%E3%83%BC%E3%82%A2%E3%82%AB%E3%83%87%E3%83%9F%E3%82%A2",
+      "youtubeVideoId": "D5fYOnwYkj4",
+      "officialTrailer": {
+        "videoId": "9D-KdkPxrCY",
+        "title": "『僕のヒーローアカデミア』ヒロアカ アニメ10周年 & 劇場版制作決定記念 キャストトークムービー",
+        "channelName": "TOHO animation チャンネル",
+        "verifiedAt": "2026-12-27T08:42:18.012Z"
+      },
+      "dossier": null,
+      "fetchedAt": "2026-12-27T08:42:18.012Z"
+    },
+    "ファントムバスタズ": {
+      "workKey": "ファントムバスタズ",
+      "title": "ファントムバスターズ",
+      "jaSummary": "鎌倉の高校に進学した是岸遊人（コレシキ）は、入学式の日に幽霊を喰らうことで除霊ができるという同級生・宍喰野虎落（モガリ）と出会う。コレシキは幽霊を信じていなかったが、除霊活動に関わったことでモガリのことを信じるようになる。",
+      "genres": [],
+      "episodeCount": null,
+      "status": null,
+      "startDate": null,
+      "subtype": null,
+      "averageRating": null,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E3%83%95%E3%82%A1%E3%83%B3%E3%83%88%E3%83%A0%E3%83%90%E3%82%B9%E3%82%BF%E3%83%BC%E3%82%BA",
+      "youtubeVideoId": null,
+      "officialTrailer": {
+        "videoId": "fTSejWX1Kwg",
+        "title": "『ファントムバスターズ』キャラクター解禁PV【タモン（CV.鈴木崚汰）】TVアニメ2027年放送開始！",
+        "channelName": "TOHO animation チャンネル",
+        "verifiedAt": "2026-12-27T08:42:18.012Z"
+      },
+      "dossier": null,
+      "fetchedAt": "2026-12-27T08:42:18.012Z"
+    },
+    "弱気max令嬢なのに、辣腕婚約者様の賭けに乗ってしまった": {
+      "workKey": "弱気max令嬢なのに、辣腕婚約者様の賭けに乗ってしまった",
+      "title": "弱気MAX令嬢なのに、辣腕婚約者様の賭けに乗ってしまった",
+      "jaSummary": "貴族令嬢のピア・ロックウェルは熱病で倒れた際に平凡な大学院生だった前世を思い出し、今いる世界が乙女ゲームの世界だと知る。「ピア」というキャラクターはゲームでは脇役の悪役令嬢で、このままでは婚約者のルーファス・スタンに嫌われて国外追放されてしまう。",
+      "genres": [
+        "恋愛",
+        "コメディ",
+        "ファンタジー"
+      ],
+      "episodeCount": 12,
+      "status": "finished",
+      "startDate": "2026-10-04",
+      "subtype": "TV",
+      "averageRating": 70.79,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E5%BC%B1%E6%B0%97MAX%E4%BB%A4%E5%AC%A2%E3%81%AA%E3%81%AE%E3%81%AB%E3%80%81%E8%BE%A3%E8%85%95%E5%A9%9A%E7%B4%84%E8%80%85%E6%A7%98%E3%81%AE%E8%B3%AD%E3%81%91%E3%81%AB%E4%B9%97%E3%81%A3%E3%81%A6%E3%81%97%E3%81%BE%E3%81%A3%E3%81%9F",
+      "youtubeVideoId": "e41RGxVwJRs",
+      "officialTrailer": {
+        "videoId": "bo1_6riKBII",
+        "title": "「素敵......あの日一緒に見た星空のようです」TVアニメ『弱気MAX令嬢なのに、辣腕婚約者様の賭けに乗ってしまった』第12話 #弱気MAX令嬢 #アニメ #伊藤美来 #逢坂良太",
+        "channelName": "KADOKAWAanime",
+        "verifiedAt": "2026-12-27T08:42:18.012Z"
+      },
+      "dossier": null,
+      "fetchedAt": "2026-12-27T08:42:18.012Z"
+    },
+    "バテックスフォス": {
+      "workKey": "バテックスフォス",
+      "title": "バーテックスフォース",
+      "jaSummary": "世界中のコンピューターが突如機能を停止したパワーダウンと呼ばれる現象が起きて2週間後の夏、オキナワの北部に住む少年・東道明は正義感は強いが非力で、姉の晴香に助けられる日々を送っていた。",
+      "genres": [
+        "ロボット",
+        "アクション"
+      ],
+      "episodeCount": 12,
+      "status": "finished",
+      "startDate": "2026-10-03",
+      "subtype": "TV",
+      "averageRating": null,
+      "wikipediaUrl": "https://ja.wikipedia.org/wiki/%E3%83%90%E3%83%BC%E3%83%86%E3%83%83%E3%82%AF%E3%82%B9%E3%83%95%E3%82%A9%E3%83%BC%E3%82%B9",
+      "youtubeVideoId": null,
+      "officialTrailer": {
+        "videoId": "7r9Pbo-U9m4",
+        "title": "イヤだ！イヤだよ、明ぁぁぁ！｜TVアニメ「バーテックスフォース」第12話 究極の力（バーテックスフォース）｜#バーテックスフォース #VF  #アニメ #anime",
+        "channelName": "アニプレックス チャンネル",
+        "verifiedAt": "2026-12-27T08:42:18.012Z"
+      },
+      "dossier": null,
+      "fetchedAt": "2026-12-27T08:42:18.012Z"
     }
   }
 }

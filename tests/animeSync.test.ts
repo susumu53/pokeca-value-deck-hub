@@ -14,6 +14,7 @@ import {
   mergeSpotlightDossier,
   parseAniListBatchPayload,
   parseAniListDeepDossierPayload,
+  parseAniListNextSeasonPayload,
   parseMediaWikiExtractPayload,
   parseNetflixTsv,
   parseNiconicoSnapshot,
@@ -23,6 +24,7 @@ import {
   parseWikipediaSummaryPayload,
   purgeExpiredYoutubeCache,
   resolveCurrentAniListSeason,
+  resolveNextAniListSeason,
   runSerialWithDelay,
   sanitizeAnnictWorks,
   scoreAnimeYoutubePvEntry,
@@ -768,5 +770,46 @@ describe('animeSyncCore (compliant anime sources)', () => {
     expect(merged.officialVideos).toHaveLength(1);
     expect(merged.glossaryTerms).toHaveLength(2);
     expect(merged.fanRecommendations).toHaveLength(2);
+  });
+
+  it('resolves next AniList season and parses nextSeason works without image URLs', () => {
+    const decNext = resolveNextAniListSeason(new Date('2026-12-27T00:00:00+09:00'));
+    expect(decNext).toEqual({ season: 'WINTER', seasonYear: 2027, labelJa: '2027年冬' });
+
+    const parsed = parseAniListNextSeasonPayload({
+      data: {
+        nextSeason: {
+          media: [
+            {
+              id: 1,
+              title: { native: 'マッシュル-MASHLE- 最終試験編' },
+              popularity: 52411,
+              favourites: 1200,
+              format: 'TV',
+              episodes: 12,
+              source: 'MANGA',
+              genres: ['Action', 'Comedy'],
+              startDate: { year: 2027, month: 1, day: 10 },
+              studios: { nodes: [{ name: 'A-1 Pictures' }] },
+              trailer: { id: 'R67NmkIwhco', site: 'youtube' },
+              externalLinks: [{ site: 'Official Site', url: 'https://mashle.pw/', type: 'INFO' }],
+              coverImage: { large: 'https://s4.anilist.co/blocked.jpg' },
+            },
+            {
+              id: 2,
+              title: { native: 'Adult Entry' },
+              popularity: 99999,
+              isAdult: true,
+            },
+          ],
+        },
+      },
+    });
+    expect(parsed).toHaveLength(1);
+    expect(parsed[0].startDateLabel).toBe('2027年1月10日〜');
+    expect(parsed[0].studioName).toBe('A-1 Pictures');
+    expect(parsed[0].sourceLabel).toBe('漫画原作');
+    expect(parsed[0].trailerYoutubeId).toBe('R67NmkIwhco');
+    expect(JSON.stringify(parsed)).not.toContain('s4.anilist.co');
   });
 });

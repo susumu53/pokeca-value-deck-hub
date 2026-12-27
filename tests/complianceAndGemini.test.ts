@@ -7,7 +7,9 @@ import {
   validateArticleCompliance,
 } from '@/blog/compliance';
 import {
+  buildRuleBasedAnimeNewsDigest,
   buildRuleBasedSpotlightDeepDive,
+  generateAnimeNewsDigest,
   generateEditorialCommentary,
   generateSpotlightDeepDive,
 } from '@/blog/geminiEnhancer';
@@ -358,5 +360,92 @@ describe('compliance and geminiEnhancer', () => {
     expect(aiResult.viewerReceptionAnalysis.praisedPoints).toHaveLength(3);
     expect(aiResult.viewerReceptionAnalysis.divisiveOrCautionPoints).toHaveLength(2);
     expect(aiResult.characterBlurbs?.['主人公A']).toContain('ツッコミ');
+  });
+
+  it('builds and parses anime news digests while stripping third-party outlet names', async () => {
+    const input = {
+      asOfDateJst: '2026-12-27',
+      nextSeasonLabelJa: '2027年冬',
+      clusteredTopics: [
+        {
+          topicKey: 'gundam',
+          categoryBadge: '新作・制作決定',
+          coverageCount: 9,
+          representativeHeadline: 'ガンダム新作『RG XARX-ZERO』来年4月放送決定',
+          factualHeadlines: [
+            'ガンダム新作『RG XARX-ZERO』来年4月放送決定',
+            '27年ぶりにフジテレビ系でTVシリーズ放送へ',
+          ],
+        },
+      ],
+      recentPvs: [
+        {
+          videoId: 'r9DnqHnNDh4',
+          title: 'シャンフロ3期メインPV',
+          channelTitle: '公式チャンネル',
+          matchedTitle: 'シャングリラ・フロンティア',
+          publishedAt: '2026-12-26T10:00:00Z',
+        },
+      ],
+      nextSeasonWorks: [
+        {
+          nativeTitle: 'マッシュル 最終試験編',
+          popularity: 52411,
+          startDateLabel: '2027年1月10日〜',
+          studioName: 'A-1 Pictures',
+          sourceLabel: '漫画原作',
+          genres: ['アクション'],
+        },
+      ],
+    };
+
+    const fb = buildRuleBasedAnimeNewsDigest(input);
+    expect(fb.topics).toHaveLength(1);
+    expect(fb.leadParagraph).toContain('2027年冬');
+    expect(fb.nextSeasonNotes['マッシュル 最終試験編']).toContain('A-1 Pictures');
+
+    const mockFetch: typeof fetch = async () =>
+      new Response(
+        JSON.stringify({
+          candidates: [
+            {
+              content: {
+                parts: [
+                  {
+                    text: JSON.stringify({
+                      leadParagraph: '今週はガンダム新作『RG XARX-ZERO』の2027年4月放送決定が最大のニュース。2027年冬アニメ期待1位『マッシュル 最終試験編』の最新情報もあわせて整理します。',
+                      topics: [
+                        {
+                          topicKey: 'gundam',
+                          headline: '完全新作ガンダムが27年ぶりにフジテレビ系で放送決定',
+                          whatHappened: '完全新作TVシリーズ『機動戦士ガンダムRG XARX-ZERO』が2027年4月より放送開始されると発表されました。Yahoo!ニュース',
+                          whyItMatters: '長年のシリーズファンにとっても大きな節目であり、今後の追加キャストや続報PVが注目されます。',
+                        },
+                      ],
+                      pvNotes: {
+                        r9DnqHnNDh4: '新シーズンのアクション作画と主題歌の勢いを一足先に確認できるメインPVです。',
+                      },
+                      nextSeasonNotes: {
+                        'マッシュル 最終試験編': '2027年1月10日放送開始予定。A-1 Pictures制作で、期待登録52,411人を集める注目続編です。',
+                      },
+                      analystInsight: '大型新作の発表と来期スタート作のPV公開が重なった充実の一週間です。',
+                      riskNote: '放送日や配信予定は変更される場合があります。',
+                    }),
+                  },
+                ],
+              },
+            },
+          ],
+        }),
+        { status: 200, headers: { 'Content-Type': 'application/json' } },
+      );
+
+    const res = await generateAnimeNewsDigest(input, {
+      apiKey: 'dummy-key',
+      fetchImpl: mockFetch,
+    });
+    expect(res.generatedBy).toBe('gemini');
+    expect(res.topics[0].whatHappened).not.toContain('Yahoo!ニュース');
+    expect(res.pvNotes['r9DnqHnNDh4']).toContain('メインPV');
   });
 });

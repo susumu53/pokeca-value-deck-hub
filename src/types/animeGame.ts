@@ -209,6 +209,22 @@ export interface KitsuTrendingItem {
   slug?: string;
 }
 
+export interface AniListNextSeasonItem {
+  id: number;
+  nativeTitle: string;
+  popularity: number;
+  favourites: number;
+  format?: string;
+  episodes?: number | null;
+  sourceLabel?: string | null;
+  genres: string[];
+  startDateLabel?: string | null;
+  studioName?: string | null;
+  officialSiteUrl?: string | null;
+  trailerYoutubeId?: string | null;
+  verifiedTrailer?: AnimeOfficialTrailer | null;
+}
+
 export interface YoutubePvCacheEntry {
   videoId: string;
   title: string;
@@ -217,6 +233,7 @@ export interface YoutubePvCacheEntry {
   publishedAt: string;
   fetchedAt: string;
   matchedTitle?: string;
+  oembedVerified?: boolean;
 }
 
 export interface AnimeWorkProfile {
@@ -274,6 +291,9 @@ export interface AnimeSourcesSnapshot {
     season?: string;
     seasonYear?: number;
     works: AniListAnimeItem[];
+    nextSeason?: string;
+    nextSeasonYear?: number;
+    nextSeasonWorks?: AniListNextSeasonItem[];
     error?: string;
   };
   youtubePvCache: {

@@ -151,3 +151,21 @@ export interface SpotlightDeepDiveCommentary {
   generatedBy: 'gemini' | 'rule-based';
   model?: string;
 }
+
+export interface AnimeNewsDigestTopicCommentary {
+  topicKey: string;
+  headline: string;
+  whatHappened: string;
+  whyItMatters: string;
+}
+
+export interface AnimeNewsDigestCommentary {
+  leadParagraph: string;
+  topics: AnimeNewsDigestTopicCommentary[];
+  pvNotes: Record<string, string>;
+  nextSeasonNotes: Record<string, string>;
+  analystInsight: string;
+  riskNote: string;
+  generatedBy: 'gemini' | 'rule-based';
+  model?: string;
+}

@@ -13,9 +13,15 @@ import {
 } from '@/blog/affiliate';
 import { escapeHtml } from '@/blog/compliance';
 import { PublishRecord } from '@/blog/publishHistory';
-import { EditorialItemReview, SpotlightDeepDiveCommentary } from '@/blog/types';
+import {
+  AnimeNewsDigestCommentary,
+  EditorialItemReview,
+  SpotlightDeepDiveCommentary,
+} from '@/blog/types';
+import { ClusteredAnimeNewsTopic } from '@/lib/animeNewsDigest';
 import { inferAnimeProductBadge } from '@/lib/mediaCommerceCore.mjs';
 import {
+  AniListNextSeasonItem,
   AnimeFanRecommendationEntry,
   AnimeGameFeedItem,
   AnimeRankingEntry,
@@ -29,6 +35,7 @@ import {
   SyoboiBroadcastItem,
   TwitchClipSummary,
   TwitchGameAggregate,
+  YoutubePvCacheEntry,
   YoutubeStreamerVideoItem,
 } from '@/types/animeGame';
 
@@ -2431,4 +2438,199 @@ export function renderSpotlightFanRecommendations(
     <div style="font-size:11.5px;color:#64748b;margin:-4px 0 10px 2px;">※AniList公開「おすすめ類似作品」の一般視聴者投票数（upvote）順で集計しています。</div>
     ${cards}
   </section>`.replace(/>\s*\n\s*</g, '><');
+}
+
+export interface AnimeNewsWeekendShowcaseViewModel {
+  asOfDateJst: string;
+  nextSeasonLabelJa: string;
+  clusteredTopics: ClusteredAnimeNewsTopic[];
+  recentPvs: YoutubePvCacheEntry[];
+  nextSeasonWorks: AniListNextSeasonItem[];
+  digest: AnimeNewsDigestCommentary;
+}
+
+function formatShortMmDd(iso?: string): string {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  const jst = new Date(d.getTime() + 9 * 60 * 60 * 1000);
+  const mm = String(jst.getUTCMonth() + 1).padStart(2, '0');
+  const dd = String(jst.getUTCDate()).padStart(2, '0');
+  return `${mm}/${dd}`;
+}
+
+export function renderAnimeNewsWeekendShowcase(
+  vm: AnimeNewsWeekendShowcaseViewModel,
+  config: AffiliateConfig,
+): string {
+  const showAmazon = hasAmazonAffiliate(config);
+  const showYahoo = hasYahooAffiliate(config);
+
+  // Block 1: Clustered Breaking News Topics (ZERO third-party news URLs!)
+  const topicByKey = new Map(vm.digest.topics.map((t) => [t.topicKey, t]));
+  const topicCards = vm.clusteredTopics
+    .map((ct, idx) => {
+      const comment = topicByKey.get(ct.topicKey) ?? vm.digest.topics[idx];
+      const headline = comment?.headline ?? ct.representativeHeadline;
+      const whatHappened = comment?.whatHappened ?? ct.representativeHeadline;
+      const whyItMatters = comment?.whyItMatters ?? '';
+      const dateStr = formatShortMmDd(ct.latestPublishedAt);
+      const kw = cleanTitleForAffiliateQuery(ct.searchKeyword || headline.slice(0, 18));
+      const primeUrl = buildAffiliatePrimeVideoUrl(kw, config);
+      const abemaUrl = `https://abema.tv/search?q=${encodeURIComponent(kw)}`;
+      const affLinks = [
+        showAmazon
+          ? `<a href="${escapeHtml(buildAffiliateAmazonUrl(`${kw} 原作`, config))}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="color:#92400e;font-weight:700;text-decoration:none;">Amazon</a>`
+          : '',
+        showYahoo
+          ? `<a href="${escapeHtml(wrapYahooAffiliateUrl(`https://shopping.yahoo.co.jp/search?p=${encodeURIComponent(kw)}`, config))}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="color:#b91c1c;font-weight:700;text-decoration:none;">Yahoo!</a>`
+          : '',
+      ]
+        .filter(Boolean)
+        .join(' / ');
+
+      const coverageBadge =
+        ct.coverageCount >= 2
+          ? `<span style="display:inline-block;padding:2px 7px;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:999px;font-size:10.5px;font-weight:800;">🔥 複数メディア ${ct.coverageCount}件報道</span>`
+          : '';
+      const dateBadge = dateStr
+        ? `<span style="font-size:10.5px;color:#64748b;font-weight:700;">${escapeHtml(dateStr)}</span>`
+        : '';
+
+      return `<article data-news-topic-card="1" style="margin:0 0 12px 0;padding:13px 15px;background:#ffffff;border:1px solid #cbd5e1;border-left:4px solid #6366f1;border-radius:10px;">
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px;">
+          <span style="display:inline-block;padding:2px 8px;background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe;border-radius:4px;font-size:10.5px;font-weight:800;">${escapeHtml(ct.categoryBadge)}</span>
+          ${coverageBadge}
+          ${dateBadge}
+        </div>
+        <h3 style="margin:0 0 6px 0;font-size:15px;line-height:1.45;font-weight:900;color:#0f172a;">${idx + 1}. ${escapeHtml(headline)}</h3>
+        <div style="font-size:13px;line-height:1.75;color:#1e293b;margin-bottom:6px;">${escapeHtml(whatHappened)}</div>
+        ${whyItMatters ? `<div style="padding:7px 10px;background:#f8fafc;border-left:3px solid #f59e0b;border-radius:6px;font-size:12px;line-height:1.6;color:#334155;margin-bottom:8px;"><strong style="color:#92400e;">💡 注目ポイント：</strong>${escapeHtml(whyItMatters)}</div>` : ''}
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:11.5px;">
+          <a href="${escapeHtml(primeUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="display:inline-block;padding:4px 10px;background:#0284c7;color:#ffffff;border-radius:5px;font-weight:800;text-decoration:none;">▶ Prime Videoで関連作を探す →</a>
+          <a href="${escapeHtml(abemaUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:4px 9px;background:#059669;color:#ffffff;border-radius:5px;font-weight:800;text-decoration:none;">▶ ABEMAで探す ↗</a>
+          ${affLinks ? `<span style="margin-left:auto;font-size:10.5px;color:#64748b;">[PR 関連商品: ${affLinks}]</span>` : ''}
+        </div>
+      </article>`;
+    })
+    .join('');
+
+  const newsBlock = topicCards
+    ? `<section id="sec-news-topics" data-anime-news-digest="1" style="margin:6px 0 24px 0;">
+        <h2 style="margin:0 0 12px 0;padding:10px 14px;background:#0f172a;color:#f8fafc;border-left:5px solid #6366f1;border-radius:6px;font-size:16.5px;font-weight:800;">🗞️ 今週のアニメ最新ニュース＆大型発表まとめ（厳選${vm.clusteredTopics.length}大トピック）</h2>
+        <div style="font-size:11.5px;color:#64748b;margin:-6px 0 10px 2px;">※複数の国内アニメ報道から重複を統合し、事実ベースで独自要約しています（外部ニュースサイトへの転載・直リンクなし）。</div>
+        ${topicCards}
+      </section>`
+    : '';
+
+  // Block 2: Distinct Newest Official YouTube PVs (#1 inline, #2-#5 collapsible)
+  const pvCards = vm.recentPvs
+    .map((pv, idx) => {
+      const note = vm.digest.pvNotes[pv.videoId] ?? '';
+      const dateStr = formatShortMmDd(pv.publishedAt);
+      const workBadge = pv.matchedTitle
+        ? `<span style="display:inline-block;padding:1px 7px;background:#fdf2f8;color:#9d174d;border:1px solid #fbcfe8;border-radius:4px;font-size:10.5px;font-weight:800;">${escapeHtml(pv.matchedTitle)}</span>`
+        : '';
+      const metaRow = `<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">${workBadge}<span style="font-size:10.5px;color:#64748b;font-weight:700;">${escapeHtml(pv.channelTitle)}${dateStr ? ` ・ ${escapeHtml(dateStr)}公開` : ''}</span></div>`;
+      if (idx === 0) {
+        return `<div style="margin:0 0 12px 0;padding:12px 14px;background:#ffffff;border:1px solid #cbd5e1;border-top:3px solid #ef4444;border-radius:10px;">
+          ${metaRow}
+          ${note ? `<div style="font-size:12.5px;line-height:1.6;color:#334155;margin-bottom:6px;">💡 ${escapeHtml(note)}</div>` : ''}
+          ${renderYoutubeOfficialEmbed(pv.videoId, pv.title, pv.channelTitle)}
+        </div>`;
+      }
+      return `<div style="margin:0 0 10px 0;padding:11px 13px;background:#ffffff;border:1px solid #cbd5e1;border-left:3px solid #ef4444;border-radius:9px;">
+        ${metaRow}
+        ${note ? `<div style="font-size:12px;line-height:1.55;color:#334155;">💡 ${escapeHtml(note)}</div>` : ''}
+        ${renderCollapsibleYoutubeEmbed({
+          platform: 'youtube',
+          id: pv.videoId,
+          title: pv.title,
+          channelName: pv.channelTitle,
+        })}
+      </div>`;
+    })
+    .join('');
+
+  const pvBlock = pvCards
+    ? `<section id="sec-new-pvs" data-anime-new-pvs="1" style="margin:0 0 24px 0;">
+        <h2 style="margin:0 0 12px 0;padding:10px 14px;background:#0f172a;color:#f8fafc;border-left:5px solid #ef4444;border-radius:6px;font-size:16.5px;font-weight:800;">🎬 今週解禁された最新公式YouTube PV・特別映像（${vm.recentPvs.length}作品・重複なし）</h2>
+        ${pvCards}
+      </section>`
+    : '';
+
+  // Block 3: Next-Season Anticipated Anime TOP 10
+  const nextCards = vm.nextSeasonWorks
+    .slice(0, 10)
+    .map((w, idx) => {
+      const rank = idx + 1;
+      const rankColor = rank === 1 ? '#d97706' : rank === 2 ? '#475569' : rank === 3 ? '#b45309' : '#0f172a';
+      const cleanTitle = cleanTitleForAffiliateQuery(w.nativeTitle);
+      const primeUrl = buildAffiliatePrimeVideoUrl(cleanTitle, config);
+      const abemaUrl = `https://abema.tv/search?q=${encodeURIComponent(cleanTitle)}`;
+      const safeOfficial = isSafeOfficialAnimeUrl(w.officialSiteUrl) ? w.officialSiteUrl! : null;
+      const previewText = vm.digest.nextSeasonNotes[w.nativeTitle] ?? '';
+      const metaPills = [
+        `<span style="display:inline-block;padding:2px 7px;background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;border-radius:999px;font-size:10.5px;font-weight:800;">期待登録 ${w.popularity.toLocaleString('ja-JP')}人</span>`,
+        w.startDateLabel
+          ? `<span style="display:inline-block;padding:2px 7px;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:999px;font-size:10.5px;font-weight:700;">開始 ${escapeHtml(w.startDateLabel)}</span>`
+          : '',
+        w.studioName
+          ? `<span style="display:inline-block;padding:2px 7px;background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;border-radius:999px;font-size:10.5px;font-weight:700;">制作: ${escapeHtml(w.studioName)}</span>`
+          : '',
+        w.sourceLabel
+          ? `<span style="display:inline-block;padding:2px 7px;background:#fdf2f8;color:#9d174d;border:1px solid #fbcfe8;border-radius:999px;font-size:10.5px;font-weight:700;">${escapeHtml(w.sourceLabel)}</span>`
+          : '',
+      ]
+        .filter(Boolean)
+        .join('');
+
+      const vidId = w.verifiedTrailer?.videoId ?? null;
+      const trailerHtml = vidId
+        ? renderCollapsibleYoutubeEmbed({
+            platform: 'youtube',
+            id: vidId,
+            title: w.verifiedTrailer?.title || `${w.nativeTitle} 公式PV`,
+            channelName: w.verifiedTrailer?.channelName || '公式YouTube',
+          })
+        : '';
+
+      const affLinks = [
+        showAmazon
+          ? `<a href="${escapeHtml(buildAffiliateAmazonUrl(`${cleanTitle} 原作`, config))}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="color:#92400e;font-weight:700;text-decoration:none;">Amazon</a>`
+          : '',
+        showYahoo
+          ? `<a href="${escapeHtml(wrapYahooAffiliateUrl(`https://shopping.yahoo.co.jp/search?p=${encodeURIComponent(cleanTitle)}`, config))}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="color:#b91c1c;font-weight:700;text-decoration:none;">Yahoo!</a>`
+          : '',
+      ]
+        .filter(Boolean)
+        .join(' / ');
+
+      return `<article data-next-season-card="1" style="margin:0 0 11px 0;padding:12px 14px;background:#ffffff;border:1px solid #cbd5e1;border-left:4px solid ${rankColor};border-radius:10px;">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px;">
+          <span style="display:inline-block;padding:2px 8px;background:${rankColor};color:#ffffff;border-radius:6px;font-size:11.5px;font-weight:900;">${rank}位</span>
+          <h3 style="margin:0;font-size:15px;font-weight:900;color:#0f172a;line-height:1.35;">${escapeHtml(w.nativeTitle)}</h3>
+        </div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px;">${metaPills}</div>
+        ${previewText ? `<div style="font-size:12.5px;line-height:1.65;color:#334155;margin-bottom:6px;">${escapeHtml(previewText)}</div>` : ''}
+        <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;font-size:11.5px;">
+          <a href="${escapeHtml(primeUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="display:inline-block;padding:4px 10px;background:#0284c7;color:#ffffff;border-radius:5px;font-weight:800;text-decoration:none;">▶ Prime Videoで予習 →</a>
+          <a href="${escapeHtml(abemaUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:4px 9px;background:#059669;color:#ffffff;border-radius:5px;font-weight:800;text-decoration:none;">▶ ABEMA ↗</a>
+          ${safeOfficial ? `<a href="${escapeHtml(safeOfficial)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:4px 9px;background:#eef2ff;color:#1d4ed8;border:1px solid #93c5fd;border-radius:5px;font-weight:800;text-decoration:none;">🌐 公式サイト ↗</a>` : ''}
+          ${affLinks ? `<span style="margin-left:auto;font-size:10.5px;color:#64748b;">[PR 原作: ${affLinks}]</span>` : ''}
+        </div>
+        ${trailerHtml}
+      </article>`;
+    })
+    .join('');
+
+  const nextSeasonBlock = nextCards
+    ? `<section id="sec-next-season" data-anime-next-season="1" style="margin:0 0 22px 0;">
+        <h2 style="margin:0 0 10px 0;padding:10px 14px;background:#0f172a;color:#f8fafc;border-left:5px solid #10b981;border-radius:6px;font-size:16.5px;font-weight:800;">🔭 ${escapeHtml(vm.nextSeasonLabelJa)}新作アニメ 期待度ランキングTOP${Math.min(10, vm.nextSeasonWorks.length)}（開始日＆公式PV）</h2>
+        <div style="font-size:11.5px;color:#64748b;margin:-4px 0 10px 2px;">※AniList公開の視聴予定・期待登録数（Popularity）順。続編作は放送前に前作をチェックしておくとスムーズです。</div>
+        ${nextCards}
+      </section>`
+    : '';
+
+  return `${newsBlock}${pvBlock}${nextSeasonBlock}`.replace(/>\s*\n\s*</g, '><');
 }

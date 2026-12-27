@@ -1,5 +1,7 @@
 import { containsForbiddenClaims } from '@/blog/compliance';
 import {
+  AnimeNewsDigestCommentary,
+  AnimeNewsDigestTopicCommentary,
   EditorialCommentary,
   EditorialContext,
   EditorialFeaturedItemInput,
@@ -1195,6 +1197,283 @@ export async function generateSpotlightDeepDive(
   } catch (err) {
     console.warn(
       `[geminiEnhancer] Spotlight Gemini API failed; falling back to rule-based: ${err instanceof Error ? err.message : String(err)}`,
+    );
+    return fallback;
+  }
+}
+
+export interface AnimeNewsDigestInput {
+  asOfDateJst: string;
+  nextSeasonLabelJa: string;
+  clusteredTopics: Array<{
+    topicKey: string;
+    categoryBadge: string;
+    coverageCount: number;
+    representativeHeadline: string;
+    factualHeadlines: string[];
+  }>;
+  recentPvs: Array<{
+    videoId: string;
+    title: string;
+    channelTitle: string;
+    matchedTitle?: string;
+    publishedAt: string;
+  }>;
+  nextSeasonWorks: Array<{
+    nativeTitle: string;
+    popularity: number;
+    startDateLabel?: string | null;
+    studioName?: string | null;
+    sourceLabel?: string | null;
+    genres: string[];
+    trailerTitle?: string | null;
+  }>;
+}
+
+const THIRD_PARTY_OUTLET_NAMES_PATTERN =
+  /Yahoo!ニュース|アニメ！アニメ！|コミックナタリー|ナタリー|オリコンニュース|ORICON NEWS|クランクイン！|4Gamer\.net|KAI-YOU|ファミ通|PASH! PLUS|ENCOUNT|マイナビニュース|ライブドアニュース|WEBザテレビジョン|アニメハック|au Webポータル|MANTANWEB|ねとらぼ|アニメイトタイムズ/gi;
+
+function sanitizeNewsProse(text: string): string {
+  return text
+    .replace(THIRD_PARTY_OUTLET_NAMES_PATTERN, '')
+    .replace(/https?:\/\/\S+/gi, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function buildRuleBasedAnimeNewsDigest(
+  input: AnimeNewsDigestInput,
+): AnimeNewsDigestCommentary {
+  const topTopic = input.clusteredTopics[0];
+  const topNext = input.nextSeasonWorks[0];
+
+  const leadBits: string[] = [];
+  if (topTopic) {
+    leadBits.push(
+      `今週のアニメ界は「${sanitizeNewsProse(topTopic.representativeHeadline).slice(0, 48)}」をはじめとする${input.clusteredTopics.length}大トピックが話題に。`,
+    );
+  } else {
+    leadBits.push(`${input.asOfDateJst}時点のアニメ最新動向と公式映像を整理しました。`);
+  }
+  if (topNext) {
+    leadBits.push(
+      `さらに${input.nextSeasonLabelJa}新作の期待度1位は『${topNext.nativeTitle}』（期待登録${topNext.popularity.toLocaleString('ja-JP')}人）。最新公式PVとあわせてチェックできます。`,
+    );
+  } else if (input.recentPvs.length > 0) {
+    leadBits.push(`今週解禁された重複なしの最新公式PV ${input.recentPvs.length}本もすぐ再生できます。`);
+  }
+
+  const topics: AnimeNewsDigestTopicCommentary[] = input.clusteredTopics.map((t) => {
+    const cleanAngles = t.factualHeadlines.map(sanitizeNewsProse).filter(Boolean);
+    const headline = cleanAngles[0] || sanitizeNewsProse(t.representativeHeadline);
+    const whatHappened =
+      cleanAngles.length >= 2
+        ? `${cleanAngles[0]}。続報・関連情報として「${cleanAngles[1].slice(0, 68)}」といった動きも報じられています。`
+        : `${headline}。国内外のアニメファンの間で大きな注目を集めています。`;
+    const whyItMatters =
+      t.coverageCount >= 3
+        ? `複数メディア計${t.coverageCount}件で取り上げられた注目度の高いニュースです。放送時期・続編・関連展開の続報にも注目です。`
+        : t.categoryBadge === '新作・制作決定'
+          ? '新企画や続編の初動情報は、放送前に原作や前作シリーズを予習しておく絶好のタイミングです。'
+          : '公式発表や映像解禁のタイミングで振り返っておくと、今後の話題に乗りやすくなります。';
+    return {
+      topicKey: t.topicKey,
+      headline,
+      whatHappened,
+      whyItMatters,
+    };
+  });
+
+  const pvNotes: Record<string, string> = {};
+  for (const pv of input.recentPvs) {
+    const workLabel = pv.matchedTitle ? `『${pv.matchedTitle}』` : '注目アニメ';
+    const isSpecialEdOrOp = /OP|ED|主題歌|ノンクレジット|スペシャル/i.test(pv.title);
+    const isNextTrailer = /2027|放送開始|解禁|ティザー|予告|PV/i.test(pv.title);
+    if (isSpecialEdOrOp) {
+      pvNotes[pv.videoId] = `${workLabel}の主題歌・映像演出をそのまま楽しめる公式映像。音楽と世界観の相性をすぐ体感できます。`;
+    } else if (isNextTrailer) {
+      pvNotes[pv.videoId] = `${workLabel}の最新予告映像。作画テンポや声の雰囲気、新シーズンの空気感をチェックできます。`;
+    } else {
+      pvNotes[pv.videoId] = `${pv.channelTitle}公開の${workLabel}公式映像。記事内プレーヤーからそのまま無料で視聴できます。`;
+    }
+  }
+
+  const nextSeasonNotes: Record<string, string> = {};
+  for (const w of input.nextSeasonWorks) {
+    const bits: string[] = [];
+    if (w.startDateLabel) bits.push(`${w.startDateLabel}放送・配信予定`);
+    if (w.studioName) bits.push(`制作は${w.studioName}`);
+    if (w.sourceLabel) bits.push(w.sourceLabel);
+    const genreText = w.genres.length > 0 ? `${w.genres.slice(0, 2).join('・')}好きに注目の一本。` : '';
+    nextSeasonNotes[w.nativeTitle] =
+      `${bits.length > 0 ? `${bits.join('／')}。` : ''}期待登録${w.popularity.toLocaleString('ja-JP')}人を集める${input.nextSeasonLabelJa}の注目作です。${genreText}`;
+  }
+
+  const analystInsight = topNext
+    ? `今週は大型発表のニュースに加えて、${input.nextSeasonLabelJa}スタートの注目作（1位『${topNext.nativeTitle}』ほか）のPV・公式サイトが出揃いつつあります。続編ものは放送前にPrime VideoやABEMAで前作をさらい、完全新作は公式PVで雰囲気を確かめておくと失敗しにくくなります。`
+    : '今週発表された新作・映像情報と公式PVをまとめてチェックし、気になる作品は放送開始前に配信先や原作を確認しておくのがおすすめです。';
+
+  return {
+    leadParagraph: leadBits.join(''),
+    topics,
+    pvNotes,
+    nextSeasonNotes,
+    analystInsight,
+    riskNote: '放送開始日・配信状況・キャンペーン内容・商品価格は変更される場合があります。最新情報は必ず各公式サイトにてご確認ください。',
+    generatedBy: 'rule-based',
+  };
+}
+
+export async function generateAnimeNewsDigest(
+  input: AnimeNewsDigestInput,
+  options: GeminiEnhanceOptions = {},
+): Promise<AnimeNewsDigestCommentary> {
+  const fallback = buildRuleBasedAnimeNewsDigest(input);
+  const enableAi = options.enableAi ?? true;
+  const apiKey = (options.apiKey ?? process.env.GEMINI_API_KEY ?? '').trim();
+  const model =
+    (options.model ?? process.env.GEMINI_MODEL ?? 'gemini-2.5-flash').trim() || 'gemini-2.5-flash';
+  const fetchImpl = options.fetchImpl ?? fetch;
+  const timeoutMs = options.timeoutMs ?? 45000;
+
+  if (!enableAi || !apiKey) {
+    return fallback;
+  }
+
+  const prompt = [
+    `あなたは日本のアニメ専門Webマガジンの編集長です。${input.asOfDateJst}公開の「今週のアニメ最新ニュース＆${input.nextSeasonLabelJa}新作期待度特集」を執筆してください。`,
+    '【厳守ルール】',
+    '1. 入力JSONに含まれないキャスト名・制作会社・放送日・巻数・数値を絶対に捏造しないこと。',
+    '2. **他社ニュース媒体名やURLを本文に絶対に出さないこと**（Yahoo!ニュース、ナタリー、オリコン、アニメ！アニメ！等の名前・リンクは禁止）。事実のみを完全オリジナルの日本語で要約すること。',
+    '3. 「笑いありミステリーあり」「目を離せません」「色褪せない魅力」「圧巻のクオリティ」などの空虚な宣伝文句を禁止し、何が発表されたか・何が注目かを具体的に書くこと。',
+    '4. 「ベイズ平均」「Zスコア」「API」「スクレイピング」「RSS」などのシステム技術用語を使わないこと。',
+    '5. 必ず以下のJSONスキーマのみを返すこと:',
+    '   {"leadParagraph":"...","topics":[{"topicKey":"...","headline":"...","whatHappened":"...","whyItMatters":"..."}],"pvNotes":{"<videoId>":"..."},"nextSeasonNotes":{"<nativeTitle>":"..."},"analystInsight":"...","riskNote":"..."}',
+    '   - leadParagraph: 95〜165文字（今週最大のニュース＋来期期待1位に直結する導入）',
+    '   - topics: 入力の clusteredTopics と同じ topicKey・同じ順序で全件返すこと',
+    '     - headline: 20〜48文字（媒体名なしの明快な見出し）',
+    '     - whatHappened: 70〜145文字（複数見出しの事実を重複なく統合した要約）',
+    '     - whyItMatters: 45〜100文字（アニメファン目線での注目ポイント・今やるべき予習等）',
+    '   - pvNotes: recentPvs の各 videoId について、30〜75文字で「この映像の見どころ」を具体的に',
+    '   - nextSeasonNotes: nextSeasonWorks の各 nativeTitle について、45〜95文字（開始日・制作会社・原作区分・期待ポイント。入力にない設定は捏造しない）',
+    '   - analystInsight: 100〜175文字（今週の全体傾向とおすすめの追いかけ方）',
+    '   - riskNote: 40〜90文字',
+    '',
+    '【入力データ】',
+    JSON.stringify(input),
+  ].join('\n');
+
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+  try {
+    const res = await fetchImpl(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: {
+          temperature: 0.4,
+          responseMimeType: 'application/json',
+        },
+      }),
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+    if (!res.ok) {
+      console.warn(
+        `[geminiEnhancer] NewsDigest Gemini API returned HTTP ${res.status}; falling back to rule-based.`,
+      );
+      return fallback;
+    }
+    const payload = (await res.json()) as {
+      candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
+    };
+    const rawText = payload.candidates?.[0]?.content?.parts?.[0]?.text;
+    if (!rawText) return fallback;
+    const parsed = JSON.parse(stripJsonFence(rawText)) as Partial<AnimeNewsDigestCommentary>;
+
+    const leadParagraph =
+      typeof parsed.leadParagraph === 'string' && parsed.leadParagraph.trim().length >= 30
+        ? sanitizeNewsProse(parsed.leadParagraph)
+        : fallback.leadParagraph;
+    const analystInsight =
+      typeof parsed.analystInsight === 'string' && parsed.analystInsight.trim().length >= 30
+        ? sanitizeNewsProse(parsed.analystInsight)
+        : fallback.analystInsight;
+    const riskNote =
+      typeof parsed.riskNote === 'string' && parsed.riskNote.trim().length >= 15
+        ? sanitizeNewsProse(parsed.riskNote)
+        : fallback.riskNote;
+
+    const aiTopicByKey = new Map(
+      (Array.isArray(parsed.topics) ? parsed.topics : [])
+        .filter(
+          (t): t is AnimeNewsDigestTopicCommentary =>
+            Boolean(t) &&
+            typeof t.topicKey === 'string' &&
+            typeof t.headline === 'string' &&
+            typeof t.whatHappened === 'string' &&
+            typeof t.whyItMatters === 'string',
+        )
+        .map((t) => [t.topicKey.trim(), t]),
+    );
+
+    const topics: AnimeNewsDigestTopicCommentary[] = fallback.topics.map((fbTopic) => {
+      const hit = aiTopicByKey.get(fbTopic.topicKey);
+      if (!hit) return fbTopic;
+      const headline = sanitizeNewsProse(hit.headline);
+      const whatHappened = sanitizeNewsProse(hit.whatHappened);
+      const whyItMatters = sanitizeNewsProse(hit.whyItMatters);
+      if (headline.length < 10 || whatHappened.length < 25 || whyItMatters.length < 15) {
+        return fbTopic;
+      }
+      return { topicKey: fbTopic.topicKey, headline, whatHappened, whyItMatters };
+    });
+
+    const pvNotes: Record<string, string> = { ...fallback.pvNotes };
+    if (parsed.pvNotes && typeof parsed.pvNotes === 'object') {
+      for (const [vid, note] of Object.entries(parsed.pvNotes)) {
+        const clean = typeof note === 'string' ? sanitizeNewsProse(note) : '';
+        if (vid.trim() && clean.length >= 14 && clean.length <= 130) {
+          pvNotes[vid.trim()] = clean;
+        }
+      }
+    }
+
+    const nextSeasonNotes: Record<string, string> = { ...fallback.nextSeasonNotes };
+    if (parsed.nextSeasonNotes && typeof parsed.nextSeasonNotes === 'object') {
+      for (const [titleKey, note] of Object.entries(parsed.nextSeasonNotes)) {
+        const clean = typeof note === 'string' ? sanitizeNewsProse(note) : '';
+        if (titleKey.trim() && clean.length >= 18 && clean.length <= 150) {
+          nextSeasonNotes[titleKey.trim()] = clean;
+        }
+      }
+    }
+
+    const allText = [
+      leadParagraph,
+      analystInsight,
+      riskNote,
+      ...topics.map((t) => `${t.headline}\n${t.whatHappened}\n${t.whyItMatters}`),
+      ...Object.values(pvNotes),
+      ...Object.values(nextSeasonNotes),
+    ].join('\n');
+    if (containsForbiddenClaims(allText).length > 0) {
+      return fallback;
+    }
+
+    return {
+      leadParagraph,
+      topics,
+      pvNotes,
+      nextSeasonNotes,
+      analystInsight,
+      riskNote,
+      generatedBy: 'gemini',
+      model,
+    };
+  } catch (err) {
+    console.warn(
+      `[geminiEnhancer] NewsDigest Gemini API failed; falling back to rule-based: ${err instanceof Error ? err.message : String(err)}`,
     );
     return fallback;
   }
