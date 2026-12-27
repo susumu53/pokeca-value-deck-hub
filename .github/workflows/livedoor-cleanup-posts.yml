@@ -1,0 +1,114 @@
+name: Livedoor Cleanup Posts
+
+on:
+  workflow_dispatch:
+    inputs:
+      delete_post_ids:
+        description: '削除するLivedoor記事ID（カンマ区切り）'
+        required: true
+        type: string
+      dry_run:
+        description: 'DRY-RUNモード（trueの場合は削除・履歴更新しない）'
+        required: false
+        default: true
+        type: boolean
+      refresh_related_links:
+        description: '削除後にアニメ・ゲーム記事の関連記事リンクを再生成する'
+        required: false
+        default: true
+        type: boolean
+
+concurrency:
+  group: livedoor-auto-publish
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  cleanup-posts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - run: npm ci
+
+      - name: Run Tests & Type Check
+        run: |
+          npm test
+          npm run lint
+
+      - name: Cleanup Livedoor Posts
+        env:
+          LIVEDOOR_ID: ${{ secrets.LIVEDOOR_ID }}
+          LIVEDOOR_API_KEY: ${{ secrets.LIVEDOOR_API_KEY }}
+          LIVEDOOR_BLOG_ID: ${{ secrets.LIVEDOOR_BLOG_ID }}
+          LIVEDOOR_BLOG_URL: ${{ secrets.LIVEDOOR_BLOG_URL }}
+          LIVEDOOR_ATOMPUB_BASE: ${{ secrets.LIVEDOOR_ATOMPUB_BASE }}
+          INPUT_DELETE_POST_IDS: ${{ inputs.delete_post_ids }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          export LIVEDOOR_BLOG_ID="${LIVEDOOR_BLOG_ID:-ranking000-kmxqorh8}"
+          export LIVEDOOR_BLOG_URL="${LIVEDOOR_BLOG_URL:-https://pokmon.doorblog.jp/}"
+          export LIVEDOOR_ATOMPUB_BASE="${LIVEDOOR_ATOMPUB_BASE:-https://livedoor.blogcms.jp/atompub}"
+
+          ARGS=("--delete-ids=${INPUT_DELETE_POST_IDS}")
+          if [ "$INPUT_DRY_RUN" = "true" ]; then
+            ARGS+=("--dry-run")
+          fi
+          npx tsx scripts/cleanup-posts.ts "${ARGS[@]}"
+
+      - name: Refresh Related Article Links on Kept Anime/Game Posts
+        if: ${{ !inputs.dry_run && inputs.refresh_related_links }}
+        env:
+          LIVEDOOR_ID: ${{ secrets.LIVEDOOR_ID }}
+          LIVEDOOR_API_KEY: ${{ secrets.LIVEDOOR_API_KEY }}
+          LIVEDOOR_BLOG_ID: ${{ secrets.LIVEDOOR_BLOG_ID }}
+          LIVEDOOR_BLOG_URL: ${{ secrets.LIVEDOOR_BLOG_URL }}
+          LIVEDOOR_ATOMPUB_BASE: ${{ secrets.LIVEDOOR_ATOMPUB_BASE }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
+          AMAZON_ASSOCIATE_TAG: ${{ secrets.AMAZON_ASSOCIATE_TAG }}
+          NEXT_PUBLIC_AMAZON_ASSOCIATE_TAG: ${{ secrets.NEXT_PUBLIC_AMAZON_ASSOCIATE_TAG }}
+          VALUECOMMERCE_SID: ${{ secrets.VALUECOMMERCE_SID }}
+          VALUECOMMERCE_PID: ${{ secrets.VALUECOMMERCE_PID }}
+          RAKUTEN_APP_ID: ${{ secrets.RAKUTEN_APP_ID }}
+          RAKUTEN_AFFILIATE_ID: ${{ secrets.RAKUTEN_AFFILIATE_ID }}
+          MOSHIMO_AMAZON_A_ID: ${{ secrets.MOSHIMO_AMAZON_A_ID }}
+          MOSHIMO_RAKUTEN_A_ID: ${{ secrets.MOSHIMO_RAKUTEN_A_ID }}
+          MOSHIMO_YAHOO_A_ID: ${{ secrets.MOSHIMO_YAHOO_A_ID }}
+          AFFILIATE_BUYBACK_TORETOKU_URL: ${{ secrets.AFFILIATE_BUYBACK_TORETOKU_URL }}
+          AFFILIATE_BUYBACK_MOETAKU_URL: ${{ secrets.AFFILIATE_BUYBACK_MOETAKU_URL }}
+          AFFILIATE_BUYBACK_BOOKOFF_URL: ${{ secrets.AFFILIATE_BUYBACK_BOOKOFF_URL }}
+          AFFILIATE_BUYBACK_SURUGAYA_URL: ${{ secrets.AFFILIATE_BUYBACK_SURUGAYA_URL }}
+          AFFILIATE_BUYBACK_YUYUTEI_URL: ${{ secrets.AFFILIATE_BUYBACK_YUYUTEI_URL }}
+          AFFILIATE_SHOP_CARDBELL_URL: ${{ secrets.AFFILIATE_SHOP_CARDBELL_URL }}
+          AFFILIATE_VOD_DMMTV_URL: ${{ secrets.AFFILIATE_VOD_DMMTV_URL }}
+          AFFILIATE_VOD_UNEXT_URL: ${{ secrets.AFFILIATE_VOD_UNEXT_URL }}
+          AFFILIATE_VOD_DANIME_URL: ${{ secrets.AFFILIATE_VOD_DANIME_URL }}
+          AFFILIATE_VOD_PRIME_URL: ${{ secrets.AFFILIATE_VOD_PRIME_URL }}
+        run: |
+          export LIVEDOOR_BLOG_ID="${LIVEDOOR_BLOG_ID:-ranking000-kmxqorh8}"
+          export LIVEDOOR_BLOG_URL="${LIVEDOOR_BLOG_URL:-https://pokmon.doorblog.jp/}"
+          export LIVEDOOR_ATOMPUB_BASE="${LIVEDOOR_ATOMPUB_BASE:-https://livedoor.blogcms.jp/atompub}"
+          export GEMINI_MODEL="${GEMINI_MODEL:-gemini-2.5-flash}"
+          npx tsx scripts/backfill-thumbnails.ts --only-media
+
+      - name: Commit Updated Publish History
+        if: ${{ !inputs.dry_run }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/publish-history.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: cleanup duplicate and draft livedoor posts"
+            git pull --rebase origin main
+            git push
+          else
+            echo "No publish history changes to commit."
+          fi

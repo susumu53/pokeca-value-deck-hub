@@ -66,6 +66,26 @@ export function appendPublishRecord(
   };
 }
 
+export function removePublishRecordsByPostIds(
+  history: PublishHistory,
+  postIds: Iterable<string>,
+): { history: PublishHistory; removedCount: number } {
+  const normalizedIds = new Set<string>();
+  for (const id of postIds) {
+    const trimmed = id.trim();
+    if (trimmed) {
+      normalizedIds.add(trimmed);
+    }
+  }
+  const remaining = history.records.filter(
+    (record) => !normalizedIds.has(record.postId),
+  );
+  return {
+    history: { records: remaining },
+    removedCount: history.records.length - remaining.length,
+  };
+}
+
 export function selectNextCardForValuation(
   profiles: CardFinancialProfile[],
   history: PublishHistory,

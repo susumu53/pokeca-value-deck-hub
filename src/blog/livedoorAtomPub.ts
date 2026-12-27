@@ -127,6 +127,12 @@ export interface PublishLivedoorResult {
   publishMode: 'publish' | 'draft';
 }
 
+export interface DeleteLivedoorResult {
+  postId: string;
+  deleted: boolean;
+  alreadyGone: boolean;
+}
+
 export class LivedoorAtomPubClient {
   public readonly blogId: string;
   public readonly blogUrl: string;
@@ -305,6 +311,41 @@ export class LivedoorAtomPubClient {
       postId: parsed.postId,
       postUrl: parsed.postUrl,
       publishMode: input.publish ? 'publish' : 'draft',
+    };
+  }
+
+  public async deleteArticle(postId: string): Promise<DeleteLivedoorResult> {
+    const res = await this.fetchImpl(
+      `${this.getArticleEndpoint()}/${encodeURIComponent(postId)}`,
+      {
+        method: 'DELETE',
+        headers: {
+          Authorization: this.getAuthHeader(),
+          'User-Agent': 'PokecaAssetResearchBlog/1.0',
+        },
+        signal: AbortSignal.timeout(this.timeoutMs),
+      },
+    );
+
+    if (res.status === 404 || res.status === 410) {
+      return {
+        postId,
+        deleted: false,
+        alreadyGone: true,
+      };
+    }
+
+    if (!res.ok) {
+      const responseText = await res.text();
+      throw new Error(
+        `Livedoor AtomPub 削除エラー (${res.status} ${res.statusText}): ${responseText.slice(0, 240)}`,
+      );
+    }
+
+    return {
+      postId,
+      deleted: true,
+      alreadyGone: false,
     };
   }
 }

@@ -148,4 +148,76 @@ describe('livedoorAtomPub', () => {
     const url = await client.uploadImage(Uint8Array.from([137, 80, 78, 71]), 'image/png');
     expect(url).toBe('https://livedoor.blogimg.jp/ranking000-kmxqorh8/imgs/a/b/ab123456.png');
   });
+
+  it('deletes article via AtomPub DELETE with Basic Auth and handles 200/204, 404, and 4xx/5xx', async () => {
+    const requests: { url: string; method: string; auth: string | null }[] = [];
+
+    const okFetch: typeof fetch = async (input, init) => {
+      const headers = new Headers(init?.headers);
+      requests.push({
+        url: String(input),
+        method: init?.method ?? 'GET',
+        auth: headers.get('Authorization'),
+      });
+      return new Response(null, { status: 204 });
+    };
+
+    const okClient = new LivedoorAtomPubClient({
+      livedoorId: 'my_ld_id',
+      apiKey: 'my_api_key',
+      blogId: 'ranking000-kmxqorh8',
+      blogUrl: 'https://pokmon.doorblog.jp/',
+      fetchImpl: okFetch,
+    });
+
+    const delResult = await okClient.deleteArticle('18519211');
+    expect(delResult).toEqual({
+      postId: '18519211',
+      deleted: true,
+      alreadyGone: false,
+    });
+    expect(requests[0]).toEqual({
+      url: 'https://livedoor.blogcms.jp/atompub/ranking000-kmxqorh8/article/18519211',
+      method: 'DELETE',
+      auth: `Basic ${Buffer.from('my_ld_id:my_api_key', 'utf8').toString('base64')}`,
+    });
+
+    const ok200Client = new LivedoorAtomPubClient({
+      livedoorId: 'my_ld_id',
+      apiKey: 'my_api_key',
+      fetchImpl: async () => new Response('', { status: 200 }),
+    });
+    expect(await ok200Client.deleteArticle('18519211')).toEqual({
+      postId: '18519211',
+      deleted: true,
+      alreadyGone: false,
+    });
+
+    const notFoundClient = new LivedoorAtomPubClient({
+      livedoorId: 'my_ld_id',
+      apiKey: 'my_api_key',
+      fetchImpl: async () => new Response('Not Found', { status: 404 }),
+    });
+    expect(await notFoundClient.deleteArticle('18519211')).toEqual({
+      postId: '18519211',
+      deleted: false,
+      alreadyGone: true,
+    });
+
+    const errorClient = new LivedoorAtomPubClient({
+      livedoorId: 'bad',
+      apiKey: 'bad',
+      fetchImpl: async () =>
+        new Response('Unauthorized', { status: 401, statusText: 'Unauthorized' }),
+    });
+    await expect(errorClient.deleteArticle('18519211')).rejects.toThrow(/401/);
+
+    const serverErrorClient = new LivedoorAtomPubClient({
+      livedoorId: 'my_ld_id',
+      apiKey: 'my_api_key',
+      fetchImpl: async () =>
+        new Response('Server Error', { status: 500, statusText: 'Internal Server Error' }),
+    });
+    await expect(serverErrorClient.deleteArticle('18519211')).rejects.toThrow(/500/);
+  });
 });
