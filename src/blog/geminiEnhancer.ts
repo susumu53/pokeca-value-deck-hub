@@ -377,6 +377,16 @@ export function buildRuleBasedCommentary(context: EditorialContext): EditorialCo
       analystInsight =
         'どちらが強いかを語るときは「どのルール・どの媒体で比べるか」を揃えるのが最大のコツ。ルールごとの勝敗差を見比べることで、各キャラクターの本来の持ち味がよりくっきり浮かび上がります。';
       break;
+    case 'anime-beauty-character':
+      leadParagraph = `${context.headline}。ビジュアル・作画演出の美しさに加え、性格のギャップや作中での輝きまで丁寧にまとめました。${highlightText}`;
+      analystInsight =
+        '本当に印象に残る美人キャラクターほど、整った造形だけでなく内面の強さやふと見せる素顔のギャップが心に残ります。気になった作品はPrime Videoや原作で名シーンもぜひチェックしてみてください。';
+      break;
+    case 'anime-beauty-ranking':
+      leadParagraph = `${context.headline}。造形美・衣装デザイン・性格のギャップ・作品人気など、多彩な魅力から編集部が厳選したピックアップ特集です。${highlightText}`;
+      analystInsight =
+        '同じ「美人アニメキャラ」でも、和装の気品・透明感・大人の色気・ギャップ萌えと魅力の方向性は千差万別。次の推しキャラや気になる作品を見つけるきっかけにしてみてください。';
+      break;
     case 'anime-morning-digest':
       leadParagraph = `${context.asOfDateJst}にチェックしたい注目アニメを1作品ずつピックアップ。無料で観られる公式PV映像や放送スケジュールも一緒にまとめました。${highlightText}`;
       analystInsight =

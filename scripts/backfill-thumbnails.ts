@@ -32,6 +32,8 @@ const MEDIA_TYPES: ReadonlySet<BlogArticleType> = new Set<AnimeGameArticleType>(
   'anime-strongest-character',
   'anime-strongest-ranking',
   'anime-strongest-matchup',
+  'anime-beauty-character',
+  'anime-beauty-ranking',
   'anime-morning-digest',
   'anime-composite-ranking',
   'anime-vod-broadcast-guide',

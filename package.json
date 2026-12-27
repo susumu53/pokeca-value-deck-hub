@@ -31,7 +31,8 @@
     "blog:morning": "tsx scripts/blog-publish.ts --slot=morning",
     "blog:evening": "tsx scripts/blog-publish.ts --slot=evening",
     "blog:menu": "tsx scripts/build-livedoor-menu.ts",
-    "blog:auto": "tsx scripts/blog-publish.ts --sync --slot=auto"
+    "blog:auto": "tsx scripts/blog-publish.ts --sync --slot=auto",
+    "character:add": "tsx scripts/add-character.ts"
   },
   "devDependencies": {
     "@types/node": "^22.13.0",

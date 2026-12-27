@@ -83,6 +83,18 @@ export function resolvePokecaRotationType(
   }
 }
 
+export function resolveStrongestWeeklyType(dateJst: string): BlogArticleType {
+  const week = getIsoWeekNumber(dateJst);
+  if (week % 4 === 0) return 'anime-strongest-ranking';
+  if (week % 4 === 2) return 'anime-strongest-matchup';
+  return 'anime-strongest-character';
+}
+
+export function resolveBeautyWeeklyType(dateJst: string): BlogArticleType {
+  const week = getIsoWeekNumber(dateJst);
+  return week % 4 === 0 ? 'anime-beauty-ranking' : 'anime-beauty-character';
+}
+
 export function resolveScheduledArticleType(
   dateJst: string,
   slot: 'morning' | 'evening',
@@ -90,16 +102,16 @@ export function resolveScheduledArticleType(
   const day = parseUtcDateFromJstString(dateJst).getUTCDay();
   if (slot === 'morning') {
     switch (day) {
-      case 1: // Mon — 最強アニメキャラ徹底解剖（16体ローテ）
-        return 'anime-strongest-character';
+      case 1: // Mon — 注目アニメ1作品深掘り特集（今まで通り）
+        return 'anime-work-spotlight';
       case 2: // Tue — 週1回の独自ランキング
         return 'anime-composite-ranking';
-      case 3: // Wed — 最強アニメキャラランキング＆評価軸徹底比較（6テーマローテ）
-        return 'anime-strongest-ranking';
+      case 3: // Wed — 最強アニメキャラ考察（週1回：キャラ/ランキング/対決を週替わり）
+        return resolveStrongestWeeklyType(dateJst);
       case 4: // Thu — 作品別ビジュアル＆配信・放送ガイド
         return 'anime-vod-broadcast-guide';
-      case 5: // Fri — 最強ドリームマッチ相性検証（12対決ローテ）
-        return 'anime-strongest-matchup';
+      case 5: // Fri — 美人アニメキャラ特集（週1回：個別特集/厳選まとめを週替わり）
+        return resolveBeautyWeeklyType(dateJst);
       case 6: // Sat — 週末アニメ作品特集＆公式PVまとめ
         return 'anime-morning-digest';
       case 0: // Sun

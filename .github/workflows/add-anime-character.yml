@@ -1,0 +1,134 @@
+name: Add Anime Character (Strongest / Beauty)
+
+on:
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: '追加先カテゴリ (strongest=最強アニメキャラ / beauty=美人アニメキャラ)'
+        required: true
+        type: choice
+        options:
+          - strongest
+          - beauty
+      id:
+        description: 'キャラID（半角英数字とハイフンのみ 例: saitama-rival）'
+        required: true
+        type: string
+      name:
+        description: 'キャラ名（例: 坂田銀時 / レム）'
+        required: true
+        type: string
+      reading:
+        description: 'よみがな（任意）'
+        required: false
+        default: ''
+        type: string
+      work_title:
+        description: '作品名（例: 銀魂 / Re:ゼロから始める異世界生活）'
+        required: true
+        type: string
+      archetype_or_beauty_type:
+        description: '系統（最強=強さの系統 / 美人=クールビューティー等）'
+        required: false
+        default: ''
+        type: string
+      dimension_level:
+        description: '最強キャラのみ: 次元レベル (1〜5)'
+        required: false
+        default: '3'
+        type: choice
+        options:
+          - '1'
+          - '2'
+          - '3'
+          - '4'
+          - '5'
+      summary:
+        description: 'キャラ紹介文（1〜2行）'
+        required: false
+        default: ''
+        type: string
+      abilities_or_tags:
+        description: '最強=能力（技1:説明|技2:説明） / 美人=タグ（カンマ区切り）'
+        required: false
+        default: ''
+        type: string
+      weaknesses_or_visual:
+        description: '最強=弱点（|区切り） / 美人=ビジュアルの魅力'
+        required: false
+        default: ''
+        type: string
+      topic_or_personality:
+        description: '最強=2025〜2026最新トピック / 美人=性格・ギャップ'
+        required: false
+        default: ''
+        type: string
+
+concurrency:
+  group: livedoor-auto-publish
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  add-character:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - run: npm ci
+
+      - name: Append Character to Registry JSON
+        env:
+          KIND: ${{ inputs.kind }}
+          CHAR_ID: ${{ inputs.id }}
+          CHAR_NAME: ${{ inputs.name }}
+          CHAR_READING: ${{ inputs.reading }}
+          WORK_TITLE: ${{ inputs.work_title }}
+          TYPE_LABEL: ${{ inputs.archetype_or_beauty_type }}
+          DIM_LEVEL: ${{ inputs.dimension_level }}
+          SUMMARY: ${{ inputs.summary }}
+          ABILITIES_OR_TAGS: ${{ inputs.abilities_or_tags }}
+          WEAKNESSES_OR_VISUAL: ${{ inputs.weaknesses_or_visual }}
+          TOPIC_OR_PERSONALITY: ${{ inputs.topic_or_personality }}
+        run: |
+          ARGS=("--kind=${KIND}" "--id=${CHAR_ID}" "--name=${CHAR_NAME}" "--work=${WORK_TITLE}")
+          if [ -n "$CHAR_READING" ]; then ARGS+=("--reading=${CHAR_READING}"); fi
+          if [ -n "$SUMMARY" ]; then ARGS+=("--summary=${SUMMARY}"); fi
+          if [ "$KIND" = "strongest" ]; then
+            ARGS+=("--level=${DIM_LEVEL}")
+            if [ -n "$TYPE_LABEL" ]; then ARGS+=("--archetype=${TYPE_LABEL}"); fi
+            if [ -n "$ABILITIES_OR_TAGS" ]; then ARGS+=("--abilities=${ABILITIES_OR_TAGS}"); fi
+            if [ -n "$WEAKNESSES_OR_VISUAL" ]; then ARGS+=("--weaknesses=${WEAKNESSES_OR_VISUAL}"); fi
+            if [ -n "$TOPIC_OR_PERSONALITY" ]; then ARGS+=("--topic=${TOPIC_OR_PERSONALITY}"); fi
+          else
+            if [ -n "$TYPE_LABEL" ]; then ARGS+=("--beauty-type=${TYPE_LABEL}"); fi
+            if [ -n "$ABILITIES_OR_TAGS" ]; then ARGS+=("--tags=${ABILITIES_OR_TAGS}"); fi
+            if [ -n "$WEAKNESSES_OR_VISUAL" ]; then ARGS+=("--visual=${WEAKNESSES_OR_VISUAL}"); fi
+            if [ -n "$TOPIC_OR_PERSONALITY" ]; then ARGS+=("--personality=${TOPIC_OR_PERSONALITY}"); fi
+          fi
+          npx tsx scripts/add-character.ts "${ARGS[@]}"
+
+      - name: Run Tests & Type Check
+        run: |
+          npm test
+          npm run lint
+
+      - name: Commit & Push Updated Character Registry
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/strongest-anime-characters.json data/beauty-anime-characters.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: add anime character (${{ inputs.kind }}/${{ inputs.id }})"
+            git pull --rebase origin main
+            git push
+          else
+            echo "No registry changes to commit."
+          fi

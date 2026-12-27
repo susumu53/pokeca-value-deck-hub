@@ -9,13 +9,13 @@ import {
 } from '@/data/strongestAnimeCharacters';
 
 describe('strongest anime character knowledge base and article generators', () => {
-  it('contains 16 valid characters, 6 ranking themes, and 12 matchups with valid cross-references', () => {
-    expect(STRONGEST_ANIME_CHARACTERS).toHaveLength(16);
+  it('contains at least 16 valid characters, 6 ranking themes, and 12 matchups with valid cross-references', () => {
+    expect(STRONGEST_ANIME_CHARACTERS.length).toBeGreaterThanOrEqual(16);
     expect(STRONGEST_RANKING_THEMES).toHaveLength(6);
-    expect(STRONGEST_DREAM_MATCHUPS).toHaveLength(12);
+    expect(STRONGEST_DREAM_MATCHUPS.length).toBeGreaterThanOrEqual(12);
 
     const charIds = new Set(STRONGEST_ANIME_CHARACTERS.map((c) => c.id));
-    expect(charIds.size).toBe(16);
+    expect(charIds.size).toBe(STRONGEST_ANIME_CHARACTERS.length);
 
     for (const theme of STRONGEST_RANKING_THEMES) {
       expect(theme.featuredCharacterIds.length).toBeGreaterThanOrEqual(8);

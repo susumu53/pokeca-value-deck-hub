@@ -55,9 +55,16 @@ import {
   renderStrongestRankingShowcase,
 } from '@/blog/strongestAnimeTemplates';
 import {
+  renderBeautyCharacterDeepDive,
+  renderBeautyRankingShowcase,
+} from '@/blog/beautyAnimeTemplates';
+import {
+  BEAUTY_RANKING_THEMES,
+  loadBeautyCharacterRegistry,
+} from '@/data/beautyAnimeCharacters';
+import {
   getStrongestCharacterById,
-  STRONGEST_ANIME_CHARACTERS,
-  STRONGEST_DREAM_MATCHUPS,
+  loadStrongestCharacterRegistry,
   STRONGEST_RANKING_THEMES,
 } from '@/data/strongestAnimeCharacters';
 import {
@@ -301,6 +308,8 @@ const CATEGORY_MAP: Record<AnimeGameArticleType, string> = {
   'anime-strongest-character': '最強アニメキャラ考察',
   'anime-strongest-ranking': '最強アニメキャラ考察',
   'anime-strongest-matchup': '最強アニメキャラ考察',
+  'anime-beauty-character': '美人アニメキャラ特集',
+  'anime-beauty-ranking': '美人アニメキャラ特集',
   'anime-morning-digest': 'アニメ最新ニュース',
   'anime-composite-ranking': '今期アニメランキング',
   'anime-vod-broadcast-guide': 'アニメ配信・放送ガイド',
@@ -1433,9 +1442,10 @@ export async function generateAnimeGameArticle(params: {
   } else if (articleType === 'anime-strongest-character') {
     isMinimalRankingLayout = true;
     accentHex = '#6366f1';
+    const strongestReg = loadStrongestCharacterRegistry();
     const hist: PublishHistory = params.history ?? readPublishHistory();
     const picked = selectNextByArticleTypeKey(
-      STRONGEST_ANIME_CHARACTERS.map((c) => ({ ...c, label: `${c.name} ${c.workTitle}` })),
+      strongestReg.characters.map((c) => ({ ...c, label: `${c.name} ${c.workTitle}` })),
       hist,
       'anime-strongest-character',
       params.targetAnime,
@@ -1455,7 +1465,7 @@ export async function generateAnimeGameArticle(params: {
       ? makeAnimeProductEyecatch(matchedProduct)
       : findFirstRankingAnimeEyecatch();
     const matchedPv = resolveOfficialPvForWork(picked.workSearchKeyword, workNorm, new Set<string>());
-    const relatedChars = STRONGEST_ANIME_CHARACTERS.filter(
+    const relatedChars = strongestReg.characters.filter(
       (c) => c.id !== picked.id && c.dimensionLevel === picked.dimensionLevel,
     ).slice(0, 3);
 
@@ -1510,6 +1520,7 @@ export async function generateAnimeGameArticle(params: {
   } else if (articleType === 'anime-strongest-ranking') {
     isMinimalRankingLayout = true;
     accentHex = '#f59e0b';
+    const strongestReg = loadStrongestCharacterRegistry();
     const hist: PublishHistory = params.history ?? readPublishHistory();
     const pickedTheme = selectNextByArticleTypeKey(
       STRONGEST_RANKING_THEMES.map((t) => ({ ...t, label: `${t.titlePrefix} ${t.seoSubtitle}` })),
@@ -1519,7 +1530,7 @@ export async function generateAnimeGameArticle(params: {
     );
     targetAnimeKey = pickedTheme.id;
     const featuredChars = pickedTheme.featuredCharacterIds
-      .map((id) => getStrongestCharacterById(id))
+      .map((id) => getStrongestCharacterById(id, strongestReg.characters))
       .filter((c): c is NonNullable<typeof c> => Boolean(c));
     featuredEyecatch = findFirstRankingAnimeEyecatch();
 
@@ -1571,16 +1582,21 @@ export async function generateAnimeGameArticle(params: {
   } else if (articleType === 'anime-strongest-matchup') {
     isMinimalRankingLayout = true;
     accentHex = '#e11d48';
+    const strongestReg = loadStrongestCharacterRegistry();
     const hist: PublishHistory = params.history ?? readPublishHistory();
     const pickedMatch = selectNextByArticleTypeKey(
-      STRONGEST_DREAM_MATCHUPS.map((m) => ({ ...m, label: `${m.matchTitle} ${m.tagline}` })),
+      strongestReg.matchups.map((m) => ({ ...m, label: `${m.matchTitle} ${m.tagline}` })),
       hist,
       'anime-strongest-matchup',
       params.targetAnime,
     );
     targetAnimeKey = pickedMatch.id;
-    const leftChar = getStrongestCharacterById(pickedMatch.leftId) ?? STRONGEST_ANIME_CHARACTERS[0];
-    const rightChar = getStrongestCharacterById(pickedMatch.rightId) ?? STRONGEST_ANIME_CHARACTERS[1];
+    const leftChar =
+      getStrongestCharacterById(pickedMatch.leftId, strongestReg.characters) ??
+      strongestReg.characters[0];
+    const rightChar =
+      getStrongestCharacterById(pickedMatch.rightId, strongestReg.characters) ??
+      strongestReg.characters[1];
     const usedIds = new Set<string>();
     const leftPv = resolveOfficialPvForWork(
       leftChar.workSearchKeyword,
@@ -1630,6 +1646,134 @@ export async function generateAnimeGameArticle(params: {
     sourceNotes = [
       '参照データ: みんなのランキング / Ranker / 全ジャンル主人公最強議論スレ / VS Battles Wiki（各評価軸の公開比較ルール）',
       '※クロスオーバー対決の結論は採用ルール・対象媒体（TVアニメ版／原作最終盤）によって変動する非公式考察です。',
+      imageAttrNote,
+    ];
+  } else if (articleType === 'anime-beauty-character') {
+    isMinimalRankingLayout = true;
+    accentHex = '#ec4899';
+    const beautyReg = loadBeautyCharacterRegistry();
+    const hist: PublishHistory = params.history ?? readPublishHistory();
+    const picked = selectNextByArticleTypeKey(
+      beautyReg.characters.map((c) => ({ ...c, label: `${c.name} ${c.workTitle}` })),
+      hist,
+      'anime-beauty-character',
+      params.targetAnime,
+    );
+    targetAnimeKey = picked.id;
+    const workNorm = normalizeAnimeTitle(picked.workSearchKeyword);
+    const matchedProduct =
+      Object.entries(bundle.mediaCommerce?.workGalleries ?? {}).find(([k]) => {
+        const kn = normalizeAnimeTitle(k);
+        return kn && workNorm && (kn.includes(workNorm) || workNorm.includes(kn));
+      })?.[1]?.[0] ??
+      animeCommerce.find((p) => {
+        const pn = normalizeAnimeTitle(p.title);
+        return pn && workNorm && pn.includes(workNorm.slice(0, 4));
+      });
+    featuredEyecatch = matchedProduct
+      ? makeAnimeProductEyecatch(matchedProduct)
+      : findFirstRankingAnimeEyecatch();
+    const matchedPv = resolveOfficialPvForWork(picked.workSearchKeyword, workNorm, new Set<string>());
+    const relatedChars = beautyReg.characters
+      .filter((c) => c.id !== picked.id && c.beautyType === picked.beautyType)
+      .slice(0, 3);
+
+    title = `【美人アニメキャラ】${picked.name}の魅力徹底解説｜造形美・ギャップ＆『${picked.workTitle}』視聴ガイド`;
+    keywords = [picked.name, picked.workTitle, '美人アニメキャラ', picked.beautyType, '人気ヒロイン'];
+    heroTitle = `『${picked.name}』魅力徹底特集`;
+    heroSubtitle = `${picked.workTitle}｜${picked.beautyType}・${picked.charmTags.slice(0, 3).join('／')}`;
+    summaryPoints = [
+      `魅力タイプ：${picked.beautyType}`,
+      picked.overviewSummary,
+      `こんな人に刺さる：${picked.recommendedFor}`,
+    ];
+    commentary = await runMediaCommentary({
+      headline: title,
+      highlights: summaryPoints,
+      featuredItems: [
+        {
+          key: picked.id,
+          title: picked.name,
+          meta: `${picked.beautyType} / ${picked.workTitle}`,
+          description: picked.overviewSummary,
+        },
+      ],
+    });
+    sectionsHtml = [
+      renderBeautyCharacterDeepDive(picked, affiliateConfig, {
+        coverImageUrl: matchedProduct?.imageUrl ?? null,
+        coverYahooUrl: matchedProduct?.yahooUrl ?? null,
+        pv: matchedPv,
+        relatedCharacters: relatedChars,
+      }),
+    ];
+    faqItems = [
+      {
+        question: `${picked.name}の魅力や特徴は何ですか？`,
+        answer: `${picked.beautyType}系として、${picked.visualHighlights} さらに、${picked.personalityAndGap}`,
+      },
+      {
+        question: `${picked.name}が登場する『${picked.workTitle}』はどこで見れますか？`,
+        answer: '記事内のAmazon Prime Videoボタンや原作・グッズ検索リンクから最新の配信・商品情報をご確認いただけます。',
+      },
+    ];
+    sourceNotes = [
+      '※本記事は作画美・キャラクター造形・ギャップなどをもとに編集部が独自に紹介する非公式ファン特集です（特定の投票順位ランキングではありません）。',
+      imageAttrNote,
+    ];
+  } else if (articleType === 'anime-beauty-ranking') {
+    isMinimalRankingLayout = true;
+    accentHex = '#ec4899';
+    const beautyReg = loadBeautyCharacterRegistry();
+    const hist: PublishHistory = params.history ?? readPublishHistory();
+    const pickedTheme = selectNextByArticleTypeKey(
+      BEAUTY_RANKING_THEMES.map((t) => ({ ...t, label: `${t.titlePrefix} ${t.seoSubtitle}` })),
+      hist,
+      'anime-beauty-ranking',
+      params.targetAnime,
+    );
+    targetAnimeKey = pickedTheme.id;
+    const featuredChars = pickedTheme.featuredCharacterIds
+      .map((id) => beautyReg.characters.find((c) => c.id === id))
+      .filter((c): c is NonNullable<typeof c> => Boolean(c));
+    featuredEyecatch = findFirstRankingAnimeEyecatch();
+
+    title = `${pickedTheme.titlePrefix}｜${pickedTheme.seoSubtitle}`;
+    keywords = ['美人アニメキャラ', 'アニメヒロイン', 'おすすめアニメ', '作画美', 'ギャップ'];
+    heroTitle = pickedTheme.heroTitle;
+    heroSubtitle = pickedTheme.heroSubtitle;
+    summaryPoints = [
+      pickedTheme.leadAngle,
+      `魅力タイプ別に厳選${featuredChars.length}キャラを紹介`,
+    ];
+    commentary = {
+      ...buildRuleBasedCommentary({
+        articleType,
+        asOfDateJst,
+        headline: title,
+        metricsSummary: { animeCount: featuredChars.length },
+        highlights: summaryPoints,
+        riskFactors: defaultRiskFactors,
+        domain: 'anime',
+      }),
+      leadParagraph: pickedTheme.leadAngle,
+    };
+    sectionsHtml = [
+      renderBeautyRankingShowcase(pickedTheme, featuredChars, affiliateConfig),
+    ];
+    faqItems = [
+      {
+        question: '美人アニメキャラ特集の選出基準は何ですか？',
+        answer:
+          'ビジュアル・衣装デザイン・作画演出の美しさ、性格のギャップ、作品内での存在感を軸にした編集部ピックアップです（捏造された投票数値は使用していません）。',
+      },
+      {
+        question: '紹介されたキャラクターの作品はどこで見れますか？',
+        answer: '各キャラクターカードのAmazon Prime Videoボタンや原作・グッズ検索リンクからすぐにご確認いただけます。',
+      },
+    ];
+    sourceNotes = [
+      '※本記事は編集部が独自に選定した美人アニメキャラ特集です。公式の配信状況や関連グッズ情報は各リンク先でご確認ください。',
       imageAttrNote,
     ];
   } else if (articleType === 'anime-morning-digest') {
