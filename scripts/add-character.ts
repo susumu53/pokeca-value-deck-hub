@@ -2,6 +2,7 @@ import { getArgValue } from '@/blog/envLoader';
 import {
   addBeautyCharacterToFile,
   BeautyCharacterProfile,
+  createDefaultPageantEvaluation,
 } from '@/data/beautyAnimeCharacters';
 import {
   addStrongestCharacterToFile,
@@ -136,6 +137,29 @@ function main(): void {
     .filter(Boolean)
     .slice(0, 4);
 
+  const defaultEv = createDefaultPageantEvaluation(workTitle, beautyType);
+  const scoresArg = getArgValue(args, '--scores=')?.trim();
+  if (scoresArg) {
+    const nums = scoresArg
+      .split(/[,、\s]+/)
+      .map((s) => Number(s.trim()))
+      .filter((n) => Number.isFinite(n));
+    if (nums.length !== 5) {
+      console.error('❌ --scores は「知性,感性,人間性,内面,自信」の5つの数値（0〜20）で指定してください。');
+      process.exit(1);
+    }
+    const clamp = (n: number) => Math.max(0, Math.min(20, Math.round(n)));
+    defaultEv.intellect.score = clamp(nums[0]);
+    defaultEv.sensibility.score = clamp(nums[1]);
+    defaultEv.humanity.score = clamp(nums[2]);
+    defaultEv.innerBeauty.score = clamp(nums[3]);
+    defaultEv.confidence.score = clamp(nums[4]);
+  }
+  const judgeVerdictArg = getArgValue(args, '--judge-verdict=')?.trim();
+  if (judgeVerdictArg) defaultEv.judgeVerdict = judgeVerdictArg;
+  const improvementArg = getArgValue(args, '--improvement=')?.trim();
+  if (improvementArg) defaultEv.improvementPoint = improvementArg;
+
   const entry: BeautyCharacterProfile = {
     id,
     name,
@@ -164,6 +188,7 @@ function main(): void {
       getArgValue(args, '--summary=') ??
       `『${workTitle}』を代表する${beautyType}キャラクター。ビジュアルと内面の魅力を両立した人気ヒロインです。`
     ).trim(),
+    pageantEvaluation: defaultEv,
   };
 
   if (isDryRun) {

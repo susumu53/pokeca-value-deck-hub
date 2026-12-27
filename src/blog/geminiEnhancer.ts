@@ -378,14 +378,14 @@ export function buildRuleBasedCommentary(context: EditorialContext): EditorialCo
         'どちらが強いかを語るときは「どのルール・どの媒体で比べるか」を揃えるのが最大のコツ。ルールごとの勝敗差を見比べることで、各キャラクターの本来の持ち味がよりくっきり浮かび上がります。';
       break;
     case 'anime-beauty-character':
-      leadParagraph = `${context.headline}。ビジュアル・作画演出の美しさに加え、性格のギャップや作中での輝きまで丁寧にまとめました。${highlightText}`;
+      leadParagraph = `${context.headline}。単なる外見の好みではなく、現実のミス・ユニバース・ジャパンが掲げる5大審査要素（知性・感性・人間性・内面・自信）を参考に、各20点・計100点満点で強みと課題を徹底批評します。${highlightText}`;
       analystInsight =
-        '本当に印象に残る美人キャラクターほど、整った造形だけでなく内面の強さやふと見せる素顔のギャップが心に残ります。気になった作品はPrime Videoや原作で名シーンもぜひチェックしてみてください。';
+        '現実の国際大会基準でアニメキャラを見直すと、見た目の華やかさ以上に「言語化力・思いやり・逆境での気品・自己表現」の差がくっきり浮き彫りになります。推しキャラの伸びしろも含めて楽しんでみてください。';
       break;
     case 'anime-beauty-ranking':
-      leadParagraph = `${context.headline}。造形美・衣装デザイン・性格のギャップ・作品人気など、多彩な魅力から編集部が厳選したピックアップ特集です。${highlightText}`;
+      leadParagraph = `${context.headline}。ミス・ユニバース・ジャパンの5大審査要素（知性・感性・人間性・内面・自信）を各20点・計100点満点で数値化し、高得点の理由と現実基準での減点ポイントまで分かりやすく比較しました。${highlightText}`;
       analystInsight =
-        '同じ「美人アニメキャラ」でも、和装の気品・透明感・大人の色気・ギャップ萌えと魅力の方向性は千差万別。次の推しキャラや気になる作品を見つけるきっかけにしてみてください。';
+        '総合100点満点で並べてみると「知性派・リーダー型」「圧倒的オーラの表現型」「人間性・成長の感動型」など美しさのタイプが一目で分かります。気になる作品はPrime Videoや原作でぜひ確認してみてください。';
       break;
     case 'anime-morning-digest':
       leadParagraph = `${context.asOfDateJst}にチェックしたい注目アニメを1作品ずつピックアップ。無料で観られる公式PV映像や放送スケジュールも一緒にまとめました。${highlightText}`;

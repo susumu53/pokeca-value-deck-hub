@@ -6,7 +6,9 @@ import { generateBlogArticle } from '@/blog/articleGenerator';
 import { PublishHistory } from '@/blog/publishHistory';
 import {
   addBeautyCharacterToFile,
+  calculateBeautyTotalScore,
   loadBeautyCharacterRegistry,
+  resolveBeautyScoreRank,
 } from '@/data/beautyAnimeCharacters';
 import {
   addStrongestCharacterToFile,
@@ -66,6 +68,35 @@ describe('extensible JSON character registries and beauty anime pillar', () => {
   it('generates both beauty article types with compliance, microdata, and non-repeating rotation', async () => {
     const emptyHistory: PublishHistory = { records: [] };
 
+    const beautyAll = loadBeautyCharacterRegistry().characters;
+    expect(beautyAll.length).toBeGreaterThanOrEqual(12);
+    for (const c of beautyAll) {
+      const ev = c.pageantEvaluation;
+      for (const score of [
+        ev.intellect.score,
+        ev.sensibility.score,
+        ev.humanity.score,
+        ev.innerBeauty.score,
+        ev.confidence.score,
+      ]) {
+        expect(score).toBeGreaterThanOrEqual(0);
+        expect(score).toBeLessThanOrEqual(20);
+      }
+      const total = calculateBeautyTotalScore(ev);
+      expect(total).toBe(
+        ev.intellect.score +
+          ev.sensibility.score +
+          ev.humanity.score +
+          ev.innerBeauty.score +
+          ev.confidence.score,
+      );
+    }
+    expect(resolveBeautyScoreRank(94).rank).toBe('S+');
+    expect(resolveBeautyScoreRank(88).rank).toBe('S');
+    expect(resolveBeautyScoreRank(84).rank).toBe('A+');
+    expect(resolveBeautyScoreRank(75).rank).toBe('A');
+    expect(resolveBeautyScoreRank(70).rank).toBe('B');
+
     const charArticle = await generateBlogArticle({
       articleType: 'anime-beauty-character',
       asOfDateJst: '2027-01-01',
@@ -75,7 +106,14 @@ describe('extensible JSON character registries and beauty anime pillar', () => {
     expect(charArticle.compliance.valid).toBe(true);
     expect(charArticle.categoryName).toBe('美人アニメキャラ特集');
     expect(charArticle.targetAnimeKey).toBe('maomao');
+    expect(charArticle.title).toContain('88点（S）');
     expect(charArticle.htmlBody).toContain('data-beauty-character="1"');
+    expect(charArticle.htmlBody).toContain('data-beauty-scorecard="1"');
+    expect(charArticle.htmlBody).toContain('data-beauty-judge-verdict="1"');
+    expect(charArticle.htmlBody).toContain('/ 100点');
+    for (const label of ['知性', '感性', '人間性', '内面', '自信']) {
+      expect(charArticle.htmlBody).toContain(label);
+    }
     expect(charArticle.htmlBody).toContain('https://schema.org/Article');
     expect(charArticle.htmlBody).toContain('https://schema.org/FAQPage');
     expect(charArticle.htmlBody).not.toMatch(/<script\b/i);
@@ -91,6 +129,7 @@ describe('extensible JSON character registries and beauty anime pillar', () => {
     expect(rankingArticle.categoryName).toBe('美人アニメキャラ特集');
     expect(rankingArticle.targetAnimeKey).toBe('beauty-all-time-icons');
     expect(rankingArticle.htmlBody).toContain('data-beauty-ranking="1"');
+    expect(rankingArticle.htmlBody).toContain('data-beauty-score-table="1"');
     expect(rankingArticle.htmlBody).toContain('https://schema.org/ItemList');
     expect(rankingArticle.htmlBody).toContain('https://schema.org/FAQPage');
     expect(rankingArticle.htmlBody).not.toMatch(/<script\b/i);

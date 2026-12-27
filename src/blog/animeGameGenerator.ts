@@ -60,7 +60,9 @@ import {
 } from '@/blog/beautyAnimeTemplates';
 import {
   BEAUTY_RANKING_THEMES,
+  calculateBeautyTotalScore,
   loadBeautyCharacterRegistry,
+  resolveBeautyScoreRank,
 } from '@/data/beautyAnimeCharacters';
 import {
   getStrongestCharacterById,
@@ -1678,14 +1680,17 @@ export async function generateAnimeGameArticle(params: {
       .filter((c) => c.id !== picked.id && c.beautyType === picked.beautyType)
       .slice(0, 3);
 
-    title = `【美人アニメキャラ】${picked.name}の魅力徹底解説｜造形美・ギャップ＆『${picked.workTitle}』視聴ガイド`;
-    keywords = [picked.name, picked.workTitle, '美人アニメキャラ', picked.beautyType, '人気ヒロイン'];
-    heroTitle = `『${picked.name}』魅力徹底特集`;
-    heroSubtitle = `${picked.workTitle}｜${picked.beautyType}・${picked.charmTags.slice(0, 3).join('／')}`;
+    const ev = picked.pageantEvaluation;
+    const totalScore = calculateBeautyTotalScore(ev);
+    const rankInfo = resolveBeautyScoreRank(totalScore);
+    title = `【美人アニメキャラ採点】${picked.name}は${totalScore}点（${rankInfo.rank}）！ミス・ユニバース基準5軸で徹底批評`;
+    keywords = [picked.name, picked.workTitle, '美人アニメキャラ', 'ミスユニバース基準', picked.beautyType, '採点'];
+    heroTitle = `『${picked.name}』${totalScore}点／Rank ${rankInfo.rank}`;
+    heroSubtitle = `知性${ev.intellect.score}・感性${ev.sensibility.score}・人間性${ev.humanity.score}・内面${ev.innerBeauty.score}・自信${ev.confidence.score}｜『${picked.workTitle}』`;
     summaryPoints = [
-      `魅力タイプ：${picked.beautyType}`,
-      picked.overviewSummary,
-      `こんな人に刺さる：${picked.recommendedFor}`,
+      `総合スコア：${totalScore} / 100点（Rank ${rankInfo.rank}：${rankInfo.label}）`,
+      `5軸内訳：知性${ev.intellect.score} / 感性${ev.sensibility.score} / 人間性${ev.humanity.score} / 内面${ev.innerBeauty.score} / 自信${ev.confidence.score}`,
+      `現実審査での課題：${ev.improvementPoint}`,
     ];
     commentary = await runMediaCommentary({
       headline: title,
@@ -1694,8 +1699,8 @@ export async function generateAnimeGameArticle(params: {
         {
           key: picked.id,
           title: picked.name,
-          meta: `${picked.beautyType} / ${picked.workTitle}`,
-          description: picked.overviewSummary,
+          meta: `${totalScore}点(${rankInfo.rank}) / ${picked.beautyType}`,
+          description: ev.judgeVerdict,
         },
       ],
     });
@@ -1709,16 +1714,20 @@ export async function generateAnimeGameArticle(params: {
     ];
     faqItems = [
       {
-        question: `${picked.name}の魅力や特徴は何ですか？`,
-        answer: `${picked.beautyType}系として、${picked.visualHighlights} さらに、${picked.personalityAndGap}`,
+        question: `${picked.name}のミス・ユニバース基準スコアは何点ですか？`,
+        answer: `合計${totalScore}点／100点満点（Rank ${rankInfo.rank}：${rankInfo.label}）です。内訳は知性${ev.intellect.score}点・感性${ev.sensibility.score}点・人間性${ev.humanity.score}点・内面${ev.innerBeauty.score}点・自信${ev.confidence.score}点です。`,
       },
       {
-        question: `${picked.name}が登場する『${picked.workTitle}』はどこで見れますか？`,
+        question: `${picked.name}を現実の審査基準で評価した際の課題は？`,
+        answer: ev.improvementPoint,
+      },
+      {
+        question: `『${picked.workTitle}』はどこで見れますか？`,
         answer: '記事内のAmazon Prime Videoボタンや原作・グッズ検索リンクから最新の配信・商品情報をご確認いただけます。',
       },
     ];
     sourceNotes = [
-      '※本記事は作画美・キャラクター造形・ギャップなどをもとに編集部が独自に紹介する非公式ファン特集です（特定の投票順位ランキングではありません）。',
+      '※本記事はミス・ユニバース・ジャパンが掲げる5大審査要素（知性・感性・人間性・内面・自信）を参考に、当ブログ編集部が各20点・計100点満点で独自採点した非公式批評です（公式団体とは一切関係ありません）。',
       imageAttrNote,
     ];
   } else if (articleType === 'anime-beauty-ranking') {
@@ -1735,16 +1744,25 @@ export async function generateAnimeGameArticle(params: {
     targetAnimeKey = pickedTheme.id;
     const featuredChars = pickedTheme.featuredCharacterIds
       .map((id) => beautyReg.characters.find((c) => c.id === id))
-      .filter((c): c is NonNullable<typeof c> => Boolean(c));
+      .filter((c): c is NonNullable<typeof c> => Boolean(c))
+      .sort(
+        (a, b) =>
+          calculateBeautyTotalScore(b.pageantEvaluation) -
+          calculateBeautyTotalScore(a.pageantEvaluation),
+      );
+    const topBeauty = featuredChars[0];
+    const topBeautyScore = topBeauty ? calculateBeautyTotalScore(topBeauty.pageantEvaluation) : 0;
     featuredEyecatch = findFirstRankingAnimeEyecatch();
 
-    title = `${pickedTheme.titlePrefix}｜${pickedTheme.seoSubtitle}`;
-    keywords = ['美人アニメキャラ', 'アニメヒロイン', 'おすすめアニメ', '作画美', 'ギャップ'];
+    title = `${pickedTheme.titlePrefix}｜ミス・ユニバース基準100点満点で徹底採点`;
+    keywords = ['美人アニメキャラ', 'ミスユニバース基準', 'アニメヒロイン', 'おすすめアニメ', '採点'];
     heroTitle = pickedTheme.heroTitle;
     heroSubtitle = pickedTheme.heroSubtitle;
     summaryPoints = [
       pickedTheme.leadAngle,
-      `魅力タイプ別に厳選${featuredChars.length}キャラを紹介`,
+      topBeauty
+        ? `今回の最高得点は『${topBeauty.name}』（${topBeautyScore}点／100点満点）`
+        : `厳選${featuredChars.length}キャラを5軸100点満点で採点`,
     ];
     commentary = {
       ...buildRuleBasedCommentary({
@@ -1763,17 +1781,19 @@ export async function generateAnimeGameArticle(params: {
     ];
     faqItems = [
       {
-        question: '美人アニメキャラ特集の選出基準は何ですか？',
-        answer:
-          'ビジュアル・衣装デザイン・作画演出の美しさ、性格のギャップ、作品内での存在感を軸にした編集部ピックアップです（捏造された投票数値は使用していません）。',
+        question: '今回の美人アニメキャラ採点の1位と得点は？',
+        answer: topBeauty
+          ? `1位は『${topBeauty.name}』（${topBeauty.workTitle}）の${topBeautyScore}点／100点満点です。5軸スコア比較表で全${featuredChars.length}名の内訳を一覧できます。`
+          : '記事内の5軸スコア比較一覧表で各キャラクターの得点内訳を確認できます。',
       },
       {
-        question: '紹介されたキャラクターの作品はどこで見れますか？',
-        answer: '各キャラクターカードのAmazon Prime Videoボタンや原作・グッズ検索リンクからすぐにご確認いただけます。',
+        question: 'どのように100点満点で採点していますか？',
+        answer:
+          'ミス・ユニバース・ジャパンの5大審査要素（知性・感性・人間性・内面・自信）を参考に各20点・計100点満点で編集部が独自採点し、強みだけでなく現実基準での課題・減点ポイントも明記しています。',
       },
     ];
     sourceNotes = [
-      '※本記事は編集部が独自に選定した美人アニメキャラ特集です。公式の配信状況や関連グッズ情報は各リンク先でご確認ください。',
+      '※本記事はミス・ユニバース・ジャパンの5大審査要素を参考に編集部が独自に100点満点で批評した非公式企画です（公式団体とは一切関係ありません）。',
       imageAttrNote,
     ];
   } else if (articleType === 'anime-morning-digest') {
