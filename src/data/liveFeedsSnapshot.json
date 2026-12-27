@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T10:11:38.362Z",
+  "updatedAt": "2026-12-27T10:35:23.640Z",
   "sources": [
     {
       "sourceId": "official-gnews",
@@ -155,7 +155,7 @@
       "link": "https://pokekameshi.com/cityleague20261227s/",
       "publishedAt": "2026-12-27T07:31:16.000Z",
       "category": "シティリーグ",
-      "summary": "同日開催のオープンリーグ：優勝・入賞デッキまとめはこちら 宮城県：ポケモンセンタートウホク 開催：ポケモンセンタートウホク 入賞デッキのシェア 8入賞 ドラパルト2件25.0% タケルライコ1件12.5% ルカリオZ1件 […]"
+      "summary": "ページガイド 1ページ宮城県・千葉県・東京都・大阪府・広島県 2ページ福岡県› 同日開催のオープンリーグ：優勝・入賞デッキまとめはこちら 宮城県：ポケモンセンタートウホク 開催：ポケモンセンタートウホク 入賞デッキのシェ […]"
     },
     {
       "sourceId": "pokekameshi",
@@ -165,7 +165,7 @@
       "link": "https://pokekameshi.com/cityleague20261227/",
       "publishedAt": "2026-12-27T07:31:09.000Z",
       "category": "シティリーグ",
-      "summary": "ページガイド 1ページ北海道・茨城県・千葉県・東京都 2ページ神奈川県・新潟県› 3ページ愛知県・大阪府・広島県・鹿児島県› 入賞デッキ一覧 2026/12/27 オープン18大会・288入賞 左右にスクロールしてベスト […]"
+      "summary": "ページガイド 1ページ北海道・茨城県・千葉県 2ページ東京都› 3ページ神奈川県・新潟県› 4ページ愛知県・大阪府・広島県・鹿児島県› 入賞デッキ一覧 2026/12/27 オープン19大会・304入賞 左右にスクロール […]"
     },
     {
       "sourceId": "pokecabook",
@@ -175,7 +175,7 @@
       "link": "https://pokecabook.com/archives/363653",
       "publishedAt": "2026-12-27T01:10:08.000Z",
       "category": "Tournament results",
-      "summary": "宝島 長久手店（愛知） カードボックス 福山店（広島） シーガル郡山店（福島） バトロコ 札幌狸小路（北海道） 大会結果 三洋堂書店 新開橋店（愛知） 大会結果 本の王国すまいるキング 安城店（愛知） 大会結果 ドラゴン […]"
+      "summary": "宝島 長久手店（愛知） 大会結果 カードボックス 福山店（広島） 大会結果 シーガル郡山店（福島） バトロコ 札幌狸小路（北海道） 大会結果 三洋堂書店 新開橋店（愛知） 大会結果 本の王国すまいるキング 安城店（愛知） […]"
     },
     {
       "sourceId": "pokecabook",
@@ -216,6 +216,15 @@
       "publishedAt": "2026-12-26T03:34:53.000Z",
       "category": "優勝デッキまとめ",
       "summary": "メガバクーダex バクーダ（優勝・かくりつ選手） デッキコード n9LLn9-rlI0CR-QnLLng コードを選択して手動でコピーできます。 デッキを作成 ひとりまわし1面2面 メガバクーダex／ウルガモス（優勝・ア […]"
+    },
+    {
+      "sourceId": "official-gnews",
+      "sourceName": "ポケカ公式",
+      "sourceCategory": "official",
+      "title": "大会賞品",
+      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBOLW5RNkpqeVAwTlV2RmY5ell4OVVybFRhZG00S0c0bF9wcVpIaXZMaGIzeGpKTGRoRGsxUnJZVVZzaW01alMxNFlIcElxdnFhQ2JTY2lWT2o?oc=5",
+      "publishedAt": "2026-12-25T05:14:33.000Z",
+      "summary": "大会賞品ニュース詳細 | ポケカ公式 &nbsp;&nbsp; ポケモンカードゲーム トレーナーズウェブサイト"
     },
     {
       "sourceId": "official-gnews",
@@ -393,15 +402,6 @@
       "summary": "“Gem Pack Vol 8” to Release in China Featuring Exclusive Flaaffy! &nbsp;&nbsp; PokeBeach"
     },
     {
-      "sourceId": "official-gnews",
-      "sourceName": "ポケカ公式",
-      "sourceCategory": "official",
-      "title": "「みんなのポケモンカードユニバース」公開終了について",
-      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE80OVlsTjRDRjhiVXdlZDZNaFo0bWRiS2JnMFczNmthRV9Semk0ZGotWGN5bV9LTi0yQWstTG1LTUNEaEstNGt4MzVWNlktcWl2eGtWMk5YRUE?oc=5",
-      "publishedAt": "2026-12-18T06:39:15.000Z",
-      "summary": "「みんなのポケモンカードユニバース」公開終了についてニュース詳細 | ポケカ公式 &nbsp;&nbsp; ポケモンカードゲーム トレーナーズウェブサイト"
-    },
-    {
       "sourceId": "pokebeach",
       "sourceName": "PokéBeach (海外)",
       "sourceCategory": "global",
@@ -441,10 +441,10 @@
       "sourceId": "pokebeach",
       "sourceName": "PokéBeach (海外)",
       "sourceCategory": "global",
-      "title": "Bounce on It! – Precious Trolley is So Back!",
-      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5JdEtpeDYyaFUySjUxUk1TSC1pbV9uOXI4a1NOa0JzemI2MFhKSGtyTTB5N2dtNnVTMjlydHBIeUV1Q3JaWHU2NXY5aEZZSUlkOUktV3BONURDME9HRUpYbGEwaFIzZEEteVJLZl9WS0dtNFZ0ZjRBekw2NF9FeUE?oc=5",
+      "title": "“Heroic Charge Tins” Revealed for February Featuring Pikachu ex, Eevee ex, and Mega Rayquaza ex!",
+      "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNeUxOam5BN1NjdnljYk1DREkybWoxWjBnRjNURGlsYVBLX3ZFOGhpWWF6cmhOaUVxSjZGQzZkcWVZUUpzdEFxTTNOYUY0OVRIclVsTzIzTENYSlQyV0hzeXJ2aVl5alRvRXcwa0lHUkpTanBmR0RCVzRCdy1zNXpZNk01ZUJLOHAxcVE0VkhuNjhyanRESWtiWGxRWER3OVFGQl9TaldtUlpWMV9MR2syY1F2R2xaUUh0NmM4bUt2RFZaX2hMT3JzazNseTNpUUh6ZHFpRkdHTkVNdWZ4UnBGYVFaMVJmRzRyVkN0QVlXMA?oc=5",
       "publishedAt": "2026-12-02T08:00:00.000Z",
-      "summary": "Bounce on It! – Precious Trolley is So Back! &nbsp;&nbsp; PokeBeach"
+      "summary": "“Heroic Charge Tins” Revealed for February Featuring Pikachu ex, Eevee ex, and Mega Rayquaza ex! &nbsp;&nbsp; PokeBeach"
     },
     {
       "sourceId": "official-gnews",

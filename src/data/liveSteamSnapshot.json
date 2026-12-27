@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-27T10:10:56.220Z",
+  "fetchedAt": "2026-12-27T10:34:30.836Z",
   "status": "ok",
   "specials": [
     {
@@ -452,18 +452,6 @@
       "category": "coming_soon"
     },
     {
-      "appId": 5867140,
-      "name": "NoBody Found Demo",
-      "originalPriceYen": 0,
-      "finalPriceYen": 0,
-      "discountPercent": 0,
-      "isFree": true,
-      "storeUrl": "https://store.steampowered.com/app/5867140/?l=japanese",
-      "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5867140/369b5357edaffca523c4fdd622892ab0403827c7/capsule_184x69.jpg?t=1797855739",
-      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5867140/34a7effd5b4601756d13d011fc99ac3548f7145a/capsule_616x353.jpg?t=1797855739",
-      "category": "coming_soon"
-    },
-    {
       "appId": 5707380,
       "name": "Australian Rules Football Manager 2027",
       "originalPriceYen": 0,
@@ -476,6 +464,18 @@
       "category": "coming_soon"
     },
     {
+      "appId": 5867140,
+      "name": "NoBody Found Demo",
+      "originalPriceYen": 0,
+      "finalPriceYen": 0,
+      "discountPercent": 0,
+      "isFree": true,
+      "storeUrl": "https://store.steampowered.com/app/5867140/?l=japanese",
+      "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5867140/369b5357edaffca523c4fdd622892ab0403827c7/capsule_184x69.jpg?t=1797855739",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5867140/34a7effd5b4601756d13d011fc99ac3548f7145a/capsule_616x353.jpg?t=1797855739",
+      "category": "coming_soon"
+    },
+    {
       "appId": 5781860,
       "name": "Shhh! Babanne's Junkyard",
       "originalPriceYen": 0,
@@ -485,6 +485,30 @@
       "storeUrl": "https://store.steampowered.com/app/5781860/?l=japanese",
       "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5781860/4ff0262ccb57facaacff1eb0730df2d5f0f8c7a1/capsule_184x69.jpg?t=1798315531",
       "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5781860/b5e8b6a18b67f4a0d7469e25654a064268f5a6ef/capsule_616x353.jpg?t=1798315531",
+      "category": "coming_soon"
+    },
+    {
+      "appId": 5166720,
+      "name": "Kofu Railway",
+      "originalPriceYen": 0,
+      "finalPriceYen": 0,
+      "discountPercent": 0,
+      "isFree": true,
+      "storeUrl": "https://store.steampowered.com/app/5166720/?l=japanese",
+      "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5166720/3c169bbf6715e1be27638c400f950ec06ee66050/capsule_184x69.jpg?t=1798355496",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5166720/89ced94ac858626d0b434a422087b079fa69f1d5/capsule_616x353.jpg?t=1798355496",
+      "category": "coming_soon"
+    },
+    {
+      "appId": 5795550,
+      "name": "『   』しないと出られない部屋",
+      "originalPriceYen": 0,
+      "finalPriceYen": 0,
+      "discountPercent": 0,
+      "isFree": true,
+      "storeUrl": "https://store.steampowered.com/app/5795550/?l=japanese",
+      "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5795550/196c4747efd914478d54438b04a4d6b69ec4da21/capsule_184x69_japanese.jpg?t=1797298507",
+      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5795550/06daa0a2df4eab6c5217f74aa5f311a342b65d11/capsule_616x353_japanese.jpg?t=1797298507",
       "category": "coming_soon"
     },
     {
@@ -509,30 +533,6 @@
       "storeUrl": "https://store.steampowered.com/app/5335700/?l=japanese",
       "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5335700/27be0b683dcc9cd29b63d0623e72b1766e04ad03/capsule_184x69_japanese.jpg?t=1796488801",
       "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5335700/6e6e005bbfc72f5607c694f30b89cdba83219891/capsule_616x353_japanese.jpg?t=1796488801",
-      "category": "coming_soon"
-    },
-    {
-      "appId": 5795550,
-      "name": "『   』しないと出られない部屋",
-      "originalPriceYen": 0,
-      "finalPriceYen": 0,
-      "discountPercent": 0,
-      "isFree": true,
-      "storeUrl": "https://store.steampowered.com/app/5795550/?l=japanese",
-      "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5795550/196c4747efd914478d54438b04a4d6b69ec4da21/capsule_184x69_japanese.jpg?t=1797298507",
-      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5795550/06daa0a2df4eab6c5217f74aa5f311a342b65d11/capsule_616x353_japanese.jpg?t=1797298507",
-      "category": "coming_soon"
-    },
-    {
-      "appId": 5166720,
-      "name": "Kofu Railway",
-      "originalPriceYen": 0,
-      "finalPriceYen": 0,
-      "discountPercent": 0,
-      "isFree": true,
-      "storeUrl": "https://store.steampowered.com/app/5166720/?l=japanese",
-      "smallCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5166720/3c169bbf6715e1be27638c400f950ec06ee66050/capsule_184x69.jpg?t=1798355496",
-      "largeCapsuleImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5166720/89ced94ac858626d0b434a422087b079fa69f1d5/capsule_616x353.jpg?t=1798355496",
       "category": "coming_soon"
     }
   ],
@@ -703,15 +703,15 @@
       ],
       "metacriticScore": 82,
       "shortDescription": "物語を最初から最後まで体験できる、ゲーム「進撃の巨人」シリーズの集大成です。立体機動アクションもさらに進化。シリーズ最高峰の爽快でスタイリッシュなアクションをお楽しみください。",
-      "currentPlayers": 3515,
+      "currentPlayers": 3516,
       "reviews": {
-        "totalUp": 1127,
+        "totalUp": 1129,
         "totalDown": 598,
-        "totalReviews": 1725,
-        "positiveRatioPct": 65.3,
-        "recentUp": 1127,
+        "totalReviews": 1727,
+        "positiveRatioPct": 65.4,
+        "recentUp": 1129,
         "recentDown": 598,
-        "recentPositiveRatioPct": 65.3
+        "recentPositiveRatioPct": 65.4
       },
       "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2916700/ce59c2a6e8cd9aeccff39ef44ba4927ae26219ec/header_japanese.jpg?t=1798160410",
       "storeUrl": "https://store.steampowered.com/app/2916700/?l=japanese"
@@ -730,15 +730,15 @@
       ],
       "metacriticScore": null,
       "shortDescription": "空を自由自在に飛び回る爽快感、自身の状況判断で次々と敵を撃破する快感、難局を打破し英雄となる達成感を味わうドラマティックフライトシューティング。最高峰の空・自然・都市のグラフィックと没入感の高いシネマ表現によって体感する、本物のエースパイロットとなる物語。",
-      "currentPlayers": 7476,
+      "currentPlayers": 7428,
       "reviews": {
-        "totalUp": 23924,
-        "totalDown": 3868,
-        "totalReviews": 27792,
+        "totalUp": 23927,
+        "totalDown": 3871,
+        "totalReviews": 27798,
         "positiveRatioPct": 86.1,
-        "recentUp": 2022,
-        "recentDown": 253,
-        "recentPositiveRatioPct": 88.9
+        "recentUp": 2025,
+        "recentDown": 256,
+        "recentPositiveRatioPct": 88.8
       },
       "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2288340/13dea8084135fd130605b78189c82e39bf944c35/header.jpg?t=1797977575",
       "storeUrl": "https://store.steampowered.com/app/2288340/?l=japanese"
@@ -760,15 +760,15 @@
       ],
       "metacriticScore": null,
       "shortDescription": "弱小球団から、時代を築く名門へ。ドラフト、選手育成、FA、トレード、球場経営を通じて、あなただけのプロ野球史を作る本格球団経営シミュレーション。二刀流への挑戦、無名選手の覚醒、予想外の移籍――毎年、新たなドラマが生まれる。",
-      "currentPlayers": 921,
+      "currentPlayers": 920,
       "reviews": {
-        "totalUp": 20,
+        "totalUp": 22,
         "totalDown": 7,
-        "totalReviews": 27,
-        "positiveRatioPct": 74.1,
-        "recentUp": 20,
+        "totalReviews": 29,
+        "positiveRatioPct": 75.9,
+        "recentUp": 22,
         "recentDown": 7,
-        "recentPositiveRatioPct": 74.1
+        "recentPositiveRatioPct": 75.9
       },
       "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5274480/0a82ea8f66248d277207752427e5d0cd1f9fe7ec/header_japanese.jpg?t=1798038022",
       "storeUrl": "https://store.steampowered.com/app/5274480/?l=japanese"
@@ -789,14 +789,14 @@
       ],
       "metacriticScore": null,
       "shortDescription": "あなたを殺したいほど愛している悪魔と繰り広げる、魂を吐くか吐かせるかのロシアンルーレット飲みサバイバル。酔うほどにルールを逸脱し、死ぬほど愉しいワンナイトを味わうのだ。",
-      "currentPlayers": 15027,
+      "currentPlayers": 15106,
       "reviews": {
-        "totalUp": 56634,
-        "totalDown": 2714,
-        "totalReviews": 59348,
+        "totalUp": 56666,
+        "totalDown": 2716,
+        "totalReviews": 59382,
         "positiveRatioPct": 95.4,
-        "recentUp": 56634,
-        "recentDown": 2714,
+        "recentUp": 56666,
+        "recentDown": 2716,
         "recentPositiveRatioPct": 95.4
       },
       "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/fb0f0f178d83fba603c7ace2964ab74f88a41ee2/header_japanese.jpg?t=1797536596",
@@ -819,14 +819,14 @@
       ],
       "metacriticScore": null,
       "shortDescription": "『Escape from Tarkov』は、レイド毎にリスクを伴う、ハードコアな一人称のエクストラクションシューティングゲームです。プレイヤーやAIと戦い、アイテムを収集し、生還するのです。リアルな戦闘、武器のカスタマイズ、サバイバル、取引、そしてクラフトによってこの過酷なオン…",
-      "currentPlayers": 48437,
+      "currentPlayers": 48461,
       "reviews": {
-        "totalUp": 33321,
-        "totalDown": 34016,
-        "totalReviews": 67337,
+        "totalUp": 33328,
+        "totalDown": 34022,
+        "totalReviews": 67350,
         "positiveRatioPct": 49.5,
-        "recentUp": 827,
-        "recentDown": 555,
+        "recentUp": 834,
+        "recentDown": 561,
         "recentPositiveRatioPct": 59.8
       },
       "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3932890/388b9e19a2d0f6acda6a5c7b5b417682fab1abdf/header.jpg?t=1798297250",
@@ -848,7 +848,7 @@
       ],
       "metacriticScore": null,
       "shortDescription": "NPCのふりをしろ。我慢しろ。バレたら撃たれる。おそろいの防護服を着た最大160人のNPCに紛れ、ダンス、ムーンウォーク、おならなど、こみ上げる衝動に耐えろ。銃を持った監視員が、群衆に潜むプレイヤーを探している。バックルームが舞台の、2〜16人で遊べるオンラインかくれんぼ。",
-      "currentPlayers": 730,
+      "currentPlayers": 752,
       "reviews": {
         "totalUp": 170,
         "totalDown": 12,
@@ -876,13 +876,13 @@
       ],
       "metacriticScore": 94,
       "shortDescription": "本作は、本格的なダークファンタジーの世界を舞台にしたアクションRPGタイトルです。 広大なフィールドとダンジョン探索による未知の発見。立ちはだかる困難と、それを乗り越えた時の達成感。そして、登場人物たちの思惑が交錯する群像劇をお楽しみいただけます。",
-      "currentPlayers": 36157,
+      "currentPlayers": 36228,
       "reviews": {
-        "totalUp": 809246,
+        "totalUp": 809251,
         "totalDown": 88297,
-        "totalReviews": 897543,
+        "totalReviews": 897548,
         "positiveRatioPct": 90.2,
-        "recentUp": 13602,
+        "recentUp": 13607,
         "recentDown": 781,
         "recentPositiveRatioPct": 94.6
       },
@@ -905,14 +905,14 @@
       ],
       "metacriticScore": null,
       "shortDescription": "あの象徴的なデッキ構築型ローグライクが帰ってきた。Slay the Spire 2をプレイして、ユニークなデッキを構築し、奇怪な生物たちと出会い、圧倒的な力を秘めたレリックを発見しよう！",
-      "currentPlayers": 86457,
+      "currentPlayers": 86929,
       "reviews": {
-        "totalUp": 158938,
-        "totalDown": 92253,
-        "totalReviews": 251191,
+        "totalUp": 158944,
+        "totalDown": 92254,
+        "totalReviews": 251198,
         "positiveRatioPct": 63.3,
-        "recentUp": 2120,
-        "recentDown": 409,
+        "recentUp": 2126,
+        "recentDown": 410,
         "recentPositiveRatioPct": 83.8
       },
       "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2868840/b0958d387dc366211e0f353443710cfcf9fdb020/header.jpg?t=1797608977",
@@ -932,15 +932,15 @@
       ],
       "metacriticScore": null,
       "shortDescription": "もし、「ファイナルファンタジー」がドットのまま進化を遂げていたら——。 をコンセプトに新たなドット表現で描かれる、「ファイナルファンタジー」シリーズ最新作。 《クリスタル》を巡る物語、ターン制コマンドバトルやアビリティの付け替えなどシリーズおなじみの要素に加え、豊富なやりこみ要…",
-      "currentPlayers": 2877,
+      "currentPlayers": 2892,
       "reviews": {
-        "totalUp": 8973,
+        "totalUp": 8975,
         "totalDown": 362,
-        "totalReviews": 9335,
+        "totalReviews": 9337,
         "positiveRatioPct": 96.1,
-        "recentUp": 403,
+        "recentUp": 405,
         "recentDown": 32,
-        "recentPositiveRatioPct": 92.6
+        "recentPositiveRatioPct": 92.7
       },
       "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3259780/08c9be490fd97261e31c0b5ebdcfee03173cfc38/header_japanese.jpg?t=1796385715",
       "storeUrl": "https://store.steampowered.com/app/3259780/?l=japanese"
@@ -959,13 +959,13 @@
       ],
       "metacriticScore": 86,
       "shortDescription": "『サイバーパンク2077』――未来の巨大都市ナイトシティを舞台にしたオープンワールド・アクションアドベンチャーRPG",
-      "currentPlayers": 49019,
+      "currentPlayers": 50015,
       "reviews": {
-        "totalUp": 836129,
+        "totalUp": 836138,
         "totalDown": 152706,
-        "totalReviews": 988835,
+        "totalReviews": 988844,
         "positiveRatioPct": 84.6,
-        "recentUp": 38631,
+        "recentUp": 38640,
         "recentDown": 2606,
         "recentPositiveRatioPct": 93.7
       },
@@ -987,13 +987,13 @@
       ],
       "metacriticScore": 88,
       "shortDescription": "隻腕の狼、戦国に忍ぶ。 史上最も血なまぐさい時代・戦国を舞台に、孤独な忍びの戦いを描くアクション・アドベンチャー。",
-      "currentPlayers": 6339,
+      "currentPlayers": 6412,
       "reviews": {
-        "totalUp": 264118,
+        "totalUp": 264122,
         "totalDown": 17424,
-        "totalReviews": 281542,
+        "totalReviews": 281546,
         "positiveRatioPct": 93.8,
-        "recentUp": 5749,
+        "recentUp": 5753,
         "recentDown": 387,
         "recentPositiveRatioPct": 93.7
       },
@@ -1016,14 +1016,14 @@
       ],
       "metacriticScore": null,
       "shortDescription": "大ヒットの『グランド・セフト・オートV』と「GTAオンライン」を体験しよう - 新世代用に美麗なグラフィック、短縮されたロード時間、3Dオーディオなどのアップグレード。さらに、「GTAオンライン」プレイヤー用の限定コンテンツなど。",
-      "currentPlayers": 62885,
+      "currentPlayers": 62680,
       "reviews": {
-        "totalUp": 216673,
-        "totalDown": 42261,
-        "totalReviews": 258934,
+        "totalUp": 216686,
+        "totalDown": 42263,
+        "totalReviews": 258949,
         "positiveRatioPct": 83.7,
-        "recentUp": 5391,
-        "recentDown": 518,
+        "recentUp": 5404,
+        "recentDown": 520,
         "recentPositiveRatioPct": 91.2
       },
       "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3240220/header_japanese.jpg?t=1781187782",
@@ -1045,14 +1045,14 @@
       ],
       "metacriticScore": 96,
       "shortDescription": "Baldur’s Gate 3 is a story-rich, party-based RPG set in the universe of Dungeons &amp; Dragons, where your choices shape a tale of fellowsh…",
-      "currentPlayers": 38317,
+      "currentPlayers": 38744,
       "reviews": {
-        "totalUp": 764283,
-        "totalDown": 35805,
-        "totalReviews": 800088,
+        "totalUp": 764286,
+        "totalDown": 35806,
+        "totalReviews": 800092,
         "positiveRatioPct": 95.5,
-        "recentUp": 16726,
-        "recentDown": 594,
+        "recentUp": 16729,
+        "recentDown": 595,
         "recentPositiveRatioPct": 96.6
       },
       "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/48a2fcbda8565bb45025e98fd8ebde8a7203f6a0/header.jpg?t=1797422384",
@@ -1073,13 +1073,13 @@
       ],
       "metacriticScore": null,
       "shortDescription": "『プラグマタ』はカプコンが贈る完全新作タイトル。 パズルとアクションが融合した、新感覚のSFアクションアドベンチャーです。月で遭難した調査員&quot;ヒュー&quot;と、アンドロイドの少女&quot;ディアナ&quot;。AIに支配された近未来の月面世界を舞台に、二人は互い…",
-      "currentPlayers": 2026,
+      "currentPlayers": 2059,
       "reviews": {
-        "totalUp": 37617,
+        "totalUp": 37620,
         "totalDown": 1457,
-        "totalReviews": 39074,
+        "totalReviews": 39077,
         "positiveRatioPct": 96.3,
-        "recentUp": 818,
+        "recentUp": 821,
         "recentDown": 56,
         "recentPositiveRatioPct": 93.6
       },
@@ -1102,14 +1102,14 @@
       ],
       "metacriticScore": null,
       "shortDescription": "クラブを選び、スカッドを鍛え上げ、世界最高峰のクラブを率いる監督として戦術を授けましょう。『FM27』は、自身のフットボール哲学が現実のものとなる舞台です。戦略性とRPG要素が融合したサッカーの世界を体感できる究極のスポーツシミュレーションゲームをお楽しみください。",
-      "currentPlayers": 46297,
+      "currentPlayers": 49528,
       "reviews": {
-        "totalUp": 3668,
-        "totalDown": 826,
-        "totalReviews": 4494,
+        "totalUp": 3671,
+        "totalDown": 827,
+        "totalReviews": 4498,
         "positiveRatioPct": 81.6,
-        "recentUp": 485,
-        "recentDown": 161,
+        "recentUp": 488,
+        "recentDown": 162,
         "recentPositiveRatioPct": 75.1
       },
       "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4530370/32b41d18ffaac3d2e1dc1a9c3915538db0ba3fca/header.jpg?t=1796173149",
@@ -1135,7 +1135,7 @@
       ],
       "metacriticScore": null,
       "shortDescription": "A free-to-play survival shooter on a low-poly island. Loot monuments, rob an armored train, build a base and raid everyone else's. Go solo …",
-      "currentPlayers": 7,
+      "currentPlayers": 10,
       "reviews": null,
       "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5023050/e6bc85b87ecc37530042a55a43c9cd16f124e692/header.jpg?t=1798362837",
       "storeUrl": "https://store.steampowered.com/app/5023050/?l=japanese"
@@ -1155,7 +1155,7 @@
       ],
       "metacriticScore": null,
       "shortDescription": "この島のものは、ぜんぶ編みもの。くつしたから赤いほつれ糸を1本引っぱると、1段ずつほどけていくよ。800個以上のものをほどき、小さな橋を渡ってティーコジー島へ。大きな編みものを巻いて手伝ってくれる13匹の子猫を助けて、この島が何の上に編まれているのか確かめよう。",
-      "currentPlayers": 13,
+      "currentPlayers": 19,
       "reviews": null,
       "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5795260/825321c96b2e1b4a02167a7167d76d2652a8d78b/header_japanese.jpg?t=1798358520",
       "storeUrl": "https://store.steampowered.com/app/5795260/?l=japanese"
@@ -1176,7 +1176,7 @@
       ],
       "metacriticScore": null,
       "shortDescription": "An old game's Core is deleting everything imperfect, and little Glitch is first on its list. Is he really just a bug, or something more? He…",
-      "currentPlayers": 1,
+      "currentPlayers": 0,
       "reviews": null,
       "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5647400/a32399a205bd658090c126f74d84ffa37772bf52/header.jpg?t=1798358447",
       "storeUrl": "https://store.steampowered.com/app/5647400/?l=japanese"
@@ -1215,15 +1215,15 @@
       ],
       "metacriticScore": null,
       "shortDescription": "20年以上にわたり、Couter-Strikeは世界中の何百万人ものプレイヤーに、最高の対戦エクスペリエンスを提供してきました。そして今、CSの次なるチャプターが幕を開けようとしています。それが『Counter-Strike 2』です。",
-      "currentPlayers": 858207,
+      "currentPlayers": 866693,
       "reviews": {
-        "totalUp": 9313304,
-        "totalDown": 1515634,
-        "totalReviews": 10828938,
+        "totalUp": 9313361,
+        "totalDown": 1515640,
+        "totalReviews": 10829001,
         "positiveRatioPct": 86,
-        "recentUp": 139370,
-        "recentDown": 35176,
-        "recentPositiveRatioPct": 79.8
+        "recentUp": 139427,
+        "recentDown": 35182,
+        "recentPositiveRatioPct": 79.9
       },
       "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/162664aa5da85f418105350c5d67ca565f6c3713/header.jpg?t=1793054556",
       "storeUrl": "https://store.steampowered.com/app/730/?l=japanese"
@@ -1245,14 +1245,14 @@
       ],
       "metacriticScore": null,
       "shortDescription": "バトルロイヤルブームの火付け役となった『PUBG:BATTLEGROUNDS』は無料でプレイすることができます！ マップに降り立ったら武器や物資を獲得し、縮小し続けるセーフゾーンのなかであなただけの生存戦略を駆使して最後まで生き残りましょう。",
-      "currentPlayers": 525004,
+      "currentPlayers": 519944,
       "reviews": {
-        "totalUp": 1782378,
-        "totalDown": 1210031,
-        "totalReviews": 2992409,
+        "totalUp": 1782388,
+        "totalDown": 1210038,
+        "totalReviews": 2992426,
         "positiveRatioPct": 59.6,
-        "recentUp": 49130,
-        "recentDown": 11841,
+        "recentUp": 49140,
+        "recentDown": 11848,
         "recentPositiveRatioPct": 80.6
       },
       "headerImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/578080/841ea38bc58cabb70aef65365cf50bc2d79329d9/header.jpg?t=1796284799",

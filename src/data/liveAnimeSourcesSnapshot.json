@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-27T10:10:40.125Z",
+  "fetchedAt": "2026-12-27T10:34:05.912Z",
   "annict": {
     "status": "ok",
     "season": "2026-autumn",
@@ -77,7 +77,7 @@
         "seasonName": "2026-autumn",
         "seasonNameText": "2026年秋",
         "mediaText": "TV",
-        "watchersCount": 1907,
+        "watchersCount": 1908,
         "episodesCount": 11,
         "officialSiteUrl": "https://toaru-project.com/item/"
       },
@@ -220,7 +220,7 @@
         "seasonName": "2026-autumn",
         "seasonNameText": "2026年秋",
         "mediaText": "TV",
-        "watchersCount": 1147,
+        "watchersCount": 1148,
         "episodesCount": 12,
         "officialSiteUrl": "https://hotaru-anime.com/"
       },
@@ -338,7 +338,7 @@
   },
   "syoboi": {
     "status": "ok",
-    "fetchedAt": "2026-12-27T10:10:40.125Z",
+    "fetchedAt": "2026-12-27T10:34:05.912Z",
     "todayTomorrow": [
       {
         "title": "BLEACH",
@@ -3224,12 +3224,22 @@
     "status": "ok",
     "entries": [
       {
+        "videoId": "wENCyqRgEvY",
+        "title": "【公式アニメ】「檸檬の父親参観日」「とべ！ 魔法のじゅうたん」「デマがデマ呼ぶ両津鍋」『こちら葛飾区亀有公園前派出所』第229話～第231話イッキ見！",
+        "channelTitle": "ジャンプチャンネル",
+        "viewCount": 3768,
+        "publishedAt": "2026-12-27T10:00:09+00:00",
+        "fetchedAt": "2026-12-27T10:34:05.912Z",
+        "matchedTitle": "こちら葛飾区亀有公園前派出所",
+        "oembedVerified": true
+      },
+      {
         "videoId": "vLJakEtk6as",
         "title": "【第24話】「オレたちはもっと強くなる…… この世界を守るために」｜TVアニメ「帰還者の魔法は特別です」第二期",
         "channelTitle": "アニプレックス チャンネル",
-        "viewCount": 848,
+        "viewCount": 1014,
         "publishedAt": "2026-12-27T09:00:29+00:00",
-        "fetchedAt": "2026-12-27T10:10:40.125Z",
+        "fetchedAt": "2026-12-27T10:34:05.912Z",
         "matchedTitle": "帰還者の魔法は特別です",
         "oembedVerified": true
       },
@@ -3237,45 +3247,45 @@
         "videoId": "qjy0pf2JbCs",
         "title": "「オープンハートフルボリューム」/ TVアニメ『しゅごキャラ!! どきっ』名場面集",
         "channelTitle": "ぽにきゃん-Anime PONY CANYON",
-        "viewCount": 3739,
+        "viewCount": 4103,
         "publishedAt": "2026-12-27T06:00:24+00:00",
-        "fetchedAt": "2026-12-27T10:10:40.125Z",
+        "fetchedAt": "2026-12-27T10:34:05.912Z",
         "oembedVerified": true
       },
       {
         "videoId": "xi9vIPLnW68",
         "title": "「セブンシーズトレジャー」/ TVアニメ『しゅごキャラ!! どきっ』名場面集",
         "channelTitle": "ぽにきゃん-Anime PONY CANYON",
-        "viewCount": 3410,
+        "viewCount": 3796,
         "publishedAt": "2026-12-27T06:00:24+00:00",
-        "fetchedAt": "2026-12-27T10:10:40.125Z",
+        "fetchedAt": "2026-12-27T10:34:05.912Z",
         "oembedVerified": true
       },
       {
         "videoId": "R3QSyFwmpds",
         "title": "「アミュレットフォーチュン」/ TVアニメ『しゅごキャラ!! どきっ』名場面集",
         "channelTitle": "ぽにきゃん-Anime PONY CANYON",
-        "viewCount": 4292,
+        "viewCount": 4662,
         "publishedAt": "2026-12-27T06:00:01+00:00",
-        "fetchedAt": "2026-12-27T10:10:40.125Z",
+        "fetchedAt": "2026-12-27T10:34:05.912Z",
         "oembedVerified": true
       },
       {
         "videoId": "awxr17EB2Es",
         "title": "TVアニメ「目覚めたら最強装備と宇宙船持ちだったので、一戸建て目指して傭兵として自由に生きたい」Chapter.13 予告 #めざめざ",
         "channelTitle": "アニプレックス チャンネル",
-        "viewCount": 2746,
+        "viewCount": 2872,
         "publishedAt": "2026-12-27T05:30:22+00:00",
-        "fetchedAt": "2026-12-27T10:10:40.125Z",
+        "fetchedAt": "2026-12-27T10:34:05.912Z",
         "oembedVerified": true
       },
       {
         "videoId": "q5b27E3pDxE",
         "title": "【ASMR版！？】TVアニメ『生徒会にも穴はある！』Blu-ray&DVD発売中CM",
         "channelTitle": "アニプレックス チャンネル",
-        "viewCount": 30049,
+        "viewCount": 30339,
         "publishedAt": "2026-12-26T16:00:11+00:00",
-        "fetchedAt": "2026-12-27T10:10:40.125Z",
+        "fetchedAt": "2026-12-27T10:34:05.912Z",
         "matchedTitle": "生徒会にも穴はある!",
         "oembedVerified": true
       },
@@ -3283,18 +3293,18 @@
         "videoId": "0rMXxtrVJ-A",
         "title": "TVアニメ『生徒会にも穴はある！』最終話スペシャルED映像＜規制解除版＞｜EDテーマ：ナナヲアカリ「ぴ」",
         "channelTitle": "アニプレックス チャンネル",
-        "viewCount": 636601,
+        "viewCount": 646752,
         "publishedAt": "2026-12-26T15:59:26+00:00",
-        "fetchedAt": "2026-12-27T10:10:40.125Z",
+        "fetchedAt": "2026-12-27T10:34:05.912Z",
         "matchedTitle": "生徒会にも穴はある!"
       },
       {
         "videoId": "cM_ALqspcCI",
         "title": "【公式アニメ】『テニスの王子様』第94話～第97話イッキ見！",
         "channelTitle": "ジャンプチャンネル",
-        "viewCount": 148324,
+        "viewCount": 149669,
         "publishedAt": "2026-12-26T11:00:11+00:00",
-        "fetchedAt": "2026-12-27T10:10:40.125Z",
+        "fetchedAt": "2026-12-27T10:34:05.912Z",
         "matchedTitle": "テニスの王子様",
         "oembedVerified": true
       },
@@ -3302,237 +3312,236 @@
         "videoId": "I-2wWVZ_YNE",
         "title": "ルーグ編②｜TVアニメ『世界最高の暗殺者、異世界貴族に転生する Season2』2027年1月13日(水)より放送開始！",
         "channelTitle": "KADOKAWAanime",
-        "viewCount": 13897,
+        "viewCount": 13970,
         "publishedAt": "2026-12-26T09:00:37+00:00",
-        "fetchedAt": "2026-12-27T10:10:40.125Z",
-        "matchedTitle": "世界最高の暗殺者、異世界貴族に転生する Season2",
-        "oembedVerified": true
+        "fetchedAt": "2026-12-27T10:34:05.912Z",
+        "matchedTitle": "世界最高の暗殺者、異世界貴族に転生する Season2"
       },
       {
         "videoId": "RyyyhVYTZSI",
         "title": "【第24話】「謎多き英雄か…… 面白い」｜TVアニメ「帰還者の魔法は特別です」第二期",
         "channelTitle": "アニプレックス チャンネル",
-        "viewCount": 40874,
+        "viewCount": 41062,
         "publishedAt": "2026-12-26T09:00:36+00:00",
-        "fetchedAt": "2026-12-27T10:10:40.125Z",
+        "fetchedAt": "2026-12-27T10:34:05.912Z",
         "matchedTitle": "帰還者の魔法は特別です"
       },
       {
         "videoId": "qFLKwQUB8U4",
         "title": "ルーグ編②｜TVアニメ『世界最高の暗殺者、異世界貴族に転生する Season2』2027年1月13日(水)より放送開始！",
         "channelTitle": "KADOKAWAanime",
-        "viewCount": 43473,
+        "viewCount": 43860,
         "publishedAt": "2026-12-26T09:00:33+00:00",
-        "fetchedAt": "2026-12-27T10:10:40.125Z",
+        "fetchedAt": "2026-12-27T10:34:05.912Z",
         "matchedTitle": "世界最高の暗殺者、異世界貴族に転生する Season2"
       },
       {
         "videoId": "9D-KdkPxrCY",
         "title": "『僕のヒーローアカデミア』ヒロアカ アニメ10周年 & 劇場版制作決定記念 キャストトークムービー",
         "channelTitle": "TOHO animation チャンネル",
-        "viewCount": 130757,
+        "viewCount": 132503,
         "publishedAt": "2026-12-26T09:00:30+00:00",
-        "fetchedAt": "2026-12-27T10:10:40.125Z",
+        "fetchedAt": "2026-12-27T10:34:05.912Z",
         "matchedTitle": "僕のヒーローアカデミア"
       },
       {
         "videoId": "fTSejWX1Kwg",
         "title": "『ファントムバスターズ』キャラクター解禁PV【タモン（CV.鈴木崚汰）】TVアニメ2027年放送開始！",
         "channelTitle": "TOHO animation チャンネル",
-        "viewCount": 16011,
+        "viewCount": 16101,
         "publishedAt": "2026-12-26T09:00:28+00:00",
-        "fetchedAt": "2026-12-27T10:10:40.125Z",
+        "fetchedAt": "2026-12-27T10:34:05.912Z",
         "matchedTitle": "ファントムバスターズ"
       },
       {
         "videoId": "ufXYs8M2NDQ",
         "title": "#劇場版ヒロアカ 制作決定を受けてキャストから意気込み！",
         "channelTitle": "TOHO animation チャンネル",
-        "viewCount": 118482,
+        "viewCount": 119097,
         "publishedAt": "2026-12-26T09:00:22+00:00",
-        "fetchedAt": "2026-12-27T10:10:40.125Z"
+        "fetchedAt": "2026-12-27T10:34:05.912Z"
       },
       {
         "videoId": "Y3MkMuGelgQ",
         "title": "「アミュレットフォーチュン」＆「セブンシーズトレジャー」初キャラなりシーン/ TVアニメ『しゅごキャラ!! どきっ』名場面集",
         "channelTitle": "ぽにきゃん-Anime PONY CANYON",
-        "viewCount": 27116,
+        "viewCount": 27187,
         "publishedAt": "2026-12-26T06:00:28+00:00",
-        "fetchedAt": "2026-12-27T10:10:40.125Z"
+        "fetchedAt": "2026-12-27T10:34:05.912Z"
       },
       {
         "videoId": "eWzsQL1y7HA",
         "title": "「あむ」&「イクト」/TVアニメ『しゅごキャラ!! どきっ』名場面集",
         "channelTitle": "ぽにきゃん-Anime PONY CANYON",
-        "viewCount": 15117,
+        "viewCount": 15167,
         "publishedAt": "2026-12-26T06:00:27+00:00",
-        "fetchedAt": "2026-12-27T10:10:40.125Z"
+        "fetchedAt": "2026-12-27T10:34:05.912Z"
       },
       {
         "videoId": "bo1_6riKBII",
         "title": "「素敵......あの日一緒に見た星空のようです」TVアニメ『弱気MAX令嬢なのに、辣腕婚約者様の賭けに乗ってしまった』第12話 #弱気MAX令嬢 #アニメ #伊藤美来 #逢坂良太",
         "channelTitle": "KADOKAWAanime",
-        "viewCount": 19752,
+        "viewCount": 19809,
         "publishedAt": "2026-12-26T03:00:26+00:00",
-        "fetchedAt": "2026-12-27T10:10:40.125Z",
+        "fetchedAt": "2026-12-27T10:34:05.912Z",
         "matchedTitle": "弱気MAX令嬢なのに、辣腕婚約者様の賭けに乗ってしまった"
       },
       {
         "videoId": "7r9Pbo-U9m4",
         "title": "イヤだ！イヤだよ、明ぁぁぁ！｜TVアニメ「バーテックスフォース」第12話 究極の力（バーテックスフォース）｜#バーテックスフォース #VF  #アニメ #anime",
         "channelTitle": "アニプレックス チャンネル",
-        "viewCount": 51438,
+        "viewCount": 51652,
         "publishedAt": "2026-12-26T03:00:11+00:00",
-        "fetchedAt": "2026-12-27T10:10:40.125Z",
+        "fetchedAt": "2026-12-27T10:34:05.912Z",
         "matchedTitle": "バーテックスフォース"
       },
       {
         "videoId": "cGo6tTlzcvM",
         "title": "僕は、ただの人間だよ…｜TVアニメ「バーテックスフォース」第12話 究極の力（バーテックスフォース）｜#バーテックスフォース #VF  #アニメ #anime",
         "channelTitle": "アニプレックス チャンネル",
-        "viewCount": 10941,
+        "viewCount": 10976,
         "publishedAt": "2026-12-26T00:00:27+00:00",
-        "fetchedAt": "2026-12-27T10:10:40.125Z",
+        "fetchedAt": "2026-12-27T10:34:05.912Z",
         "matchedTitle": "バーテックスフォース"
       },
       {
         "videoId": "tiDd6OglMBc",
         "title": "よっつのエンジンがひとつになった、最強の力だ！｜TVアニメ「バーテックスフォース」第12話 究極の力（バーテックスフォース）｜#バーテックスフォース #VF  #アニメ #anime",
         "channelTitle": "アニプレックス チャンネル",
-        "viewCount": 10129,
+        "viewCount": 10194,
         "publishedAt": "2026-12-25T13:00:03+00:00",
-        "fetchedAt": "2026-12-27T10:10:40.125Z",
+        "fetchedAt": "2026-12-27T10:34:05.912Z",
         "matchedTitle": "バーテックスフォース"
       },
       {
         "videoId": "8Tn3GEWWfmA",
         "title": "【期間限定無料】「鬼灯の冷徹 第弐期」第1話～第6話｜2027/1/8(金)20:59まで",
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
-        "viewCount": 347284,
+        "viewCount": 351175,
         "publishedAt": "2026-12-25T12:00:21+00:00",
-        "fetchedAt": "2026-12-27T10:10:40.125Z"
+        "fetchedAt": "2026-12-27T10:34:05.912Z"
       },
       {
         "videoId": "ucd6ao6jtXU",
         "title": "アニメ『HUNTER×HUNTER』の発見",
         "channelTitle": "ジャンプチャンネル",
-        "viewCount": 103755,
+        "viewCount": 103993,
         "publishedAt": "2026-12-25T11:30:12+00:00",
-        "fetchedAt": "2026-12-27T10:10:40.125Z",
+        "fetchedAt": "2026-12-27T10:34:05.912Z",
         "matchedTitle": "HUNTER×HUNTER"
       },
       {
         "videoId": "GKGu28PwgV8",
         "title": "【佐藤竜雄監督】モーレツ宇宙海賊｜第1話～第13話｜2027/1/25(月)19:59まで【期間限定無料・公式アニメ】",
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
-        "viewCount": 68945,
+        "viewCount": 69918,
         "publishedAt": "2026-12-25T11:00:33+00:00",
-        "fetchedAt": "2026-12-27T10:10:40.125Z"
+        "fetchedAt": "2026-12-27T10:34:05.912Z"
       },
       {
         "videoId": "-5M7W2-xibM",
         "title": "地原 舞6th Digital Single「さよならプリンセス」Music Video｜ TVアニメ「地雷なんですか？地原さん」2027年1月7日(木)放送開始！",
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
-        "viewCount": 24967,
+        "viewCount": 25047,
         "publishedAt": "2026-12-25T11:00:30+00:00",
-        "fetchedAt": "2026-12-27T10:10:40.125Z",
+        "fetchedAt": "2026-12-27T10:34:05.912Z",
         "matchedTitle": "地雷なんですか?地原さん"
       },
       {
         "videoId": "rMWDXrCP1-U",
         "title": "TVアニメ「マジカル★エクスプローラー」第13話 | 美少女ゲームあるあるWEB予告（ナレーション：レイザーラモンRG）",
         "channelTitle": "アニプレックス チャンネル",
-        "viewCount": 22139,
+        "viewCount": 22167,
         "publishedAt": "2026-12-25T11:00:27+00:00",
-        "fetchedAt": "2026-12-27T10:10:40.125Z",
+        "fetchedAt": "2026-12-27T10:34:05.912Z",
         "matchedTitle": "マジカル★エクスプローラー"
       },
       {
         "videoId": "V911Pee5R1I",
         "title": "「……おれはお前が嫌がることぜってーしない」from「らんま1/2」第3期 #らんまアニメ #ranma #anime #shorts",
         "channelTitle": "MAPPA CHANNEL",
-        "viewCount": 49637,
+        "viewCount": 49825,
         "publishedAt": "2026-12-25T11:00:26+00:00",
-        "fetchedAt": "2026-12-27T10:10:40.125Z",
+        "fetchedAt": "2026-12-27T10:34:05.912Z",
         "matchedTitle": "......おれはお前が嫌がることぜってーしない"
       },
       {
         "videoId": "KzEK_QakMDQ",
         "title": "「実は俺たちはこういうことをできる仲だったんだ」『惚れ魔女』第12話 #惚れ魔女 #小松未可子 #阿座上洋平",
         "channelTitle": "KADOKAWAanime",
-        "viewCount": 74267,
+        "viewCount": 74399,
         "publishedAt": "2026-12-25T11:00:10+00:00",
-        "fetchedAt": "2026-12-27T10:10:40.125Z",
+        "fetchedAt": "2026-12-27T10:34:05.912Z",
         "matchedTitle": "惚れ魔女"
       },
       {
         "videoId": "u0cuslBjymg",
         "title": "【期間限定無料】TV放送5周年「先輩がうざい後輩の話」全12話一挙公開！｜2027/1/25(月）19時59分まで【公式アニメ】",
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
-        "viewCount": 167570,
+        "viewCount": 169601,
         "publishedAt": "2026-12-25T11:00:09+00:00",
-        "fetchedAt": "2026-12-27T10:10:40.125Z"
+        "fetchedAt": "2026-12-27T10:34:05.912Z"
       },
       {
         "videoId": "I2X_A0okLMs",
         "title": "【公式アニメ】『HUNTER×HUNTER』ーキメラアント編ー第116話～第119話イッキ見！",
         "channelTitle": "ジャンプチャンネル",
-        "viewCount": 997186,
+        "viewCount": 999755,
         "publishedAt": "2026-12-25T11:00:07+00:00",
-        "fetchedAt": "2026-12-27T10:10:40.125Z",
+        "fetchedAt": "2026-12-27T10:34:05.912Z",
         "matchedTitle": "HUNTER×HUNTER"
       },
       {
         "videoId": "tUk6KGFU69o",
         "title": "【佐藤竜雄監督】モーレツ宇宙海賊｜第14話～第26話｜2027/1/25(月)19:59まで【期間限定無料・公式アニメ】",
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
-        "viewCount": 15738,
+        "viewCount": 15980,
         "publishedAt": "2026-12-25T11:00:06+00:00",
-        "fetchedAt": "2026-12-27T10:10:40.125Z"
+        "fetchedAt": "2026-12-27T10:34:05.912Z"
       },
       {
         "videoId": "I8NVOkFLJnw",
         "title": "小説本編完結記念 『死亡遊戯で飯を食う。』99秒PV【CV.三浦千幸】",
         "channelTitle": "KADOKAWAanime",
-        "viewCount": 40753,
+        "viewCount": 40957,
         "publishedAt": "2026-12-25T10:45:22+00:00",
-        "fetchedAt": "2026-12-27T10:10:40.125Z",
+        "fetchedAt": "2026-12-27T10:34:05.912Z",
         "matchedTitle": "死亡遊戯で飯を食う。"
       },
       {
         "videoId": "Cea00garkoc",
         "title": "〈物語〉シリーズ 回顧録／『偽物語』つきひフェニックス 其ノ參① 2012年3月10日初回放送",
         "channelTitle": "アニプレックス チャンネル",
-        "viewCount": 14453,
+        "viewCount": 14486,
         "publishedAt": "2026-12-25T10:00:23+00:00",
-        "fetchedAt": "2026-12-27T10:10:40.125Z",
+        "fetchedAt": "2026-12-27T10:34:05.912Z",
         "matchedTitle": "偽物語"
       },
       {
         "videoId": "DvKjQ1Jtt9Y",
         "title": "TVアニメ『千歳くんはラムネ瓶のなか』エクストラストーリー#24「私たちの１ ｏｎ １」",
         "channelTitle": "KADOKAWAanime",
-        "viewCount": 17986,
+        "viewCount": 18022,
         "publishedAt": "2026-12-25T10:00:20+00:00",
-        "fetchedAt": "2026-12-27T10:10:40.125Z",
+        "fetchedAt": "2026-12-27T10:34:05.912Z",
         "matchedTitle": "千歳くんはラムネ瓶のなか"
       },
       {
         "videoId": "8Jgd9GMOhV8",
         "title": "エンジン始動！｜TVアニメ「バーテックスフォース」第12話 究極の力（バーテックスフォース）｜#バーテックスフォース #VF  #アニメ #anime",
         "channelTitle": "アニプレックス チャンネル",
-        "viewCount": 8166,
+        "viewCount": 8186,
         "publishedAt": "2026-12-25T10:00:18+00:00",
-        "fetchedAt": "2026-12-27T10:10:40.125Z",
+        "fetchedAt": "2026-12-27T10:34:05.912Z",
         "matchedTitle": "バーテックスフォース"
       },
       {
         "videoId": "zlb6jVrMLXU",
         "title": "【Twisted Radio Station #45】 『ディズニー ツイステッドワンダーランド』",
         "channelTitle": "アニプレックス チャンネル",
-        "viewCount": 35482,
+        "viewCount": 35594,
         "publishedAt": "2026-12-25T09:30:15+00:00",
-        "fetchedAt": "2026-12-27T10:10:40.125Z",
+        "fetchedAt": "2026-12-27T10:34:05.912Z",
         "matchedTitle": "ディズニー ツイステッドワンダーランド"
       },
       {
@@ -3541,7 +3550,7 @@
         "channelTitle": "KADOKAWAanime",
         "viewCount": 0,
         "publishedAt": "2026-12-25T09:24:39+00:00",
-        "fetchedAt": "2026-12-27T10:10:40.125Z",
+        "fetchedAt": "2026-12-27T10:34:05.912Z",
         "matchedTitle": "ラジオでも陰の実力者になりたくて!〜interlude〜"
       },
       {
@@ -3550,77 +3559,77 @@
         "channelTitle": "ぽにきゃん-Anime PONY CANYON",
         "viewCount": 4211,
         "publishedAt": "2026-12-25T09:00:31+00:00",
-        "fetchedAt": "2026-12-27T10:10:40.125Z",
+        "fetchedAt": "2026-12-27T10:34:05.912Z",
         "matchedTitle": "テムパル~アイテムの力~"
       },
       {
         "videoId": "hRAT7Y8owxI",
         "title": "『ファントムバスターズ』キャラクター解禁PV【ザキ（CV.内山昂輝）】TVアニメ2027年放送開始！",
         "channelTitle": "TOHO animation チャンネル",
-        "viewCount": 24000,
+        "viewCount": 24055,
         "publishedAt": "2026-12-25T09:00:23+00:00",
-        "fetchedAt": "2026-12-27T10:10:40.125Z",
+        "fetchedAt": "2026-12-27T10:34:05.912Z",
         "matchedTitle": "ファントムバスターズ"
       },
       {
         "videoId": "4z6I9cKtAv4",
         "title": "【てつりょー！】てつりょー会 活動日誌 Vol.10 トミックスショールーム東京 秋葉原編",
         "channelTitle": "ぽにきゃん-Anime PONY CANYON",
-        "viewCount": 12844,
+        "viewCount": 12917,
         "publishedAt": "2026-12-25T09:00:15+00:00",
-        "fetchedAt": "2026-12-27T10:10:40.125Z"
+        "fetchedAt": "2026-12-27T10:34:05.912Z"
       },
       {
         "videoId": "wOxws0PpOnI",
         "title": "【予告映像】TVアニメ『茉莉花官吏伝』第一話「本物の天才を見つけたかもしれない」【2027年1月5日(火)放送・配信開始】",
         "channelTitle": "KADOKAWAanime",
-        "viewCount": 46436,
+        "viewCount": 46594,
         "publishedAt": "2026-12-25T09:00:12+00:00",
-        "fetchedAt": "2026-12-27T10:10:40.125Z",
+        "fetchedAt": "2026-12-27T10:34:05.912Z",
         "matchedTitle": "茉莉花官吏伝"
       },
       {
         "videoId": "K4o5THvSH4g",
         "title": "TVアニメ『紫禁・御猫房〜紫禁城猫警備室〜』アフレコ警備室〜第15回〜 | 出演：浦和希（ソウビ役）、川島零士（呉憂/呉慮役）",
         "channelTitle": "KADOKAWAanime",
-        "viewCount": 6623,
+        "viewCount": 6700,
         "publishedAt": "2026-12-25T09:00:10+00:00",
-        "fetchedAt": "2026-12-27T10:10:40.125Z",
+        "fetchedAt": "2026-12-27T10:34:05.912Z",
         "matchedTitle": "紫禁・御猫房〜紫禁城猫警備室〜"
       },
       {
         "videoId": "kcqbXheBnE4",
         "title": "『#薬屋のひとりごと』第3期好評放送＆配信中✨",
         "channelTitle": "TOHO animation チャンネル",
-        "viewCount": 260856,
+        "viewCount": 261452,
         "publishedAt": "2026-12-25T09:00:03+00:00",
-        "fetchedAt": "2026-12-27T10:10:40.125Z",
+        "fetchedAt": "2026-12-27T10:34:05.912Z",
         "matchedTitle": "薬屋のひとりごと"
       },
       {
         "videoId": "2gVXd811A2M",
         "title": "#このラノ 1位記念 『崩壊世界の魔法杖職人』PV【ナレーション：三浦千幸】",
         "channelTitle": "KADOKAWAanime",
-        "viewCount": 140609,
+        "viewCount": 141951,
         "publishedAt": "2026-12-25T08:59:58+00:00",
-        "fetchedAt": "2026-12-27T10:10:40.125Z",
+        "fetchedAt": "2026-12-27T10:34:05.912Z",
         "matchedTitle": "崩壊世界の魔法杖職人"
       },
       {
         "videoId": "9GvKrqXWrZA",
         "title": "「ヤマトマイヒメ」初キャラなりシーン/TVアニメ『しゅごキャラ!! どきっ』名場面集",
         "channelTitle": "ぽにきゃん-Anime PONY CANYON",
-        "viewCount": 36653,
+        "viewCount": 36711,
         "publishedAt": "2026-12-25T06:00:24+00:00",
-        "fetchedAt": "2026-12-27T10:10:40.125Z"
+        "fetchedAt": "2026-12-27T10:34:05.912Z"
       },
       {
         "videoId": "Z_TCIlhOtZ4",
         "title": "「ビートジャンパー」初キャラなりシーン/ TVアニメ『しゅごキャラ!! どきっ』名場面集",
         "channelTitle": "ぽにきゃん-Anime PONY CANYON",
-        "viewCount": 28349,
+        "viewCount": 28393,
         "publishedAt": "2026-12-25T06:00:01+00:00",
-        "fetchedAt": "2026-12-27T10:10:40.125Z"
+        "fetchedAt": "2026-12-27T10:34:05.912Z"
       },
       {
         "videoId": "8_ep1gseZgQ",
@@ -3628,33 +3637,33 @@
         "channelTitle": "KADOKAWAanime",
         "viewCount": 2,
         "publishedAt": "2026-12-25T05:26:18+00:00",
-        "fetchedAt": "2026-12-27T10:10:40.125Z",
+        "fetchedAt": "2026-12-27T10:34:05.912Z",
         "matchedTitle": "世界最高の暗殺者、異世界貴族に転生する Season2"
       },
       {
         "videoId": "XNAf-xqFdFQ",
         "title": "TVアニメ「地雷なんですか？地原さん」24/7ステーション配信！Main PV | 2027.01.07 MBS/TBS系28局にて全国同時放送",
         "channelTitle": "「KING AMUSEMENT CREATIVE」公式チャンネル",
-        "viewCount": 21349,
+        "viewCount": 21412,
         "publishedAt": "2026-12-25T03:44:05+00:00",
-        "fetchedAt": "2026-12-27T10:10:40.125Z",
+        "fetchedAt": "2026-12-27T10:34:05.912Z",
         "matchedTitle": "地雷なんですか?地原さん"
       },
       {
         "videoId": "BPOC4q5vaOs",
         "title": "『劇場版 薬屋のひとりごと 亡妃の秘宝』WEBCM ～熱狂篇～｜大ヒット上映中！",
         "channelTitle": "TOHO animation チャンネル",
-        "viewCount": 195611,
+        "viewCount": 196347,
         "publishedAt": "2026-12-25T03:43:25+00:00",
-        "fetchedAt": "2026-12-27T10:10:40.125Z"
+        "fetchedAt": "2026-12-27T10:34:05.912Z"
       },
       {
         "videoId": "bCXgpEZl98Y",
         "title": "劇場版 薬屋のひとりごと 亡妃の秘宝』TVスポット ～感涙篇～｜大ヒット上映中！",
         "channelTitle": "TOHO animation チャンネル",
-        "viewCount": 73185,
+        "viewCount": 73307,
         "publishedAt": "2026-12-25T03:43:11+00:00",
-        "fetchedAt": "2026-12-27T10:10:40.125Z"
+        "fetchedAt": "2026-12-27T10:34:05.912Z"
       },
       {
         "videoId": "Tn7fU9Qb4j8",
@@ -3732,7 +3741,7 @@
         "channelTitle": "ジャンプチャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-24T11:00:09+00:00",
-        "fetchedAt": "2026-12-27T10:10:40.125Z",
+        "fetchedAt": "2026-12-27T10:34:05.912Z",
         "matchedTitle": "アイシールド21"
       },
       {
@@ -3741,17 +3750,8 @@
         "channelTitle": "ジャンプチャンネル",
         "viewCount": null,
         "publishedAt": "2026-12-24T11:00:07+00:00",
-        "fetchedAt": "2026-12-27T10:10:40.125Z",
+        "fetchedAt": "2026-12-27T10:34:05.912Z",
         "matchedTitle": "呪術廻戦"
-      },
-      {
-        "videoId": "mLEGjxgBSgc",
-        "title": "TVアニメ「骨ドラゴンのマナ娘」イブの日記念動画｜2027年放送決定！",
-        "channelTitle": "KADOKAWAanime",
-        "viewCount": null,
-        "publishedAt": "2026-12-24T10:14:27+00:00",
-        "fetchedAt": "2026-12-24T17:36:19.490Z",
-        "matchedTitle": "骨ドラゴンのマナ娘"
       }
     ]
   },
@@ -15805,7 +15805,7 @@
       "youtubeVideoId": null,
       "officialTrailer": null,
       "dossier": null,
-      "fetchedAt": "2026-12-27T10:10:40.125Z"
+      "fetchedAt": "2026-12-27T10:34:05.912Z"
     },
     "dd北斗の拳": {
       "workKey": "dd北斗の拳",
@@ -16024,7 +16024,7 @@
         "verifiedAt": "2026-12-27T09:51:49.791Z"
       },
       "dossier": null,
-      "fetchedAt": "2026-12-27T10:10:40.125Z"
+      "fetchedAt": "2026-12-27T10:34:05.912Z"
     },
     "惚れ魔女": {
       "workKey": "惚れ魔女",
@@ -16168,7 +16168,7 @@
         "verifiedAt": "2026-12-27T09:51:49.791Z"
       },
       "dossier": null,
-      "fetchedAt": "2026-12-27T10:10:40.125Z"
+      "fetchedAt": "2026-12-27T10:34:05.912Z"
     },
     "テムパル": {
       "workKey": "テムパル",
@@ -16240,7 +16240,7 @@
         "verifiedAt": "2026-12-27T09:51:49.791Z"
       },
       "dossier": null,
-      "fetchedAt": "2026-12-27T10:10:40.125Z"
+      "fetchedAt": "2026-12-27T10:34:05.912Z"
     },
     "崩壊世界の魔法杖職人": {
       "workKey": "崩壊世界の魔法杖職人",
@@ -16456,6 +16456,16 @@
       "officialSiteUrl": "https://www.spiritcircle.jp/",
       "netflixUrl": null,
       "fetchedAt": "2026-12-27T09:51:49.791Z"
+    },
+    "SAKAMOTO DAYS": {
+      "keyword": "SAKAMOTO DAYS",
+      "matchedNativeTitle": "SAKAMOTO DAYS",
+      "videoId": "CdnMoPIgC5s",
+      "videoTitle": "TVアニメ『SAKAMOTO DAYS』メインPV第２弾│SAKAMOTO DAYS│OFFICIAL MAIN TRAILER Ⅱ",
+      "channelName": "TMSアニメ公式チャンネル",
+      "officialSiteUrl": "https://sakamotodays.jp/1st/",
+      "netflixUrl": "https://www.netflix.com/title/81663325",
+      "fetchedAt": "2026-12-27T10:34:05.912Z"
     }
   }
 }
