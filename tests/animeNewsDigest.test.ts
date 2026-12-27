@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest';
 import {
   cleanAnimeNewsHeadline,
   clusterAnimeNewsTopics,
+  extractBaseSeriesTitle,
   pickDistinctRecentOfficialPvs,
+  pickSearchKeyword,
 } from '@/lib/animeNewsDigest';
 import { AnimeGameFeedItem, YoutubePvCacheEntry } from '@/types/animeGame';
 
@@ -151,5 +153,22 @@ describe('animeNewsDigest', () => {
       'pv000000003',
       'pv000000005',
     ]);
+  });
+
+  it('strips sequel/arc suffixes cleanly and deprioritizes arc quotes like 董卓編', () => {
+    expect(extractBaseSeriesTitle('マッシュル-MASHLE- 三魔対争神覚者最終試験編')).toBe('マッシュル');
+    expect(extractBaseSeriesTitle('シャングリラ・フロンティア 3rd season')).toBe('シャングリラ・フロンティア');
+    expect(extractBaseSeriesTitle('SAKAMOTO DAYS 第2期')).toBe('SAKAMOTO DAYS');
+    expect(extractBaseSeriesTitle('世界最高の暗殺者、異世界貴族に転生する 2ndシーズン')).toBe('世界最高の暗殺者、異世界貴族に転生する');
+    expect(extractBaseSeriesTitle('ワンパンマン 第3期第2クール')).toBe('ワンパンマン');
+    expect(extractBaseSeriesTitle('狼と香辛料 MERCHANT MEETS THE WISE WOLF 2期')).toBe('狼と香辛料');
+    expect(extractBaseSeriesTitle('ふつつかな悪女ではございますが ～雛宮蝶鼠とりかえ伝～ 第二幕')).toBe('ふつつかな悪女ではございますが');
+
+    expect(
+      pickSearchKeyword(['『一騎当千 Archetype Advent』2027年放送決定、原作「董卓編」を描く']),
+    ).toBe('一騎当千');
+    expect(
+      pickSearchKeyword(['『#ゾンビさがしてます』最終話直前スペース生配信']),
+    ).toBe('ゾンビさがしてます');
   });
 });

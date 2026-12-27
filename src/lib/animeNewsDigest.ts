@@ -146,15 +146,59 @@ function classifyNewsBadge(text: string): string {
   return '話題トピック';
 }
 
-function pickSearchKeyword(headlines: string[]): string {
-  const counts = new Map<string, number>();
+export function extractBaseSeriesTitle(rawTitle: string): string {
+  let clean = String(rawTitle ?? '')
+    .normalize('NFKC')
+    .replace(/\s+/g, ' ')
+    .trim();
+  clean = clean
+    .replace(/\s*[~〜～][^~〜～]{8,}[~〜～]\s*(?:第[一二三四五]幕|\d+(?:st|nd|rd|th)\s*(?:season|シーズン)|season\s*\d+|第\s*\d+\s*期)?$/i, '')
+    .replace(/\s*MERCHANT MEETS THE WISE WOLF(?:\s*\d+\s*期)?$/i, '')
+    .replace(/\s*三魔対争.*$/i, '')
+    .replace(/\s*最終.*編$/i, '')
+    .replace(/\s*(?:第\s*\d+\s*期(?:\s*第\s*\d+\s*クール)?|\d+(?:st|nd|rd|th)\s*(?:season|シーズン)|season\s*\d+|第[一二三四五]幕|\d+\s*期(?:\s*第\s*\d+\s*クール)?|part\s*\d+)$/i, '')
+    .replace(/\s*-[A-Za-z]+-\s*$/, '')
+    .replace(/^[#＃]+/, '')
+    .trim();
+  return clean || String(rawTitle ?? '').replace(/^[#＃]+/, '').trim();
+}
+
+function cleanPickedNewsKeyword(raw: string): string {
+  let kw = raw
+    .normalize('NFKC')
+    .replace(/^[#＃]+/, '')
+    .replace(/\s*(?:第\s*\d+\s*期|\d+(?:st|nd|rd|th)\s*(?:season|シーズン)|season\s*\d+)$/i, '')
+    .trim();
+  // Trim trailing long English subtitle after a Japanese series name (e.g., "一騎当千 Archetype Advent" -> "一騎当千")
+  if (/^[\u3040-\u30ff\u3400-\u9fff]{2,}\s+[A-Za-z][A-Za-z\s:'-]{6,}$/.test(kw)) {
+    kw = kw.split(/\s+/)[0].trim();
+  }
+  return kw;
+}
+
+export function pickSearchKeyword(headlines: string[]): string {
+  const scores = new Map<string, number>();
   for (const h of headlines) {
-    for (const q of extractQuotedEntities(h)) {
-      counts.set(q, (counts.get(q) ?? 0) + 1);
+    // Prefer 『...』 titles strongly over 「...」 quotes (which are often arcs like 「董卓編」)
+    for (const m of h.matchAll(/『([^』]{2,32})』/g)) {
+      const raw = m[1].trim();
+      if (GENERIC_NEWS_STOP_WORDS.has(raw) || /^(?:その後|その先|第\d+話|期間限定)/.test(raw)) continue;
+      const isArc = /(?:編|章|回|話)$/.test(raw);
+      scores.set(raw, (scores.get(raw) ?? 0) + (isArc ? 1 : 5));
+    }
+    for (const m of h.matchAll(/「([^」]{2,32})」/g)) {
+      const raw = m[1].trim();
+      if (GENERIC_NEWS_STOP_WORDS.has(raw) || /^(?:その後|その先|第\d+話|期間限定)/.test(raw)) continue;
+      const isArc = /(?:編|章|回|話)$/.test(raw);
+      scores.set(raw, (scores.get(raw) ?? 0) + (isArc ? 0.5 : 2));
     }
   }
-  if (counts.size > 0) {
-    return Array.from(counts.entries()).sort((a, b) => b[1] - a[1] || a[0].length - b[0].length)[0][0];
+  if (scores.size > 0) {
+    const best = Array.from(scores.entries()).sort(
+      (a, b) => b[1] - a[1] || a[0].length - b[0].length,
+    )[0][0];
+    const cleaned = cleanPickedNewsKeyword(best);
+    if (cleaned.length >= 2) return cleaned;
   }
   const fallback = headlines[0] ?? '';
   return fallback.slice(0, 20).trim();

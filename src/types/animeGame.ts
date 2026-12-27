@@ -223,6 +223,18 @@ export interface AniListNextSeasonItem {
   officialSiteUrl?: string | null;
   trailerYoutubeId?: string | null;
   verifiedTrailer?: AnimeOfficialTrailer | null;
+  hasPrequel?: boolean;
+}
+
+export interface AnimeNewsTopicMediaEntry {
+  keyword: string;
+  matchedNativeTitle?: string | null;
+  videoId?: string | null;
+  videoTitle?: string | null;
+  channelName?: string | null;
+  officialSiteUrl?: string | null;
+  netflixUrl?: string | null;
+  fetchedAt: string;
 }
 
 export interface YoutubePvCacheEntry {
@@ -302,6 +314,7 @@ export interface AnimeSourcesSnapshot {
     error?: string;
   };
   workProfiles?: Record<string, AnimeWorkProfile>;
+  newsTopicMedia?: Record<string, AnimeNewsTopicMediaEntry>;
 }
 
 export interface AnimeRankingEntry {

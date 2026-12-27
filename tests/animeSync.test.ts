@@ -14,6 +14,7 @@ import {
   mergeSpotlightDossier,
   parseAniListBatchPayload,
   parseAniListDeepDossierPayload,
+  parseAniListNewsTopicMediaMatch,
   parseAniListNextSeasonPayload,
   parseMediaWikiExtractPayload,
   parseNetflixTsv,
@@ -810,6 +811,46 @@ describe('animeSyncCore (compliant anime sources)', () => {
     expect(parsed[0].studioName).toBe('A-1 Pictures');
     expect(parsed[0].sourceLabel).toBe('漫画原作');
     expect(parsed[0].trailerYoutubeId).toBe('R67NmkIwhco');
+    expect(parsed[0].hasPrequel).toBe(true);
     expect(JSON.stringify(parsed)).not.toContain('s4.anilist.co');
+  });
+
+  it('matches breaking-news anime titles strictly and rejects unrelated false positives', () => {
+    const kaguyaMatch = parseAniListNewsTopicMediaMatch(
+      {
+        data: {
+          Page: {
+            media: [
+              {
+                title: { native: '超かぐや姫！' },
+                trailer: { id: 'XbIRhHAMByI', site: 'youtube' },
+                externalLinks: [{ site: 'Official Site', url: 'https://www.cho-kaguyahime.com', type: 'INFO' }],
+              },
+            ],
+          },
+        },
+      },
+      '超かぐやメシ',
+    );
+    expect(kaguyaMatch?.matchedNativeTitle).toBe('超かぐや姫！');
+    expect(kaguyaMatch?.trailerYoutubeId).toBe('XbIRhHAMByI');
+
+    const badMatch = parseAniListNewsTopicMediaMatch(
+      {
+        data: {
+          Page: {
+            media: [
+              {
+                title: { native: 'るーにー・てゅーんずごっこ' },
+                trailer: { id: 'hhhuBvugick', site: 'youtube' },
+                externalLinks: [],
+              },
+            ],
+          },
+        },
+      },
+      'にこにこず',
+    );
+    expect(badMatch).toBeNull();
   });
 });

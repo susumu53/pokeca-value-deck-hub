@@ -4,11 +4,13 @@ import { readSnapshot, writeSnapshot } from './lib/syncHelpers.mjs';
 import {
   ANIME_BOT_USER_AGENT,
   extractAnimeTitleFromVideoTitle,
+  extractNewsSearchKeywordsFromFeeds,
   fetchWithRetryBackoff,
   filterNetflixJapanRows,
   mergeSpotlightDossier,
   parseAniListBatchPayload,
   parseAniListDeepDossierPayload,
+  parseAniListNewsTopicMediaMatch,
   parseAniListNextSeasonPayload,
   parseAnimeYoutubePvRss,
   parseKitsuTrending,
@@ -255,6 +257,7 @@ async function syncAniList() {
         studios(isMain: true) { nodes { name } }
         trailer { id site }
         externalLinks { site url type }
+        relations { edges { relationType(version: 2) node { type } } }
       }
     }
   }`;
@@ -1201,10 +1204,122 @@ await syncOfficialTrailers(
   workProfiles,
 );
 
+async function syncNewsTopicMedia(prevNewsTopicMedia = {}) {
+  const flag = (process.env.ENABLE_ANILIST ?? '').trim().toLowerCase();
+  if (flag === '0' || flag === 'false') return prevNewsTopicMedia;
+  const feedsPath = path.join(process.cwd(), 'src', 'data', 'liveAnimeGameFeedsSnapshot.json');
+  if (!fs.existsSync(feedsPath)) return prevNewsTopicMedia;
+
+  let animeItems = [];
+  try {
+    const feeds = JSON.parse(fs.readFileSync(feedsPath, 'utf8'));
+    animeItems = Array.isArray(feeds?.animeItems) ? feeds.animeItems : [];
+  } catch {
+    return prevNewsTopicMedia;
+  }
+
+  const keywords = extractNewsSearchKeywordsFromFeeds(animeItems, 8);
+  const nextMap = { ...prevNewsTopicMedia };
+  const TTL_MS = 7 * 24 * 60 * 60 * 1000;
+  const nowMs = Date.now();
+  const toFetch = [];
+
+  for (const kw of keywords) {
+    const cached = nextMap[kw];
+    if (cached?.fetchedAt && nowMs - Date.parse(cached.fetchedAt) <= TTL_MS && cached.videoId) {
+      continue;
+    }
+    toFetch.push(kw);
+  }
+
+  const query = `query ($search: String) {
+    Page(page: 1, perPage: 3) {
+      media(search: $search, type: ANIME, isAdult: false, sort: [POPULARITY_DESC]) {
+        title { native }
+        trailer { id site }
+        externalLinks { site url type }
+      }
+    }
+  }`;
+
+  let matchedCount = 0;
+  let videoCount = 0;
+  if (toFetch.length > 0) {
+    await runSerialWithDelay(
+      toFetch.map((kw) => async () => {
+        try {
+          const res = await fetchWithRetryBackoff('https://graphql.anilist.co', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Accept: 'application/json',
+            },
+            body: JSON.stringify({ query, variables: { search: kw } }),
+            timeoutMs: 10000,
+            maxRetries: 1,
+          });
+          if (!res.ok) return;
+          const match = parseAniListNewsTopicMediaMatch(await res.json(), kw);
+          if (!match) {
+            nextMap[kw] = { keyword: kw, videoId: null, fetchedAt: nowIso };
+            return;
+          }
+          matchedCount += 1;
+          let videoId = null;
+          let videoTitle = null;
+          let channelName = null;
+          if (match.trailerYoutubeId) {
+            const oeRes = await fetchWithRetryBackoff(
+              `https://www.youtube.com/oembed?url=${encodeURIComponent(
+                `https://www.youtube.com/watch?v=${match.trailerYoutubeId}`,
+              )}&format=json`,
+              { timeoutMs: 8000, maxRetries: 0 },
+            );
+            if (oeRes.ok) {
+              const oe = await oeRes.json();
+              videoId = match.trailerYoutubeId;
+              videoTitle = String(oe?.title || `${match.matchedNativeTitle} 公式PV`).trim();
+              channelName = String(oe?.author_name || '公式YouTube').trim();
+              videoCount += 1;
+            }
+          }
+          nextMap[kw] = {
+            keyword: kw,
+            matchedNativeTitle: match.matchedNativeTitle,
+            videoId,
+            videoTitle,
+            channelName,
+            officialSiteUrl: match.officialSiteUrl,
+            netflixUrl: match.netflixUrl,
+            fetchedAt: nowIso,
+          };
+        } catch {
+          // Keep existing cache on transient error
+        }
+      }),
+      350,
+    );
+  }
+
+  // Keep only entries refreshed within 21 days so snapshot stays compact
+  const pruned = {};
+  for (const [k, v] of Object.entries(nextMap)) {
+    if (v?.fetchedAt && nowMs - Date.parse(v.fetchedAt) <= 21 * 24 * 60 * 60 * 1000) {
+      pruned[k] = v;
+    }
+  }
+  console.log(
+    `✓ ニュース公式PV・公式サイト紐付け: 対象=${keywords.length}件 / 新規照会=${toFetch.length}件 (作品一致=${matchedCount}, PV検証=${videoCount})`,
+  );
+  return pruned;
+}
+
 await syncSpotlightDossiers(
   { annict, syoboi, netflix, niconico, kitsu, anilist, youtubePvCache },
   workProfiles,
 );
+
+const newsTopicMedia = await syncNewsTopicMedia(prev.newsTopicMedia ?? {});
 
 writeSnapshot(snapshotPath, {
   fetchedAt: nowIso,
@@ -1216,5 +1331,6 @@ writeSnapshot(snapshotPath, {
   anilist,
   youtubePvCache,
   workProfiles,
+  newsTopicMedia,
 });
 console.log('商用安全アニメデータ同期完了 → src/data/liveAnimeSourcesSnapshot.json');

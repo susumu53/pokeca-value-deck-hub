@@ -293,6 +293,13 @@ describe('animeGameGenerator and integrated routing', () => {
     expect(morning.htmlBody).toContain('data-anime-new-pvs="1"');
     expect(morning.htmlBody).toContain('data-anime-next-season="1"');
     expect(morning.htmlBody).toContain('data-video-embed="youtube"');
+    const newsBlockHtml =
+      morning.htmlBody.split('data-anime-news-digest="1"')[1]?.split('</section>')[0] ?? '';
+    expect(newsBlockHtml).not.toContain('Prime Videoで関連作を探す');
+    const nextBlockHtml =
+      morning.htmlBody.split('data-anime-next-season="1"')[1]?.split('</section>')[0] ?? '';
+    expect(nextBlockHtml).not.toContain('3rd%20season');
+    expect(nextBlockHtml).not.toContain('%E4%B8%89%E9%AD%94%E5%AF%BE%E4%BA%89');
     expect(morning.htmlBody).not.toContain('30秒でわかる');
     expect(morning.htmlBody).not.toContain('この記事のもくじ');
     expect(morning.htmlBody).not.toContain('ag-section-banner');

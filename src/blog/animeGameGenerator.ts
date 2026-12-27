@@ -1430,6 +1430,7 @@ export async function generateAnimeGameArticle(params: {
           clusteredTopics,
           recentPvs,
           nextSeasonWorks,
+          newsTopicMedia: bundle.animeSources.newsTopicMedia ?? {},
           digest,
         },
         affiliateConfig,

@@ -886,6 +886,14 @@ export function parseAniListNextSeasonPayload(payload, maxItems = 15) {
         : null;
     const sourceLabel = m.source ? (ANILIST_SOURCE_LABEL_MAP[m.source] ?? null) : null;
     const genres = mapKitsuCategoriesToJapanese(Array.isArray(m.genres) ? m.genres : [], 3);
+    const hasAnimePrequel = (Array.isArray(m.relations?.edges) ? m.relations.edges : []).some(
+      (e) => e?.relationType === 'PREQUEL' && e?.node?.type === 'ANIME',
+    );
+    const hasSequelTitle =
+      /(?:第\s*[2-9]\s*期|[2-9](?:nd|rd|th)\s*(?:season|シーズン)|season\s*[2-9]|第[二三四五]幕|最終.*編|第2クール|続編)/i.test(
+        nativeTitle,
+      );
+    const hasPrequel = hasAnimePrequel || hasSequelTitle;
 
     items.push({
       id,
@@ -901,10 +909,100 @@ export function parseAniListNextSeasonPayload(payload, maxItems = 15) {
       officialSiteUrl: pickAniListOfficialSiteUrl(m.externalLinks),
       trailerYoutubeId,
       verifiedTrailer: null,
+      hasPrequel,
     });
   }
 
   return items.sort((a, b) => b.popularity - a.popularity).slice(0, maxItems);
+}
+
+function normNewsMatchKey(raw) {
+  return String(raw ?? '')
+    .normalize('NFKC')
+    .toLowerCase()
+    .replace(/[\s\u3000#＃【】\[\]「」『』()（）!！?？.,。、・:：|｜\-ー_~〜～]/g, '')
+    .trim();
+}
+
+function hasSharedSubstring(a, b, minLen = 4) {
+  if (a.length < minLen || b.length < minLen) return false;
+  for (let i = 0; i <= a.length - minLen; i += 1) {
+    if (b.includes(a.slice(i, i + minLen))) return true;
+  }
+  return false;
+}
+
+/**
+ * Matches an AniList search response against a breaking-news keyword with strict anti-false-match guards.
+ */
+export function parseAniListNewsTopicMediaMatch(payload, searchKeyword) {
+  const keyNorm = normNewsMatchKey(searchKeyword);
+  if (keyNorm.length < 2) return null;
+  const candidates = (Array.isArray(payload?.data?.Page?.media) ? payload.data.Page.media : []).filter(
+    (m) => m && typeof m === 'object' && !m.isAdult && typeof m.title?.native === 'string',
+  );
+  const matching = candidates.filter((m) => {
+    const candNorm = normNewsMatchKey(m.title.native);
+    if (candNorm.length < 2) return false;
+    if (candNorm.includes(keyNorm) || keyNorm.includes(candNorm)) {
+      return Math.min(candNorm.length, keyNorm.length) >= 3 || candNorm === keyNorm;
+    }
+    return hasSharedSubstring(keyNorm, candNorm, 4);
+  });
+  if (matching.length === 0) return null;
+
+  const extractTrailer = (m) => {
+    const site = String(m?.trailer?.site ?? '').toLowerCase();
+    const id = typeof m?.trailer?.id === 'string' ? m.trailer.id.trim() : '';
+    return site === 'youtube' && /^[A-Za-z0-9_-]{11}$/.test(id) ? id : null;
+  };
+  const chosen = matching.find((m) => Boolean(extractTrailer(m))) ?? matching[0];
+  const netflixLink = (Array.isArray(chosen.externalLinks) ? chosen.externalLinks : []).find(
+    (l) => typeof l?.url === 'string' && /^https:\/\/www\.netflix\.com\/title\//i.test(l.url.trim()),
+  );
+  return {
+    matchedNativeTitle: String(chosen.title.native).trim(),
+    trailerYoutubeId: extractTrailer(chosen),
+    officialSiteUrl: pickAniListOfficialSiteUrl(chosen.externalLinks),
+    netflixUrl: netflixLink ? netflixLink.url.trim() : null,
+  };
+}
+
+/**
+ * Pure ESM extractor for breaking-news anime keywords from liveAnimeGameFeedsSnapshot.json.
+ */
+export function extractNewsSearchKeywordsFromFeeds(animeItems, maxKeywords = 8) {
+  const scores = new Map();
+  for (const item of Array.isArray(animeItems) ? animeItems : []) {
+    const title = String(item?.title ?? '');
+    if (!title || /4チャンネル|無料で放送中の番組|-\s*TVer$|見放題\s*[-|｜]\s*ABEMA/i.test(title)) {
+      continue;
+    }
+    const clean = title.replace(/\s*[-–—|｜]\s*[^\-–—|｜]+$/, '').trim();
+    for (const m of clean.matchAll(/『([^』]{2,32})』/g)) {
+      const raw = m[1].trim();
+      if (/^(?:その後|その先|第\d+話|期間限定|アニメ|映画|新作)/.test(raw)) continue;
+      if (/(?:編|章|回|話)$/.test(raw)) continue;
+      let kw = raw
+        .normalize('NFKC')
+        .replace(/^[#＃]+/, '')
+        .replace(/\s*(?:第\s*\d+\s*期|\d+(?:st|nd|rd|th)\s*(?:season|シーズン)|season\s*\d+)$/i, '')
+        .trim();
+      if (/^[\u3040-\u30ff\u3400-\u9fff]{2,}\s+[A-Za-z][A-Za-z\s:'-]{6,}$/.test(kw)) {
+        kw = kw.split(/\s+/)[0].trim();
+      }
+      if (kw.length >= 2) {
+        scores.set(kw, (scores.get(kw) ?? 0) + 2);
+      }
+    }
+    if (/ガンダム/.test(clean) && !/RG XARX/i.test(clean)) {
+      scores.set('ガンダム', (scores.get('ガンダム') ?? 0) + 0.5);
+    }
+  }
+  return Array.from(scores.entries())
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, maxKeywords)
+    .map(([kw]) => kw);
 }
 
 const ANILIST_SOURCE_LABEL_MAP = {

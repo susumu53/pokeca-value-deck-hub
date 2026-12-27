@@ -23,6 +23,7 @@ import {
   mergeSpotlightDossier as mergeSpotlightDossierCore,
   parseAniListBatchPayload as parseAniListBatchCore,
   parseAniListDeepDossierPayload as parseAniListDeepDossierCore,
+  parseAniListNewsTopicMediaMatch as parseAniListNewsTopicMediaMatchCore,
   parseAniListNextSeasonPayload as parseAniListNextSeasonCore,
   parseAnimeYoutubePvRss as parseAnimeYtRssCore,
   parseKitsuTrending as parseKitsuCore,
@@ -251,6 +252,23 @@ export function parseAniListNextSeasonPayload(
   maxItems = 15,
 ): AniListNextSeasonItem[] {
   return parseAniListNextSeasonCore(payload, maxItems) as AniListNextSeasonItem[];
+}
+
+export function parseAniListNewsTopicMediaMatch(
+  payload: unknown,
+  searchKeyword: string,
+): {
+  matchedNativeTitle: string;
+  trailerYoutubeId: string | null;
+  officialSiteUrl: string | null;
+  netflixUrl: string | null;
+} | null {
+  return parseAniListNewsTopicMediaMatchCore(payload, searchKeyword) as {
+    matchedNativeTitle: string;
+    trailerYoutubeId: string | null;
+    officialSiteUrl: string | null;
+    netflixUrl: string | null;
+  } | null;
 }
 
 export function parseWikipediaSpotlightSections(
