@@ -362,6 +362,21 @@ export function buildRuleBasedCommentary(context: EditorialContext): EditorialCo
       analystInsight =
         '順位表を眺めるだけでは伝わりにくい作品の空気感や「なぜ今この作品が面白いのか」を1作ずつ掘り下げています。気になった作品は原作や関連グッズもあわせてチェックしてみてください。';
       break;
+    case 'anime-strongest-character':
+      leadParagraph = `${context.headline}。日米ファン投票・日本の最強議論スレ・海外VSBWの4軸データをもとに、能力・弱点・アニメと原作の戦力差まで徹底解剖します。${highlightText}`;
+      analystInsight =
+        '同じ最強候補でも「一般投票での無敵感」と「厳格ルールの宇宙論スケール」では見え方が大きく変わります。気になる作品はPrime Videoや原作で最新の強さを確認してみてください。';
+      break;
+    case 'anime-strongest-ranking':
+      leadParagraph = `${context.headline}。単なる人気投票にとどまらず、日米投票と国内外の厳格考察ルールを並べて「なぜ順位が入れ替わるのか」まで一気読みで整理しました。${highlightText}`;
+      analystInsight =
+        '最強ランキングは固定の順位表ではなく、採用する評価軸・対象媒体（アニメ版か原作完結込みか）・ギャグ補正の線引きで姿を変える鏡のような存在です。次回は個別キャラや頂上対決の深掘りもお楽しみに。';
+      break;
+    case 'anime-strongest-matchup':
+      leadParagraph = `${context.headline}。永遠の論争カードについて「人気投票・TVアニメ限定・日本最強スレ・海外VSBW」の4ルール別に勝敗と決定的ポイントを検証します。${highlightText}`;
+      analystInsight =
+        'どちらが強いかを語るときは「どのルール・どの媒体で比べるか」を揃えるのが最大のコツ。ルールごとの勝敗差を見比べることで、各キャラクターの本来の持ち味がよりくっきり浮かび上がります。';
+      break;
     case 'anime-morning-digest':
       leadParagraph = `${context.asOfDateJst}にチェックしたい注目アニメを1作品ずつピックアップ。無料で観られる公式PV映像や放送スケジュールも一緒にまとめました。${highlightText}`;
       analystInsight =

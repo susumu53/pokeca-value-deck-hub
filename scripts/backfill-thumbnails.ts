@@ -29,6 +29,9 @@ const postIdFilter = postIdsArg
 
 const MEDIA_TYPES: ReadonlySet<BlogArticleType> = new Set<AnimeGameArticleType>([
   'anime-work-spotlight',
+  'anime-strongest-character',
+  'anime-strongest-ranking',
+  'anime-strongest-matchup',
   'anime-morning-digest',
   'anime-composite-ranking',
   'anime-vod-broadcast-guide',

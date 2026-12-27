@@ -127,6 +127,9 @@ export const ARTICLE_CATEGORY_MAP: Record<BlogArticleType, string> = {
   'deck-guide': 'デッキ解説・構築ガイド',
   'high-value-report': '高額ランキング',
   'anime-work-spotlight': 'アニメ話題・トレンド',
+  'anime-strongest-character': '最強アニメキャラ考察',
+  'anime-strongest-ranking': '最強アニメキャラ考察',
+  'anime-strongest-matchup': '最強アニメキャラ考察',
   'anime-morning-digest': 'アニメ最新ニュース',
   'anime-composite-ranking': '今期アニメランキング',
   'anime-vod-broadcast-guide': 'アニメ配信・放送ガイド',
@@ -2777,6 +2780,9 @@ async function generateHighValueReportArticle(
 
 const ANIME_GAME_TYPES: ReadonlySet<BlogArticleType> = new Set<AnimeGameArticleType>([
   'anime-work-spotlight',
+  'anime-strongest-character',
+  'anime-strongest-ranking',
+  'anime-strongest-matchup',
   'anime-morning-digest',
   'anime-composite-ranking',
   'anime-vod-broadcast-guide',

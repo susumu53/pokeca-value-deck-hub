@@ -223,3 +223,43 @@ export function selectNextAnimeForSpotlight<
     return timeA.localeCompare(timeB);
   })[0];
 }
+
+export function selectNextByArticleTypeKey<T extends { id: string; label?: string }>(
+  items: readonly T[],
+  history: PublishHistory,
+  articleType: BlogArticleType,
+  explicitQuery?: string,
+): T {
+  if (items.length === 0) {
+    throw new Error(`ローテーション対象データが存在しません (${articleType})`);
+  }
+
+  const trimmed = explicitQuery?.trim() ?? '';
+  if (trimmed) {
+    const qLower = trimmed.normalize('NFKC').toLowerCase();
+    const exact = items.find((item) => item.id.toLowerCase() === qLower);
+    if (exact) return exact;
+    const partial = items.find((item) =>
+      (item.label ?? item.id).normalize('NFKC').toLowerCase().includes(qLower),
+    );
+    if (partial) return partial;
+  }
+
+  const lastPublishedByKey = new Map<string, string>();
+  for (const rec of history.records) {
+    if (rec.articleType !== articleType || !rec.targetAnimeKey) continue;
+    const prev = lastPublishedByKey.get(rec.targetAnimeKey);
+    if (!prev || rec.publishedAt > prev) {
+      lastPublishedByKey.set(rec.targetAnimeKey, rec.publishedAt);
+    }
+  }
+
+  const unposted = items.find((item) => !lastPublishedByKey.has(item.id));
+  if (unposted) return unposted;
+
+  return [...items].sort((a, b) => {
+    const timeA = lastPublishedByKey.get(a.id) ?? '';
+    const timeB = lastPublishedByKey.get(b.id) ?? '';
+    return timeA.localeCompare(timeB);
+  })[0];
+}

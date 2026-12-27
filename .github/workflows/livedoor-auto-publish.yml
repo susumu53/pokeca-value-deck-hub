@@ -24,6 +24,9 @@ on:
         type: choice
         options:
           - auto
+          - anime-strongest-character
+          - anime-strongest-ranking
+          - anime-strongest-matchup
           - anime-work-spotlight
           - anime-morning-digest
           - anime-composite-ranking

@@ -50,6 +50,17 @@ import {
   wrapWithArticleMicrodata,
 } from '@/blog/structuredData';
 import {
+  renderStrongestCharacterDeepDive,
+  renderStrongestMatchupShowcase,
+  renderStrongestRankingShowcase,
+} from '@/blog/strongestAnimeTemplates';
+import {
+  getStrongestCharacterById,
+  STRONGEST_ANIME_CHARACTERS,
+  STRONGEST_DREAM_MATCHUPS,
+  STRONGEST_RANKING_THEMES,
+} from '@/data/strongestAnimeCharacters';
+import {
   buildMediaDisclaimerHtml,
   buildPrDisclosureHtml,
   escapeHtml,
@@ -71,6 +82,7 @@ import {
   PublishHistory,
   readPublishHistory,
   selectNextAnimeForSpotlight,
+  selectNextByArticleTypeKey,
 } from '@/blog/publishHistory';
 import { buildSlotDedupeKey } from '@/blog/scheduleRouter';
 import { getSectionBannerUrl } from '@/blog/thumbnailStore';
@@ -286,6 +298,9 @@ export function loadLiveAnimeGameBundle(
 
 const CATEGORY_MAP: Record<AnimeGameArticleType, string> = {
   'anime-work-spotlight': 'アニメ話題・トレンド',
+  'anime-strongest-character': '最強アニメキャラ考察',
+  'anime-strongest-ranking': '最強アニメキャラ考察',
+  'anime-strongest-matchup': '最強アニメキャラ考察',
   'anime-morning-digest': 'アニメ最新ニュース',
   'anime-composite-ranking': '今期アニメランキング',
   'anime-vod-broadcast-guide': 'アニメ配信・放送ガイド',
@@ -1413,6 +1428,208 @@ export async function generateAnimeGameArticle(params: {
     sourceNotes = [
       '情報整理: AniList公開統計（スコア分布・完走率・投票タグ） / ニコニコ動画公式検索API v2（各話コメント反応） / Annict API（国内視聴登録集計） / Wikipedia（CC BY-SA 4.0） / Kitsu API / しょぼいカレンダー / 公式YouTube埋め込み（oEmbed検証済み）',
       '※外部レビューサイトのスクレイピング、個人感想文の無断転載、AIによる架空口コミ生成は行わず、匿名統計データと編集部による両面分析を区分表示しています。',
+      imageAttrNote,
+    ];
+  } else if (articleType === 'anime-strongest-character') {
+    isMinimalRankingLayout = true;
+    accentHex = '#6366f1';
+    const hist: PublishHistory = params.history ?? readPublishHistory();
+    const picked = selectNextByArticleTypeKey(
+      STRONGEST_ANIME_CHARACTERS.map((c) => ({ ...c, label: `${c.name} ${c.workTitle}` })),
+      hist,
+      'anime-strongest-character',
+      params.targetAnime,
+    );
+    targetAnimeKey = picked.id;
+    const workNorm = normalizeAnimeTitle(picked.workSearchKeyword);
+    const matchedProduct =
+      Object.entries(bundle.mediaCommerce?.workGalleries ?? {}).find(([k]) => {
+        const kn = normalizeAnimeTitle(k);
+        return kn && workNorm && (kn.includes(workNorm) || workNorm.includes(kn));
+      })?.[1]?.[0] ??
+      animeCommerce.find((p) => {
+        const pn = normalizeAnimeTitle(p.title);
+        return pn && workNorm && pn.includes(workNorm.slice(0, 4));
+      });
+    featuredEyecatch = matchedProduct
+      ? makeAnimeProductEyecatch(matchedProduct)
+      : findFirstRankingAnimeEyecatch();
+    const matchedPv = resolveOfficialPvForWork(picked.workSearchKeyword, workNorm, new Set<string>());
+    const relatedChars = STRONGEST_ANIME_CHARACTERS.filter(
+      (c) => c.id !== picked.id && c.dimensionLevel === picked.dimensionLevel,
+    ).slice(0, 3);
+
+    title = `【最強アニメキャラ】${picked.name}の強さ・能力・弱点徹底解剖｜4軸評価＆原作比較`;
+    keywords = [picked.name, picked.workTitle, '最強アニメキャラ', '強さランキング', '能力'];
+    heroTitle = `最強候補『${picked.name}』徹底解剖`;
+    heroSubtitle = `${picked.workTitle}｜${picked.archetype}・${picked.dimensionLabel}`;
+    summaryPoints = [
+      `国内投票：${picked.axisEvaluations.jpGeneralVote}`,
+      `国内最強スレ：${picked.axisEvaluations.jpStrictDebate}`,
+      `海外VSBW / Tier：${picked.axisEvaluations.globalStrictTier}`,
+    ];
+    commentary = await runMediaCommentary({
+      headline: title,
+      highlights: summaryPoints,
+      featuredItems: [
+        {
+          key: picked.id,
+          title: picked.name,
+          meta: `${picked.archetype} / ${picked.dimensionLabel}`,
+          description: picked.overviewSummary,
+        },
+      ],
+    });
+    sectionsHtml = [
+      renderStrongestCharacterDeepDive(picked, affiliateConfig, {
+        coverImageUrl: matchedProduct?.imageUrl ?? null,
+        coverYahooUrl: matchedProduct?.yahooUrl ?? null,
+        pv: matchedPv,
+        relatedCharacters: relatedChars,
+      }),
+    ];
+    faqItems = [
+      {
+        question: `${picked.name}は最強アニメキャラランキングでどの位置ですか？`,
+        answer: `国内一般投票では「${picked.axisEvaluations.jpGeneralVote}」、日本の厳格な最強議論スレでは「${picked.axisEvaluations.jpStrictDebate}」、海外VSBW基準では「${picked.axisEvaluations.globalStrictTier}」と評価されています。`,
+      },
+      {
+        question: `${picked.name}の弱点や限界は何ですか？`,
+        answer: picked.weaknessesAndLimits[0] ?? '採用する評価ルールや対象媒体（アニメ版か原作完結込みか）によって立ち位置が変わります。',
+      },
+      {
+        question: `『${picked.workTitle}』はどこで見れますか？`,
+        answer: '記事内のAmazon Prime Videoボタンや原作検索リンクから最新の配信・書籍状況をご確認いただけます。',
+      },
+    ];
+    sourceNotes = [
+      '参照データ: みんなのランキング（2026年7月/12月確認値） / Ranker（2025年10月更新） / HowStuffWorks（2025年9月） / 全ジャンル主人公最強議論スレまとめ / VS Battles Wiki（2024年改訂後Tier基準）',
+      '※「最強」の順位は人気投票・描写規模・媒体（TVアニメ版／原作最終盤）によって変動する非公式考察コンテンツです。',
+      imageAttrNote,
+    ];
+  } else if (articleType === 'anime-strongest-ranking') {
+    isMinimalRankingLayout = true;
+    accentHex = '#f59e0b';
+    const hist: PublishHistory = params.history ?? readPublishHistory();
+    const pickedTheme = selectNextByArticleTypeKey(
+      STRONGEST_RANKING_THEMES.map((t) => ({ ...t, label: `${t.titlePrefix} ${t.seoSubtitle}` })),
+      hist,
+      'anime-strongest-ranking',
+      params.targetAnime,
+    );
+    targetAnimeKey = pickedTheme.id;
+    const featuredChars = pickedTheme.featuredCharacterIds
+      .map((id) => getStrongestCharacterById(id))
+      .filter((c): c is NonNullable<typeof c> => Boolean(c));
+    featuredEyecatch = findFirstRankingAnimeEyecatch();
+
+    title = `${pickedTheme.titlePrefix}｜${pickedTheme.seoSubtitle}`;
+    keywords = ['最強アニメキャラ', 'アニメキャラランキング', '強さ議論', '転スラ', 'ワンパンマン', 'ドラゴンボール'];
+    heroTitle = pickedTheme.heroTitle;
+    heroSubtitle = pickedTheme.heroSubtitle;
+    summaryPoints = [
+      pickedTheme.leadAngle,
+      `厳選${featuredChars.length}キャラを「強さの5次元・能力・弱点・視聴導線」付きで徹底比較`,
+    ];
+    commentary = {
+      ...buildRuleBasedCommentary({
+        articleType,
+        asOfDateJst,
+        headline: title,
+        metricsSummary: { animeCount: featuredChars.length },
+        highlights: summaryPoints,
+        riskFactors: defaultRiskFactors,
+        domain: 'anime',
+      }),
+      leadParagraph: pickedTheme.leadAngle,
+    };
+    sectionsHtml = [
+      renderStrongestRankingShowcase(pickedTheme, featuredChars, affiliateConfig),
+    ];
+    faqItems = [
+      {
+        question: 'アニメ史上最強のキャラクターは結局誰ですか？',
+        answer:
+          '唯一の公式な答えはありません。日本の一般投票（2026年12月）はリムル＝テンペスト、海外Rankerはサイタマ、国内最強スレ最上位は高遠夜霧や鹿目まどか等、海外VSBWではTier 0〜メタ超越勢が頂点に位置付けられます。',
+      },
+      {
+        question: 'なぜ人気投票と専門的な強さ議論で順位が大きく違うのですか？',
+        answer:
+          '人気投票では無敵感・汎用性・最新シーズンの露出が重視されるのに対し、専門議論ではギャグ補正を排し「世界観規模（Cosmology）」と「原作最終盤の描写」で厳密に比較するためです。',
+      },
+      {
+        question: 'ランキングの比較対象をどう見分ければよいですか？',
+        answer:
+          '①人気か宇宙論か、②TVアニメ範囲のみか原作最終盤込みか、③ギャグ補正やメタ能力を認めるか、の3点を確認すると各ランキングの意図が明確に分かります。',
+      },
+    ];
+    sourceNotes = [
+      '参照データ: みんなのランキング（2026年12月27日確認: 24,423人・92,790票） / Ranker（2025年10月更新: 14.6万人超参加） / HowStuffWorks（2025年9月） / 全ジャンル主人公最強議論スレ / VS Battles Wiki（2024年改訂Tiering System）',
+      '※本記事は複数評価軸・考察コミュニティの公開情報をもとに編集部が構造化した比較考察です。',
+      imageAttrNote,
+    ];
+  } else if (articleType === 'anime-strongest-matchup') {
+    isMinimalRankingLayout = true;
+    accentHex = '#e11d48';
+    const hist: PublishHistory = params.history ?? readPublishHistory();
+    const pickedMatch = selectNextByArticleTypeKey(
+      STRONGEST_DREAM_MATCHUPS.map((m) => ({ ...m, label: `${m.matchTitle} ${m.tagline}` })),
+      hist,
+      'anime-strongest-matchup',
+      params.targetAnime,
+    );
+    targetAnimeKey = pickedMatch.id;
+    const leftChar = getStrongestCharacterById(pickedMatch.leftId) ?? STRONGEST_ANIME_CHARACTERS[0];
+    const rightChar = getStrongestCharacterById(pickedMatch.rightId) ?? STRONGEST_ANIME_CHARACTERS[1];
+    const usedIds = new Set<string>();
+    const leftPv = resolveOfficialPvForWork(
+      leftChar.workSearchKeyword,
+      normalizeAnimeTitle(leftChar.workSearchKeyword),
+      usedIds,
+    );
+    const rightPv = resolveOfficialPvForWork(
+      rightChar.workSearchKeyword,
+      normalizeAnimeTitle(rightChar.workSearchKeyword),
+      usedIds,
+    );
+    featuredEyecatch = findFirstRankingAnimeEyecatch();
+
+    title = `【最強対決検証】${pickedMatch.matchTitle}はどっちが強い？4ルール別に徹底比較`;
+    keywords = [leftChar.name, rightChar.name, '最強アニメキャラ', 'どっちが強い', '強さ議論'];
+    heroTitle = `${leftChar.name} VS ${rightChar.name}`;
+    heroSubtitle = pickedMatch.tagline;
+    summaryPoints = [
+      `一般投票視点：${pickedMatch.verdictsByRule.jpPopularVote}`,
+      `国内最強スレ基準：${pickedMatch.verdictsByRule.jpStrictDebate}`,
+      `海外VSBW基準：${pickedMatch.verdictsByRule.globalVsbwTier}`,
+    ];
+    commentary = await runMediaCommentary({
+      headline: title,
+      highlights: summaryPoints,
+      featuredItems: [
+        { key: leftChar.id, title: leftChar.name, meta: leftChar.archetype, description: leftChar.overviewSummary },
+        { key: rightChar.id, title: rightChar.name, meta: rightChar.archetype, description: rightChar.overviewSummary },
+      ],
+    });
+    sectionsHtml = [
+      renderStrongestMatchupShowcase(pickedMatch, leftChar, rightChar, affiliateConfig, {
+        leftPv,
+        rightPv,
+      }),
+    ];
+    faqItems = [
+      {
+        question: `${leftChar.name}と${rightChar.name}は結局どちらが強いですか？`,
+        answer: pickedMatch.conclusionSummary,
+      },
+      {
+        question: '勝敗を分ける最大のポイントは何ですか？',
+        answer: pickedMatch.keyBattlePoint,
+      },
+    ];
+    sourceNotes = [
+      '参照データ: みんなのランキング / Ranker / 全ジャンル主人公最強議論スレ / VS Battles Wiki（各評価軸の公開比較ルール）',
+      '※クロスオーバー対決の結論は採用ルール・対象媒体（TVアニメ版／原作最終盤）によって変動する非公式考察です。',
       imageAttrNote,
     ];
   } else if (articleType === 'anime-morning-digest') {

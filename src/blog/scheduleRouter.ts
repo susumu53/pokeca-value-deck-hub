@@ -90,16 +90,16 @@ export function resolveScheduledArticleType(
   const day = parseUtcDateFromJstString(dateJst).getUTCDay();
   if (slot === 'morning') {
     switch (day) {
-      case 1: // Mon — 注目アニメ1作品深掘り特集
-        return 'anime-work-spotlight';
+      case 1: // Mon — 最強アニメキャラ徹底解剖（16体ローテ）
+        return 'anime-strongest-character';
       case 2: // Tue — 週1回の独自ランキング
         return 'anime-composite-ranking';
-      case 3: // Wed — 注目アニメ1作品深掘り特集
-        return 'anime-work-spotlight';
+      case 3: // Wed — 最強アニメキャラランキング＆評価軸徹底比較（6テーマローテ）
+        return 'anime-strongest-ranking';
       case 4: // Thu — 作品別ビジュアル＆配信・放送ガイド
         return 'anime-vod-broadcast-guide';
-      case 5: // Fri — 注目アニメ1作品深掘り特集
-        return 'anime-work-spotlight';
+      case 5: // Fri — 最強ドリームマッチ相性検証（12対決ローテ）
+        return 'anime-strongest-matchup';
       case 6: // Sat — 週末アニメ作品特集＆公式PVまとめ
         return 'anime-morning-digest';
       case 0: // Sun
