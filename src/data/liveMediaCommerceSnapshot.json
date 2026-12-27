@@ -1,6 +1,6 @@
 {
-  "fetchedAt": "2026-12-27T09:53:44.007Z",
-  "status": "ok",
+  "fetchedAt": "2026-12-27T10:12:23.217Z",
+  "status": "error",
   "animeItems": [
     {
       "id": "anime-trend-1",
@@ -846,5 +846,6 @@
         "workKey": "地雷なんですか地原さん"
       }
     ]
-  }
+  },
+  "error": "1 queries failed"
 }

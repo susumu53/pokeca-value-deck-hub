@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-27T09:22:00.089Z",
+  "fetchedAt": "2026-12-27T10:11:06.700Z",
   "twitch": {
     "status": "skipped-no-credentials",
     "language": "ja",
@@ -9,8 +9,37 @@
   },
   "youtubeStandalone": {
     "status": "ok",
-    "enrichedWithApi": false,
+    "enrichedWithApi": true,
     "items": [
+      {
+        "videoId": "UOzDq4qbGzY",
+        "channelId": "UCeLzT-7b2PBcunJplmWtoDg",
+        "channelName": "周防パトラ (Patra Channel)",
+        "title": "【ロックマンDASH2 エピソード2 大いなる遺産 】最終回？！最後の鍵へ！ロックマンDASH2をやってみる！【周防パトラ】",
+        "publishedAt": "2026-12-27T09:35:36+00:00",
+        "fetchedAt": "2026-12-27T10:11:06.700Z",
+        "url": "https://www.youtube.com/watch?v=UOzDq4qbGzY",
+        "concurrentViewers": null,
+        "viewCount": 59247,
+        "matchedGame": null
+      },
+      {
+        "videoId": "eUvCwF6ltBU",
+        "channelId": "UCSFCh5NL4qXrAy9u-u2lX3g",
+        "channelName": "葛葉 (Kuzuha Channel)",
+        "title": "【VCR STORY】ニューメタタウン【GTA】#11",
+        "publishedAt": "2026-12-27T09:34:43+00:00",
+        "fetchedAt": "2026-12-27T10:11:06.700Z",
+        "url": "https://www.youtube.com/watch?v=eUvCwF6ltBU",
+        "concurrentViewers": 28733,
+        "viewCount": 65905,
+        "matchedGame": {
+          "canonicalTitle": "Grand Theft Auto V",
+          "matchedKeyword": "vcr story",
+          "steamAppId": 271590,
+          "confidence": "high"
+        }
+      },
       {
         "videoId": "7K9EyUs3_KU",
         "channelId": "UC1DCedRgGHBdm81E1llLhOQ",
@@ -29,10 +58,10 @@
         "channelName": "叶 (Kanae Channel)",
         "title": "【#VCRSTORY】＃12 脚本家の橘ひなのにボイス収録のための台本を依頼する叶【にじさんじ/叶/切り抜き】",
         "publishedAt": "2026-12-27T05:41:59+00:00",
-        "fetchedAt": "2026-12-27T09:22:00.089Z",
+        "fetchedAt": "2026-12-27T10:11:06.700Z",
         "url": "https://www.youtube.com/watch?v=RcypKQ-iVRc",
         "concurrentViewers": null,
-        "viewCount": null,
+        "viewCount": 21852,
         "matchedGame": {
           "canonicalTitle": "Grand Theft Auto V",
           "matchedKeyword": "vcrstory",
@@ -46,10 +75,10 @@
         "channelName": "葛葉 (Kuzuha Channel)",
         "title": "【VCR STORY】Day10｜葛葉、キッザニアで大人の偉大さを識る【葛葉/にじさんじ/切り抜き】",
         "publishedAt": "2026-12-27T03:51:05+00:00",
-        "fetchedAt": "2026-12-27T09:22:00.089Z",
+        "fetchedAt": "2026-12-27T10:11:06.700Z",
         "url": "https://www.youtube.com/watch?v=LENwraYd1jA",
         "concurrentViewers": null,
-        "viewCount": null,
+        "viewCount": 43115,
         "matchedGame": {
           "canonicalTitle": "Grand Theft Auto V",
           "matchedKeyword": "vcr story",
@@ -63,10 +92,27 @@
         "channelName": "叶 (Kanae Channel)",
         "title": "【#VCRSTORY】＃11 メリークリスマス！お嬢たちからのプレゼントに大喜びの叶じいや【にじさんじ/叶/切り抜き】",
         "publishedAt": "2026-12-27T02:11:41+00:00",
-        "fetchedAt": "2026-12-27T09:22:00.089Z",
+        "fetchedAt": "2026-12-27T10:11:06.700Z",
         "url": "https://www.youtube.com/watch?v=GSTPoSlGFGo",
         "concurrentViewers": null,
-        "viewCount": null,
+        "viewCount": 27127,
+        "matchedGame": {
+          "canonicalTitle": "Grand Theft Auto V",
+          "matchedKeyword": "vcrstory",
+          "steamAppId": 271590,
+          "confidence": "high"
+        }
+      },
+      {
+        "videoId": "D3MVX3surrg",
+        "channelId": "UCspv01oxUFf_MTSipURRhkA",
+        "channelName": "叶 (Kanae Channel)",
+        "title": "＃13 あと何回大型ができるんでしょうか | #VCRSTORY【にじさんじ/叶】",
+        "publishedAt": "2026-12-27T02:11:11+00:00",
+        "fetchedAt": "2026-12-27T10:11:06.700Z",
+        "url": "https://www.youtube.com/watch?v=D3MVX3surrg",
+        "concurrentViewers": 14681,
+        "viewCount": 18353,
         "matchedGame": {
           "canonicalTitle": "Grand Theft Auto V",
           "matchedKeyword": "vcrstory",
@@ -78,12 +124,12 @@
         "videoId": "tX2WEh_IlNk",
         "channelId": "UCvaTdHTWBGv3MKj3KVqJVCw",
         "channelName": "猫又おかゆ (Okayu Ch.)",
-        "title": "【】なんかやる【猫又おかゆ/ホロライブ】",
+        "title": "2026年 どんな1年でしたか？",
         "publishedAt": "2026-12-26T19:09:18+00:00",
-        "fetchedAt": "2026-12-27T09:22:00.089Z",
+        "fetchedAt": "2026-12-27T10:11:06.700Z",
         "url": "https://www.youtube.com/watch?v=tX2WEh_IlNk",
         "concurrentViewers": null,
-        "viewCount": null,
+        "viewCount": 0,
         "matchedGame": null
       },
       {
@@ -92,10 +138,10 @@
         "channelName": "叶 (Kanae Channel)",
         "title": "＃12 大型間に合うか～～？ | #VCRSTORY【にじさんじ/叶】",
         "publishedAt": "2026-12-26T18:54:57+00:00",
-        "fetchedAt": "2026-12-27T09:22:00.089Z",
+        "fetchedAt": "2026-12-27T10:11:06.700Z",
         "url": "https://www.youtube.com/watch?v=RaD4CJpPiEI",
         "concurrentViewers": null,
-        "viewCount": null,
+        "viewCount": 226866,
         "matchedGame": {
           "canonicalTitle": "Grand Theft Auto V",
           "matchedKeyword": "vcrstory",
@@ -109,10 +155,10 @@
         "channelName": "葛葉 (Kuzuha Channel)",
         "title": "【VCR STORY】アイリス王【GTA】#10",
         "publishedAt": "2026-12-26T18:33:06+00:00",
-        "fetchedAt": "2026-12-27T09:22:00.089Z",
+        "fetchedAt": "2026-12-27T10:11:06.700Z",
         "url": "https://www.youtube.com/watch?v=9sOytMqYLG8",
         "concurrentViewers": null,
-        "viewCount": null,
+        "viewCount": 585572,
         "matchedGame": {
           "canonicalTitle": "Grand Theft Auto V",
           "matchedKeyword": "vcr story",
@@ -126,10 +172,10 @@
         "channelName": "不知火フレア (Flare Ch.)",
         "title": "【Cozy Game Restoration】年末なので古いゲームソフトを綺麗にしよう🎮【不知火フレア/ホロライブ】",
         "publishedAt": "2026-12-26T17:32:38+00:00",
-        "fetchedAt": "2026-12-27T09:22:00.089Z",
+        "fetchedAt": "2026-12-27T10:11:06.700Z",
         "url": "https://www.youtube.com/watch?v=dx-nGn2rGIM",
         "concurrentViewers": null,
-        "viewCount": null,
+        "viewCount": 130488,
         "matchedGame": null
       },
       {
@@ -138,10 +184,10 @@
         "channelName": "猫又おかゆ (Okayu Ch.)",
         "title": "【 PUKEY GODDESS SHOT TRICK 】カワイ子ちゃんとKPPPP🥂【 猫又おかゆ/ホロライブ 】※ネタバレあり",
         "publishedAt": "2026-12-26T17:12:39+00:00",
-        "fetchedAt": "2026-12-27T09:22:00.089Z",
+        "fetchedAt": "2026-12-27T10:11:06.700Z",
         "url": "https://www.youtube.com/watch?v=5KabKfdmbdY",
         "concurrentViewers": null,
-        "viewCount": null,
+        "viewCount": 513325,
         "matchedGame": {
           "canonicalTitle": "PUKEY GODDESS SHOT TRICK",
           "matchedKeyword": "PUKEY GODDESS SHOT TRICK",
@@ -155,10 +201,10 @@
         "channelName": "白上フブキ (フブキCh。)",
         "title": "【MARVEL Tōkon: Fighting Souls】推しの過剰摂取で発狂する配信 ※ネタバレ注意【ホロライブ/白上フブキ】",
         "publishedAt": "2026-12-26T17:06:01+00:00",
-        "fetchedAt": "2026-12-27T09:22:00.089Z",
+        "fetchedAt": "2026-12-27T10:11:06.700Z",
         "url": "https://www.youtube.com/watch?v=VZMntlm2wio",
         "concurrentViewers": null,
-        "viewCount": null,
+        "viewCount": 270914,
         "matchedGame": null
       },
       {
@@ -167,28 +213,16 @@
         "channelName": "不破湊 (Fuwa Minato)",
         "title": "【VCR STORY】今日も一日【不破湊/にじさんじ】",
         "publishedAt": "2026-12-26T16:26:56+00:00",
-        "fetchedAt": "2026-12-27T09:22:00.089Z",
+        "fetchedAt": "2026-12-27T10:11:06.700Z",
         "url": "https://www.youtube.com/watch?v=uD3vFOhv4hg",
         "concurrentViewers": null,
-        "viewCount": null,
+        "viewCount": 157283,
         "matchedGame": {
           "canonicalTitle": "Grand Theft Auto V",
           "matchedKeyword": "vcr story",
           "steamAppId": 271590,
           "confidence": "high"
         }
-      },
-      {
-        "videoId": "UOzDq4qbGzY",
-        "channelId": "UCeLzT-7b2PBcunJplmWtoDg",
-        "channelName": "周防パトラ (Patra Channel)",
-        "title": "【ロックマンDASH2 エピソード2 大いなる遺産 】最終回？！最後の鍵へ！ロックマンDASH2をやってみる！【周防パトラ】",
-        "publishedAt": "2026-12-26T16:05:06+00:00",
-        "fetchedAt": "2026-12-27T09:22:00.089Z",
-        "url": "https://www.youtube.com/watch?v=UOzDq4qbGzY",
-        "concurrentViewers": null,
-        "viewCount": null,
-        "matchedGame": null
       },
       {
         "videoId": "_sfxeRcT6yo",
@@ -208,10 +242,10 @@
         "channelName": "戌神ころね (Korone Ch.)",
         "title": "僕らは今のなかで / 戌神ころね × 天音かなた(cover)",
         "publishedAt": "2026-12-26T15:01:10+00:00",
-        "fetchedAt": "2026-12-27T09:22:00.089Z",
+        "fetchedAt": "2026-12-27T10:11:06.700Z",
         "url": "https://www.youtube.com/watch?v=nJm5yr_f5Qs",
         "concurrentViewers": null,
-        "viewCount": null,
+        "viewCount": 0,
         "matchedGame": null
       },
       {
@@ -232,10 +266,10 @@
         "channelName": "周防パトラ (Patra Channel)",
         "title": "【オリジナル楽曲】MINNA～!【周防パトラ】",
         "publishedAt": "2026-12-26T11:00:09+00:00",
-        "fetchedAt": "2026-12-27T09:22:00.089Z",
+        "fetchedAt": "2026-12-27T10:11:06.700Z",
         "url": "https://www.youtube.com/watch?v=FdggVjtiQKE",
         "concurrentViewers": null,
-        "viewCount": null,
+        "viewCount": 115076,
         "matchedGame": null
       },
       {
@@ -244,10 +278,10 @@
         "channelName": "周防パトラ (Patra Channel)",
         "title": "#2【ロックマンDASH2 エピソード2 大いなる遺産 】2つ目の鍵から！ロックマンDASH2をやってみる！【周防パトラ】",
         "publishedAt": "2026-12-26T10:56:35+00:00",
-        "fetchedAt": "2026-12-27T09:22:00.089Z",
+        "fetchedAt": "2026-12-27T10:11:06.700Z",
         "url": "https://www.youtube.com/watch?v=V4oI95jye5c",
         "concurrentViewers": null,
-        "viewCount": null,
+        "viewCount": 127369,
         "matchedGame": null
       },
       {
@@ -256,10 +290,10 @@
         "channelName": "白上フブキ (フブキCh。)",
         "title": "未完成婚姻論 /黒上フブキ(cover)",
         "publishedAt": "2026-12-26T10:00:08+00:00",
-        "fetchedAt": "2026-12-27T09:22:00.089Z",
+        "fetchedAt": "2026-12-27T10:11:06.700Z",
         "url": "https://www.youtube.com/watch?v=HUWNDEPGJpk",
         "concurrentViewers": null,
-        "viewCount": null,
+        "viewCount": 149810,
         "matchedGame": null
       },
       {
@@ -302,10 +336,10 @@
         "channelName": "白上フブキ (フブキCh。)",
         "title": "【3D LIVE】ブラフマン/歌詞無しver【ホロライブ/白上フブキ】",
         "publishedAt": "2026-12-26T04:23:10+00:00",
-        "fetchedAt": "2026-12-27T09:22:00.089Z",
+        "fetchedAt": "2026-12-27T10:11:06.700Z",
         "url": "https://www.youtube.com/watch?v=9oLBcswTYVE",
         "concurrentViewers": null,
-        "viewCount": null,
+        "viewCount": 53519,
         "matchedGame": null
       },
       {
@@ -360,10 +394,10 @@
         "channelName": "不破湊 (Fuwa Minato)",
         "title": "【VCR STORY】クリぼっちによるクリぼっちのためのクリスマス開催【不破湊/にじさんじ】",
         "publishedAt": "2026-12-25T15:40:35+00:00",
-        "fetchedAt": "2026-12-27T09:22:00.089Z",
+        "fetchedAt": "2026-12-27T10:11:06.700Z",
         "url": "https://www.youtube.com/watch?v=smyOhN3JqTk",
         "concurrentViewers": null,
-        "viewCount": null,
+        "viewCount": 282247,
         "matchedGame": {
           "canonicalTitle": "Grand Theft Auto V",
           "matchedKeyword": "vcr story",
@@ -377,10 +411,10 @@
         "channelName": "兎田ぺこら (Pekora Ch.)",
         "title": "チキン冷やし会場2026【ホロライブ/兎田ぺこら】",
         "publishedAt": "2026-12-25T14:47:13+00:00",
-        "fetchedAt": "2026-12-27T09:22:00.089Z",
+        "fetchedAt": "2026-12-27T10:11:06.700Z",
         "url": "https://www.youtube.com/watch?v=BMPyLDBk-q0",
         "concurrentViewers": null,
-        "viewCount": null,
+        "viewCount": 1846833,
         "matchedGame": null
       },
       {
@@ -401,10 +435,10 @@
         "channelName": "戌神ころね (Korone Ch.)",
         "title": "【オフコラボ】フカヒレママと一緒にホラゲーやるぞ！！！！！🎄【戌神ころね/フカヒレ】",
         "publishedAt": "2026-12-25T11:20:36+00:00",
-        "fetchedAt": "2026-12-27T09:22:00.089Z",
+        "fetchedAt": "2026-12-27T10:11:06.700Z",
         "url": "https://www.youtube.com/watch?v=-StMgoLFcaY",
         "concurrentViewers": null,
-        "viewCount": null,
+        "viewCount": 285868,
         "matchedGame": {
           "canonicalTitle": "ホラー・インディー特集",
           "matchedKeyword": "ホラゲ",
@@ -540,40 +574,16 @@
         "channelName": "不破湊 (Fuwa Minato)",
         "title": "【VCR STORY】新米警察そしてクリスマス【不破湊/にじさんじ】",
         "publishedAt": "2026-12-24T18:22:40+00:00",
-        "fetchedAt": "2026-12-27T09:22:00.089Z",
+        "fetchedAt": "2026-12-27T10:11:06.700Z",
         "url": "https://www.youtube.com/watch?v=7eAM226MSFY",
         "concurrentViewers": null,
-        "viewCount": null,
+        "viewCount": 195615,
         "matchedGame": {
           "canonicalTitle": "Grand Theft Auto V",
           "matchedKeyword": "vcr story",
           "steamAppId": 271590,
           "confidence": "high"
         }
-      },
-      {
-        "videoId": "KZtLIUffR1Y",
-        "channelId": "UCvInZx9h3jC2JzsIzoOebWg",
-        "channelName": "不知火フレア (Flare Ch.)",
-        "title": "【MemberOnly/甘々雑談】今年もクリスマスは一緒に過ごそうね💗🎄【不知火フレア/ホロライブ】",
-        "publishedAt": "2026-12-24T18:12:18+00:00",
-        "fetchedAt": "2026-12-25T02:55:54.931Z",
-        "url": "https://www.youtube.com/watch?v=KZtLIUffR1Y",
-        "concurrentViewers": null,
-        "viewCount": null,
-        "matchedGame": null
-      },
-      {
-        "videoId": "Yhw4ByBSvI8",
-        "channelId": "UCeLzT-7b2PBcunJplmWtoDg",
-        "channelName": "周防パトラ (Patra Channel)",
-        "title": "#2【リンダキューブアゲイン】サイコサンタ？！クリスマスなのでリンダキューブをやります。【周防パトラ】",
-        "publishedAt": "2026-12-24T17:21:02+00:00",
-        "fetchedAt": "2026-12-25T17:32:30.199Z",
-        "url": "https://www.youtube.com/watch?v=Yhw4ByBSvI8",
-        "concurrentViewers": null,
-        "viewCount": null,
-        "matchedGame": null
       }
     ]
   },

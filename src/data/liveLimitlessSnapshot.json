@@ -1,8 +1,16 @@
 {
-  "updatedAt": "2026-12-27T09:22:25.491Z",
+  "updatedAt": "2026-12-27T10:11:22.076Z",
   "sampleTournaments": 8,
-  "samplePlayers": 854,
+  "samplePlayers": 1008,
   "tournaments": [
+    {
+      "id": "6b286e63688eccc4e903e997",
+      "name": "🪎Vault Of Games #16🪙|REGIONAL FORMAT🏆|WEEKLY",
+      "date": "2026-12-27T02:00:00.000Z",
+      "players": 164,
+      "winnerDeck": "Basic Box",
+      "url": "https://play.limitlesstcg.com/tournament/6b286e63688eccc4e903e997/standings"
+    },
     {
       "id": "6b2028e20b0fde77631dde9d",
       "name": "Pokemon TCG Lounge: Dragapult-Free Tournament #2",
@@ -58,124 +66,116 @@
       "players": 136,
       "winnerDeck": "Dhelmise",
       "url": "https://play.limitlesstcg.com/tournament/6b2c90765f0cd3586df62ad8/standings"
-    },
-    {
-      "id": "6ab0e8dee905c1db68746c08",
-      "name": "Dark Pulse \"Saturday\" Casuals 12/26",
-      "date": "2026-12-26T08:40:00.000Z",
-      "players": 10,
-      "winnerDeck": "Lopunny Dudunsparce",
-      "url": "https://play.limitlesstcg.com/tournament/6ab0e8dee905c1db68746c08/standings"
     }
   ],
   "topDecks": [
     {
       "deckId": "basic-box-m",
       "deckName": "Basic Box",
-      "count": 61,
-      "wins": 0,
-      "top8": 2,
+      "count": 70,
+      "wins": 1,
+      "top8": 3,
       "url": "https://play.limitlesstcg.com/decks/basic-box-m",
-      "sharePct": 7.1
+      "sharePct": 6.9
     },
     {
       "deckId": "dragapult-ex",
       "deckName": "Dragapult",
-      "count": 56,
-      "wins": 0,
-      "top8": 3,
-      "url": "https://play.limitlesstcg.com/decks/dragapult-ex",
-      "sharePct": 6.6
-    },
-    {
-      "deckId": "mega-greninja-ex",
-      "deckName": "Mega Greninja",
-      "count": 44,
+      "count": 62,
       "wins": 0,
       "top8": 2,
-      "url": "https://play.limitlesstcg.com/decks/mega-greninja-ex",
-      "sharePct": 5.2
+      "url": "https://play.limitlesstcg.com/decks/dragapult-ex",
+      "sharePct": 6.2
     },
     {
       "deckId": "mega-excadrill-ex",
       "deckName": "Mega Excadrill",
-      "count": 44,
+      "count": 51,
       "wins": 1,
       "top8": 2,
       "url": "https://play.limitlesstcg.com/decks/mega-excadrill-ex",
-      "sharePct": 5.2
+      "sharePct": 5.1
+    },
+    {
+      "deckId": "mega-greninja-ex",
+      "deckName": "Mega Greninja",
+      "count": 50,
+      "wins": 0,
+      "top8": 2,
+      "url": "https://play.limitlesstcg.com/decks/mega-greninja-ex",
+      "sharePct": 5
     },
     {
       "deckId": "n-zoroark",
       "deckName": "N's Zoroark",
-      "count": 44,
-      "wins": 0,
-      "top8": 4,
-      "url": "https://play.limitlesstcg.com/decks/n-zoroark",
-      "sharePct": 5.2
-    },
-    {
-      "deckId": "ogerpon-meganium-hydrapple",
-      "deckName": "Ogerpon Meganium Hydrapple",
-      "count": 36,
-      "wins": 1,
-      "top8": 4,
-      "url": "https://play.limitlesstcg.com/decks/ogerpon-meganium-hydrapple",
-      "sharePct": 4.2
-    },
-    {
-      "deckId": "slowking-scr",
-      "deckName": "Slowking",
-      "count": 35,
-      "wins": 0,
-      "top8": 1,
-      "url": "https://play.limitlesstcg.com/decks/slowking-scr",
-      "sharePct": 4.1
-    },
-    {
-      "deckId": "mega-rayquaza-ex",
-      "deckName": "Mega Rayquaza",
-      "count": 34,
+      "count": 49,
       "wins": 0,
       "top8": 3,
-      "url": "https://play.limitlesstcg.com/decks/mega-rayquaza-ex",
-      "sharePct": 4
+      "url": "https://play.limitlesstcg.com/decks/n-zoroark",
+      "sharePct": 4.9
     },
     {
       "deckId": "alakazam-dudunsparce",
       "deckName": "Alakazam Dudunsparce",
-      "count": 33,
+      "count": 46,
       "wins": 0,
       "top8": 1,
       "url": "https://play.limitlesstcg.com/decks/alakazam-dudunsparce",
-      "sharePct": 3.9
+      "sharePct": 4.6
     },
     {
-      "deckId": "mega-venusaur-ex",
-      "deckName": "Mega Venusaur",
-      "count": 30,
+      "deckId": "mega-rayquaza-ex",
+      "deckName": "Mega Rayquaza",
+      "count": 45,
       "wins": 0,
       "top8": 2,
-      "url": "https://play.limitlesstcg.com/decks/mega-venusaur-ex",
-      "sharePct": 3.5
+      "url": "https://play.limitlesstcg.com/decks/mega-rayquaza-ex",
+      "sharePct": 4.5
+    },
+    {
+      "deckId": "slowking-scr",
+      "deckName": "Slowking",
+      "count": 42,
+      "wins": 0,
+      "top8": 1,
+      "url": "https://play.limitlesstcg.com/decks/slowking-scr",
+      "sharePct": 4.2
+    },
+    {
+      "deckId": "ogerpon-meganium-hydrapple",
+      "deckName": "Ogerpon Meganium Hydrapple",
+      "count": 40,
+      "wins": 1,
+      "top8": 4,
+      "url": "https://play.limitlesstcg.com/decks/ogerpon-meganium-hydrapple",
+      "sharePct": 4
     },
     {
       "deckId": "lucario-hariyama",
       "deckName": "Lucario Hariyama",
-      "count": 26,
+      "count": 33,
       "wins": 0,
       "top8": 3,
       "url": "https://play.limitlesstcg.com/decks/lucario-hariyama",
-      "sharePct": 3
+      "sharePct": 3.3
+    },
+    {
+      "deckId": "mega-venusaur-ex",
+      "deckName": "Mega Venusaur",
+      "count": 31,
+      "wins": 0,
+      "top8": 2,
+      "url": "https://play.limitlesstcg.com/decks/mega-venusaur-ex",
+      "sharePct": 3.1
     },
     {
       "deckId": "festival-lead",
       "deckName": "Festival Lead",
-      "count": 24,
+      "count": 29,
       "wins": 2,
       "top8": 4,
       "url": "https://play.limitlesstcg.com/decks/festival-lead",
-      "sharePct": 2.8
+      "sharePct": 2.9
     }
   ]
 }
