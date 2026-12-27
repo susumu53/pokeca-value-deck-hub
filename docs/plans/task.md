@@ -37,3 +37,4 @@
 | Phase 27 | `anime-morning-digest`（`18535609`/`18519214`）を全面刷新（①厳選5大アニメニュース独自要約・外部リンクゼロ ②重複なし最新公式YouTube PV 5本 ③来期2027年冬アニメ期待度TOP10＋公式PV・公式サイト・予習導線・旧定型ブロック撤去） | done | 来期15作品(PV検証10本)同期・全27テスト(126件)＆`tsc --noEmit` PASS・本番反映完了 |
 | Phase 28 | `anime-morning-digest` の空振りリンク解消＆YouTube埋め込み主役化（プランA：①ニュース枠へ検証済み公式PV直接埋込・未登録時はYouTube検索導線 ②続編判定`hasPrequel`＋基本タイトル化で前作予習リンク修正 ③未配信1期新作の空振りPrime/ABEMA撤去） | done | ニュースPV 7/8件＆来期PV 15/15件検証・全27テスト(128件)＆`tsc --noEmit` PASS・本番反映完了 |
 | Phase 29 | 残り4つの旧テンプレート自動投稿枠（日曜朝`weekly-anime-game-wrapup`／火・木・金夜`game-hidden-gems-and-sales`・`game-want-to-play-radar`・`game-streamer-buzz-digest`）を雑誌特集型へ全面刷新し週14/14枠を品質統一（非ゲームノイズ除去・YouTubeタップ再生埋込・旧目次/バナー撤去） | done | 全27テスト(129件)＆`tsc --noEmit` PASS・本番4記事反映完了 |
+| Phase 30 | プランA投稿整理（Livedoor AtomPub `DELETE`実装・重複/廃止公開6件＋検証用下書き10件の計16件削除・履歴同期・残存アニメ/ゲーム11記事の関連記事リンク再生成） | done | Run`52088665795`成功（16/16削除・履歴42件/下書き0件）・削除6URL=404／残存主力13URL=200／404内部リンク0件確認済み |
