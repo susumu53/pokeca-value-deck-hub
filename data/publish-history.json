@@ -1,6 +1,17 @@
 {
   "records": [
     {
+      "publishedAt": "2026-12-29T18:41:25.995Z",
+      "asOfDateJst": "2026-12-30",
+      "articleType": "intel-digest",
+      "dedupeKey": "2026-12-30:evening:intel-digest",
+      "title": "【2026-12-30 ポケカ総合情報】公式・大会・専門店・海外8媒体RSS＆注目相場まとめ",
+      "categoryName": "ポケモン",
+      "postId": "18573796",
+      "postUrl": "https://pokmon.doorblog.jp/archives/18573796.html",
+      "publishMode": "publish"
+    },
+    {
       "publishedAt": "2026-12-29T04:37:27.311Z",
       "asOfDateJst": "2026-12-29",
       "articleType": "anime-composite-ranking",
