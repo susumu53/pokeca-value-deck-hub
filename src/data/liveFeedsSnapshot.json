@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T03:18:42.903Z",
+  "updatedAt": "2026-12-30T18:44:48.765Z",
   "sources": [
     {
       "sourceId": "official-gnews",
@@ -96,19 +96,104 @@
       "sourceId": "note-pokeka",
       "sourceName": "note (#ポケカ)",
       "sourceCategory": "community",
-      "title": "【2026/12/29開催分】シティリーグ前日レポート｜確認できた5大会・TOP16全80件",
-      "link": "https://note.com/ptcg_katsuya/n/na962d61722d1",
-      "publishedAt": "2026-12-30T02:45:03.000Z",
-      "summary": "こんにちは、 カツヤ（@ptcg_katsuya） です。 毎日のシティリーグ結果から、入賞デッキの分布と会場別の結果をお届けします。忙しい日の情報収集にご活用ください。 続きをみる"
+      "title": "2026年振り返り～今後の予定～",
+      "link": "https://note.com/tomring/n/n8c50b559ba73",
+      "publishedAt": "2026-12-30T17:31:35.000Z",
+      "summary": "2026年の振り返り記事、今後の予定です。 ・ポケカ活動 続きをみる"
     },
     {
       "sourceId": "note-pokeka",
       "sourceName": "note (#ポケカ)",
       "sourceCategory": "community",
-      "title": "ポケカ30周年の再販はどこで買える？コンビニ・トイザらスで見つかった店と時間帯【12月の在庫報告】",
-      "link": "https://note.com/cute_jacana889/n/nce75878870b5",
-      "publishedAt": "2026-12-30T02:35:34.000Z",
-      "summary": "午前10時、近所のファミリーマート。 新しいポケカの発売日、私はいつもその時間に行きます。だいたい2番目か3番目には買えていました。 ところが30周年のときは、着いた時点で5、6人以上が前にいました。1台のバンで、赤ちゃんを連れた人もいる大人数のグループが買いに来ていたのも見ま…"
+      "title": "ポケカの拡張パックは2027年5月から一部230円に｜変わる点とおこづかいの考え方",
+      "link": "https://note.com/pokeca_trend0/n/n8a830fe53df8",
+      "publishedAt": "2026-12-30T17:20:37.000Z",
+      "summary": "まもなく2027年です。新しい年のポケカで知っておきたいことのひとつが、拡張パックの値段の変更です。2027年5月以降に発売される一部の新商品から、メーカー希望小売価格が変わります。 お年玉やおこづかいの使い方を考える人も多い時期です。この記事では、何がいつから変わるのか、買う…"
+    },
+    {
+      "sourceId": "note-pokeka",
+      "sourceName": "note (#ポケカ)",
+      "sourceCategory": "community",
+      "title": "【転売じゃなく長期保有】ポケカ投資でレトロカードを集める理由",
+      "link": "https://note.com/mizu_sakai/n/n4af76ae7bd71",
+      "publishedAt": "2026-12-30T16:18:57.000Z",
+      "summary": "こんにちは、堺水です！ 堺水公式キャラクター。 続きをみる"
+    },
+    {
+      "sourceId": "note-pokeka",
+      "sourceName": "note (#ポケカ)",
+      "sourceCategory": "community",
+      "title": "東海3県ポケカ自主イベントカレンダーを作りました【使い方紹介】",
+      "link": "https://note.com/tanpako/n/n66e59c7dc0bc",
+      "publishedAt": "2026-12-30T14:49:57.000Z",
+      "summary": "どうも、TANPAKOです。 最近仕事の効率化についてAIを遊びで触ってまして、自分なりにポケカのイベントを楽に探せるようにしたくてカレンダーを作ってみました。 とりあえず、愛知県・岐阜県・三重県で開かれるポケモンカードの自主イベントを、カレンダー形式でまとめて見られるページを…"
+    },
+    {
+      "sourceId": "note-pokeka",
+      "sourceName": "note (#ポケカ)",
+      "sourceCategory": "community",
+      "title": "生成AIで、ポケモンカードのデッキ構成を考えてくれるサイトを自動生成した。",
+      "link": "https://note.com/sgstg1994/n/naddeef1da9ca",
+      "publishedAt": "2026-12-30T14:31:27.000Z",
+      "summary": "※生成AIの要約・編集が含まれます（下書き作成にAIを使っています）。サイト自体も生成AIで作り、デッキ構築の提案も生成AIが行います。 きっかけは、子どものデッキ構築 続きをみる"
+    },
+    {
+      "sourceId": "pokecabook",
+      "sourceName": "ポケカブック",
+      "sourceCategory": "deck",
+      "title": "【2027年1月最新】ポケカ環境デッキランキング【Tier表】",
+      "link": "https://pokecabook.com/archives/26148",
+      "publishedAt": "2026-12-30T12:25:56.000Z",
+      "category": "ポケカコラム",
+      "summary": "ポケカブックはチャンピオンズリーグ入賞や世界大会の権利獲得等の実績を持つプレイヤーたちによって運営されています。 更新日：2026/12/30【水】 現在【R8/12/29】では、『ハンマードラパルト・メガルカリオZex […]"
+    },
+    {
+      "sourceId": "pokekameshi",
+      "sourceName": "ポケカ飯",
+      "sourceCategory": "deck",
+      "title": "【シティリーグ】2026/12/30(水)開催分 優勝＆入賞デッキまとめ",
+      "link": "https://pokekameshi.com/cityleague20261230/",
+      "publishedAt": "2026-12-30T08:33:54.000Z",
+      "category": "シティリーグ",
+      "summary": "入賞デッキ一覧 2026/12/30 オープン5大会・80入賞 左右にスクロールしてベスト16まで確認できます 会場 優勝 準優勝 ベスト4 ベスト8 ベスト16 東京都ブックオフ武蔵小金井 ガブリアス バシャドラパ ド […]"
+    },
+    {
+      "sourceId": "hareruya2",
+      "sourceName": "晴れる屋2",
+      "sourceCategory": "shop",
+      "title": "《ニャースex》を使ったせいで負けた！ 「負け筋を作らない」ための考え方",
+      "link": "https://www.hareruya2.com/blogs/news/highlevel-0018",
+      "publishedAt": "2026-12-30T07:47:26.000Z",
+      "summary": "手札少ないし《ニャースex》でサポートを探そうっと♪ 本当にそれ、必要ですか？そのせいで負けますよ？ さらに"
+    },
+    {
+      "sourceId": "pokekameshi",
+      "sourceName": "ポケカ飯",
+      "sourceCategory": "deck",
+      "title": "【シニア】シティリーグ2026/12/30(水)開催分 優勝＆入賞デッキまとめ",
+      "link": "https://pokekameshi.com/cityleague20261230s/",
+      "publishedAt": "2026-12-30T07:10:25.000Z",
+      "category": "シティリーグ",
+      "summary": "同日開催のオープンリーグ：優勝・入賞デッキまとめはこちら 入賞デッキ一覧 2026/12/30 シニア3大会・20入賞 左右にスクロールしてベスト16まで確認できます 会場 優勝 準優勝 ベスト4 ベスト8 ベスト16 […]"
+    },
+    {
+      "sourceId": "pokekameshi",
+      "sourceName": "ポケカ飯",
+      "sourceCategory": "deck",
+      "title": "【超簡単】TCG用プレイマットの洗い方【3ステップ】",
+      "link": "https://pokekameshi.com/playmatwash/",
+      "publishedAt": "2026-12-30T06:00:00.000Z",
+      "category": "ポケカお役立ち",
+      "summary": "今回洗ったのは、WCS横浜のプレイマット、ラーメンピカチュウ。ラーメン好きの自分に友人がプレゼントしてくれた1枚です。 左下にコーヒーみたいなシミがついてたんですが、15分ほどつけおきしただけで落ちました。 こうやって写 […]"
+    },
+    {
+      "sourceId": "hareruya2",
+      "sourceName": "晴れる屋2",
+      "sourceCategory": "shop",
+      "title": "先にサイドを1枚とったのに逆転された！どうして！？「サイドの取り方」ガイド",
+      "link": "https://www.hareruya2.com/blogs/news/highlevel-0017",
+      "publishedAt": "2026-12-30T05:00:24.000Z",
+      "summary": "先にサイドを1枚とったのに、気づいたら逆転されてた！😱 なんでこんなことが起きるの？サイドの取り方をお教えします！！ さらに"
     },
     {
       "sourceId": "pokekameshi",
@@ -121,31 +206,13 @@
       "summary": "ドラパルトex ボムドラパルト（12/29 ジムバトル 優勝 ハト選手） デッキコード G8xYcY-fbIBng-Y8xJcD コードを選択して手動でコピーできます。 デッキを作成 ひとりまわし1面2面 ボムドラパルト […]"
     },
     {
-      "sourceId": "note-pokeka",
-      "sourceName": "note (#ポケカ)",
-      "sourceCategory": "community",
-      "title": "エクストラで使われているGレギュのカードまとめ２",
-      "link": "https://note.com/long_dietes6229/n/n500e7b1434f9",
-      "publishedAt": "2026-12-30T02:29:52.000Z",
-      "summary": "はじめていきます。 ポケモンカード151 続きをみる"
-    },
-    {
-      "sourceId": "note-pokeka",
-      "sourceName": "note (#ポケカ)",
-      "sourceCategory": "community",
-      "title": "12/30トレカ締切まとめ｜ポケカ・ワンピカ",
-      "link": "https://note.com/grand_flax8327/n/ne7a4d024c9da",
-      "publishedAt": "2026-12-30T02:27:40.000Z",
-      "summary": "2026年12月30日（水）朝時点の確認情報です。締切・条件は変更される場合があるので、応募前に必ず各店の公式ページ・公式Xで再確認してください。 年末の抽選は「締切が今日」だけ見ていると、発表と購入期間が年明けにずれ込んで通知を見落としがちです。今日は締切・発表・購入期間を分…"
-    },
-    {
-      "sourceId": "note-pokeka",
-      "sourceName": "note (#ポケカ)",
-      "sourceCategory": "community",
-      "title": "ガンギHOBBYSHOP抽選、応募でつまずいた3つの落とし穴【ロストアビス・OP-01応募記録】",
-      "link": "https://note.com/dandy_squid3792/n/nf70808fe132a",
-      "publishedAt": "2026-12-30T02:05:50.000Z",
-      "summary": "トレカの定価抽選でよく名前を見る「ガンギHOBBYSHOP」。 私もこれまでに複数回応募していて、直近ではポケモンカード「ロストアビス」BOX（4,950円＋送料700円、2027年1月5日23:59締切）と、ワンピースカード「ROMANCE DAWN【OP-01】」BOX（4…"
+      "sourceId": "pokebeach",
+      "sourceName": "PokéBeach (海外)",
+      "sourceCategory": "global",
+      "title": "“Pokemon TCG Valentine’s Box” Cards to Feature New Heart Holofoils, Full Product Details!",
+      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNZk1SSUpjVW9aa2dvaUQ3ak5rV28zNlNEUU9Pc3gxVFZPUEpqdVJaMjdxZF9ZV0hXVDdENGdiM3Bpb1djSWhJa1hCbkw4d0xLcWhBaGh4T0s0TklGQlZjdDRrdUp0Z0tTNG9yX19scFMzV2JKRW9ibkU3dnVaWHdfOTdlNE9sS1Z4VlI1QVNETUJnTTlIRnpMTVJkYnNMRl8tZ2N3ZzIzNmpyNGFfQldWcEJ2Y3dxdmd0c3c?oc=5",
+      "publishedAt": "2026-12-29T21:21:26.000Z",
+      "summary": "“Pokemon TCG Valentine’s Box” Cards to Feature New Heart Holofoils, Full Product Details! &nbsp;&nbsp; PokeBeach"
     },
     {
       "sourceId": "pokebeach",
@@ -157,15 +224,6 @@
       "summary": "Special English TCG Set to Release in April, Ending the Mega Evolution Series! &nbsp;&nbsp; PokeBeach"
     },
     {
-      "sourceId": "pokebeach",
-      "sourceName": "PokéBeach (海外)",
-      "sourceCategory": "global",
-      "title": "“Pokemon TCG Valentine’s Box” Cards to Feature New Heart Holofoils, Full Product Details!",
-      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNZk1SSUpjVW9aa2dvaUQ3ak5rV28zNlNEUU9Pc3gxVFZPUEpqdVJaMjdxZF9ZV0hXVDdENGdiM3Bpb1djSWhJa1hCbkw4d0xLcWhBaGh4T0s0TklGQlZjdDRrdUp0Z0tTNG9yX19scFMzV2JKRW9ibkU3dnVaWHdfOTdlNE9sS1Z4VlI1QVNETUJnTTlIRnpMTVJkYnNMRl8tZ2N3ZzIzNmpyNGFfQldWcEJ2Y3dxdmd0c3c?oc=5",
-      "publishedAt": "2026-12-29T21:21:26.000Z",
-      "summary": "“Pokemon TCG Valentine’s Box” Cards to Feature New Heart Holofoils, Full Product Details! &nbsp;&nbsp; PokeBeach"
-    },
-    {
       "sourceId": "pokecabook",
       "sourceName": "ポケカブック",
       "sourceCategory": "deck",
@@ -173,7 +231,7 @@
       "link": "https://pokecabook.com/archives/364821",
       "publishedAt": "2026-12-29T18:15:37.000Z",
       "category": "デッキレシピ",
-      "summary": "最終更新: 2026/12/30 11:50 ハドウシーカー環境"
+      "summary": "最終更新: 2026/12/30 19:48 ハドウシーカー環境"
     },
     {
       "sourceId": "pokecabook",
@@ -203,7 +261,7 @@
       "link": "https://pokekameshi.com/cityleague20261229j/",
       "publishedAt": "2026-12-29T08:59:06.000Z",
       "category": "シティリーグ",
-      "summary": "同日開催のオープンリーグ：優勝・入賞デッキまとめはこちら 愛知県：宝島 高蔵寺店 開催：宝島 高蔵寺店 入賞デッキのシェア 8入賞 フーディン3件37.5% ドリュウズ2件25.0% ドラパルト2件25.0% ヤドキング […]"
+      "summary": "同日開催のオープンリーグ：優勝・入賞デッキまとめはこちら 入賞デッキ一覧 2026/12/29 ジュニア2大会・16入賞 左右にスクロールしてベスト16まで確認できます 会場 優勝 準優勝 ベスト4 ベスト8 ベスト16 […]"
     },
     {
       "sourceId": "pokekameshi",
@@ -214,16 +272,6 @@
       "publishedAt": "2026-12-29T08:35:04.000Z",
       "category": "シティリーグ",
       "summary": "同日開催のオープンリーグ：優勝・入賞デッキまとめはこちら 入賞デッキ一覧 2026/12/29 シニア1大会・8入賞 左右にスクロールしてベスト16まで確認できます 会場 優勝 準優勝 ベスト4 ベスト8 ベスト16 愛 […]"
-    },
-    {
-      "sourceId": "pokekameshi",
-      "sourceName": "ポケカ飯",
-      "sourceCategory": "deck",
-      "title": "【シティリーグ】2026/12/29(火)開催分 優勝＆入賞デッキまとめ",
-      "link": "https://pokekameshi.com/cityleague20261229/",
-      "publishedAt": "2026-12-29T08:11:27.000Z",
-      "category": "シティリーグ",
-      "summary": "入賞デッキ一覧 2026/12/29 オープン5大会・80入賞 左右にスクロールしてベスト16まで確認できます 会場 優勝 準優勝 ベスト4 ベスト8 ベスト16 東京都BOOKOFF SUPER BAZAAR 町田中央 […]"
     },
     {
       "sourceId": "gnews-pokeca",
@@ -244,16 +292,6 @@
       "summary": "\"Flowing Fists\" Prerelease Promos Revealed! &nbsp;&nbsp; PokeBeach"
     },
     {
-      "sourceId": "pokekameshi",
-      "sourceName": "ポケカ飯",
-      "sourceCategory": "deck",
-      "title": "【ポケカ】2026/12/26・12/27 ジムバトル・自主大会 優勝・注目デッキまとめ【ハドウシーカー環境】",
-      "link": "https://pokekameshi.com/pokemontaikaiwin20261227/",
-      "publishedAt": "2026-12-28T14:14:08.000Z",
-      "category": "優勝デッキまとめ",
-      "summary": "ドラパルトex ハンマードラパルト（12/27 ドラパルトミラー最強王決定戦 優勝 K-肥後守選手） デッキコード UMXUMy-K21bQ5-ySMRpy コードを選択して手動でコピーできます。 デッキを作成 ひとりま […]"
-    },
-    {
       "sourceId": "pokecabook",
       "sourceName": "ポケカブック",
       "sourceCategory": "deck",
@@ -262,16 +300,6 @@
       "publishedAt": "2026-12-28T09:58:42.000Z",
       "category": "Tournament results",
       "summary": "シティリーグ12/28【月】 青馬堂本店（神奈川） 大会結果 秋葉原チェルモ（東京） シティリーグ12/29【火】 TSUTAYA光吉店（大分） 大会結果 BOOKOFF西友大森店（東京） 大会結果 BOOKOFF町田中 […]"
-    },
-    {
-      "sourceId": "pokekameshi",
-      "sourceName": "ポケカ飯",
-      "sourceCategory": "deck",
-      "title": "【シティリーグ】2026/12/28(月)開催分 優勝＆入賞デッキまとめ",
-      "link": "https://pokekameshi.com/cityleague20261228/",
-      "publishedAt": "2026-12-28T09:23:30.000Z",
-      "category": "シティリーグ",
-      "summary": "入賞デッキ一覧 2026/12/28 オープン2大会・32入賞 左右にスクロールしてベスト16まで確認できます 会場 優勝 準優勝 ベスト4 ベスト8 ベスト16 東京都秋葉原チェルモ ドデカバシ ルカリオZ ファイアロ […]"
     },
     {
       "sourceId": "pokecabook",
@@ -284,23 +312,13 @@
       "summary": "宝島 長久手店（愛知） 大会結果 カードボックス 福山店（広島） 大会結果 シーガル郡山店（福島） 大会結果 バトロコ 札幌狸小路（北海道） 大会結果 三洋堂書店 新開橋店（愛知） 大会結果 本の王国すまいるキング 安城 […]"
     },
     {
-      "sourceId": "pokecabook",
-      "sourceName": "ポケカブック",
-      "sourceCategory": "deck",
-      "title": "シティリーグ12/26【土】ベスト16デッキまとめ",
-      "link": "https://pokecabook.com/archives/363028",
-      "publishedAt": "2026-12-26T07:36:47.000Z",
-      "category": "Tournament results",
-      "summary": "宝島 可児店（岐阜） 大会結果 ドラグーン周南（山口） 大会結果 TSUTAYA小名浜住吉店（福島） 大会結果 北国書林 松任店（石川） 大会結果 トイニティ長岡E・PLAZA店（新潟） 大会結果 BOOKOFF 307 […]"
-    },
-    {
       "sourceId": "official-gnews",
       "sourceName": "ポケカ公式",
       "sourceCategory": "official",
       "title": "大会賞品",
       "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBOLW5RNkpqeVAwTlV2RmY5ell4OVVybFRhZG00S0c0bF9wcVpIaXZMaGIzeGpKTGRoRGsxUnJZVVZzaW01alMxNFlIcElxdnFhQ2JTY2lWT2o?oc=5",
       "publishedAt": "2026-12-25T05:14:33.000Z",
-      "summary": "大会賞品ニュース詳細 | ポケカ公式 &nbsp;&nbsp; ポケモンカードゲーム トレーナーズウェブサイト"
+      "summary": "大会賞品ニュース詳細 | ポケカ公式 &nbsp;&nbsp; ポケモンカードゲームトレーナーズウェブサイト"
     },
     {
       "sourceId": "official-gnews",
@@ -327,7 +345,7 @@
       "title": "年末年始のサービス提供について",
       "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE51MzVkZUhVSXJodkZEdEViSVJhRi0xYjNjOF9OSk5vMF9FcWFQa3FPTkpoX0FZRmVkN0FFc0tDbXA4cURwM1BGbjE2LUJtY1RQRWgyMTVIdmc?oc=5",
       "publishedAt": "2026-12-25T05:03:51.000Z",
-      "summary": "年末年始のサービス提供についてニュース詳細 | ポケカ公式 &nbsp;&nbsp; ポケモンカードゲーム トレーナーズウェブサイト"
+      "summary": "年末年始のサービス提供についてニュース詳細 | ポケカ公式 &nbsp;&nbsp; ポケモンカードゲームトレーナーズウェブサイト"
     },
     {
       "sourceId": "hareruya2",
@@ -351,19 +369,19 @@
       "sourceId": "gnews-pokeca",
       "sourceName": "ポケカ総合ニュース",
       "sourceCategory": "news",
-      "title": "３０周年の「ポケモンカードゲーム」が世代を超えて愛される理由 デッキの組み方、試合運び…ＡＩ活用し練習するトッププレーヤー親子 - 沖縄タイムス社",
-      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5Hd3BTUEVNMXQ2aUhNTm9tOTM5enJtY3Y1d2RncWxXcnBxR20zZ3pKOXZTcVZkaEdmSFlpLWM5RXVzZjdjM2NpbHdWZmlVODNhZGZpdnp6V3BUMnZKa1E?oc=5",
-      "publishedAt": "2026-12-24T04:00:01.000Z",
-      "summary": "３０周年の「ポケモンカードゲーム」が世代を超えて愛される理由 デッキの組み方、試合運び…ＡＩ活用し練習するトッププレーヤー親子 &nbsp;&nbsp; 沖縄タイムス社"
+      "title": "狙われたポケモンカード わずか2分半で被害額1000万円 グランドオープン控えたカードショップに侵入、福袋や未開封ボックスなど約1000点が盗まれる=静岡・浜松市（静岡放送（SBS）） - Yahoo!ニュース",
+      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1HT2x0NE5ocTJEWUdiZ040emFOLVpQb1NRUEExQ2ctQXBjUUYzQXB1SnM4YjY2T20ycUdUb1RkQl9ZOWIwYkRGWkFxQ2d6Z0xtZkhGT09mVUZmalJ0SW9ueXB3UGFlNG9NU1VOYXdYZFdfMXhlYWVDRUpQak5DQWc?oc=5",
+      "publishedAt": "2026-12-23T11:49:12.000Z",
+      "summary": "狙われたポケモンカード わずか2分半で被害額1000万円 グランドオープン控えたカードショップに侵入、福袋や未開封ボックスなど約1000点が盗まれる=静岡・浜松市（静岡放送（SBS）） &nbsp;&nbsp; Yahoo!ニュース"
     },
     {
       "sourceId": "gnews-pokeca",
       "sourceName": "ポケカ総合ニュース",
       "sourceCategory": "news",
-      "title": "狙われたポケモンカード わずか2分半で被害額1000万円 グランドオープン控えたカードショップに侵入、福袋や未開封ボックスなど約1000点が盗まれる=静岡・浜松市（静岡放送（SBS）） - Yahoo!ニュース",
-      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1HT2x0NE5ocTJEWUdiZ040emFOLVpQb1NRUEExQ2ctQXBjUUYzQXB1SnM4YjY2T20ycUdUb1RkQl9ZOWIwYkRGWkFxQ2d6Z0xtZkhGT09mVUZmalJ0SW9ueXB3UGFlNG9NU1VOYXdYZFdfMXhlYWVDRUpQak5DQWc?oc=5",
-      "publishedAt": "2026-12-23T11:49:12.000Z",
-      "summary": "狙われたポケモンカード わずか2分半で被害額1000万円 グランドオープン控えたカードショップに侵入、福袋や未開封ボックスなど約1000点が盗まれる=静岡・浜松市（静岡放送（SBS）） &nbsp;&nbsp; Yahoo!ニュース"
+      "title": "狙われたポケモンカード わずか2分半で被害額1000万円 グランドオープン控えたカードショップに侵入、福袋や未開封ボックスなど約1000点が盗まれる＝静岡・浜松市 | 静岡のニュース | SBSNEWS | 静岡放送 (1ページ) - TBS NEWS DIG",
+      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1GY3o4amV4blg3alhsOXB1SGVBTnZwa2syMUd5TmsxX1duZXRvUzdpNE92bXV6bDhzYjdfdGtqS1FLMjljdGV2QWlidkRPUmZ4VWJzMW9vRUpxSU9VeDBsWThWcTloR2c?oc=5",
+      "publishedAt": "2026-12-23T11:48:00.000Z",
+      "summary": "狙われたポケモンカード わずか2分半で被害額1000万円 グランドオープン控えたカードショップに侵入、福袋や未開封ボックスなど約1000点が盗まれる＝静岡・浜松市 | 静岡のニュース | SBSNEWS | 静岡放送 (1ページ) &nbsp;&nbsp; TBS NEWS D…"
     },
     {
       "sourceId": "gnews-pokeca",
@@ -379,8 +397,8 @@
       "sourceName": "ポケカ総合ニュース",
       "sourceCategory": "news",
       "title": "イオンモール白山にポケモンカードストア 1月29日から期間限定オープン 無料教室でイーブイのプロモカード配布 - 北國新聞",
-      "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5xN25xTW43alc1TldUblhEZlkydkdRLWVjOGF3bV9lSDhVU19qNWFwOTQyelJhUjFiTERxSXZidEdUQnhFa3VDLW1oSzhaRHpwcXdVN2Y3UQ?oc=5",
-      "publishedAt": "2026-12-22T06:00:00.000Z",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFA2S2UtdWp0TXhHZ2o4QkNTa3pWYUJmT0pOTmVsSGJRT3E4TThGdS10U19vVVdPT01fMU8wZE5TaEZzOHBkR0JUZ2ZhNEpYMzhuVkM2WDFNUjJqUQ?oc=5",
+      "publishedAt": "2026-12-22T08:00:00.000Z",
       "summary": "イオンモール白山にポケモンカードストア 1月29日から期間限定オープン 無料教室でイーブイのプロモカード配布 &nbsp;&nbsp; 北國新聞"
     },
     {
@@ -396,10 +414,10 @@
       "sourceId": "gnews-pokeca",
       "sourceName": "ポケカ総合ニュース",
       "sourceCategory": "news",
-      "title": "『ポケカ』の「福袋セット」が激アツ！30周年記念パックや「ストームエメラルダ」などを収録 - インサイド",
-      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFB3SGJ1ZW91SHJDZWE3dFgwc1RzckJOLUxCOHdKRlRxeTU0NXUyT0dCY1B4dTJORWx0UWhPbDNpLVJ3NzY0clM4NEJwX1M3R01rYXZvaVBjMWpzTnlidEZiYWVqT3VKLUhJQmc?oc=5",
-      "publishedAt": "2026-12-19T08:00:00.000Z",
-      "summary": "『ポケカ』の「福袋セット」が激アツ！30周年記念パックや「ストームエメラルダ」などを収録 &nbsp;&nbsp; インサイド"
+      "title": "【2026.12.18】※応募は終了しました抽選販売「ポケモンカードゲームMEGA 拡張パック ハドウシーカー（再販）」 - ホビーステーション",
+      "link": "https://news.google.com/rss/articles/CBMiREFVX3lxTE5ZMXBJRG4tbVVTN1Y2RFlmMGxhYlc0VkJPRW5qUkk1ckZRQVo3ckE0TjlIOUFCdUZHT0I4eGhmWDVWWng5?oc=5",
+      "publishedAt": "2026-12-18T08:00:00.000Z",
+      "summary": "【2026.12.18】※応募は終了しました抽選販売「ポケモンカードゲームMEGA 拡張パック ハドウシーカー（再販）」 &nbsp;&nbsp; ホビーステーション"
     },
     {
       "sourceId": "pokebeach",
@@ -420,24 +438,6 @@
       "summary": "《ドロンチ》《ノココッチ》《メタング》をまとめて完封！？ そんな《メガアブソルZex》に注目して、解説します！ さらに"
     },
     {
-      "sourceId": "hareruya2",
-      "sourceName": "晴れる屋2",
-      "sourceCategory": "shop",
-      "title": "昔あこがれた《リザードン》を買うチャンス!? 画像確認サービスで納得したものが選べる！",
-      "link": "https://www.hareruya2.com/blogs/news/photocheckservice202612",
-      "publishedAt": "2026-12-15T10:00:02.000Z",
-      "summary": "大人だってクリスマスプレゼントが欲しいっ！ 昔を懐かしみながら《リザードン》を探してみると、なんと便利なサービスが！ さらに"
-    },
-    {
-      "sourceId": "hareruya2",
-      "sourceName": "晴れる屋2",
-      "sourceCategory": "shop",
-      "title": "メガルカリオZデッキ 回し方＆テクニック",
-      "link": "https://www.hareruya2.com/blogs/news/deckguide-hij-0016",
-      "publishedAt": "2026-12-14T09:56:15.000Z",
-      "summary": "高速！安定！万能！【メガルカリオZex】のデッキ紹介です。 「ハドウシーカー」は、いつ何のサポートを手札に加えればいいの？そんな疑問にお答えします！！ さらに"
-    },
-    {
       "sourceId": "official-gnews",
       "sourceName": "ポケカ公式",
       "sourceCategory": "official",
@@ -447,24 +447,6 @@
       "summary": "「シティリーグ2027 シーズン3」がポケモンカードジムでスタート！ニュース詳細 | ポケカ公式 &nbsp;&nbsp; ポケモンカードゲームトレーナーズウェブサイト"
     },
     {
-      "sourceId": "pokebeach",
-      "sourceName": "PokéBeach (海外)",
-      "sourceCategory": "global",
-      "title": "“Heroic Charge Tins” Revealed for February Featuring Pikachu ex, Eevee ex, and Mega Rayquaza ex!",
-      "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNeUxOam5BN1NjdnljYk1DREkybWoxWjBnRjNURGlsYVBLX3ZFOGhpWWF6cmhOaUVxSjZGQzZkcWVZUUpzdEFxTTNOYUY0OVRIclVsTzIzTENYSlQyV0hzeXJ2aVl5alRvRXcwa0lHUkpTanBmR0RCVzRCdy1zNXpZNk01ZUJLOHAxcVE0VkhuNjhyanRESWtiWGxRWER3OVFGQl9TaldtUlpWMV9MR2syY1F2R2xaUUh0NmM4bUt2RFZaX2hMT3JzazNseTNpUUh6ZHFpRkdHTkVNdWZ4UnBGYVFaMVJmRzRyVkN0QVlXMA?oc=5",
-      "publishedAt": "2026-12-02T08:00:00.000Z",
-      "summary": "“Heroic Charge Tins” Revealed for February Featuring Pikachu ex, Eevee ex, and Mega Rayquaza ex! &nbsp;&nbsp; PokeBeach"
-    },
-    {
-      "sourceId": "official-gnews",
-      "sourceName": "ポケカ公式",
-      "sourceCategory": "official",
-      "title": "ピカチュウのカードイラストがフィギュアになって登場！",
-      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE45QlFPVkxmYWxDdkVXTmw3RzczQzJvTy1pYmlVaERSSTRWSmotaXkwb3hOdXpxcHgyaFo4SGV5RngtV0liblgyYmJxX0pfNU9pYU01Y0JhVEk?oc=5",
-      "publishedAt": "2026-11-20T08:00:00.000Z",
-      "summary": "ピカチュウのカードイラストがフィギュアになって登場！ニュース詳細 | ポケカ公式 &nbsp;&nbsp; ポケモンカードゲーム トレーナーズウェブサイト"
-    },
-    {
       "sourceId": "4gamer-pokeca",
       "sourceName": "4Gamer.net",
       "sourceCategory": "news",
@@ -472,6 +454,15 @@
       "link": "https://www.4gamer.net/games/256/G025620/20261106055/",
       "publishedAt": "2026-11-06T14:19:10.000Z",
       "summary": "ポケモンは本日（2026年11月6日），11月27日に発売を予定している「ポケモンカードゲームMEGA」拡張パック「ハドウシーカー」の収録カード情報を公開した。「北斗の拳」の原哲夫氏による「マキシの熱血」SARが登場し，11月30日からは原画とカードの展示も行われる。"
+    },
+    {
+      "sourceId": "official-gnews",
+      "sourceName": "ポケカ公式",
+      "sourceCategory": "official",
+      "title": "一部商品価格改定のお知らせ",
+      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1GUGJqWk1nNnJHZGdVQW4ybm5hWVJvMVFpR2xCeXJyOTF2SEJxS2E5VWVZV1JzZ3VnUExMaWZpNk5KU05Fb2E2VDhqdk1PMmdDdDFhR3E1ZlY?oc=5",
+      "publishedAt": "2026-11-06T05:29:54.000Z",
+      "summary": "一部商品価格改定のお知らせニュース詳細 | ポケカ公式 &nbsp;&nbsp; ポケモンカードゲームトレーナーズウェブサイト"
     },
     {
       "sourceId": "pokecardlab",
