@@ -1,141 +1,96 @@
 {
-  "fetchedAt": "2026-12-29T18:39:36.299Z",
+  "fetchedAt": "2026-12-30T03:18:03.662Z",
   "twitch": {
     "status": "ok",
     "language": "ja",
     "topGames": [
       {
-        "gameId": "604342633",
-        "gameName": "DOOM 64",
+        "gameId": "22693",
+        "gameName": "Pokémon Mystery Dungeon: Explorers of Sky",
         "channelCount": 1,
-        "totalViewers": 24550,
-        "medianViewers": 24550,
+        "totalViewers": 31478,
+        "medianViewers": 31478,
         "maxSingleChannelShare": 1,
         "continuityDays7d": 1
       },
       {
-        "gameId": "14766",
-        "gameName": "Super Mario Galaxy",
+        "gameId": "24239",
+        "gameName": "Super Mario Galaxy 2",
         "channelCount": 1,
-        "totalViewers": 11486,
-        "medianViewers": 11486,
+        "totalViewers": 13316,
+        "medianViewers": 13316,
         "maxSingleChannelShare": 1,
         "continuityDays7d": 1
-      },
-      {
-        "gameId": "32982",
-        "gameName": "Grand Theft Auto V",
-        "channelCount": 6,
-        "totalViewers": 13988,
-        "medianViewers": 2277,
-        "maxSingleChannelShare": 0.343,
-        "continuityDays7d": 3
       },
       {
         "gameId": "491931",
         "gameName": "Escape from Tarkov",
-        "channelCount": 18,
-        "totalViewers": 34428,
-        "medianViewers": 167,
-        "maxSingleChannelShare": 0.491,
+        "channelCount": 14,
+        "totalViewers": 29409,
+        "medianViewers": 357,
+        "maxSingleChannelShare": 0.353,
         "continuityDays7d": 4
-      },
-      {
-        "gameId": "2067181260",
-        "gameName": "The Legend of Zelda: Ocarina of Time",
-        "channelCount": 1,
-        "totalViewers": 999,
-        "medianViewers": 999,
-        "maxSingleChannelShare": 1,
-        "continuityDays7d": 2
-      },
-      {
-        "gameId": "509658",
-        "gameName": "Just Chatting",
-        "channelCount": 8,
-        "totalViewers": 2167,
-        "medianViewers": 156,
-        "maxSingleChannelShare": 0.356,
-        "continuityDays7d": 4
-      },
-      {
-        "gameId": "21779",
-        "gameName": "League of Legends",
-        "channelCount": 7,
-        "totalViewers": 3246,
-        "medianViewers": 251,
-        "maxSingleChannelShare": 0.65,
-        "continuityDays7d": 4
-      },
-      {
-        "gameId": "516575",
-        "gameName": "VALORANT",
-        "channelCount": 7,
-        "totalViewers": 2039,
-        "medianViewers": 180,
-        "maxSingleChannelShare": 0.298,
-        "continuityDays7d": 4
-      },
-      {
-        "gameId": "494099",
-        "gameName": "Kingdom Hearts HD 1.5 + 2.5 ReMIX",
-        "channelCount": 1,
-        "totalViewers": 778,
-        "medianViewers": 778,
-        "maxSingleChannelShare": 1,
-        "continuityDays7d": 1
       },
       {
         "gameId": "138585",
         "gameName": "Hearthstone",
         "channelCount": 1,
-        "totalViewers": 776,
-        "medianViewers": 776,
+        "totalViewers": 1412,
+        "medianViewers": 1412,
         "maxSingleChannelShare": 1,
         "continuityDays7d": 4
       },
       {
-        "gameId": "735904419",
-        "gameName": "ARK: Survival Ascended",
-        "channelCount": 1,
-        "totalViewers": 542,
-        "medianViewers": 542,
-        "maxSingleChannelShare": 1,
-        "continuityDays7d": 1
-      },
-      {
-        "gameId": "511224",
-        "gameName": "Apex Legends",
-        "channelCount": 2,
-        "totalViewers": 841,
-        "medianViewers": 421,
-        "maxSingleChannelShare": 0.867,
+        "gameId": "509658",
+        "gameName": "Just Chatting",
+        "channelCount": 11,
+        "totalViewers": 2739,
+        "medianViewers": 143,
+        "maxSingleChannelShare": 0.367,
         "continuityDays7d": 4
       },
       {
-        "gameId": "2005329090",
-        "gameName": "Jinro Metropolis",
-        "channelCount": 2,
-        "totalViewers": 832,
-        "medianViewers": 416,
-        "maxSingleChannelShare": 0.57,
-        "continuityDays7d": 1
+        "gameId": "516575",
+        "gameName": "VALORANT",
+        "channelCount": 4,
+        "totalViewers": 1650,
+        "medianViewers": 486,
+        "maxSingleChannelShare": 0.373,
+        "continuityDays7d": 4
+      },
+      {
+        "gameId": "1702520304",
+        "gameName": "Path of Exile 2",
+        "channelCount": 6,
+        "totalViewers": 2800,
+        "medianViewers": 136,
+        "maxSingleChannelShare": 0.767,
+        "continuityDays7d": 2
+      },
+      {
+        "gameId": "515025",
+        "gameName": "Overwatch",
+        "channelCount": 6,
+        "totalViewers": 1590,
+        "medianViewers": 134,
+        "maxSingleChannelShare": 0.464,
+        "continuityDays7d": 3
       },
       {
         "gameId": "513143",
         "gameName": "Teamfight Tactics",
-        "channelCount": 2,
-        "totalViewers": 817,
-        "medianViewers": 409,
-        "maxSingleChannelShare": 0.868,
+        "channelCount": 5,
+        "totalViewers": 2843,
+        "medianViewers": 140,
+        "maxSingleChannelShare": 0.712,
         "continuityDays7d": 4
       },
       {
-        "gameId": "493057",
-        "gameName": "PUBG: BATTLEGROUNDS",
+        "gameId": "31376",
+        "gameName": "Terraria",
         "channelCount": 1,
-        "totalViewers": 499,
-        "medianViewers": 499,
+        "totalViewers": 452,
+        "medianViewers": 452,
         "maxSingleChannelShare": 1,
         "continuityDays7d": 2
       },
@@ -143,150 +98,195 @@
         "gameId": "771448419",
         "gameName": "AION 2",
         "channelCount": 4,
-        "totalViewers": 510,
-        "medianViewers": 136,
-        "maxSingleChannelShare": 0.288,
+        "totalViewers": 467,
+        "medianViewers": 119,
+        "maxSingleChannelShare": 0.302,
         "continuityDays7d": 3
-      },
-      {
-        "gameId": "1264310518",
-        "gameName": "Marvel Rivals",
-        "channelCount": 1,
-        "totalViewers": 423,
-        "medianViewers": 423,
-        "maxSingleChannelShare": 1,
-        "continuityDays7d": 2
-      },
-      {
-        "gameId": "516867",
-        "gameName": "Clubhouse Games: 51 Worldwide Classics",
-        "channelCount": 3,
-        "totalViewers": 6556,
-        "medianViewers": 205,
-        "maxSingleChannelShare": 0.953,
-        "continuityDays7d": 1
-      },
-      {
-        "gameId": "1753787976",
-        "gameName": "ROB RUN",
-        "channelCount": 2,
-        "totalViewers": 464,
-        "medianViewers": 232,
-        "maxSingleChannelShare": 0.767,
-        "continuityDays7d": 4
-      },
-      {
-        "gameId": "515025",
-        "gameName": "Overwatch",
-        "channelCount": 3,
-        "totalViewers": 335,
-        "medianViewers": 112,
-        "maxSingleChannelShare": 0.385,
-        "continuityDays7d": 3
-      },
-      {
-        "gameId": "1122982998",
-        "gameName": "Dark Souls: Remastered",
-        "channelCount": 1,
-        "totalViewers": 280,
-        "medianViewers": 280,
-        "maxSingleChannelShare": 1,
-        "continuityDays7d": 1
-      },
-      {
-        "gameId": "386821",
-        "gameName": "Black Desert",
-        "channelCount": 1,
-        "totalViewers": 262,
-        "medianViewers": 262,
-        "maxSingleChannelShare": 1,
-        "continuityDays7d": 3
-      },
-      {
-        "gameId": "272263131",
-        "gameName": "Animals, Aquariums, and Zoos",
-        "channelCount": 1,
-        "totalViewers": 236,
-        "medianViewers": 236,
-        "maxSingleChannelShare": 1,
-        "continuityDays7d": 4
       },
       {
         "gameId": "1423833866",
         "gameName": "Brick by Brick: Tidy Up the Small Town!",
         "channelCount": 1,
-        "totalViewers": 232,
-        "medianViewers": 232,
+        "totalViewers": 360,
+        "medianViewers": 360,
         "maxSingleChannelShare": 1,
         "continuityDays7d": 1
       },
       {
-        "gameId": "460636",
-        "gameName": "Bloodborne",
+        "gameId": "431065997",
+        "gameName": "FINAL FANTASY VII REMAKE",
+        "channelCount": 1,
+        "totalViewers": 347,
+        "medianViewers": 347,
+        "maxSingleChannelShare": 1,
+        "continuityDays7d": 1
+      },
+      {
+        "gameId": "511224",
+        "gameName": "Apex Legends",
+        "channelCount": 3,
+        "totalViewers": 393,
+        "medianViewers": 112,
+        "maxSingleChannelShare": 0.534,
+        "continuityDays7d": 4
+      },
+      {
+        "gameId": "21779",
+        "gameName": "League of Legends",
+        "channelCount": 3,
+        "totalViewers": 251,
+        "medianViewers": 79,
+        "maxSingleChannelShare": 0.386,
+        "continuityDays7d": 4
+      },
+      {
+        "gameId": "272263131",
+        "gameName": "Animals, Aquariums, and Zoos",
+        "channelCount": 1,
+        "totalViewers": 261,
+        "medianViewers": 261,
+        "maxSingleChannelShare": 1,
+        "continuityDays7d": 4
+      },
+      {
+        "gameId": "386821",
+        "gameName": "Black Desert",
+        "channelCount": 1,
+        "totalViewers": 251,
+        "medianViewers": 251,
+        "maxSingleChannelShare": 1,
+        "continuityDays7d": 3
+      },
+      {
+        "gameId": "512708",
+        "gameName": "Mahjong Soul",
+        "channelCount": 1,
+        "totalViewers": 222,
+        "medianViewers": 222,
+        "maxSingleChannelShare": 1,
+        "continuityDays7d": 1
+      },
+      {
+        "gameId": "1753787976",
+        "gameName": "ROB RUN",
+        "channelCount": 1,
+        "totalViewers": 198,
+        "medianViewers": 198,
+        "maxSingleChannelShare": 1,
+        "continuityDays7d": 4
+      },
+      {
+        "gameId": "509659",
+        "gameName": "ASMR",
+        "channelCount": 1,
+        "totalViewers": 196,
+        "medianViewers": 196,
+        "maxSingleChannelShare": 1,
+        "continuityDays7d": 3
+      },
+      {
+        "gameId": "26936",
+        "gameName": "Music",
         "channelCount": 2,
-        "totalViewers": 216,
-        "medianViewers": 108,
-        "maxSingleChannelShare": 0.528,
+        "totalViewers": 192,
+        "medianViewers": 96,
+        "maxSingleChannelShare": 0.625,
+        "continuityDays7d": 3
+      },
+      {
+        "gameId": "2132205352",
+        "gameName": "Deadlock",
+        "channelCount": 1,
+        "totalViewers": 178,
+        "medianViewers": 178,
+        "maxSingleChannelShare": 1,
         "continuityDays7d": 2
+      },
+      {
+        "gameId": "55453844",
+        "gameName": "Street Fighter 6",
+        "channelCount": 2,
+        "totalViewers": 147,
+        "medianViewers": 74,
+        "maxSingleChannelShare": 0.531,
+        "continuityDays7d": 3
+      },
+      {
+        "gameId": "464339927",
+        "gameName": "ARC Raiders",
+        "channelCount": 2,
+        "totalViewers": 122,
+        "medianViewers": 61,
+        "maxSingleChannelShare": 0.508,
+        "continuityDays7d": 2
+      },
+      {
+        "gameId": "1514404776",
+        "gameName": "Potato Please",
+        "channelCount": 1,
+        "totalViewers": 130,
+        "medianViewers": 130,
+        "maxSingleChannelShare": 1,
+        "continuityDays7d": 1
       }
     ],
     "clips": [
       {
-        "clipId": "PricklyFamousBearTriHard-awoOLkENoLlYaMaB",
-        "gameId": "32982",
-        "gameName": "Grand Theft Auto V",
-        "title": "「いやもう、解った。もうキミたちで解決させて？もう。もういいわ。うん...え・・もう何か・・全部、すべてが自業自得だわ」とバニさんが皆を一喝する。",
-        "viewCount": 69264,
-        "url": "https://www.twitch.tv/cr_vanilla/clip/PricklyFamousBearTriHard-awoOLkENoLlYaMaB",
-        "embedUrl": "https://clips.twitch.tv/embed?clip=PricklyFamousBearTriHard-awoOLkENoLlYaMaB",
-        "createdAt": "2026-12-24T10:21:29Z"
+        "clipId": "ChillyWonderfulShallotWutFace-7xX-uMiUG6f9BRwn",
+        "gameId": "509658",
+        "gameName": "Just Chatting",
+        "title": "I mustache you a question",
+        "viewCount": 273601,
+        "url": "https://www.twitch.tv/tastyteacups/clip/ChillyWonderfulShallotWutFace-7xX-uMiUG6f9BRwn",
+        "embedUrl": "https://clips.twitch.tv/embed?clip=ChillyWonderfulShallotWutFace-7xX-uMiUG6f9BRwn",
+        "createdAt": "2026-12-23T22:21:14Z"
       },
       {
-        "clipId": "DullCorrectThymeCoolStoryBro-K4u5sFP5fjrn9c06",
-        "gameId": "32982",
-        "gameName": "Grand Theft Auto V",
-        "title": "超反応雄河",
-        "viewCount": 48939,
-        "url": "https://www.twitch.tv/sasatikk/clip/DullCorrectThymeCoolStoryBro-K4u5sFP5fjrn9c06",
-        "embedUrl": "https://clips.twitch.tv/embed?clip=DullCorrectThymeCoolStoryBro-K4u5sFP5fjrn9c06",
-        "createdAt": "2026-12-23T16:18:41Z"
+        "clipId": "TemperedFamousSwanUncleNox-722lR0__x6qe9p0m",
+        "gameId": "509658",
+        "gameName": "Just Chatting",
+        "title": "今年一年頑張った甲斐がありました。",
+        "viewCount": 143899,
+        "url": "https://www.twitch.tv/hatsukaneru/clip/TemperedFamousSwanUncleNox-722lR0__x6qe9p0m",
+        "embedUrl": "https://clips.twitch.tv/embed?clip=TemperedFamousSwanUncleNox-722lR0__x6qe9p0m",
+        "createdAt": "2026-12-25T10:23:16Z"
       },
       {
-        "clipId": "HeartlessFurtiveJackalSquadGoals-6ltcxHvA7L62WjHB",
-        "gameId": "32982",
-        "gameName": "Grand Theft Auto V",
-        "title": "赤ギャンの泳ぎ対策にノリさんも流石に拍手",
-        "viewCount": 44618,
-        "url": "https://www.twitch.tv/suzukinoriaki/clip/HeartlessFurtiveJackalSquadGoals-6ltcxHvA7L62WjHB",
-        "embedUrl": "https://clips.twitch.tv/embed?clip=HeartlessFurtiveJackalSquadGoals-6ltcxHvA7L62WjHB",
-        "createdAt": "2026-12-26T13:11:28Z"
+        "clipId": "ShortSmallEggnogNerfRedBlaster-KO4H2oMKJJWGV-69",
+        "gameId": "509658",
+        "gameName": "Just Chatting",
+        "title": "靠北 肩帶掉了:D",
+        "viewCount": 95114,
+        "url": "https://www.twitch.tv/ennaouii/clip/ShortSmallEggnogNerfRedBlaster-KO4H2oMKJJWGV-69",
+        "embedUrl": "https://clips.twitch.tv/embed?clip=ShortSmallEggnogNerfRedBlaster-KO4H2oMKJJWGV-69",
+        "createdAt": "2026-12-24T12:46:17Z"
       },
       {
-        "clipId": "SpoopyHonestBaboonThisIsSparta-Mj6TzsTS6HWgnQNF",
-        "gameId": "32982",
-        "gameName": "Grand Theft Auto V",
-        "title": "UR二枚抜き釈迦",
-        "viewCount": 39107,
-        "url": "https://www.twitch.tv/fps_shaka/clip/SpoopyHonestBaboonThisIsSparta-Mj6TzsTS6HWgnQNF",
-        "embedUrl": "https://clips.twitch.tv/embed?clip=SpoopyHonestBaboonThisIsSparta-Mj6TzsTS6HWgnQNF",
-        "createdAt": "2026-12-25T10:33:17Z"
+        "clipId": "CrepuscularMildDonutMVGame-bINeHRtBBwXfkWJR",
+        "gameId": "509658",
+        "gameName": "Just Chatting",
+        "title": "надо к ним в баню",
+        "viewCount": 87862,
+        "url": "https://www.twitch.tv/lota/clip/CrepuscularMildDonutMVGame-bINeHRtBBwXfkWJR",
+        "embedUrl": "https://clips.twitch.tv/embed?clip=CrepuscularMildDonutMVGame-bINeHRtBBwXfkWJR",
+        "createdAt": "2026-12-23T14:57:41Z"
       },
       {
-        "clipId": "AggressiveBlitheTurnipAsianGlow-c3HgnzVjlOlliYI5",
-        "gameId": "32982",
-        "gameName": "Grand Theft Auto V",
-        "title": "ピンクギャングのパシの凄さを語るMondo",
-        "viewCount": 32536,
-        "url": "https://www.twitch.tv/middleeetv/clip/AggressiveBlitheTurnipAsianGlow-c3HgnzVjlOlliYI5",
-        "embedUrl": "https://clips.twitch.tv/embed?clip=AggressiveBlitheTurnipAsianGlow-c3HgnzVjlOlliYI5",
-        "createdAt": "2026-12-27T17:19:46Z"
+        "clipId": "EndearingRoundDragonPoooound-_RajJ2SeLV3dmPUg",
+        "gameId": "509658",
+        "gameName": "Just Chatting",
+        "title": "ffff",
+        "viewCount": 67843,
+        "url": "https://www.twitch.tv/buster/clip/EndearingRoundDragonPoooound-_RajJ2SeLV3dmPUg",
+        "embedUrl": "https://clips.twitch.tv/embed?clip=EndearingRoundDragonPoooound-_RajJ2SeLV3dmPUg",
+        "createdAt": "2026-12-24T18:06:43Z"
       },
       {
         "clipId": "TacitNeighborlySrirachaPupper-kXyBadKyu-XblMZa",
         "gameId": "491931",
         "gameName": "Escape from Tarkov",
         "title": "第一アレルギー　水",
-        "viewCount": 24734,
+        "viewCount": 26293,
         "url": "https://www.twitch.tv/sasatikk/clip/TacitNeighborlySrirachaPupper-kXyBadKyu-XblMZa",
         "embedUrl": "https://clips.twitch.tv/embed?clip=TacitNeighborlySrirachaPupper-kXyBadKyu-XblMZa",
         "createdAt": "2026-12-26T15:42:56Z"
@@ -296,7 +296,7 @@
         "gameId": "491931",
         "gameName": "Escape from Tarkov",
         "title": "S2 Mods",
-        "viewCount": 16870,
+        "viewCount": 17698,
         "url": "https://www.twitch.tv/lvndmark/clip/ScaryCrowdedMacaroniFloof-VfmwqAneafAj5FLR",
         "embedUrl": "https://clips.twitch.tv/embed?clip=ScaryCrowdedMacaroniFloof-VfmwqAneafAj5FLR",
         "createdAt": "2026-12-26T16:19:02Z"
@@ -306,85 +306,91 @@
         "gameId": "491931",
         "gameName": "Escape from Tarkov",
         "title": "Thatll happen",
-        "viewCount": 9737,
+        "viewCount": 12631,
         "url": "https://www.twitch.tv/theburntpeanut/clip/AgileHyperBunnyBCouch-Le1hVERBaoCivkwp",
         "embedUrl": "https://clips.twitch.tv/embed?clip=AgileHyperBunnyBCouch-Le1hVERBaoCivkwp",
         "createdAt": "2026-12-26T21:09:31Z"
+      },
+      {
+        "clipId": "StylishGiftedBatteryOpieOP-COcRZKEhdRB8kkgZ",
+        "gameId": "491931",
+        "gameName": "Escape from Tarkov",
+        "title": "Me when shroud 1taps me",
+        "viewCount": 7973,
+        "url": "https://www.twitch.tv/shroud/clip/StylishGiftedBatteryOpieOP-COcRZKEhdRB8kkgZ",
+        "embedUrl": "https://clips.twitch.tv/embed?clip=StylishGiftedBatteryOpieOP-COcRZKEhdRB8kkgZ",
+        "createdAt": "2026-12-26T23:16:11Z"
       },
       {
         "clipId": "FurtiveThankfulPorcupineYouDontSay-jzGwt5OPo7s2e-I5",
         "gameId": "491931",
         "gameName": "Escape from Tarkov",
         "title": "第三アレルギー　ワセリン",
-        "viewCount": 7230,
+        "viewCount": 7788,
         "url": "https://www.twitch.tv/sasatikk/clip/FurtiveThankfulPorcupineYouDontSay-jzGwt5OPo7s2e-I5",
         "embedUrl": "https://clips.twitch.tv/embed?clip=FurtiveThankfulPorcupineYouDontSay-jzGwt5OPo7s2e-I5",
         "createdAt": "2026-12-26T16:09:24Z"
       },
       {
-        "clipId": "AdventurousSpunkyAardvarkDansGame-T8y7WaG1jOQJUbAz",
-        "gameId": "491931",
-        "gameName": "Escape from Tarkov",
-        "title": "SEASON 2 PERKS",
-        "viewCount": 6244,
-        "url": "https://www.twitch.tv/alle/clip/AdventurousSpunkyAardvarkDansGame-T8y7WaG1jOQJUbAz",
-        "embedUrl": "https://clips.twitch.tv/embed?clip=AdventurousSpunkyAardvarkDansGame-T8y7WaG1jOQJUbAz",
-        "createdAt": "2026-12-26T15:38:20Z"
+        "clipId": "MoralSingleMarrowSMOrc-PQWfqFsdLBlA8NA8",
+        "gameId": "138585",
+        "gameName": "Hearthstone",
+        "title": "КОРОЛЬ ЛИЧ 26.12.26",
+        "viewCount": 2686,
+        "url": "https://www.twitch.tv/silvername/clip/MoralSingleMarrowSMOrc-PQWfqFsdLBlA8NA8",
+        "embedUrl": "https://clips.twitch.tv/embed?clip=MoralSingleMarrowSMOrc-PQWfqFsdLBlA8NA8",
+        "createdAt": "2026-12-26T18:25:20Z"
       },
       {
-        "clipId": "PoorExpensiveFriesWoofer-PrTIiaDPCegUTG7t",
-        "gameId": "2067181260",
-        "gameName": "The Legend of Zelda: Ocarina of Time",
-        "title": "Bowling for Saiiren :D",
-        "viewCount": 2934,
-        "url": "https://www.twitch.tv/saiiren/clip/PoorExpensiveFriesWoofer-PrTIiaDPCegUTG7t",
-        "embedUrl": "https://clips.twitch.tv/embed?clip=PoorExpensiveFriesWoofer-PrTIiaDPCegUTG7t",
-        "createdAt": "2026-12-28T17:31:03Z"
+        "clipId": "DarlingDoubtfulPeafowlGrammarKing-MxEKD8Yy6Y-RzdtJ",
+        "gameId": "138585",
+        "gameName": "Hearthstone",
+        "title": "Скика скика?!?!",
+        "viewCount": 1241,
+        "url": "https://www.twitch.tv/guddummit/clip/DarlingDoubtfulPeafowlGrammarKing-MxEKD8Yy6Y-RzdtJ",
+        "embedUrl": "https://clips.twitch.tv/embed?clip=DarlingDoubtfulPeafowlGrammarKing-MxEKD8Yy6Y-RzdtJ",
+        "createdAt": "2026-12-25T15:32:28Z"
       },
       {
-        "clipId": "AgreeableGlamorousSalsifySaltBae-Udib8mpuYzvMliuq",
-        "gameId": "2067181260",
-        "gameName": "The Legend of Zelda: Ocarina of Time",
-        "title": "merry crimis",
-        "viewCount": 1393,
-        "url": "https://www.twitch.tv/skyytea/clip/AgreeableGlamorousSalsifySaltBae-Udib8mpuYzvMliuq",
-        "embedUrl": "https://clips.twitch.tv/embed?clip=AgreeableGlamorousSalsifySaltBae-Udib8mpuYzvMliuq",
-        "createdAt": "2026-12-24T00:21:53Z"
+        "clipId": "TacitSoftCougarPogChamp-MPoaOt-tk3cFZMoM",
+        "gameId": "138585",
+        "gameName": "Hearthstone",
+        "title": "Пророк",
+        "viewCount": 960,
+        "url": "https://www.twitch.tv/fritterus/clip/TacitSoftCougarPogChamp-MPoaOt-tk3cFZMoM",
+        "embedUrl": "https://clips.twitch.tv/embed?clip=TacitSoftCougarPogChamp-MPoaOt-tk3cFZMoM",
+        "createdAt": "2026-12-23T12:44:23Z"
       },
       {
-        "clipId": "SneakyCrazySoybeanBCWarrior-4qD6-XNW_oCZbvHa",
-        "gameId": "2067181260",
-        "gameName": "The Legend of Zelda: Ocarina of Time",
-        "title": "⋆౨ৎ˚⟡ [no ai] [18+]  OoT day 6 n spesh badgies ꒰56/100%꒱ !persimmon !bug  .✦ ݁˖  ഒ·˚ ⊹ ࣪ ˖",
-        "viewCount": 1310,
-        "url": "https://www.twitch.tv/oatebug/clip/SneakyCrazySoybeanBCWarrior-4qD6-XNW_oCZbvHa",
-        "embedUrl": "https://clips.twitch.tv/embed?clip=SneakyCrazySoybeanBCWarrior-4qD6-XNW_oCZbvHa",
-        "createdAt": "2026-12-22T22:59:23Z"
+        "clipId": "DarlingEphemeralCaterpillarFailFish-nQTiS0cuuNpq3gcI",
+        "gameId": "138585",
+        "gameName": "Hearthstone",
+        "title": "Angry Chicken HEHE",
+        "viewCount": 956,
+        "url": "https://www.twitch.tv/superjj/clip/DarlingEphemeralCaterpillarFailFish-nQTiS0cuuNpq3gcI",
+        "embedUrl": "https://clips.twitch.tv/embed?clip=DarlingEphemeralCaterpillarFailFish-nQTiS0cuuNpq3gcI",
+        "createdAt": "2026-12-23T11:25:15Z"
       },
       {
-        "clipId": "EntertainingRelievedCodKappaPride-5nqdlWVZ3Ye6JFbB",
-        "gameId": "2067181260",
-        "gameName": "The Legend of Zelda: Ocarina of Time",
-        "title": "Harpy Of Zelda |  !tiktok !discord #ad",
-        "viewCount": 962,
-        "url": "https://www.twitch.tv/frostedfricks/clip/EntertainingRelievedCodKappaPride-5nqdlWVZ3Ye6JFbB",
-        "embedUrl": "https://clips.twitch.tv/embed?clip=EntertainingRelievedCodKappaPride-5nqdlWVZ3Ye6JFbB",
-        "createdAt": "2026-12-28T04:19:01Z"
-      },
-      {
-        "clipId": "CloudySuperGazelleWOOP-P4uIJ1g-quBLpEji",
-        "gameId": "2067181260",
-        "gameName": "The Legend of Zelda: Ocarina of Time",
-        "title": "\"Who would get hit by Dampé's fire?\"",
-        "viewCount": 944,
-        "url": "https://www.twitch.tv/player5/clip/CloudySuperGazelleWOOP-P4uIJ1g-quBLpEji",
-        "embedUrl": "https://clips.twitch.tv/embed?clip=CloudySuperGazelleWOOP-P4uIJ1g-quBLpEji",
-        "createdAt": "2026-12-24T08:31:25Z"
+        "clipId": "CheerfulTrustworthySquirrelWutFace-zDznEx5ye8II-ATO",
+        "gameId": "138585",
+        "gameName": "Hearthstone",
+        "title": "4 on 4",
+        "viewCount": 769,
+        "url": "https://www.twitch.tv/rdulive/clip/CheerfulTrustworthySquirrelWutFace-zDznEx5ye8II-ATO",
+        "embedUrl": "https://clips.twitch.tv/embed?clip=CheerfulTrustworthySquirrelWutFace-zDznEx5ye8II-ATO",
+        "createdAt": "2026-12-24T19:59:18Z"
       }
     ],
     "gameContinuityHistory": {
       "664": [
         "2026-12-29"
+      ],
+      "1468": [
+        "2026-12-30"
+      ],
+      "2066": [
+        "2026-12-30"
       ],
       "4382": [
         "2026-12-29"
@@ -419,15 +425,24 @@
         "2026-12-29",
         "2026-12-30"
       ],
+      "22693": [
+        "2026-12-30"
+      ],
+      "24239": [
+        "2026-12-30"
+      ],
       "24241": [
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
       "26936": [
         "2026-12-28",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
       "27284": [
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
       "27471": [
         "2026-12-29"
@@ -439,7 +454,8 @@
         "2026-12-29"
       ],
       "31376": [
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
       "32982": [
         "2026-12-27",
@@ -487,6 +503,9 @@
         "2026-12-28",
         "2026-12-30"
       ],
+      "493081": [
+        "2026-12-30"
+      ],
       "493217": [
         "2026-12-29"
       ],
@@ -507,9 +526,13 @@
       "504461": [
         "2026-12-30"
       ],
+      "505705": [
+        "2026-12-30"
+      ],
       "506415": [
         "2026-12-27",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
       "509538": [
         "2026-12-27"
@@ -533,7 +556,8 @@
         "2026-12-30"
       ],
       "509672": [
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
       "511224": [
         "2026-12-27",
@@ -549,11 +573,16 @@
         "2026-12-29"
       ],
       "511864": [
-        "2026-12-28"
+        "2026-12-28",
+        "2026-12-30"
+      ],
+      "512708": [
+        "2026-12-30"
       ],
       "512864": [
         "2026-12-27",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
       "513143": [
         "2026-12-27",
@@ -563,7 +592,8 @@
       ],
       "513181": [
         "2026-12-27",
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
       "515025": [
         "2026-12-27",
@@ -612,22 +642,33 @@
         "2026-12-30"
       ],
       "293693714": [
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
+      ],
+      "316297388": [
+        "2026-12-30"
       ],
       "422208436": [
         "2026-12-29",
+        "2026-12-30"
+      ],
+      "431065997": [
         "2026-12-30"
       ],
       "456056841": [
         "2026-12-30"
       ],
       "464339927": [
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
       "532398986": [
         "2026-12-30"
       ],
       "604342633": [
+        "2026-12-30"
+      ],
+      "653624336": [
         "2026-12-30"
       ],
       "735904419": [
@@ -666,6 +707,9 @@
       "1158884259": [
         "2026-12-27"
       ],
+      "1164043837": [
+        "2026-12-30"
+      ],
       "1264310518": [
         "2026-12-28",
         "2026-12-30"
@@ -689,8 +733,12 @@
       "1474656203": [
         "2026-12-29"
       ],
+      "1514404776": [
+        "2026-12-30"
+      ],
       "1625494058": [
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
       "1652175477": [
         "2026-12-28"
@@ -700,10 +748,12 @@
         "2026-12-30"
       ],
       "1673502163": [
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
       "1702520304": [
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
       "1753787976": [
         "2026-12-27",
@@ -712,10 +762,14 @@
         "2026-12-30"
       ],
       "1867279146": [
-        "2026-12-28"
+        "2026-12-28",
+        "2026-12-30"
       ],
       "1901865180": [
         "2026-12-29"
+      ],
+      "1931693784": [
+        "2026-12-30"
       ],
       "2005329090": [
         "2026-12-30"
@@ -725,30 +779,83 @@
         "2026-12-30"
       ],
       "2110853464": [
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ],
       "2124007713": [
         "2026-12-30"
       ],
       "2132205352": [
-        "2026-12-29"
+        "2026-12-29",
+        "2026-12-30"
       ]
     }
   },
   "youtubeStandalone": {
-    "status": "ok",
+    "status": "partial",
     "enrichedWithApi": true,
     "items": [
+      {
+        "videoId": "DfllzYLCDGM",
+        "channelId": "UCspv01oxUFf_MTSipURRhkA",
+        "channelName": "叶 (Kanae Channel)",
+        "title": "【#VCRSTORY】＃14 絶体絶命の状況からSelly＆らっだぁの援護でユニオン利確成功する叶【にじさんじ/叶/切り抜き】",
+        "publishedAt": "2026-12-30T02:14:44+00:00",
+        "fetchedAt": "2026-12-30T03:18:03.662Z",
+        "url": "https://www.youtube.com/watch?v=DfllzYLCDGM",
+        "concurrentViewers": null,
+        "viewCount": 2933,
+        "matchedGame": {
+          "canonicalTitle": "Grand Theft Auto V",
+          "matchedKeyword": "vcrstory",
+          "steamAppId": 271590,
+          "confidence": "high"
+        }
+      },
+      {
+        "videoId": "7xnRZ0zTufE",
+        "channelId": "UCspv01oxUFf_MTSipURRhkA",
+        "channelName": "叶 (Kanae Channel)",
+        "title": "＃15 果たしてサーバールームは・・？ | #VCRSTORY【にじさんじ/叶】",
+        "publishedAt": "2026-12-29T18:48:12+00:00",
+        "fetchedAt": "2026-12-30T03:18:03.662Z",
+        "url": "https://www.youtube.com/watch?v=7xnRZ0zTufE",
+        "concurrentViewers": null,
+        "viewCount": 496219,
+        "matchedGame": {
+          "canonicalTitle": "Grand Theft Auto V",
+          "matchedKeyword": "vcrstory",
+          "steamAppId": 271590,
+          "confidence": "high"
+        }
+      },
+      {
+        "videoId": "OhSAFeRDzqE",
+        "channelId": "UCSFCh5NL4qXrAy9u-u2lX3g",
+        "channelName": "葛葉 (Kuzuha Channel)",
+        "title": "【VCR STORY】オールドキッズ【GTA】#13",
+        "publishedAt": "2026-12-29T18:45:56+00:00",
+        "fetchedAt": "2026-12-30T03:18:03.662Z",
+        "url": "https://www.youtube.com/watch?v=OhSAFeRDzqE",
+        "concurrentViewers": null,
+        "viewCount": 1055061,
+        "matchedGame": {
+          "canonicalTitle": "Grand Theft Auto V",
+          "matchedKeyword": "vcr story",
+          "steamAppId": 271590,
+          "confidence": "high"
+        }
+      },
       {
         "videoId": "LgkKG44TrBk",
         "channelId": "UCvInZx9h3jC2JzsIzoOebWg",
         "channelName": "不知火フレア (Flare Ch.)",
         "title": "【Brick by Brick: Tidy Up the Small Town!】今年最後のお片付け…をお一人ぃいい？！ｗｗ【不知火フレア/ホロライブ】",
         "publishedAt": "2026-12-29T18:22:35+00:00",
-        "fetchedAt": "2026-12-29T18:39:36.299Z",
+        "fetchedAt": "2026-12-30T03:18:03.662Z",
         "url": "https://www.youtube.com/watch?v=LgkKG44TrBk",
         "concurrentViewers": null,
-        "viewCount": 168503,
+        "viewCount": 210048,
         "matchedGame": null
       },
       {
@@ -757,7 +864,7 @@
         "channelName": "周防パトラ (Patra Channel)",
         "title": "【リンダキューブアゲイン】真実が分かるシナリオC？！年末なのでリンダキューブをやります。【周防パトラ】",
         "publishedAt": "2026-12-29T18:13:12+00:00",
-        "fetchedAt": "2026-12-29T18:39:36.299Z",
+        "fetchedAt": "2026-12-30T03:18:03.662Z",
         "url": "https://www.youtube.com/watch?v=6u6TQx5hvZE",
         "concurrentViewers": null,
         "viewCount": 0,
@@ -786,10 +893,10 @@
         "channelName": "周防パトラ (Patra Channel)",
         "title": "#3【リンダキューブアゲイン】シナリオB！年末なのでリンダキューブをやります。【周防パトラ】",
         "publishedAt": "2026-12-29T15:29:45+00:00",
-        "fetchedAt": "2026-12-29T18:39:36.299Z",
+        "fetchedAt": "2026-12-30T03:18:03.662Z",
         "url": "https://www.youtube.com/watch?v=ZxVOYyxcBxY",
         "concurrentViewers": null,
-        "viewCount": 201301,
+        "viewCount": 209900,
         "matchedGame": null
       },
       {
@@ -810,10 +917,10 @@
         "channelName": "戌神ころね (Korone Ch.)",
         "title": "【PAC-MAN WORLD Re-PAC】年末と言えば…パックマン！！😃",
         "publishedAt": "2026-12-29T13:31:46+00:00",
-        "fetchedAt": "2026-12-29T18:39:36.299Z",
+        "fetchedAt": "2026-12-30T03:18:03.662Z",
         "url": "https://www.youtube.com/watch?v=39qSb_NyF2g",
         "concurrentViewers": null,
-        "viewCount": 469012,
+        "viewCount": 483516,
         "matchedGame": null
       },
       {
@@ -822,28 +929,11 @@
         "channelName": "白上フブキ (フブキCh。)",
         "title": "【世界のアソビ大全51】ホロメン各位！ヨットしないか！？【ホロライブ/白上フブキ】",
         "publishedAt": "2026-12-29T13:16:51+00:00",
-        "fetchedAt": "2026-12-29T18:39:36.299Z",
+        "fetchedAt": "2026-12-30T03:18:03.662Z",
         "url": "https://www.youtube.com/watch?v=mYog-FN5M9E",
         "concurrentViewers": null,
-        "viewCount": 291073,
+        "viewCount": 313093,
         "matchedGame": null
-      },
-      {
-        "videoId": "OhSAFeRDzqE",
-        "channelId": "UCSFCh5NL4qXrAy9u-u2lX3g",
-        "channelName": "葛葉 (Kuzuha Channel)",
-        "title": "【VCR STORY】オールドキッズ【GTA】#13",
-        "publishedAt": "2026-12-29T09:35:55+00:00",
-        "fetchedAt": "2026-12-29T18:39:36.299Z",
-        "url": "https://www.youtube.com/watch?v=OhSAFeRDzqE",
-        "concurrentViewers": null,
-        "viewCount": 889553,
-        "matchedGame": {
-          "canonicalTitle": "Grand Theft Auto V",
-          "matchedKeyword": "vcr story",
-          "steamAppId": 271590,
-          "confidence": "high"
-        }
       },
       {
         "videoId": "kUHjh11hQag",
@@ -851,30 +941,13 @@
         "channelName": "葛葉 (Kuzuha Channel)",
         "title": "【VCR STORY】Day12｜閉店間際に90％ループの超覚醒を引き、盛大に期待値欠損する葛葉【葛葉/にじさんじ/切り抜き】",
         "publishedAt": "2026-12-29T09:09:50+00:00",
-        "fetchedAt": "2026-12-29T18:39:36.299Z",
+        "fetchedAt": "2026-12-30T03:18:03.662Z",
         "url": "https://www.youtube.com/watch?v=kUHjh11hQag",
         "concurrentViewers": null,
-        "viewCount": 39403,
+        "viewCount": 52011,
         "matchedGame": {
           "canonicalTitle": "Grand Theft Auto V",
           "matchedKeyword": "vcr story",
-          "steamAppId": 271590,
-          "confidence": "high"
-        }
-      },
-      {
-        "videoId": "7xnRZ0zTufE",
-        "channelId": "UCspv01oxUFf_MTSipURRhkA",
-        "channelName": "叶 (Kanae Channel)",
-        "title": "＃15 果たしてサーバールームは・・？ | #VCRSTORY【にじさんじ/叶】",
-        "publishedAt": "2026-12-29T03:09:55+00:00",
-        "fetchedAt": "2026-12-29T18:39:36.299Z",
-        "url": "https://www.youtube.com/watch?v=7xnRZ0zTufE",
-        "concurrentViewers": null,
-        "viewCount": 392064,
-        "matchedGame": {
-          "canonicalTitle": "Grand Theft Auto V",
-          "matchedKeyword": "vcrstory",
           "steamAppId": 271590,
           "confidence": "high"
         }
@@ -885,10 +958,10 @@
         "channelName": "葛葉 (Kuzuha Channel)",
         "title": "【VCR STORY】ヤイストーリー【GTA】#12",
         "publishedAt": "2026-12-28T18:53:27+00:00",
-        "fetchedAt": "2026-12-29T18:39:36.299Z",
+        "fetchedAt": "2026-12-30T03:18:03.662Z",
         "url": "https://www.youtube.com/watch?v=s193ZYnj7FE",
         "concurrentViewers": null,
-        "viewCount": 1118304,
+        "viewCount": 1123374,
         "matchedGame": {
           "canonicalTitle": "Grand Theft Auto V",
           "matchedKeyword": "vcr story",
@@ -919,10 +992,10 @@
         "channelName": "叶 (Kanae Channel)",
         "title": "＃14 今はただ、頑張ろう | #VCRSTORY【にじさんじ/叶】",
         "publishedAt": "2026-12-28T18:24:42+00:00",
-        "fetchedAt": "2026-12-29T18:39:36.299Z",
+        "fetchedAt": "2026-12-30T03:18:03.662Z",
         "url": "https://www.youtube.com/watch?v=p9GndhEvFCw",
         "concurrentViewers": null,
-        "viewCount": 498318,
+        "viewCount": 502117,
         "matchedGame": {
           "canonicalTitle": "Grand Theft Auto V",
           "matchedKeyword": "vcrstory",
@@ -936,10 +1009,10 @@
         "channelName": "叶 (Kanae Channel)",
         "title": "【#VCRSTORY】＃13 全力で挑んだパシフィック銀行強⚫︎に見事成功するSnow Rabbit！【にじさんじ/叶/切り抜き】",
         "publishedAt": "2026-12-28T10:07:43+00:00",
-        "fetchedAt": "2026-12-29T18:39:36.299Z",
+        "fetchedAt": "2026-12-30T03:18:03.662Z",
         "url": "https://www.youtube.com/watch?v=g-DYbtu4bMY",
         "concurrentViewers": null,
-        "viewCount": 30258,
+        "viewCount": 31410,
         "matchedGame": {
           "canonicalTitle": "Grand Theft Auto V",
           "matchedKeyword": "vcrstory",
@@ -953,10 +1026,10 @@
         "channelName": "葛葉 (Kuzuha Channel)",
         "title": "【VCR STORY】Day11｜ひょんなことから始まった赤ギャングvsピンクギャング、その結末やいかに【葛葉/にじさんじ/切り抜き】",
         "publishedAt": "2026-12-28T05:39:33+00:00",
-        "fetchedAt": "2026-12-29T18:39:36.299Z",
+        "fetchedAt": "2026-12-30T03:18:03.662Z",
         "url": "https://www.youtube.com/watch?v=DcrmQXUN-I8",
         "concurrentViewers": null,
-        "viewCount": 46397,
+        "viewCount": 47894,
         "matchedGame": {
           "canonicalTitle": "Grand Theft Auto V",
           "matchedKeyword": "vcr story",
@@ -1065,10 +1138,10 @@
         "channelName": "不知火フレア (Flare Ch.)",
         "title": "【ホロライブ ドリームス】#ホロドリ のスコチャレで何していいのかわからない人おる～？【不知火フレア/ホロライブ】",
         "publishedAt": "2026-12-27T14:26:33+00:00",
-        "fetchedAt": "2026-12-29T18:39:36.299Z",
+        "fetchedAt": "2026-12-30T03:18:03.662Z",
         "url": "https://www.youtube.com/watch?v=7cbML-aRTPs",
         "concurrentViewers": null,
-        "viewCount": 136234,
+        "viewCount": 136547,
         "matchedGame": null
       },
       {
@@ -1077,10 +1150,10 @@
         "channelName": "猫又おかゆ (Okayu Ch.)",
         "title": "2026年 どんな1年でしたか？",
         "publishedAt": "2026-12-27T14:18:05+00:00",
-        "fetchedAt": "2026-12-29T18:39:36.299Z",
+        "fetchedAt": "2026-12-30T03:18:03.662Z",
         "url": "https://www.youtube.com/watch?v=tX2WEh_IlNk",
         "concurrentViewers": null,
-        "viewCount": 370179,
+        "viewCount": 371115,
         "matchedGame": null
       },
       {
@@ -1122,10 +1195,10 @@
         "channelName": "戌神ころね (Korone Ch.)",
         "title": "僕らは今のなかで / 戌神ころね × 天音かなた(cover)",
         "publishedAt": "2026-12-27T12:00:10+00:00",
-        "fetchedAt": "2026-12-29T18:39:36.299Z",
+        "fetchedAt": "2026-12-30T03:18:03.662Z",
         "url": "https://www.youtube.com/watch?v=nJm5yr_f5Qs",
         "concurrentViewers": null,
-        "viewCount": 682022,
+        "viewCount": 692880,
         "matchedGame": null
       },
       {
@@ -1243,10 +1316,10 @@
         "channelName": "不知火フレア (Flare Ch.)",
         "title": "【Cozy Game Restoration】年末なので古いゲームソフトを綺麗にしよう🎮【不知火フレア/ホロライブ】",
         "publishedAt": "2026-12-26T17:32:38+00:00",
-        "fetchedAt": "2026-12-29T18:39:36.299Z",
+        "fetchedAt": "2026-12-30T03:18:03.662Z",
         "url": "https://www.youtube.com/watch?v=dx-nGn2rGIM",
         "concurrentViewers": null,
-        "viewCount": 130229,
+        "viewCount": 130505,
         "matchedGame": null
       },
       {
@@ -1255,10 +1328,10 @@
         "channelName": "猫又おかゆ (Okayu Ch.)",
         "title": "【 PUKEY GODDESS SHOT TRICK 】カワイ子ちゃんとKPPPP🥂【 猫又おかゆ/ホロライブ 】※ネタバレあり",
         "publishedAt": "2026-12-26T17:12:39+00:00",
-        "fetchedAt": "2026-12-29T18:39:36.299Z",
+        "fetchedAt": "2026-12-30T03:18:03.662Z",
         "url": "https://www.youtube.com/watch?v=5KabKfdmbdY",
         "concurrentViewers": null,
-        "viewCount": 514662,
+        "viewCount": 515788,
         "matchedGame": {
           "canonicalTitle": "PUKEY GODDESS SHOT TRICK",
           "matchedKeyword": "PUKEY GODDESS SHOT TRICK",
@@ -1272,10 +1345,10 @@
         "channelName": "白上フブキ (フブキCh。)",
         "title": "【MARVEL Tōkon: Fighting Souls】推しの過剰摂取で発狂する配信 ※ネタバレ注意【ホロライブ/白上フブキ】",
         "publishedAt": "2026-12-26T17:06:01+00:00",
-        "fetchedAt": "2026-12-29T18:39:36.299Z",
+        "fetchedAt": "2026-12-30T03:18:03.662Z",
         "url": "https://www.youtube.com/watch?v=VZMntlm2wio",
         "concurrentViewers": null,
-        "viewCount": 303316,
+        "viewCount": 305025,
         "matchedGame": null
       },
       {
@@ -1318,18 +1391,6 @@
         "concurrentViewers": null,
         "viewCount": null,
         "matchedGame": null
-      },
-      {
-        "videoId": "FdggVjtiQKE",
-        "channelId": "UCeLzT-7b2PBcunJplmWtoDg",
-        "channelName": "周防パトラ (Patra Channel)",
-        "title": "【オリジナル楽曲】MINNA～!【周防パトラ】",
-        "publishedAt": "2026-12-26T11:00:09+00:00",
-        "fetchedAt": "2026-12-27T17:18:50.658Z",
-        "url": "https://www.youtube.com/watch?v=FdggVjtiQKE",
-        "concurrentViewers": null,
-        "viewCount": 220281,
-        "matchedGame": null
       }
     ]
   },
@@ -1339,29 +1400,29 @@
       {
         "contentId": "sm47220077",
         "title": "ワンオペ建設ピラミッドゆかり【How They Built the Pyramids】",
-        "viewCounter": 49924,
-        "commentCounter": 1790,
-        "mylistCounter": 85,
-        "commentRatioPct": 3.6,
+        "viewCounter": 53716,
+        "commentCounter": 1828,
+        "mylistCounter": 89,
+        "commentRatioPct": 3.4,
         "startTime": "2026-12-26T20:00:00+09:00",
         "url": "https://www.nicovideo.jp/watch/sm47220077"
       },
       {
         "contentId": "sm47178230",
         "title": "【GTA6】警察に代わって爆弾ババァを連行しようとしたらバグまみれやVOICEROID実況",
-        "viewCounter": 44383,
-        "commentCounter": 2021,
+        "viewCounter": 45199,
+        "commentCounter": 2024,
         "mylistCounter": 99,
-        "commentRatioPct": 4.6,
+        "commentRatioPct": 4.5,
         "startTime": "2026-12-19T18:00:00+09:00",
         "url": "https://www.nicovideo.jp/watch/sm47178230"
       },
       {
         "contentId": "sm47169932",
         "title": "【PUKEY GODDESS SHOT TRICK】地獄で忘年会のずんちゃん＃前編【ネタバレ注意】",
-        "viewCounter": 22981,
-        "commentCounter": 515,
-        "mylistCounter": 41,
+        "viewCounter": 23520,
+        "commentCounter": 516,
+        "mylistCounter": 40,
         "commentRatioPct": 2.2,
         "startTime": "2026-12-16T20:00:00+09:00",
         "url": "https://www.nicovideo.jp/watch/sm47169932"
@@ -1369,47 +1430,67 @@
       {
         "contentId": "sm47106106",
         "title": "【レトロゲーム実況】ドラゴンクエストIV なんでもありRTA(奇跡の剣６本チャート) 1/7【モカと不思議な黒猫】",
-        "viewCounter": 22866,
-        "commentCounter": 630,
+        "viewCounter": 23311,
+        "commentCounter": 631,
         "mylistCounter": 30,
-        "commentRatioPct": 2.8,
+        "commentRatioPct": 2.7,
         "startTime": "2026-11-30T19:00:00+09:00",
         "url": "https://www.nicovideo.jp/watch/sm47106106"
       },
       {
         "contentId": "sm47153222",
         "title": "◆H×H 幻のグリードアイランド　実況プレイ◆単発",
-        "viewCounter": 22777,
+        "viewCounter": 22859,
         "commentCounter": 3211,
         "mylistCounter": 43,
-        "commentRatioPct": 14.1,
+        "commentRatioPct": 14,
         "startTime": "2026-12-12T22:28:52+09:00",
         "url": "https://www.nicovideo.jp/watch/sm47153222"
       },
       {
         "contentId": "sm47171313",
         "title": "【THE 逃亡プリズナー】バカゲー探訪記 #72 後編「ロスタイム 虚無への10時間」【世界初映像化エンドあります】",
-        "viewCounter": 20293,
-        "commentCounter": 1542,
+        "viewCounter": 20374,
+        "commentCounter": 1544,
         "mylistCounter": 18,
         "commentRatioPct": 7.6,
         "startTime": "2026-12-16T20:00:00+09:00",
         "url": "https://www.nicovideo.jp/watch/sm47171313"
       },
       {
+        "contentId": "sm47215731",
+        "title": "【PUKEY GODDESS SHOT TRICK】地獄で忘年会のずんちゃん＃後編【ネタバレ注意】",
+        "viewCounter": 19999,
+        "commentCounter": 725,
+        "mylistCounter": 36,
+        "commentRatioPct": 3.6,
+        "startTime": "2026-12-26T20:00:00+09:00",
+        "url": "https://www.nicovideo.jp/watch/sm47215731"
+      },
+      {
         "contentId": "sm47141310",
         "title": "【THE 逃亡プリズナー】バカゲー探訪記 #72 前編「GTAを5億倍薄めたゲーム」【自分ではプレイしないで】",
-        "viewCounter": 19672,
-        "commentCounter": 1559,
+        "viewCounter": 19713,
+        "commentCounter": 1560,
         "mylistCounter": 22,
         "commentRatioPct": 7.9,
         "startTime": "2026-12-09T20:00:00+09:00",
         "url": "https://www.nicovideo.jp/watch/sm47141310"
       },
       {
+        "contentId": "sm47203374",
+        "title": "まりサンタさんのクリスマスC4爆破プレゼント♪爆弾魔のクリスマスBF6ゆっくり実況2026",
+        "viewCounter": 19059,
+        "commentCounter": 1045,
+        "mylistCounter": 23,
+        "commentRatioPct": 5.5,
+        "startTime": "2026-12-24T00:00:00+09:00",
+        "url": "https://www.nicovideo.jp/watch/sm47203374"
+      },
+      {
         "contentId": "sm47138969",
         "title": "FF7 Part25 キャリーアーマー【魔法マテリアのみ初期防具ガールズ一人旅ASM】",
-        "viewCounter": 18930,
+        "viewCounter": 19045,
         "commentCounter": 186,
         "mylistCounter": 14,
         "commentRatioPct": 1,
@@ -1419,7 +1500,7 @@
       {
         "contentId": "sm47114530",
         "title": "【SLAM TANK】戦車の砲身でAIどもを蹴散らせ! 爽快バカゲー戦車アクションで遊びますわ～～～!!!【DEMO版】",
-        "viewCounter": 18344,
+        "viewCounter": 18366,
         "commentCounter": 1080,
         "mylistCounter": 37,
         "commentRatioPct": 5.9,
@@ -1429,28 +1510,28 @@
       {
         "contentId": "sm47121560",
         "title": "◆トワイライトシンドローム　実況プレイ◆part25",
-        "viewCounter": 17934,
-        "commentCounter": 2543,
-        "mylistCounter": 25,
-        "commentRatioPct": 14.2,
+        "viewCounter": 18086,
+        "commentCounter": 2548,
+        "mylistCounter": 26,
+        "commentRatioPct": 14.1,
         "startTime": "2026-12-04T19:30:00+09:00",
         "url": "https://www.nicovideo.jp/watch/sm47121560"
       },
       {
-        "contentId": "sm47203374",
-        "title": "まりサンタさんのクリスマスC4爆破プレゼント♪爆弾魔のクリスマスBF6ゆっくり実況2026",
-        "viewCounter": 17078,
-        "commentCounter": 1038,
-        "mylistCounter": 23,
-        "commentRatioPct": 6.1,
-        "startTime": "2026-12-24T00:00:00+09:00",
-        "url": "https://www.nicovideo.jp/watch/sm47203374"
+        "contentId": "sm47203817",
+        "title": "【鉄1~電車でバトル!~】バカゲー探訪記 #73「新快速最速伝説」【安心してください、全車両無許可です】",
+        "viewCounter": 16947,
+        "commentCounter": 1563,
+        "mylistCounter": 33,
+        "commentRatioPct": 9.2,
+        "startTime": "2026-12-23T20:00:00+09:00",
+        "url": "https://www.nicovideo.jp/watch/sm47203817"
       },
       {
         "contentId": "sm47110748",
         "title": "◆トワイライトシンドローム　実況プレイ◆part23",
-        "viewCounter": 16727,
-        "commentCounter": 2004,
+        "viewCounter": 16838,
+        "commentCounter": 2015,
         "mylistCounter": 17,
         "commentRatioPct": 12,
         "startTime": "2026-12-02T19:30:00+09:00",
@@ -1459,90 +1540,70 @@
       {
         "contentId": "sm47106984",
         "title": "◆トワイライトシンドローム　実況プレイ◆part22",
-        "viewCounter": 16417,
-        "commentCounter": 1877,
+        "viewCounter": 16532,
+        "commentCounter": 1887,
         "mylistCounter": 20,
         "commentRatioPct": 11.4,
         "startTime": "2026-12-01T19:30:00+09:00",
         "url": "https://www.nicovideo.jp/watch/sm47106984"
-      },
-      {
-        "contentId": "sm47203817",
-        "title": "【鉄1~電車でバトル!~】バカゲー探訪記 #73「新快速最速伝説」【安心してください、全車両無許可です】",
-        "viewCounter": 16279,
-        "commentCounter": 1551,
-        "mylistCounter": 32,
-        "commentRatioPct": 9.5,
-        "startTime": "2026-12-23T20:00:00+09:00",
-        "url": "https://www.nicovideo.jp/watch/sm47203817"
-      },
-      {
-        "contentId": "sm47118796",
-        "title": "落下死の聖地の苗床戦でも、初見をノーデスに導け！！ #13【人間ラジコンダークソウル】",
-        "viewCounter": 15921,
-        "commentCounter": 1226,
-        "mylistCounter": 15,
-        "commentRatioPct": 7.7,
-        "startTime": "2026-12-04T17:05:00+09:00",
-        "url": "https://www.nicovideo.jp/watch/sm47118796"
       }
     ],
     "byComments": [
       {
         "contentId": "sm47153222",
         "title": "◆H×H 幻のグリードアイランド　実況プレイ◆単発",
-        "viewCounter": 22777,
+        "viewCounter": 22859,
         "commentCounter": 3211,
         "mylistCounter": 43,
-        "commentRatioPct": 14.1,
+        "commentRatioPct": 14,
         "startTime": "2026-12-12T22:28:52+09:00",
         "url": "https://www.nicovideo.jp/watch/sm47153222"
       },
       {
         "contentId": "sm47209511",
         "title": "【クリスマラス特別企画☆ねねしの替え歌ランキング総選挙　結果発表】",
-        "viewCounter": 10594,
-        "commentCounter": 2900,
-        "mylistCounter": 40,
-        "commentRatioPct": 27.4,
+        "viewCounter": 11664,
+        "commentCounter": 2941,
+        "mylistCounter": 39,
+        "commentRatioPct": 25.2,
         "startTime": "2026-12-24T20:30:00+09:00",
         "url": "https://www.nicovideo.jp/watch/sm47209511"
       },
       {
         "contentId": "sm47121560",
         "title": "◆トワイライトシンドローム　実況プレイ◆part25",
-        "viewCounter": 17934,
-        "commentCounter": 2543,
-        "mylistCounter": 25,
-        "commentRatioPct": 14.2,
+        "viewCounter": 18086,
+        "commentCounter": 2548,
+        "mylistCounter": 26,
+        "commentRatioPct": 14.1,
         "startTime": "2026-12-04T19:30:00+09:00",
         "url": "https://www.nicovideo.jp/watch/sm47121560"
       },
       {
         "contentId": "sm47114085",
         "title": "◆トワイライトシンドローム　実況プレイ◆part24",
-        "viewCounter": 14335,
-        "commentCounter": 2249,
-        "mylistCounter": 19,
-        "commentRatioPct": 15.7,
+        "viewCounter": 14465,
+        "commentCounter": 2258,
+        "mylistCounter": 20,
+        "commentRatioPct": 15.6,
         "startTime": "2026-12-03T19:30:00+09:00",
         "url": "https://www.nicovideo.jp/watch/sm47114085"
       },
       {
         "contentId": "sm47178230",
         "title": "【GTA6】警察に代わって爆弾ババァを連行しようとしたらバグまみれやVOICEROID実況",
-        "viewCounter": 44383,
-        "commentCounter": 2021,
+        "viewCounter": 45199,
+        "commentCounter": 2024,
         "mylistCounter": 99,
-        "commentRatioPct": 4.6,
+        "commentRatioPct": 4.5,
         "startTime": "2026-12-19T18:00:00+09:00",
         "url": "https://www.nicovideo.jp/watch/sm47178230"
       },
       {
         "contentId": "sm47110748",
         "title": "◆トワイライトシンドローム　実況プレイ◆part23",
-        "viewCounter": 16727,
-        "commentCounter": 2004,
+        "viewCounter": 16838,
+        "commentCounter": 2015,
         "mylistCounter": 17,
         "commentRatioPct": 12,
         "startTime": "2026-12-02T19:30:00+09:00",
@@ -1551,18 +1612,18 @@
       {
         "contentId": "sm47194229",
         "title": "◆トワイライトシンドローム　実況プレイ◆part30",
-        "viewCounter": 11314,
-        "commentCounter": 1906,
-        "mylistCounter": 18,
-        "commentRatioPct": 16.8,
+        "viewCounter": 11603,
+        "commentCounter": 1909,
+        "mylistCounter": 16,
+        "commentRatioPct": 16.5,
         "startTime": "2026-12-21T19:30:00+09:00",
         "url": "https://www.nicovideo.jp/watch/sm47194229"
       },
       {
         "contentId": "sm47106984",
         "title": "◆トワイライトシンドローム　実況プレイ◆part22",
-        "viewCounter": 16417,
-        "commentCounter": 1877,
+        "viewCounter": 16532,
+        "commentCounter": 1887,
         "mylistCounter": 20,
         "commentRatioPct": 11.4,
         "startTime": "2026-12-01T19:30:00+09:00",
@@ -1571,17 +1632,27 @@
       {
         "contentId": "sm47174771",
         "title": "◆トワイライトシンドローム　実況プレイ◆part27",
-        "viewCounter": 11768,
-        "commentCounter": 1868,
+        "viewCounter": 11966,
+        "commentCounter": 1880,
         "mylistCounter": 20,
-        "commentRatioPct": 15.9,
+        "commentRatioPct": 15.7,
         "startTime": "2026-12-17T19:30:00+09:00",
         "url": "https://www.nicovideo.jp/watch/sm47174771"
       },
       {
+        "contentId": "sm47178916",
+        "title": "◆トワイライトシンドローム　実況プレイ◆part28",
+        "viewCounter": 13103,
+        "commentCounter": 1862,
+        "mylistCounter": 17,
+        "commentRatioPct": 14.2,
+        "startTime": "2026-12-18T19:30:00+09:00",
+        "url": "https://www.nicovideo.jp/watch/sm47178916"
+      },
+      {
         "contentId": "sm47107184",
         "title": "スーパーマリオRPG（リメイク版）実況プレイ part31【神究極ノンケ冒険記】",
-        "viewCounter": 12140,
+        "viewCounter": 12177,
         "commentCounter": 1859,
         "mylistCounter": 13,
         "commentRatioPct": 15.3,
@@ -1589,54 +1660,44 @@
         "url": "https://www.nicovideo.jp/watch/sm47107184"
       },
       {
-        "contentId": "sm47178916",
-        "title": "◆トワイライトシンドローム　実況プレイ◆part28",
-        "viewCounter": 12882,
-        "commentCounter": 1853,
-        "mylistCounter": 17,
-        "commentRatioPct": 14.4,
-        "startTime": "2026-12-18T19:30:00+09:00",
-        "url": "https://www.nicovideo.jp/watch/sm47178916"
-      },
-      {
-        "contentId": "sm47106983",
-        "title": "◆トワイライトシンドローム　実況プレイ◆part21",
-        "viewCounter": 14337,
-        "commentCounter": 1792,
-        "mylistCounter": 20,
-        "commentRatioPct": 12.5,
-        "startTime": "2026-11-30T19:30:00+09:00",
-        "url": "https://www.nicovideo.jp/watch/sm47106983"
-      },
-      {
         "contentId": "sm47220077",
         "title": "ワンオペ建設ピラミッドゆかり【How They Built the Pyramids】",
-        "viewCounter": 49924,
-        "commentCounter": 1790,
-        "mylistCounter": 85,
-        "commentRatioPct": 3.6,
+        "viewCounter": 53716,
+        "commentCounter": 1828,
+        "mylistCounter": 89,
+        "commentRatioPct": 3.4,
         "startTime": "2026-12-26T20:00:00+09:00",
         "url": "https://www.nicovideo.jp/watch/sm47220077"
       },
       {
+        "contentId": "sm47106983",
+        "title": "◆トワイライトシンドローム　実況プレイ◆part21",
+        "viewCounter": 14448,
+        "commentCounter": 1796,
+        "mylistCounter": 20,
+        "commentRatioPct": 12.4,
+        "startTime": "2026-11-30T19:30:00+09:00",
+        "url": "https://www.nicovideo.jp/watch/sm47106983"
+      },
+      {
         "contentId": "sm47198492",
         "title": "◆トワイライトシンドローム　実況プレイ◆part31",
-        "viewCounter": 9998,
-        "commentCounter": 1767,
-        "mylistCounter": 18,
-        "commentRatioPct": 17.7,
+        "viewCounter": 10393,
+        "commentCounter": 1769,
+        "mylistCounter": 16,
+        "commentRatioPct": 17,
         "startTime": "2026-12-22T19:30:00+09:00",
         "url": "https://www.nicovideo.jp/watch/sm47198492"
       },
       {
-        "contentId": "sm47184028",
-        "title": "◆トワイライトシンドローム　実況プレイ◆part29",
-        "viewCounter": 12126,
-        "commentCounter": 1697,
-        "mylistCounter": 30,
-        "commentRatioPct": 14,
-        "startTime": "2026-12-19T19:30:00+09:00",
-        "url": "https://www.nicovideo.jp/watch/sm47184028"
+        "contentId": "sm47208695",
+        "title": "◆トワイライトシンドローム　実況プレイ◆part34",
+        "viewCounter": 8392,
+        "commentCounter": 1712,
+        "mylistCounter": 20,
+        "commentRatioPct": 20.4,
+        "startTime": "2026-12-25T19:30:00+09:00",
+        "url": "https://www.nicovideo.jp/watch/sm47208695"
       }
     ]
   }
