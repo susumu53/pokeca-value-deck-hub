@@ -588,26 +588,39 @@ describe('animeGameGenerator and integrated routing', () => {
     expect(popular.htmlBody).not.toContain('いま遊ばれている・語られている勢いのあるタイトルです。');
   });
 
-  it('auto-selects featured anime Yahoo cover and Steam game header as ag-eyecatch-img with fallback illustration', async () => {
+  it('omits top thumbnail image on all anime articles while keeping Steam header on game articles and explicit overrides', async () => {
     const aff = loadAffiliateConfig();
     const fallbackUrl = 'https://livedoor.blogimg.jp/ranking000-kmxqorh8/imgs/2/8/fallback-test.jpg';
 
-    const spotlight = await generateBlogArticle({
-      articleType: 'anime-work-spotlight',
-      asOfDateJst: '2026-12-26',
-      affiliateConfig: aff,
-      targetAnime: '薬屋のひとりごと',
-      fallbackEyecatchUrl: fallbackUrl,
-      geminiOptions: { enableAi: false },
-    });
-    expect(spotlight.compliance.valid).toBe(true);
-    expect(spotlight.eyecatchSource).toBe('featured-anime');
-    expect(spotlight.eyecatchUrl).toContain('https://item-shopping.c.yimg.jp/');
-    const firstSpotlightImg = spotlight.htmlBody.match(/<img\b[^>]*>/i);
-    expect(firstSpotlightImg?.[0]).toContain('ag-eyecatch-img');
-    expect(firstSpotlightImg?.[0]).toContain('item-shopping.c.yimg.jp');
-    expect(firstSpotlightImg?.[0]).toContain('object-fit:contain');
-    expect(spotlight.htmlBody).toContain('rel="sponsored nofollow noopener noreferrer"');
+    const animeTypes = [
+      'anime-work-spotlight',
+      'anime-composite-ranking',
+      'anime-strongest-ranking',
+      'anime-strongest-character',
+      'anime-strongest-matchup',
+      'anime-beauty-ranking',
+      'anime-beauty-character',
+      'anime-morning-digest',
+      'anime-vod-broadcast-guide',
+      'anime-niconico-netflix-trend',
+      'upcoming-anime-watchlist',
+    ] as const;
+
+    for (const articleType of animeTypes) {
+      const article = await generateBlogArticle({
+        articleType,
+        asOfDateJst: '2026-12-27',
+        affiliateConfig: aff,
+        targetAnime: articleType === 'anime-work-spotlight' ? '薬屋のひとりごと' : undefined,
+        fallbackEyecatchUrl: fallbackUrl,
+        geminiOptions: { enableAi: false },
+      });
+      expect(article.compliance.valid, articleType).toBe(true);
+      expect(article.eyecatchSource, articleType).toBe('none');
+      expect(article.eyecatchUrl, articleType).toBeNull();
+      expect(article.htmlBody, articleType).not.toContain('ag-eyecatch-img');
+      expect(article.htmlBody, articleType).not.toContain('data-livedoor-ogp-fallback');
+    }
 
     const gamePopular = await generateBlogArticle({
       articleType: 'game-streamer-popular',
@@ -638,17 +651,10 @@ describe('animeGameGenerator and integrated routing', () => {
       geminiOptions: { enableAi: false },
     });
     expect(animeRankingA.compliance.valid).toBe(true);
-    expect(animeRankingA.eyecatchSource).toBe('featured-anime');
-    expect(animeRankingA.eyecatchUrl).toContain('https://item-shopping.c.yimg.jp/');
-    const firstAnimeImg = animeRankingA.htmlBody.match(/<img\b[^>]*>/i);
-    expect(firstAnimeImg?.[0]).toContain('ag-eyecatch-img');
-    expect(firstAnimeImg?.[0]).toContain('item-shopping.c.yimg.jp');
-    expect(animeRankingA.htmlBody).toContain('data-livedoor-ogp-fallback="1"');
-    expect(animeRankingA.htmlBody).toContain(fallbackUrl);
     expect(Buffer.byteLength(animeRankingA.htmlBody, 'utf8')).toBeLessThan(130000);
 
     const emptyBundle = loadEmptyAnimeGameBundle('2026-12-26T00:00:00Z');
-    const fallbackArticle = await generateAnimeGameArticle({
+    const emptyAnimeArticle = await generateAnimeGameArticle({
       articleType: 'anime-work-spotlight',
       asOfDateJst: '2026-12-26',
       affiliateConfig: EMPTY_AFFILIATE_CONFIG,
@@ -656,9 +662,9 @@ describe('animeGameGenerator and integrated routing', () => {
       fallbackEyecatchUrl: fallbackUrl,
       geminiOptions: { enableAi: false },
     });
-    expect(fallbackArticle.eyecatchSource).toBe('fallback-illustration');
-    expect(fallbackArticle.eyecatchUrl).toBe(fallbackUrl);
-    expect(fallbackArticle.htmlBody).toContain(fallbackUrl);
+    expect(emptyAnimeArticle.eyecatchSource).toBe('none');
+    expect(emptyAnimeArticle.eyecatchUrl).toBeNull();
+    expect(emptyAnimeArticle.htmlBody).not.toContain(fallbackUrl);
 
     const customOverride = await generateBlogArticle({
       articleType: 'game-streamer-popular',

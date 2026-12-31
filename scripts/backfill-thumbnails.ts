@@ -131,7 +131,12 @@ async function main(): Promise<void> {
       continue;
     }
 
-    if (onlyMedia && !isDryRun && !article.htmlBody.includes('ag-eyecatch-img')) {
+    if (
+      onlyMedia &&
+      !isDryRun &&
+      article.domain !== 'anime' &&
+      !article.htmlBody.includes('ag-eyecatch-img')
+    ) {
       console.error(`❌ アイキャッチ画像が未反映のためスキップ (${rec.postId} / ${rec.articleType})`);
       continue;
     }

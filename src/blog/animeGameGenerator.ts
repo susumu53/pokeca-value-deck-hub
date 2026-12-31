@@ -950,25 +950,8 @@ export async function generateAnimeGameArticle(params: {
     fit: 'cover' | 'contain';
     isAffiliateLink: boolean;
     creditLabel: string;
-    source: 'featured-anime' | 'featured-game';
+    source: 'featured-game';
   } | null = null;
-
-  const makeAnimeProductEyecatch = (
-    item?: { imageUrl?: string | null; yahooUrl?: string | null } | null,
-  ): typeof featuredEyecatch => {
-    const img = item?.imageUrl?.trim() ?? '';
-    if (!/^https:\/\/item-shopping\.c\.yimg\.jp\//i.test(img)) return null;
-    const rawLink = item?.yahooUrl?.trim() ?? '';
-    const safeLink = rawLink ? wrapYahooAffiliateUrl(rawLink, affiliateConfig) : null;
-    return {
-      imageUrl: img,
-      linkUrl: safeLink,
-      fit: 'contain',
-      isAffiliateLink: Boolean(safeLink),
-      creditLabel: '[PR] 紹介作品アイテム（Yahoo!ショッピング）',
-      source: 'featured-anime',
-    };
-  };
 
   const makeSteamGameEyecatch = (
     imageUrl?: string | null,
@@ -984,17 +967,6 @@ export async function generateAnimeGameArticle(params: {
       creditLabel: '画像: Steam公式ストア',
       source: 'featured-game',
     };
-  };
-
-  const findFirstRankingAnimeEyecatch = (): typeof featuredEyecatch => {
-    for (const entry of animeRanking.entries) {
-      const matched =
-        imageByNormalizedTitle[entry.normalizedTitle] ??
-        imageByNormalizedTitle[entry.displayTitle.toLowerCase()];
-      const ec = makeAnimeProductEyecatch(matched);
-      if (ec) return ec;
-    }
-    return null;
   };
 
   let title = '';
@@ -1195,7 +1167,6 @@ export async function generateAnimeGameArticle(params: {
         scheduleItems: [],
       };
     targetAnimeKey = picked.workKey;
-    featuredEyecatch = makeAnimeProductEyecatch(picked.products[0]);
     accentHex = '#f43f5e';
     const fullSpotlightTitle = `【アニメ紹介】『${picked.displayTitle}』の評判・感想・あらすじ＆どこで見れる？声優/見どころ徹底解説`;
     title =
@@ -1465,9 +1436,6 @@ export async function generateAnimeGameArticle(params: {
         const pn = normalizeAnimeTitle(p.title);
         return pn && workNorm && pn.includes(workNorm.slice(0, 4));
       });
-    featuredEyecatch = matchedProduct
-      ? makeAnimeProductEyecatch(matchedProduct)
-      : findFirstRankingAnimeEyecatch();
     const matchedPv = resolveOfficialPvForWork(picked.workSearchKeyword, workNorm, new Set<string>());
     const relatedChars = strongestReg.characters.filter(
       (c) => c.id !== picked.id && c.dimensionLevel === picked.dimensionLevel,
@@ -1539,7 +1507,6 @@ export async function generateAnimeGameArticle(params: {
     const featuredChars = pickedTheme.featuredCharacterIds
       .map((id) => getStrongestCharacterById(id, strongestReg.characters))
       .filter((c): c is NonNullable<typeof c> => Boolean(c));
-    featuredEyecatch = findFirstRankingAnimeEyecatch();
 
     const fullRankingTitle = `${pickedTheme.titlePrefix}｜5軸100点採点＆${pickedTheme.seoSubtitle}`;
     title =
@@ -1624,7 +1591,6 @@ export async function generateAnimeGameArticle(params: {
       normalizeAnimeTitle(rightChar.workSearchKeyword),
       usedIds,
     );
-    featuredEyecatch = findFirstRankingAnimeEyecatch();
 
     const leftScore = calculateStrongestTotalScore(leftChar.powerEvaluation);
     const rightScore = calculateStrongestTotalScore(rightChar.powerEvaluation);
@@ -1688,9 +1654,6 @@ export async function generateAnimeGameArticle(params: {
         const pn = normalizeAnimeTitle(p.title);
         return pn && workNorm && pn.includes(workNorm.slice(0, 4));
       });
-    featuredEyecatch = matchedProduct
-      ? makeAnimeProductEyecatch(matchedProduct)
-      : findFirstRankingAnimeEyecatch();
     const matchedPv = resolveOfficialPvForWork(picked.workSearchKeyword, workNorm, new Set<string>());
     const relatedChars = beautyReg.characters
       .filter((c) => c.id !== picked.id && c.beautyType === picked.beautyType)
@@ -1768,7 +1731,6 @@ export async function generateAnimeGameArticle(params: {
       );
     const topBeauty = featuredChars[0];
     const topBeautyScore = topBeauty ? calculateBeautyTotalScore(topBeauty.pageantEvaluation) : 0;
-    featuredEyecatch = findFirstRankingAnimeEyecatch();
 
     title = `${pickedTheme.titlePrefix}｜ミス・ユニバース基準100点満点で徹底採点`;
     keywords = ['美人アニメキャラ', 'ミスユニバース基準', 'アニメヒロイン', 'おすすめアニメ', '採点'];
@@ -1832,7 +1794,6 @@ export async function generateAnimeGameArticle(params: {
         : nextMeta.labelJa;
     const nextSeasonWorks = (bundle.animeSources.anilist?.nextSeasonWorks ?? []).slice(0, 10);
 
-    featuredEyecatch = findFirstRankingAnimeEyecatch();
     const leadTopicHint = clusteredTopics[0]?.searchKeyword;
     title = leadTopicHint
       ? `【アニメ最新ニュース】${leadTopicHint}ほか今週の大型発表＆${nextSeasonLabelJa}新作期待度TOP10・公式PV【${asOfDateJst}】`
@@ -1911,7 +1872,6 @@ export async function generateAnimeGameArticle(params: {
     isMinimalRankingLayout = true;
     const rankCount = animeRanking.entries.length;
     const topName = animeRanking.entries[0]?.displayTitle ?? '集計中';
-    featuredEyecatch = findFirstRankingAnimeEyecatch();
     const pvByNormalizedTitle: Record<string, OfficialVideoEmbedItem> = {};
     const usedPvIds = new Set<string>();
     for (const entry of animeRanking.entries) {
@@ -2028,10 +1988,6 @@ export async function generateAnimeGameArticle(params: {
     }
 
     const scheduleCards = Array.from(groupedMap.values());
-    const firstWithImg = scheduleCards.find((c) => Boolean(c.imageUrl));
-    featuredEyecatch = firstWithImg
-      ? makeAnimeProductEyecatch({ imageUrl: firstWithImg.imageUrl, yahooUrl: firstWithImg.yahooUrl })
-      : findFirstRankingAnimeEyecatch();
 
     title = hasActiveVod
       ? `今期アニメTV放送予定＆どこで見れる？配信ガイド｜ABEMA・公式リンク・PV付き【${asOfDateJst}】`
@@ -2106,7 +2062,6 @@ export async function generateAnimeGameArticle(params: {
   } else if (articleType === 'upcoming-anime-watchlist') {
     const highlights = cleanHighlights7Days.length > 0 ? cleanHighlights7Days : cleanTodayTomorrow;
     const spotlightFeatured = spotlightProfiles.slice(0, 6);
-    featuredEyecatch = makeAnimeProductEyecatch(spotlightFeatured.find((w) => w.products[0])?.products[0]);
     title = `新作アニメ・最終回＆次期注目アニメ放送予定まとめ【${asOfDateJst}】`;
     keywords = ['新作アニメ', 'アニメ最終回', '次期アニメ', '番組表'];
     heroTitle = '新番組・最終回 & 次期アニメ注目リスト';
@@ -2155,7 +2110,6 @@ export async function generateAnimeGameArticle(params: {
       animeRanking.entries.slice(0, 5).map((e) => e.normalizedTitle),
       2,
     );
-    featuredEyecatch = findFirstRankingAnimeEyecatch();
     title = `いま話題のアニメ最新トレンド｜実況コメント熱量×配信人気作【${asOfDateJst}】`;
     keywords = ['ニコニコ動画', 'Netflix', 'アニメトレンド', 'コメント率'];
     heroTitle = '実況コメント熱量 × 配信ヒット分析';
@@ -2461,9 +2415,10 @@ export async function generateAnimeGameArticle(params: {
     isMinimalRankingLayout = true;
     includesYoutubeStandalone = gameDiscovery.youtubeStandaloneHighlights.length > 0;
     const wrapupGameWithImg = gameDiscovery.popularGames.find((g) => g.capsuleImage);
-    featuredEyecatch =
-      makeSteamGameEyecatch(wrapupGameWithImg?.capsuleImage, wrapupGameWithImg?.storeUrl) ??
-      findFirstRankingAnimeEyecatch();
+    featuredEyecatch = makeSteamGameEyecatch(
+      wrapupGameWithImg?.capsuleImage,
+      wrapupGameWithImg?.storeUrl,
+    );
     accentHex = '#f59e0b';
     const wrapupAnimeTop = animeRanking.entries.slice(0, 5);
     const wrapupGameTop = gameDiscovery.popularGames.slice(0, 5);
@@ -2589,6 +2544,15 @@ export async function generateAnimeGameArticle(params: {
         accentHex,
       );
     }
+  } else if (domain === 'anime') {
+    resolvedEyecatchUrl = null;
+    eyecatchSource = 'none';
+    headerBannerHtml = renderMediaHeroBanner(
+      `${domain.toUpperCase()} // ${categoryName}`,
+      heroTitle,
+      heroSubtitle,
+      accentHex,
+    );
   } else if (featuredEyecatch) {
     resolvedEyecatchUrl = featuredEyecatch.imageUrl;
     eyecatchSource = featuredEyecatch.source;
@@ -2639,6 +2603,7 @@ export async function generateAnimeGameArticle(params: {
 
   const ogpFallbackUrl =
     isMinimalRankingLayout &&
+    domain !== 'anime' &&
     featuredEyecatch &&
     !explicitEyecatch &&
     typeof params.fallbackEyecatchUrl === 'string' &&

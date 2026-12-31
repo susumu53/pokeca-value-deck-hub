@@ -133,7 +133,11 @@ async function main(): Promise<void> {
   console.log(`  タイトル   : ${article.title}`);
   console.log(`  カテゴリ   : ${article.categoryName}`);
   console.log(`  種別       : ${article.articleType}`);
-  console.log(`  サムネイル : ${article.eyecatchUrl ?? resolvedThumb.eyecatchUrl ?? 'なし'} (${article.eyecatchSource ?? resolvedThumb.note})`);
+  const loggedThumb =
+    article.eyecatchSource === 'none'
+      ? 'なし'
+      : (article.eyecatchUrl ?? resolvedThumb.eyecatchUrl ?? 'なし');
+  console.log(`  サムネイル : ${loggedThumb} (${article.eyecatchSource ?? resolvedThumb.note})`);
   console.log(`  解説生成   : ${article.generatedBy}${article.model ? ` (${article.model})` : ''}`);
   console.log(`  公開モード : ${isDryRun ? 'DRY-RUN (送信なし)' : isDraft ? '下書き (draft)' : '即時公開 (publish)'}`);
   console.log(`  重複キー   : ${article.dedupeKey}`);
