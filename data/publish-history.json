@@ -1,6 +1,17 @@
 {
   "records": [
     {
+      "publishedAt": "2026-12-31T03:31:40.550Z",
+      "asOfDateJst": "2026-12-31",
+      "articleType": "anime-vod-broadcast-guide",
+      "dedupeKey": "2026-12-31:morning:anime-vod-broadcast-guide",
+      "title": "今期アニメTV放送予定＆見逃し配信ガイド｜ABEMA・公式リンク・PV付き【2026-12-31】",
+      "categoryName": "アニメ配信・放送ガイド",
+      "postId": "18587012",
+      "postUrl": "https://pokmon.doorblog.jp/archives/18587012.html",
+      "publishMode": "publish"
+    },
+    {
       "publishedAt": "2026-12-30T18:45:55.895Z",
       "asOfDateJst": "2026-12-31",
       "articleType": "game-want-to-play-radar",
