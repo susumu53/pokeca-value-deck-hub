@@ -1,6 +1,17 @@
 {
   "records": [
     {
+      "publishedAt": "2026-12-31T18:33:56.491Z",
+      "asOfDateJst": "2027-01-01",
+      "articleType": "game-streamer-buzz-digest",
+      "dedupeKey": "2027-01-01:evening:game-streamer-buzz-digest",
+      "title": "週末に遊びたいおすすめゲーム配信・実況トレンド＆Steamセールまとめ【2027-01-01】",
+      "categoryName": "隠れた名作・面白いゲーム",
+      "postId": "18601118",
+      "postUrl": "https://pokmon.doorblog.jp/archives/18601118.html",
+      "publishMode": "publish"
+    },
+    {
       "publishedAt": "2026-12-31T03:31:40.550Z",
       "asOfDateJst": "2026-12-31",
       "articleType": "anime-vod-broadcast-guide",
