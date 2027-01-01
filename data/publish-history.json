@@ -1,6 +1,18 @@
 {
   "records": [
     {
+      "publishedAt": "2027-01-01T03:38:16.572Z",
+      "asOfDateJst": "2027-01-01",
+      "articleType": "anime-beauty-character",
+      "dedupeKey": "2027-01-01:morning:anime-beauty-character:yor-forger",
+      "title": "【美人アニメキャラ採点】ヨル・フォージャーは84点（A+）！ミス・ユニバース基準5軸で徹底批評",
+      "categoryName": "美人アニメキャラ特集",
+      "postId": "18605438",
+      "postUrl": "https://pokmon.doorblog.jp/archives/18605438.html",
+      "publishMode": "publish",
+      "targetAnimeKey": "yor-forger"
+    },
+    {
       "publishedAt": "2026-12-31T18:33:56.491Z",
       "asOfDateJst": "2027-01-01",
       "articleType": "game-streamer-buzz-digest",
