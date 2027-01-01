@@ -1,6 +1,17 @@
 {
   "records": [
     {
+      "publishedAt": "2027-01-01T18:49:54.050Z",
+      "asOfDateJst": "2027-01-02",
+      "articleType": "game-streamer-popular",
+      "dedupeKey": "2027-01-02:evening:game-streamer-popular",
+      "title": "今売れてるおすすめ人気ゲームTOP10｜1位は『Escape from Tarkov』Steam売上＆高評価厳選【2027-01-02】",
+      "categoryName": "配信人気ゲーム",
+      "postId": "18610800",
+      "postUrl": "https://pokmon.doorblog.jp/archives/18610800.html",
+      "publishMode": "publish"
+    },
+    {
       "publishedAt": "2027-01-01T03:38:16.572Z",
       "asOfDateJst": "2027-01-01",
       "articleType": "anime-beauty-character",
