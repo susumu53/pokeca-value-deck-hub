@@ -1,6 +1,17 @@
 {
   "records": [
     {
+      "publishedAt": "2027-01-02T03:12:21.195Z",
+      "asOfDateJst": "2027-01-02",
+      "articleType": "anime-morning-digest",
+      "dedupeKey": "2027-01-02:morning:anime-morning-digest",
+      "title": "【アニメ最新ニュース】ガンダムベースほか今週の大型発表＆2027年春新作期待度TOP10・公式PV【2027-01-02】",
+      "categoryName": "アニメ最新ニュース",
+      "postId": "18613916",
+      "postUrl": "https://pokmon.doorblog.jp/archives/18613916.html",
+      "publishMode": "publish"
+    },
+    {
       "publishedAt": "2027-01-01T18:49:54.050Z",
       "asOfDateJst": "2027-01-02",
       "articleType": "game-streamer-popular",
